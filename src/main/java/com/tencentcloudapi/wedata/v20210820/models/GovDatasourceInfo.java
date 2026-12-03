@@ -24,7 +24,7 @@ import java.util.HashMap;
 public class GovDatasourceInfo extends AbstractModel {
 
     /**
-    * 数据源id
+    * <p>数据源id</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("DatasourceId")
@@ -32,7 +32,7 @@ public class GovDatasourceInfo extends AbstractModel {
     private String DatasourceId;
 
     /**
-    * 数据源名称
+    * <p>数据源名称</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("DatasourceName")
@@ -40,7 +40,7 @@ public class GovDatasourceInfo extends AbstractModel {
     private String DatasourceName;
 
     /**
-    * 数据源集群ID
+    * <p>数据源集群ID</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("DatasourceClusterId")
@@ -48,7 +48,7 @@ public class GovDatasourceInfo extends AbstractModel {
     private String DatasourceClusterId;
 
     /**
-    * 数据源urn
+    * <p>数据源urn</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("DatasourceUrn")
@@ -56,7 +56,7 @@ public class GovDatasourceInfo extends AbstractModel {
     private String DatasourceUrn;
 
     /**
-    * 数据源环境
+    * <p>数据源环境</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("DatasourceEnv")
@@ -64,9 +64,9 @@ public class GovDatasourceInfo extends AbstractModel {
     private String DatasourceEnv;
 
     /**
-     * Get 数据源id
+     * Get <p>数据源id</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return DatasourceId 数据源id
+     * @return DatasourceId <p>数据源id</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public String getDatasourceId() {
@@ -74,9 +74,9 @@ public class GovDatasourceInfo extends AbstractModel {
     }
 
     /**
-     * Set 数据源id
+     * Set <p>数据源id</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param DatasourceId 数据源id
+     * @param DatasourceId <p>数据源id</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setDatasourceId(String DatasourceId) {
@@ -84,9 +84,9 @@ public class GovDatasourceInfo extends AbstractModel {
     }
 
     /**
-     * Get 数据源名称
+     * Get <p>数据源名称</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return DatasourceName 数据源名称
+     * @return DatasourceName <p>数据源名称</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public String getDatasourceName() {
@@ -94,9 +94,9 @@ public class GovDatasourceInfo extends AbstractModel {
     }
 
     /**
-     * Set 数据源名称
+     * Set <p>数据源名称</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param DatasourceName 数据源名称
+     * @param DatasourceName <p>数据源名称</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setDatasourceName(String DatasourceName) {
@@ -104,9 +104,9 @@ public class GovDatasourceInfo extends AbstractModel {
     }
 
     /**
-     * Get 数据源集群ID
+     * Get <p>数据源集群ID</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return DatasourceClusterId 数据源集群ID
+     * @return DatasourceClusterId <p>数据源集群ID</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public String getDatasourceClusterId() {
@@ -114,9 +114,9 @@ public class GovDatasourceInfo extends AbstractModel {
     }
 
     /**
-     * Set 数据源集群ID
+     * Set <p>数据源集群ID</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param DatasourceClusterId 数据源集群ID
+     * @param DatasourceClusterId <p>数据源集群ID</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setDatasourceClusterId(String DatasourceClusterId) {
@@ -124,9 +124,9 @@ public class GovDatasourceInfo extends AbstractModel {
     }
 
     /**
-     * Get 数据源urn
+     * Get <p>数据源urn</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return DatasourceUrn 数据源urn
+     * @return DatasourceUrn <p>数据源urn</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public String getDatasourceUrn() {
@@ -134,9 +134,9 @@ public class GovDatasourceInfo extends AbstractModel {
     }
 
     /**
-     * Set 数据源urn
+     * Set <p>数据源urn</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param DatasourceUrn 数据源urn
+     * @param DatasourceUrn <p>数据源urn</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setDatasourceUrn(String DatasourceUrn) {
@@ -144,9 +144,9 @@ public class GovDatasourceInfo extends AbstractModel {
     }
 
     /**
-     * Get 数据源环境
+     * Get <p>数据源环境</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return DatasourceEnv 数据源环境
+     * @return DatasourceEnv <p>数据源环境</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public String getDatasourceEnv() {
@@ -154,9 +154,9 @@ public class GovDatasourceInfo extends AbstractModel {
     }
 
     /**
-     * Set 数据源环境
+     * Set <p>数据源环境</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param DatasourceEnv 数据源环境
+     * @param DatasourceEnv <p>数据源环境</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setDatasourceEnv(String DatasourceEnv) {

@@ -160,6 +160,17 @@ public class IoaClient extends AbstractClient{
     }
 
     /**
+     *删除对应的业务资源，会进行权限校验,私有化调用path为：capi/GatewayResource/DeleteBusinessResource
+     * @param req DeleteBusinessResourceRequest
+     * @return DeleteBusinessResourceResponse
+     * @throws TencentCloudSDKException
+     */
+    public DeleteBusinessResourceResponse DeleteBusinessResource(DeleteBusinessResourceRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DeleteBusinessResource", DeleteBusinessResourceResponse.class);
+    }
+
+    /**
      *删除转发服务器，私有化调用path为：capi/LogCenter/DeliveryLog/DeleteDeliveryServer
      * @param req DeleteDeliveryServerRequest
      * @return DeleteDeliveryServerResponse

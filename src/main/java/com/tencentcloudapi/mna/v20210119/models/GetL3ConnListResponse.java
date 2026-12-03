@@ -24,21 +24,21 @@ import java.util.HashMap;
 public class GetL3ConnListResponse extends AbstractModel {
 
     /**
-    * 互通规则列表
+    * <p>互通规则列表</p>
     */
     @SerializedName("L3ConnList")
     @Expose
     private L3ConnInfo [] L3ConnList;
 
     /**
-    * 设备总记录条数
+    * <p>互通规则总条数</p>
     */
     @SerializedName("Length")
     @Expose
     private Long Length;
 
     /**
-    * 总页数
+    * <p>总页数</p>
     */
     @SerializedName("TotalPage")
     @Expose
@@ -52,48 +52,48 @@ public class GetL3ConnListResponse extends AbstractModel {
     private String RequestId;
 
     /**
-     * Get 互通规则列表 
-     * @return L3ConnList 互通规则列表
+     * Get <p>互通规则列表</p> 
+     * @return L3ConnList <p>互通规则列表</p>
      */
     public L3ConnInfo [] getL3ConnList() {
         return this.L3ConnList;
     }
 
     /**
-     * Set 互通规则列表
-     * @param L3ConnList 互通规则列表
+     * Set <p>互通规则列表</p>
+     * @param L3ConnList <p>互通规则列表</p>
      */
     public void setL3ConnList(L3ConnInfo [] L3ConnList) {
         this.L3ConnList = L3ConnList;
     }
 
     /**
-     * Get 设备总记录条数 
-     * @return Length 设备总记录条数
+     * Get <p>互通规则总条数</p> 
+     * @return Length <p>互通规则总条数</p>
      */
     public Long getLength() {
         return this.Length;
     }
 
     /**
-     * Set 设备总记录条数
-     * @param Length 设备总记录条数
+     * Set <p>互通规则总条数</p>
+     * @param Length <p>互通规则总条数</p>
      */
     public void setLength(Long Length) {
         this.Length = Length;
     }
 
     /**
-     * Get 总页数 
-     * @return TotalPage 总页数
+     * Get <p>总页数</p> 
+     * @return TotalPage <p>总页数</p>
      */
     public Long getTotalPage() {
         return this.TotalPage;
     }
 
     /**
-     * Set 总页数
-     * @param TotalPage 总页数
+     * Set <p>总页数</p>
+     * @param TotalPage <p>总页数</p>
      */
     public void setTotalPage(Long TotalPage) {
         this.TotalPage = TotalPage;

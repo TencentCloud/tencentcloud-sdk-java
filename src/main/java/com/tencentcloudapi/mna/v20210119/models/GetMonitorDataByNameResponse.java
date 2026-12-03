@@ -24,7 +24,7 @@ import java.util.HashMap;
 public class GetMonitorDataByNameResponse extends AbstractModel {
 
     /**
-    * 文件下载链接
+    * <p>文件下载链接</p>
     */
     @SerializedName("FilePath")
     @Expose
@@ -38,16 +38,16 @@ public class GetMonitorDataByNameResponse extends AbstractModel {
     private String RequestId;
 
     /**
-     * Get 文件下载链接 
-     * @return FilePath 文件下载链接
+     * Get <p>文件下载链接</p> 
+     * @return FilePath <p>文件下载链接</p>
      */
     public String getFilePath() {
         return this.FilePath;
     }
 
     /**
-     * Set 文件下载链接
-     * @param FilePath 文件下载链接
+     * Set <p>文件下载链接</p>
+     * @param FilePath <p>文件下载链接</p>
      */
     public void setFilePath(String FilePath) {
         this.FilePath = FilePath;

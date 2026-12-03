@@ -24,69 +24,69 @@ import java.util.HashMap;
 public class SlotNetInfo extends AbstractModel {
 
     /**
-    * 网卡名
+    * <p>网卡名</p>
     */
     @SerializedName("NetInfoName")
     @Expose
     private String NetInfoName;
 
     /**
-    * 公网IP
+    * <p>公网IP</p>
     */
     @SerializedName("PublicIP")
     @Expose
     private String PublicIP;
 
     /**
-    * 指标数据（bps/ms/%）
+    * <p>指标数据</p>
     */
     @SerializedName("Current")
     @Expose
     private Float Current;
 
     /**
-     * Get 网卡名 
-     * @return NetInfoName 网卡名
+     * Get <p>网卡名</p> 
+     * @return NetInfoName <p>网卡名</p>
      */
     public String getNetInfoName() {
         return this.NetInfoName;
     }
 
     /**
-     * Set 网卡名
-     * @param NetInfoName 网卡名
+     * Set <p>网卡名</p>
+     * @param NetInfoName <p>网卡名</p>
      */
     public void setNetInfoName(String NetInfoName) {
         this.NetInfoName = NetInfoName;
     }
 
     /**
-     * Get 公网IP 
-     * @return PublicIP 公网IP
+     * Get <p>公网IP</p> 
+     * @return PublicIP <p>公网IP</p>
      */
     public String getPublicIP() {
         return this.PublicIP;
     }
 
     /**
-     * Set 公网IP
-     * @param PublicIP 公网IP
+     * Set <p>公网IP</p>
+     * @param PublicIP <p>公网IP</p>
      */
     public void setPublicIP(String PublicIP) {
         this.PublicIP = PublicIP;
     }
 
     /**
-     * Get 指标数据（bps/ms/%） 
-     * @return Current 指标数据（bps/ms/%）
+     * Get <p>指标数据</p> 
+     * @return Current <p>指标数据</p>
      */
     public Float getCurrent() {
         return this.Current;
     }
 
     /**
-     * Set 指标数据（bps/ms/%）
-     * @param Current 指标数据（bps/ms/%）
+     * Set <p>指标数据</p>
+     * @param Current <p>指标数据</p>
      */
     public void setCurrent(Float Current) {
         this.Current = Current;

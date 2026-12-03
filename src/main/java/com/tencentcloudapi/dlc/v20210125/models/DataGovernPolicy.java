@@ -24,46 +24,46 @@ import java.util.HashMap;
 public class DataGovernPolicy extends AbstractModel {
 
     /**
-    * 治理规则类型，Customize: 自定义；Intelligence: 智能治理
+    * <p>治理规则类型，Customize: 自定义；Intelligence: 智能治理</p>
     */
     @SerializedName("RuleType")
     @Expose
     private String RuleType;
 
     /**
-    * 治理引擎
+    * <p>治理引擎</p>
     */
     @SerializedName("GovernEngine")
     @Expose
     private String GovernEngine;
 
     /**
-     * Get 治理规则类型，Customize: 自定义；Intelligence: 智能治理 
-     * @return RuleType 治理规则类型，Customize: 自定义；Intelligence: 智能治理
+     * Get <p>治理规则类型，Customize: 自定义；Intelligence: 智能治理</p> 
+     * @return RuleType <p>治理规则类型，Customize: 自定义；Intelligence: 智能治理</p>
      */
     public String getRuleType() {
         return this.RuleType;
     }
 
     /**
-     * Set 治理规则类型，Customize: 自定义；Intelligence: 智能治理
-     * @param RuleType 治理规则类型，Customize: 自定义；Intelligence: 智能治理
+     * Set <p>治理规则类型，Customize: 自定义；Intelligence: 智能治理</p>
+     * @param RuleType <p>治理规则类型，Customize: 自定义；Intelligence: 智能治理</p>
      */
     public void setRuleType(String RuleType) {
         this.RuleType = RuleType;
     }
 
     /**
-     * Get 治理引擎 
-     * @return GovernEngine 治理引擎
+     * Get <p>治理引擎</p> 
+     * @return GovernEngine <p>治理引擎</p>
      */
     public String getGovernEngine() {
         return this.GovernEngine;
     }
 
     /**
-     * Set 治理引擎
-     * @param GovernEngine 治理引擎
+     * Set <p>治理引擎</p>
+     * @param GovernEngine <p>治理引擎</p>
      */
     public void setGovernEngine(String GovernEngine) {
         this.GovernEngine = GovernEngine;

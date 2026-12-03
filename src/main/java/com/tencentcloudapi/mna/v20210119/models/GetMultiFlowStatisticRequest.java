@@ -31,14 +31,14 @@ public class GetMultiFlowStatisticRequest extends AbstractModel {
     private String [] DeviceIds;
 
     /**
-    * <p>1659514436</p>
+    * <p>开始时间</p>
     */
     @SerializedName("BeginTime")
     @Expose
     private Long BeginTime;
 
     /**
-    * <p>1659515000</p>
+    * <p>结束时间</p>
     */
     @SerializedName("EndTime")
     @Expose
@@ -89,32 +89,32 @@ public class GetMultiFlowStatisticRequest extends AbstractModel {
     }
 
     /**
-     * Get <p>1659514436</p> 
-     * @return BeginTime <p>1659514436</p>
+     * Get <p>开始时间</p> 
+     * @return BeginTime <p>开始时间</p>
      */
     public Long getBeginTime() {
         return this.BeginTime;
     }
 
     /**
-     * Set <p>1659514436</p>
-     * @param BeginTime <p>1659514436</p>
+     * Set <p>开始时间</p>
+     * @param BeginTime <p>开始时间</p>
      */
     public void setBeginTime(Long BeginTime) {
         this.BeginTime = BeginTime;
     }
 
     /**
-     * Get <p>1659515000</p> 
-     * @return EndTime <p>1659515000</p>
+     * Get <p>结束时间</p> 
+     * @return EndTime <p>结束时间</p>
      */
     public Long getEndTime() {
         return this.EndTime;
     }
 
     /**
-     * Set <p>1659515000</p>
-     * @param EndTime <p>1659515000</p>
+     * Set <p>结束时间</p>
+     * @param EndTime <p>结束时间</p>
      */
     public void setEndTime(Long EndTime) {
         this.EndTime = EndTime;

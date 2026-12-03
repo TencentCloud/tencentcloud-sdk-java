@@ -185,6 +185,13 @@ public class CreateTrainingTaskRequest extends AbstractModel {
     private String CallbackUrl;
 
     /**
+    * <p>配置调度策略</p>
+    */
+    @SerializedName("SchedulePolicy")
+    @Expose
+    private SchedulePolicy SchedulePolicy;
+
+    /**
     * <p>编码后的任务启动命令，与StartCmdInfo同时配置时，仅当前参数生效</p>
     */
     @SerializedName("EncodedStartCmdInfo")
@@ -602,6 +609,22 @@ public class CreateTrainingTaskRequest extends AbstractModel {
     }
 
     /**
+     * Get <p>配置调度策略</p> 
+     * @return SchedulePolicy <p>配置调度策略</p>
+     */
+    public SchedulePolicy getSchedulePolicy() {
+        return this.SchedulePolicy;
+    }
+
+    /**
+     * Set <p>配置调度策略</p>
+     * @param SchedulePolicy <p>配置调度策略</p>
+     */
+    public void setSchedulePolicy(SchedulePolicy SchedulePolicy) {
+        this.SchedulePolicy = SchedulePolicy;
+    }
+
+    /**
      * Get <p>编码后的任务启动命令，与StartCmdInfo同时配置时，仅当前参数生效</p> 
      * @return EncodedStartCmdInfo <p>编码后的任务启动命令，与StartCmdInfo同时配置时，仅当前参数生效</p>
      */
@@ -799,6 +822,9 @@ public class CreateTrainingTaskRequest extends AbstractModel {
         if (source.CallbackUrl != null) {
             this.CallbackUrl = new String(source.CallbackUrl);
         }
+        if (source.SchedulePolicy != null) {
+            this.SchedulePolicy = new SchedulePolicy(source.SchedulePolicy);
+        }
         if (source.EncodedStartCmdInfo != null) {
             this.EncodedStartCmdInfo = new EncodedStartCmdInfo(source.EncodedStartCmdInfo);
         }
@@ -859,6 +885,7 @@ public class CreateTrainingTaskRequest extends AbstractModel {
         this.setParamSimple(map, prefix + "Remark", this.Remark);
         this.setParamSimple(map, prefix + "DataSource", this.DataSource);
         this.setParamSimple(map, prefix + "CallbackUrl", this.CallbackUrl);
+        this.setParamObj(map, prefix + "SchedulePolicy.", this.SchedulePolicy);
         this.setParamObj(map, prefix + "EncodedStartCmdInfo.", this.EncodedStartCmdInfo);
         this.setParamArrayObj(map, prefix + "CodeRepos.", this.CodeRepos);
         this.setParamObj(map, prefix + "ExposeNetworkConfig.", this.ExposeNetworkConfig);

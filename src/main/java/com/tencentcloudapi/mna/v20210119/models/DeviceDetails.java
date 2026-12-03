@@ -24,115 +24,115 @@ import java.util.HashMap;
 public class DeviceDetails extends AbstractModel {
 
     /**
-    * 设备基本信息
+    * <p>设备基本信息</p>
     */
     @SerializedName("DeviceBaseInfo")
     @Expose
     private DeviceBaseInfo DeviceBaseInfo;
 
     /**
-    * 设备网络信息
+    * <p>设备网络信息</p>
     */
     @SerializedName("DeviceNetInfo")
     @Expose
     private DeviceNetInfo [] DeviceNetInfo;
 
     /**
-    * 聚合服务器地址
+    * <p>聚合服务器地址</p>
     */
     @SerializedName("GatewaySite")
     @Expose
     private String GatewaySite;
 
     /**
-    * 业务下行速率
+    * <p>业务下行速率</p><p>单位：bps</p>
     */
     @SerializedName("BusinessDownRate")
     @Expose
     private Float BusinessDownRate;
 
     /**
-    * 业务上行速率
+    * <p>业务上行速率</p><p>单位：bps</p>
     */
     @SerializedName("BusinessUpRate")
     @Expose
     private Float BusinessUpRate;
 
     /**
-     * Get 设备基本信息 
-     * @return DeviceBaseInfo 设备基本信息
+     * Get <p>设备基本信息</p> 
+     * @return DeviceBaseInfo <p>设备基本信息</p>
      */
     public DeviceBaseInfo getDeviceBaseInfo() {
         return this.DeviceBaseInfo;
     }
 
     /**
-     * Set 设备基本信息
-     * @param DeviceBaseInfo 设备基本信息
+     * Set <p>设备基本信息</p>
+     * @param DeviceBaseInfo <p>设备基本信息</p>
      */
     public void setDeviceBaseInfo(DeviceBaseInfo DeviceBaseInfo) {
         this.DeviceBaseInfo = DeviceBaseInfo;
     }
 
     /**
-     * Get 设备网络信息 
-     * @return DeviceNetInfo 设备网络信息
+     * Get <p>设备网络信息</p> 
+     * @return DeviceNetInfo <p>设备网络信息</p>
      */
     public DeviceNetInfo [] getDeviceNetInfo() {
         return this.DeviceNetInfo;
     }
 
     /**
-     * Set 设备网络信息
-     * @param DeviceNetInfo 设备网络信息
+     * Set <p>设备网络信息</p>
+     * @param DeviceNetInfo <p>设备网络信息</p>
      */
     public void setDeviceNetInfo(DeviceNetInfo [] DeviceNetInfo) {
         this.DeviceNetInfo = DeviceNetInfo;
     }
 
     /**
-     * Get 聚合服务器地址 
-     * @return GatewaySite 聚合服务器地址
+     * Get <p>聚合服务器地址</p> 
+     * @return GatewaySite <p>聚合服务器地址</p>
      */
     public String getGatewaySite() {
         return this.GatewaySite;
     }
 
     /**
-     * Set 聚合服务器地址
-     * @param GatewaySite 聚合服务器地址
+     * Set <p>聚合服务器地址</p>
+     * @param GatewaySite <p>聚合服务器地址</p>
      */
     public void setGatewaySite(String GatewaySite) {
         this.GatewaySite = GatewaySite;
     }
 
     /**
-     * Get 业务下行速率 
-     * @return BusinessDownRate 业务下行速率
+     * Get <p>业务下行速率</p><p>单位：bps</p> 
+     * @return BusinessDownRate <p>业务下行速率</p><p>单位：bps</p>
      */
     public Float getBusinessDownRate() {
         return this.BusinessDownRate;
     }
 
     /**
-     * Set 业务下行速率
-     * @param BusinessDownRate 业务下行速率
+     * Set <p>业务下行速率</p><p>单位：bps</p>
+     * @param BusinessDownRate <p>业务下行速率</p><p>单位：bps</p>
      */
     public void setBusinessDownRate(Float BusinessDownRate) {
         this.BusinessDownRate = BusinessDownRate;
     }
 
     /**
-     * Get 业务上行速率 
-     * @return BusinessUpRate 业务上行速率
+     * Get <p>业务上行速率</p><p>单位：bps</p> 
+     * @return BusinessUpRate <p>业务上行速率</p><p>单位：bps</p>
      */
     public Float getBusinessUpRate() {
         return this.BusinessUpRate;
     }
 
     /**
-     * Set 业务上行速率
-     * @param BusinessUpRate 业务上行速率
+     * Set <p>业务上行速率</p><p>单位：bps</p>
+     * @param BusinessUpRate <p>业务上行速率</p><p>单位：bps</p>
      */
     public void setBusinessUpRate(Float BusinessUpRate) {
         this.BusinessUpRate = BusinessUpRate;

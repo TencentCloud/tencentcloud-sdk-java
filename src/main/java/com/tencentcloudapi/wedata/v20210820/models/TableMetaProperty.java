@@ -24,7 +24,7 @@ import java.util.HashMap;
 public class TableMetaProperty extends AbstractModel {
 
     /**
-    * 属性的key
+    * <p>属性的key</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("Key")
@@ -32,7 +32,7 @@ public class TableMetaProperty extends AbstractModel {
     private String Key;
 
     /**
-    * 属性的值
+    * <p>属性的值</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("Value")
@@ -40,9 +40,9 @@ public class TableMetaProperty extends AbstractModel {
     private String Value;
 
     /**
-     * Get 属性的key
+     * Get <p>属性的key</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return Key 属性的key
+     * @return Key <p>属性的key</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public String getKey() {
@@ -50,9 +50,9 @@ public class TableMetaProperty extends AbstractModel {
     }
 
     /**
-     * Set 属性的key
+     * Set <p>属性的key</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param Key 属性的key
+     * @param Key <p>属性的key</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setKey(String Key) {
@@ -60,9 +60,9 @@ public class TableMetaProperty extends AbstractModel {
     }
 
     /**
-     * Get 属性的值
+     * Get <p>属性的值</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return Value 属性的值
+     * @return Value <p>属性的值</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public String getValue() {
@@ -70,9 +70,9 @@ public class TableMetaProperty extends AbstractModel {
     }
 
     /**
-     * Set 属性的值
+     * Set <p>属性的值</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param Value 属性的值
+     * @param Value <p>属性的值</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setValue(String Value) {

@@ -24,161 +24,161 @@ import java.util.HashMap;
 public class ModifyAgentVersionRequest extends AbstractModel {
 
     /**
-    * Agent 业务 ID
+    * <p>Agent 业务 ID</p>
     */
     @SerializedName("AgentId")
     @Expose
     private String AgentId;
 
     /**
-    * 版本 ID（仅 default 或 test 版本可原地更新，prod 拒绝）
+    * <p>版本 ID（仅 default 或 test 版本可原地更新，prod 拒绝）</p>
     */
     @SerializedName("VersionId")
     @Expose
     private String VersionId;
 
     /**
-    * Manifest v2.0 原文（可选；Manifest / Model / Description / SandboxTemplateId / ConnectorSet 五个可选字段至少提供一个）
+    * <p>Manifest v2.0 原文（可选；Manifest / Model / Description / SandboxTemplateId / ConnectorSet 五个可选字段至少提供一个）</p>
     */
     @SerializedName("Manifest")
     @Expose
     private String Manifest;
 
     /**
-    * 模型标识（可选）
+    * <p>模型标识（可选）</p>
     */
     @SerializedName("Model")
     @Expose
     private String Model;
 
     /**
-    * 版本变更说明（可选）
+    * <p>版本变更说明（可选）</p>
     */
     @SerializedName("Description")
     @Expose
     private String Description;
 
     /**
-    * 沙箱模板 ID。可选，patch 语义：null 不修改；空串解绑（恢复系统默认模板）；非空时模板须属于当前企业且可用（未删除、状态正常）。
+    * <p>沙箱模板 ID。可选，patch 语义：null 不修改；空串解绑（恢复系统默认模板）；非空时模板须属于当前企业且可用（未删除、状态正常）。</p>
     */
     @SerializedName("SandboxTemplateId")
     @Expose
     private String SandboxTemplateId;
 
     /**
-    * 该版本最终绑定的连接器集合（全量覆盖语义）：缺省 = 本次不改动连接器绑定；空数组 = 解绑全部连接器；非空 = 物化为 manifest v2 mcp_servers 网关条目，manifest 中不在本集合内的连接器条目会被移除（解绑在服务端闭环，无需调用方改写 Manifest）
+    * <p>该版本最终绑定的连接器集合（全量覆盖语义）：缺省 = 本次不改动连接器绑定；空数组 = 解绑全部连接器；非空 = 物化为 manifest v2 mcp_servers 网关条目，manifest 中不在本集合内的连接器条目会被移除（解绑在服务端闭环，无需调用方改写 Manifest）</p>
     */
     @SerializedName("ConnectorSet")
     @Expose
     private ConnectorRefInput [] ConnectorSet;
 
     /**
-     * Get Agent 业务 ID 
-     * @return AgentId Agent 业务 ID
+     * Get <p>Agent 业务 ID</p> 
+     * @return AgentId <p>Agent 业务 ID</p>
      */
     public String getAgentId() {
         return this.AgentId;
     }
 
     /**
-     * Set Agent 业务 ID
-     * @param AgentId Agent 业务 ID
+     * Set <p>Agent 业务 ID</p>
+     * @param AgentId <p>Agent 业务 ID</p>
      */
     public void setAgentId(String AgentId) {
         this.AgentId = AgentId;
     }
 
     /**
-     * Get 版本 ID（仅 default 或 test 版本可原地更新，prod 拒绝） 
-     * @return VersionId 版本 ID（仅 default 或 test 版本可原地更新，prod 拒绝）
+     * Get <p>版本 ID（仅 default 或 test 版本可原地更新，prod 拒绝）</p> 
+     * @return VersionId <p>版本 ID（仅 default 或 test 版本可原地更新，prod 拒绝）</p>
      */
     public String getVersionId() {
         return this.VersionId;
     }
 
     /**
-     * Set 版本 ID（仅 default 或 test 版本可原地更新，prod 拒绝）
-     * @param VersionId 版本 ID（仅 default 或 test 版本可原地更新，prod 拒绝）
+     * Set <p>版本 ID（仅 default 或 test 版本可原地更新，prod 拒绝）</p>
+     * @param VersionId <p>版本 ID（仅 default 或 test 版本可原地更新，prod 拒绝）</p>
      */
     public void setVersionId(String VersionId) {
         this.VersionId = VersionId;
     }
 
     /**
-     * Get Manifest v2.0 原文（可选；Manifest / Model / Description / SandboxTemplateId / ConnectorSet 五个可选字段至少提供一个） 
-     * @return Manifest Manifest v2.0 原文（可选；Manifest / Model / Description / SandboxTemplateId / ConnectorSet 五个可选字段至少提供一个）
+     * Get <p>Manifest v2.0 原文（可选；Manifest / Model / Description / SandboxTemplateId / ConnectorSet 五个可选字段至少提供一个）</p> 
+     * @return Manifest <p>Manifest v2.0 原文（可选；Manifest / Model / Description / SandboxTemplateId / ConnectorSet 五个可选字段至少提供一个）</p>
      */
     public String getManifest() {
         return this.Manifest;
     }
 
     /**
-     * Set Manifest v2.0 原文（可选；Manifest / Model / Description / SandboxTemplateId / ConnectorSet 五个可选字段至少提供一个）
-     * @param Manifest Manifest v2.0 原文（可选；Manifest / Model / Description / SandboxTemplateId / ConnectorSet 五个可选字段至少提供一个）
+     * Set <p>Manifest v2.0 原文（可选；Manifest / Model / Description / SandboxTemplateId / ConnectorSet 五个可选字段至少提供一个）</p>
+     * @param Manifest <p>Manifest v2.0 原文（可选；Manifest / Model / Description / SandboxTemplateId / ConnectorSet 五个可选字段至少提供一个）</p>
      */
     public void setManifest(String Manifest) {
         this.Manifest = Manifest;
     }
 
     /**
-     * Get 模型标识（可选） 
-     * @return Model 模型标识（可选）
+     * Get <p>模型标识（可选）</p> 
+     * @return Model <p>模型标识（可选）</p>
      */
     public String getModel() {
         return this.Model;
     }
 
     /**
-     * Set 模型标识（可选）
-     * @param Model 模型标识（可选）
+     * Set <p>模型标识（可选）</p>
+     * @param Model <p>模型标识（可选）</p>
      */
     public void setModel(String Model) {
         this.Model = Model;
     }
 
     /**
-     * Get 版本变更说明（可选） 
-     * @return Description 版本变更说明（可选）
+     * Get <p>版本变更说明（可选）</p> 
+     * @return Description <p>版本变更说明（可选）</p>
      */
     public String getDescription() {
         return this.Description;
     }
 
     /**
-     * Set 版本变更说明（可选）
-     * @param Description 版本变更说明（可选）
+     * Set <p>版本变更说明（可选）</p>
+     * @param Description <p>版本变更说明（可选）</p>
      */
     public void setDescription(String Description) {
         this.Description = Description;
     }
 
     /**
-     * Get 沙箱模板 ID。可选，patch 语义：null 不修改；空串解绑（恢复系统默认模板）；非空时模板须属于当前企业且可用（未删除、状态正常）。 
-     * @return SandboxTemplateId 沙箱模板 ID。可选，patch 语义：null 不修改；空串解绑（恢复系统默认模板）；非空时模板须属于当前企业且可用（未删除、状态正常）。
+     * Get <p>沙箱模板 ID。可选，patch 语义：null 不修改；空串解绑（恢复系统默认模板）；非空时模板须属于当前企业且可用（未删除、状态正常）。</p> 
+     * @return SandboxTemplateId <p>沙箱模板 ID。可选，patch 语义：null 不修改；空串解绑（恢复系统默认模板）；非空时模板须属于当前企业且可用（未删除、状态正常）。</p>
      */
     public String getSandboxTemplateId() {
         return this.SandboxTemplateId;
     }
 
     /**
-     * Set 沙箱模板 ID。可选，patch 语义：null 不修改；空串解绑（恢复系统默认模板）；非空时模板须属于当前企业且可用（未删除、状态正常）。
-     * @param SandboxTemplateId 沙箱模板 ID。可选，patch 语义：null 不修改；空串解绑（恢复系统默认模板）；非空时模板须属于当前企业且可用（未删除、状态正常）。
+     * Set <p>沙箱模板 ID。可选，patch 语义：null 不修改；空串解绑（恢复系统默认模板）；非空时模板须属于当前企业且可用（未删除、状态正常）。</p>
+     * @param SandboxTemplateId <p>沙箱模板 ID。可选，patch 语义：null 不修改；空串解绑（恢复系统默认模板）；非空时模板须属于当前企业且可用（未删除、状态正常）。</p>
      */
     public void setSandboxTemplateId(String SandboxTemplateId) {
         this.SandboxTemplateId = SandboxTemplateId;
     }
 
     /**
-     * Get 该版本最终绑定的连接器集合（全量覆盖语义）：缺省 = 本次不改动连接器绑定；空数组 = 解绑全部连接器；非空 = 物化为 manifest v2 mcp_servers 网关条目，manifest 中不在本集合内的连接器条目会被移除（解绑在服务端闭环，无需调用方改写 Manifest） 
-     * @return ConnectorSet 该版本最终绑定的连接器集合（全量覆盖语义）：缺省 = 本次不改动连接器绑定；空数组 = 解绑全部连接器；非空 = 物化为 manifest v2 mcp_servers 网关条目，manifest 中不在本集合内的连接器条目会被移除（解绑在服务端闭环，无需调用方改写 Manifest）
+     * Get <p>该版本最终绑定的连接器集合（全量覆盖语义）：缺省 = 本次不改动连接器绑定；空数组 = 解绑全部连接器；非空 = 物化为 manifest v2 mcp_servers 网关条目，manifest 中不在本集合内的连接器条目会被移除（解绑在服务端闭环，无需调用方改写 Manifest）</p> 
+     * @return ConnectorSet <p>该版本最终绑定的连接器集合（全量覆盖语义）：缺省 = 本次不改动连接器绑定；空数组 = 解绑全部连接器；非空 = 物化为 manifest v2 mcp_servers 网关条目，manifest 中不在本集合内的连接器条目会被移除（解绑在服务端闭环，无需调用方改写 Manifest）</p>
      */
     public ConnectorRefInput [] getConnectorSet() {
         return this.ConnectorSet;
     }
 
     /**
-     * Set 该版本最终绑定的连接器集合（全量覆盖语义）：缺省 = 本次不改动连接器绑定；空数组 = 解绑全部连接器；非空 = 物化为 manifest v2 mcp_servers 网关条目，manifest 中不在本集合内的连接器条目会被移除（解绑在服务端闭环，无需调用方改写 Manifest）
-     * @param ConnectorSet 该版本最终绑定的连接器集合（全量覆盖语义）：缺省 = 本次不改动连接器绑定；空数组 = 解绑全部连接器；非空 = 物化为 manifest v2 mcp_servers 网关条目，manifest 中不在本集合内的连接器条目会被移除（解绑在服务端闭环，无需调用方改写 Manifest）
+     * Set <p>该版本最终绑定的连接器集合（全量覆盖语义）：缺省 = 本次不改动连接器绑定；空数组 = 解绑全部连接器；非空 = 物化为 manifest v2 mcp_servers 网关条目，manifest 中不在本集合内的连接器条目会被移除（解绑在服务端闭环，无需调用方改写 Manifest）</p>
+     * @param ConnectorSet <p>该版本最终绑定的连接器集合（全量覆盖语义）：缺省 = 本次不改动连接器绑定；空数组 = 解绑全部连接器；非空 = 物化为 manifest v2 mcp_servers 网关条目，manifest 中不在本集合内的连接器条目会被移除（解绑在服务端闭环，无需调用方改写 Manifest）</p>
      */
     public void setConnectorSet(ConnectorRefInput [] ConnectorSet) {
         this.ConnectorSet = ConnectorSet;

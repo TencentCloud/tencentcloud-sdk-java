@@ -24,14 +24,14 @@ import java.util.HashMap;
 public class TableResponseInfo extends AbstractModel {
 
     /**
-    * 数据表基本信息。
+    * <p>数据表基本信息。</p>
     */
     @SerializedName("TableBaseInfo")
     @Expose
     private TableBaseInfo TableBaseInfo;
 
     /**
-    * 数据表列信息。
+    * <p>数据表列信息。</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("Columns")
@@ -39,7 +39,7 @@ public class TableResponseInfo extends AbstractModel {
     private Column [] Columns;
 
     /**
-    * 数据表分块信息。
+    * <p>数据表分块信息。</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("Partitions")
@@ -47,14 +47,14 @@ public class TableResponseInfo extends AbstractModel {
     private Partition [] Partitions;
 
     /**
-    * 数据存储路径。
+    * <p>数据存储路径。</p>
     */
     @SerializedName("Location")
     @Expose
     private String Location;
 
     /**
-    * 数据表属性信息。
+    * <p>数据表属性信息。</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("Properties")
@@ -62,81 +62,81 @@ public class TableResponseInfo extends AbstractModel {
     private Property [] Properties;
 
     /**
-    * 数据表更新时间, 单位: ms。
+    * <p>数据表更新时间, 单位: ms。</p>
     */
     @SerializedName("ModifiedTime")
     @Expose
     private String ModifiedTime;
 
     /**
-    * 数据表创建时间,单位: ms。
+    * <p>数据表创建时间,单位: ms。</p>
     */
     @SerializedName("CreateTime")
     @Expose
     private String CreateTime;
 
     /**
-    * 数据格式。
+    * <p>数据格式。</p>
     */
     @SerializedName("InputFormat")
     @Expose
     private String InputFormat;
 
     /**
-    * 数据表存储大小（单位：Byte）
+    * <p>数据表存储大小（单位：Byte）</p>
     */
     @SerializedName("StorageSize")
     @Expose
     private Long StorageSize;
 
     /**
-    * 数据表行数
+    * <p>数据表行数</p>
     */
     @SerializedName("RecordCount")
     @Expose
     private Long RecordCount;
 
     /**
-    * xxxx
+    * <p>xxxx</p>
     */
     @SerializedName("MapMaterializedViewName")
     @Expose
     private String MapMaterializedViewName;
 
     /**
-    * 访问热点
+    * <p>访问热点</p>
     */
     @SerializedName("HeatValue")
     @Expose
     private Long HeatValue;
 
     /**
-    * InputFormat的缩写
+    * <p>InputFormat的缩写</p>
     */
     @SerializedName("InputFormatShort")
     @Expose
     private String InputFormatShort;
 
     /**
-     * Get 数据表基本信息。 
-     * @return TableBaseInfo 数据表基本信息。
+     * Get <p>数据表基本信息。</p> 
+     * @return TableBaseInfo <p>数据表基本信息。</p>
      */
     public TableBaseInfo getTableBaseInfo() {
         return this.TableBaseInfo;
     }
 
     /**
-     * Set 数据表基本信息。
-     * @param TableBaseInfo 数据表基本信息。
+     * Set <p>数据表基本信息。</p>
+     * @param TableBaseInfo <p>数据表基本信息。</p>
      */
     public void setTableBaseInfo(TableBaseInfo TableBaseInfo) {
         this.TableBaseInfo = TableBaseInfo;
     }
 
     /**
-     * Get 数据表列信息。
+     * Get <p>数据表列信息。</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return Columns 数据表列信息。
+     * @return Columns <p>数据表列信息。</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public Column [] getColumns() {
@@ -144,9 +144,9 @@ public class TableResponseInfo extends AbstractModel {
     }
 
     /**
-     * Set 数据表列信息。
+     * Set <p>数据表列信息。</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param Columns 数据表列信息。
+     * @param Columns <p>数据表列信息。</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setColumns(Column [] Columns) {
@@ -154,9 +154,9 @@ public class TableResponseInfo extends AbstractModel {
     }
 
     /**
-     * Get 数据表分块信息。
+     * Get <p>数据表分块信息。</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return Partitions 数据表分块信息。
+     * @return Partitions <p>数据表分块信息。</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public Partition [] getPartitions() {
@@ -164,9 +164,9 @@ public class TableResponseInfo extends AbstractModel {
     }
 
     /**
-     * Set 数据表分块信息。
+     * Set <p>数据表分块信息。</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param Partitions 数据表分块信息。
+     * @param Partitions <p>数据表分块信息。</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setPartitions(Partition [] Partitions) {
@@ -174,25 +174,25 @@ public class TableResponseInfo extends AbstractModel {
     }
 
     /**
-     * Get 数据存储路径。 
-     * @return Location 数据存储路径。
+     * Get <p>数据存储路径。</p> 
+     * @return Location <p>数据存储路径。</p>
      */
     public String getLocation() {
         return this.Location;
     }
 
     /**
-     * Set 数据存储路径。
-     * @param Location 数据存储路径。
+     * Set <p>数据存储路径。</p>
+     * @param Location <p>数据存储路径。</p>
      */
     public void setLocation(String Location) {
         this.Location = Location;
     }
 
     /**
-     * Get 数据表属性信息。
+     * Get <p>数据表属性信息。</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return Properties 数据表属性信息。
+     * @return Properties <p>数据表属性信息。</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public Property [] getProperties() {
@@ -200,9 +200,9 @@ public class TableResponseInfo extends AbstractModel {
     }
 
     /**
-     * Set 数据表属性信息。
+     * Set <p>数据表属性信息。</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param Properties 数据表属性信息。
+     * @param Properties <p>数据表属性信息。</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setProperties(Property [] Properties) {
@@ -210,128 +210,128 @@ public class TableResponseInfo extends AbstractModel {
     }
 
     /**
-     * Get 数据表更新时间, 单位: ms。 
-     * @return ModifiedTime 数据表更新时间, 单位: ms。
+     * Get <p>数据表更新时间, 单位: ms。</p> 
+     * @return ModifiedTime <p>数据表更新时间, 单位: ms。</p>
      */
     public String getModifiedTime() {
         return this.ModifiedTime;
     }
 
     /**
-     * Set 数据表更新时间, 单位: ms。
-     * @param ModifiedTime 数据表更新时间, 单位: ms。
+     * Set <p>数据表更新时间, 单位: ms。</p>
+     * @param ModifiedTime <p>数据表更新时间, 单位: ms。</p>
      */
     public void setModifiedTime(String ModifiedTime) {
         this.ModifiedTime = ModifiedTime;
     }
 
     /**
-     * Get 数据表创建时间,单位: ms。 
-     * @return CreateTime 数据表创建时间,单位: ms。
+     * Get <p>数据表创建时间,单位: ms。</p> 
+     * @return CreateTime <p>数据表创建时间,单位: ms。</p>
      */
     public String getCreateTime() {
         return this.CreateTime;
     }
 
     /**
-     * Set 数据表创建时间,单位: ms。
-     * @param CreateTime 数据表创建时间,单位: ms。
+     * Set <p>数据表创建时间,单位: ms。</p>
+     * @param CreateTime <p>数据表创建时间,单位: ms。</p>
      */
     public void setCreateTime(String CreateTime) {
         this.CreateTime = CreateTime;
     }
 
     /**
-     * Get 数据格式。 
-     * @return InputFormat 数据格式。
+     * Get <p>数据格式。</p> 
+     * @return InputFormat <p>数据格式。</p>
      */
     public String getInputFormat() {
         return this.InputFormat;
     }
 
     /**
-     * Set 数据格式。
-     * @param InputFormat 数据格式。
+     * Set <p>数据格式。</p>
+     * @param InputFormat <p>数据格式。</p>
      */
     public void setInputFormat(String InputFormat) {
         this.InputFormat = InputFormat;
     }
 
     /**
-     * Get 数据表存储大小（单位：Byte） 
-     * @return StorageSize 数据表存储大小（单位：Byte）
+     * Get <p>数据表存储大小（单位：Byte）</p> 
+     * @return StorageSize <p>数据表存储大小（单位：Byte）</p>
      */
     public Long getStorageSize() {
         return this.StorageSize;
     }
 
     /**
-     * Set 数据表存储大小（单位：Byte）
-     * @param StorageSize 数据表存储大小（单位：Byte）
+     * Set <p>数据表存储大小（单位：Byte）</p>
+     * @param StorageSize <p>数据表存储大小（单位：Byte）</p>
      */
     public void setStorageSize(Long StorageSize) {
         this.StorageSize = StorageSize;
     }
 
     /**
-     * Get 数据表行数 
-     * @return RecordCount 数据表行数
+     * Get <p>数据表行数</p> 
+     * @return RecordCount <p>数据表行数</p>
      */
     public Long getRecordCount() {
         return this.RecordCount;
     }
 
     /**
-     * Set 数据表行数
-     * @param RecordCount 数据表行数
+     * Set <p>数据表行数</p>
+     * @param RecordCount <p>数据表行数</p>
      */
     public void setRecordCount(Long RecordCount) {
         this.RecordCount = RecordCount;
     }
 
     /**
-     * Get xxxx 
-     * @return MapMaterializedViewName xxxx
+     * Get <p>xxxx</p> 
+     * @return MapMaterializedViewName <p>xxxx</p>
      */
     public String getMapMaterializedViewName() {
         return this.MapMaterializedViewName;
     }
 
     /**
-     * Set xxxx
-     * @param MapMaterializedViewName xxxx
+     * Set <p>xxxx</p>
+     * @param MapMaterializedViewName <p>xxxx</p>
      */
     public void setMapMaterializedViewName(String MapMaterializedViewName) {
         this.MapMaterializedViewName = MapMaterializedViewName;
     }
 
     /**
-     * Get 访问热点 
-     * @return HeatValue 访问热点
+     * Get <p>访问热点</p> 
+     * @return HeatValue <p>访问热点</p>
      */
     public Long getHeatValue() {
         return this.HeatValue;
     }
 
     /**
-     * Set 访问热点
-     * @param HeatValue 访问热点
+     * Set <p>访问热点</p>
+     * @param HeatValue <p>访问热点</p>
      */
     public void setHeatValue(Long HeatValue) {
         this.HeatValue = HeatValue;
     }
 
     /**
-     * Get InputFormat的缩写 
-     * @return InputFormatShort InputFormat的缩写
+     * Get <p>InputFormat的缩写</p> 
+     * @return InputFormatShort <p>InputFormat的缩写</p>
      */
     public String getInputFormatShort() {
         return this.InputFormatShort;
     }
 
     /**
-     * Set InputFormat的缩写
-     * @param InputFormatShort InputFormat的缩写
+     * Set <p>InputFormat的缩写</p>
+     * @param InputFormatShort <p>InputFormat的缩写</p>
      */
     public void setInputFormatShort(String InputFormatShort) {
         this.InputFormatShort = InputFormatShort;

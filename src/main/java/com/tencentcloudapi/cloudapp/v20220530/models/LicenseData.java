@@ -45,6 +45,13 @@ public class LicenseData extends AbstractModel {
     private DisplayMetadata [] Metadata;
 
     /**
+    * <p>用量类型</p>
+    */
+    @SerializedName("DosageType")
+    @Expose
+    private String DosageType;
+
+    /**
      * Get <p>License 文本内容。支持密钥、证书等文本形式，二进制的密钥需要伙伴进行 base64 转码</p> 
      * @return Text <p>License 文本内容。支持密钥、证书等文本形式，二进制的密钥需要伙伴进行 base64 转码</p>
      */
@@ -92,6 +99,22 @@ public class LicenseData extends AbstractModel {
         this.Metadata = Metadata;
     }
 
+    /**
+     * Get <p>用量类型</p> 
+     * @return DosageType <p>用量类型</p>
+     */
+    public String getDosageType() {
+        return this.DosageType;
+    }
+
+    /**
+     * Set <p>用量类型</p>
+     * @param DosageType <p>用量类型</p>
+     */
+    public void setDosageType(String DosageType) {
+        this.DosageType = DosageType;
+    }
+
     public LicenseData() {
     }
 
@@ -112,6 +135,9 @@ public class LicenseData extends AbstractModel {
                 this.Metadata[i] = new DisplayMetadata(source.Metadata[i]);
             }
         }
+        if (source.DosageType != null) {
+            this.DosageType = new String(source.DosageType);
+        }
     }
 
 
@@ -122,6 +148,7 @@ public class LicenseData extends AbstractModel {
         this.setParamSimple(map, prefix + "Text", this.Text);
         this.setParamSimple(map, prefix + "DeploymentOutput", this.DeploymentOutput);
         this.setParamArrayObj(map, prefix + "Metadata.", this.Metadata);
+        this.setParamSimple(map, prefix + "DosageType", this.DosageType);
 
     }
 }

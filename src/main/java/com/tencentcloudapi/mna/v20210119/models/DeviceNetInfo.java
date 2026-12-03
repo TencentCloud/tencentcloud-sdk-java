@@ -24,392 +24,322 @@ import java.util.HashMap;
 public class DeviceNetInfo extends AbstractModel {
 
     /**
-    * 网络类型：
-0:数据
-1:Wi-Fi
-2:有线
+    * <p>网络类型：<br>0:数据<br>1:Wi-Fi<br>2:有线</p>
     */
     @SerializedName("Type")
     @Expose
     private Long Type;
 
     /**
-    * 启用/禁用
+    * <p>启用/禁用</p>
     */
     @SerializedName("DataEnable")
     @Expose
     private Boolean DataEnable;
 
     /**
-    * 上行限速
+    * <p>上行限速，单位bps</p>
     */
     @SerializedName("UploadLimit")
     @Expose
     private String UploadLimit;
 
     /**
-    * 下行限速
+    * <p>下行限速，单位bps</p>
     */
     @SerializedName("DownloadLimit")
     @Expose
     private String DownloadLimit;
 
     /**
-    * 接收实时速率
+    * <p>接收实时速率</p><p>单位：bps</p>
     */
     @SerializedName("DataRx")
     @Expose
     private Long DataRx;
 
     /**
-    * 发送实时速率
+    * <p>发送实时速率</p><p>单位：bps</p>
     */
     @SerializedName("DataTx")
     @Expose
     private Long DataTx;
 
     /**
-    * 运营商类型：
-1: 中国移动；
-2: 中国电信; 
-3: 中国联通
+    * <p>运营商类型：<br>1: 中国移动；<br>2: 中国电信;<br>3: 中国联通</p>
     */
     @SerializedName("Vendor")
     @Expose
     private Long Vendor;
 
     /**
-    * 连接状态：
-0:无连接
-1:连接中
-2:已连接
+    * <p>连接状态：<br>0:无连接<br>1:连接中<br>2:已连接</p>
     */
     @SerializedName("State")
     @Expose
     private Long State;
 
     /**
-    * 公网IP
+    * <p>公网IP</p>
     */
     @SerializedName("PublicIp")
     @Expose
     private String PublicIp;
 
     /**
-    * 信号强度/单位：dbm
+    * <p>信号强度/单位：dbm</p>
     */
     @SerializedName("SignalStrength")
     @Expose
     private Long SignalStrength;
 
     /**
-    * 数据网络类型：
--1 ：无效值   
-2：2G 
-3：3G 
-4：4G 
-5：5G
+    * <p>数据网络类型：<br>-1 ：无效值<br>2：2G<br>3：3G<br>4：4G<br>5：5G</p>
     */
     @SerializedName("Rat")
     @Expose
     private Long Rat;
 
     /**
-    * 网卡名
+    * <p>网卡名</p>
     */
     @SerializedName("NetInfoName")
     @Expose
     private String NetInfoName;
 
     /**
-    * 下行实时速率（浮点数类型代替上一版本DataRx的整型）
+    * <p>下行实时速率（浮点数类型代替上一版本DataRx的整型）</p><p>单位：bps</p>
     */
     @SerializedName("DownRate")
     @Expose
     private Float DownRate;
 
     /**
-    * 上行实时速率（浮点数类型代替上一版本TxRate的整型）
+    * <p>上行实时速率（浮点数类型代替上一版本TxRate的整型）</p><p>单位：bps</p>
     */
     @SerializedName("UpRate")
     @Expose
     private Float UpRate;
 
     /**
-     * Get 网络类型：
-0:数据
-1:Wi-Fi
-2:有线 
-     * @return Type 网络类型：
-0:数据
-1:Wi-Fi
-2:有线
+     * Get <p>网络类型：<br>0:数据<br>1:Wi-Fi<br>2:有线</p> 
+     * @return Type <p>网络类型：<br>0:数据<br>1:Wi-Fi<br>2:有线</p>
      */
     public Long getType() {
         return this.Type;
     }
 
     /**
-     * Set 网络类型：
-0:数据
-1:Wi-Fi
-2:有线
-     * @param Type 网络类型：
-0:数据
-1:Wi-Fi
-2:有线
+     * Set <p>网络类型：<br>0:数据<br>1:Wi-Fi<br>2:有线</p>
+     * @param Type <p>网络类型：<br>0:数据<br>1:Wi-Fi<br>2:有线</p>
      */
     public void setType(Long Type) {
         this.Type = Type;
     }
 
     /**
-     * Get 启用/禁用 
-     * @return DataEnable 启用/禁用
+     * Get <p>启用/禁用</p> 
+     * @return DataEnable <p>启用/禁用</p>
      */
     public Boolean getDataEnable() {
         return this.DataEnable;
     }
 
     /**
-     * Set 启用/禁用
-     * @param DataEnable 启用/禁用
+     * Set <p>启用/禁用</p>
+     * @param DataEnable <p>启用/禁用</p>
      */
     public void setDataEnable(Boolean DataEnable) {
         this.DataEnable = DataEnable;
     }
 
     /**
-     * Get 上行限速 
-     * @return UploadLimit 上行限速
+     * Get <p>上行限速，单位bps</p> 
+     * @return UploadLimit <p>上行限速，单位bps</p>
      */
     public String getUploadLimit() {
         return this.UploadLimit;
     }
 
     /**
-     * Set 上行限速
-     * @param UploadLimit 上行限速
+     * Set <p>上行限速，单位bps</p>
+     * @param UploadLimit <p>上行限速，单位bps</p>
      */
     public void setUploadLimit(String UploadLimit) {
         this.UploadLimit = UploadLimit;
     }
 
     /**
-     * Get 下行限速 
-     * @return DownloadLimit 下行限速
+     * Get <p>下行限速，单位bps</p> 
+     * @return DownloadLimit <p>下行限速，单位bps</p>
      */
     public String getDownloadLimit() {
         return this.DownloadLimit;
     }
 
     /**
-     * Set 下行限速
-     * @param DownloadLimit 下行限速
+     * Set <p>下行限速，单位bps</p>
+     * @param DownloadLimit <p>下行限速，单位bps</p>
      */
     public void setDownloadLimit(String DownloadLimit) {
         this.DownloadLimit = DownloadLimit;
     }
 
     /**
-     * Get 接收实时速率 
-     * @return DataRx 接收实时速率
+     * Get <p>接收实时速率</p><p>单位：bps</p> 
+     * @return DataRx <p>接收实时速率</p><p>单位：bps</p>
      */
     public Long getDataRx() {
         return this.DataRx;
     }
 
     /**
-     * Set 接收实时速率
-     * @param DataRx 接收实时速率
+     * Set <p>接收实时速率</p><p>单位：bps</p>
+     * @param DataRx <p>接收实时速率</p><p>单位：bps</p>
      */
     public void setDataRx(Long DataRx) {
         this.DataRx = DataRx;
     }
 
     /**
-     * Get 发送实时速率 
-     * @return DataTx 发送实时速率
+     * Get <p>发送实时速率</p><p>单位：bps</p> 
+     * @return DataTx <p>发送实时速率</p><p>单位：bps</p>
      */
     public Long getDataTx() {
         return this.DataTx;
     }
 
     /**
-     * Set 发送实时速率
-     * @param DataTx 发送实时速率
+     * Set <p>发送实时速率</p><p>单位：bps</p>
+     * @param DataTx <p>发送实时速率</p><p>单位：bps</p>
      */
     public void setDataTx(Long DataTx) {
         this.DataTx = DataTx;
     }
 
     /**
-     * Get 运营商类型：
-1: 中国移动；
-2: 中国电信; 
-3: 中国联通 
-     * @return Vendor 运营商类型：
-1: 中国移动；
-2: 中国电信; 
-3: 中国联通
+     * Get <p>运营商类型：<br>1: 中国移动；<br>2: 中国电信;<br>3: 中国联通</p> 
+     * @return Vendor <p>运营商类型：<br>1: 中国移动；<br>2: 中国电信;<br>3: 中国联通</p>
      */
     public Long getVendor() {
         return this.Vendor;
     }
 
     /**
-     * Set 运营商类型：
-1: 中国移动；
-2: 中国电信; 
-3: 中国联通
-     * @param Vendor 运营商类型：
-1: 中国移动；
-2: 中国电信; 
-3: 中国联通
+     * Set <p>运营商类型：<br>1: 中国移动；<br>2: 中国电信;<br>3: 中国联通</p>
+     * @param Vendor <p>运营商类型：<br>1: 中国移动；<br>2: 中国电信;<br>3: 中国联通</p>
      */
     public void setVendor(Long Vendor) {
         this.Vendor = Vendor;
     }
 
     /**
-     * Get 连接状态：
-0:无连接
-1:连接中
-2:已连接 
-     * @return State 连接状态：
-0:无连接
-1:连接中
-2:已连接
+     * Get <p>连接状态：<br>0:无连接<br>1:连接中<br>2:已连接</p> 
+     * @return State <p>连接状态：<br>0:无连接<br>1:连接中<br>2:已连接</p>
      */
     public Long getState() {
         return this.State;
     }
 
     /**
-     * Set 连接状态：
-0:无连接
-1:连接中
-2:已连接
-     * @param State 连接状态：
-0:无连接
-1:连接中
-2:已连接
+     * Set <p>连接状态：<br>0:无连接<br>1:连接中<br>2:已连接</p>
+     * @param State <p>连接状态：<br>0:无连接<br>1:连接中<br>2:已连接</p>
      */
     public void setState(Long State) {
         this.State = State;
     }
 
     /**
-     * Get 公网IP 
-     * @return PublicIp 公网IP
+     * Get <p>公网IP</p> 
+     * @return PublicIp <p>公网IP</p>
      */
     public String getPublicIp() {
         return this.PublicIp;
     }
 
     /**
-     * Set 公网IP
-     * @param PublicIp 公网IP
+     * Set <p>公网IP</p>
+     * @param PublicIp <p>公网IP</p>
      */
     public void setPublicIp(String PublicIp) {
         this.PublicIp = PublicIp;
     }
 
     /**
-     * Get 信号强度/单位：dbm 
-     * @return SignalStrength 信号强度/单位：dbm
+     * Get <p>信号强度/单位：dbm</p> 
+     * @return SignalStrength <p>信号强度/单位：dbm</p>
      */
     public Long getSignalStrength() {
         return this.SignalStrength;
     }
 
     /**
-     * Set 信号强度/单位：dbm
-     * @param SignalStrength 信号强度/单位：dbm
+     * Set <p>信号强度/单位：dbm</p>
+     * @param SignalStrength <p>信号强度/单位：dbm</p>
      */
     public void setSignalStrength(Long SignalStrength) {
         this.SignalStrength = SignalStrength;
     }
 
     /**
-     * Get 数据网络类型：
--1 ：无效值   
-2：2G 
-3：3G 
-4：4G 
-5：5G 
-     * @return Rat 数据网络类型：
--1 ：无效值   
-2：2G 
-3：3G 
-4：4G 
-5：5G
+     * Get <p>数据网络类型：<br>-1 ：无效值<br>2：2G<br>3：3G<br>4：4G<br>5：5G</p> 
+     * @return Rat <p>数据网络类型：<br>-1 ：无效值<br>2：2G<br>3：3G<br>4：4G<br>5：5G</p>
      */
     public Long getRat() {
         return this.Rat;
     }
 
     /**
-     * Set 数据网络类型：
--1 ：无效值   
-2：2G 
-3：3G 
-4：4G 
-5：5G
-     * @param Rat 数据网络类型：
--1 ：无效值   
-2：2G 
-3：3G 
-4：4G 
-5：5G
+     * Set <p>数据网络类型：<br>-1 ：无效值<br>2：2G<br>3：3G<br>4：4G<br>5：5G</p>
+     * @param Rat <p>数据网络类型：<br>-1 ：无效值<br>2：2G<br>3：3G<br>4：4G<br>5：5G</p>
      */
     public void setRat(Long Rat) {
         this.Rat = Rat;
     }
 
     /**
-     * Get 网卡名 
-     * @return NetInfoName 网卡名
+     * Get <p>网卡名</p> 
+     * @return NetInfoName <p>网卡名</p>
      */
     public String getNetInfoName() {
         return this.NetInfoName;
     }
 
     /**
-     * Set 网卡名
-     * @param NetInfoName 网卡名
+     * Set <p>网卡名</p>
+     * @param NetInfoName <p>网卡名</p>
      */
     public void setNetInfoName(String NetInfoName) {
         this.NetInfoName = NetInfoName;
     }
 
     /**
-     * Get 下行实时速率（浮点数类型代替上一版本DataRx的整型） 
-     * @return DownRate 下行实时速率（浮点数类型代替上一版本DataRx的整型）
+     * Get <p>下行实时速率（浮点数类型代替上一版本DataRx的整型）</p><p>单位：bps</p> 
+     * @return DownRate <p>下行实时速率（浮点数类型代替上一版本DataRx的整型）</p><p>单位：bps</p>
      */
     public Float getDownRate() {
         return this.DownRate;
     }
 
     /**
-     * Set 下行实时速率（浮点数类型代替上一版本DataRx的整型）
-     * @param DownRate 下行实时速率（浮点数类型代替上一版本DataRx的整型）
+     * Set <p>下行实时速率（浮点数类型代替上一版本DataRx的整型）</p><p>单位：bps</p>
+     * @param DownRate <p>下行实时速率（浮点数类型代替上一版本DataRx的整型）</p><p>单位：bps</p>
      */
     public void setDownRate(Float DownRate) {
         this.DownRate = DownRate;
     }
 
     /**
-     * Get 上行实时速率（浮点数类型代替上一版本TxRate的整型） 
-     * @return UpRate 上行实时速率（浮点数类型代替上一版本TxRate的整型）
+     * Get <p>上行实时速率（浮点数类型代替上一版本TxRate的整型）</p><p>单位：bps</p> 
+     * @return UpRate <p>上行实时速率（浮点数类型代替上一版本TxRate的整型）</p><p>单位：bps</p>
      */
     public Float getUpRate() {
         return this.UpRate;
     }
 
     /**
-     * Set 上行实时速率（浮点数类型代替上一版本TxRate的整型）
-     * @param UpRate 上行实时速率（浮点数类型代替上一版本TxRate的整型）
+     * Set <p>上行实时速率（浮点数类型代替上一版本TxRate的整型）</p><p>单位：bps</p>
+     * @param UpRate <p>上行实时速率（浮点数类型代替上一版本TxRate的整型）</p><p>单位：bps</p>
      */
     public void setUpRate(Float UpRate) {
         this.UpRate = UpRate;

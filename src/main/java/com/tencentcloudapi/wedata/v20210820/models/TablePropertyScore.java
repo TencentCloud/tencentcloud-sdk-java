@@ -24,184 +24,184 @@ import java.util.HashMap;
 public class TablePropertyScore extends AbstractModel {
 
     /**
-    * 表ID
+    * <p>表ID</p>
     */
     @SerializedName("TableId")
     @Expose
     private String TableId;
 
     /**
-    * 统计日期
+    * <p>统计日期</p>
     */
     @SerializedName("DayTime")
     @Expose
     private String DayTime;
 
     /**
-    * 表完整性评分
+    * <p>表完整性评分</p>
     */
     @SerializedName("Integrity")
     @Expose
     private Float Integrity;
 
     /**
-    * 表保障性评分
+    * <p>表保障性评分</p>
     */
     @SerializedName("Safety")
     @Expose
     private Float Safety;
 
     /**
-    * 表及时性评分
+    * <p>表及时性评分</p>
     */
     @SerializedName("Timeliness")
     @Expose
     private Float Timeliness;
 
     /**
-    * 表稳定性评分
+    * <p>表稳定性评分</p>
     */
     @SerializedName("Stability")
     @Expose
     private Float Stability;
 
     /**
-    * 表规范性评分
+    * <p>表规范性评分</p>
     */
     @SerializedName("Normative")
     @Expose
     private Float Normative;
 
     /**
-    * 资产评分平均分
+    * <p>资产评分平均分</p>
     */
     @SerializedName("Average")
     @Expose
     private Float Average;
 
     /**
-     * Get 表ID 
-     * @return TableId 表ID
+     * Get <p>表ID</p> 
+     * @return TableId <p>表ID</p>
      */
     public String getTableId() {
         return this.TableId;
     }
 
     /**
-     * Set 表ID
-     * @param TableId 表ID
+     * Set <p>表ID</p>
+     * @param TableId <p>表ID</p>
      */
     public void setTableId(String TableId) {
         this.TableId = TableId;
     }
 
     /**
-     * Get 统计日期 
-     * @return DayTime 统计日期
+     * Get <p>统计日期</p> 
+     * @return DayTime <p>统计日期</p>
      */
     public String getDayTime() {
         return this.DayTime;
     }
 
     /**
-     * Set 统计日期
-     * @param DayTime 统计日期
+     * Set <p>统计日期</p>
+     * @param DayTime <p>统计日期</p>
      */
     public void setDayTime(String DayTime) {
         this.DayTime = DayTime;
     }
 
     /**
-     * Get 表完整性评分 
-     * @return Integrity 表完整性评分
+     * Get <p>表完整性评分</p> 
+     * @return Integrity <p>表完整性评分</p>
      */
     public Float getIntegrity() {
         return this.Integrity;
     }
 
     /**
-     * Set 表完整性评分
-     * @param Integrity 表完整性评分
+     * Set <p>表完整性评分</p>
+     * @param Integrity <p>表完整性评分</p>
      */
     public void setIntegrity(Float Integrity) {
         this.Integrity = Integrity;
     }
 
     /**
-     * Get 表保障性评分 
-     * @return Safety 表保障性评分
+     * Get <p>表保障性评分</p> 
+     * @return Safety <p>表保障性评分</p>
      */
     public Float getSafety() {
         return this.Safety;
     }
 
     /**
-     * Set 表保障性评分
-     * @param Safety 表保障性评分
+     * Set <p>表保障性评分</p>
+     * @param Safety <p>表保障性评分</p>
      */
     public void setSafety(Float Safety) {
         this.Safety = Safety;
     }
 
     /**
-     * Get 表及时性评分 
-     * @return Timeliness 表及时性评分
+     * Get <p>表及时性评分</p> 
+     * @return Timeliness <p>表及时性评分</p>
      */
     public Float getTimeliness() {
         return this.Timeliness;
     }
 
     /**
-     * Set 表及时性评分
-     * @param Timeliness 表及时性评分
+     * Set <p>表及时性评分</p>
+     * @param Timeliness <p>表及时性评分</p>
      */
     public void setTimeliness(Float Timeliness) {
         this.Timeliness = Timeliness;
     }
 
     /**
-     * Get 表稳定性评分 
-     * @return Stability 表稳定性评分
+     * Get <p>表稳定性评分</p> 
+     * @return Stability <p>表稳定性评分</p>
      */
     public Float getStability() {
         return this.Stability;
     }
 
     /**
-     * Set 表稳定性评分
-     * @param Stability 表稳定性评分
+     * Set <p>表稳定性评分</p>
+     * @param Stability <p>表稳定性评分</p>
      */
     public void setStability(Float Stability) {
         this.Stability = Stability;
     }
 
     /**
-     * Get 表规范性评分 
-     * @return Normative 表规范性评分
+     * Get <p>表规范性评分</p> 
+     * @return Normative <p>表规范性评分</p>
      */
     public Float getNormative() {
         return this.Normative;
     }
 
     /**
-     * Set 表规范性评分
-     * @param Normative 表规范性评分
+     * Set <p>表规范性评分</p>
+     * @param Normative <p>表规范性评分</p>
      */
     public void setNormative(Float Normative) {
         this.Normative = Normative;
     }
 
     /**
-     * Get 资产评分平均分 
-     * @return Average 资产评分平均分
+     * Get <p>资产评分平均分</p> 
+     * @return Average <p>资产评分平均分</p>
      */
     public Float getAverage() {
         return this.Average;
     }
 
     /**
-     * Set 资产评分平均分
-     * @param Average 资产评分平均分
+     * Set <p>资产评分平均分</p>
+     * @param Average <p>资产评分平均分</p>
      */
     public void setAverage(Float Average) {
         this.Average = Average;

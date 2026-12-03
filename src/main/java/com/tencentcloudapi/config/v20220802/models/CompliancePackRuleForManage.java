@@ -93,6 +93,20 @@ public class CompliancePackRuleForManage extends AbstractModel {
     private String [] ResourceTypes;
 
     /**
+    * <p>描述英文字段</p>
+    */
+    @SerializedName("DescriptionEn")
+    @Expose
+    private String DescriptionEn;
+
+    /**
+    * <p>规则名称英文字段</p>
+    */
+    @SerializedName("RuleNameEn")
+    @Expose
+    private String RuleNameEn;
+
+    /**
      * Get <p>规则唯一身份标识</p>
 注意：此字段可能返回 null，表示取不到有效值。 
      * @return Identifier <p>规则唯一身份标识</p>
@@ -260,6 +274,38 @@ public class CompliancePackRuleForManage extends AbstractModel {
         this.ResourceTypes = ResourceTypes;
     }
 
+    /**
+     * Get <p>描述英文字段</p> 
+     * @return DescriptionEn <p>描述英文字段</p>
+     */
+    public String getDescriptionEn() {
+        return this.DescriptionEn;
+    }
+
+    /**
+     * Set <p>描述英文字段</p>
+     * @param DescriptionEn <p>描述英文字段</p>
+     */
+    public void setDescriptionEn(String DescriptionEn) {
+        this.DescriptionEn = DescriptionEn;
+    }
+
+    /**
+     * Get <p>规则名称英文字段</p> 
+     * @return RuleNameEn <p>规则名称英文字段</p>
+     */
+    public String getRuleNameEn() {
+        return this.RuleNameEn;
+    }
+
+    /**
+     * Set <p>规则名称英文字段</p>
+     * @param RuleNameEn <p>规则名称英文字段</p>
+     */
+    public void setRuleNameEn(String RuleNameEn) {
+        this.RuleNameEn = RuleNameEn;
+    }
+
     public CompliancePackRuleForManage() {
     }
 
@@ -304,6 +350,12 @@ public class CompliancePackRuleForManage extends AbstractModel {
                 this.ResourceTypes[i] = new String(source.ResourceTypes[i]);
             }
         }
+        if (source.DescriptionEn != null) {
+            this.DescriptionEn = new String(source.DescriptionEn);
+        }
+        if (source.RuleNameEn != null) {
+            this.RuleNameEn = new String(source.RuleNameEn);
+        }
     }
 
 
@@ -320,6 +372,8 @@ public class CompliancePackRuleForManage extends AbstractModel {
         this.setParamArrayObj(map, prefix + "CompliancePackRules.", this.CompliancePackRules);
         this.setParamArrayObj(map, prefix + "Control.", this.Control);
         this.setParamArraySimple(map, prefix + "ResourceTypes.", this.ResourceTypes);
+        this.setParamSimple(map, prefix + "DescriptionEn", this.DescriptionEn);
+        this.setParamSimple(map, prefix + "RuleNameEn", this.RuleNameEn);
 
     }
 }

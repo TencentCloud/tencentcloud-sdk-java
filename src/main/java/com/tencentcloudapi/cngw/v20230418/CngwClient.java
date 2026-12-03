@@ -61,6 +61,17 @@ public class CngwClient extends AbstractClient{
     }
 
     /**
+     *创建 模型API 缓存策略
+     * @param req ApplyCloudNativeAPIGatewayLLMCacheRequest
+     * @return ApplyCloudNativeAPIGatewayLLMCacheResponse
+     * @throws TencentCloudSDKException
+     */
+    public ApplyCloudNativeAPIGatewayLLMCacheResponse ApplyCloudNativeAPIGatewayLLMCache(ApplyCloudNativeAPIGatewayLLMCacheRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "ApplyCloudNativeAPIGatewayLLMCache", ApplyCloudNativeAPIGatewayLLMCacheResponse.class);
+    }
+
+    /**
      *添加密钥与资源的引用关系接口
 【消费者批量自动分配 API Key｜修改：内部并发/配额逻辑，字段不变】ResourceType=Consumer 时与批量预留共用实例写锁，单消费者绑定配额使用当前锁定读。仍按原 SecretKeyId、ResourceIds 绑定；消费者目标最多一个，单密钥不能同时绑定多个消费者，成功仍返回 Result=true。此入口不新增 OperationDenied.BatchKeyPending；该错误属于下述四个变更入口的保护逻辑。
      * @param req BindCloudNativeAPIGatewaySecretKeyRequest
@@ -70,6 +81,19 @@ public class CngwClient extends AbstractClient{
     public BindCloudNativeAPIGatewaySecretKeyResponse BindCloudNativeAPIGatewaySecretKey(BindCloudNativeAPIGatewaySecretKeyRequest req) throws TencentCloudSDKException{
         req.setSkipSign(false);
         return this.internalRequest(req, "BindCloudNativeAPIGatewaySecretKey", BindCloudNativeAPIGatewaySecretKeyResponse.class);
+    }
+
+    /**
+     *检查AI网关配额是否冲突
+
+支持 ConsumerGroup。只检查同网关、同资源、同配额类型和同周期的规则是否已存在，停用规则也占用组合；Result=true 表示冲突，不检查上下级分配预算。
+     * @param req CheckCloudNativeAPIGatewayAIQuotaConflictRequest
+     * @return CheckCloudNativeAPIGatewayAIQuotaConflictResponse
+     * @throws TencentCloudSDKException
+     */
+    public CheckCloudNativeAPIGatewayAIQuotaConflictResponse CheckCloudNativeAPIGatewayAIQuotaConflict(CheckCloudNativeAPIGatewayAIQuotaConflictRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "CheckCloudNativeAPIGatewayAIQuotaConflict", CheckCloudNativeAPIGatewayAIQuotaConflictResponse.class);
     }
 
     /**
@@ -118,6 +142,19 @@ public class CngwClient extends AbstractClient{
     public CreateAIGWCustomGuardrailPolicyResponse CreateAIGWCustomGuardrailPolicy(CreateAIGWCustomGuardrailPolicyRequest req) throws TencentCloudSDKException{
         req.setSkipSign(false);
         return this.internalRequest(req, "CreateAIGWCustomGuardrailPolicy", CreateAIGWCustomGuardrailPolicyResponse.class);
+    }
+
+    /**
+     *创建AI网关配额
+
+支持消费者和消费者组配额。组配额要求网关版本不低于 3.9.8、组处于 active 且不是系统未分组节点；允许超过上下级预算建议保存。
+     * @param req CreateCloudNativeAPIGatewayAIQuotaRequest
+     * @return CreateCloudNativeAPIGatewayAIQuotaResponse
+     * @throws TencentCloudSDKException
+     */
+    public CreateCloudNativeAPIGatewayAIQuotaResponse CreateCloudNativeAPIGatewayAIQuota(CreateCloudNativeAPIGatewayAIQuotaRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "CreateCloudNativeAPIGatewayAIQuota", CreateCloudNativeAPIGatewayAIQuotaResponse.class);
     }
 
     /**
@@ -245,6 +282,19 @@ public class CngwClient extends AbstractClient{
     }
 
     /**
+     *删除AI网关配额
+
+按规则 Id 删除 Consumer 或 ConsumerGroup 配额；组织失效后仍可删除其规则。成功无业务 Result 字段。
+     * @param req DeleteCloudNativeAPIGatewayAIQuotaRequest
+     * @return DeleteCloudNativeAPIGatewayAIQuotaResponse
+     * @throws TencentCloudSDKException
+     */
+    public DeleteCloudNativeAPIGatewayAIQuotaResponse DeleteCloudNativeAPIGatewayAIQuota(DeleteCloudNativeAPIGatewayAIQuotaRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DeleteCloudNativeAPIGatewayAIQuota", DeleteCloudNativeAPIGatewayAIQuotaResponse.class);
+    }
+
+    /**
      *删除云原生网关AI服务来源
      * @param req DeleteCloudNativeAPIGatewayAIServiceSourceRequest
      * @return DeleteCloudNativeAPIGatewayAIServiceSourceResponse
@@ -288,6 +338,17 @@ public class CngwClient extends AbstractClient{
     public DeleteCloudNativeAPIGatewayIPRestrictionResponse DeleteCloudNativeAPIGatewayIPRestriction(DeleteCloudNativeAPIGatewayIPRestrictionRequest req) throws TencentCloudSDKException{
         req.setSkipSign(false);
         return this.internalRequest(req, "DeleteCloudNativeAPIGatewayIPRestriction", DeleteCloudNativeAPIGatewayIPRestrictionResponse.class);
+    }
+
+    /**
+     *删除模型API 缓存策略
+     * @param req DeleteCloudNativeAPIGatewayLLMCacheRequest
+     * @return DeleteCloudNativeAPIGatewayLLMCacheResponse
+     * @throws TencentCloudSDKException
+     */
+    public DeleteCloudNativeAPIGatewayLLMCacheResponse DeleteCloudNativeAPIGatewayLLMCache(DeleteCloudNativeAPIGatewayLLMCacheRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DeleteCloudNativeAPIGatewayLLMCache", DeleteCloudNativeAPIGatewayLLMCacheResponse.class);
     }
 
     /**
@@ -369,6 +430,28 @@ public class CngwClient extends AbstractClient{
     }
 
     /**
+     *查询创建或修改消费者组配额时的配置参考。按同配额类型和同周期返回 AllocatedQuota 及可选 SuggestedQuotaLimit，不读取实际用量、不预占额度、不阻止保存。无有效配额祖先时省略 SuggestedQuotaLimit，表示无上级限额约束。要求网关不低于 3.9.8、目标组 active 且非系统未分组节点。
+     * @param req DescribeAIGWConsumerGroupAIQuotaAllocationRequest
+     * @return DescribeAIGWConsumerGroupAIQuotaAllocationResponse
+     * @throws TencentCloudSDKException
+     */
+    public DescribeAIGWConsumerGroupAIQuotaAllocationResponse DescribeAIGWConsumerGroupAIQuotaAllocation(DescribeAIGWConsumerGroupAIQuotaAllocationRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DescribeAIGWConsumerGroupAIQuotaAllocation", DescribeAIGWConsumerGroupAIQuotaAllocationResponse.class);
+    }
+
+    /**
+     *按当前组与祖先或下级组与直属成员的关系查询实际配额规则、用量和告警。返回启用及停用规则，不为无规则资源补零，不返回 DefaultPolicy。先筛选再分页，告警统计覆盖完整关系范围。自定义和同步组织均按全部父边及全部成员归属确定范围，不按 IsPrimary 筛选，重复资源去重。网关版本不低于 3.9.8，失效组可读取规则。
+     * @param req DescribeAIGWConsumerGroupAIQuotaListRequest
+     * @return DescribeAIGWConsumerGroupAIQuotaListResponse
+     * @throws TencentCloudSDKException
+     */
+    public DescribeAIGWConsumerGroupAIQuotaListResponse DescribeAIGWConsumerGroupAIQuotaList(DescribeAIGWConsumerGroupAIQuotaListRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DescribeAIGWConsumerGroupAIQuotaList", DescribeAIGWConsumerGroupAIQuotaListResponse.class);
+    }
+
+    /**
      *按一种业务资源类型分页查询绑定候选及 Route 占用情况。编辑策略时传 PolicyId 排除自身占用，选择时同时检查 Supported 和 Occupied。当前屏蔽的 Dify/Custom Agent、Legacy SSE MCP 不进入可绑定列表。创建策略时使用 ResourceId，不使用 RouteIds。
 
 本产品为 cngw，版本为 2023-04-18。公共参数及签名按云 API 规范配置；在 API Explorer 选择目标环境，示例正文仅为业务参数，中文诊断示例以公共参数 Language=zh-CN 为前提。响应业务字段统一位于 Response.Result，Response.RequestId 为云 API 请求 ID；HTTP 成功不代表 Result.Success=true。示例 ID、域名和鉴权值均为占位内容，须替换为实际值。
@@ -434,7 +517,7 @@ public class CngwClient extends AbstractClient{
     }
 
     /**
-     *查询指定模型 API 的 IP 黑白名单配置。
+     *查询指定模型 API 的 IP 黑白名单配置。已配置时返回启用状态、名单类型和地址列表。
      * @param req DescribeAIGWLLMModelAPIIPRestrictionRequest
      * @return DescribeAIGWLLMModelAPIIPRestrictionResponse
      * @throws TencentCloudSDKException
@@ -527,6 +610,39 @@ public class CngwClient extends AbstractClient{
     public DescribeCloudNativeAPIGatewayIPRestrictionResponse DescribeCloudNativeAPIGatewayIPRestriction(DescribeCloudNativeAPIGatewayIPRestrictionRequest req) throws TencentCloudSDKException{
         req.setSkipSign(false);
         return this.internalRequest(req, "DescribeCloudNativeAPIGatewayIPRestriction", DescribeCloudNativeAPIGatewayIPRestrictionResponse.class);
+    }
+
+    /**
+     *查询 模型API 缓存策略
+     * @param req DescribeCloudNativeAPIGatewayLLMCacheRequest
+     * @return DescribeCloudNativeAPIGatewayLLMCacheResponse
+     * @throws TencentCloudSDKException
+     */
+    public DescribeCloudNativeAPIGatewayLLMCacheResponse DescribeCloudNativeAPIGatewayLLMCache(DescribeCloudNativeAPIGatewayLLMCacheRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DescribeCloudNativeAPIGatewayLLMCache", DescribeCloudNativeAPIGatewayLLMCacheResponse.class);
+    }
+
+    /**
+     *分页查询模型API缓存策略列表
+     * @param req DescribeCloudNativeAPIGatewayLLMCacheListRequest
+     * @return DescribeCloudNativeAPIGatewayLLMCacheListResponse
+     * @throws TencentCloudSDKException
+     */
+    public DescribeCloudNativeAPIGatewayLLMCacheListResponse DescribeCloudNativeAPIGatewayLLMCacheList(DescribeCloudNativeAPIGatewayLLMCacheListRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DescribeCloudNativeAPIGatewayLLMCacheList", DescribeCloudNativeAPIGatewayLLMCacheListResponse.class);
+    }
+
+    /**
+     *查询模型API缓存策略配置汇总信息
+     * @param req DescribeCloudNativeAPIGatewayLLMCacheOverviewRequest
+     * @return DescribeCloudNativeAPIGatewayLLMCacheOverviewResponse
+     * @throws TencentCloudSDKException
+     */
+    public DescribeCloudNativeAPIGatewayLLMCacheOverviewResponse DescribeCloudNativeAPIGatewayLLMCacheOverview(DescribeCloudNativeAPIGatewayLLMCacheOverviewRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DescribeCloudNativeAPIGatewayLLMCacheOverview", DescribeCloudNativeAPIGatewayLLMCacheOverviewResponse.class);
     }
 
     /**
@@ -793,7 +909,7 @@ public class CngwClient extends AbstractClient{
     }
 
     /**
-     *创建或整体覆盖指定模型 API 的 IP 黑白名单配置。PUT 覆盖语义（每次以请求值为最终态）。
+     *为指定模型 API 启用、更新或关闭 IP 黑白名单。启用时须提供名单类型和 IP 地址列表。每次请求整体覆盖原配置。
      * @param req ModifyAIGWLLMModelAPIIPRestrictionRequest
      * @return ModifyAIGWLLMModelAPIIPRestrictionResponse
      * @throws TencentCloudSDKException
@@ -801,6 +917,19 @@ public class CngwClient extends AbstractClient{
     public ModifyAIGWLLMModelAPIIPRestrictionResponse ModifyAIGWLLMModelAPIIPRestriction(ModifyAIGWLLMModelAPIIPRestrictionRequest req) throws TencentCloudSDKException{
         req.setSkipSign(false);
         return this.internalRequest(req, "ModifyAIGWLLMModelAPIIPRestriction", ModifyAIGWLLMModelAPIIPRestrictionResponse.class);
+    }
+
+    /**
+     *修改AI网关配额
+
+根据规则 Id 修改，不能更换资源绑定。除 GatewayId、Id 外均可选；仅停用时可清理失效组规则。ConsumerGroup 只支持 Reject，修改规则不强校验上下级分配预算。
+     * @param req ModifyCloudNativeAPIGatewayAIQuotaRequest
+     * @return ModifyCloudNativeAPIGatewayAIQuotaResponse
+     * @throws TencentCloudSDKException
+     */
+    public ModifyCloudNativeAPIGatewayAIQuotaResponse ModifyCloudNativeAPIGatewayAIQuota(ModifyCloudNativeAPIGatewayAIQuotaRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "ModifyCloudNativeAPIGatewayAIQuota", ModifyCloudNativeAPIGatewayAIQuotaResponse.class);
     }
 
     /**

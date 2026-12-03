@@ -24,28 +24,28 @@ import java.util.HashMap;
 public class GetGroupDetailResponse extends AbstractModel {
 
     /**
-    * 分组基本信息
+    * <p>分组基本信息</p>
     */
     @SerializedName("GroupInfo")
     @Expose
     private GroupInfo GroupInfo;
 
     /**
-    * 分组中设备列表
+    * <p>分组中设备列表</p>
     */
     @SerializedName("DeviceInfos")
     @Expose
     private DeviceBaseInfo [] DeviceInfos;
 
     /**
-    * 设备总记录条数
+    * <p>设备总记录条数</p>
     */
     @SerializedName("Length")
     @Expose
     private Long Length;
 
     /**
-    * 总页数
+    * <p>总页数</p>
     */
     @SerializedName("TotalPage")
     @Expose
@@ -59,64 +59,64 @@ public class GetGroupDetailResponse extends AbstractModel {
     private String RequestId;
 
     /**
-     * Get 分组基本信息 
-     * @return GroupInfo 分组基本信息
+     * Get <p>分组基本信息</p> 
+     * @return GroupInfo <p>分组基本信息</p>
      */
     public GroupInfo getGroupInfo() {
         return this.GroupInfo;
     }
 
     /**
-     * Set 分组基本信息
-     * @param GroupInfo 分组基本信息
+     * Set <p>分组基本信息</p>
+     * @param GroupInfo <p>分组基本信息</p>
      */
     public void setGroupInfo(GroupInfo GroupInfo) {
         this.GroupInfo = GroupInfo;
     }
 
     /**
-     * Get 分组中设备列表 
-     * @return DeviceInfos 分组中设备列表
+     * Get <p>分组中设备列表</p> 
+     * @return DeviceInfos <p>分组中设备列表</p>
      */
     public DeviceBaseInfo [] getDeviceInfos() {
         return this.DeviceInfos;
     }
 
     /**
-     * Set 分组中设备列表
-     * @param DeviceInfos 分组中设备列表
+     * Set <p>分组中设备列表</p>
+     * @param DeviceInfos <p>分组中设备列表</p>
      */
     public void setDeviceInfos(DeviceBaseInfo [] DeviceInfos) {
         this.DeviceInfos = DeviceInfos;
     }
 
     /**
-     * Get 设备总记录条数 
-     * @return Length 设备总记录条数
+     * Get <p>设备总记录条数</p> 
+     * @return Length <p>设备总记录条数</p>
      */
     public Long getLength() {
         return this.Length;
     }
 
     /**
-     * Set 设备总记录条数
-     * @param Length 设备总记录条数
+     * Set <p>设备总记录条数</p>
+     * @param Length <p>设备总记录条数</p>
      */
     public void setLength(Long Length) {
         this.Length = Length;
     }
 
     /**
-     * Get 总页数 
-     * @return TotalPage 总页数
+     * Get <p>总页数</p> 
+     * @return TotalPage <p>总页数</p>
      */
     public Long getTotalPage() {
         return this.TotalPage;
     }
 
     /**
-     * Set 总页数
-     * @param TotalPage 总页数
+     * Set <p>总页数</p>
+     * @param TotalPage <p>总页数</p>
      */
     public void setTotalPage(Long TotalPage) {
         this.TotalPage = TotalPage;

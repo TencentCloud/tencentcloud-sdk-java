@@ -24,31 +24,28 @@ import java.util.HashMap;
 public class GetHardwareInfoResponse extends AbstractModel {
 
     /**
-    * license授权有效期 
-0：月度授权 
-1：永久授权 
--1：未知
+    * <p>license授权有效期<br>0：月度授权<br>1：永久授权<br>-1：未知</p>
     */
     @SerializedName("LicensePayMode")
     @Expose
     private Long LicensePayMode;
 
     /**
-    * 付费方 0：客户付费 1：厂商付费
+    * <p>付费方 0：客户付费 1：厂商付费</p>
     */
     @SerializedName("Payer")
     @Expose
     private Long Payer;
 
     /**
-    * 硬件序列号
+    * <p>硬件序列号</p>
     */
     @SerializedName("SN")
     @Expose
     private String SN;
 
     /**
-    * 厂商名称
+    * <p>厂商名称</p>
     */
     @SerializedName("Vendor")
     @Expose
@@ -62,76 +59,64 @@ public class GetHardwareInfoResponse extends AbstractModel {
     private String RequestId;
 
     /**
-     * Get license授权有效期 
-0：月度授权 
-1：永久授权 
--1：未知 
-     * @return LicensePayMode license授权有效期 
-0：月度授权 
-1：永久授权 
--1：未知
+     * Get <p>license授权有效期<br>0：月度授权<br>1：永久授权<br>-1：未知</p> 
+     * @return LicensePayMode <p>license授权有效期<br>0：月度授权<br>1：永久授权<br>-1：未知</p>
      */
     public Long getLicensePayMode() {
         return this.LicensePayMode;
     }
 
     /**
-     * Set license授权有效期 
-0：月度授权 
-1：永久授权 
--1：未知
-     * @param LicensePayMode license授权有效期 
-0：月度授权 
-1：永久授权 
--1：未知
+     * Set <p>license授权有效期<br>0：月度授权<br>1：永久授权<br>-1：未知</p>
+     * @param LicensePayMode <p>license授权有效期<br>0：月度授权<br>1：永久授权<br>-1：未知</p>
      */
     public void setLicensePayMode(Long LicensePayMode) {
         this.LicensePayMode = LicensePayMode;
     }
 
     /**
-     * Get 付费方 0：客户付费 1：厂商付费 
-     * @return Payer 付费方 0：客户付费 1：厂商付费
+     * Get <p>付费方 0：客户付费 1：厂商付费</p> 
+     * @return Payer <p>付费方 0：客户付费 1：厂商付费</p>
      */
     public Long getPayer() {
         return this.Payer;
     }
 
     /**
-     * Set 付费方 0：客户付费 1：厂商付费
-     * @param Payer 付费方 0：客户付费 1：厂商付费
+     * Set <p>付费方 0：客户付费 1：厂商付费</p>
+     * @param Payer <p>付费方 0：客户付费 1：厂商付费</p>
      */
     public void setPayer(Long Payer) {
         this.Payer = Payer;
     }
 
     /**
-     * Get 硬件序列号 
-     * @return SN 硬件序列号
+     * Get <p>硬件序列号</p> 
+     * @return SN <p>硬件序列号</p>
      */
     public String getSN() {
         return this.SN;
     }
 
     /**
-     * Set 硬件序列号
-     * @param SN 硬件序列号
+     * Set <p>硬件序列号</p>
+     * @param SN <p>硬件序列号</p>
      */
     public void setSN(String SN) {
         this.SN = SN;
     }
 
     /**
-     * Get 厂商名称 
-     * @return Vendor 厂商名称
+     * Get <p>厂商名称</p> 
+     * @return Vendor <p>厂商名称</p>
      */
     public String getVendor() {
         return this.Vendor;
     }
 
     /**
-     * Set 厂商名称
-     * @param Vendor 厂商名称
+     * Set <p>厂商名称</p>
+     * @param Vendor <p>厂商名称</p>
      */
     public void setVendor(String Vendor) {
         this.Vendor = Vendor;

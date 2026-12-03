@@ -24,23 +24,23 @@ import java.util.HashMap;
 public class ResourceConf extends AbstractModel {
 
     /**
-    * 当为TCLake优化资源时，优化任务的并行度
+    * <p>当为TCLake优化资源时，优化任务的并行度</p>
     */
     @SerializedName("Parallelism")
     @Expose
     private Long Parallelism;
 
     /**
-     * Get 当为TCLake优化资源时，优化任务的并行度 
-     * @return Parallelism 当为TCLake优化资源时，优化任务的并行度
+     * Get <p>当为TCLake优化资源时，优化任务的并行度</p> 
+     * @return Parallelism <p>当为TCLake优化资源时，优化任务的并行度</p>
      */
     public Long getParallelism() {
         return this.Parallelism;
     }
 
     /**
-     * Set 当为TCLake优化资源时，优化任务的并行度
-     * @param Parallelism 当为TCLake优化资源时，优化任务的并行度
+     * Set <p>当为TCLake优化资源时，优化任务的并行度</p>
+     * @param Parallelism <p>当为TCLake优化资源时，优化任务的并行度</p>
      */
     public void setParallelism(Long Parallelism) {
         this.Parallelism = Parallelism;

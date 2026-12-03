@@ -66,6 +66,13 @@ public class UpgradeInstanceRequest extends AbstractModel {
     private String StorageType;
 
     /**
+    * <p>切换时间：0 立即执行（默认）；1 维护时间内执行闪断动作</p><p>取值范围：[0, 1]</p><p>单位：无</p>
+    */
+    @SerializedName("WaitSwitch")
+    @Expose
+    private Long WaitSwitch;
+
+    /**
      * Get <p>实例ID</p> 
      * @return InstanceId <p>实例ID</p>
      */
@@ -161,6 +168,22 @@ public class UpgradeInstanceRequest extends AbstractModel {
         this.StorageType = StorageType;
     }
 
+    /**
+     * Get <p>切换时间：0 立即执行（默认）；1 维护时间内执行闪断动作</p><p>取值范围：[0, 1]</p><p>单位：无</p> 
+     * @return WaitSwitch <p>切换时间：0 立即执行（默认）；1 维护时间内执行闪断动作</p><p>取值范围：[0, 1]</p><p>单位：无</p>
+     */
+    public Long getWaitSwitch() {
+        return this.WaitSwitch;
+    }
+
+    /**
+     * Set <p>切换时间：0 立即执行（默认）；1 维护时间内执行闪断动作</p><p>取值范围：[0, 1]</p><p>单位：无</p>
+     * @param WaitSwitch <p>切换时间：0 立即执行（默认）；1 维护时间内执行闪断动作</p><p>取值范围：[0, 1]</p><p>单位：无</p>
+     */
+    public void setWaitSwitch(Long WaitSwitch) {
+        this.WaitSwitch = WaitSwitch;
+    }
+
     public UpgradeInstanceRequest() {
     }
 
@@ -187,6 +210,9 @@ public class UpgradeInstanceRequest extends AbstractModel {
         if (source.StorageType != null) {
             this.StorageType = new String(source.StorageType);
         }
+        if (source.WaitSwitch != null) {
+            this.WaitSwitch = new Long(source.WaitSwitch);
+        }
     }
 
 
@@ -200,6 +226,7 @@ public class UpgradeInstanceRequest extends AbstractModel {
         this.setParamSimple(map, prefix + "StorageNodeCpu", this.StorageNodeCpu);
         this.setParamSimple(map, prefix + "StorageNodeMem", this.StorageNodeMem);
         this.setParamSimple(map, prefix + "StorageType", this.StorageType);
+        this.setParamSimple(map, prefix + "WaitSwitch", this.WaitSwitch);
 
     }
 }

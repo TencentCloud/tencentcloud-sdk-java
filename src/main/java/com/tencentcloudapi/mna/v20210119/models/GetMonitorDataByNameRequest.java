@@ -24,92 +24,92 @@ import java.util.HashMap;
 public class GetMonitorDataByNameRequest extends AbstractModel {
 
     /**
-    * 设备名称
+    * <p>设备名称</p>
     */
     @SerializedName("DeviceName")
     @Expose
     private String DeviceName;
 
     /**
-    * 开始时间
+    * <p>开始时间</p>
     */
     @SerializedName("BeginTime")
     @Expose
     private Long BeginTime;
 
     /**
-    * 结束时间
+    * <p>结束时间</p>
     */
     @SerializedName("EndTime")
     @Expose
     private Long EndTime;
 
     /**
-    * 网关类型。0：公有云网关；1：自有网关。不传默认为0。
+    * <p>网关类型。0：公有云网关；1：自有网关。不传默认为0。</p>
     */
     @SerializedName("GatewayType")
     @Expose
     private Long GatewayType;
 
     /**
-     * Get 设备名称 
-     * @return DeviceName 设备名称
+     * Get <p>设备名称</p> 
+     * @return DeviceName <p>设备名称</p>
      */
     public String getDeviceName() {
         return this.DeviceName;
     }
 
     /**
-     * Set 设备名称
-     * @param DeviceName 设备名称
+     * Set <p>设备名称</p>
+     * @param DeviceName <p>设备名称</p>
      */
     public void setDeviceName(String DeviceName) {
         this.DeviceName = DeviceName;
     }
 
     /**
-     * Get 开始时间 
-     * @return BeginTime 开始时间
+     * Get <p>开始时间</p> 
+     * @return BeginTime <p>开始时间</p>
      */
     public Long getBeginTime() {
         return this.BeginTime;
     }
 
     /**
-     * Set 开始时间
-     * @param BeginTime 开始时间
+     * Set <p>开始时间</p>
+     * @param BeginTime <p>开始时间</p>
      */
     public void setBeginTime(Long BeginTime) {
         this.BeginTime = BeginTime;
     }
 
     /**
-     * Get 结束时间 
-     * @return EndTime 结束时间
+     * Get <p>结束时间</p> 
+     * @return EndTime <p>结束时间</p>
      */
     public Long getEndTime() {
         return this.EndTime;
     }
 
     /**
-     * Set 结束时间
-     * @param EndTime 结束时间
+     * Set <p>结束时间</p>
+     * @param EndTime <p>结束时间</p>
      */
     public void setEndTime(Long EndTime) {
         this.EndTime = EndTime;
     }
 
     /**
-     * Get 网关类型。0：公有云网关；1：自有网关。不传默认为0。 
-     * @return GatewayType 网关类型。0：公有云网关；1：自有网关。不传默认为0。
+     * Get <p>网关类型。0：公有云网关；1：自有网关。不传默认为0。</p> 
+     * @return GatewayType <p>网关类型。0：公有云网关；1：自有网关。不传默认为0。</p>
      */
     public Long getGatewayType() {
         return this.GatewayType;
     }
 
     /**
-     * Set 网关类型。0：公有云网关；1：自有网关。不传默认为0。
-     * @param GatewayType 网关类型。0：公有云网关；1：自有网关。不传默认为0。
+     * Set <p>网关类型。0：公有云网关；1：自有网关。不传默认为0。</p>
+     * @param GatewayType <p>网关类型。0：公有云网关；1：自有网关。不传默认为0。</p>
      */
     public void setGatewayType(Long GatewayType) {
         this.GatewayType = GatewayType;

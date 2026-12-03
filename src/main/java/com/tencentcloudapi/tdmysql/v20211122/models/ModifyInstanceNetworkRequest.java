@@ -24,115 +24,115 @@ import java.util.HashMap;
 public class ModifyInstanceNetworkRequest extends AbstractModel {
 
     /**
-    * 实例ID
+    * <p>实例ID</p>
     */
     @SerializedName("InstanceId")
     @Expose
     private String InstanceId;
 
     /**
-    * 希望转到的VPC网络的VpcId
+    * <p>希望转到的VPC网络的VpcId</p>
     */
     @SerializedName("VpcId")
     @Expose
     private String VpcId;
 
     /**
-    * 希望转到的VPC网络的子网ID
+    * <p>希望转到的VPC网络的子网ID</p>
     */
     @SerializedName("SubnetId")
     @Expose
     private String SubnetId;
 
     /**
-    * VIP保留时长，单位小时，取值范围（0~168），0表示立即释放，有一分钟释放延迟。不传此参数，默认24小时释放VIP。
+    * <p>VIP保留时长，单位小时，取值范围（0~168），0表示立即释放，有一分钟释放延迟。不传此参数，默认24小时释放VIP。</p>
     */
     @SerializedName("VipReleaseDelay")
     @Expose
     private Long VipReleaseDelay;
 
     /**
-    * 指定vip变更，不填表示随机vip
+    * <p>指定vip变更，不填表示随机vip</p>
     */
     @SerializedName("Vip")
     @Expose
     private String Vip;
 
     /**
-     * Get 实例ID 
-     * @return InstanceId 实例ID
+     * Get <p>实例ID</p> 
+     * @return InstanceId <p>实例ID</p>
      */
     public String getInstanceId() {
         return this.InstanceId;
     }
 
     /**
-     * Set 实例ID
-     * @param InstanceId 实例ID
+     * Set <p>实例ID</p>
+     * @param InstanceId <p>实例ID</p>
      */
     public void setInstanceId(String InstanceId) {
         this.InstanceId = InstanceId;
     }
 
     /**
-     * Get 希望转到的VPC网络的VpcId 
-     * @return VpcId 希望转到的VPC网络的VpcId
+     * Get <p>希望转到的VPC网络的VpcId</p> 
+     * @return VpcId <p>希望转到的VPC网络的VpcId</p>
      */
     public String getVpcId() {
         return this.VpcId;
     }
 
     /**
-     * Set 希望转到的VPC网络的VpcId
-     * @param VpcId 希望转到的VPC网络的VpcId
+     * Set <p>希望转到的VPC网络的VpcId</p>
+     * @param VpcId <p>希望转到的VPC网络的VpcId</p>
      */
     public void setVpcId(String VpcId) {
         this.VpcId = VpcId;
     }
 
     /**
-     * Get 希望转到的VPC网络的子网ID 
-     * @return SubnetId 希望转到的VPC网络的子网ID
+     * Get <p>希望转到的VPC网络的子网ID</p> 
+     * @return SubnetId <p>希望转到的VPC网络的子网ID</p>
      */
     public String getSubnetId() {
         return this.SubnetId;
     }
 
     /**
-     * Set 希望转到的VPC网络的子网ID
-     * @param SubnetId 希望转到的VPC网络的子网ID
+     * Set <p>希望转到的VPC网络的子网ID</p>
+     * @param SubnetId <p>希望转到的VPC网络的子网ID</p>
      */
     public void setSubnetId(String SubnetId) {
         this.SubnetId = SubnetId;
     }
 
     /**
-     * Get VIP保留时长，单位小时，取值范围（0~168），0表示立即释放，有一分钟释放延迟。不传此参数，默认24小时释放VIP。 
-     * @return VipReleaseDelay VIP保留时长，单位小时，取值范围（0~168），0表示立即释放，有一分钟释放延迟。不传此参数，默认24小时释放VIP。
+     * Get <p>VIP保留时长，单位小时，取值范围（0~168），0表示立即释放，有一分钟释放延迟。不传此参数，默认24小时释放VIP。</p> 
+     * @return VipReleaseDelay <p>VIP保留时长，单位小时，取值范围（0~168），0表示立即释放，有一分钟释放延迟。不传此参数，默认24小时释放VIP。</p>
      */
     public Long getVipReleaseDelay() {
         return this.VipReleaseDelay;
     }
 
     /**
-     * Set VIP保留时长，单位小时，取值范围（0~168），0表示立即释放，有一分钟释放延迟。不传此参数，默认24小时释放VIP。
-     * @param VipReleaseDelay VIP保留时长，单位小时，取值范围（0~168），0表示立即释放，有一分钟释放延迟。不传此参数，默认24小时释放VIP。
+     * Set <p>VIP保留时长，单位小时，取值范围（0~168），0表示立即释放，有一分钟释放延迟。不传此参数，默认24小时释放VIP。</p>
+     * @param VipReleaseDelay <p>VIP保留时长，单位小时，取值范围（0~168），0表示立即释放，有一分钟释放延迟。不传此参数，默认24小时释放VIP。</p>
      */
     public void setVipReleaseDelay(Long VipReleaseDelay) {
         this.VipReleaseDelay = VipReleaseDelay;
     }
 
     /**
-     * Get 指定vip变更，不填表示随机vip 
-     * @return Vip 指定vip变更，不填表示随机vip
+     * Get <p>指定vip变更，不填表示随机vip</p> 
+     * @return Vip <p>指定vip变更，不填表示随机vip</p>
      */
     public String getVip() {
         return this.Vip;
     }
 
     /**
-     * Set 指定vip变更，不填表示随机vip
-     * @param Vip 指定vip变更，不填表示随机vip
+     * Set <p>指定vip变更，不填表示随机vip</p>
+     * @param Vip <p>指定vip变更，不填表示随机vip</p>
      */
     public void setVip(String Vip) {
         this.Vip = Vip;

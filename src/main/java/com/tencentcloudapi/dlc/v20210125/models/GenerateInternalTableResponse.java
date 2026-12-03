@@ -24,14 +24,14 @@ import java.util.HashMap;
 public class GenerateInternalTableResponse extends AbstractModel {
 
     /**
-    * 返回sql
+    * <p>返回sql</p>
     */
     @SerializedName("Execution")
     @Expose
     private Execution Execution;
 
     /**
-    * 是否tciceberg
+    * <p>是否tciceberg</p>
     */
     @SerializedName("IsTIcebergSql")
     @Expose
@@ -45,32 +45,32 @@ public class GenerateInternalTableResponse extends AbstractModel {
     private String RequestId;
 
     /**
-     * Get 返回sql 
-     * @return Execution 返回sql
+     * Get <p>返回sql</p> 
+     * @return Execution <p>返回sql</p>
      */
     public Execution getExecution() {
         return this.Execution;
     }
 
     /**
-     * Set 返回sql
-     * @param Execution 返回sql
+     * Set <p>返回sql</p>
+     * @param Execution <p>返回sql</p>
      */
     public void setExecution(Execution Execution) {
         this.Execution = Execution;
     }
 
     /**
-     * Get 是否tciceberg 
-     * @return IsTIcebergSql 是否tciceberg
+     * Get <p>是否tciceberg</p> 
+     * @return IsTIcebergSql <p>是否tciceberg</p>
      */
     public Boolean getIsTIcebergSql() {
         return this.IsTIcebergSql;
     }
 
     /**
-     * Set 是否tciceberg
-     * @param IsTIcebergSql 是否tciceberg
+     * Set <p>是否tciceberg</p>
+     * @param IsTIcebergSql <p>是否tciceberg</p>
      */
     public void setIsTIcebergSql(Boolean IsTIcebergSql) {
         this.IsTIcebergSql = IsTIcebergSql;

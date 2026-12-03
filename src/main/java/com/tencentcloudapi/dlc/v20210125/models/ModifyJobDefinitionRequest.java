@@ -122,6 +122,20 @@ public class ModifyJobDefinitionRequest extends AbstractModel {
     private String WarehouseId;
 
     /**
+    * <p>任务渠道标签：创建后不可变，仅幂等回显（传不同值报错）。</p>
+    */
+    @SerializedName("JobSource")
+    @Expose
+    private String JobSource;
+
+    /**
+    * <p>任务子渠道标签：调用方传入则用，否则为空。</p>
+    */
+    @SerializedName("SourceExtra")
+    @Expose
+    private String SourceExtra;
+
+    /**
      * Get <p>作业定义 ID。必填。</p> 
      * @return JobDefinitionId <p>作业定义 ID。必填。</p>
      */
@@ -345,6 +359,38 @@ public class ModifyJobDefinitionRequest extends AbstractModel {
         this.WarehouseId = WarehouseId;
     }
 
+    /**
+     * Get <p>任务渠道标签：创建后不可变，仅幂等回显（传不同值报错）。</p> 
+     * @return JobSource <p>任务渠道标签：创建后不可变，仅幂等回显（传不同值报错）。</p>
+     */
+    public String getJobSource() {
+        return this.JobSource;
+    }
+
+    /**
+     * Set <p>任务渠道标签：创建后不可变，仅幂等回显（传不同值报错）。</p>
+     * @param JobSource <p>任务渠道标签：创建后不可变，仅幂等回显（传不同值报错）。</p>
+     */
+    public void setJobSource(String JobSource) {
+        this.JobSource = JobSource;
+    }
+
+    /**
+     * Get <p>任务子渠道标签：调用方传入则用，否则为空。</p> 
+     * @return SourceExtra <p>任务子渠道标签：调用方传入则用，否则为空。</p>
+     */
+    public String getSourceExtra() {
+        return this.SourceExtra;
+    }
+
+    /**
+     * Set <p>任务子渠道标签：调用方传入则用，否则为空。</p>
+     * @param SourceExtra <p>任务子渠道标签：调用方传入则用，否则为空。</p>
+     */
+    public void setSourceExtra(String SourceExtra) {
+        this.SourceExtra = SourceExtra;
+    }
+
     public ModifyJobDefinitionRequest() {
     }
 
@@ -398,6 +444,12 @@ public class ModifyJobDefinitionRequest extends AbstractModel {
         if (source.WarehouseId != null) {
             this.WarehouseId = new String(source.WarehouseId);
         }
+        if (source.JobSource != null) {
+            this.JobSource = new String(source.JobSource);
+        }
+        if (source.SourceExtra != null) {
+            this.SourceExtra = new String(source.SourceExtra);
+        }
     }
 
 
@@ -419,6 +471,8 @@ public class ModifyJobDefinitionRequest extends AbstractModel {
         this.setParamArrayObj(map, prefix + "EnvVars.", this.EnvVars);
         this.setParamSimple(map, prefix + "RunMode", this.RunMode);
         this.setParamSimple(map, prefix + "WarehouseId", this.WarehouseId);
+        this.setParamSimple(map, prefix + "JobSource", this.JobSource);
+        this.setParamSimple(map, prefix + "SourceExtra", this.SourceExtra);
 
     }
 }

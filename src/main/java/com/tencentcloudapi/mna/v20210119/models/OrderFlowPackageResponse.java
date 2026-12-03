@@ -24,7 +24,7 @@ import java.util.HashMap;
 public class OrderFlowPackageResponse extends AbstractModel {
 
     /**
-    * 流量包的唯一资源ID
+    * <p>流量包的唯一资源ID</p>
     */
     @SerializedName("ResourceId")
     @Expose
@@ -38,16 +38,16 @@ public class OrderFlowPackageResponse extends AbstractModel {
     private String RequestId;
 
     /**
-     * Get 流量包的唯一资源ID 
-     * @return ResourceId 流量包的唯一资源ID
+     * Get <p>流量包的唯一资源ID</p> 
+     * @return ResourceId <p>流量包的唯一资源ID</p>
      */
     public String getResourceId() {
         return this.ResourceId;
     }
 
     /**
-     * Set 流量包的唯一资源ID
-     * @param ResourceId 流量包的唯一资源ID
+     * Set <p>流量包的唯一资源ID</p>
+     * @param ResourceId <p>流量包的唯一资源ID</p>
      */
     public void setResourceId(String ResourceId) {
         this.ResourceId = ResourceId;

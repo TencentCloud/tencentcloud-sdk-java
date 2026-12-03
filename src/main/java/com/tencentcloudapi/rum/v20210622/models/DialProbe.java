@@ -116,6 +116,13 @@ public class DialProbe extends AbstractModel {
     private String Operator;
 
     /**
+    * <p>目标探测状态。例如，ok 表示探测成功。</p>
+    */
+    @SerializedName("Status")
+    @Expose
+    private String Status;
+
+    /**
      * Get <p>探测目标 IP</p> 
      * @return TargetIp <p>探测目标 IP</p>
      */
@@ -327,6 +334,22 @@ public class DialProbe extends AbstractModel {
         this.Operator = Operator;
     }
 
+    /**
+     * Get <p>目标探测状态。例如，ok 表示探测成功。</p> 
+     * @return Status <p>目标探测状态。例如，ok 表示探测成功。</p>
+     */
+    public String getStatus() {
+        return this.Status;
+    }
+
+    /**
+     * Set <p>目标探测状态。例如，ok 表示探测成功。</p>
+     * @param Status <p>目标探测状态。例如，ok 表示探测成功。</p>
+     */
+    public void setStatus(String Status) {
+        this.Status = Status;
+    }
+
     public DialProbe() {
     }
 
@@ -374,6 +397,9 @@ public class DialProbe extends AbstractModel {
         if (source.Operator != null) {
             this.Operator = new String(source.Operator);
         }
+        if (source.Status != null) {
+            this.Status = new String(source.Status);
+        }
     }
 
 
@@ -394,6 +420,7 @@ public class DialProbe extends AbstractModel {
         this.setParamSimple(map, prefix + "SkipReason", this.SkipReason);
         this.setParamSimple(map, prefix + "Region", this.Region);
         this.setParamSimple(map, prefix + "Operator", this.Operator);
+        this.setParamSimple(map, prefix + "Status", this.Status);
 
     }
 }

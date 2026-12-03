@@ -24,7 +24,7 @@ import java.util.HashMap;
 public class AddL3ConnResponse extends AbstractModel {
 
     /**
-    * 互通规则ID
+    * <p>互通规则ID</p>
     */
     @SerializedName("L3ConnId")
     @Expose
@@ -38,16 +38,16 @@ public class AddL3ConnResponse extends AbstractModel {
     private String RequestId;
 
     /**
-     * Get 互通规则ID 
-     * @return L3ConnId 互通规则ID
+     * Get <p>互通规则ID</p> 
+     * @return L3ConnId <p>互通规则ID</p>
      */
     public String getL3ConnId() {
         return this.L3ConnId;
     }
 
     /**
-     * Set 互通规则ID
-     * @param L3ConnId 互通规则ID
+     * Set <p>互通规则ID</p>
+     * @param L3ConnId <p>互通规则ID</p>
      */
     public void setL3ConnId(String L3ConnId) {
         this.L3ConnId = L3ConnId;

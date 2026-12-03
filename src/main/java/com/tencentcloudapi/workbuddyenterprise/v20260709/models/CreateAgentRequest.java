@@ -24,184 +24,184 @@ import java.util.HashMap;
 public class CreateAgentRequest extends AbstractModel {
 
     /**
-    * Agent 名称
+    * <p>Agent 名称</p>
     */
     @SerializedName("AgentName")
     @Expose
     private String AgentName;
 
     /**
-    * Agent 描述
+    * <p>Agent 描述</p>
     */
     @SerializedName("Description")
     @Expose
     private String Description;
 
     /**
-    * 头像 URL
+    * <p>头像 URL</p>
     */
     @SerializedName("AvatarUrl")
     @Expose
     private String AvatarUrl;
 
     /**
-    * 模型标识
+    * <p>模型标识</p>
     */
     @SerializedName("Model")
     @Expose
     private String Model;
 
     /**
-    * Manifest v2.0 原文（JSON 字符串），作为 default 版本初始内容。ConnectorSet 非空时 Manifest 不可为空，否则返回 InvalidParameter
+    * <p>Manifest v2.0 原文（JSON 字符串），作为 default 版本初始内容。ConnectorSet 非空时 Manifest 不可为空，否则返回 InvalidParameter</p>
     */
     @SerializedName("Manifest")
     @Expose
     private String Manifest;
 
     /**
-    * 该 Agent 最终绑定的连接器集合（全量覆盖语义）：缺省 = 不绑定连接器；非空 = 物化为 manifest v2 mcp_servers 网关条目。ConnectorSet 非空时 Manifest 不可为空，否则返回 InvalidParameter
+    * <p>该 Agent 最终绑定的连接器集合（全量覆盖语义）：缺省 = 不绑定连接器；非空 = 物化为 manifest v2 mcp_servers 网关条目。ConnectorSet 非空时 Manifest 不可为空，否则返回 InvalidParameter</p>
     */
     @SerializedName("ConnectorSet")
     @Expose
     private ConnectorRefInput [] ConnectorSet;
 
     /**
-    * 绑定的 OneID 企业账号 ID。非空时必须是当前主账号已在企业授权表（t_managed_agent_enterprise_authorization）中授权的租户，否则返回 UnauthorizedOperation.AccountNotAuthorized。绑定后不可修改。TrimSpace 后长度 1~64 字符
+    * <p>绑定的 OneID 企业账号 ID。非空时必须是当前主账号已在企业授权表（t_managed_agent_enterprise_authorization）中授权的租户，否则返回 UnauthorizedOperation.AccountNotAuthorized。绑定后不可修改。TrimSpace 后长度 1~64 字符</p>
     */
     @SerializedName("AccountId")
     @Expose
     private String AccountId;
 
     /**
-    * 
+    * <p>记忆开关</p>
     */
     @SerializedName("MemoryEnabled")
     @Expose
     private Boolean MemoryEnabled;
 
     /**
-     * Get Agent 名称 
-     * @return AgentName Agent 名称
+     * Get <p>Agent 名称</p> 
+     * @return AgentName <p>Agent 名称</p>
      */
     public String getAgentName() {
         return this.AgentName;
     }
 
     /**
-     * Set Agent 名称
-     * @param AgentName Agent 名称
+     * Set <p>Agent 名称</p>
+     * @param AgentName <p>Agent 名称</p>
      */
     public void setAgentName(String AgentName) {
         this.AgentName = AgentName;
     }
 
     /**
-     * Get Agent 描述 
-     * @return Description Agent 描述
+     * Get <p>Agent 描述</p> 
+     * @return Description <p>Agent 描述</p>
      */
     public String getDescription() {
         return this.Description;
     }
 
     /**
-     * Set Agent 描述
-     * @param Description Agent 描述
+     * Set <p>Agent 描述</p>
+     * @param Description <p>Agent 描述</p>
      */
     public void setDescription(String Description) {
         this.Description = Description;
     }
 
     /**
-     * Get 头像 URL 
-     * @return AvatarUrl 头像 URL
+     * Get <p>头像 URL</p> 
+     * @return AvatarUrl <p>头像 URL</p>
      */
     public String getAvatarUrl() {
         return this.AvatarUrl;
     }
 
     /**
-     * Set 头像 URL
-     * @param AvatarUrl 头像 URL
+     * Set <p>头像 URL</p>
+     * @param AvatarUrl <p>头像 URL</p>
      */
     public void setAvatarUrl(String AvatarUrl) {
         this.AvatarUrl = AvatarUrl;
     }
 
     /**
-     * Get 模型标识 
-     * @return Model 模型标识
+     * Get <p>模型标识</p> 
+     * @return Model <p>模型标识</p>
      */
     public String getModel() {
         return this.Model;
     }
 
     /**
-     * Set 模型标识
-     * @param Model 模型标识
+     * Set <p>模型标识</p>
+     * @param Model <p>模型标识</p>
      */
     public void setModel(String Model) {
         this.Model = Model;
     }
 
     /**
-     * Get Manifest v2.0 原文（JSON 字符串），作为 default 版本初始内容。ConnectorSet 非空时 Manifest 不可为空，否则返回 InvalidParameter 
-     * @return Manifest Manifest v2.0 原文（JSON 字符串），作为 default 版本初始内容。ConnectorSet 非空时 Manifest 不可为空，否则返回 InvalidParameter
+     * Get <p>Manifest v2.0 原文（JSON 字符串），作为 default 版本初始内容。ConnectorSet 非空时 Manifest 不可为空，否则返回 InvalidParameter</p> 
+     * @return Manifest <p>Manifest v2.0 原文（JSON 字符串），作为 default 版本初始内容。ConnectorSet 非空时 Manifest 不可为空，否则返回 InvalidParameter</p>
      */
     public String getManifest() {
         return this.Manifest;
     }
 
     /**
-     * Set Manifest v2.0 原文（JSON 字符串），作为 default 版本初始内容。ConnectorSet 非空时 Manifest 不可为空，否则返回 InvalidParameter
-     * @param Manifest Manifest v2.0 原文（JSON 字符串），作为 default 版本初始内容。ConnectorSet 非空时 Manifest 不可为空，否则返回 InvalidParameter
+     * Set <p>Manifest v2.0 原文（JSON 字符串），作为 default 版本初始内容。ConnectorSet 非空时 Manifest 不可为空，否则返回 InvalidParameter</p>
+     * @param Manifest <p>Manifest v2.0 原文（JSON 字符串），作为 default 版本初始内容。ConnectorSet 非空时 Manifest 不可为空，否则返回 InvalidParameter</p>
      */
     public void setManifest(String Manifest) {
         this.Manifest = Manifest;
     }
 
     /**
-     * Get 该 Agent 最终绑定的连接器集合（全量覆盖语义）：缺省 = 不绑定连接器；非空 = 物化为 manifest v2 mcp_servers 网关条目。ConnectorSet 非空时 Manifest 不可为空，否则返回 InvalidParameter 
-     * @return ConnectorSet 该 Agent 最终绑定的连接器集合（全量覆盖语义）：缺省 = 不绑定连接器；非空 = 物化为 manifest v2 mcp_servers 网关条目。ConnectorSet 非空时 Manifest 不可为空，否则返回 InvalidParameter
+     * Get <p>该 Agent 最终绑定的连接器集合（全量覆盖语义）：缺省 = 不绑定连接器；非空 = 物化为 manifest v2 mcp_servers 网关条目。ConnectorSet 非空时 Manifest 不可为空，否则返回 InvalidParameter</p> 
+     * @return ConnectorSet <p>该 Agent 最终绑定的连接器集合（全量覆盖语义）：缺省 = 不绑定连接器；非空 = 物化为 manifest v2 mcp_servers 网关条目。ConnectorSet 非空时 Manifest 不可为空，否则返回 InvalidParameter</p>
      */
     public ConnectorRefInput [] getConnectorSet() {
         return this.ConnectorSet;
     }
 
     /**
-     * Set 该 Agent 最终绑定的连接器集合（全量覆盖语义）：缺省 = 不绑定连接器；非空 = 物化为 manifest v2 mcp_servers 网关条目。ConnectorSet 非空时 Manifest 不可为空，否则返回 InvalidParameter
-     * @param ConnectorSet 该 Agent 最终绑定的连接器集合（全量覆盖语义）：缺省 = 不绑定连接器；非空 = 物化为 manifest v2 mcp_servers 网关条目。ConnectorSet 非空时 Manifest 不可为空，否则返回 InvalidParameter
+     * Set <p>该 Agent 最终绑定的连接器集合（全量覆盖语义）：缺省 = 不绑定连接器；非空 = 物化为 manifest v2 mcp_servers 网关条目。ConnectorSet 非空时 Manifest 不可为空，否则返回 InvalidParameter</p>
+     * @param ConnectorSet <p>该 Agent 最终绑定的连接器集合（全量覆盖语义）：缺省 = 不绑定连接器；非空 = 物化为 manifest v2 mcp_servers 网关条目。ConnectorSet 非空时 Manifest 不可为空，否则返回 InvalidParameter</p>
      */
     public void setConnectorSet(ConnectorRefInput [] ConnectorSet) {
         this.ConnectorSet = ConnectorSet;
     }
 
     /**
-     * Get 绑定的 OneID 企业账号 ID。非空时必须是当前主账号已在企业授权表（t_managed_agent_enterprise_authorization）中授权的租户，否则返回 UnauthorizedOperation.AccountNotAuthorized。绑定后不可修改。TrimSpace 后长度 1~64 字符 
-     * @return AccountId 绑定的 OneID 企业账号 ID。非空时必须是当前主账号已在企业授权表（t_managed_agent_enterprise_authorization）中授权的租户，否则返回 UnauthorizedOperation.AccountNotAuthorized。绑定后不可修改。TrimSpace 后长度 1~64 字符
+     * Get <p>绑定的 OneID 企业账号 ID。非空时必须是当前主账号已在企业授权表（t_managed_agent_enterprise_authorization）中授权的租户，否则返回 UnauthorizedOperation.AccountNotAuthorized。绑定后不可修改。TrimSpace 后长度 1~64 字符</p> 
+     * @return AccountId <p>绑定的 OneID 企业账号 ID。非空时必须是当前主账号已在企业授权表（t_managed_agent_enterprise_authorization）中授权的租户，否则返回 UnauthorizedOperation.AccountNotAuthorized。绑定后不可修改。TrimSpace 后长度 1~64 字符</p>
      */
     public String getAccountId() {
         return this.AccountId;
     }
 
     /**
-     * Set 绑定的 OneID 企业账号 ID。非空时必须是当前主账号已在企业授权表（t_managed_agent_enterprise_authorization）中授权的租户，否则返回 UnauthorizedOperation.AccountNotAuthorized。绑定后不可修改。TrimSpace 后长度 1~64 字符
-     * @param AccountId 绑定的 OneID 企业账号 ID。非空时必须是当前主账号已在企业授权表（t_managed_agent_enterprise_authorization）中授权的租户，否则返回 UnauthorizedOperation.AccountNotAuthorized。绑定后不可修改。TrimSpace 后长度 1~64 字符
+     * Set <p>绑定的 OneID 企业账号 ID。非空时必须是当前主账号已在企业授权表（t_managed_agent_enterprise_authorization）中授权的租户，否则返回 UnauthorizedOperation.AccountNotAuthorized。绑定后不可修改。TrimSpace 后长度 1~64 字符</p>
+     * @param AccountId <p>绑定的 OneID 企业账号 ID。非空时必须是当前主账号已在企业授权表（t_managed_agent_enterprise_authorization）中授权的租户，否则返回 UnauthorizedOperation.AccountNotAuthorized。绑定后不可修改。TrimSpace 后长度 1~64 字符</p>
      */
     public void setAccountId(String AccountId) {
         this.AccountId = AccountId;
     }
 
     /**
-     * Get  
-     * @return MemoryEnabled 
+     * Get <p>记忆开关</p> 
+     * @return MemoryEnabled <p>记忆开关</p>
      */
     public Boolean getMemoryEnabled() {
         return this.MemoryEnabled;
     }
 
     /**
-     * Set 
-     * @param MemoryEnabled 
+     * Set <p>记忆开关</p>
+     * @param MemoryEnabled <p>记忆开关</p>
      */
     public void setMemoryEnabled(Boolean MemoryEnabled) {
         this.MemoryEnabled = MemoryEnabled;

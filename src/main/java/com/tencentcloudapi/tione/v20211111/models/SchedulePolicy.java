@@ -32,6 +32,14 @@ public class SchedulePolicy extends AbstractModel {
     private String PriorityClass;
 
     /**
+    * <p>异常重启次数</p><p>取值范围：[0, 100]</p>
+注意：此字段可能返回 null，表示取不到有效值。
+    */
+    @SerializedName("BackOffLimit")
+    @Expose
+    private Long BackOffLimit;
+
+    /**
      * Get <p>任务优先级，取值 p0~p9，p0 最高、p9 最低</p>
 注意：此字段可能返回 null，表示取不到有效值。 
      * @return PriorityClass <p>任务优先级，取值 p0~p9，p0 最高、p9 最低</p>
@@ -51,6 +59,26 @@ public class SchedulePolicy extends AbstractModel {
         this.PriorityClass = PriorityClass;
     }
 
+    /**
+     * Get <p>异常重启次数</p><p>取值范围：[0, 100]</p>
+注意：此字段可能返回 null，表示取不到有效值。 
+     * @return BackOffLimit <p>异常重启次数</p><p>取值范围：[0, 100]</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public Long getBackOffLimit() {
+        return this.BackOffLimit;
+    }
+
+    /**
+     * Set <p>异常重启次数</p><p>取值范围：[0, 100]</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     * @param BackOffLimit <p>异常重启次数</p><p>取值范围：[0, 100]</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public void setBackOffLimit(Long BackOffLimit) {
+        this.BackOffLimit = BackOffLimit;
+    }
+
     public SchedulePolicy() {
     }
 
@@ -62,6 +90,9 @@ public class SchedulePolicy extends AbstractModel {
         if (source.PriorityClass != null) {
             this.PriorityClass = new String(source.PriorityClass);
         }
+        if (source.BackOffLimit != null) {
+            this.BackOffLimit = new Long(source.BackOffLimit);
+        }
     }
 
 
@@ -70,6 +101,7 @@ public class SchedulePolicy extends AbstractModel {
      */
     public void toMap(HashMap<String, String> map, String prefix) {
         this.setParamSimple(map, prefix + "PriorityClass", this.PriorityClass);
+        this.setParamSimple(map, prefix + "BackOffLimit", this.BackOffLimit);
 
     }
 }

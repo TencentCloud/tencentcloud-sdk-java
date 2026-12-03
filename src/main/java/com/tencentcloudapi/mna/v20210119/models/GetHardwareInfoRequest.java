@@ -24,46 +24,46 @@ import java.util.HashMap;
 public class GetHardwareInfoRequest extends AbstractModel {
 
     /**
-    * 厂商名称
+    * <p>厂商名称</p>
     */
     @SerializedName("Vendor")
     @Expose
     private String Vendor;
 
     /**
-    * 设备SN序列号
+    * <p>设备SN序列号</p>
     */
     @SerializedName("SN")
     @Expose
     private String SN;
 
     /**
-     * Get 厂商名称 
-     * @return Vendor 厂商名称
+     * Get <p>厂商名称</p> 
+     * @return Vendor <p>厂商名称</p>
      */
     public String getVendor() {
         return this.Vendor;
     }
 
     /**
-     * Set 厂商名称
-     * @param Vendor 厂商名称
+     * Set <p>厂商名称</p>
+     * @param Vendor <p>厂商名称</p>
      */
     public void setVendor(String Vendor) {
         this.Vendor = Vendor;
     }
 
     /**
-     * Get 设备SN序列号 
-     * @return SN 设备SN序列号
+     * Get <p>设备SN序列号</p> 
+     * @return SN <p>设备SN序列号</p>
      */
     public String getSN() {
         return this.SN;
     }
 
     /**
-     * Set 设备SN序列号
-     * @param SN 设备SN序列号
+     * Set <p>设备SN序列号</p>
+     * @param SN <p>设备SN序列号</p>
      */
     public void setSN(String SN) {
         this.SN = SN;

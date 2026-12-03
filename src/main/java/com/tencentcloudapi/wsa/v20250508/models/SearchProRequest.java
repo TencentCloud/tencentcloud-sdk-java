@@ -31,7 +31,7 @@ public class SearchProRequest extends AbstractModel {
     private String Query;
 
     /**
-    * <p>返回结果类型，不传默认为0。（<strong>极速版不支持该参数</strong>）</p><p>枚举值：</p><ul><li>0： 公开网页信源结果<pre><code>  注：旗舰版在此模式下会额外返回一部分不影响接口耗时的“优质权威垂直信源”结果。</code></pre></li><li>1： 优质权威垂直信源结果</li><li>2： 混合结果</li></ul>
+    * <p>返回结果类型，不传默认为0。（<strong>通用版不支持该参数</strong>）</p><p>枚举值：</p><ul><li>0： 公开网页信源结果<pre><code>  注：旗舰版在此模式下会额外返回一部分不影响接口耗时的“优质权威垂直信源”结果。</code></pre></li><li>1： 优质权威垂直信源结果</li><li>2： 混合结果</li></ul>
     */
     @SerializedName("Mode")
     @Expose
@@ -45,21 +45,21 @@ public class SearchProRequest extends AbstractModel {
     private String Site;
 
     /**
-    * <p>控制返回结果条数，可取值：cnt=10/20/30/40/50。（<strong>极速版不支持该参数</strong>）</p><p>枚举值：</p><ul><li>10： 返回10条结果</li><li>20： 返回20条结果</li><li>30： 返回30条结果</li><li>40： 返回40条结果</li><li>50： 返回50条结果</li></ul>
+    * <p>控制返回结果条数，可取值：cnt=10/20/30/40/50。</p><p>枚举值：</p><ul><li>10： 返回10条结果</li><li>20： 返回20条结果</li><li>30： 返回30条结果</li><li>40： 返回40条结果</li><li>50： 返回50条结果</li></ul>
     */
     @SerializedName("Cnt")
     @Expose
     private Long Cnt;
 
     /**
-    * <p>垂直领域搜索。（<strong>极速版不支持该参数</strong>）</p><p>枚举值：</p><ul><li>gov： 政府</li><li>news： 新闻</li><li>acad： 学术</li><li>finance： 财经</li></ul>
+    * <p>垂直领域搜索。（<strong>通用版不支持该参数</strong>）</p><p>枚举值：</p><ul><li>gov： 政府</li><li>news： 新闻</li><li>acad： 学术</li><li>finance： 财经</li></ul>
     */
     @SerializedName("Industry")
     @Expose
     private String Industry;
 
     /**
-    * <p>取值为open_summary 时，passage摘要字段升级为模型友好摘要，提供经过模型提炼的与query更加相关的内容片段（当前仅旗舰版支持该参数）</p>
+    * <p>取值为open_summary 时，passage摘要字段升级为模型友好摘要，提供经过模型提炼的与query更加相关的内容片段</p>
     */
     @SerializedName("Switch")
     @Expose
@@ -80,6 +80,13 @@ public class SearchProRequest extends AbstractModel {
     private Boolean Deeplinks;
 
     /**
+    * <p>是否返回content全文，未传参默认返回截断content</p><p>枚举值：</p><ul><li>true： 返回content全文</li><li>false： 不返回content</li></ul>
+    */
+    @SerializedName("NeedContent")
+    @Expose
+    private Boolean NeedContent;
+
+    /**
      * Get <p>搜索词</p> 
      * @return Query <p>搜索词</p>
      */
@@ -96,16 +103,16 @@ public class SearchProRequest extends AbstractModel {
     }
 
     /**
-     * Get <p>返回结果类型，不传默认为0。（<strong>极速版不支持该参数</strong>）</p><p>枚举值：</p><ul><li>0： 公开网页信源结果<pre><code>  注：旗舰版在此模式下会额外返回一部分不影响接口耗时的“优质权威垂直信源”结果。</code></pre></li><li>1： 优质权威垂直信源结果</li><li>2： 混合结果</li></ul> 
-     * @return Mode <p>返回结果类型，不传默认为0。（<strong>极速版不支持该参数</strong>）</p><p>枚举值：</p><ul><li>0： 公开网页信源结果<pre><code>  注：旗舰版在此模式下会额外返回一部分不影响接口耗时的“优质权威垂直信源”结果。</code></pre></li><li>1： 优质权威垂直信源结果</li><li>2： 混合结果</li></ul>
+     * Get <p>返回结果类型，不传默认为0。（<strong>通用版不支持该参数</strong>）</p><p>枚举值：</p><ul><li>0： 公开网页信源结果<pre><code>  注：旗舰版在此模式下会额外返回一部分不影响接口耗时的“优质权威垂直信源”结果。</code></pre></li><li>1： 优质权威垂直信源结果</li><li>2： 混合结果</li></ul> 
+     * @return Mode <p>返回结果类型，不传默认为0。（<strong>通用版不支持该参数</strong>）</p><p>枚举值：</p><ul><li>0： 公开网页信源结果<pre><code>  注：旗舰版在此模式下会额外返回一部分不影响接口耗时的“优质权威垂直信源”结果。</code></pre></li><li>1： 优质权威垂直信源结果</li><li>2： 混合结果</li></ul>
      */
     public Long getMode() {
         return this.Mode;
     }
 
     /**
-     * Set <p>返回结果类型，不传默认为0。（<strong>极速版不支持该参数</strong>）</p><p>枚举值：</p><ul><li>0： 公开网页信源结果<pre><code>  注：旗舰版在此模式下会额外返回一部分不影响接口耗时的“优质权威垂直信源”结果。</code></pre></li><li>1： 优质权威垂直信源结果</li><li>2： 混合结果</li></ul>
-     * @param Mode <p>返回结果类型，不传默认为0。（<strong>极速版不支持该参数</strong>）</p><p>枚举值：</p><ul><li>0： 公开网页信源结果<pre><code>  注：旗舰版在此模式下会额外返回一部分不影响接口耗时的“优质权威垂直信源”结果。</code></pre></li><li>1： 优质权威垂直信源结果</li><li>2： 混合结果</li></ul>
+     * Set <p>返回结果类型，不传默认为0。（<strong>通用版不支持该参数</strong>）</p><p>枚举值：</p><ul><li>0： 公开网页信源结果<pre><code>  注：旗舰版在此模式下会额外返回一部分不影响接口耗时的“优质权威垂直信源”结果。</code></pre></li><li>1： 优质权威垂直信源结果</li><li>2： 混合结果</li></ul>
+     * @param Mode <p>返回结果类型，不传默认为0。（<strong>通用版不支持该参数</strong>）</p><p>枚举值：</p><ul><li>0： 公开网页信源结果<pre><code>  注：旗舰版在此模式下会额外返回一部分不影响接口耗时的“优质权威垂直信源”结果。</code></pre></li><li>1： 优质权威垂直信源结果</li><li>2： 混合结果</li></ul>
      */
     public void setMode(Long Mode) {
         this.Mode = Mode;
@@ -128,48 +135,48 @@ public class SearchProRequest extends AbstractModel {
     }
 
     /**
-     * Get <p>控制返回结果条数，可取值：cnt=10/20/30/40/50。（<strong>极速版不支持该参数</strong>）</p><p>枚举值：</p><ul><li>10： 返回10条结果</li><li>20： 返回20条结果</li><li>30： 返回30条结果</li><li>40： 返回40条结果</li><li>50： 返回50条结果</li></ul> 
-     * @return Cnt <p>控制返回结果条数，可取值：cnt=10/20/30/40/50。（<strong>极速版不支持该参数</strong>）</p><p>枚举值：</p><ul><li>10： 返回10条结果</li><li>20： 返回20条结果</li><li>30： 返回30条结果</li><li>40： 返回40条结果</li><li>50： 返回50条结果</li></ul>
+     * Get <p>控制返回结果条数，可取值：cnt=10/20/30/40/50。</p><p>枚举值：</p><ul><li>10： 返回10条结果</li><li>20： 返回20条结果</li><li>30： 返回30条结果</li><li>40： 返回40条结果</li><li>50： 返回50条结果</li></ul> 
+     * @return Cnt <p>控制返回结果条数，可取值：cnt=10/20/30/40/50。</p><p>枚举值：</p><ul><li>10： 返回10条结果</li><li>20： 返回20条结果</li><li>30： 返回30条结果</li><li>40： 返回40条结果</li><li>50： 返回50条结果</li></ul>
      */
     public Long getCnt() {
         return this.Cnt;
     }
 
     /**
-     * Set <p>控制返回结果条数，可取值：cnt=10/20/30/40/50。（<strong>极速版不支持该参数</strong>）</p><p>枚举值：</p><ul><li>10： 返回10条结果</li><li>20： 返回20条结果</li><li>30： 返回30条结果</li><li>40： 返回40条结果</li><li>50： 返回50条结果</li></ul>
-     * @param Cnt <p>控制返回结果条数，可取值：cnt=10/20/30/40/50。（<strong>极速版不支持该参数</strong>）</p><p>枚举值：</p><ul><li>10： 返回10条结果</li><li>20： 返回20条结果</li><li>30： 返回30条结果</li><li>40： 返回40条结果</li><li>50： 返回50条结果</li></ul>
+     * Set <p>控制返回结果条数，可取值：cnt=10/20/30/40/50。</p><p>枚举值：</p><ul><li>10： 返回10条结果</li><li>20： 返回20条结果</li><li>30： 返回30条结果</li><li>40： 返回40条结果</li><li>50： 返回50条结果</li></ul>
+     * @param Cnt <p>控制返回结果条数，可取值：cnt=10/20/30/40/50。</p><p>枚举值：</p><ul><li>10： 返回10条结果</li><li>20： 返回20条结果</li><li>30： 返回30条结果</li><li>40： 返回40条结果</li><li>50： 返回50条结果</li></ul>
      */
     public void setCnt(Long Cnt) {
         this.Cnt = Cnt;
     }
 
     /**
-     * Get <p>垂直领域搜索。（<strong>极速版不支持该参数</strong>）</p><p>枚举值：</p><ul><li>gov： 政府</li><li>news： 新闻</li><li>acad： 学术</li><li>finance： 财经</li></ul> 
-     * @return Industry <p>垂直领域搜索。（<strong>极速版不支持该参数</strong>）</p><p>枚举值：</p><ul><li>gov： 政府</li><li>news： 新闻</li><li>acad： 学术</li><li>finance： 财经</li></ul>
+     * Get <p>垂直领域搜索。（<strong>通用版不支持该参数</strong>）</p><p>枚举值：</p><ul><li>gov： 政府</li><li>news： 新闻</li><li>acad： 学术</li><li>finance： 财经</li></ul> 
+     * @return Industry <p>垂直领域搜索。（<strong>通用版不支持该参数</strong>）</p><p>枚举值：</p><ul><li>gov： 政府</li><li>news： 新闻</li><li>acad： 学术</li><li>finance： 财经</li></ul>
      */
     public String getIndustry() {
         return this.Industry;
     }
 
     /**
-     * Set <p>垂直领域搜索。（<strong>极速版不支持该参数</strong>）</p><p>枚举值：</p><ul><li>gov： 政府</li><li>news： 新闻</li><li>acad： 学术</li><li>finance： 财经</li></ul>
-     * @param Industry <p>垂直领域搜索。（<strong>极速版不支持该参数</strong>）</p><p>枚举值：</p><ul><li>gov： 政府</li><li>news： 新闻</li><li>acad： 学术</li><li>finance： 财经</li></ul>
+     * Set <p>垂直领域搜索。（<strong>通用版不支持该参数</strong>）</p><p>枚举值：</p><ul><li>gov： 政府</li><li>news： 新闻</li><li>acad： 学术</li><li>finance： 财经</li></ul>
+     * @param Industry <p>垂直领域搜索。（<strong>通用版不支持该参数</strong>）</p><p>枚举值：</p><ul><li>gov： 政府</li><li>news： 新闻</li><li>acad： 学术</li><li>finance： 财经</li></ul>
      */
     public void setIndustry(String Industry) {
         this.Industry = Industry;
     }
 
     /**
-     * Get <p>取值为open_summary 时，passage摘要字段升级为模型友好摘要，提供经过模型提炼的与query更加相关的内容片段（当前仅旗舰版支持该参数）</p> 
-     * @return Switch <p>取值为open_summary 时，passage摘要字段升级为模型友好摘要，提供经过模型提炼的与query更加相关的内容片段（当前仅旗舰版支持该参数）</p>
+     * Get <p>取值为open_summary 时，passage摘要字段升级为模型友好摘要，提供经过模型提炼的与query更加相关的内容片段</p> 
+     * @return Switch <p>取值为open_summary 时，passage摘要字段升级为模型友好摘要，提供经过模型提炼的与query更加相关的内容片段</p>
      */
     public String getSwitch() {
         return this.Switch;
     }
 
     /**
-     * Set <p>取值为open_summary 时，passage摘要字段升级为模型友好摘要，提供经过模型提炼的与query更加相关的内容片段（当前仅旗舰版支持该参数）</p>
-     * @param Switch <p>取值为open_summary 时，passage摘要字段升级为模型友好摘要，提供经过模型提炼的与query更加相关的内容片段（当前仅旗舰版支持该参数）</p>
+     * Set <p>取值为open_summary 时，passage摘要字段升级为模型友好摘要，提供经过模型提炼的与query更加相关的内容片段</p>
+     * @param Switch <p>取值为open_summary 时，passage摘要字段升级为模型友好摘要，提供经过模型提炼的与query更加相关的内容片段</p>
      */
     public void setSwitch(String Switch) {
         this.Switch = Switch;
@@ -207,6 +214,22 @@ public class SearchProRequest extends AbstractModel {
         this.Deeplinks = Deeplinks;
     }
 
+    /**
+     * Get <p>是否返回content全文，未传参默认返回截断content</p><p>枚举值：</p><ul><li>true： 返回content全文</li><li>false： 不返回content</li></ul> 
+     * @return NeedContent <p>是否返回content全文，未传参默认返回截断content</p><p>枚举值：</p><ul><li>true： 返回content全文</li><li>false： 不返回content</li></ul>
+     */
+    public Boolean getNeedContent() {
+        return this.NeedContent;
+    }
+
+    /**
+     * Set <p>是否返回content全文，未传参默认返回截断content</p><p>枚举值：</p><ul><li>true： 返回content全文</li><li>false： 不返回content</li></ul>
+     * @param NeedContent <p>是否返回content全文，未传参默认返回截断content</p><p>枚举值：</p><ul><li>true： 返回content全文</li><li>false： 不返回content</li></ul>
+     */
+    public void setNeedContent(Boolean NeedContent) {
+        this.NeedContent = NeedContent;
+    }
+
     public SearchProRequest() {
     }
 
@@ -239,6 +262,9 @@ public class SearchProRequest extends AbstractModel {
         if (source.Deeplinks != null) {
             this.Deeplinks = new Boolean(source.Deeplinks);
         }
+        if (source.NeedContent != null) {
+            this.NeedContent = new Boolean(source.NeedContent);
+        }
     }
 
 
@@ -254,6 +280,7 @@ public class SearchProRequest extends AbstractModel {
         this.setParamSimple(map, prefix + "Switch", this.Switch);
         this.setParamSimple(map, prefix + "Freshness", this.Freshness);
         this.setParamSimple(map, prefix + "Deeplinks", this.Deeplinks);
+        this.setParamSimple(map, prefix + "NeedContent", this.NeedContent);
 
     }
 }

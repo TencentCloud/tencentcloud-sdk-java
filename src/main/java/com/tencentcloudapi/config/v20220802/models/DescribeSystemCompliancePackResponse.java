@@ -59,6 +59,20 @@ public class DescribeSystemCompliancePackResponse extends AbstractModel {
     private CompliancePackRuleForManage [] ConfigRules;
 
     /**
+    * <p>合规包名称英文字段</p>
+    */
+    @SerializedName("CompliancePackNameEn")
+    @Expose
+    private String CompliancePackNameEn;
+
+    /**
+    * <p>描述英文字段</p>
+    */
+    @SerializedName("DescriptionEn")
+    @Expose
+    private String DescriptionEn;
+
+    /**
     * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
     */
     @SerializedName("RequestId")
@@ -146,6 +160,38 @@ public class DescribeSystemCompliancePackResponse extends AbstractModel {
     }
 
     /**
+     * Get <p>合规包名称英文字段</p> 
+     * @return CompliancePackNameEn <p>合规包名称英文字段</p>
+     */
+    public String getCompliancePackNameEn() {
+        return this.CompliancePackNameEn;
+    }
+
+    /**
+     * Set <p>合规包名称英文字段</p>
+     * @param CompliancePackNameEn <p>合规包名称英文字段</p>
+     */
+    public void setCompliancePackNameEn(String CompliancePackNameEn) {
+        this.CompliancePackNameEn = CompliancePackNameEn;
+    }
+
+    /**
+     * Get <p>描述英文字段</p> 
+     * @return DescriptionEn <p>描述英文字段</p>
+     */
+    public String getDescriptionEn() {
+        return this.DescriptionEn;
+    }
+
+    /**
+     * Set <p>描述英文字段</p>
+     * @param DescriptionEn <p>描述英文字段</p>
+     */
+    public void setDescriptionEn(String DescriptionEn) {
+        this.DescriptionEn = DescriptionEn;
+    }
+
+    /**
      * Get 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。 
      * @return RequestId 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
      */
@@ -187,6 +233,12 @@ public class DescribeSystemCompliancePackResponse extends AbstractModel {
                 this.ConfigRules[i] = new CompliancePackRuleForManage(source.ConfigRules[i]);
             }
         }
+        if (source.CompliancePackNameEn != null) {
+            this.CompliancePackNameEn = new String(source.CompliancePackNameEn);
+        }
+        if (source.DescriptionEn != null) {
+            this.DescriptionEn = new String(source.DescriptionEn);
+        }
         if (source.RequestId != null) {
             this.RequestId = new String(source.RequestId);
         }
@@ -202,6 +254,8 @@ public class DescribeSystemCompliancePackResponse extends AbstractModel {
         this.setParamSimple(map, prefix + "Description", this.Description);
         this.setParamSimple(map, prefix + "RiskLevel", this.RiskLevel);
         this.setParamArrayObj(map, prefix + "ConfigRules.", this.ConfigRules);
+        this.setParamSimple(map, prefix + "CompliancePackNameEn", this.CompliancePackNameEn);
+        this.setParamSimple(map, prefix + "DescriptionEn", this.DescriptionEn);
         this.setParamSimple(map, prefix + "RequestId", this.RequestId);
 
     }

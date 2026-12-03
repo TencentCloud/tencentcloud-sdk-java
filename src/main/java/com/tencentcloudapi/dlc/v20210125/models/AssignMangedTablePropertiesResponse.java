@@ -24,7 +24,7 @@ import java.util.HashMap;
 public class AssignMangedTablePropertiesResponse extends AbstractModel {
 
     /**
-    * 分配的原生表表属性
+    * <p>分配的原生表表属性</p>
     */
     @SerializedName("Properties")
     @Expose
@@ -38,16 +38,16 @@ public class AssignMangedTablePropertiesResponse extends AbstractModel {
     private String RequestId;
 
     /**
-     * Get 分配的原生表表属性 
-     * @return Properties 分配的原生表表属性
+     * Get <p>分配的原生表表属性</p> 
+     * @return Properties <p>分配的原生表表属性</p>
      */
     public Property [] getProperties() {
         return this.Properties;
     }
 
     /**
-     * Set 分配的原生表表属性
-     * @param Properties 分配的原生表表属性
+     * Set <p>分配的原生表表属性</p>
+     * @param Properties <p>分配的原生表表属性</p>
      */
     public void setProperties(Property [] Properties) {
         this.Properties = Properties;

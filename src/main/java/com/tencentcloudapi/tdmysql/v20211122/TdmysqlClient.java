@@ -358,6 +358,17 @@ public class TdmysqlClient extends AbstractClient{
     }
 
     /**
+     *查询实例的密码复杂度
+     * @param req DescribePasswordComplexityRequest
+     * @return DescribePasswordComplexityResponse
+     * @throws TencentCloudSDKException
+     */
+    public DescribePasswordComplexityResponse DescribePasswordComplexity(DescribePasswordComplexityRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DescribePasswordComplexity", DescribePasswordComplexityResponse.class);
+    }
+
+    /**
      *本接口（DescribeSaleInfo）提供查询可用售卖地域功能
      * @param req DescribeSaleInfoRequest
      * @return DescribeSaleInfoResponse
@@ -586,6 +597,17 @@ public class TdmysqlClient extends AbstractClient{
     public ModifyMaintenanceWindowResponse ModifyMaintenanceWindow(ModifyMaintenanceWindowRequest req) throws TencentCloudSDKException{
         req.setSkipSign(false);
         return this.internalRequest(req, "ModifyMaintenanceWindow", ModifyMaintenanceWindowResponse.class);
+    }
+
+    /**
+     *修改密码复杂度
+     * @param req ModifyPasswordComplexityRequest
+     * @return ModifyPasswordComplexityResponse
+     * @throws TencentCloudSDKException
+     */
+    public ModifyPasswordComplexityResponse ModifyPasswordComplexity(ModifyPasswordComplexityRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "ModifyPasswordComplexity", ModifyPasswordComplexityResponse.class);
     }
 
     /**

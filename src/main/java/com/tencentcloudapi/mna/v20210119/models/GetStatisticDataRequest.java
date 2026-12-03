@@ -73,7 +73,7 @@ public class GetStatisticDataRequest extends AbstractModel {
     private String [] DeviceList;
 
     /**
-    * <p>设备分组ID，若不指定分组则不传，按分组下载数据时使用</p>
+    * <p>设备分组ID，可通过查询分组列表接口获取或在控制台分组页查看。若不指定分组则不传，按分组下载数据时使用</p>
     */
     @SerializedName("GroupId")
     @Expose
@@ -192,16 +192,16 @@ public class GetStatisticDataRequest extends AbstractModel {
     }
 
     /**
-     * Get <p>设备分组ID，若不指定分组则不传，按分组下载数据时使用</p> 
-     * @return GroupId <p>设备分组ID，若不指定分组则不传，按分组下载数据时使用</p>
+     * Get <p>设备分组ID，可通过查询分组列表接口获取或在控制台分组页查看。若不指定分组则不传，按分组下载数据时使用</p> 
+     * @return GroupId <p>设备分组ID，可通过查询分组列表接口获取或在控制台分组页查看。若不指定分组则不传，按分组下载数据时使用</p>
      */
     public String getGroupId() {
         return this.GroupId;
     }
 
     /**
-     * Set <p>设备分组ID，若不指定分组则不传，按分组下载数据时使用</p>
-     * @param GroupId <p>设备分组ID，若不指定分组则不传，按分组下载数据时使用</p>
+     * Set <p>设备分组ID，可通过查询分组列表接口获取或在控制台分组页查看。若不指定分组则不传，按分组下载数据时使用</p>
+     * @param GroupId <p>设备分组ID，可通过查询分组列表接口获取或在控制台分组页查看。若不指定分组则不传，按分组下载数据时使用</p>
      */
     public void setGroupId(String GroupId) {
         this.GroupId = GroupId;

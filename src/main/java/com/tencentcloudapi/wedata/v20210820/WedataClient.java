@@ -2110,6 +2110,17 @@ public class WedataClient extends AbstractClient{
     }
 
     /**
+     *获取不带字段信息的表元数据list
+     * @param req DescribeTableMetasWithoutColumnRequest
+     * @return DescribeTableMetasWithoutColumnResponse
+     * @throws TencentCloudSDKException
+     */
+    public DescribeTableMetasWithoutColumnResponse DescribeTableMetasWithoutColumn(DescribeTableMetasWithoutColumnRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DescribeTableMetasWithoutColumn", DescribeTableMetasWithoutColumnResponse.class);
+    }
+
+    /**
      *查询表的分区详情信息
      * @param req DescribeTablePartitionsRequest
      * @return DescribeTablePartitionsResponse

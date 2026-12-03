@@ -24,112 +24,92 @@ import java.util.HashMap;
 public class GetGroupDetailRequest extends AbstractModel {
 
     /**
-    * 分组ID
+    * <p>分组ID</p>
     */
     @SerializedName("GroupId")
     @Expose
     private String GroupId;
 
     /**
-    * 每页显示记录数，PageSize、PageNumber值均为-1 时，按照1页无限制条数匹配所有设备	
-示例值：1
-
+    * <p>每页显示记录数。PageSize、PageNumber值均为-1 时，按照1页无限制条数匹配所有设备</p>
     */
     @SerializedName("PageSize")
     @Expose
     private Long PageSize;
 
     /**
-    * 每页显示记录数，PageSize、PageNumber值均为-1 时，按照1页无限制条数匹配所有设备	
-示例值：10
-
+    * <p>页码。PageSize、PageNumber值均为-1 时，按照1页无限制条数匹配所有设备</p>
     */
     @SerializedName("PageNumber")
     @Expose
     private Long PageNumber;
 
     /**
-    * 搜索关键字
+    * <p>搜索关键字</p>
     */
     @SerializedName("KeyWord")
     @Expose
     private String KeyWord;
 
     /**
-     * Get 分组ID 
-     * @return GroupId 分组ID
+     * Get <p>分组ID</p> 
+     * @return GroupId <p>分组ID</p>
      */
     public String getGroupId() {
         return this.GroupId;
     }
 
     /**
-     * Set 分组ID
-     * @param GroupId 分组ID
+     * Set <p>分组ID</p>
+     * @param GroupId <p>分组ID</p>
      */
     public void setGroupId(String GroupId) {
         this.GroupId = GroupId;
     }
 
     /**
-     * Get 每页显示记录数，PageSize、PageNumber值均为-1 时，按照1页无限制条数匹配所有设备	
-示例值：1
- 
-     * @return PageSize 每页显示记录数，PageSize、PageNumber值均为-1 时，按照1页无限制条数匹配所有设备	
-示例值：1
-
+     * Get <p>每页显示记录数。PageSize、PageNumber值均为-1 时，按照1页无限制条数匹配所有设备</p> 
+     * @return PageSize <p>每页显示记录数。PageSize、PageNumber值均为-1 时，按照1页无限制条数匹配所有设备</p>
      */
     public Long getPageSize() {
         return this.PageSize;
     }
 
     /**
-     * Set 每页显示记录数，PageSize、PageNumber值均为-1 时，按照1页无限制条数匹配所有设备	
-示例值：1
-
-     * @param PageSize 每页显示记录数，PageSize、PageNumber值均为-1 时，按照1页无限制条数匹配所有设备	
-示例值：1
-
+     * Set <p>每页显示记录数。PageSize、PageNumber值均为-1 时，按照1页无限制条数匹配所有设备</p>
+     * @param PageSize <p>每页显示记录数。PageSize、PageNumber值均为-1 时，按照1页无限制条数匹配所有设备</p>
      */
     public void setPageSize(Long PageSize) {
         this.PageSize = PageSize;
     }
 
     /**
-     * Get 每页显示记录数，PageSize、PageNumber值均为-1 时，按照1页无限制条数匹配所有设备	
-示例值：10
- 
-     * @return PageNumber 每页显示记录数，PageSize、PageNumber值均为-1 时，按照1页无限制条数匹配所有设备	
-示例值：10
-
+     * Get <p>页码。PageSize、PageNumber值均为-1 时，按照1页无限制条数匹配所有设备</p> 
+     * @return PageNumber <p>页码。PageSize、PageNumber值均为-1 时，按照1页无限制条数匹配所有设备</p>
      */
     public Long getPageNumber() {
         return this.PageNumber;
     }
 
     /**
-     * Set 每页显示记录数，PageSize、PageNumber值均为-1 时，按照1页无限制条数匹配所有设备	
-示例值：10
-
-     * @param PageNumber 每页显示记录数，PageSize、PageNumber值均为-1 时，按照1页无限制条数匹配所有设备	
-示例值：10
-
+     * Set <p>页码。PageSize、PageNumber值均为-1 时，按照1页无限制条数匹配所有设备</p>
+     * @param PageNumber <p>页码。PageSize、PageNumber值均为-1 时，按照1页无限制条数匹配所有设备</p>
      */
     public void setPageNumber(Long PageNumber) {
         this.PageNumber = PageNumber;
     }
 
     /**
-     * Get 搜索关键字 
-     * @return KeyWord 搜索关键字
+     * Get <p>搜索关键字</p> 
+     * @return KeyWord <p>搜索关键字</p>
      */
     public String getKeyWord() {
         return this.KeyWord;
     }
 
     /**
-     * Set 搜索关键字
-     * @param KeyWord 搜索关键字
+     * Set <p>搜索关键字</p>
+     * @param KeyWord <p>搜索关键字</p>
      */
     public void setKeyWord(String KeyWord) {
         this.KeyWord = KeyWord;

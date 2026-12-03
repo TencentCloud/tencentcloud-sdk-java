@@ -24,115 +24,115 @@ import java.util.HashMap;
 public class AddL3ConnRequest extends AbstractModel {
 
     /**
-    * 设置互通网段CIDR1，支持： 10.0.0.0 - 10.255.255.255，172.16.0.0 - 172.31.255.255，192.168.0.0 - 192.168.255.255
+    * <p>设置互通网段CIDR1，支持： 10.0.0.0 - 10.255.255.255，172.16.0.0 - 172.31.255.255，192.168.0.0 - 192.168.255.255</p>
     */
     @SerializedName("Cidr1")
     @Expose
     private String Cidr1;
 
     /**
-    * 设置互通网段CIDR2，支持： 10.0.0.0 - 10.255.255.255，172.16.0.0 - 172.31.255.255，192.168.0.0 - 192.168.255.255
+    * <p>设置互通网段CIDR2，支持： 10.0.0.0 - 10.255.255.255，172.16.0.0 - 172.31.255.255，192.168.0.0 - 192.168.255.255</p>
     */
     @SerializedName("Cidr2")
     @Expose
     private String Cidr2;
 
     /**
-    * CIDR1对应的设备ID
+    * <p>CIDR1对应的设备ID</p>
     */
     @SerializedName("DeviceId1")
     @Expose
     private String DeviceId1;
 
     /**
-    * CIDR2对应的设备ID
+    * <p>CIDR2对应的设备ID</p>
     */
     @SerializedName("DeviceId2")
     @Expose
     private String DeviceId2;
 
     /**
-    * 规则描述
+    * <p>规则描述</p>
     */
     @SerializedName("Description")
     @Expose
     private String Description;
 
     /**
-     * Get 设置互通网段CIDR1，支持： 10.0.0.0 - 10.255.255.255，172.16.0.0 - 172.31.255.255，192.168.0.0 - 192.168.255.255 
-     * @return Cidr1 设置互通网段CIDR1，支持： 10.0.0.0 - 10.255.255.255，172.16.0.0 - 172.31.255.255，192.168.0.0 - 192.168.255.255
+     * Get <p>设置互通网段CIDR1，支持： 10.0.0.0 - 10.255.255.255，172.16.0.0 - 172.31.255.255，192.168.0.0 - 192.168.255.255</p> 
+     * @return Cidr1 <p>设置互通网段CIDR1，支持： 10.0.0.0 - 10.255.255.255，172.16.0.0 - 172.31.255.255，192.168.0.0 - 192.168.255.255</p>
      */
     public String getCidr1() {
         return this.Cidr1;
     }
 
     /**
-     * Set 设置互通网段CIDR1，支持： 10.0.0.0 - 10.255.255.255，172.16.0.0 - 172.31.255.255，192.168.0.0 - 192.168.255.255
-     * @param Cidr1 设置互通网段CIDR1，支持： 10.0.0.0 - 10.255.255.255，172.16.0.0 - 172.31.255.255，192.168.0.0 - 192.168.255.255
+     * Set <p>设置互通网段CIDR1，支持： 10.0.0.0 - 10.255.255.255，172.16.0.0 - 172.31.255.255，192.168.0.0 - 192.168.255.255</p>
+     * @param Cidr1 <p>设置互通网段CIDR1，支持： 10.0.0.0 - 10.255.255.255，172.16.0.0 - 172.31.255.255，192.168.0.0 - 192.168.255.255</p>
      */
     public void setCidr1(String Cidr1) {
         this.Cidr1 = Cidr1;
     }
 
     /**
-     * Get 设置互通网段CIDR2，支持： 10.0.0.0 - 10.255.255.255，172.16.0.0 - 172.31.255.255，192.168.0.0 - 192.168.255.255 
-     * @return Cidr2 设置互通网段CIDR2，支持： 10.0.0.0 - 10.255.255.255，172.16.0.0 - 172.31.255.255，192.168.0.0 - 192.168.255.255
+     * Get <p>设置互通网段CIDR2，支持： 10.0.0.0 - 10.255.255.255，172.16.0.0 - 172.31.255.255，192.168.0.0 - 192.168.255.255</p> 
+     * @return Cidr2 <p>设置互通网段CIDR2，支持： 10.0.0.0 - 10.255.255.255，172.16.0.0 - 172.31.255.255，192.168.0.0 - 192.168.255.255</p>
      */
     public String getCidr2() {
         return this.Cidr2;
     }
 
     /**
-     * Set 设置互通网段CIDR2，支持： 10.0.0.0 - 10.255.255.255，172.16.0.0 - 172.31.255.255，192.168.0.0 - 192.168.255.255
-     * @param Cidr2 设置互通网段CIDR2，支持： 10.0.0.0 - 10.255.255.255，172.16.0.0 - 172.31.255.255，192.168.0.0 - 192.168.255.255
+     * Set <p>设置互通网段CIDR2，支持： 10.0.0.0 - 10.255.255.255，172.16.0.0 - 172.31.255.255，192.168.0.0 - 192.168.255.255</p>
+     * @param Cidr2 <p>设置互通网段CIDR2，支持： 10.0.0.0 - 10.255.255.255，172.16.0.0 - 172.31.255.255，192.168.0.0 - 192.168.255.255</p>
      */
     public void setCidr2(String Cidr2) {
         this.Cidr2 = Cidr2;
     }
 
     /**
-     * Get CIDR1对应的设备ID 
-     * @return DeviceId1 CIDR1对应的设备ID
+     * Get <p>CIDR1对应的设备ID</p> 
+     * @return DeviceId1 <p>CIDR1对应的设备ID</p>
      */
     public String getDeviceId1() {
         return this.DeviceId1;
     }
 
     /**
-     * Set CIDR1对应的设备ID
-     * @param DeviceId1 CIDR1对应的设备ID
+     * Set <p>CIDR1对应的设备ID</p>
+     * @param DeviceId1 <p>CIDR1对应的设备ID</p>
      */
     public void setDeviceId1(String DeviceId1) {
         this.DeviceId1 = DeviceId1;
     }
 
     /**
-     * Get CIDR2对应的设备ID 
-     * @return DeviceId2 CIDR2对应的设备ID
+     * Get <p>CIDR2对应的设备ID</p> 
+     * @return DeviceId2 <p>CIDR2对应的设备ID</p>
      */
     public String getDeviceId2() {
         return this.DeviceId2;
     }
 
     /**
-     * Set CIDR2对应的设备ID
-     * @param DeviceId2 CIDR2对应的设备ID
+     * Set <p>CIDR2对应的设备ID</p>
+     * @param DeviceId2 <p>CIDR2对应的设备ID</p>
      */
     public void setDeviceId2(String DeviceId2) {
         this.DeviceId2 = DeviceId2;
     }
 
     /**
-     * Get 规则描述 
-     * @return Description 规则描述
+     * Get <p>规则描述</p> 
+     * @return Description <p>规则描述</p>
      */
     public String getDescription() {
         return this.Description;
     }
 
     /**
-     * Set 规则描述
-     * @param Description 规则描述
+     * Set <p>规则描述</p>
+     * @param Description <p>规则描述</p>
      */
     public void setDescription(String Description) {
         this.Description = Description;

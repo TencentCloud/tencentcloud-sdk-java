@@ -66,6 +66,20 @@ public class CreateJobRequest extends AbstractModel {
     private String ExecutionId;
 
     /**
+    * <p>任务渠道标签：调用方传入则用，否则兜底 UNKNOWN。</p>
+    */
+    @SerializedName("JobSource")
+    @Expose
+    private String JobSource;
+
+    /**
+    * <p>任务子渠道标签：调用方传入则用，否则为空。</p>
+    */
+    @SerializedName("SourceExtra")
+    @Expose
+    private String SourceExtra;
+
+    /**
     * <p>运行模式，必填。WAREHOUSE / JOB.</p>
     */
     @SerializedName("RunMode")
@@ -236,6 +250,38 @@ public class CreateJobRequest extends AbstractModel {
      */
     public void setExecutionId(String ExecutionId) {
         this.ExecutionId = ExecutionId;
+    }
+
+    /**
+     * Get <p>任务渠道标签：调用方传入则用，否则兜底 UNKNOWN。</p> 
+     * @return JobSource <p>任务渠道标签：调用方传入则用，否则兜底 UNKNOWN。</p>
+     */
+    public String getJobSource() {
+        return this.JobSource;
+    }
+
+    /**
+     * Set <p>任务渠道标签：调用方传入则用，否则兜底 UNKNOWN。</p>
+     * @param JobSource <p>任务渠道标签：调用方传入则用，否则兜底 UNKNOWN。</p>
+     */
+    public void setJobSource(String JobSource) {
+        this.JobSource = JobSource;
+    }
+
+    /**
+     * Get <p>任务子渠道标签：调用方传入则用，否则为空。</p> 
+     * @return SourceExtra <p>任务子渠道标签：调用方传入则用，否则为空。</p>
+     */
+    public String getSourceExtra() {
+        return this.SourceExtra;
+    }
+
+    /**
+     * Set <p>任务子渠道标签：调用方传入则用，否则为空。</p>
+     * @param SourceExtra <p>任务子渠道标签：调用方传入则用，否则为空。</p>
+     */
+    public void setSourceExtra(String SourceExtra) {
+        this.SourceExtra = SourceExtra;
     }
 
     /**
@@ -440,6 +486,12 @@ public class CreateJobRequest extends AbstractModel {
         if (source.ExecutionId != null) {
             this.ExecutionId = new String(source.ExecutionId);
         }
+        if (source.JobSource != null) {
+            this.JobSource = new String(source.JobSource);
+        }
+        if (source.SourceExtra != null) {
+            this.SourceExtra = new String(source.SourceExtra);
+        }
         if (source.RunMode != null) {
             this.RunMode = new String(source.RunMode);
         }
@@ -489,6 +541,8 @@ public class CreateJobRequest extends AbstractModel {
         this.setParamSimple(map, prefix + "MinorType", this.MinorType);
         this.setParamSimple(map, prefix + "FlowId", this.FlowId);
         this.setParamSimple(map, prefix + "ExecutionId", this.ExecutionId);
+        this.setParamSimple(map, prefix + "JobSource", this.JobSource);
+        this.setParamSimple(map, prefix + "SourceExtra", this.SourceExtra);
         this.setParamSimple(map, prefix + "RunMode", this.RunMode);
         this.setParamSimple(map, prefix + "WarehouseId", this.WarehouseId);
         this.setParamSimple(map, prefix + "RuntimeCode", this.RuntimeCode);

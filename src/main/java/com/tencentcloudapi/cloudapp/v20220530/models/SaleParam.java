@@ -24,14 +24,14 @@ import java.util.HashMap;
 public class SaleParam extends AbstractModel {
 
     /**
-    * 售卖参数标识
+    * <p>售卖参数标识</p>
     */
     @SerializedName("ParamKey")
     @Expose
     private String ParamKey;
 
     /**
-    * 售卖参数的展示名称
+    * <p>售卖参数的展示名称</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("ParamKeyName")
@@ -39,21 +39,21 @@ public class SaleParam extends AbstractModel {
     private String ParamKeyName;
 
     /**
-    * 参数 Id
+    * <p>参数 Id</p>
     */
     @SerializedName("ParamId")
     @Expose
     private String ParamId;
 
     /**
-    * 参数值 Id
+    * <p>参数值 Id</p>
     */
     @SerializedName("ParamValueId")
     @Expose
     private String ParamValueId;
 
     /**
-    * 售卖参数值，当ParamType=Quant时，该值有可能为Null
+    * <p>售卖参数值，当ParamType=Quant时，该值有可能为Null</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("ParamValue")
@@ -61,7 +61,7 @@ public class SaleParam extends AbstractModel {
     private String ParamValue;
 
     /**
-    * 售卖参数值的展示名称
+    * <p>售卖参数值的展示名称</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("ParamValueName")
@@ -69,7 +69,7 @@ public class SaleParam extends AbstractModel {
     private String ParamValueName;
 
     /**
-    * 售卖参数的类型，目前支持枚举类Enum/数量类Quant
+    * <p>售卖参数的类型，目前支持枚举类Enum/数量类Quant</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("ParamType")
@@ -77,46 +77,53 @@ public class SaleParam extends AbstractModel {
     private String ParamType;
 
     /**
-    * 模块ID
+    * <p>模块ID</p>
     */
     @SerializedName("ModuleId")
     @Expose
     private String ModuleId;
 
     /**
-    * 模块key
+    * <p>模块key</p>
     */
     @SerializedName("ModuleKey")
     @Expose
     private String ModuleKey;
 
     /**
-    * 模块名称
+    * <p>模块名称</p>
     */
     @SerializedName("ModuleName")
     @Expose
     private String ModuleName;
 
     /**
-     * Get 售卖参数标识 
-     * @return ParamKey 售卖参数标识
+    * <p>规格单位</p>
+    */
+    @SerializedName("ParamUnit")
+    @Expose
+    private String ParamUnit;
+
+    /**
+     * Get <p>售卖参数标识</p> 
+     * @return ParamKey <p>售卖参数标识</p>
      */
     public String getParamKey() {
         return this.ParamKey;
     }
 
     /**
-     * Set 售卖参数标识
-     * @param ParamKey 售卖参数标识
+     * Set <p>售卖参数标识</p>
+     * @param ParamKey <p>售卖参数标识</p>
      */
     public void setParamKey(String ParamKey) {
         this.ParamKey = ParamKey;
     }
 
     /**
-     * Get 售卖参数的展示名称
+     * Get <p>售卖参数的展示名称</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return ParamKeyName 售卖参数的展示名称
+     * @return ParamKeyName <p>售卖参数的展示名称</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public String getParamKeyName() {
@@ -124,9 +131,9 @@ public class SaleParam extends AbstractModel {
     }
 
     /**
-     * Set 售卖参数的展示名称
+     * Set <p>售卖参数的展示名称</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param ParamKeyName 售卖参数的展示名称
+     * @param ParamKeyName <p>售卖参数的展示名称</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setParamKeyName(String ParamKeyName) {
@@ -134,41 +141,41 @@ public class SaleParam extends AbstractModel {
     }
 
     /**
-     * Get 参数 Id 
-     * @return ParamId 参数 Id
+     * Get <p>参数 Id</p> 
+     * @return ParamId <p>参数 Id</p>
      */
     public String getParamId() {
         return this.ParamId;
     }
 
     /**
-     * Set 参数 Id
-     * @param ParamId 参数 Id
+     * Set <p>参数 Id</p>
+     * @param ParamId <p>参数 Id</p>
      */
     public void setParamId(String ParamId) {
         this.ParamId = ParamId;
     }
 
     /**
-     * Get 参数值 Id 
-     * @return ParamValueId 参数值 Id
+     * Get <p>参数值 Id</p> 
+     * @return ParamValueId <p>参数值 Id</p>
      */
     public String getParamValueId() {
         return this.ParamValueId;
     }
 
     /**
-     * Set 参数值 Id
-     * @param ParamValueId 参数值 Id
+     * Set <p>参数值 Id</p>
+     * @param ParamValueId <p>参数值 Id</p>
      */
     public void setParamValueId(String ParamValueId) {
         this.ParamValueId = ParamValueId;
     }
 
     /**
-     * Get 售卖参数值，当ParamType=Quant时，该值有可能为Null
+     * Get <p>售卖参数值，当ParamType=Quant时，该值有可能为Null</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return ParamValue 售卖参数值，当ParamType=Quant时，该值有可能为Null
+     * @return ParamValue <p>售卖参数值，当ParamType=Quant时，该值有可能为Null</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public String getParamValue() {
@@ -176,9 +183,9 @@ public class SaleParam extends AbstractModel {
     }
 
     /**
-     * Set 售卖参数值，当ParamType=Quant时，该值有可能为Null
+     * Set <p>售卖参数值，当ParamType=Quant时，该值有可能为Null</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param ParamValue 售卖参数值，当ParamType=Quant时，该值有可能为Null
+     * @param ParamValue <p>售卖参数值，当ParamType=Quant时，该值有可能为Null</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setParamValue(String ParamValue) {
@@ -186,9 +193,9 @@ public class SaleParam extends AbstractModel {
     }
 
     /**
-     * Get 售卖参数值的展示名称
+     * Get <p>售卖参数值的展示名称</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return ParamValueName 售卖参数值的展示名称
+     * @return ParamValueName <p>售卖参数值的展示名称</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public String getParamValueName() {
@@ -196,9 +203,9 @@ public class SaleParam extends AbstractModel {
     }
 
     /**
-     * Set 售卖参数值的展示名称
+     * Set <p>售卖参数值的展示名称</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param ParamValueName 售卖参数值的展示名称
+     * @param ParamValueName <p>售卖参数值的展示名称</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setParamValueName(String ParamValueName) {
@@ -206,9 +213,9 @@ public class SaleParam extends AbstractModel {
     }
 
     /**
-     * Get 售卖参数的类型，目前支持枚举类Enum/数量类Quant
+     * Get <p>售卖参数的类型，目前支持枚举类Enum/数量类Quant</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return ParamType 售卖参数的类型，目前支持枚举类Enum/数量类Quant
+     * @return ParamType <p>售卖参数的类型，目前支持枚举类Enum/数量类Quant</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public String getParamType() {
@@ -216,9 +223,9 @@ public class SaleParam extends AbstractModel {
     }
 
     /**
-     * Set 售卖参数的类型，目前支持枚举类Enum/数量类Quant
+     * Set <p>售卖参数的类型，目前支持枚举类Enum/数量类Quant</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param ParamType 售卖参数的类型，目前支持枚举类Enum/数量类Quant
+     * @param ParamType <p>售卖参数的类型，目前支持枚举类Enum/数量类Quant</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setParamType(String ParamType) {
@@ -226,51 +233,67 @@ public class SaleParam extends AbstractModel {
     }
 
     /**
-     * Get 模块ID 
-     * @return ModuleId 模块ID
+     * Get <p>模块ID</p> 
+     * @return ModuleId <p>模块ID</p>
      */
     public String getModuleId() {
         return this.ModuleId;
     }
 
     /**
-     * Set 模块ID
-     * @param ModuleId 模块ID
+     * Set <p>模块ID</p>
+     * @param ModuleId <p>模块ID</p>
      */
     public void setModuleId(String ModuleId) {
         this.ModuleId = ModuleId;
     }
 
     /**
-     * Get 模块key 
-     * @return ModuleKey 模块key
+     * Get <p>模块key</p> 
+     * @return ModuleKey <p>模块key</p>
      */
     public String getModuleKey() {
         return this.ModuleKey;
     }
 
     /**
-     * Set 模块key
-     * @param ModuleKey 模块key
+     * Set <p>模块key</p>
+     * @param ModuleKey <p>模块key</p>
      */
     public void setModuleKey(String ModuleKey) {
         this.ModuleKey = ModuleKey;
     }
 
     /**
-     * Get 模块名称 
-     * @return ModuleName 模块名称
+     * Get <p>模块名称</p> 
+     * @return ModuleName <p>模块名称</p>
      */
     public String getModuleName() {
         return this.ModuleName;
     }
 
     /**
-     * Set 模块名称
-     * @param ModuleName 模块名称
+     * Set <p>模块名称</p>
+     * @param ModuleName <p>模块名称</p>
      */
     public void setModuleName(String ModuleName) {
         this.ModuleName = ModuleName;
+    }
+
+    /**
+     * Get <p>规格单位</p> 
+     * @return ParamUnit <p>规格单位</p>
+     */
+    public String getParamUnit() {
+        return this.ParamUnit;
+    }
+
+    /**
+     * Set <p>规格单位</p>
+     * @param ParamUnit <p>规格单位</p>
+     */
+    public void setParamUnit(String ParamUnit) {
+        this.ParamUnit = ParamUnit;
     }
 
     public SaleParam() {
@@ -311,6 +334,9 @@ public class SaleParam extends AbstractModel {
         if (source.ModuleName != null) {
             this.ModuleName = new String(source.ModuleName);
         }
+        if (source.ParamUnit != null) {
+            this.ParamUnit = new String(source.ParamUnit);
+        }
     }
 
 
@@ -328,6 +354,7 @@ public class SaleParam extends AbstractModel {
         this.setParamSimple(map, prefix + "ModuleId", this.ModuleId);
         this.setParamSimple(map, prefix + "ModuleKey", this.ModuleKey);
         this.setParamSimple(map, prefix + "ModuleName", this.ModuleName);
+        this.setParamSimple(map, prefix + "ParamUnit", this.ParamUnit);
 
     }
 }

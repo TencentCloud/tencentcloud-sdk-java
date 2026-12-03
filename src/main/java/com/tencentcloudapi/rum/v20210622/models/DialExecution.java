@@ -144,6 +144,13 @@ public class DialExecution extends AbstractModel {
     private String SessionId;
 
     /**
+    * <p>执行拨测的客户端操作系统，例如 Android、iOS 或 Mac OS X。</p>
+    */
+    @SerializedName("Os")
+    @Expose
+    private String Os;
+
+    /**
      * Get <p>任务 ID</p> 
      * @return TaskId <p>任务 ID</p>
      */
@@ -419,6 +426,22 @@ public class DialExecution extends AbstractModel {
         this.SessionId = SessionId;
     }
 
+    /**
+     * Get <p>执行拨测的客户端操作系统，例如 Android、iOS 或 Mac OS X。</p> 
+     * @return Os <p>执行拨测的客户端操作系统，例如 Android、iOS 或 Mac OS X。</p>
+     */
+    public String getOs() {
+        return this.Os;
+    }
+
+    /**
+     * Set <p>执行拨测的客户端操作系统，例如 Android、iOS 或 Mac OS X。</p>
+     * @param Os <p>执行拨测的客户端操作系统，例如 Android、iOS 或 Mac OS X。</p>
+     */
+    public void setOs(String Os) {
+        this.Os = Os;
+    }
+
     public DialExecution() {
     }
 
@@ -484,6 +507,9 @@ public class DialExecution extends AbstractModel {
         if (source.SessionId != null) {
             this.SessionId = new String(source.SessionId);
         }
+        if (source.Os != null) {
+            this.Os = new String(source.Os);
+        }
     }
 
 
@@ -508,6 +534,7 @@ public class DialExecution extends AbstractModel {
         this.setParamSimple(map, prefix + "AvgDuration", this.AvgDuration);
         this.setParamSimple(map, prefix + "HasMTR", this.HasMTR);
         this.setParamSimple(map, prefix + "SessionId", this.SessionId);
+        this.setParamSimple(map, prefix + "Os", this.Os);
 
     }
 }

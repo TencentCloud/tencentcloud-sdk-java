@@ -24,69 +24,69 @@ import java.util.HashMap;
 public class SetNotifyUrlRequest extends AbstractModel {
 
     /**
-    * 告警通知回调url
+    * <p>告警通知回调url</p>
     */
     @SerializedName("NotifyUrl")
     @Expose
     private String NotifyUrl;
 
     /**
-    * 告警通知回调key
+    * <p>告警通知回调key</p>
     */
     @SerializedName("CallbackKey")
     @Expose
     private String CallbackKey;
 
     /**
-    * 流量包的告警阈值
+    * <p>流量包的告警阈值，设置阈值时则Url和Key不能为空</p><p>单位：%</p>
     */
     @SerializedName("AlarmValue")
     @Expose
     private Long AlarmValue;
 
     /**
-     * Get 告警通知回调url 
-     * @return NotifyUrl 告警通知回调url
+     * Get <p>告警通知回调url</p> 
+     * @return NotifyUrl <p>告警通知回调url</p>
      */
     public String getNotifyUrl() {
         return this.NotifyUrl;
     }
 
     /**
-     * Set 告警通知回调url
-     * @param NotifyUrl 告警通知回调url
+     * Set <p>告警通知回调url</p>
+     * @param NotifyUrl <p>告警通知回调url</p>
      */
     public void setNotifyUrl(String NotifyUrl) {
         this.NotifyUrl = NotifyUrl;
     }
 
     /**
-     * Get 告警通知回调key 
-     * @return CallbackKey 告警通知回调key
+     * Get <p>告警通知回调key</p> 
+     * @return CallbackKey <p>告警通知回调key</p>
      */
     public String getCallbackKey() {
         return this.CallbackKey;
     }
 
     /**
-     * Set 告警通知回调key
-     * @param CallbackKey 告警通知回调key
+     * Set <p>告警通知回调key</p>
+     * @param CallbackKey <p>告警通知回调key</p>
      */
     public void setCallbackKey(String CallbackKey) {
         this.CallbackKey = CallbackKey;
     }
 
     /**
-     * Get 流量包的告警阈值 
-     * @return AlarmValue 流量包的告警阈值
+     * Get <p>流量包的告警阈值，设置阈值时则Url和Key不能为空</p><p>单位：%</p> 
+     * @return AlarmValue <p>流量包的告警阈值，设置阈值时则Url和Key不能为空</p><p>单位：%</p>
      */
     public Long getAlarmValue() {
         return this.AlarmValue;
     }
 
     /**
-     * Set 流量包的告警阈值
-     * @param AlarmValue 流量包的告警阈值
+     * Set <p>流量包的告警阈值，设置阈值时则Url和Key不能为空</p><p>单位：%</p>
+     * @param AlarmValue <p>流量包的告警阈值，设置阈值时则Url和Key不能为空</p><p>单位：%</p>
      */
     public void setAlarmValue(Long AlarmValue) {
         this.AlarmValue = AlarmValue;

@@ -38,7 +38,7 @@ public class AddCustomerGatewayClusterRequest extends AbstractModel {
     private String BigArea;
 
     /**
-    * <p>地域标识。最大 32 字符。例如 ap-guangzhou。</p>
+    * <p>地域标识。最大 32 字符，例如 ap-guangzhou，具体取值可联系产品同学获取。</p>
     */
     @SerializedName("RegionId")
     @Expose
@@ -77,16 +77,16 @@ public class AddCustomerGatewayClusterRequest extends AbstractModel {
     }
 
     /**
-     * Get <p>地域标识。最大 32 字符。例如 ap-guangzhou。</p> 
-     * @return RegionId <p>地域标识。最大 32 字符。例如 ap-guangzhou。</p>
+     * Get <p>地域标识。最大 32 字符，例如 ap-guangzhou，具体取值可联系产品同学获取。</p> 
+     * @return RegionId <p>地域标识。最大 32 字符，例如 ap-guangzhou，具体取值可联系产品同学获取。</p>
      */
     public String getRegionId() {
         return this.RegionId;
     }
 
     /**
-     * Set <p>地域标识。最大 32 字符。例如 ap-guangzhou。</p>
-     * @param RegionId <p>地域标识。最大 32 字符。例如 ap-guangzhou。</p>
+     * Set <p>地域标识。最大 32 字符，例如 ap-guangzhou，具体取值可联系产品同学获取。</p>
+     * @param RegionId <p>地域标识。最大 32 字符，例如 ap-guangzhou，具体取值可联系产品同学获取。</p>
      */
     public void setRegionId(String RegionId) {
         this.RegionId = RegionId;

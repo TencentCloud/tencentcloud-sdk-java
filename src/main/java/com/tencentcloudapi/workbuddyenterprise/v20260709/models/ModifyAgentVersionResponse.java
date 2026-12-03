@@ -24,77 +24,77 @@ import java.util.HashMap;
 public class ModifyAgentVersionResponse extends AbstractModel {
 
     /**
-    * 版本 ID
+    * <p>版本 ID</p>
     */
     @SerializedName("VersionId")
     @Expose
     private String VersionId;
 
     /**
-    * Agent 业务 ID
+    * <p>Agent 业务 ID</p>
     */
     @SerializedName("AgentId")
     @Expose
     private String AgentId;
 
     /**
-    * 版本名称
+    * <p>版本名称</p>
     */
     @SerializedName("VersionName")
     @Expose
     private String VersionName;
 
     /**
-    * 版本类型：DEFAULT / TEST / PROD
+    * <p>版本类型：DEFAULT / TEST / PROD</p>
     */
     @SerializedName("VersionType")
     @Expose
     private String VersionType;
 
     /**
-    * 版本变更说明
+    * <p>版本变更说明</p>
     */
     @SerializedName("Description")
     @Expose
     private String Description;
 
     /**
-    * 模型标识
+    * <p>模型标识</p>
     */
     @SerializedName("Model")
     @Expose
     private String Model;
 
     /**
-    * Manifest v2.0 精简 manifest 原文（JSON 字符串）
+    * <p>Manifest v2.0 精简 manifest 原文（JSON 字符串）</p>
     */
     @SerializedName("Manifest")
     @Expose
     private String Manifest;
 
     /**
-    * 版本状态：DRAFT / ENABLED / DISABLED
+    * <p>版本状态：DRAFT / ENABLED / DISABLED</p>
     */
     @SerializedName("Status")
     @Expose
     private String Status;
 
     /**
-    * 创建时间
+    * <p>创建时间</p>
     */
     @SerializedName("CreatedTime")
     @Expose
     private String CreatedTime;
 
     /**
-    * 更新时间
+    * <p>更新时间</p>
     */
     @SerializedName("ModifiedTime")
     @Expose
     private String ModifiedTime;
 
     /**
-    * 绑定的沙箱模板 ID；未绑定时为空，创建会话沙箱使用系统默认模板。
+    * <p>绑定的沙箱模板 ID；未绑定时为空，创建会话沙箱使用系统默认模板。</p>
     */
     @SerializedName("SandboxTemplateId")
     @Expose
@@ -108,176 +108,176 @@ public class ModifyAgentVersionResponse extends AbstractModel {
     private String RequestId;
 
     /**
-     * Get 版本 ID 
-     * @return VersionId 版本 ID
+     * Get <p>版本 ID</p> 
+     * @return VersionId <p>版本 ID</p>
      */
     public String getVersionId() {
         return this.VersionId;
     }
 
     /**
-     * Set 版本 ID
-     * @param VersionId 版本 ID
+     * Set <p>版本 ID</p>
+     * @param VersionId <p>版本 ID</p>
      */
     public void setVersionId(String VersionId) {
         this.VersionId = VersionId;
     }
 
     /**
-     * Get Agent 业务 ID 
-     * @return AgentId Agent 业务 ID
+     * Get <p>Agent 业务 ID</p> 
+     * @return AgentId <p>Agent 业务 ID</p>
      */
     public String getAgentId() {
         return this.AgentId;
     }
 
     /**
-     * Set Agent 业务 ID
-     * @param AgentId Agent 业务 ID
+     * Set <p>Agent 业务 ID</p>
+     * @param AgentId <p>Agent 业务 ID</p>
      */
     public void setAgentId(String AgentId) {
         this.AgentId = AgentId;
     }
 
     /**
-     * Get 版本名称 
-     * @return VersionName 版本名称
+     * Get <p>版本名称</p> 
+     * @return VersionName <p>版本名称</p>
      */
     public String getVersionName() {
         return this.VersionName;
     }
 
     /**
-     * Set 版本名称
-     * @param VersionName 版本名称
+     * Set <p>版本名称</p>
+     * @param VersionName <p>版本名称</p>
      */
     public void setVersionName(String VersionName) {
         this.VersionName = VersionName;
     }
 
     /**
-     * Get 版本类型：DEFAULT / TEST / PROD 
-     * @return VersionType 版本类型：DEFAULT / TEST / PROD
+     * Get <p>版本类型：DEFAULT / TEST / PROD</p> 
+     * @return VersionType <p>版本类型：DEFAULT / TEST / PROD</p>
      */
     public String getVersionType() {
         return this.VersionType;
     }
 
     /**
-     * Set 版本类型：DEFAULT / TEST / PROD
-     * @param VersionType 版本类型：DEFAULT / TEST / PROD
+     * Set <p>版本类型：DEFAULT / TEST / PROD</p>
+     * @param VersionType <p>版本类型：DEFAULT / TEST / PROD</p>
      */
     public void setVersionType(String VersionType) {
         this.VersionType = VersionType;
     }
 
     /**
-     * Get 版本变更说明 
-     * @return Description 版本变更说明
+     * Get <p>版本变更说明</p> 
+     * @return Description <p>版本变更说明</p>
      */
     public String getDescription() {
         return this.Description;
     }
 
     /**
-     * Set 版本变更说明
-     * @param Description 版本变更说明
+     * Set <p>版本变更说明</p>
+     * @param Description <p>版本变更说明</p>
      */
     public void setDescription(String Description) {
         this.Description = Description;
     }
 
     /**
-     * Get 模型标识 
-     * @return Model 模型标识
+     * Get <p>模型标识</p> 
+     * @return Model <p>模型标识</p>
      */
     public String getModel() {
         return this.Model;
     }
 
     /**
-     * Set 模型标识
-     * @param Model 模型标识
+     * Set <p>模型标识</p>
+     * @param Model <p>模型标识</p>
      */
     public void setModel(String Model) {
         this.Model = Model;
     }
 
     /**
-     * Get Manifest v2.0 精简 manifest 原文（JSON 字符串） 
-     * @return Manifest Manifest v2.0 精简 manifest 原文（JSON 字符串）
+     * Get <p>Manifest v2.0 精简 manifest 原文（JSON 字符串）</p> 
+     * @return Manifest <p>Manifest v2.0 精简 manifest 原文（JSON 字符串）</p>
      */
     public String getManifest() {
         return this.Manifest;
     }
 
     /**
-     * Set Manifest v2.0 精简 manifest 原文（JSON 字符串）
-     * @param Manifest Manifest v2.0 精简 manifest 原文（JSON 字符串）
+     * Set <p>Manifest v2.0 精简 manifest 原文（JSON 字符串）</p>
+     * @param Manifest <p>Manifest v2.0 精简 manifest 原文（JSON 字符串）</p>
      */
     public void setManifest(String Manifest) {
         this.Manifest = Manifest;
     }
 
     /**
-     * Get 版本状态：DRAFT / ENABLED / DISABLED 
-     * @return Status 版本状态：DRAFT / ENABLED / DISABLED
+     * Get <p>版本状态：DRAFT / ENABLED / DISABLED</p> 
+     * @return Status <p>版本状态：DRAFT / ENABLED / DISABLED</p>
      */
     public String getStatus() {
         return this.Status;
     }
 
     /**
-     * Set 版本状态：DRAFT / ENABLED / DISABLED
-     * @param Status 版本状态：DRAFT / ENABLED / DISABLED
+     * Set <p>版本状态：DRAFT / ENABLED / DISABLED</p>
+     * @param Status <p>版本状态：DRAFT / ENABLED / DISABLED</p>
      */
     public void setStatus(String Status) {
         this.Status = Status;
     }
 
     /**
-     * Get 创建时间 
-     * @return CreatedTime 创建时间
+     * Get <p>创建时间</p> 
+     * @return CreatedTime <p>创建时间</p>
      */
     public String getCreatedTime() {
         return this.CreatedTime;
     }
 
     /**
-     * Set 创建时间
-     * @param CreatedTime 创建时间
+     * Set <p>创建时间</p>
+     * @param CreatedTime <p>创建时间</p>
      */
     public void setCreatedTime(String CreatedTime) {
         this.CreatedTime = CreatedTime;
     }
 
     /**
-     * Get 更新时间 
-     * @return ModifiedTime 更新时间
+     * Get <p>更新时间</p> 
+     * @return ModifiedTime <p>更新时间</p>
      */
     public String getModifiedTime() {
         return this.ModifiedTime;
     }
 
     /**
-     * Set 更新时间
-     * @param ModifiedTime 更新时间
+     * Set <p>更新时间</p>
+     * @param ModifiedTime <p>更新时间</p>
      */
     public void setModifiedTime(String ModifiedTime) {
         this.ModifiedTime = ModifiedTime;
     }
 
     /**
-     * Get 绑定的沙箱模板 ID；未绑定时为空，创建会话沙箱使用系统默认模板。 
-     * @return SandboxTemplateId 绑定的沙箱模板 ID；未绑定时为空，创建会话沙箱使用系统默认模板。
+     * Get <p>绑定的沙箱模板 ID；未绑定时为空，创建会话沙箱使用系统默认模板。</p> 
+     * @return SandboxTemplateId <p>绑定的沙箱模板 ID；未绑定时为空，创建会话沙箱使用系统默认模板。</p>
      */
     public String getSandboxTemplateId() {
         return this.SandboxTemplateId;
     }
 
     /**
-     * Set 绑定的沙箱模板 ID；未绑定时为空，创建会话沙箱使用系统默认模板。
-     * @param SandboxTemplateId 绑定的沙箱模板 ID；未绑定时为空，创建会话沙箱使用系统默认模板。
+     * Set <p>绑定的沙箱模板 ID；未绑定时为空，创建会话沙箱使用系统默认模板。</p>
+     * @param SandboxTemplateId <p>绑定的沙箱模板 ID；未绑定时为空，创建会话沙箱使用系统默认模板。</p>
      */
     public void setSandboxTemplateId(String SandboxTemplateId) {
         this.SandboxTemplateId = SandboxTemplateId;

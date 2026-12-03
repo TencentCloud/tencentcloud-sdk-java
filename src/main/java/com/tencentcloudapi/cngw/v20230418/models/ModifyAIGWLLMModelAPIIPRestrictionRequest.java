@@ -38,7 +38,7 @@ public class ModifyAIGWLLMModelAPIIPRestrictionRequest extends AbstractModel {
     private String ModelAPIId;
 
     /**
-    * <p>是否启用 IP 黑白名单</p>
+    * <p>是否启用 IP 黑白名单。省略时默认启用；传 false 表示关闭。启用时须同时传入 RestrictionType 和 AddressList。</p>
     */
     @SerializedName("Enable")
     @Expose
@@ -91,16 +91,16 @@ public class ModifyAIGWLLMModelAPIIPRestrictionRequest extends AbstractModel {
     }
 
     /**
-     * Get <p>是否启用 IP 黑白名单</p> 
-     * @return Enable <p>是否启用 IP 黑白名单</p>
+     * Get <p>是否启用 IP 黑白名单。省略时默认启用；传 false 表示关闭。启用时须同时传入 RestrictionType 和 AddressList。</p> 
+     * @return Enable <p>是否启用 IP 黑白名单。省略时默认启用；传 false 表示关闭。启用时须同时传入 RestrictionType 和 AddressList。</p>
      */
     public Boolean getEnable() {
         return this.Enable;
     }
 
     /**
-     * Set <p>是否启用 IP 黑白名单</p>
-     * @param Enable <p>是否启用 IP 黑白名单</p>
+     * Set <p>是否启用 IP 黑白名单。省略时默认启用；传 false 表示关闭。启用时须同时传入 RestrictionType 和 AddressList。</p>
+     * @param Enable <p>是否启用 IP 黑白名单。省略时默认启用；传 false 表示关闭。启用时须同时传入 RestrictionType 和 AddressList。</p>
      */
     public void setEnable(Boolean Enable) {
         this.Enable = Enable;

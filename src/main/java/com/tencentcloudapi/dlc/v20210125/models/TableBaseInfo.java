@@ -297,7 +297,9 @@ public class TableBaseInfo extends AbstractModel {
 注意：此字段可能返回 null，表示取不到有效值。 
      * @return SmartPolicy 智能数据治理配置项
 注意：此字段可能返回 null，表示取不到有效值。
+     * @deprecated
      */
+    @Deprecated
     public SmartPolicy getSmartPolicy() {
         return this.SmartPolicy;
     }
@@ -307,7 +309,9 @@ public class TableBaseInfo extends AbstractModel {
 注意：此字段可能返回 null，表示取不到有效值。
      * @param SmartPolicy 智能数据治理配置项
 注意：此字段可能返回 null，表示取不到有效值。
+     * @deprecated
      */
+    @Deprecated
     public void setSmartPolicy(SmartPolicy SmartPolicy) {
         this.SmartPolicy = SmartPolicy;
     }

@@ -24,21 +24,21 @@ import java.util.HashMap;
 public class SystemCompliancePack extends AbstractModel {
 
     /**
-    * 合规包ID
+    * <p>合规包ID</p>
     */
     @SerializedName("CompliancePackId")
     @Expose
     private String CompliancePackId;
 
     /**
-    * 名称
+    * <p>名称</p>
     */
     @SerializedName("CompliancePackName")
     @Expose
     private String CompliancePackName;
 
     /**
-    * 描述
+    * <p>描述</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("Description")
@@ -46,16 +46,14 @@ public class SystemCompliancePack extends AbstractModel {
     private String Description;
 
     /**
-    * 合规包风险等级1：高风险。
-2：中风险。
-3：低风险。
+    * <p>合规包风险等级1：高风险。<br>2：中风险。<br>3：低风险。</p>
     */
     @SerializedName("RiskLevel")
     @Expose
     private Long RiskLevel;
 
     /**
-    * 合规包规则信息
+    * <p>合规包规则信息</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("ConfigRules")
@@ -63,41 +61,56 @@ public class SystemCompliancePack extends AbstractModel {
     private CompliancePackRuleForManage [] ConfigRules;
 
     /**
-     * Get 合规包ID 
-     * @return CompliancePackId 合规包ID
+    * <p>合规包英文字段</p>
+    */
+    @SerializedName("CompliancePackNameEn")
+    @Expose
+    private String CompliancePackNameEn;
+
+    /**
+    * <p>描述英文字段</p>
+注意：此字段可能返回 null，表示取不到有效值。
+    */
+    @SerializedName("DescriptionEn")
+    @Expose
+    private String DescriptionEn;
+
+    /**
+     * Get <p>合规包ID</p> 
+     * @return CompliancePackId <p>合规包ID</p>
      */
     public String getCompliancePackId() {
         return this.CompliancePackId;
     }
 
     /**
-     * Set 合规包ID
-     * @param CompliancePackId 合规包ID
+     * Set <p>合规包ID</p>
+     * @param CompliancePackId <p>合规包ID</p>
      */
     public void setCompliancePackId(String CompliancePackId) {
         this.CompliancePackId = CompliancePackId;
     }
 
     /**
-     * Get 名称 
-     * @return CompliancePackName 名称
+     * Get <p>名称</p> 
+     * @return CompliancePackName <p>名称</p>
      */
     public String getCompliancePackName() {
         return this.CompliancePackName;
     }
 
     /**
-     * Set 名称
-     * @param CompliancePackName 名称
+     * Set <p>名称</p>
+     * @param CompliancePackName <p>名称</p>
      */
     public void setCompliancePackName(String CompliancePackName) {
         this.CompliancePackName = CompliancePackName;
     }
 
     /**
-     * Get 描述
+     * Get <p>描述</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return Description 描述
+     * @return Description <p>描述</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public String getDescription() {
@@ -105,9 +118,9 @@ public class SystemCompliancePack extends AbstractModel {
     }
 
     /**
-     * Set 描述
+     * Set <p>描述</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param Description 描述
+     * @param Description <p>描述</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setDescription(String Description) {
@@ -115,33 +128,25 @@ public class SystemCompliancePack extends AbstractModel {
     }
 
     /**
-     * Get 合规包风险等级1：高风险。
-2：中风险。
-3：低风险。 
-     * @return RiskLevel 合规包风险等级1：高风险。
-2：中风险。
-3：低风险。
+     * Get <p>合规包风险等级1：高风险。<br>2：中风险。<br>3：低风险。</p> 
+     * @return RiskLevel <p>合规包风险等级1：高风险。<br>2：中风险。<br>3：低风险。</p>
      */
     public Long getRiskLevel() {
         return this.RiskLevel;
     }
 
     /**
-     * Set 合规包风险等级1：高风险。
-2：中风险。
-3：低风险。
-     * @param RiskLevel 合规包风险等级1：高风险。
-2：中风险。
-3：低风险。
+     * Set <p>合规包风险等级1：高风险。<br>2：中风险。<br>3：低风险。</p>
+     * @param RiskLevel <p>合规包风险等级1：高风险。<br>2：中风险。<br>3：低风险。</p>
      */
     public void setRiskLevel(Long RiskLevel) {
         this.RiskLevel = RiskLevel;
     }
 
     /**
-     * Get 合规包规则信息
+     * Get <p>合规包规则信息</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return ConfigRules 合规包规则信息
+     * @return ConfigRules <p>合规包规则信息</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public CompliancePackRuleForManage [] getConfigRules() {
@@ -149,13 +154,49 @@ public class SystemCompliancePack extends AbstractModel {
     }
 
     /**
-     * Set 合规包规则信息
+     * Set <p>合规包规则信息</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param ConfigRules 合规包规则信息
+     * @param ConfigRules <p>合规包规则信息</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setConfigRules(CompliancePackRuleForManage [] ConfigRules) {
         this.ConfigRules = ConfigRules;
+    }
+
+    /**
+     * Get <p>合规包英文字段</p> 
+     * @return CompliancePackNameEn <p>合规包英文字段</p>
+     */
+    public String getCompliancePackNameEn() {
+        return this.CompliancePackNameEn;
+    }
+
+    /**
+     * Set <p>合规包英文字段</p>
+     * @param CompliancePackNameEn <p>合规包英文字段</p>
+     */
+    public void setCompliancePackNameEn(String CompliancePackNameEn) {
+        this.CompliancePackNameEn = CompliancePackNameEn;
+    }
+
+    /**
+     * Get <p>描述英文字段</p>
+注意：此字段可能返回 null，表示取不到有效值。 
+     * @return DescriptionEn <p>描述英文字段</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public String getDescriptionEn() {
+        return this.DescriptionEn;
+    }
+
+    /**
+     * Set <p>描述英文字段</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     * @param DescriptionEn <p>描述英文字段</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public void setDescriptionEn(String DescriptionEn) {
+        this.DescriptionEn = DescriptionEn;
     }
 
     public SystemCompliancePack() {
@@ -184,6 +225,12 @@ public class SystemCompliancePack extends AbstractModel {
                 this.ConfigRules[i] = new CompliancePackRuleForManage(source.ConfigRules[i]);
             }
         }
+        if (source.CompliancePackNameEn != null) {
+            this.CompliancePackNameEn = new String(source.CompliancePackNameEn);
+        }
+        if (source.DescriptionEn != null) {
+            this.DescriptionEn = new String(source.DescriptionEn);
+        }
     }
 
 
@@ -196,6 +243,8 @@ public class SystemCompliancePack extends AbstractModel {
         this.setParamSimple(map, prefix + "Description", this.Description);
         this.setParamSimple(map, prefix + "RiskLevel", this.RiskLevel);
         this.setParamArrayObj(map, prefix + "ConfigRules.", this.ConfigRules);
+        this.setParamSimple(map, prefix + "CompliancePackNameEn", this.CompliancePackNameEn);
+        this.setParamSimple(map, prefix + "DescriptionEn", this.DescriptionEn);
 
     }
 }

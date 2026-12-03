@@ -24,231 +24,161 @@ import java.util.HashMap;
 public class OrderFlowPackageRequest extends AbstractModel {
 
     /**
-    * 流量包规格类型。可取值如下：
-DEVICE_1_FLOW_20G、DEVICE_2_FLOW_50G、
-DEVICE_3_FLOW_100G、
-DEVICE_5_FLOW_500G，分别代表20G、50G、100G、500G档位的流量包。
-档位也影响流量包可绑定的设备数量上限：
-20G：最多绑定1个设备
-50G：最多绑定2个设备
-100G：最多绑定3个设备
-500G：最多绑定5个设备
+    * <p>流量包规格类型。可取值如下：<br>DEVICE_1_FLOW_20G、DEVICE_2_FLOW_50G、<br>DEVICE_3_FLOW_100G、<br>DEVICE_5_FLOW_500G，分别代表20G、50G、100G、500G档位的流量包。<br>档位也影响流量包可绑定的设备数量上限：<br>20G：最多绑定1个设备<br>50G：最多绑定2个设备<br>100G：最多绑定3个设备<br>500G：最多绑定5个设备</p>
     */
     @SerializedName("PackageType")
     @Expose
     private String PackageType;
 
     /**
-    * 流量包绑定的设备ID列表。捆绑设备个数上限取决于包的规格档位：
-20G：最多绑定1个设备
-50G：最多绑定2个设备
-100G：最多绑定3个设备
-500G：最多绑定5个设备
+    * <p>流量包绑定的设备ID列表。捆绑设备个数上限取决于包的规格档位：<br>20G：最多绑定1个设备<br>50G：最多绑定2个设备<br>100G：最多绑定3个设备<br>500G：最多绑定5个设备</p>
     */
     @SerializedName("DeviceList")
     @Expose
     private String [] DeviceList;
 
     /**
-    * 是否自动续费，该选项和流量截断冲突，只能开启一个
+    * <p>是否自动续费，该选项和流量截断冲突，只能开启一个</p>
     */
     @SerializedName("AutoRenewFlag")
     @Expose
     private Boolean AutoRenewFlag;
 
     /**
-    * 区域标识，0：中国境内，1：中国境外
+    * <p>区域标识，0：中国境内，1：中国境外</p>
     */
     @SerializedName("PackageRegion")
     @Expose
     private Long PackageRegion;
 
     /**
-    * 是否开启流量截断功能，该选项和自动续费冲突
+    * <p>是否开启流量截断功能，该选项和自动续费冲突</p>
     */
     @SerializedName("FlowTruncFlag")
     @Expose
     private Boolean FlowTruncFlag;
 
     /**
-    * 是否自动选择代金券，默认false。
-有多张券时的选择策略：按照可支付订单全部金额的券，先到期的券，可抵扣金额最大的券，余额最小的券，现金券 这个优先级进行扣券，且最多只抵扣一张券。
+    * <p>是否自动选择代金券，默认false。<br>有多张券时的选择策略：按照可支付订单全部金额的券，先到期的券，可抵扣金额最大的券，余额最小的券，现金券 这个优先级进行扣券，且最多只抵扣一张券。</p>
     */
     @SerializedName("AutoVoucher")
     @Expose
     private Boolean AutoVoucher;
 
     /**
-    * 指定代金券ID。自动选择代金券时此参数无效。目前只允许传入一张代金券。
-注：若指定的代金券不符合订单抵扣条件，则正常支付，不扣券
+    * <p>指定代金券ID。自动选择代金券时此参数无效。目前只允许传入一张代金券。<br>注：若指定的代金券不符合订单抵扣条件，则正常支付，不扣券</p>
     */
     @SerializedName("VoucherIds")
     @Expose
     private String [] VoucherIds;
 
     /**
-     * Get 流量包规格类型。可取值如下：
-DEVICE_1_FLOW_20G、DEVICE_2_FLOW_50G、
-DEVICE_3_FLOW_100G、
-DEVICE_5_FLOW_500G，分别代表20G、50G、100G、500G档位的流量包。
-档位也影响流量包可绑定的设备数量上限：
-20G：最多绑定1个设备
-50G：最多绑定2个设备
-100G：最多绑定3个设备
-500G：最多绑定5个设备 
-     * @return PackageType 流量包规格类型。可取值如下：
-DEVICE_1_FLOW_20G、DEVICE_2_FLOW_50G、
-DEVICE_3_FLOW_100G、
-DEVICE_5_FLOW_500G，分别代表20G、50G、100G、500G档位的流量包。
-档位也影响流量包可绑定的设备数量上限：
-20G：最多绑定1个设备
-50G：最多绑定2个设备
-100G：最多绑定3个设备
-500G：最多绑定5个设备
+     * Get <p>流量包规格类型。可取值如下：<br>DEVICE_1_FLOW_20G、DEVICE_2_FLOW_50G、<br>DEVICE_3_FLOW_100G、<br>DEVICE_5_FLOW_500G，分别代表20G、50G、100G、500G档位的流量包。<br>档位也影响流量包可绑定的设备数量上限：<br>20G：最多绑定1个设备<br>50G：最多绑定2个设备<br>100G：最多绑定3个设备<br>500G：最多绑定5个设备</p> 
+     * @return PackageType <p>流量包规格类型。可取值如下：<br>DEVICE_1_FLOW_20G、DEVICE_2_FLOW_50G、<br>DEVICE_3_FLOW_100G、<br>DEVICE_5_FLOW_500G，分别代表20G、50G、100G、500G档位的流量包。<br>档位也影响流量包可绑定的设备数量上限：<br>20G：最多绑定1个设备<br>50G：最多绑定2个设备<br>100G：最多绑定3个设备<br>500G：最多绑定5个设备</p>
      */
     public String getPackageType() {
         return this.PackageType;
     }
 
     /**
-     * Set 流量包规格类型。可取值如下：
-DEVICE_1_FLOW_20G、DEVICE_2_FLOW_50G、
-DEVICE_3_FLOW_100G、
-DEVICE_5_FLOW_500G，分别代表20G、50G、100G、500G档位的流量包。
-档位也影响流量包可绑定的设备数量上限：
-20G：最多绑定1个设备
-50G：最多绑定2个设备
-100G：最多绑定3个设备
-500G：最多绑定5个设备
-     * @param PackageType 流量包规格类型。可取值如下：
-DEVICE_1_FLOW_20G、DEVICE_2_FLOW_50G、
-DEVICE_3_FLOW_100G、
-DEVICE_5_FLOW_500G，分别代表20G、50G、100G、500G档位的流量包。
-档位也影响流量包可绑定的设备数量上限：
-20G：最多绑定1个设备
-50G：最多绑定2个设备
-100G：最多绑定3个设备
-500G：最多绑定5个设备
+     * Set <p>流量包规格类型。可取值如下：<br>DEVICE_1_FLOW_20G、DEVICE_2_FLOW_50G、<br>DEVICE_3_FLOW_100G、<br>DEVICE_5_FLOW_500G，分别代表20G、50G、100G、500G档位的流量包。<br>档位也影响流量包可绑定的设备数量上限：<br>20G：最多绑定1个设备<br>50G：最多绑定2个设备<br>100G：最多绑定3个设备<br>500G：最多绑定5个设备</p>
+     * @param PackageType <p>流量包规格类型。可取值如下：<br>DEVICE_1_FLOW_20G、DEVICE_2_FLOW_50G、<br>DEVICE_3_FLOW_100G、<br>DEVICE_5_FLOW_500G，分别代表20G、50G、100G、500G档位的流量包。<br>档位也影响流量包可绑定的设备数量上限：<br>20G：最多绑定1个设备<br>50G：最多绑定2个设备<br>100G：最多绑定3个设备<br>500G：最多绑定5个设备</p>
      */
     public void setPackageType(String PackageType) {
         this.PackageType = PackageType;
     }
 
     /**
-     * Get 流量包绑定的设备ID列表。捆绑设备个数上限取决于包的规格档位：
-20G：最多绑定1个设备
-50G：最多绑定2个设备
-100G：最多绑定3个设备
-500G：最多绑定5个设备 
-     * @return DeviceList 流量包绑定的设备ID列表。捆绑设备个数上限取决于包的规格档位：
-20G：最多绑定1个设备
-50G：最多绑定2个设备
-100G：最多绑定3个设备
-500G：最多绑定5个设备
+     * Get <p>流量包绑定的设备ID列表。捆绑设备个数上限取决于包的规格档位：<br>20G：最多绑定1个设备<br>50G：最多绑定2个设备<br>100G：最多绑定3个设备<br>500G：最多绑定5个设备</p> 
+     * @return DeviceList <p>流量包绑定的设备ID列表。捆绑设备个数上限取决于包的规格档位：<br>20G：最多绑定1个设备<br>50G：最多绑定2个设备<br>100G：最多绑定3个设备<br>500G：最多绑定5个设备</p>
      */
     public String [] getDeviceList() {
         return this.DeviceList;
     }
 
     /**
-     * Set 流量包绑定的设备ID列表。捆绑设备个数上限取决于包的规格档位：
-20G：最多绑定1个设备
-50G：最多绑定2个设备
-100G：最多绑定3个设备
-500G：最多绑定5个设备
-     * @param DeviceList 流量包绑定的设备ID列表。捆绑设备个数上限取决于包的规格档位：
-20G：最多绑定1个设备
-50G：最多绑定2个设备
-100G：最多绑定3个设备
-500G：最多绑定5个设备
+     * Set <p>流量包绑定的设备ID列表。捆绑设备个数上限取决于包的规格档位：<br>20G：最多绑定1个设备<br>50G：最多绑定2个设备<br>100G：最多绑定3个设备<br>500G：最多绑定5个设备</p>
+     * @param DeviceList <p>流量包绑定的设备ID列表。捆绑设备个数上限取决于包的规格档位：<br>20G：最多绑定1个设备<br>50G：最多绑定2个设备<br>100G：最多绑定3个设备<br>500G：最多绑定5个设备</p>
      */
     public void setDeviceList(String [] DeviceList) {
         this.DeviceList = DeviceList;
     }
 
     /**
-     * Get 是否自动续费，该选项和流量截断冲突，只能开启一个 
-     * @return AutoRenewFlag 是否自动续费，该选项和流量截断冲突，只能开启一个
+     * Get <p>是否自动续费，该选项和流量截断冲突，只能开启一个</p> 
+     * @return AutoRenewFlag <p>是否自动续费，该选项和流量截断冲突，只能开启一个</p>
      */
     public Boolean getAutoRenewFlag() {
         return this.AutoRenewFlag;
     }
 
     /**
-     * Set 是否自动续费，该选项和流量截断冲突，只能开启一个
-     * @param AutoRenewFlag 是否自动续费，该选项和流量截断冲突，只能开启一个
+     * Set <p>是否自动续费，该选项和流量截断冲突，只能开启一个</p>
+     * @param AutoRenewFlag <p>是否自动续费，该选项和流量截断冲突，只能开启一个</p>
      */
     public void setAutoRenewFlag(Boolean AutoRenewFlag) {
         this.AutoRenewFlag = AutoRenewFlag;
     }
 
     /**
-     * Get 区域标识，0：中国境内，1：中国境外 
-     * @return PackageRegion 区域标识，0：中国境内，1：中国境外
+     * Get <p>区域标识，0：中国境内，1：中国境外</p> 
+     * @return PackageRegion <p>区域标识，0：中国境内，1：中国境外</p>
      */
     public Long getPackageRegion() {
         return this.PackageRegion;
     }
 
     /**
-     * Set 区域标识，0：中国境内，1：中国境外
-     * @param PackageRegion 区域标识，0：中国境内，1：中国境外
+     * Set <p>区域标识，0：中国境内，1：中国境外</p>
+     * @param PackageRegion <p>区域标识，0：中国境内，1：中国境外</p>
      */
     public void setPackageRegion(Long PackageRegion) {
         this.PackageRegion = PackageRegion;
     }
 
     /**
-     * Get 是否开启流量截断功能，该选项和自动续费冲突 
-     * @return FlowTruncFlag 是否开启流量截断功能，该选项和自动续费冲突
+     * Get <p>是否开启流量截断功能，该选项和自动续费冲突</p> 
+     * @return FlowTruncFlag <p>是否开启流量截断功能，该选项和自动续费冲突</p>
      */
     public Boolean getFlowTruncFlag() {
         return this.FlowTruncFlag;
     }
 
     /**
-     * Set 是否开启流量截断功能，该选项和自动续费冲突
-     * @param FlowTruncFlag 是否开启流量截断功能，该选项和自动续费冲突
+     * Set <p>是否开启流量截断功能，该选项和自动续费冲突</p>
+     * @param FlowTruncFlag <p>是否开启流量截断功能，该选项和自动续费冲突</p>
      */
     public void setFlowTruncFlag(Boolean FlowTruncFlag) {
         this.FlowTruncFlag = FlowTruncFlag;
     }
 
     /**
-     * Get 是否自动选择代金券，默认false。
-有多张券时的选择策略：按照可支付订单全部金额的券，先到期的券，可抵扣金额最大的券，余额最小的券，现金券 这个优先级进行扣券，且最多只抵扣一张券。 
-     * @return AutoVoucher 是否自动选择代金券，默认false。
-有多张券时的选择策略：按照可支付订单全部金额的券，先到期的券，可抵扣金额最大的券，余额最小的券，现金券 这个优先级进行扣券，且最多只抵扣一张券。
+     * Get <p>是否自动选择代金券，默认false。<br>有多张券时的选择策略：按照可支付订单全部金额的券，先到期的券，可抵扣金额最大的券，余额最小的券，现金券 这个优先级进行扣券，且最多只抵扣一张券。</p> 
+     * @return AutoVoucher <p>是否自动选择代金券，默认false。<br>有多张券时的选择策略：按照可支付订单全部金额的券，先到期的券，可抵扣金额最大的券，余额最小的券，现金券 这个优先级进行扣券，且最多只抵扣一张券。</p>
      */
     public Boolean getAutoVoucher() {
         return this.AutoVoucher;
     }
 
     /**
-     * Set 是否自动选择代金券，默认false。
-有多张券时的选择策略：按照可支付订单全部金额的券，先到期的券，可抵扣金额最大的券，余额最小的券，现金券 这个优先级进行扣券，且最多只抵扣一张券。
-     * @param AutoVoucher 是否自动选择代金券，默认false。
-有多张券时的选择策略：按照可支付订单全部金额的券，先到期的券，可抵扣金额最大的券，余额最小的券，现金券 这个优先级进行扣券，且最多只抵扣一张券。
+     * Set <p>是否自动选择代金券，默认false。<br>有多张券时的选择策略：按照可支付订单全部金额的券，先到期的券，可抵扣金额最大的券，余额最小的券，现金券 这个优先级进行扣券，且最多只抵扣一张券。</p>
+     * @param AutoVoucher <p>是否自动选择代金券，默认false。<br>有多张券时的选择策略：按照可支付订单全部金额的券，先到期的券，可抵扣金额最大的券，余额最小的券，现金券 这个优先级进行扣券，且最多只抵扣一张券。</p>
      */
     public void setAutoVoucher(Boolean AutoVoucher) {
         this.AutoVoucher = AutoVoucher;
     }
 
     /**
-     * Get 指定代金券ID。自动选择代金券时此参数无效。目前只允许传入一张代金券。
-注：若指定的代金券不符合订单抵扣条件，则正常支付，不扣券 
-     * @return VoucherIds 指定代金券ID。自动选择代金券时此参数无效。目前只允许传入一张代金券。
-注：若指定的代金券不符合订单抵扣条件，则正常支付，不扣券
+     * Get <p>指定代金券ID。自动选择代金券时此参数无效。目前只允许传入一张代金券。<br>注：若指定的代金券不符合订单抵扣条件，则正常支付，不扣券</p> 
+     * @return VoucherIds <p>指定代金券ID。自动选择代金券时此参数无效。目前只允许传入一张代金券。<br>注：若指定的代金券不符合订单抵扣条件，则正常支付，不扣券</p>
      */
     public String [] getVoucherIds() {
         return this.VoucherIds;
     }
 
     /**
-     * Set 指定代金券ID。自动选择代金券时此参数无效。目前只允许传入一张代金券。
-注：若指定的代金券不符合订单抵扣条件，则正常支付，不扣券
-     * @param VoucherIds 指定代金券ID。自动选择代金券时此参数无效。目前只允许传入一张代金券。
-注：若指定的代金券不符合订单抵扣条件，则正常支付，不扣券
+     * Set <p>指定代金券ID。自动选择代金券时此参数无效。目前只允许传入一张代金券。<br>注：若指定的代金券不符合订单抵扣条件，则正常支付，不扣券</p>
+     * @param VoucherIds <p>指定代金券ID。自动选择代金券时此参数无效。目前只允许传入一张代金券。<br>注：若指定的代金券不符合订单抵扣条件，则正常支付，不扣券</p>
      */
     public void setVoucherIds(String [] VoucherIds) {
         this.VoucherIds = VoucherIds;

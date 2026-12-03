@@ -24,115 +24,115 @@ import java.util.HashMap;
 public class GenerateInternalTableRequest extends AbstractModel {
 
     /**
-    * 表基本信息
+    * <p>表基本信息</p>
     */
     @SerializedName("TableBaseInfo")
     @Expose
     private TableBaseInfo TableBaseInfo;
 
     /**
-    * 字段信息
+    * <p>字段信息</p>
     */
     @SerializedName("Columns")
     @Expose
     private TColumn [] Columns;
 
     /**
-    * 分区信息
+    * <p>分区信息</p>
     */
     @SerializedName("Partitions")
     @Expose
     private TPartition [] Partitions;
 
     /**
-    * 属性
+    * <p>属性</p>
     */
     @SerializedName("Properties")
     @Expose
     private Property [] Properties;
 
     /**
-    * V2 upsert表 upsert键
+    * <p>V2 upsert表 upsert键</p>
     */
     @SerializedName("UpsertKeys")
     @Expose
     private String [] UpsertKeys;
 
     /**
-     * Get 表基本信息 
-     * @return TableBaseInfo 表基本信息
+     * Get <p>表基本信息</p> 
+     * @return TableBaseInfo <p>表基本信息</p>
      */
     public TableBaseInfo getTableBaseInfo() {
         return this.TableBaseInfo;
     }
 
     /**
-     * Set 表基本信息
-     * @param TableBaseInfo 表基本信息
+     * Set <p>表基本信息</p>
+     * @param TableBaseInfo <p>表基本信息</p>
      */
     public void setTableBaseInfo(TableBaseInfo TableBaseInfo) {
         this.TableBaseInfo = TableBaseInfo;
     }
 
     /**
-     * Get 字段信息 
-     * @return Columns 字段信息
+     * Get <p>字段信息</p> 
+     * @return Columns <p>字段信息</p>
      */
     public TColumn [] getColumns() {
         return this.Columns;
     }
 
     /**
-     * Set 字段信息
-     * @param Columns 字段信息
+     * Set <p>字段信息</p>
+     * @param Columns <p>字段信息</p>
      */
     public void setColumns(TColumn [] Columns) {
         this.Columns = Columns;
     }
 
     /**
-     * Get 分区信息 
-     * @return Partitions 分区信息
+     * Get <p>分区信息</p> 
+     * @return Partitions <p>分区信息</p>
      */
     public TPartition [] getPartitions() {
         return this.Partitions;
     }
 
     /**
-     * Set 分区信息
-     * @param Partitions 分区信息
+     * Set <p>分区信息</p>
+     * @param Partitions <p>分区信息</p>
      */
     public void setPartitions(TPartition [] Partitions) {
         this.Partitions = Partitions;
     }
 
     /**
-     * Get 属性 
-     * @return Properties 属性
+     * Get <p>属性</p> 
+     * @return Properties <p>属性</p>
      */
     public Property [] getProperties() {
         return this.Properties;
     }
 
     /**
-     * Set 属性
-     * @param Properties 属性
+     * Set <p>属性</p>
+     * @param Properties <p>属性</p>
      */
     public void setProperties(Property [] Properties) {
         this.Properties = Properties;
     }
 
     /**
-     * Get V2 upsert表 upsert键 
-     * @return UpsertKeys V2 upsert表 upsert键
+     * Get <p>V2 upsert表 upsert键</p> 
+     * @return UpsertKeys <p>V2 upsert表 upsert键</p>
      */
     public String [] getUpsertKeys() {
         return this.UpsertKeys;
     }
 
     /**
-     * Set V2 upsert表 upsert键
-     * @param UpsertKeys V2 upsert表 upsert键
+     * Set <p>V2 upsert表 upsert键</p>
+     * @param UpsertKeys <p>V2 upsert表 upsert键</p>
      */
     public void setUpsertKeys(String [] UpsertKeys) {
         this.UpsertKeys = UpsertKeys;

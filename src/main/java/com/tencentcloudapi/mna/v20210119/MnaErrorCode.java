@@ -24,7 +24,7 @@ public enum MnaErrorCode {
      /* 监控数据请求错误。 */
      INTERNALERROR_MONITORDATAREQUESTERROR("InternalError.MonitorDataRequestError"),
      
-     /* 智研流量数据请求错误。 */
+     /* 流量数据请求错误。 */
      INTERNALERROR_NETWORKINFOREQUESTERROR("InternalError.NetworkInfoRequestError"),
      
      /* 预置密钥尚未创建。 */

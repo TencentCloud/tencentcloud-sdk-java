@@ -24,7 +24,7 @@ import java.util.HashMap;
 public class TableHeat extends AbstractModel {
 
     /**
-    * 表ID
+    * <p>表ID</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("TableId")
@@ -32,7 +32,7 @@ public class TableHeat extends AbstractModel {
     private String TableId;
 
     /**
-    * 统计日期
+    * <p>统计日期</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("DayTime")
@@ -40,7 +40,7 @@ public class TableHeat extends AbstractModel {
     private String DayTime;
 
     /**
-    * 表热度
+    * <p>表热度</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("Heat")
@@ -48,7 +48,7 @@ public class TableHeat extends AbstractModel {
     private Float Heat;
 
     /**
-    * 表热度最大值
+    * <p>表热度最大值</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("MaxHeat")
@@ -56,9 +56,9 @@ public class TableHeat extends AbstractModel {
     private Float MaxHeat;
 
     /**
-     * Get 表ID
+     * Get <p>表ID</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return TableId 表ID
+     * @return TableId <p>表ID</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public String getTableId() {
@@ -66,9 +66,9 @@ public class TableHeat extends AbstractModel {
     }
 
     /**
-     * Set 表ID
+     * Set <p>表ID</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param TableId 表ID
+     * @param TableId <p>表ID</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setTableId(String TableId) {
@@ -76,9 +76,9 @@ public class TableHeat extends AbstractModel {
     }
 
     /**
-     * Get 统计日期
+     * Get <p>统计日期</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return DayTime 统计日期
+     * @return DayTime <p>统计日期</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public String getDayTime() {
@@ -86,9 +86,9 @@ public class TableHeat extends AbstractModel {
     }
 
     /**
-     * Set 统计日期
+     * Set <p>统计日期</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param DayTime 统计日期
+     * @param DayTime <p>统计日期</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setDayTime(String DayTime) {
@@ -96,9 +96,9 @@ public class TableHeat extends AbstractModel {
     }
 
     /**
-     * Get 表热度
+     * Get <p>表热度</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return Heat 表热度
+     * @return Heat <p>表热度</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public Float getHeat() {
@@ -106,9 +106,9 @@ public class TableHeat extends AbstractModel {
     }
 
     /**
-     * Set 表热度
+     * Set <p>表热度</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param Heat 表热度
+     * @param Heat <p>表热度</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setHeat(Float Heat) {
@@ -116,9 +116,9 @@ public class TableHeat extends AbstractModel {
     }
 
     /**
-     * Get 表热度最大值
+     * Get <p>表热度最大值</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return MaxHeat 表热度最大值
+     * @return MaxHeat <p>表热度最大值</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public Float getMaxHeat() {
@@ -126,9 +126,9 @@ public class TableHeat extends AbstractModel {
     }
 
     /**
-     * Set 表热度最大值
+     * Set <p>表热度最大值</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param MaxHeat 表热度最大值
+     * @param MaxHeat <p>表热度最大值</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setMaxHeat(Float MaxHeat) {

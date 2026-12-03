@@ -24,7 +24,7 @@ import java.util.HashMap;
 public class GenerateCreateMangedTableSqlResponse extends AbstractModel {
 
     /**
-    * 创建托管存储内表sql语句描述
+    * <p>创建托管存储内表sql语句描述</p>
     */
     @SerializedName("Execution")
     @Expose
@@ -38,16 +38,16 @@ public class GenerateCreateMangedTableSqlResponse extends AbstractModel {
     private String RequestId;
 
     /**
-     * Get 创建托管存储内表sql语句描述 
-     * @return Execution 创建托管存储内表sql语句描述
+     * Get <p>创建托管存储内表sql语句描述</p> 
+     * @return Execution <p>创建托管存储内表sql语句描述</p>
      */
     public Execution getExecution() {
         return this.Execution;
     }
 
     /**
-     * Set 创建托管存储内表sql语句描述
-     * @param Execution 创建托管存储内表sql语句描述
+     * Set <p>创建托管存储内表sql语句描述</p>
+     * @param Execution <p>创建托管存储内表sql语句描述</p>
      */
     public void setExecution(Execution Execution) {
         this.Execution = Execution;

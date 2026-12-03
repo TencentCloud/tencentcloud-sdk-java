@@ -135,6 +135,27 @@ public class SystemConfigRule extends AbstractModel {
     private String IdentifierType;
 
     /**
+    * <p>规则名称英文字段</p>
+    */
+    @SerializedName("RuleNameEn")
+    @Expose
+    private String RuleNameEn;
+
+    /**
+    * <p>标签英文字段</p>
+    */
+    @SerializedName("LabelEn")
+    @Expose
+    private String [] LabelEn;
+
+    /**
+    * <p>描述英文字段</p>
+    */
+    @SerializedName("DescriptionEn")
+    @Expose
+    private String DescriptionEn;
+
+    /**
      * Get <p>规则标识</p>
 注意：此字段可能返回 null，表示取不到有效值。 
      * @return Identifier <p>规则标识</p>
@@ -410,6 +431,54 @@ public class SystemConfigRule extends AbstractModel {
         this.IdentifierType = IdentifierType;
     }
 
+    /**
+     * Get <p>规则名称英文字段</p> 
+     * @return RuleNameEn <p>规则名称英文字段</p>
+     */
+    public String getRuleNameEn() {
+        return this.RuleNameEn;
+    }
+
+    /**
+     * Set <p>规则名称英文字段</p>
+     * @param RuleNameEn <p>规则名称英文字段</p>
+     */
+    public void setRuleNameEn(String RuleNameEn) {
+        this.RuleNameEn = RuleNameEn;
+    }
+
+    /**
+     * Get <p>标签英文字段</p> 
+     * @return LabelEn <p>标签英文字段</p>
+     */
+    public String [] getLabelEn() {
+        return this.LabelEn;
+    }
+
+    /**
+     * Set <p>标签英文字段</p>
+     * @param LabelEn <p>标签英文字段</p>
+     */
+    public void setLabelEn(String [] LabelEn) {
+        this.LabelEn = LabelEn;
+    }
+
+    /**
+     * Get <p>描述英文字段</p> 
+     * @return DescriptionEn <p>描述英文字段</p>
+     */
+    public String getDescriptionEn() {
+        return this.DescriptionEn;
+    }
+
+    /**
+     * Set <p>描述英文字段</p>
+     * @param DescriptionEn <p>描述英文字段</p>
+     */
+    public void setDescriptionEn(String DescriptionEn) {
+        this.DescriptionEn = DescriptionEn;
+    }
+
     public SystemConfigRule() {
     }
 
@@ -475,6 +544,18 @@ public class SystemConfigRule extends AbstractModel {
         if (source.IdentifierType != null) {
             this.IdentifierType = new String(source.IdentifierType);
         }
+        if (source.RuleNameEn != null) {
+            this.RuleNameEn = new String(source.RuleNameEn);
+        }
+        if (source.LabelEn != null) {
+            this.LabelEn = new String[source.LabelEn.length];
+            for (int i = 0; i < source.LabelEn.length; i++) {
+                this.LabelEn[i] = new String(source.LabelEn[i]);
+            }
+        }
+        if (source.DescriptionEn != null) {
+            this.DescriptionEn = new String(source.DescriptionEn);
+        }
     }
 
 
@@ -496,6 +577,9 @@ public class SystemConfigRule extends AbstractModel {
         this.setParamSimple(map, prefix + "Description", this.Description);
         this.setParamSimple(map, prefix + "ReferenceCount", this.ReferenceCount);
         this.setParamSimple(map, prefix + "IdentifierType", this.IdentifierType);
+        this.setParamSimple(map, prefix + "RuleNameEn", this.RuleNameEn);
+        this.setParamArraySimple(map, prefix + "LabelEn.", this.LabelEn);
+        this.setParamSimple(map, prefix + "DescriptionEn", this.DescriptionEn);
 
     }
 }

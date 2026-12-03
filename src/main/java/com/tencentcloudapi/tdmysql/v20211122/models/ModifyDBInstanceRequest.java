@@ -108,6 +108,13 @@ public class ModifyDBInstanceRequest extends AbstractModel {
     private Long FullReplications;
 
     /**
+    * <p>切换时间：0 立即执行（默认）；1 维护时间内执行（闪断动作仅在实例维护窗口内发起）</p>
+    */
+    @SerializedName("WaitSwitch")
+    @Expose
+    private Long WaitSwitch;
+
+    /**
      * Get <p>实例ID</p> 
      * @return InstanceId <p>实例ID</p>
      */
@@ -299,6 +306,22 @@ public class ModifyDBInstanceRequest extends AbstractModel {
         this.FullReplications = FullReplications;
     }
 
+    /**
+     * Get <p>切换时间：0 立即执行（默认）；1 维护时间内执行（闪断动作仅在实例维护窗口内发起）</p> 
+     * @return WaitSwitch <p>切换时间：0 立即执行（默认）；1 维护时间内执行（闪断动作仅在实例维护窗口内发起）</p>
+     */
+    public Long getWaitSwitch() {
+        return this.WaitSwitch;
+    }
+
+    /**
+     * Set <p>切换时间：0 立即执行（默认）；1 维护时间内执行（闪断动作仅在实例维护窗口内发起）</p>
+     * @param WaitSwitch <p>切换时间：0 立即执行（默认）；1 维护时间内执行（闪断动作仅在实例维护窗口内发起）</p>
+     */
+    public void setWaitSwitch(Long WaitSwitch) {
+        this.WaitSwitch = WaitSwitch;
+    }
+
     public ModifyDBInstanceRequest() {
     }
 
@@ -346,6 +369,9 @@ public class ModifyDBInstanceRequest extends AbstractModel {
         if (source.FullReplications != null) {
             this.FullReplications = new Long(source.FullReplications);
         }
+        if (source.WaitSwitch != null) {
+            this.WaitSwitch = new Long(source.WaitSwitch);
+        }
     }
 
 
@@ -365,6 +391,7 @@ public class ModifyDBInstanceRequest extends AbstractModel {
         this.setParamSimple(map, prefix + "AZMode", this.AZMode);
         this.setParamSimple(map, prefix + "PrimaryAZ", this.PrimaryAZ);
         this.setParamSimple(map, prefix + "FullReplications", this.FullReplications);
+        this.setParamSimple(map, prefix + "WaitSwitch", this.WaitSwitch);
 
     }
 }

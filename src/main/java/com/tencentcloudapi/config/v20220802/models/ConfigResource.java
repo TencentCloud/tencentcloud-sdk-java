@@ -24,7 +24,7 @@ import java.util.HashMap;
 public class ConfigResource extends AbstractModel {
 
     /**
-    * 产品
+    * <p>产品</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("Product")
@@ -32,7 +32,7 @@ public class ConfigResource extends AbstractModel {
     private String Product;
 
     /**
-    * 产品名
+    * <p>产品名</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("ProductName")
@@ -40,7 +40,7 @@ public class ConfigResource extends AbstractModel {
     private String ProductName;
 
     /**
-    * 资源类型
+    * <p>资源类型</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("ResourceType")
@@ -48,7 +48,7 @@ public class ConfigResource extends AbstractModel {
     private String ResourceType;
 
     /**
-    * 资源类型名
+    * <p>资源类型名</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("ResourceTypeName")
@@ -56,9 +56,30 @@ public class ConfigResource extends AbstractModel {
     private String ResourceTypeName;
 
     /**
-     * Get 产品
+    * <p>跳转链接</p>
+    */
+    @SerializedName("LinkUrl")
+    @Expose
+    private String LinkUrl;
+
+    /**
+    * <p>资源类型英文字段</p>
+    */
+    @SerializedName("ResourceTypeNameEn")
+    @Expose
+    private String ResourceTypeNameEn;
+
+    /**
+    * <p>产品名称英文字段</p>
+    */
+    @SerializedName("ProductNameEn")
+    @Expose
+    private String ProductNameEn;
+
+    /**
+     * Get <p>产品</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return Product 产品
+     * @return Product <p>产品</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public String getProduct() {
@@ -66,9 +87,9 @@ public class ConfigResource extends AbstractModel {
     }
 
     /**
-     * Set 产品
+     * Set <p>产品</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param Product 产品
+     * @param Product <p>产品</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setProduct(String Product) {
@@ -76,9 +97,9 @@ public class ConfigResource extends AbstractModel {
     }
 
     /**
-     * Get 产品名
+     * Get <p>产品名</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return ProductName 产品名
+     * @return ProductName <p>产品名</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public String getProductName() {
@@ -86,9 +107,9 @@ public class ConfigResource extends AbstractModel {
     }
 
     /**
-     * Set 产品名
+     * Set <p>产品名</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param ProductName 产品名
+     * @param ProductName <p>产品名</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setProductName(String ProductName) {
@@ -96,9 +117,9 @@ public class ConfigResource extends AbstractModel {
     }
 
     /**
-     * Get 资源类型
+     * Get <p>资源类型</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return ResourceType 资源类型
+     * @return ResourceType <p>资源类型</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public String getResourceType() {
@@ -106,9 +127,9 @@ public class ConfigResource extends AbstractModel {
     }
 
     /**
-     * Set 资源类型
+     * Set <p>资源类型</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param ResourceType 资源类型
+     * @param ResourceType <p>资源类型</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setResourceType(String ResourceType) {
@@ -116,9 +137,9 @@ public class ConfigResource extends AbstractModel {
     }
 
     /**
-     * Get 资源类型名
+     * Get <p>资源类型名</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return ResourceTypeName 资源类型名
+     * @return ResourceTypeName <p>资源类型名</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public String getResourceTypeName() {
@@ -126,13 +147,61 @@ public class ConfigResource extends AbstractModel {
     }
 
     /**
-     * Set 资源类型名
+     * Set <p>资源类型名</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param ResourceTypeName 资源类型名
+     * @param ResourceTypeName <p>资源类型名</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setResourceTypeName(String ResourceTypeName) {
         this.ResourceTypeName = ResourceTypeName;
+    }
+
+    /**
+     * Get <p>跳转链接</p> 
+     * @return LinkUrl <p>跳转链接</p>
+     */
+    public String getLinkUrl() {
+        return this.LinkUrl;
+    }
+
+    /**
+     * Set <p>跳转链接</p>
+     * @param LinkUrl <p>跳转链接</p>
+     */
+    public void setLinkUrl(String LinkUrl) {
+        this.LinkUrl = LinkUrl;
+    }
+
+    /**
+     * Get <p>资源类型英文字段</p> 
+     * @return ResourceTypeNameEn <p>资源类型英文字段</p>
+     */
+    public String getResourceTypeNameEn() {
+        return this.ResourceTypeNameEn;
+    }
+
+    /**
+     * Set <p>资源类型英文字段</p>
+     * @param ResourceTypeNameEn <p>资源类型英文字段</p>
+     */
+    public void setResourceTypeNameEn(String ResourceTypeNameEn) {
+        this.ResourceTypeNameEn = ResourceTypeNameEn;
+    }
+
+    /**
+     * Get <p>产品名称英文字段</p> 
+     * @return ProductNameEn <p>产品名称英文字段</p>
+     */
+    public String getProductNameEn() {
+        return this.ProductNameEn;
+    }
+
+    /**
+     * Set <p>产品名称英文字段</p>
+     * @param ProductNameEn <p>产品名称英文字段</p>
+     */
+    public void setProductNameEn(String ProductNameEn) {
+        this.ProductNameEn = ProductNameEn;
     }
 
     public ConfigResource() {
@@ -155,6 +224,15 @@ public class ConfigResource extends AbstractModel {
         if (source.ResourceTypeName != null) {
             this.ResourceTypeName = new String(source.ResourceTypeName);
         }
+        if (source.LinkUrl != null) {
+            this.LinkUrl = new String(source.LinkUrl);
+        }
+        if (source.ResourceTypeNameEn != null) {
+            this.ResourceTypeNameEn = new String(source.ResourceTypeNameEn);
+        }
+        if (source.ProductNameEn != null) {
+            this.ProductNameEn = new String(source.ProductNameEn);
+        }
     }
 
 
@@ -166,6 +244,9 @@ public class ConfigResource extends AbstractModel {
         this.setParamSimple(map, prefix + "ProductName", this.ProductName);
         this.setParamSimple(map, prefix + "ResourceType", this.ResourceType);
         this.setParamSimple(map, prefix + "ResourceTypeName", this.ResourceTypeName);
+        this.setParamSimple(map, prefix + "LinkUrl", this.LinkUrl);
+        this.setParamSimple(map, prefix + "ResourceTypeNameEn", this.ResourceTypeNameEn);
+        this.setParamSimple(map, prefix + "ProductNameEn", this.ProductNameEn);
 
     }
 }

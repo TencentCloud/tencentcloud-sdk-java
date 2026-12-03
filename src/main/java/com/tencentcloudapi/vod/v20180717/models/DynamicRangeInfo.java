@@ -24,66 +24,46 @@ import java.util.HashMap;
 public class DynamicRangeInfo extends AbstractModel {
 
     /**
-    * 画面动态范围信息。可取值：
-<li>SDR：Standard Dynamic Range 标准动态范围；</li>
-<li>HDR：High Dynamic Range 高动态范围。</li>
+    * <p>画面动态范围信息。</p><p>枚举值：</p><ul><li>SDR： Standard Dynamic Range 标准动态范围</li><li>HDR： High Dynamic Range 高动态范围</li><li>Unknown： 无法判定视频的动态范围，例如未探测到可识别的 HDR/SDR 属性或探测失败</li></ul>
     */
     @SerializedName("Type")
     @Expose
     private String Type;
 
     /**
-    * 高动态范围类型，当 Type 为 HDR 时有效。目前支持的可取值：
-<li>hdr10：表示 hdr10 标准；</li>
-<li>hlg：表示 hlg 标准。</li>
+    * <p>高动态范围类型，当 Type 为 HDR 时有效。目前支持的可取值：</p><li>hdr10：表示 hdr10 标准；</li><li>hlg：表示 hlg 标准。</li>
     */
     @SerializedName("HDRType")
     @Expose
     private String HDRType;
 
     /**
-     * Get 画面动态范围信息。可取值：
-<li>SDR：Standard Dynamic Range 标准动态范围；</li>
-<li>HDR：High Dynamic Range 高动态范围。</li> 
-     * @return Type 画面动态范围信息。可取值：
-<li>SDR：Standard Dynamic Range 标准动态范围；</li>
-<li>HDR：High Dynamic Range 高动态范围。</li>
+     * Get <p>画面动态范围信息。</p><p>枚举值：</p><ul><li>SDR： Standard Dynamic Range 标准动态范围</li><li>HDR： High Dynamic Range 高动态范围</li><li>Unknown： 无法判定视频的动态范围，例如未探测到可识别的 HDR/SDR 属性或探测失败</li></ul> 
+     * @return Type <p>画面动态范围信息。</p><p>枚举值：</p><ul><li>SDR： Standard Dynamic Range 标准动态范围</li><li>HDR： High Dynamic Range 高动态范围</li><li>Unknown： 无法判定视频的动态范围，例如未探测到可识别的 HDR/SDR 属性或探测失败</li></ul>
      */
     public String getType() {
         return this.Type;
     }
 
     /**
-     * Set 画面动态范围信息。可取值：
-<li>SDR：Standard Dynamic Range 标准动态范围；</li>
-<li>HDR：High Dynamic Range 高动态范围。</li>
-     * @param Type 画面动态范围信息。可取值：
-<li>SDR：Standard Dynamic Range 标准动态范围；</li>
-<li>HDR：High Dynamic Range 高动态范围。</li>
+     * Set <p>画面动态范围信息。</p><p>枚举值：</p><ul><li>SDR： Standard Dynamic Range 标准动态范围</li><li>HDR： High Dynamic Range 高动态范围</li><li>Unknown： 无法判定视频的动态范围，例如未探测到可识别的 HDR/SDR 属性或探测失败</li></ul>
+     * @param Type <p>画面动态范围信息。</p><p>枚举值：</p><ul><li>SDR： Standard Dynamic Range 标准动态范围</li><li>HDR： High Dynamic Range 高动态范围</li><li>Unknown： 无法判定视频的动态范围，例如未探测到可识别的 HDR/SDR 属性或探测失败</li></ul>
      */
     public void setType(String Type) {
         this.Type = Type;
     }
 
     /**
-     * Get 高动态范围类型，当 Type 为 HDR 时有效。目前支持的可取值：
-<li>hdr10：表示 hdr10 标准；</li>
-<li>hlg：表示 hlg 标准。</li> 
-     * @return HDRType 高动态范围类型，当 Type 为 HDR 时有效。目前支持的可取值：
-<li>hdr10：表示 hdr10 标准；</li>
-<li>hlg：表示 hlg 标准。</li>
+     * Get <p>高动态范围类型，当 Type 为 HDR 时有效。目前支持的可取值：</p><li>hdr10：表示 hdr10 标准；</li><li>hlg：表示 hlg 标准。</li> 
+     * @return HDRType <p>高动态范围类型，当 Type 为 HDR 时有效。目前支持的可取值：</p><li>hdr10：表示 hdr10 标准；</li><li>hlg：表示 hlg 标准。</li>
      */
     public String getHDRType() {
         return this.HDRType;
     }
 
     /**
-     * Set 高动态范围类型，当 Type 为 HDR 时有效。目前支持的可取值：
-<li>hdr10：表示 hdr10 标准；</li>
-<li>hlg：表示 hlg 标准。</li>
-     * @param HDRType 高动态范围类型，当 Type 为 HDR 时有效。目前支持的可取值：
-<li>hdr10：表示 hdr10 标准；</li>
-<li>hlg：表示 hlg 标准。</li>
+     * Set <p>高动态范围类型，当 Type 为 HDR 时有效。目前支持的可取值：</p><li>hdr10：表示 hdr10 标准；</li><li>hlg：表示 hlg 标准。</li>
+     * @param HDRType <p>高动态范围类型，当 Type 为 HDR 时有效。目前支持的可取值：</p><li>hdr10：表示 hdr10 标准；</li><li>hlg：表示 hlg 标准。</li>
      */
     public void setHDRType(String HDRType) {
         this.HDRType = HDRType;

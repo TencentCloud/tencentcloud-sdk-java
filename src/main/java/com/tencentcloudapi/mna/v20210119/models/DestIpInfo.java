@@ -24,14 +24,14 @@ import java.util.HashMap;
 public class DestIpInfo extends AbstractModel {
 
     /**
-    * 时间：s
+    * <p>时间：s</p>
     */
     @SerializedName("Time")
     @Expose
     private String Time;
 
     /**
-    * 网关IP
+    * <p>网关IP</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("GatewayIp")
@@ -39,7 +39,7 @@ public class DestIpInfo extends AbstractModel {
     private String GatewayIp;
 
     /**
-    * 网关地址
+    * <p>网关地址</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("GatewaySite")
@@ -47,7 +47,7 @@ public class DestIpInfo extends AbstractModel {
     private String GatewaySite;
 
     /**
-    * 目标IP数量
+    * <p>目标IP数量</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("IpCount")
@@ -55,7 +55,7 @@ public class DestIpInfo extends AbstractModel {
     private Long IpCount;
 
     /**
-    * 目标IP列表
+    * <p>目标IP列表</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("IpList")
@@ -63,25 +63,25 @@ public class DestIpInfo extends AbstractModel {
     private String [] IpList;
 
     /**
-     * Get 时间：s 
-     * @return Time 时间：s
+     * Get <p>时间：s</p> 
+     * @return Time <p>时间：s</p>
      */
     public String getTime() {
         return this.Time;
     }
 
     /**
-     * Set 时间：s
-     * @param Time 时间：s
+     * Set <p>时间：s</p>
+     * @param Time <p>时间：s</p>
      */
     public void setTime(String Time) {
         this.Time = Time;
     }
 
     /**
-     * Get 网关IP
+     * Get <p>网关IP</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return GatewayIp 网关IP
+     * @return GatewayIp <p>网关IP</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public String getGatewayIp() {
@@ -89,9 +89,9 @@ public class DestIpInfo extends AbstractModel {
     }
 
     /**
-     * Set 网关IP
+     * Set <p>网关IP</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param GatewayIp 网关IP
+     * @param GatewayIp <p>网关IP</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setGatewayIp(String GatewayIp) {
@@ -99,9 +99,9 @@ public class DestIpInfo extends AbstractModel {
     }
 
     /**
-     * Get 网关地址
+     * Get <p>网关地址</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return GatewaySite 网关地址
+     * @return GatewaySite <p>网关地址</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public String getGatewaySite() {
@@ -109,9 +109,9 @@ public class DestIpInfo extends AbstractModel {
     }
 
     /**
-     * Set 网关地址
+     * Set <p>网关地址</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param GatewaySite 网关地址
+     * @param GatewaySite <p>网关地址</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setGatewaySite(String GatewaySite) {
@@ -119,9 +119,9 @@ public class DestIpInfo extends AbstractModel {
     }
 
     /**
-     * Get 目标IP数量
+     * Get <p>目标IP数量</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return IpCount 目标IP数量
+     * @return IpCount <p>目标IP数量</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public Long getIpCount() {
@@ -129,9 +129,9 @@ public class DestIpInfo extends AbstractModel {
     }
 
     /**
-     * Set 目标IP数量
+     * Set <p>目标IP数量</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param IpCount 目标IP数量
+     * @param IpCount <p>目标IP数量</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setIpCount(Long IpCount) {
@@ -139,9 +139,9 @@ public class DestIpInfo extends AbstractModel {
     }
 
     /**
-     * Get 目标IP列表
+     * Get <p>目标IP列表</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return IpList 目标IP列表
+     * @return IpList <p>目标IP列表</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public String [] getIpList() {
@@ -149,9 +149,9 @@ public class DestIpInfo extends AbstractModel {
     }
 
     /**
-     * Set 目标IP列表
+     * Set <p>目标IP列表</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param IpList 目标IP列表
+     * @param IpList <p>目标IP列表</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setIpList(String [] IpList) {

@@ -24,21 +24,21 @@ import java.util.HashMap;
 public class AddDeviceResponse extends AbstractModel {
 
     /**
-    * 经过加密算法加密后的base64格式密钥
+    * <p>经过加密算法加密后的base64格式密钥</p>
     */
     @SerializedName("DataKey")
     @Expose
     private String DataKey;
 
     /**
-    * 设备ID
+    * <p>设备ID</p>
     */
     @SerializedName("DeviceId")
     @Expose
     private String DeviceId;
 
     /**
-    * 签名字符串
+    * <p>签名字符串</p>
     */
     @SerializedName("Signature")
     @Expose
@@ -52,48 +52,48 @@ public class AddDeviceResponse extends AbstractModel {
     private String RequestId;
 
     /**
-     * Get 经过加密算法加密后的base64格式密钥 
-     * @return DataKey 经过加密算法加密后的base64格式密钥
+     * Get <p>经过加密算法加密后的base64格式密钥</p> 
+     * @return DataKey <p>经过加密算法加密后的base64格式密钥</p>
      */
     public String getDataKey() {
         return this.DataKey;
     }
 
     /**
-     * Set 经过加密算法加密后的base64格式密钥
-     * @param DataKey 经过加密算法加密后的base64格式密钥
+     * Set <p>经过加密算法加密后的base64格式密钥</p>
+     * @param DataKey <p>经过加密算法加密后的base64格式密钥</p>
      */
     public void setDataKey(String DataKey) {
         this.DataKey = DataKey;
     }
 
     /**
-     * Get 设备ID 
-     * @return DeviceId 设备ID
+     * Get <p>设备ID</p> 
+     * @return DeviceId <p>设备ID</p>
      */
     public String getDeviceId() {
         return this.DeviceId;
     }
 
     /**
-     * Set 设备ID
-     * @param DeviceId 设备ID
+     * Set <p>设备ID</p>
+     * @param DeviceId <p>设备ID</p>
      */
     public void setDeviceId(String DeviceId) {
         this.DeviceId = DeviceId;
     }
 
     /**
-     * Get 签名字符串 
-     * @return Signature 签名字符串
+     * Get <p>签名字符串</p> 
+     * @return Signature <p>签名字符串</p>
      */
     public String getSignature() {
         return this.Signature;
     }
 
     /**
-     * Set 签名字符串
-     * @param Signature 签名字符串
+     * Set <p>签名字符串</p>
+     * @param Signature <p>签名字符串</p>
      */
     public void setSignature(String Signature) {
         this.Signature = Signature;

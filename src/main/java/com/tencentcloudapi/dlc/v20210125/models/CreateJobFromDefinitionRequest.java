@@ -31,6 +31,20 @@ public class CreateJobFromDefinitionRequest extends AbstractModel {
     private String JobDefinitionId;
 
     /**
+    * <p>任务渠道标签：非空则覆盖定义上的渠道，否则继承定义值。</p>
+    */
+    @SerializedName("JobSource")
+    @Expose
+    private String JobSource;
+
+    /**
+    * <p>任务子渠道标签：非空则覆盖定义上的子渠道，否则继承定义值。</p>
+    */
+    @SerializedName("SourceExtra")
+    @Expose
+    private String SourceExtra;
+
+    /**
      * Get <p>作业定义 ID（由 CreateJobDefinition 返回）。必填。</p> 
      * @return JobDefinitionId <p>作业定义 ID（由 CreateJobDefinition 返回）。必填。</p>
      */
@@ -46,6 +60,38 @@ public class CreateJobFromDefinitionRequest extends AbstractModel {
         this.JobDefinitionId = JobDefinitionId;
     }
 
+    /**
+     * Get <p>任务渠道标签：非空则覆盖定义上的渠道，否则继承定义值。</p> 
+     * @return JobSource <p>任务渠道标签：非空则覆盖定义上的渠道，否则继承定义值。</p>
+     */
+    public String getJobSource() {
+        return this.JobSource;
+    }
+
+    /**
+     * Set <p>任务渠道标签：非空则覆盖定义上的渠道，否则继承定义值。</p>
+     * @param JobSource <p>任务渠道标签：非空则覆盖定义上的渠道，否则继承定义值。</p>
+     */
+    public void setJobSource(String JobSource) {
+        this.JobSource = JobSource;
+    }
+
+    /**
+     * Get <p>任务子渠道标签：非空则覆盖定义上的子渠道，否则继承定义值。</p> 
+     * @return SourceExtra <p>任务子渠道标签：非空则覆盖定义上的子渠道，否则继承定义值。</p>
+     */
+    public String getSourceExtra() {
+        return this.SourceExtra;
+    }
+
+    /**
+     * Set <p>任务子渠道标签：非空则覆盖定义上的子渠道，否则继承定义值。</p>
+     * @param SourceExtra <p>任务子渠道标签：非空则覆盖定义上的子渠道，否则继承定义值。</p>
+     */
+    public void setSourceExtra(String SourceExtra) {
+        this.SourceExtra = SourceExtra;
+    }
+
     public CreateJobFromDefinitionRequest() {
     }
 
@@ -57,6 +103,12 @@ public class CreateJobFromDefinitionRequest extends AbstractModel {
         if (source.JobDefinitionId != null) {
             this.JobDefinitionId = new String(source.JobDefinitionId);
         }
+        if (source.JobSource != null) {
+            this.JobSource = new String(source.JobSource);
+        }
+        if (source.SourceExtra != null) {
+            this.SourceExtra = new String(source.SourceExtra);
+        }
     }
 
 
@@ -65,6 +117,8 @@ public class CreateJobFromDefinitionRequest extends AbstractModel {
      */
     public void toMap(HashMap<String, String> map, String prefix) {
         this.setParamSimple(map, prefix + "JobDefinitionId", this.JobDefinitionId);
+        this.setParamSimple(map, prefix + "JobSource", this.JobSource);
+        this.setParamSimple(map, prefix + "SourceExtra", this.SourceExtra);
 
     }
 }

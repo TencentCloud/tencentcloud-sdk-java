@@ -477,6 +477,20 @@ public class DescribeDBInstanceDetailResponse extends AbstractModel {
     private String Collation;
 
     /**
+    * <p>过期时间</p>
+    */
+    @SerializedName("OfflineTime")
+    @Expose
+    private String OfflineTime;
+
+    /**
+    * <p>全部 hybrid 节点磁盘购买规格之和，单位 GB；等于 Disk × StorageNodeNum</p><p>单位：GB</p>
+    */
+    @SerializedName("InstanceTotalDisk")
+    @Expose
+    private Long InstanceTotalDisk;
+
+    /**
     * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
     */
     @SerializedName("RequestId")
@@ -1528,6 +1542,38 @@ public class DescribeDBInstanceDetailResponse extends AbstractModel {
     }
 
     /**
+     * Get <p>过期时间</p> 
+     * @return OfflineTime <p>过期时间</p>
+     */
+    public String getOfflineTime() {
+        return this.OfflineTime;
+    }
+
+    /**
+     * Set <p>过期时间</p>
+     * @param OfflineTime <p>过期时间</p>
+     */
+    public void setOfflineTime(String OfflineTime) {
+        this.OfflineTime = OfflineTime;
+    }
+
+    /**
+     * Get <p>全部 hybrid 节点磁盘购买规格之和，单位 GB；等于 Disk × StorageNodeNum</p><p>单位：GB</p> 
+     * @return InstanceTotalDisk <p>全部 hybrid 节点磁盘购买规格之和，单位 GB；等于 Disk × StorageNodeNum</p><p>单位：GB</p>
+     */
+    public Long getInstanceTotalDisk() {
+        return this.InstanceTotalDisk;
+    }
+
+    /**
+     * Set <p>全部 hybrid 节点磁盘购买规格之和，单位 GB；等于 Disk × StorageNodeNum</p><p>单位：GB</p>
+     * @param InstanceTotalDisk <p>全部 hybrid 节点磁盘购买规格之和，单位 GB；等于 Disk × StorageNodeNum</p><p>单位：GB</p>
+     */
+    public void setInstanceTotalDisk(Long InstanceTotalDisk) {
+        this.InstanceTotalDisk = InstanceTotalDisk;
+    }
+
+    /**
      * Get 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。 
      * @return RequestId 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
      */
@@ -1761,6 +1807,12 @@ public class DescribeDBInstanceDetailResponse extends AbstractModel {
         if (source.Collation != null) {
             this.Collation = new String(source.Collation);
         }
+        if (source.OfflineTime != null) {
+            this.OfflineTime = new String(source.OfflineTime);
+        }
+        if (source.InstanceTotalDisk != null) {
+            this.InstanceTotalDisk = new Long(source.InstanceTotalDisk);
+        }
         if (source.RequestId != null) {
             this.RequestId = new String(source.RequestId);
         }
@@ -1835,6 +1887,8 @@ public class DescribeDBInstanceDetailResponse extends AbstractModel {
         this.setParamArrayObj(map, prefix + "AutoScaleConfigs.", this.AutoScaleConfigs);
         this.setParamSimple(map, prefix + "SSLStatus", this.SSLStatus);
         this.setParamSimple(map, prefix + "Collation", this.Collation);
+        this.setParamSimple(map, prefix + "OfflineTime", this.OfflineTime);
+        this.setParamSimple(map, prefix + "InstanceTotalDisk", this.InstanceTotalDisk);
         this.setParamSimple(map, prefix + "RequestId", this.RequestId);
 
     }
