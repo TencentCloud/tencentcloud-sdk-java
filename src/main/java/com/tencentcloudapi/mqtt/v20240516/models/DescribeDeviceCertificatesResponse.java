@@ -24,14 +24,14 @@ import java.util.HashMap;
 public class DescribeDeviceCertificatesResponse extends AbstractModel {
 
     /**
-    * 总数
+    * <p>总数</p>
     */
     @SerializedName("TotalCount")
     @Expose
     private Long TotalCount;
 
     /**
-    * 设备证书列表
+    * <p>设备证书列表</p>
     */
     @SerializedName("Data")
     @Expose
@@ -45,32 +45,32 @@ public class DescribeDeviceCertificatesResponse extends AbstractModel {
     private String RequestId;
 
     /**
-     * Get 总数 
-     * @return TotalCount 总数
+     * Get <p>总数</p> 
+     * @return TotalCount <p>总数</p>
      */
     public Long getTotalCount() {
         return this.TotalCount;
     }
 
     /**
-     * Set 总数
-     * @param TotalCount 总数
+     * Set <p>总数</p>
+     * @param TotalCount <p>总数</p>
      */
     public void setTotalCount(Long TotalCount) {
         this.TotalCount = TotalCount;
     }
 
     /**
-     * Get 设备证书列表 
-     * @return Data 设备证书列表
+     * Get <p>设备证书列表</p> 
+     * @return Data <p>设备证书列表</p>
      */
     public DeviceCertificateItem [] getData() {
         return this.Data;
     }
 
     /**
-     * Set 设备证书列表
-     * @param Data 设备证书列表
+     * Set <p>设备证书列表</p>
+     * @param Data <p>设备证书列表</p>
      */
     public void setData(DeviceCertificateItem [] Data) {
         this.Data = Data;

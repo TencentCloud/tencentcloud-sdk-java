@@ -24,141 +24,187 @@ import java.util.HashMap;
 public class GroupInfo extends AbstractModel {
 
     /**
-    * 分组ID
+    * <p>分组ID</p>
     */
     @SerializedName("GroupId")
     @Expose
     private String GroupId;
 
     /**
-    * 分组名
+    * <p>分组名</p>
     */
     @SerializedName("GroupName")
     @Expose
     private String GroupName;
 
     /**
-    * 分组创建的时间，单位：ms	
+    * <p>分组创建的时间，单位：ms</p>
     */
     @SerializedName("CreateTime")
     @Expose
     private String CreateTime;
 
     /**
-    * 分组更新的时间，单位：ms	
+    * <p>分组更新的时间，单位：ms</p>
     */
     @SerializedName("UpdateTime")
     @Expose
     private String UpdateTime;
 
     /**
-    * 分组描述
+    * <p>分组描述</p>
     */
     @SerializedName("Description")
     @Expose
     private String Description;
 
     /**
-    * 分组中的设备数量
+    * <p>分组中的设备数量</p>
     */
     @SerializedName("DeviceNum")
     @Expose
     private Long DeviceNum;
 
     /**
-     * Get 分组ID 
-     * @return GroupId 分组ID
+    * <p>分组是否已配置可接入集群。</p><p>枚举值：</p><ul><li>0： 未配置</li><li>1： 已配置</li></ul><p>「未配置」与「已配置为空」两种状态下 AllowedClusterIds 均为空列表，需以本字段区分</p>
+    */
+    @SerializedName("AccessClustersConfigured")
+    @Expose
+    private Long AccessClustersConfigured;
+
+    /**
+    * <p>分组配置的可接入自有网关集群 ID 列表；未配置或已配置为空均返回空列表</p>
+    */
+    @SerializedName("AllowedClusterIds")
+    @Expose
+    private String [] AllowedClusterIds;
+
+    /**
+     * Get <p>分组ID</p> 
+     * @return GroupId <p>分组ID</p>
      */
     public String getGroupId() {
         return this.GroupId;
     }
 
     /**
-     * Set 分组ID
-     * @param GroupId 分组ID
+     * Set <p>分组ID</p>
+     * @param GroupId <p>分组ID</p>
      */
     public void setGroupId(String GroupId) {
         this.GroupId = GroupId;
     }
 
     /**
-     * Get 分组名 
-     * @return GroupName 分组名
+     * Get <p>分组名</p> 
+     * @return GroupName <p>分组名</p>
      */
     public String getGroupName() {
         return this.GroupName;
     }
 
     /**
-     * Set 分组名
-     * @param GroupName 分组名
+     * Set <p>分组名</p>
+     * @param GroupName <p>分组名</p>
      */
     public void setGroupName(String GroupName) {
         this.GroupName = GroupName;
     }
 
     /**
-     * Get 分组创建的时间，单位：ms	 
-     * @return CreateTime 分组创建的时间，单位：ms	
+     * Get <p>分组创建的时间，单位：ms</p> 
+     * @return CreateTime <p>分组创建的时间，单位：ms</p>
      */
     public String getCreateTime() {
         return this.CreateTime;
     }
 
     /**
-     * Set 分组创建的时间，单位：ms	
-     * @param CreateTime 分组创建的时间，单位：ms	
+     * Set <p>分组创建的时间，单位：ms</p>
+     * @param CreateTime <p>分组创建的时间，单位：ms</p>
      */
     public void setCreateTime(String CreateTime) {
         this.CreateTime = CreateTime;
     }
 
     /**
-     * Get 分组更新的时间，单位：ms	 
-     * @return UpdateTime 分组更新的时间，单位：ms	
+     * Get <p>分组更新的时间，单位：ms</p> 
+     * @return UpdateTime <p>分组更新的时间，单位：ms</p>
      */
     public String getUpdateTime() {
         return this.UpdateTime;
     }
 
     /**
-     * Set 分组更新的时间，单位：ms	
-     * @param UpdateTime 分组更新的时间，单位：ms	
+     * Set <p>分组更新的时间，单位：ms</p>
+     * @param UpdateTime <p>分组更新的时间，单位：ms</p>
      */
     public void setUpdateTime(String UpdateTime) {
         this.UpdateTime = UpdateTime;
     }
 
     /**
-     * Get 分组描述 
-     * @return Description 分组描述
+     * Get <p>分组描述</p> 
+     * @return Description <p>分组描述</p>
      */
     public String getDescription() {
         return this.Description;
     }
 
     /**
-     * Set 分组描述
-     * @param Description 分组描述
+     * Set <p>分组描述</p>
+     * @param Description <p>分组描述</p>
      */
     public void setDescription(String Description) {
         this.Description = Description;
     }
 
     /**
-     * Get 分组中的设备数量 
-     * @return DeviceNum 分组中的设备数量
+     * Get <p>分组中的设备数量</p> 
+     * @return DeviceNum <p>分组中的设备数量</p>
      */
     public Long getDeviceNum() {
         return this.DeviceNum;
     }
 
     /**
-     * Set 分组中的设备数量
-     * @param DeviceNum 分组中的设备数量
+     * Set <p>分组中的设备数量</p>
+     * @param DeviceNum <p>分组中的设备数量</p>
      */
     public void setDeviceNum(Long DeviceNum) {
         this.DeviceNum = DeviceNum;
+    }
+
+    /**
+     * Get <p>分组是否已配置可接入集群。</p><p>枚举值：</p><ul><li>0： 未配置</li><li>1： 已配置</li></ul><p>「未配置」与「已配置为空」两种状态下 AllowedClusterIds 均为空列表，需以本字段区分</p> 
+     * @return AccessClustersConfigured <p>分组是否已配置可接入集群。</p><p>枚举值：</p><ul><li>0： 未配置</li><li>1： 已配置</li></ul><p>「未配置」与「已配置为空」两种状态下 AllowedClusterIds 均为空列表，需以本字段区分</p>
+     */
+    public Long getAccessClustersConfigured() {
+        return this.AccessClustersConfigured;
+    }
+
+    /**
+     * Set <p>分组是否已配置可接入集群。</p><p>枚举值：</p><ul><li>0： 未配置</li><li>1： 已配置</li></ul><p>「未配置」与「已配置为空」两种状态下 AllowedClusterIds 均为空列表，需以本字段区分</p>
+     * @param AccessClustersConfigured <p>分组是否已配置可接入集群。</p><p>枚举值：</p><ul><li>0： 未配置</li><li>1： 已配置</li></ul><p>「未配置」与「已配置为空」两种状态下 AllowedClusterIds 均为空列表，需以本字段区分</p>
+     */
+    public void setAccessClustersConfigured(Long AccessClustersConfigured) {
+        this.AccessClustersConfigured = AccessClustersConfigured;
+    }
+
+    /**
+     * Get <p>分组配置的可接入自有网关集群 ID 列表；未配置或已配置为空均返回空列表</p> 
+     * @return AllowedClusterIds <p>分组配置的可接入自有网关集群 ID 列表；未配置或已配置为空均返回空列表</p>
+     */
+    public String [] getAllowedClusterIds() {
+        return this.AllowedClusterIds;
+    }
+
+    /**
+     * Set <p>分组配置的可接入自有网关集群 ID 列表；未配置或已配置为空均返回空列表</p>
+     * @param AllowedClusterIds <p>分组配置的可接入自有网关集群 ID 列表；未配置或已配置为空均返回空列表</p>
+     */
+    public void setAllowedClusterIds(String [] AllowedClusterIds) {
+        this.AllowedClusterIds = AllowedClusterIds;
     }
 
     public GroupInfo() {
@@ -187,6 +233,15 @@ public class GroupInfo extends AbstractModel {
         if (source.DeviceNum != null) {
             this.DeviceNum = new Long(source.DeviceNum);
         }
+        if (source.AccessClustersConfigured != null) {
+            this.AccessClustersConfigured = new Long(source.AccessClustersConfigured);
+        }
+        if (source.AllowedClusterIds != null) {
+            this.AllowedClusterIds = new String[source.AllowedClusterIds.length];
+            for (int i = 0; i < source.AllowedClusterIds.length; i++) {
+                this.AllowedClusterIds[i] = new String(source.AllowedClusterIds[i]);
+            }
+        }
     }
 
 
@@ -200,6 +255,8 @@ public class GroupInfo extends AbstractModel {
         this.setParamSimple(map, prefix + "UpdateTime", this.UpdateTime);
         this.setParamSimple(map, prefix + "Description", this.Description);
         this.setParamSimple(map, prefix + "DeviceNum", this.DeviceNum);
+        this.setParamSimple(map, prefix + "AccessClustersConfigured", this.AccessClustersConfigured);
+        this.setParamArraySimple(map, prefix + "AllowedClusterIds.", this.AllowedClusterIds);
 
     }
 }

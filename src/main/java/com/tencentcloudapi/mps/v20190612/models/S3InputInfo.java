@@ -24,7 +24,7 @@ import java.util.HashMap;
 public class S3InputInfo extends AbstractModel {
 
     /**
-    * S3 bucket。
+    * <p>S3 bucket。</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("S3Bucket")
@@ -32,10 +32,7 @@ public class S3InputInfo extends AbstractModel {
     private String S3Bucket;
 
     /**
-    * S3 bucket 对应的区域，目前支持：  
-us-east-1  
-eu-west-3
-
+    * <p>S3 bucket 对应的区域，目前支持：<br>us-east-1<br>eu-west-3</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("S3Region")
@@ -43,7 +40,7 @@ eu-west-3
     private String S3Region;
 
     /**
-    * S3 bucket 中的媒体资源路径。
+    * <p>S3 bucket 中的媒体资源路径。</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("S3Object")
@@ -51,7 +48,7 @@ eu-west-3
     private String S3Object;
 
     /**
-    * AWS 内网访问 媒体资源的秘钥id。
+    * <p>AWS 内网访问 媒体资源的密钥id。</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("S3SecretId")
@@ -59,7 +56,7 @@ eu-west-3
     private String S3SecretId;
 
     /**
-    * AWS 内网访问 媒体资源的秘钥key。
+    * <p>AWS 内网访问 媒体资源的密钥key。</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("S3SecretKey")
@@ -67,9 +64,9 @@ eu-west-3
     private String S3SecretKey;
 
     /**
-     * Get S3 bucket。
+     * Get <p>S3 bucket。</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return S3Bucket S3 bucket。
+     * @return S3Bucket <p>S3 bucket。</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public String getS3Bucket() {
@@ -77,9 +74,9 @@ eu-west-3
     }
 
     /**
-     * Set S3 bucket。
+     * Set <p>S3 bucket。</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param S3Bucket S3 bucket。
+     * @param S3Bucket <p>S3 bucket。</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setS3Bucket(String S3Bucket) {
@@ -87,15 +84,9 @@ eu-west-3
     }
 
     /**
-     * Get S3 bucket 对应的区域，目前支持：  
-us-east-1  
-eu-west-3
-
+     * Get <p>S3 bucket 对应的区域，目前支持：<br>us-east-1<br>eu-west-3</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return S3Region S3 bucket 对应的区域，目前支持：  
-us-east-1  
-eu-west-3
-
+     * @return S3Region <p>S3 bucket 对应的区域，目前支持：<br>us-east-1<br>eu-west-3</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public String getS3Region() {
@@ -103,15 +94,9 @@ eu-west-3
     }
 
     /**
-     * Set S3 bucket 对应的区域，目前支持：  
-us-east-1  
-eu-west-3
-
+     * Set <p>S3 bucket 对应的区域，目前支持：<br>us-east-1<br>eu-west-3</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param S3Region S3 bucket 对应的区域，目前支持：  
-us-east-1  
-eu-west-3
-
+     * @param S3Region <p>S3 bucket 对应的区域，目前支持：<br>us-east-1<br>eu-west-3</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setS3Region(String S3Region) {
@@ -119,9 +104,9 @@ eu-west-3
     }
 
     /**
-     * Get S3 bucket 中的媒体资源路径。
+     * Get <p>S3 bucket 中的媒体资源路径。</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return S3Object S3 bucket 中的媒体资源路径。
+     * @return S3Object <p>S3 bucket 中的媒体资源路径。</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public String getS3Object() {
@@ -129,9 +114,9 @@ eu-west-3
     }
 
     /**
-     * Set S3 bucket 中的媒体资源路径。
+     * Set <p>S3 bucket 中的媒体资源路径。</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param S3Object S3 bucket 中的媒体资源路径。
+     * @param S3Object <p>S3 bucket 中的媒体资源路径。</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setS3Object(String S3Object) {
@@ -139,9 +124,9 @@ eu-west-3
     }
 
     /**
-     * Get AWS 内网访问 媒体资源的秘钥id。
+     * Get <p>AWS 内网访问 媒体资源的密钥id。</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return S3SecretId AWS 内网访问 媒体资源的秘钥id。
+     * @return S3SecretId <p>AWS 内网访问 媒体资源的密钥id。</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public String getS3SecretId() {
@@ -149,9 +134,9 @@ eu-west-3
     }
 
     /**
-     * Set AWS 内网访问 媒体资源的秘钥id。
+     * Set <p>AWS 内网访问 媒体资源的密钥id。</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param S3SecretId AWS 内网访问 媒体资源的秘钥id。
+     * @param S3SecretId <p>AWS 内网访问 媒体资源的密钥id。</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setS3SecretId(String S3SecretId) {
@@ -159,9 +144,9 @@ eu-west-3
     }
 
     /**
-     * Get AWS 内网访问 媒体资源的秘钥key。
+     * Get <p>AWS 内网访问 媒体资源的密钥key。</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return S3SecretKey AWS 内网访问 媒体资源的秘钥key。
+     * @return S3SecretKey <p>AWS 内网访问 媒体资源的密钥key。</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public String getS3SecretKey() {
@@ -169,9 +154,9 @@ eu-west-3
     }
 
     /**
-     * Set AWS 内网访问 媒体资源的秘钥key。
+     * Set <p>AWS 内网访问 媒体资源的密钥key。</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param S3SecretKey AWS 内网访问 媒体资源的秘钥key。
+     * @param S3SecretKey <p>AWS 内网访问 媒体资源的密钥key。</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setS3SecretKey(String S3SecretKey) {

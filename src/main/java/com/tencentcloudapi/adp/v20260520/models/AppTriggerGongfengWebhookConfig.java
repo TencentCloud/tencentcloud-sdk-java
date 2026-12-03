@@ -24,95 +24,118 @@ import java.util.HashMap;
 public class AppTriggerGongfengWebhookConfig extends AbstractModel {
 
     /**
-    * 监听的工蜂事件标识，原值传递，1 至 20 个，如 push、merge_request。
+    * <p>监听的工蜂事件标识，原值传递，1 至 20 个，如 push、merge_request。</p>
     */
     @SerializedName("EventList")
     @Expose
     private String [] EventList;
 
     /**
-    * 工蜂项目 ID 或项目路径，不能为空。
+    * <p>工蜂项目 ID 或项目路径，不能为空。</p>
     */
     @SerializedName("ProjectId")
     @Expose
     private String ProjectId;
 
     /**
-    * 分支规则列表，最多 20 个；空表示全部分支。
+    * <p>分支规则列表，最多 20 个；空表示全部分支。</p>
     */
     @SerializedName("BranchRuleList")
     @Expose
     private String [] BranchRuleList;
 
     /**
-    * 合并请求动作标识，最多 20 个；监听 merge_request 时必填，如 open、merge。
+    * <p>合并请求动作标识，最多 20 个；监听 merge_request 时必填，如 open、merge。</p>
     */
     @SerializedName("MRActionList")
     @Expose
     private String [] MRActionList;
 
     /**
-     * Get 监听的工蜂事件标识，原值传递，1 至 20 个，如 push、merge_request。 
-     * @return EventList 监听的工蜂事件标识，原值传递，1 至 20 个，如 push、merge_request。
+    * <p>项目名称</p>
+    */
+    @SerializedName("ProjectName")
+    @Expose
+    private String ProjectName;
+
+    /**
+     * Get <p>监听的工蜂事件标识，原值传递，1 至 20 个，如 push、merge_request。</p> 
+     * @return EventList <p>监听的工蜂事件标识，原值传递，1 至 20 个，如 push、merge_request。</p>
      */
     public String [] getEventList() {
         return this.EventList;
     }
 
     /**
-     * Set 监听的工蜂事件标识，原值传递，1 至 20 个，如 push、merge_request。
-     * @param EventList 监听的工蜂事件标识，原值传递，1 至 20 个，如 push、merge_request。
+     * Set <p>监听的工蜂事件标识，原值传递，1 至 20 个，如 push、merge_request。</p>
+     * @param EventList <p>监听的工蜂事件标识，原值传递，1 至 20 个，如 push、merge_request。</p>
      */
     public void setEventList(String [] EventList) {
         this.EventList = EventList;
     }
 
     /**
-     * Get 工蜂项目 ID 或项目路径，不能为空。 
-     * @return ProjectId 工蜂项目 ID 或项目路径，不能为空。
+     * Get <p>工蜂项目 ID 或项目路径，不能为空。</p> 
+     * @return ProjectId <p>工蜂项目 ID 或项目路径，不能为空。</p>
      */
     public String getProjectId() {
         return this.ProjectId;
     }
 
     /**
-     * Set 工蜂项目 ID 或项目路径，不能为空。
-     * @param ProjectId 工蜂项目 ID 或项目路径，不能为空。
+     * Set <p>工蜂项目 ID 或项目路径，不能为空。</p>
+     * @param ProjectId <p>工蜂项目 ID 或项目路径，不能为空。</p>
      */
     public void setProjectId(String ProjectId) {
         this.ProjectId = ProjectId;
     }
 
     /**
-     * Get 分支规则列表，最多 20 个；空表示全部分支。 
-     * @return BranchRuleList 分支规则列表，最多 20 个；空表示全部分支。
+     * Get <p>分支规则列表，最多 20 个；空表示全部分支。</p> 
+     * @return BranchRuleList <p>分支规则列表，最多 20 个；空表示全部分支。</p>
      */
     public String [] getBranchRuleList() {
         return this.BranchRuleList;
     }
 
     /**
-     * Set 分支规则列表，最多 20 个；空表示全部分支。
-     * @param BranchRuleList 分支规则列表，最多 20 个；空表示全部分支。
+     * Set <p>分支规则列表，最多 20 个；空表示全部分支。</p>
+     * @param BranchRuleList <p>分支规则列表，最多 20 个；空表示全部分支。</p>
      */
     public void setBranchRuleList(String [] BranchRuleList) {
         this.BranchRuleList = BranchRuleList;
     }
 
     /**
-     * Get 合并请求动作标识，最多 20 个；监听 merge_request 时必填，如 open、merge。 
-     * @return MRActionList 合并请求动作标识，最多 20 个；监听 merge_request 时必填，如 open、merge。
+     * Get <p>合并请求动作标识，最多 20 个；监听 merge_request 时必填，如 open、merge。</p> 
+     * @return MRActionList <p>合并请求动作标识，最多 20 个；监听 merge_request 时必填，如 open、merge。</p>
      */
     public String [] getMRActionList() {
         return this.MRActionList;
     }
 
     /**
-     * Set 合并请求动作标识，最多 20 个；监听 merge_request 时必填，如 open、merge。
-     * @param MRActionList 合并请求动作标识，最多 20 个；监听 merge_request 时必填，如 open、merge。
+     * Set <p>合并请求动作标识，最多 20 个；监听 merge_request 时必填，如 open、merge。</p>
+     * @param MRActionList <p>合并请求动作标识，最多 20 个；监听 merge_request 时必填，如 open、merge。</p>
      */
     public void setMRActionList(String [] MRActionList) {
         this.MRActionList = MRActionList;
+    }
+
+    /**
+     * Get <p>项目名称</p> 
+     * @return ProjectName <p>项目名称</p>
+     */
+    public String getProjectName() {
+        return this.ProjectName;
+    }
+
+    /**
+     * Set <p>项目名称</p>
+     * @param ProjectName <p>项目名称</p>
+     */
+    public void setProjectName(String ProjectName) {
+        this.ProjectName = ProjectName;
     }
 
     public AppTriggerGongfengWebhookConfig() {
@@ -144,6 +167,9 @@ public class AppTriggerGongfengWebhookConfig extends AbstractModel {
                 this.MRActionList[i] = new String(source.MRActionList[i]);
             }
         }
+        if (source.ProjectName != null) {
+            this.ProjectName = new String(source.ProjectName);
+        }
     }
 
 
@@ -155,6 +181,7 @@ public class AppTriggerGongfengWebhookConfig extends AbstractModel {
         this.setParamSimple(map, prefix + "ProjectId", this.ProjectId);
         this.setParamArraySimple(map, prefix + "BranchRuleList.", this.BranchRuleList);
         this.setParamArraySimple(map, prefix + "MRActionList.", this.MRActionList);
+        this.setParamSimple(map, prefix + "ProjectName", this.ProjectName);
 
     }
 }

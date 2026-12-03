@@ -24,14 +24,14 @@ import java.util.HashMap;
 public class DescribeSmartEraseTemplatesResponse extends AbstractModel {
 
     /**
-    * 符合过滤条件的记录总数。
+    * <p>符合过滤条件的记录总数。</p>
     */
     @SerializedName("TotalCount")
     @Expose
     private Long TotalCount;
 
     /**
-    * 智能擦除模板详情列表。
+    * <p>智能擦除模板详情列表。</p>
     */
     @SerializedName("SmartEraseTemplateSet")
     @Expose
@@ -45,32 +45,32 @@ public class DescribeSmartEraseTemplatesResponse extends AbstractModel {
     private String RequestId;
 
     /**
-     * Get 符合过滤条件的记录总数。 
-     * @return TotalCount 符合过滤条件的记录总数。
+     * Get <p>符合过滤条件的记录总数。</p> 
+     * @return TotalCount <p>符合过滤条件的记录总数。</p>
      */
     public Long getTotalCount() {
         return this.TotalCount;
     }
 
     /**
-     * Set 符合过滤条件的记录总数。
-     * @param TotalCount 符合过滤条件的记录总数。
+     * Set <p>符合过滤条件的记录总数。</p>
+     * @param TotalCount <p>符合过滤条件的记录总数。</p>
      */
     public void setTotalCount(Long TotalCount) {
         this.TotalCount = TotalCount;
     }
 
     /**
-     * Get 智能擦除模板详情列表。 
-     * @return SmartEraseTemplateSet 智能擦除模板详情列表。
+     * Get <p>智能擦除模板详情列表。</p> 
+     * @return SmartEraseTemplateSet <p>智能擦除模板详情列表。</p>
      */
     public SmartEraseTemplateItem [] getSmartEraseTemplateSet() {
         return this.SmartEraseTemplateSet;
     }
 
     /**
-     * Set 智能擦除模板详情列表。
-     * @param SmartEraseTemplateSet 智能擦除模板详情列表。
+     * Set <p>智能擦除模板详情列表。</p>
+     * @param SmartEraseTemplateSet <p>智能擦除模板详情列表。</p>
      */
     public void setSmartEraseTemplateSet(SmartEraseTemplateItem [] SmartEraseTemplateSet) {
         this.SmartEraseTemplateSet = SmartEraseTemplateSet;

@@ -24,235 +24,230 @@ import java.util.HashMap;
 public class CreateWorkflowRequest extends AbstractModel {
 
     /**
-    * 工作流名称，最多128字符。同一个用户该名称唯一。
+    * <p>工作流名称，最多128字符。同一个用户该名称唯一。</p>
     */
     @SerializedName("WorkflowName")
     @Expose
     private String WorkflowName;
 
     /**
-    * 工作流绑定的触发规则，当上传视频命中该规则到该对象时即触发工作流。
+    * <p>工作流绑定的触发规则，当上传视频命中该规则到该对象时即触发工作流。</p>
     */
     @SerializedName("Trigger")
     @Expose
     private WorkflowTrigger Trigger;
 
     /**
-    * 媒体处理的文件输出存储位置。不填则继承 Trigger 中的存储位置。
+    * <p>媒体处理的文件输出存储位置。不填则继承 Trigger 中的存储位置。</p>
     */
     @SerializedName("OutputStorage")
     @Expose
     private TaskOutputStorage OutputStorage;
 
     /**
-    * 媒体处理生成的文件输出的目标目录，必选以 / 开头和结尾，如`/movie/201907/`。
-如果不填，表示与触发文件所在的目录一致。
+    * <p>媒体处理生成的文件输出的目标目录，必须以 / 开头和结尾。如<code>/movie/201907/</code>。<br>如果不填，表示与触发文件所在的目录一致。</p>
     */
     @SerializedName("OutputDir")
     @Expose
     private String OutputDir;
 
     /**
-    * 媒体处理类型任务参数。
+    * <p>媒体处理类型任务参数。</p>
     */
     @SerializedName("MediaProcessTask")
     @Expose
     private MediaProcessTaskInput MediaProcessTask;
 
     /**
-    * 视频内容审核类型任务参数。
+    * <p>视频内容审核类型任务参数。</p>
     */
     @SerializedName("AiContentReviewTask")
     @Expose
     private AiContentReviewTaskInput AiContentReviewTask;
 
     /**
-    * 视频内容分析类型任务参数。
+    * <p>视频内容分析类型任务参数。</p>
     */
     @SerializedName("AiAnalysisTask")
     @Expose
     private AiAnalysisTaskInput AiAnalysisTask;
 
     /**
-    * 视频内容识别类型任务参数。
+    * <p>视频内容识别类型任务参数。</p>
     */
     @SerializedName("AiRecognitionTask")
     @Expose
     private AiRecognitionTaskInput AiRecognitionTask;
 
     /**
-    * 任务的事件通知配置，不填代表不获取事件通知。
+    * <p>任务的事件通知配置，不填代表不获取事件通知。</p>
     */
     @SerializedName("TaskNotifyConfig")
     @Expose
     private TaskNotifyConfig TaskNotifyConfig;
 
     /**
-    * 工作流的优先级，数值越大优先级越高，取值范围是 -10 到 10，不填代表 0。
+    * <p>工作流的优先级，数值越大优先级越高，取值范围是 -10 到 10，不填代表 0。</p>
     */
     @SerializedName("TaskPriority")
     @Expose
     private Long TaskPriority;
 
     /**
-     * Get 工作流名称，最多128字符。同一个用户该名称唯一。 
-     * @return WorkflowName 工作流名称，最多128字符。同一个用户该名称唯一。
+     * Get <p>工作流名称，最多128字符。同一个用户该名称唯一。</p> 
+     * @return WorkflowName <p>工作流名称，最多128字符。同一个用户该名称唯一。</p>
      */
     public String getWorkflowName() {
         return this.WorkflowName;
     }
 
     /**
-     * Set 工作流名称，最多128字符。同一个用户该名称唯一。
-     * @param WorkflowName 工作流名称，最多128字符。同一个用户该名称唯一。
+     * Set <p>工作流名称，最多128字符。同一个用户该名称唯一。</p>
+     * @param WorkflowName <p>工作流名称，最多128字符。同一个用户该名称唯一。</p>
      */
     public void setWorkflowName(String WorkflowName) {
         this.WorkflowName = WorkflowName;
     }
 
     /**
-     * Get 工作流绑定的触发规则，当上传视频命中该规则到该对象时即触发工作流。 
-     * @return Trigger 工作流绑定的触发规则，当上传视频命中该规则到该对象时即触发工作流。
+     * Get <p>工作流绑定的触发规则，当上传视频命中该规则到该对象时即触发工作流。</p> 
+     * @return Trigger <p>工作流绑定的触发规则，当上传视频命中该规则到该对象时即触发工作流。</p>
      */
     public WorkflowTrigger getTrigger() {
         return this.Trigger;
     }
 
     /**
-     * Set 工作流绑定的触发规则，当上传视频命中该规则到该对象时即触发工作流。
-     * @param Trigger 工作流绑定的触发规则，当上传视频命中该规则到该对象时即触发工作流。
+     * Set <p>工作流绑定的触发规则，当上传视频命中该规则到该对象时即触发工作流。</p>
+     * @param Trigger <p>工作流绑定的触发规则，当上传视频命中该规则到该对象时即触发工作流。</p>
      */
     public void setTrigger(WorkflowTrigger Trigger) {
         this.Trigger = Trigger;
     }
 
     /**
-     * Get 媒体处理的文件输出存储位置。不填则继承 Trigger 中的存储位置。 
-     * @return OutputStorage 媒体处理的文件输出存储位置。不填则继承 Trigger 中的存储位置。
+     * Get <p>媒体处理的文件输出存储位置。不填则继承 Trigger 中的存储位置。</p> 
+     * @return OutputStorage <p>媒体处理的文件输出存储位置。不填则继承 Trigger 中的存储位置。</p>
      */
     public TaskOutputStorage getOutputStorage() {
         return this.OutputStorage;
     }
 
     /**
-     * Set 媒体处理的文件输出存储位置。不填则继承 Trigger 中的存储位置。
-     * @param OutputStorage 媒体处理的文件输出存储位置。不填则继承 Trigger 中的存储位置。
+     * Set <p>媒体处理的文件输出存储位置。不填则继承 Trigger 中的存储位置。</p>
+     * @param OutputStorage <p>媒体处理的文件输出存储位置。不填则继承 Trigger 中的存储位置。</p>
      */
     public void setOutputStorage(TaskOutputStorage OutputStorage) {
         this.OutputStorage = OutputStorage;
     }
 
     /**
-     * Get 媒体处理生成的文件输出的目标目录，必选以 / 开头和结尾，如`/movie/201907/`。
-如果不填，表示与触发文件所在的目录一致。 
-     * @return OutputDir 媒体处理生成的文件输出的目标目录，必选以 / 开头和结尾，如`/movie/201907/`。
-如果不填，表示与触发文件所在的目录一致。
+     * Get <p>媒体处理生成的文件输出的目标目录，必须以 / 开头和结尾。如<code>/movie/201907/</code>。<br>如果不填，表示与触发文件所在的目录一致。</p> 
+     * @return OutputDir <p>媒体处理生成的文件输出的目标目录，必须以 / 开头和结尾。如<code>/movie/201907/</code>。<br>如果不填，表示与触发文件所在的目录一致。</p>
      */
     public String getOutputDir() {
         return this.OutputDir;
     }
 
     /**
-     * Set 媒体处理生成的文件输出的目标目录，必选以 / 开头和结尾，如`/movie/201907/`。
-如果不填，表示与触发文件所在的目录一致。
-     * @param OutputDir 媒体处理生成的文件输出的目标目录，必选以 / 开头和结尾，如`/movie/201907/`。
-如果不填，表示与触发文件所在的目录一致。
+     * Set <p>媒体处理生成的文件输出的目标目录，必须以 / 开头和结尾。如<code>/movie/201907/</code>。<br>如果不填，表示与触发文件所在的目录一致。</p>
+     * @param OutputDir <p>媒体处理生成的文件输出的目标目录，必须以 / 开头和结尾。如<code>/movie/201907/</code>。<br>如果不填，表示与触发文件所在的目录一致。</p>
      */
     public void setOutputDir(String OutputDir) {
         this.OutputDir = OutputDir;
     }
 
     /**
-     * Get 媒体处理类型任务参数。 
-     * @return MediaProcessTask 媒体处理类型任务参数。
+     * Get <p>媒体处理类型任务参数。</p> 
+     * @return MediaProcessTask <p>媒体处理类型任务参数。</p>
      */
     public MediaProcessTaskInput getMediaProcessTask() {
         return this.MediaProcessTask;
     }
 
     /**
-     * Set 媒体处理类型任务参数。
-     * @param MediaProcessTask 媒体处理类型任务参数。
+     * Set <p>媒体处理类型任务参数。</p>
+     * @param MediaProcessTask <p>媒体处理类型任务参数。</p>
      */
     public void setMediaProcessTask(MediaProcessTaskInput MediaProcessTask) {
         this.MediaProcessTask = MediaProcessTask;
     }
 
     /**
-     * Get 视频内容审核类型任务参数。 
-     * @return AiContentReviewTask 视频内容审核类型任务参数。
+     * Get <p>视频内容审核类型任务参数。</p> 
+     * @return AiContentReviewTask <p>视频内容审核类型任务参数。</p>
      */
     public AiContentReviewTaskInput getAiContentReviewTask() {
         return this.AiContentReviewTask;
     }
 
     /**
-     * Set 视频内容审核类型任务参数。
-     * @param AiContentReviewTask 视频内容审核类型任务参数。
+     * Set <p>视频内容审核类型任务参数。</p>
+     * @param AiContentReviewTask <p>视频内容审核类型任务参数。</p>
      */
     public void setAiContentReviewTask(AiContentReviewTaskInput AiContentReviewTask) {
         this.AiContentReviewTask = AiContentReviewTask;
     }
 
     /**
-     * Get 视频内容分析类型任务参数。 
-     * @return AiAnalysisTask 视频内容分析类型任务参数。
+     * Get <p>视频内容分析类型任务参数。</p> 
+     * @return AiAnalysisTask <p>视频内容分析类型任务参数。</p>
      */
     public AiAnalysisTaskInput getAiAnalysisTask() {
         return this.AiAnalysisTask;
     }
 
     /**
-     * Set 视频内容分析类型任务参数。
-     * @param AiAnalysisTask 视频内容分析类型任务参数。
+     * Set <p>视频内容分析类型任务参数。</p>
+     * @param AiAnalysisTask <p>视频内容分析类型任务参数。</p>
      */
     public void setAiAnalysisTask(AiAnalysisTaskInput AiAnalysisTask) {
         this.AiAnalysisTask = AiAnalysisTask;
     }
 
     /**
-     * Get 视频内容识别类型任务参数。 
-     * @return AiRecognitionTask 视频内容识别类型任务参数。
+     * Get <p>视频内容识别类型任务参数。</p> 
+     * @return AiRecognitionTask <p>视频内容识别类型任务参数。</p>
      */
     public AiRecognitionTaskInput getAiRecognitionTask() {
         return this.AiRecognitionTask;
     }
 
     /**
-     * Set 视频内容识别类型任务参数。
-     * @param AiRecognitionTask 视频内容识别类型任务参数。
+     * Set <p>视频内容识别类型任务参数。</p>
+     * @param AiRecognitionTask <p>视频内容识别类型任务参数。</p>
      */
     public void setAiRecognitionTask(AiRecognitionTaskInput AiRecognitionTask) {
         this.AiRecognitionTask = AiRecognitionTask;
     }
 
     /**
-     * Get 任务的事件通知配置，不填代表不获取事件通知。 
-     * @return TaskNotifyConfig 任务的事件通知配置，不填代表不获取事件通知。
+     * Get <p>任务的事件通知配置，不填代表不获取事件通知。</p> 
+     * @return TaskNotifyConfig <p>任务的事件通知配置，不填代表不获取事件通知。</p>
      */
     public TaskNotifyConfig getTaskNotifyConfig() {
         return this.TaskNotifyConfig;
     }
 
     /**
-     * Set 任务的事件通知配置，不填代表不获取事件通知。
-     * @param TaskNotifyConfig 任务的事件通知配置，不填代表不获取事件通知。
+     * Set <p>任务的事件通知配置，不填代表不获取事件通知。</p>
+     * @param TaskNotifyConfig <p>任务的事件通知配置，不填代表不获取事件通知。</p>
      */
     public void setTaskNotifyConfig(TaskNotifyConfig TaskNotifyConfig) {
         this.TaskNotifyConfig = TaskNotifyConfig;
     }
 
     /**
-     * Get 工作流的优先级，数值越大优先级越高，取值范围是 -10 到 10，不填代表 0。 
-     * @return TaskPriority 工作流的优先级，数值越大优先级越高，取值范围是 -10 到 10，不填代表 0。
+     * Get <p>工作流的优先级，数值越大优先级越高，取值范围是 -10 到 10，不填代表 0。</p> 
+     * @return TaskPriority <p>工作流的优先级，数值越大优先级越高，取值范围是 -10 到 10，不填代表 0。</p>
      */
     public Long getTaskPriority() {
         return this.TaskPriority;
     }
 
     /**
-     * Set 工作流的优先级，数值越大优先级越高，取值范围是 -10 到 10，不填代表 0。
-     * @param TaskPriority 工作流的优先级，数值越大优先级越高，取值范围是 -10 到 10，不填代表 0。
+     * Set <p>工作流的优先级，数值越大优先级越高，取值范围是 -10 到 10，不填代表 0。</p>
+     * @param TaskPriority <p>工作流的优先级，数值越大优先级越高，取值范围是 -10 到 10，不填代表 0。</p>
      */
     public void setTaskPriority(Long TaskPriority) {
         this.TaskPriority = TaskPriority;

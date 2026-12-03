@@ -31,7 +31,7 @@ public class CreateBatchVideoAnnotationJobRequest extends AbstractModel {
     private BatchS3SourceInfo InputStorage;
 
     /**
-    * <p>标注模式（当前仅开放精标注）</p><p>枚举值：</p><ul><li>3： 精标注</li></ul>
+    * <p>标注模式（当前仅开放精标注）</p><p>枚举值：</p><ul><li>3： 精标注</li><li>2： 粗标注</li></ul>
     */
     @SerializedName("AnnotationType")
     @Expose
@@ -89,16 +89,16 @@ public class CreateBatchVideoAnnotationJobRequest extends AbstractModel {
     }
 
     /**
-     * Get <p>标注模式（当前仅开放精标注）</p><p>枚举值：</p><ul><li>3： 精标注</li></ul> 
-     * @return AnnotationType <p>标注模式（当前仅开放精标注）</p><p>枚举值：</p><ul><li>3： 精标注</li></ul>
+     * Get <p>标注模式（当前仅开放精标注）</p><p>枚举值：</p><ul><li>3： 精标注</li><li>2： 粗标注</li></ul> 
+     * @return AnnotationType <p>标注模式（当前仅开放精标注）</p><p>枚举值：</p><ul><li>3： 精标注</li><li>2： 粗标注</li></ul>
      */
     public Long getAnnotationType() {
         return this.AnnotationType;
     }
 
     /**
-     * Set <p>标注模式（当前仅开放精标注）</p><p>枚举值：</p><ul><li>3： 精标注</li></ul>
-     * @param AnnotationType <p>标注模式（当前仅开放精标注）</p><p>枚举值：</p><ul><li>3： 精标注</li></ul>
+     * Set <p>标注模式（当前仅开放精标注）</p><p>枚举值：</p><ul><li>3： 精标注</li><li>2： 粗标注</li></ul>
+     * @param AnnotationType <p>标注模式（当前仅开放精标注）</p><p>枚举值：</p><ul><li>3： 精标注</li><li>2： 粗标注</li></ul>
      */
     public void setAnnotationType(Long AnnotationType) {
         this.AnnotationType = AnnotationType;

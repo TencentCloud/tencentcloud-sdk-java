@@ -53,6 +53,14 @@ public class SearchAdvancedConfig extends AbstractModel {
     private Long RecallCount;
 
     /**
+    * <p>图谱问题分解模型</p>
+注意：此字段可能返回 null，表示取不到有效值。
+    */
+    @SerializedName("GraphDecomposeModel")
+    @Expose
+    private ModelDetailInfo GraphDecomposeModel;
+
+    /**
      * Get <p>最终 rerank 配置</p>
 注意：此字段可能返回 null，表示取不到有效值。 
      * @return FinalRerankConfig <p>最终 rerank 配置</p>
@@ -120,6 +128,26 @@ public class SearchAdvancedConfig extends AbstractModel {
         this.RecallCount = RecallCount;
     }
 
+    /**
+     * Get <p>图谱问题分解模型</p>
+注意：此字段可能返回 null，表示取不到有效值。 
+     * @return GraphDecomposeModel <p>图谱问题分解模型</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public ModelDetailInfo getGraphDecomposeModel() {
+        return this.GraphDecomposeModel;
+    }
+
+    /**
+     * Set <p>图谱问题分解模型</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     * @param GraphDecomposeModel <p>图谱问题分解模型</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public void setGraphDecomposeModel(ModelDetailInfo GraphDecomposeModel) {
+        this.GraphDecomposeModel = GraphDecomposeModel;
+    }
+
     public SearchAdvancedConfig() {
     }
 
@@ -143,6 +171,9 @@ public class SearchAdvancedConfig extends AbstractModel {
         if (source.RecallCount != null) {
             this.RecallCount = new Long(source.RecallCount);
         }
+        if (source.GraphDecomposeModel != null) {
+            this.GraphDecomposeModel = new ModelDetailInfo(source.GraphDecomposeModel);
+        }
     }
 
 
@@ -154,6 +185,7 @@ public class SearchAdvancedConfig extends AbstractModel {
         this.setParamArrayObj(map, prefix + "KbRetrievalList.", this.KbRetrievalList);
         this.setParamSimple(map, prefix + "KnowledgeType", this.KnowledgeType);
         this.setParamSimple(map, prefix + "RecallCount", this.RecallCount);
+        this.setParamObj(map, prefix + "GraphDecomposeModel.", this.GraphDecomposeModel);
 
     }
 }

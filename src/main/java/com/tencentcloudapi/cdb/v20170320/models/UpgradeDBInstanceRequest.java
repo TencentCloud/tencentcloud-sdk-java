@@ -171,6 +171,13 @@ public class UpgradeDBInstanceRequest extends AbstractModel {
     private String FourthZone;
 
     /**
+    * <p>支持半同步自定义降级</p>
+    */
+    @SerializedName("SemiSyncAutoDegrade")
+    @Expose
+    private Boolean SemiSyncAutoDegrade;
+
+    /**
      * Get <p>实例 ID，格式如：cdb-c1nl9rpv 或者 cdbro-c1nl9rpv。与云数据库控制台页面中显示的实例 ID 相同，可使用 <a href="https://cloud.tencent.com/document/api/236/15872">查询实例列表</a> 接口获取，其值为输出参数中字段 InstanceId 的值。</p> 
      * @return InstanceId <p>实例 ID，格式如：cdb-c1nl9rpv 或者 cdbro-c1nl9rpv。与云数据库控制台页面中显示的实例 ID 相同，可使用 <a href="https://cloud.tencent.com/document/api/236/15872">查询实例列表</a> 接口获取，其值为输出参数中字段 InstanceId 的值。</p>
      */
@@ -506,6 +513,22 @@ public class UpgradeDBInstanceRequest extends AbstractModel {
         this.FourthZone = FourthZone;
     }
 
+    /**
+     * Get <p>支持半同步自定义降级</p> 
+     * @return SemiSyncAutoDegrade <p>支持半同步自定义降级</p>
+     */
+    public Boolean getSemiSyncAutoDegrade() {
+        return this.SemiSyncAutoDegrade;
+    }
+
+    /**
+     * Set <p>支持半同步自定义降级</p>
+     * @param SemiSyncAutoDegrade <p>支持半同步自定义降级</p>
+     */
+    public void setSemiSyncAutoDegrade(Boolean SemiSyncAutoDegrade) {
+        this.SemiSyncAutoDegrade = SemiSyncAutoDegrade;
+    }
+
     public UpgradeDBInstanceRequest() {
     }
 
@@ -577,6 +600,9 @@ public class UpgradeDBInstanceRequest extends AbstractModel {
         if (source.FourthZone != null) {
             this.FourthZone = new String(source.FourthZone);
         }
+        if (source.SemiSyncAutoDegrade != null) {
+            this.SemiSyncAutoDegrade = new Boolean(source.SemiSyncAutoDegrade);
+        }
     }
 
 
@@ -605,6 +631,7 @@ public class UpgradeDBInstanceRequest extends AbstractModel {
         this.setParamSimple(map, prefix + "CheckFastUpgradeReboot", this.CheckFastUpgradeReboot);
         this.setParamSimple(map, prefix + "DataCheckSensitive", this.DataCheckSensitive);
         this.setParamSimple(map, prefix + "FourthZone", this.FourthZone);
+        this.setParamSimple(map, prefix + "SemiSyncAutoDegrade", this.SemiSyncAutoDegrade);
 
     }
 }

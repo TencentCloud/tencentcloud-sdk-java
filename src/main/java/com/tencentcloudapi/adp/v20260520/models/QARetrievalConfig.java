@@ -24,69 +24,69 @@ import java.util.HashMap;
 public class QARetrievalConfig extends AbstractModel {
 
     /**
-    * <p>置信度阈值</p>
+    * 置信度阈值
     */
     @SerializedName("Confidence")
     @Expose
     private Float Confidence;
 
     /**
-    * <p>是否启用</p>
+    * 是否启用
     */
     @SerializedName("Enabled")
     @Expose
     private Boolean Enabled;
 
     /**
-    * <p>返回前 N 条</p>
+    * 返回前 N 条
     */
     @SerializedName("TopN")
     @Expose
     private Long TopN;
 
     /**
-     * Get <p>置信度阈值</p> 
-     * @return Confidence <p>置信度阈值</p>
+     * Get 置信度阈值 
+     * @return Confidence 置信度阈值
      */
     public Float getConfidence() {
         return this.Confidence;
     }
 
     /**
-     * Set <p>置信度阈值</p>
-     * @param Confidence <p>置信度阈值</p>
+     * Set 置信度阈值
+     * @param Confidence 置信度阈值
      */
     public void setConfidence(Float Confidence) {
         this.Confidence = Confidence;
     }
 
     /**
-     * Get <p>是否启用</p> 
-     * @return Enabled <p>是否启用</p>
+     * Get 是否启用 
+     * @return Enabled 是否启用
      */
     public Boolean getEnabled() {
         return this.Enabled;
     }
 
     /**
-     * Set <p>是否启用</p>
-     * @param Enabled <p>是否启用</p>
+     * Set 是否启用
+     * @param Enabled 是否启用
      */
     public void setEnabled(Boolean Enabled) {
         this.Enabled = Enabled;
     }
 
     /**
-     * Get <p>返回前 N 条</p> 
-     * @return TopN <p>返回前 N 条</p>
+     * Get 返回前 N 条 
+     * @return TopN 返回前 N 条
      */
     public Long getTopN() {
         return this.TopN;
     }
 
     /**
-     * Set <p>返回前 N 条</p>
-     * @param TopN <p>返回前 N 条</p>
+     * Set 返回前 N 条
+     * @param TopN 返回前 N 条
      */
     public void setTopN(Long TopN) {
         this.TopN = TopN;

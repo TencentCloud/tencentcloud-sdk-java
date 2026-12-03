@@ -52,6 +52,13 @@ public class Intention extends AbstractModel {
     private RuleIdConfig RuleIdConfig;
 
     /**
+    * <p>视频核身认证失败次数上限</p><p>取值范围：[1, 10]</p><p>默认值：5</p><p>&lt;1（含 0、负数）或 &gt;10 → 回落默认 5，不报错</p>
+    */
+    @SerializedName("VideoVerifyTimesLimit")
+    @Expose
+    private Long VideoVerifyTimesLimit;
+
+    /**
      * Get <p>视频认证类型，支持以下类型</p><ul><li>1 : 问答模式</li><li>2 : 点头模式</li></ul><p>注: <code>视频认证为白名单功能，使用前请联系对接的客户经理沟通。</code></p> 
      * @return IntentionType <p>视频认证类型，支持以下类型</p><ul><li>1 : 问答模式</li><li>2 : 点头模式</li></ul><p>注: <code>视频认证为白名单功能，使用前请联系对接的客户经理沟通。</code></p>
      */
@@ -115,6 +122,22 @@ public class Intention extends AbstractModel {
         this.RuleIdConfig = RuleIdConfig;
     }
 
+    /**
+     * Get <p>视频核身认证失败次数上限</p><p>取值范围：[1, 10]</p><p>默认值：5</p><p>&lt;1（含 0、负数）或 &gt;10 → 回落默认 5，不报错</p> 
+     * @return VideoVerifyTimesLimit <p>视频核身认证失败次数上限</p><p>取值范围：[1, 10]</p><p>默认值：5</p><p>&lt;1（含 0、负数）或 &gt;10 → 回落默认 5，不报错</p>
+     */
+    public Long getVideoVerifyTimesLimit() {
+        return this.VideoVerifyTimesLimit;
+    }
+
+    /**
+     * Set <p>视频核身认证失败次数上限</p><p>取值范围：[1, 10]</p><p>默认值：5</p><p>&lt;1（含 0、负数）或 &gt;10 → 回落默认 5，不报错</p>
+     * @param VideoVerifyTimesLimit <p>视频核身认证失败次数上限</p><p>取值范围：[1, 10]</p><p>默认值：5</p><p>&lt;1（含 0、负数）或 &gt;10 → 回落默认 5，不报错</p>
+     */
+    public void setVideoVerifyTimesLimit(Long VideoVerifyTimesLimit) {
+        this.VideoVerifyTimesLimit = VideoVerifyTimesLimit;
+    }
+
     public Intention() {
     }
 
@@ -141,6 +164,9 @@ public class Intention extends AbstractModel {
         if (source.RuleIdConfig != null) {
             this.RuleIdConfig = new RuleIdConfig(source.RuleIdConfig);
         }
+        if (source.VideoVerifyTimesLimit != null) {
+            this.VideoVerifyTimesLimit = new Long(source.VideoVerifyTimesLimit);
+        }
     }
 
 
@@ -152,6 +178,7 @@ public class Intention extends AbstractModel {
         this.setParamArrayObj(map, prefix + "IntentionQuestions.", this.IntentionQuestions);
         this.setParamArrayObj(map, prefix + "IntentionActions.", this.IntentionActions);
         this.setParamObj(map, prefix + "RuleIdConfig.", this.RuleIdConfig);
+        this.setParamSimple(map, prefix + "VideoVerifyTimesLimit", this.VideoVerifyTimesLimit);
 
     }
 }

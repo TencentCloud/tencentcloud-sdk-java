@@ -24,51 +24,49 @@ import java.util.HashMap;
 public class WorkflowInfo extends AbstractModel {
 
     /**
-    * 工作流 ID。
+    * <p>工作流 ID。</p>
     */
     @SerializedName("WorkflowId")
     @Expose
     private Long WorkflowId;
 
     /**
-    * 工作流名称。
+    * <p>工作流名称。</p>
     */
     @SerializedName("WorkflowName")
     @Expose
     private String WorkflowName;
 
     /**
-    * 工作流状态，取值范围：
-<li>Enabled：已启用，</li>
-<li>Disabled：已禁用。</li>
+    * <p>工作流状态，取值范围：</p><li>Enabled：已启用，</li><li>Disabled：已禁用。</li>
     */
     @SerializedName("Status")
     @Expose
     private String Status;
 
     /**
-    * 工作流绑定的输入规则，当上传视频命中该规则到该对象时即触发工作流。
+    * <p>工作流绑定的输入规则，当上传视频命中该规则到该对象时即触发工作流。</p>
     */
     @SerializedName("Trigger")
     @Expose
     private WorkflowTrigger Trigger;
 
     /**
-    * 媒体处理的文件输出存储位置。
+    * <p>媒体处理的文件输出存储位置。</p>
     */
     @SerializedName("OutputStorage")
     @Expose
     private TaskOutputStorage OutputStorage;
 
     /**
-    * 媒体处理类型任务参数。
+    * <p>媒体处理类型任务参数。</p>
     */
     @SerializedName("MediaProcessTask")
     @Expose
     private MediaProcessTaskInput MediaProcessTask;
 
     /**
-    * 视频内容审核类型任务参数。
+    * <p>视频内容审核类型任务参数。</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("AiContentReviewTask")
@@ -76,7 +74,7 @@ public class WorkflowInfo extends AbstractModel {
     private AiContentReviewTaskInput AiContentReviewTask;
 
     /**
-    * 视频内容分析类型任务参数。
+    * <p>视频内容分析类型任务参数。</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("AiAnalysisTask")
@@ -84,7 +82,7 @@ public class WorkflowInfo extends AbstractModel {
     private AiAnalysisTaskInput AiAnalysisTask;
 
     /**
-    * 视频内容识别类型任务参数。
+    * <p>视频内容识别类型任务参数。</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("AiRecognitionTask")
@@ -92,148 +90,140 @@ public class WorkflowInfo extends AbstractModel {
     private AiRecognitionTaskInput AiRecognitionTask;
 
     /**
-    * 任务的事件通知信息，不填代表不获取事件通知。
+    * <p>任务的事件通知信息，不填代表不获取事件通知。</p>
     */
     @SerializedName("TaskNotifyConfig")
     @Expose
     private TaskNotifyConfig TaskNotifyConfig;
 
     /**
-    * 任务流的优先级，数值越大优先级越高，取值范围是 -10 到 10，不填代表 0。
+    * <p>任务流的优先级，数值越大优先级越高，取值范围是 -10 到 10，不填代表 0。</p>
     */
     @SerializedName("TaskPriority")
     @Expose
     private Long TaskPriority;
 
     /**
-    * 媒体处理生成的文件输出的目标目录，如`/movie/201907/`。
+    * <p>媒体处理生成的文件输出的目标目录，如<code>/movie/201907/</code>。</p>
     */
     @SerializedName("OutputDir")
     @Expose
     private String OutputDir;
 
     /**
-    * 工作流创建时间，使用 [ISO 日期格式](https://cloud.tencent.com/document/product/862/37710#52)。
+    * <p>工作流创建时间，使用 <a href="https://cloud.tencent.com/document/product/862/37710#52">ISO 日期格式</a>。</p>
     */
     @SerializedName("CreateTime")
     @Expose
     private String CreateTime;
 
     /**
-    * 工作流最后修改时间，使用 [ISO 日期格式](https://cloud.tencent.com/document/product/862/37710#52)。
+    * <p>工作流最后修改时间，使用 <a href="https://cloud.tencent.com/document/product/862/37710#52">ISO 日期格式</a>。</p>
     */
     @SerializedName("UpdateTime")
     @Expose
     private String UpdateTime;
 
     /**
-     * Get 工作流 ID。 
-     * @return WorkflowId 工作流 ID。
+     * Get <p>工作流 ID。</p> 
+     * @return WorkflowId <p>工作流 ID。</p>
      */
     public Long getWorkflowId() {
         return this.WorkflowId;
     }
 
     /**
-     * Set 工作流 ID。
-     * @param WorkflowId 工作流 ID。
+     * Set <p>工作流 ID。</p>
+     * @param WorkflowId <p>工作流 ID。</p>
      */
     public void setWorkflowId(Long WorkflowId) {
         this.WorkflowId = WorkflowId;
     }
 
     /**
-     * Get 工作流名称。 
-     * @return WorkflowName 工作流名称。
+     * Get <p>工作流名称。</p> 
+     * @return WorkflowName <p>工作流名称。</p>
      */
     public String getWorkflowName() {
         return this.WorkflowName;
     }
 
     /**
-     * Set 工作流名称。
-     * @param WorkflowName 工作流名称。
+     * Set <p>工作流名称。</p>
+     * @param WorkflowName <p>工作流名称。</p>
      */
     public void setWorkflowName(String WorkflowName) {
         this.WorkflowName = WorkflowName;
     }
 
     /**
-     * Get 工作流状态，取值范围：
-<li>Enabled：已启用，</li>
-<li>Disabled：已禁用。</li> 
-     * @return Status 工作流状态，取值范围：
-<li>Enabled：已启用，</li>
-<li>Disabled：已禁用。</li>
+     * Get <p>工作流状态，取值范围：</p><li>Enabled：已启用，</li><li>Disabled：已禁用。</li> 
+     * @return Status <p>工作流状态，取值范围：</p><li>Enabled：已启用，</li><li>Disabled：已禁用。</li>
      */
     public String getStatus() {
         return this.Status;
     }
 
     /**
-     * Set 工作流状态，取值范围：
-<li>Enabled：已启用，</li>
-<li>Disabled：已禁用。</li>
-     * @param Status 工作流状态，取值范围：
-<li>Enabled：已启用，</li>
-<li>Disabled：已禁用。</li>
+     * Set <p>工作流状态，取值范围：</p><li>Enabled：已启用，</li><li>Disabled：已禁用。</li>
+     * @param Status <p>工作流状态，取值范围：</p><li>Enabled：已启用，</li><li>Disabled：已禁用。</li>
      */
     public void setStatus(String Status) {
         this.Status = Status;
     }
 
     /**
-     * Get 工作流绑定的输入规则，当上传视频命中该规则到该对象时即触发工作流。 
-     * @return Trigger 工作流绑定的输入规则，当上传视频命中该规则到该对象时即触发工作流。
+     * Get <p>工作流绑定的输入规则，当上传视频命中该规则到该对象时即触发工作流。</p> 
+     * @return Trigger <p>工作流绑定的输入规则，当上传视频命中该规则到该对象时即触发工作流。</p>
      */
     public WorkflowTrigger getTrigger() {
         return this.Trigger;
     }
 
     /**
-     * Set 工作流绑定的输入规则，当上传视频命中该规则到该对象时即触发工作流。
-     * @param Trigger 工作流绑定的输入规则，当上传视频命中该规则到该对象时即触发工作流。
+     * Set <p>工作流绑定的输入规则，当上传视频命中该规则到该对象时即触发工作流。</p>
+     * @param Trigger <p>工作流绑定的输入规则，当上传视频命中该规则到该对象时即触发工作流。</p>
      */
     public void setTrigger(WorkflowTrigger Trigger) {
         this.Trigger = Trigger;
     }
 
     /**
-     * Get 媒体处理的文件输出存储位置。 
-     * @return OutputStorage 媒体处理的文件输出存储位置。
+     * Get <p>媒体处理的文件输出存储位置。</p> 
+     * @return OutputStorage <p>媒体处理的文件输出存储位置。</p>
      */
     public TaskOutputStorage getOutputStorage() {
         return this.OutputStorage;
     }
 
     /**
-     * Set 媒体处理的文件输出存储位置。
-     * @param OutputStorage 媒体处理的文件输出存储位置。
+     * Set <p>媒体处理的文件输出存储位置。</p>
+     * @param OutputStorage <p>媒体处理的文件输出存储位置。</p>
      */
     public void setOutputStorage(TaskOutputStorage OutputStorage) {
         this.OutputStorage = OutputStorage;
     }
 
     /**
-     * Get 媒体处理类型任务参数。 
-     * @return MediaProcessTask 媒体处理类型任务参数。
+     * Get <p>媒体处理类型任务参数。</p> 
+     * @return MediaProcessTask <p>媒体处理类型任务参数。</p>
      */
     public MediaProcessTaskInput getMediaProcessTask() {
         return this.MediaProcessTask;
     }
 
     /**
-     * Set 媒体处理类型任务参数。
-     * @param MediaProcessTask 媒体处理类型任务参数。
+     * Set <p>媒体处理类型任务参数。</p>
+     * @param MediaProcessTask <p>媒体处理类型任务参数。</p>
      */
     public void setMediaProcessTask(MediaProcessTaskInput MediaProcessTask) {
         this.MediaProcessTask = MediaProcessTask;
     }
 
     /**
-     * Get 视频内容审核类型任务参数。
+     * Get <p>视频内容审核类型任务参数。</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return AiContentReviewTask 视频内容审核类型任务参数。
+     * @return AiContentReviewTask <p>视频内容审核类型任务参数。</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public AiContentReviewTaskInput getAiContentReviewTask() {
@@ -241,9 +231,9 @@ public class WorkflowInfo extends AbstractModel {
     }
 
     /**
-     * Set 视频内容审核类型任务参数。
+     * Set <p>视频内容审核类型任务参数。</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param AiContentReviewTask 视频内容审核类型任务参数。
+     * @param AiContentReviewTask <p>视频内容审核类型任务参数。</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setAiContentReviewTask(AiContentReviewTaskInput AiContentReviewTask) {
@@ -251,9 +241,9 @@ public class WorkflowInfo extends AbstractModel {
     }
 
     /**
-     * Get 视频内容分析类型任务参数。
+     * Get <p>视频内容分析类型任务参数。</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return AiAnalysisTask 视频内容分析类型任务参数。
+     * @return AiAnalysisTask <p>视频内容分析类型任务参数。</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public AiAnalysisTaskInput getAiAnalysisTask() {
@@ -261,9 +251,9 @@ public class WorkflowInfo extends AbstractModel {
     }
 
     /**
-     * Set 视频内容分析类型任务参数。
+     * Set <p>视频内容分析类型任务参数。</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param AiAnalysisTask 视频内容分析类型任务参数。
+     * @param AiAnalysisTask <p>视频内容分析类型任务参数。</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setAiAnalysisTask(AiAnalysisTaskInput AiAnalysisTask) {
@@ -271,9 +261,9 @@ public class WorkflowInfo extends AbstractModel {
     }
 
     /**
-     * Get 视频内容识别类型任务参数。
+     * Get <p>视频内容识别类型任务参数。</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return AiRecognitionTask 视频内容识别类型任务参数。
+     * @return AiRecognitionTask <p>视频内容识别类型任务参数。</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public AiRecognitionTaskInput getAiRecognitionTask() {
@@ -281,9 +271,9 @@ public class WorkflowInfo extends AbstractModel {
     }
 
     /**
-     * Set 视频内容识别类型任务参数。
+     * Set <p>视频内容识别类型任务参数。</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param AiRecognitionTask 视频内容识别类型任务参数。
+     * @param AiRecognitionTask <p>视频内容识别类型任务参数。</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setAiRecognitionTask(AiRecognitionTaskInput AiRecognitionTask) {
@@ -291,80 +281,80 @@ public class WorkflowInfo extends AbstractModel {
     }
 
     /**
-     * Get 任务的事件通知信息，不填代表不获取事件通知。 
-     * @return TaskNotifyConfig 任务的事件通知信息，不填代表不获取事件通知。
+     * Get <p>任务的事件通知信息，不填代表不获取事件通知。</p> 
+     * @return TaskNotifyConfig <p>任务的事件通知信息，不填代表不获取事件通知。</p>
      */
     public TaskNotifyConfig getTaskNotifyConfig() {
         return this.TaskNotifyConfig;
     }
 
     /**
-     * Set 任务的事件通知信息，不填代表不获取事件通知。
-     * @param TaskNotifyConfig 任务的事件通知信息，不填代表不获取事件通知。
+     * Set <p>任务的事件通知信息，不填代表不获取事件通知。</p>
+     * @param TaskNotifyConfig <p>任务的事件通知信息，不填代表不获取事件通知。</p>
      */
     public void setTaskNotifyConfig(TaskNotifyConfig TaskNotifyConfig) {
         this.TaskNotifyConfig = TaskNotifyConfig;
     }
 
     /**
-     * Get 任务流的优先级，数值越大优先级越高，取值范围是 -10 到 10，不填代表 0。 
-     * @return TaskPriority 任务流的优先级，数值越大优先级越高，取值范围是 -10 到 10，不填代表 0。
+     * Get <p>任务流的优先级，数值越大优先级越高，取值范围是 -10 到 10，不填代表 0。</p> 
+     * @return TaskPriority <p>任务流的优先级，数值越大优先级越高，取值范围是 -10 到 10，不填代表 0。</p>
      */
     public Long getTaskPriority() {
         return this.TaskPriority;
     }
 
     /**
-     * Set 任务流的优先级，数值越大优先级越高，取值范围是 -10 到 10，不填代表 0。
-     * @param TaskPriority 任务流的优先级，数值越大优先级越高，取值范围是 -10 到 10，不填代表 0。
+     * Set <p>任务流的优先级，数值越大优先级越高，取值范围是 -10 到 10，不填代表 0。</p>
+     * @param TaskPriority <p>任务流的优先级，数值越大优先级越高，取值范围是 -10 到 10，不填代表 0。</p>
      */
     public void setTaskPriority(Long TaskPriority) {
         this.TaskPriority = TaskPriority;
     }
 
     /**
-     * Get 媒体处理生成的文件输出的目标目录，如`/movie/201907/`。 
-     * @return OutputDir 媒体处理生成的文件输出的目标目录，如`/movie/201907/`。
+     * Get <p>媒体处理生成的文件输出的目标目录，如<code>/movie/201907/</code>。</p> 
+     * @return OutputDir <p>媒体处理生成的文件输出的目标目录，如<code>/movie/201907/</code>。</p>
      */
     public String getOutputDir() {
         return this.OutputDir;
     }
 
     /**
-     * Set 媒体处理生成的文件输出的目标目录，如`/movie/201907/`。
-     * @param OutputDir 媒体处理生成的文件输出的目标目录，如`/movie/201907/`。
+     * Set <p>媒体处理生成的文件输出的目标目录，如<code>/movie/201907/</code>。</p>
+     * @param OutputDir <p>媒体处理生成的文件输出的目标目录，如<code>/movie/201907/</code>。</p>
      */
     public void setOutputDir(String OutputDir) {
         this.OutputDir = OutputDir;
     }
 
     /**
-     * Get 工作流创建时间，使用 [ISO 日期格式](https://cloud.tencent.com/document/product/862/37710#52)。 
-     * @return CreateTime 工作流创建时间，使用 [ISO 日期格式](https://cloud.tencent.com/document/product/862/37710#52)。
+     * Get <p>工作流创建时间，使用 <a href="https://cloud.tencent.com/document/product/862/37710#52">ISO 日期格式</a>。</p> 
+     * @return CreateTime <p>工作流创建时间，使用 <a href="https://cloud.tencent.com/document/product/862/37710#52">ISO 日期格式</a>。</p>
      */
     public String getCreateTime() {
         return this.CreateTime;
     }
 
     /**
-     * Set 工作流创建时间，使用 [ISO 日期格式](https://cloud.tencent.com/document/product/862/37710#52)。
-     * @param CreateTime 工作流创建时间，使用 [ISO 日期格式](https://cloud.tencent.com/document/product/862/37710#52)。
+     * Set <p>工作流创建时间，使用 <a href="https://cloud.tencent.com/document/product/862/37710#52">ISO 日期格式</a>。</p>
+     * @param CreateTime <p>工作流创建时间，使用 <a href="https://cloud.tencent.com/document/product/862/37710#52">ISO 日期格式</a>。</p>
      */
     public void setCreateTime(String CreateTime) {
         this.CreateTime = CreateTime;
     }
 
     /**
-     * Get 工作流最后修改时间，使用 [ISO 日期格式](https://cloud.tencent.com/document/product/862/37710#52)。 
-     * @return UpdateTime 工作流最后修改时间，使用 [ISO 日期格式](https://cloud.tencent.com/document/product/862/37710#52)。
+     * Get <p>工作流最后修改时间，使用 <a href="https://cloud.tencent.com/document/product/862/37710#52">ISO 日期格式</a>。</p> 
+     * @return UpdateTime <p>工作流最后修改时间，使用 <a href="https://cloud.tencent.com/document/product/862/37710#52">ISO 日期格式</a>。</p>
      */
     public String getUpdateTime() {
         return this.UpdateTime;
     }
 
     /**
-     * Set 工作流最后修改时间，使用 [ISO 日期格式](https://cloud.tencent.com/document/product/862/37710#52)。
-     * @param UpdateTime 工作流最后修改时间，使用 [ISO 日期格式](https://cloud.tencent.com/document/product/862/37710#52)。
+     * Set <p>工作流最后修改时间，使用 <a href="https://cloud.tencent.com/document/product/862/37710#52">ISO 日期格式</a>。</p>
+     * @param UpdateTime <p>工作流最后修改时间，使用 <a href="https://cloud.tencent.com/document/product/862/37710#52">ISO 日期格式</a>。</p>
      */
     public void setUpdateTime(String UpdateTime) {
         this.UpdateTime = UpdateTime;

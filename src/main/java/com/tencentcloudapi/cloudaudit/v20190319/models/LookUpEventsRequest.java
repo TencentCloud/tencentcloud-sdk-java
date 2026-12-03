@@ -24,138 +24,138 @@ import java.util.HashMap;
 public class LookUpEventsRequest extends AbstractModel {
 
     /**
-    * 开始时间
+    * <p>开始时间</p>
     */
     @SerializedName("StartTime")
     @Expose
     private Long StartTime;
 
     /**
-    * 结束时间
+    * <p>结束时间</p>
     */
     @SerializedName("EndTime")
     @Expose
     private Long EndTime;
 
     /**
-    * 检索条件
+    * <p>检索条件</p>
     */
     @SerializedName("LookupAttributes")
     @Expose
     private LookupAttribute [] LookupAttributes;
 
     /**
-    * 查看更多日志的凭证
+    * <p>查看更多日志的凭证</p>
     */
     @SerializedName("NextToken")
     @Expose
     private String NextToken;
 
     /**
-    * 返回日志的最大条数
+    * <p>返回日志的最大条数</p>
     */
     @SerializedName("MaxResults")
     @Expose
     private Long MaxResults;
 
     /**
-    * 操作审计模式，有效值：standard | quick，其中standard是标准模式，quick是极速模式。默认为标准模式
+    * <p>操作审计模式，有效值：standard | quick，其中standard是标准模式，quick是极速模式。默认为标准模式</p>
     */
     @SerializedName("Mode")
     @Expose
     private String Mode;
 
     /**
-     * Get 开始时间 
-     * @return StartTime 开始时间
+     * Get <p>开始时间</p> 
+     * @return StartTime <p>开始时间</p>
      */
     public Long getStartTime() {
         return this.StartTime;
     }
 
     /**
-     * Set 开始时间
-     * @param StartTime 开始时间
+     * Set <p>开始时间</p>
+     * @param StartTime <p>开始时间</p>
      */
     public void setStartTime(Long StartTime) {
         this.StartTime = StartTime;
     }
 
     /**
-     * Get 结束时间 
-     * @return EndTime 结束时间
+     * Get <p>结束时间</p> 
+     * @return EndTime <p>结束时间</p>
      */
     public Long getEndTime() {
         return this.EndTime;
     }
 
     /**
-     * Set 结束时间
-     * @param EndTime 结束时间
+     * Set <p>结束时间</p>
+     * @param EndTime <p>结束时间</p>
      */
     public void setEndTime(Long EndTime) {
         this.EndTime = EndTime;
     }
 
     /**
-     * Get 检索条件 
-     * @return LookupAttributes 检索条件
+     * Get <p>检索条件</p> 
+     * @return LookupAttributes <p>检索条件</p>
      */
     public LookupAttribute [] getLookupAttributes() {
         return this.LookupAttributes;
     }
 
     /**
-     * Set 检索条件
-     * @param LookupAttributes 检索条件
+     * Set <p>检索条件</p>
+     * @param LookupAttributes <p>检索条件</p>
      */
     public void setLookupAttributes(LookupAttribute [] LookupAttributes) {
         this.LookupAttributes = LookupAttributes;
     }
 
     /**
-     * Get 查看更多日志的凭证 
-     * @return NextToken 查看更多日志的凭证
+     * Get <p>查看更多日志的凭证</p> 
+     * @return NextToken <p>查看更多日志的凭证</p>
      */
     public String getNextToken() {
         return this.NextToken;
     }
 
     /**
-     * Set 查看更多日志的凭证
-     * @param NextToken 查看更多日志的凭证
+     * Set <p>查看更多日志的凭证</p>
+     * @param NextToken <p>查看更多日志的凭证</p>
      */
     public void setNextToken(String NextToken) {
         this.NextToken = NextToken;
     }
 
     /**
-     * Get 返回日志的最大条数 
-     * @return MaxResults 返回日志的最大条数
+     * Get <p>返回日志的最大条数</p> 
+     * @return MaxResults <p>返回日志的最大条数</p>
      */
     public Long getMaxResults() {
         return this.MaxResults;
     }
 
     /**
-     * Set 返回日志的最大条数
-     * @param MaxResults 返回日志的最大条数
+     * Set <p>返回日志的最大条数</p>
+     * @param MaxResults <p>返回日志的最大条数</p>
      */
     public void setMaxResults(Long MaxResults) {
         this.MaxResults = MaxResults;
     }
 
     /**
-     * Get 操作审计模式，有效值：standard | quick，其中standard是标准模式，quick是极速模式。默认为标准模式 
-     * @return Mode 操作审计模式，有效值：standard | quick，其中standard是标准模式，quick是极速模式。默认为标准模式
+     * Get <p>操作审计模式，有效值：standard | quick，其中standard是标准模式，quick是极速模式。默认为标准模式</p> 
+     * @return Mode <p>操作审计模式，有效值：standard | quick，其中standard是标准模式，quick是极速模式。默认为标准模式</p>
      */
     public String getMode() {
         return this.Mode;
     }
 
     /**
-     * Set 操作审计模式，有效值：standard | quick，其中standard是标准模式，quick是极速模式。默认为标准模式
-     * @param Mode 操作审计模式，有效值：standard | quick，其中standard是标准模式，quick是极速模式。默认为标准模式
+     * Set <p>操作审计模式，有效值：standard | quick，其中standard是标准模式，quick是极速模式。默认为标准模式</p>
+     * @param Mode <p>操作审计模式，有效值：standard | quick，其中standard是标准模式，quick是极速模式。默认为标准模式</p>
      */
     public void setMode(String Mode) {
         this.Mode = Mode;

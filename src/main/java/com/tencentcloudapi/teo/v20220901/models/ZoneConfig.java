@@ -24,7 +24,7 @@ import java.util.HashMap;
 public class ZoneConfig extends AbstractModel {
 
     /**
-    * 智能加速配置。
+    * <p>智能加速配置。</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("SmartRouting")
@@ -32,7 +32,7 @@ public class ZoneConfig extends AbstractModel {
     private SmartRoutingParameters SmartRouting;
 
     /**
-    * 缓存过期时间配置。
+    * <p>缓存过期时间配置。</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("Cache")
@@ -40,7 +40,7 @@ public class ZoneConfig extends AbstractModel {
     private CacheConfigParameters Cache;
 
     /**
-    * 浏览器缓存配置。
+    * <p>浏览器缓存配置。</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("MaxAge")
@@ -48,7 +48,7 @@ public class ZoneConfig extends AbstractModel {
     private MaxAgeParameters MaxAge;
 
     /**
-    * 节点缓存键配置。
+    * <p>节点缓存键配置。</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("CacheKey")
@@ -56,7 +56,7 @@ public class ZoneConfig extends AbstractModel {
     private CacheKeyConfigParameters CacheKey;
 
     /**
-    * 缓存预刷新配置。
+    * <p>缓存预刷新配置。</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("CachePrefresh")
@@ -64,7 +64,7 @@ public class ZoneConfig extends AbstractModel {
     private CachePrefreshParameters CachePrefresh;
 
     /**
-    * 离线缓存配置。
+    * <p>离线缓存配置。</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("OfflineCache")
@@ -72,7 +72,7 @@ public class ZoneConfig extends AbstractModel {
     private OfflineCacheParameters OfflineCache;
 
     /**
-    * 智能压缩配置。
+    * <p>智能压缩配置。</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("Compression")
@@ -80,7 +80,7 @@ public class ZoneConfig extends AbstractModel {
     private CompressionParameters Compression;
 
     /**
-    * 访问协议强制 HTTPS 跳转配置。
+    * <p>访问协议强制 HTTPS 跳转配置。</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("ForceRedirectHTTPS")
@@ -88,7 +88,7 @@ public class ZoneConfig extends AbstractModel {
     private ForceRedirectHTTPSParameters ForceRedirectHTTPS;
 
     /**
-    * HSTS 相关配置。
+    * <p>HSTS 相关配置。</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("HSTS")
@@ -96,7 +96,7 @@ public class ZoneConfig extends AbstractModel {
     private HSTSParameters HSTS;
 
     /**
-    * TLS 相关配置。
+    * <p>TLS 相关配置。</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("TLSConfig")
@@ -104,7 +104,7 @@ public class ZoneConfig extends AbstractModel {
     private TLSConfigParameters TLSConfig;
 
     /**
-    * OCSP 装订配置。
+    * <p>OCSP 装订配置。</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("OCSPStapling")
@@ -112,7 +112,7 @@ public class ZoneConfig extends AbstractModel {
     private OCSPStaplingParameters OCSPStapling;
 
     /**
-    * HTTP2 相关配置。
+    * <p>HTTP2 相关配置。</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("HTTP2")
@@ -120,7 +120,7 @@ public class ZoneConfig extends AbstractModel {
     private HTTP2Parameters HTTP2;
 
     /**
-    * QUIC 访问配置。
+    * <p>QUIC 访问配置。</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("QUIC")
@@ -128,7 +128,7 @@ public class ZoneConfig extends AbstractModel {
     private QUICParameters QUIC;
 
     /**
-    * HTTP2 回源配置。
+    * <p>HTTP2 回源配置。</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("UpstreamHTTP2")
@@ -136,7 +136,7 @@ public class ZoneConfig extends AbstractModel {
     private UpstreamHTTP2Parameters UpstreamHTTP2;
 
     /**
-    * IPv6 访问配置。
+    * <p>IPv6 访问配置。</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("IPv6")
@@ -144,7 +144,7 @@ public class ZoneConfig extends AbstractModel {
     private IPv6Parameters IPv6;
 
     /**
-    * WebSocket 配置。
+    * <p>WebSocket 配置。</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("WebSocket")
@@ -152,7 +152,7 @@ public class ZoneConfig extends AbstractModel {
     private WebSocketParameters WebSocket;
 
     /**
-    * POST 请求传输配置。
+    * <p>POST 请求传输配置。</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("PostMaxSize")
@@ -160,7 +160,7 @@ public class ZoneConfig extends AbstractModel {
     private PostMaxSizeParameters PostMaxSize;
 
     /**
-    * 客户端 IP 回源请求头配置。
+    * <p>客户端 IP 回源请求头配置。</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("ClientIPHeader")
@@ -168,7 +168,7 @@ public class ZoneConfig extends AbstractModel {
     private ClientIPHeaderParameters ClientIPHeader;
 
     /**
-    * 回源时是否携带客户端 IP 所属地域信息的配置。
+    * <p>回源时是否携带客户端 IP 所属地域信息的配置。</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("ClientIPCountry")
@@ -176,7 +176,7 @@ public class ZoneConfig extends AbstractModel {
     private ClientIPCountryParameters ClientIPCountry;
 
     /**
-    * gRPC 协议支持配置。
+    * <p>gRPC 协议支持配置。</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("Grpc")
@@ -184,7 +184,7 @@ public class ZoneConfig extends AbstractModel {
     private GrpcParameters Grpc;
 
     /**
-    * 网络错误日志记录配置。
+    * <p>网络错误日志记录配置。</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("NetworkErrorLogging")
@@ -192,7 +192,7 @@ public class ZoneConfig extends AbstractModel {
     private NetworkErrorLoggingParameters NetworkErrorLogging;
 
     /**
-    * 中国大陆加速优化配置。
+    * <p>中国大陆加速优化配置。</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("AccelerateMainland")
@@ -200,7 +200,7 @@ public class ZoneConfig extends AbstractModel {
     private AccelerateMainlandParameters AccelerateMainland;
 
     /**
-    * 标准 Debug 配置。
+    * <p>标准 Debug 配置。</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("StandardDebug")
@@ -208,9 +208,17 @@ public class ZoneConfig extends AbstractModel {
     private StandardDebugParameters StandardDebug;
 
     /**
-     * Get 智能加速配置。
+    * <p>URL 规范化配置。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+    */
+    @SerializedName("URLNormalization")
+    @Expose
+    private URLNormalizationParameters URLNormalization;
+
+    /**
+     * Get <p>智能加速配置。</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return SmartRouting 智能加速配置。
+     * @return SmartRouting <p>智能加速配置。</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public SmartRoutingParameters getSmartRouting() {
@@ -218,9 +226,9 @@ public class ZoneConfig extends AbstractModel {
     }
 
     /**
-     * Set 智能加速配置。
+     * Set <p>智能加速配置。</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param SmartRouting 智能加速配置。
+     * @param SmartRouting <p>智能加速配置。</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setSmartRouting(SmartRoutingParameters SmartRouting) {
@@ -228,9 +236,9 @@ public class ZoneConfig extends AbstractModel {
     }
 
     /**
-     * Get 缓存过期时间配置。
+     * Get <p>缓存过期时间配置。</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return Cache 缓存过期时间配置。
+     * @return Cache <p>缓存过期时间配置。</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public CacheConfigParameters getCache() {
@@ -238,9 +246,9 @@ public class ZoneConfig extends AbstractModel {
     }
 
     /**
-     * Set 缓存过期时间配置。
+     * Set <p>缓存过期时间配置。</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param Cache 缓存过期时间配置。
+     * @param Cache <p>缓存过期时间配置。</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setCache(CacheConfigParameters Cache) {
@@ -248,9 +256,9 @@ public class ZoneConfig extends AbstractModel {
     }
 
     /**
-     * Get 浏览器缓存配置。
+     * Get <p>浏览器缓存配置。</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return MaxAge 浏览器缓存配置。
+     * @return MaxAge <p>浏览器缓存配置。</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public MaxAgeParameters getMaxAge() {
@@ -258,9 +266,9 @@ public class ZoneConfig extends AbstractModel {
     }
 
     /**
-     * Set 浏览器缓存配置。
+     * Set <p>浏览器缓存配置。</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param MaxAge 浏览器缓存配置。
+     * @param MaxAge <p>浏览器缓存配置。</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setMaxAge(MaxAgeParameters MaxAge) {
@@ -268,9 +276,9 @@ public class ZoneConfig extends AbstractModel {
     }
 
     /**
-     * Get 节点缓存键配置。
+     * Get <p>节点缓存键配置。</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return CacheKey 节点缓存键配置。
+     * @return CacheKey <p>节点缓存键配置。</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public CacheKeyConfigParameters getCacheKey() {
@@ -278,9 +286,9 @@ public class ZoneConfig extends AbstractModel {
     }
 
     /**
-     * Set 节点缓存键配置。
+     * Set <p>节点缓存键配置。</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param CacheKey 节点缓存键配置。
+     * @param CacheKey <p>节点缓存键配置。</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setCacheKey(CacheKeyConfigParameters CacheKey) {
@@ -288,9 +296,9 @@ public class ZoneConfig extends AbstractModel {
     }
 
     /**
-     * Get 缓存预刷新配置。
+     * Get <p>缓存预刷新配置。</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return CachePrefresh 缓存预刷新配置。
+     * @return CachePrefresh <p>缓存预刷新配置。</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public CachePrefreshParameters getCachePrefresh() {
@@ -298,9 +306,9 @@ public class ZoneConfig extends AbstractModel {
     }
 
     /**
-     * Set 缓存预刷新配置。
+     * Set <p>缓存预刷新配置。</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param CachePrefresh 缓存预刷新配置。
+     * @param CachePrefresh <p>缓存预刷新配置。</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setCachePrefresh(CachePrefreshParameters CachePrefresh) {
@@ -308,9 +316,9 @@ public class ZoneConfig extends AbstractModel {
     }
 
     /**
-     * Get 离线缓存配置。
+     * Get <p>离线缓存配置。</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return OfflineCache 离线缓存配置。
+     * @return OfflineCache <p>离线缓存配置。</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public OfflineCacheParameters getOfflineCache() {
@@ -318,9 +326,9 @@ public class ZoneConfig extends AbstractModel {
     }
 
     /**
-     * Set 离线缓存配置。
+     * Set <p>离线缓存配置。</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param OfflineCache 离线缓存配置。
+     * @param OfflineCache <p>离线缓存配置。</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setOfflineCache(OfflineCacheParameters OfflineCache) {
@@ -328,9 +336,9 @@ public class ZoneConfig extends AbstractModel {
     }
 
     /**
-     * Get 智能压缩配置。
+     * Get <p>智能压缩配置。</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return Compression 智能压缩配置。
+     * @return Compression <p>智能压缩配置。</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public CompressionParameters getCompression() {
@@ -338,9 +346,9 @@ public class ZoneConfig extends AbstractModel {
     }
 
     /**
-     * Set 智能压缩配置。
+     * Set <p>智能压缩配置。</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param Compression 智能压缩配置。
+     * @param Compression <p>智能压缩配置。</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setCompression(CompressionParameters Compression) {
@@ -348,9 +356,9 @@ public class ZoneConfig extends AbstractModel {
     }
 
     /**
-     * Get 访问协议强制 HTTPS 跳转配置。
+     * Get <p>访问协议强制 HTTPS 跳转配置。</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return ForceRedirectHTTPS 访问协议强制 HTTPS 跳转配置。
+     * @return ForceRedirectHTTPS <p>访问协议强制 HTTPS 跳转配置。</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public ForceRedirectHTTPSParameters getForceRedirectHTTPS() {
@@ -358,9 +366,9 @@ public class ZoneConfig extends AbstractModel {
     }
 
     /**
-     * Set 访问协议强制 HTTPS 跳转配置。
+     * Set <p>访问协议强制 HTTPS 跳转配置。</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param ForceRedirectHTTPS 访问协议强制 HTTPS 跳转配置。
+     * @param ForceRedirectHTTPS <p>访问协议强制 HTTPS 跳转配置。</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setForceRedirectHTTPS(ForceRedirectHTTPSParameters ForceRedirectHTTPS) {
@@ -368,9 +376,9 @@ public class ZoneConfig extends AbstractModel {
     }
 
     /**
-     * Get HSTS 相关配置。
+     * Get <p>HSTS 相关配置。</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return HSTS HSTS 相关配置。
+     * @return HSTS <p>HSTS 相关配置。</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public HSTSParameters getHSTS() {
@@ -378,9 +386,9 @@ public class ZoneConfig extends AbstractModel {
     }
 
     /**
-     * Set HSTS 相关配置。
+     * Set <p>HSTS 相关配置。</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param HSTS HSTS 相关配置。
+     * @param HSTS <p>HSTS 相关配置。</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setHSTS(HSTSParameters HSTS) {
@@ -388,9 +396,9 @@ public class ZoneConfig extends AbstractModel {
     }
 
     /**
-     * Get TLS 相关配置。
+     * Get <p>TLS 相关配置。</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return TLSConfig TLS 相关配置。
+     * @return TLSConfig <p>TLS 相关配置。</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public TLSConfigParameters getTLSConfig() {
@@ -398,9 +406,9 @@ public class ZoneConfig extends AbstractModel {
     }
 
     /**
-     * Set TLS 相关配置。
+     * Set <p>TLS 相关配置。</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param TLSConfig TLS 相关配置。
+     * @param TLSConfig <p>TLS 相关配置。</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setTLSConfig(TLSConfigParameters TLSConfig) {
@@ -408,9 +416,9 @@ public class ZoneConfig extends AbstractModel {
     }
 
     /**
-     * Get OCSP 装订配置。
+     * Get <p>OCSP 装订配置。</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return OCSPStapling OCSP 装订配置。
+     * @return OCSPStapling <p>OCSP 装订配置。</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public OCSPStaplingParameters getOCSPStapling() {
@@ -418,9 +426,9 @@ public class ZoneConfig extends AbstractModel {
     }
 
     /**
-     * Set OCSP 装订配置。
+     * Set <p>OCSP 装订配置。</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param OCSPStapling OCSP 装订配置。
+     * @param OCSPStapling <p>OCSP 装订配置。</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setOCSPStapling(OCSPStaplingParameters OCSPStapling) {
@@ -428,9 +436,9 @@ public class ZoneConfig extends AbstractModel {
     }
 
     /**
-     * Get HTTP2 相关配置。
+     * Get <p>HTTP2 相关配置。</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return HTTP2 HTTP2 相关配置。
+     * @return HTTP2 <p>HTTP2 相关配置。</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public HTTP2Parameters getHTTP2() {
@@ -438,9 +446,9 @@ public class ZoneConfig extends AbstractModel {
     }
 
     /**
-     * Set HTTP2 相关配置。
+     * Set <p>HTTP2 相关配置。</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param HTTP2 HTTP2 相关配置。
+     * @param HTTP2 <p>HTTP2 相关配置。</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setHTTP2(HTTP2Parameters HTTP2) {
@@ -448,9 +456,9 @@ public class ZoneConfig extends AbstractModel {
     }
 
     /**
-     * Get QUIC 访问配置。
+     * Get <p>QUIC 访问配置。</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return QUIC QUIC 访问配置。
+     * @return QUIC <p>QUIC 访问配置。</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public QUICParameters getQUIC() {
@@ -458,9 +466,9 @@ public class ZoneConfig extends AbstractModel {
     }
 
     /**
-     * Set QUIC 访问配置。
+     * Set <p>QUIC 访问配置。</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param QUIC QUIC 访问配置。
+     * @param QUIC <p>QUIC 访问配置。</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setQUIC(QUICParameters QUIC) {
@@ -468,9 +476,9 @@ public class ZoneConfig extends AbstractModel {
     }
 
     /**
-     * Get HTTP2 回源配置。
+     * Get <p>HTTP2 回源配置。</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return UpstreamHTTP2 HTTP2 回源配置。
+     * @return UpstreamHTTP2 <p>HTTP2 回源配置。</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public UpstreamHTTP2Parameters getUpstreamHTTP2() {
@@ -478,9 +486,9 @@ public class ZoneConfig extends AbstractModel {
     }
 
     /**
-     * Set HTTP2 回源配置。
+     * Set <p>HTTP2 回源配置。</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param UpstreamHTTP2 HTTP2 回源配置。
+     * @param UpstreamHTTP2 <p>HTTP2 回源配置。</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setUpstreamHTTP2(UpstreamHTTP2Parameters UpstreamHTTP2) {
@@ -488,9 +496,9 @@ public class ZoneConfig extends AbstractModel {
     }
 
     /**
-     * Get IPv6 访问配置。
+     * Get <p>IPv6 访问配置。</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return IPv6 IPv6 访问配置。
+     * @return IPv6 <p>IPv6 访问配置。</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public IPv6Parameters getIPv6() {
@@ -498,9 +506,9 @@ public class ZoneConfig extends AbstractModel {
     }
 
     /**
-     * Set IPv6 访问配置。
+     * Set <p>IPv6 访问配置。</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param IPv6 IPv6 访问配置。
+     * @param IPv6 <p>IPv6 访问配置。</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setIPv6(IPv6Parameters IPv6) {
@@ -508,9 +516,9 @@ public class ZoneConfig extends AbstractModel {
     }
 
     /**
-     * Get WebSocket 配置。
+     * Get <p>WebSocket 配置。</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return WebSocket WebSocket 配置。
+     * @return WebSocket <p>WebSocket 配置。</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public WebSocketParameters getWebSocket() {
@@ -518,9 +526,9 @@ public class ZoneConfig extends AbstractModel {
     }
 
     /**
-     * Set WebSocket 配置。
+     * Set <p>WebSocket 配置。</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param WebSocket WebSocket 配置。
+     * @param WebSocket <p>WebSocket 配置。</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setWebSocket(WebSocketParameters WebSocket) {
@@ -528,9 +536,9 @@ public class ZoneConfig extends AbstractModel {
     }
 
     /**
-     * Get POST 请求传输配置。
+     * Get <p>POST 请求传输配置。</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return PostMaxSize POST 请求传输配置。
+     * @return PostMaxSize <p>POST 请求传输配置。</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public PostMaxSizeParameters getPostMaxSize() {
@@ -538,9 +546,9 @@ public class ZoneConfig extends AbstractModel {
     }
 
     /**
-     * Set POST 请求传输配置。
+     * Set <p>POST 请求传输配置。</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param PostMaxSize POST 请求传输配置。
+     * @param PostMaxSize <p>POST 请求传输配置。</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setPostMaxSize(PostMaxSizeParameters PostMaxSize) {
@@ -548,9 +556,9 @@ public class ZoneConfig extends AbstractModel {
     }
 
     /**
-     * Get 客户端 IP 回源请求头配置。
+     * Get <p>客户端 IP 回源请求头配置。</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return ClientIPHeader 客户端 IP 回源请求头配置。
+     * @return ClientIPHeader <p>客户端 IP 回源请求头配置。</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public ClientIPHeaderParameters getClientIPHeader() {
@@ -558,9 +566,9 @@ public class ZoneConfig extends AbstractModel {
     }
 
     /**
-     * Set 客户端 IP 回源请求头配置。
+     * Set <p>客户端 IP 回源请求头配置。</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param ClientIPHeader 客户端 IP 回源请求头配置。
+     * @param ClientIPHeader <p>客户端 IP 回源请求头配置。</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setClientIPHeader(ClientIPHeaderParameters ClientIPHeader) {
@@ -568,9 +576,9 @@ public class ZoneConfig extends AbstractModel {
     }
 
     /**
-     * Get 回源时是否携带客户端 IP 所属地域信息的配置。
+     * Get <p>回源时是否携带客户端 IP 所属地域信息的配置。</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return ClientIPCountry 回源时是否携带客户端 IP 所属地域信息的配置。
+     * @return ClientIPCountry <p>回源时是否携带客户端 IP 所属地域信息的配置。</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public ClientIPCountryParameters getClientIPCountry() {
@@ -578,9 +586,9 @@ public class ZoneConfig extends AbstractModel {
     }
 
     /**
-     * Set 回源时是否携带客户端 IP 所属地域信息的配置。
+     * Set <p>回源时是否携带客户端 IP 所属地域信息的配置。</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param ClientIPCountry 回源时是否携带客户端 IP 所属地域信息的配置。
+     * @param ClientIPCountry <p>回源时是否携带客户端 IP 所属地域信息的配置。</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setClientIPCountry(ClientIPCountryParameters ClientIPCountry) {
@@ -588,9 +596,9 @@ public class ZoneConfig extends AbstractModel {
     }
 
     /**
-     * Get gRPC 协议支持配置。
+     * Get <p>gRPC 协议支持配置。</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return Grpc gRPC 协议支持配置。
+     * @return Grpc <p>gRPC 协议支持配置。</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public GrpcParameters getGrpc() {
@@ -598,9 +606,9 @@ public class ZoneConfig extends AbstractModel {
     }
 
     /**
-     * Set gRPC 协议支持配置。
+     * Set <p>gRPC 协议支持配置。</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param Grpc gRPC 协议支持配置。
+     * @param Grpc <p>gRPC 协议支持配置。</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setGrpc(GrpcParameters Grpc) {
@@ -608,9 +616,9 @@ public class ZoneConfig extends AbstractModel {
     }
 
     /**
-     * Get 网络错误日志记录配置。
+     * Get <p>网络错误日志记录配置。</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return NetworkErrorLogging 网络错误日志记录配置。
+     * @return NetworkErrorLogging <p>网络错误日志记录配置。</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public NetworkErrorLoggingParameters getNetworkErrorLogging() {
@@ -618,9 +626,9 @@ public class ZoneConfig extends AbstractModel {
     }
 
     /**
-     * Set 网络错误日志记录配置。
+     * Set <p>网络错误日志记录配置。</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param NetworkErrorLogging 网络错误日志记录配置。
+     * @param NetworkErrorLogging <p>网络错误日志记录配置。</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setNetworkErrorLogging(NetworkErrorLoggingParameters NetworkErrorLogging) {
@@ -628,9 +636,9 @@ public class ZoneConfig extends AbstractModel {
     }
 
     /**
-     * Get 中国大陆加速优化配置。
+     * Get <p>中国大陆加速优化配置。</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return AccelerateMainland 中国大陆加速优化配置。
+     * @return AccelerateMainland <p>中国大陆加速优化配置。</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public AccelerateMainlandParameters getAccelerateMainland() {
@@ -638,9 +646,9 @@ public class ZoneConfig extends AbstractModel {
     }
 
     /**
-     * Set 中国大陆加速优化配置。
+     * Set <p>中国大陆加速优化配置。</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param AccelerateMainland 中国大陆加速优化配置。
+     * @param AccelerateMainland <p>中国大陆加速优化配置。</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setAccelerateMainland(AccelerateMainlandParameters AccelerateMainland) {
@@ -648,9 +656,9 @@ public class ZoneConfig extends AbstractModel {
     }
 
     /**
-     * Get 标准 Debug 配置。
+     * Get <p>标准 Debug 配置。</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return StandardDebug 标准 Debug 配置。
+     * @return StandardDebug <p>标准 Debug 配置。</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public StandardDebugParameters getStandardDebug() {
@@ -658,13 +666,33 @@ public class ZoneConfig extends AbstractModel {
     }
 
     /**
-     * Set 标准 Debug 配置。
+     * Set <p>标准 Debug 配置。</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param StandardDebug 标准 Debug 配置。
+     * @param StandardDebug <p>标准 Debug 配置。</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setStandardDebug(StandardDebugParameters StandardDebug) {
         this.StandardDebug = StandardDebug;
+    }
+
+    /**
+     * Get <p>URL 规范化配置。</p>
+注意：此字段可能返回 null，表示取不到有效值。 
+     * @return URLNormalization <p>URL 规范化配置。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public URLNormalizationParameters getURLNormalization() {
+        return this.URLNormalization;
+    }
+
+    /**
+     * Set <p>URL 规范化配置。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     * @param URLNormalization <p>URL 规范化配置。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public void setURLNormalization(URLNormalizationParameters URLNormalization) {
+        this.URLNormalization = URLNormalization;
     }
 
     public ZoneConfig() {
@@ -744,6 +772,9 @@ public class ZoneConfig extends AbstractModel {
         if (source.StandardDebug != null) {
             this.StandardDebug = new StandardDebugParameters(source.StandardDebug);
         }
+        if (source.URLNormalization != null) {
+            this.URLNormalization = new URLNormalizationParameters(source.URLNormalization);
+        }
     }
 
 
@@ -774,6 +805,7 @@ public class ZoneConfig extends AbstractModel {
         this.setParamObj(map, prefix + "NetworkErrorLogging.", this.NetworkErrorLogging);
         this.setParamObj(map, prefix + "AccelerateMainland.", this.AccelerateMainland);
         this.setParamObj(map, prefix + "StandardDebug.", this.StandardDebug);
+        this.setParamObj(map, prefix + "URLNormalization.", this.URLNormalization);
 
     }
 }

@@ -24,222 +24,210 @@ import java.util.HashMap;
 public class RuleAction extends AbstractModel {
 
     /**
-    * 转发动作执行顺序，不能重复，按从小到大顺序执行。取值范围：1 ~ 50000。
+    * <p>转发动作执行顺序，不能重复，按从小到大顺序执行。取值范围：1 ~ 50000。</p>
     */
     @SerializedName("Order")
     @Expose
     private Long Order;
 
     /**
-    * 转发动作类型。取值：
-TargetGroup：转发至目标组。
-Redirect：重定向。
-FixedResponse：返回固定内容。
-Rewrite：重写。
-InsertHeader：写入HTTP Header。
-RemoveHeader：删除HTTP Header。
-转发动作必选包含TargetGroup,Redirect,FixedResponse其中一个，并且执行顺序放在最后。
+    * <p>转发动作类型。转发动作必选包含TargetGroup,Redirect,FixedResponse其中一个，并且执行顺序放在最后。</p><p>枚举值：</p><ul><li>TargetGroup： 转发至目标组</li><li>Redirect： 重定向</li><li>FixedResponse： 返回固定内容</li><li>Rewrite： 重写</li><li>InsertHeader： 写入HTTP Header</li><li>RemoveHeader： 删除HTTP Header</li><li>Cors： 跨域</li></ul>
     */
     @SerializedName("Type")
     @Expose
     private String Type;
 
     /**
-    * 固定响应内容配置。
+    * <p>固定响应内容配置。</p>
     */
     @SerializedName("FixedResponseConfig")
     @Expose
     private FixedResponseInfo FixedResponseConfig;
 
     /**
-    * 插入HTTP Header配置。
+    * <p>插入HTTP Header配置。</p>
     */
     @SerializedName("InsertHeaderConfig")
     @Expose
     private InsertHTTPHeaderInfo InsertHeaderConfig;
 
     /**
-    * 重定向配置。除HttpCode外，其他配置不能都使用默认值。
+    * <p>重定向配置。除HttpCode外，其他配置不能都使用默认值。</p>
     */
     @SerializedName("RedirectConfig")
     @Expose
     private HTTPRedirectInfo RedirectConfig;
 
     /**
-    * 删除HTTP Header配置。
+    * <p>删除HTTP Header配置。</p>
     */
     @SerializedName("RemoveHeaderConfig")
     @Expose
     private RemoveHTTPHeaderInfo RemoveHeaderConfig;
 
     /**
-    * 重写配置。
+    * <p>重写配置。</p>
     */
     @SerializedName("RewriteConfig")
     @Expose
     private HTTPRewriteInfo RewriteConfig;
 
     /**
-    * 转发目标组配置。
+    * <p>转发目标组配置。</p>
     */
     @SerializedName("TargetGroupConfig")
     @Expose
     private TargetGroupConfig TargetGroupConfig;
 
     /**
-     * Get 转发动作执行顺序，不能重复，按从小到大顺序执行。取值范围：1 ~ 50000。 
-     * @return Order 转发动作执行顺序，不能重复，按从小到大顺序执行。取值范围：1 ~ 50000。
+    * <p>CORS跨域配置</p>
+    */
+    @SerializedName("CorsConfig")
+    @Expose
+    private CorsConfig CorsConfig;
+
+    /**
+     * Get <p>转发动作执行顺序，不能重复，按从小到大顺序执行。取值范围：1 ~ 50000。</p> 
+     * @return Order <p>转发动作执行顺序，不能重复，按从小到大顺序执行。取值范围：1 ~ 50000。</p>
      */
     public Long getOrder() {
         return this.Order;
     }
 
     /**
-     * Set 转发动作执行顺序，不能重复，按从小到大顺序执行。取值范围：1 ~ 50000。
-     * @param Order 转发动作执行顺序，不能重复，按从小到大顺序执行。取值范围：1 ~ 50000。
+     * Set <p>转发动作执行顺序，不能重复，按从小到大顺序执行。取值范围：1 ~ 50000。</p>
+     * @param Order <p>转发动作执行顺序，不能重复，按从小到大顺序执行。取值范围：1 ~ 50000。</p>
      */
     public void setOrder(Long Order) {
         this.Order = Order;
     }
 
     /**
-     * Get 转发动作类型。取值：
-TargetGroup：转发至目标组。
-Redirect：重定向。
-FixedResponse：返回固定内容。
-Rewrite：重写。
-InsertHeader：写入HTTP Header。
-RemoveHeader：删除HTTP Header。
-转发动作必选包含TargetGroup,Redirect,FixedResponse其中一个，并且执行顺序放在最后。 
-     * @return Type 转发动作类型。取值：
-TargetGroup：转发至目标组。
-Redirect：重定向。
-FixedResponse：返回固定内容。
-Rewrite：重写。
-InsertHeader：写入HTTP Header。
-RemoveHeader：删除HTTP Header。
-转发动作必选包含TargetGroup,Redirect,FixedResponse其中一个，并且执行顺序放在最后。
+     * Get <p>转发动作类型。转发动作必选包含TargetGroup,Redirect,FixedResponse其中一个，并且执行顺序放在最后。</p><p>枚举值：</p><ul><li>TargetGroup： 转发至目标组</li><li>Redirect： 重定向</li><li>FixedResponse： 返回固定内容</li><li>Rewrite： 重写</li><li>InsertHeader： 写入HTTP Header</li><li>RemoveHeader： 删除HTTP Header</li><li>Cors： 跨域</li></ul> 
+     * @return Type <p>转发动作类型。转发动作必选包含TargetGroup,Redirect,FixedResponse其中一个，并且执行顺序放在最后。</p><p>枚举值：</p><ul><li>TargetGroup： 转发至目标组</li><li>Redirect： 重定向</li><li>FixedResponse： 返回固定内容</li><li>Rewrite： 重写</li><li>InsertHeader： 写入HTTP Header</li><li>RemoveHeader： 删除HTTP Header</li><li>Cors： 跨域</li></ul>
      */
     public String getType() {
         return this.Type;
     }
 
     /**
-     * Set 转发动作类型。取值：
-TargetGroup：转发至目标组。
-Redirect：重定向。
-FixedResponse：返回固定内容。
-Rewrite：重写。
-InsertHeader：写入HTTP Header。
-RemoveHeader：删除HTTP Header。
-转发动作必选包含TargetGroup,Redirect,FixedResponse其中一个，并且执行顺序放在最后。
-     * @param Type 转发动作类型。取值：
-TargetGroup：转发至目标组。
-Redirect：重定向。
-FixedResponse：返回固定内容。
-Rewrite：重写。
-InsertHeader：写入HTTP Header。
-RemoveHeader：删除HTTP Header。
-转发动作必选包含TargetGroup,Redirect,FixedResponse其中一个，并且执行顺序放在最后。
+     * Set <p>转发动作类型。转发动作必选包含TargetGroup,Redirect,FixedResponse其中一个，并且执行顺序放在最后。</p><p>枚举值：</p><ul><li>TargetGroup： 转发至目标组</li><li>Redirect： 重定向</li><li>FixedResponse： 返回固定内容</li><li>Rewrite： 重写</li><li>InsertHeader： 写入HTTP Header</li><li>RemoveHeader： 删除HTTP Header</li><li>Cors： 跨域</li></ul>
+     * @param Type <p>转发动作类型。转发动作必选包含TargetGroup,Redirect,FixedResponse其中一个，并且执行顺序放在最后。</p><p>枚举值：</p><ul><li>TargetGroup： 转发至目标组</li><li>Redirect： 重定向</li><li>FixedResponse： 返回固定内容</li><li>Rewrite： 重写</li><li>InsertHeader： 写入HTTP Header</li><li>RemoveHeader： 删除HTTP Header</li><li>Cors： 跨域</li></ul>
      */
     public void setType(String Type) {
         this.Type = Type;
     }
 
     /**
-     * Get 固定响应内容配置。 
-     * @return FixedResponseConfig 固定响应内容配置。
+     * Get <p>固定响应内容配置。</p> 
+     * @return FixedResponseConfig <p>固定响应内容配置。</p>
      */
     public FixedResponseInfo getFixedResponseConfig() {
         return this.FixedResponseConfig;
     }
 
     /**
-     * Set 固定响应内容配置。
-     * @param FixedResponseConfig 固定响应内容配置。
+     * Set <p>固定响应内容配置。</p>
+     * @param FixedResponseConfig <p>固定响应内容配置。</p>
      */
     public void setFixedResponseConfig(FixedResponseInfo FixedResponseConfig) {
         this.FixedResponseConfig = FixedResponseConfig;
     }
 
     /**
-     * Get 插入HTTP Header配置。 
-     * @return InsertHeaderConfig 插入HTTP Header配置。
+     * Get <p>插入HTTP Header配置。</p> 
+     * @return InsertHeaderConfig <p>插入HTTP Header配置。</p>
      */
     public InsertHTTPHeaderInfo getInsertHeaderConfig() {
         return this.InsertHeaderConfig;
     }
 
     /**
-     * Set 插入HTTP Header配置。
-     * @param InsertHeaderConfig 插入HTTP Header配置。
+     * Set <p>插入HTTP Header配置。</p>
+     * @param InsertHeaderConfig <p>插入HTTP Header配置。</p>
      */
     public void setInsertHeaderConfig(InsertHTTPHeaderInfo InsertHeaderConfig) {
         this.InsertHeaderConfig = InsertHeaderConfig;
     }
 
     /**
-     * Get 重定向配置。除HttpCode外，其他配置不能都使用默认值。 
-     * @return RedirectConfig 重定向配置。除HttpCode外，其他配置不能都使用默认值。
+     * Get <p>重定向配置。除HttpCode外，其他配置不能都使用默认值。</p> 
+     * @return RedirectConfig <p>重定向配置。除HttpCode外，其他配置不能都使用默认值。</p>
      */
     public HTTPRedirectInfo getRedirectConfig() {
         return this.RedirectConfig;
     }
 
     /**
-     * Set 重定向配置。除HttpCode外，其他配置不能都使用默认值。
-     * @param RedirectConfig 重定向配置。除HttpCode外，其他配置不能都使用默认值。
+     * Set <p>重定向配置。除HttpCode外，其他配置不能都使用默认值。</p>
+     * @param RedirectConfig <p>重定向配置。除HttpCode外，其他配置不能都使用默认值。</p>
      */
     public void setRedirectConfig(HTTPRedirectInfo RedirectConfig) {
         this.RedirectConfig = RedirectConfig;
     }
 
     /**
-     * Get 删除HTTP Header配置。 
-     * @return RemoveHeaderConfig 删除HTTP Header配置。
+     * Get <p>删除HTTP Header配置。</p> 
+     * @return RemoveHeaderConfig <p>删除HTTP Header配置。</p>
      */
     public RemoveHTTPHeaderInfo getRemoveHeaderConfig() {
         return this.RemoveHeaderConfig;
     }
 
     /**
-     * Set 删除HTTP Header配置。
-     * @param RemoveHeaderConfig 删除HTTP Header配置。
+     * Set <p>删除HTTP Header配置。</p>
+     * @param RemoveHeaderConfig <p>删除HTTP Header配置。</p>
      */
     public void setRemoveHeaderConfig(RemoveHTTPHeaderInfo RemoveHeaderConfig) {
         this.RemoveHeaderConfig = RemoveHeaderConfig;
     }
 
     /**
-     * Get 重写配置。 
-     * @return RewriteConfig 重写配置。
+     * Get <p>重写配置。</p> 
+     * @return RewriteConfig <p>重写配置。</p>
      */
     public HTTPRewriteInfo getRewriteConfig() {
         return this.RewriteConfig;
     }
 
     /**
-     * Set 重写配置。
-     * @param RewriteConfig 重写配置。
+     * Set <p>重写配置。</p>
+     * @param RewriteConfig <p>重写配置。</p>
      */
     public void setRewriteConfig(HTTPRewriteInfo RewriteConfig) {
         this.RewriteConfig = RewriteConfig;
     }
 
     /**
-     * Get 转发目标组配置。 
-     * @return TargetGroupConfig 转发目标组配置。
+     * Get <p>转发目标组配置。</p> 
+     * @return TargetGroupConfig <p>转发目标组配置。</p>
      */
     public TargetGroupConfig getTargetGroupConfig() {
         return this.TargetGroupConfig;
     }
 
     /**
-     * Set 转发目标组配置。
-     * @param TargetGroupConfig 转发目标组配置。
+     * Set <p>转发目标组配置。</p>
+     * @param TargetGroupConfig <p>转发目标组配置。</p>
      */
     public void setTargetGroupConfig(TargetGroupConfig TargetGroupConfig) {
         this.TargetGroupConfig = TargetGroupConfig;
+    }
+
+    /**
+     * Get <p>CORS跨域配置</p> 
+     * @return CorsConfig <p>CORS跨域配置</p>
+     */
+    public CorsConfig getCorsConfig() {
+        return this.CorsConfig;
+    }
+
+    /**
+     * Set <p>CORS跨域配置</p>
+     * @param CorsConfig <p>CORS跨域配置</p>
+     */
+    public void setCorsConfig(CorsConfig CorsConfig) {
+        this.CorsConfig = CorsConfig;
     }
 
     public RuleAction() {
@@ -274,6 +262,9 @@ RemoveHeader：删除HTTP Header。
         if (source.TargetGroupConfig != null) {
             this.TargetGroupConfig = new TargetGroupConfig(source.TargetGroupConfig);
         }
+        if (source.CorsConfig != null) {
+            this.CorsConfig = new CorsConfig(source.CorsConfig);
+        }
     }
 
 
@@ -289,6 +280,7 @@ RemoveHeader：删除HTTP Header。
         this.setParamObj(map, prefix + "RemoveHeaderConfig.", this.RemoveHeaderConfig);
         this.setParamObj(map, prefix + "RewriteConfig.", this.RewriteConfig);
         this.setParamObj(map, prefix + "TargetGroupConfig.", this.TargetGroupConfig);
+        this.setParamObj(map, prefix + "CorsConfig.", this.CorsConfig);
 
     }
 }

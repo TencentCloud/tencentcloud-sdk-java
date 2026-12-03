@@ -24,11 +24,18 @@ import java.util.HashMap;
 public class ModifyClusterParamResponse extends AbstractModel {
 
     /**
-    * 异步请求Id，用于查询结果
+    * <p>异步请求Id，用于查询结果</p>
     */
     @SerializedName("AsyncRequestId")
     @Expose
     private String AsyncRequestId;
+
+    /**
+    * <p>任务ID</p>
+    */
+    @SerializedName("TaskId")
+    @Expose
+    private Long TaskId;
 
     /**
     * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
@@ -38,19 +45,35 @@ public class ModifyClusterParamResponse extends AbstractModel {
     private String RequestId;
 
     /**
-     * Get 异步请求Id，用于查询结果 
-     * @return AsyncRequestId 异步请求Id，用于查询结果
+     * Get <p>异步请求Id，用于查询结果</p> 
+     * @return AsyncRequestId <p>异步请求Id，用于查询结果</p>
      */
     public String getAsyncRequestId() {
         return this.AsyncRequestId;
     }
 
     /**
-     * Set 异步请求Id，用于查询结果
-     * @param AsyncRequestId 异步请求Id，用于查询结果
+     * Set <p>异步请求Id，用于查询结果</p>
+     * @param AsyncRequestId <p>异步请求Id，用于查询结果</p>
      */
     public void setAsyncRequestId(String AsyncRequestId) {
         this.AsyncRequestId = AsyncRequestId;
+    }
+
+    /**
+     * Get <p>任务ID</p> 
+     * @return TaskId <p>任务ID</p>
+     */
+    public Long getTaskId() {
+        return this.TaskId;
+    }
+
+    /**
+     * Set <p>任务ID</p>
+     * @param TaskId <p>任务ID</p>
+     */
+    public void setTaskId(Long TaskId) {
+        this.TaskId = TaskId;
     }
 
     /**
@@ -80,6 +103,9 @@ public class ModifyClusterParamResponse extends AbstractModel {
         if (source.AsyncRequestId != null) {
             this.AsyncRequestId = new String(source.AsyncRequestId);
         }
+        if (source.TaskId != null) {
+            this.TaskId = new Long(source.TaskId);
+        }
         if (source.RequestId != null) {
             this.RequestId = new String(source.RequestId);
         }
@@ -91,6 +117,7 @@ public class ModifyClusterParamResponse extends AbstractModel {
      */
     public void toMap(HashMap<String, String> map, String prefix) {
         this.setParamSimple(map, prefix + "AsyncRequestId", this.AsyncRequestId);
+        this.setParamSimple(map, prefix + "TaskId", this.TaskId);
         this.setParamSimple(map, prefix + "RequestId", this.RequestId);
 
     }

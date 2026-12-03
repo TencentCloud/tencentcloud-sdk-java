@@ -31,6 +31,27 @@ public class MultimodalDocParseResponse extends AbstractModel {
     private String ResultUrl;
 
     /**
+    * <p>解析失败的页码列表。</p>
+    */
+    @SerializedName("FailedPages")
+    @Expose
+    private ReconstructDocumentFailedPage [] FailedPages;
+
+    /**
+    * <p>解析成功页数。</p>
+    */
+    @SerializedName("SuccessPageNum")
+    @Expose
+    private Long SuccessPageNum;
+
+    /**
+    * <p>解析失败页数。</p>
+    */
+    @SerializedName("FailPageNum")
+    @Expose
+    private Long FailPageNum;
+
+    /**
     * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
     */
     @SerializedName("RequestId")
@@ -51,6 +72,54 @@ public class MultimodalDocParseResponse extends AbstractModel {
      */
     public void setResultUrl(String ResultUrl) {
         this.ResultUrl = ResultUrl;
+    }
+
+    /**
+     * Get <p>解析失败的页码列表。</p> 
+     * @return FailedPages <p>解析失败的页码列表。</p>
+     */
+    public ReconstructDocumentFailedPage [] getFailedPages() {
+        return this.FailedPages;
+    }
+
+    /**
+     * Set <p>解析失败的页码列表。</p>
+     * @param FailedPages <p>解析失败的页码列表。</p>
+     */
+    public void setFailedPages(ReconstructDocumentFailedPage [] FailedPages) {
+        this.FailedPages = FailedPages;
+    }
+
+    /**
+     * Get <p>解析成功页数。</p> 
+     * @return SuccessPageNum <p>解析成功页数。</p>
+     */
+    public Long getSuccessPageNum() {
+        return this.SuccessPageNum;
+    }
+
+    /**
+     * Set <p>解析成功页数。</p>
+     * @param SuccessPageNum <p>解析成功页数。</p>
+     */
+    public void setSuccessPageNum(Long SuccessPageNum) {
+        this.SuccessPageNum = SuccessPageNum;
+    }
+
+    /**
+     * Get <p>解析失败页数。</p> 
+     * @return FailPageNum <p>解析失败页数。</p>
+     */
+    public Long getFailPageNum() {
+        return this.FailPageNum;
+    }
+
+    /**
+     * Set <p>解析失败页数。</p>
+     * @param FailPageNum <p>解析失败页数。</p>
+     */
+    public void setFailPageNum(Long FailPageNum) {
+        this.FailPageNum = FailPageNum;
     }
 
     /**
@@ -80,6 +149,18 @@ public class MultimodalDocParseResponse extends AbstractModel {
         if (source.ResultUrl != null) {
             this.ResultUrl = new String(source.ResultUrl);
         }
+        if (source.FailedPages != null) {
+            this.FailedPages = new ReconstructDocumentFailedPage[source.FailedPages.length];
+            for (int i = 0; i < source.FailedPages.length; i++) {
+                this.FailedPages[i] = new ReconstructDocumentFailedPage(source.FailedPages[i]);
+            }
+        }
+        if (source.SuccessPageNum != null) {
+            this.SuccessPageNum = new Long(source.SuccessPageNum);
+        }
+        if (source.FailPageNum != null) {
+            this.FailPageNum = new Long(source.FailPageNum);
+        }
         if (source.RequestId != null) {
             this.RequestId = new String(source.RequestId);
         }
@@ -91,6 +172,9 @@ public class MultimodalDocParseResponse extends AbstractModel {
      */
     public void toMap(HashMap<String, String> map, String prefix) {
         this.setParamSimple(map, prefix + "ResultUrl", this.ResultUrl);
+        this.setParamArrayObj(map, prefix + "FailedPages.", this.FailedPages);
+        this.setParamSimple(map, prefix + "SuccessPageNum", this.SuccessPageNum);
+        this.setParamSimple(map, prefix + "FailPageNum", this.FailPageNum);
         this.setParamSimple(map, prefix + "RequestId", this.RequestId);
 
     }

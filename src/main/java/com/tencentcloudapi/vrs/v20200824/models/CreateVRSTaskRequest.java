@@ -108,7 +108,7 @@ public class CreateVRSTaskRequest extends AbstractModel {
     private Long EnableVoiceEnhance;
 
     /**
-    * <p>模型引擎，可选值：</p><ul><li><p>WXZL（默认）</p></li><li><p>YTLX_V2（新版）</p></li></ul><p>示例：YTLX_V2</p>
+    * <p>模型引擎，可选值：- WXZL（默认）- YTLX_V2（新版）</p>
     */
     @SerializedName("EngineType")
     @Expose
@@ -307,16 +307,16 @@ public class CreateVRSTaskRequest extends AbstractModel {
     }
 
     /**
-     * Get <p>模型引擎，可选值：</p><ul><li><p>WXZL（默认）</p></li><li><p>YTLX_V2（新版）</p></li></ul><p>示例：YTLX_V2</p> 
-     * @return EngineType <p>模型引擎，可选值：</p><ul><li><p>WXZL（默认）</p></li><li><p>YTLX_V2（新版）</p></li></ul><p>示例：YTLX_V2</p>
+     * Get <p>模型引擎，可选值：- WXZL（默认）- YTLX_V2（新版）</p> 
+     * @return EngineType <p>模型引擎，可选值：- WXZL（默认）- YTLX_V2（新版）</p>
      */
     public String getEngineType() {
         return this.EngineType;
     }
 
     /**
-     * Set <p>模型引擎，可选值：</p><ul><li><p>WXZL（默认）</p></li><li><p>YTLX_V2（新版）</p></li></ul><p>示例：YTLX_V2</p>
-     * @param EngineType <p>模型引擎，可选值：</p><ul><li><p>WXZL（默认）</p></li><li><p>YTLX_V2（新版）</p></li></ul><p>示例：YTLX_V2</p>
+     * Set <p>模型引擎，可选值：- WXZL（默认）- YTLX_V2（新版）</p>
+     * @param EngineType <p>模型引擎，可选值：- WXZL（默认）- YTLX_V2（新版）</p>
      */
     public void setEngineType(String EngineType) {
         this.EngineType = EngineType;

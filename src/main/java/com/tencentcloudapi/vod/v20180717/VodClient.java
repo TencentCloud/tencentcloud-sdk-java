@@ -2392,17 +2392,24 @@ public class VodClient extends AbstractClient{
     /**
      *修改媒体文件的存储类型。
 当媒体文件的存储类型为标准存储时，可以修改为以下类型：
-<li>低频存储</li>
-<li>归档存储</li>
-<li>深度归档存储</li>
+- 低频存储
+- 归档存储
+- 深度归档存储
 当媒体文件的当前存储类型为低频存储时，可以修改为以下类型：
-<li>标准存储</li>
-<li>归档存储</li>
-<li>深度归档存储</li>
+- 标准存储
+- 归档存储
+- 深度归档存储
 当媒体文件的当前存储类型为归档存储时，可以修改为以下类型：
-<li>标准存储</li>
+- 标准存储
 当媒体文件的当前存储类型为深度归档存储时，可以修改为以下类型：
-<li>标准存储</li>
+- 标准存储
+
+**配额说明：**自 2026 年 12 月 1 日起，存储类型转换将消耗相应的每日配额，超出配额将导致操作失败。每个 FileId 每次转换的配额消耗规则如下：
+
+- 从标准存储或低频存储转换为归档存储或深度归档存储时，消耗 1 个类型转换配额。
+- 从归档存储或深度归档存储转换为标准存储或低频存储时，消耗 1 个类型转换配额和 1 个取回配额。
+
+默认每日类型转换配额和取回配额均为 30,000。如需提高配额，请[提交工单](https://console.cloud.tencent.com/workorder/category?from=doc_266)联系我们。
      * @param req ModifyMediaStorageClassRequest
      * @return ModifyMediaStorageClassResponse
      * @throws TencentCloudSDKException
@@ -2627,7 +2634,31 @@ public class VodClient extends AbstractClient{
     }
 
     /**
-     *该接口用于图片处理任务
+     *该接口用于图片处理任务。
+
+#### 配套接口
+* [创建图片异步处理模板](https://cloud.tencent.com/document/api/266/127862)
+* [获取图片异步处理模板列表](https://cloud.tencent.com/document/api/266/127860)
+* [修改图片异步处理模板](https://cloud.tencent.com/document/api/266/127859)
+* [删除图片异步处理模板](https://cloud.tencent.com/document/api/266/127861)
+* [查询任务详情](https://cloud.tencent.com/document/api/266/33431)
+
+#### 预制模板
+图片异步处理 API 的`ImageTaskInput.Definition` 参数可使用自定义模板ID，也可使用下列预制模板：
+
+| 模板编号（Definition） | 模板名称 | 功能说明 |
+| ---: | --- | --- |
+| 14 | 图片理解 | 图片内容分析、辅助分类与检索 |
+| 15 | AI擦除 | 图片中文字或水印的擦除 |
+| 16 | 图片修复 | 图片修复与瑕疵处理，老照片修复 |
+| 17 | AI抠图 | 主体抠图、背景替换前的素材准备 |
+| 19 | 图片美颜 | 人像照片美化 |
+| 20 | 通用抠图 | 商品或主体前景提取、素材合成 |
+| 22 | 图片超分至4K | 图片超分-超分至4K-ultra（短边2160，长边自适应），可用于优化图片清晰度、高分辨率展示、大屏素材准备 |
+| 23 | 图片超分至2K | 图片超分-超分至2K-ultra（短边1440，长边自适应），可用于优化图片清晰度、高分辨率图片展示、素材清晰度提升 |
+| 25 | 图片压缩75质量 | 图片压缩-75%质量-JPEG，可用于网页配图、缩略图等需要控制文件体积的场景 |
+| 27 | 图片超分两倍超分 | 图片超分-两倍超分-ultra，可用于小尺寸图片放大、提高展示分辨率与清晰度 |
+| 30 | 通用物体人物擦除 | 通过蒙版擦除图片中指定区域的人物或物体 |
      * @param req ProcessImageAsyncRequest
      * @return ProcessImageAsyncResponse
      * @throws TencentCloudSDKException
@@ -2810,6 +2841,8 @@ public class VodClient extends AbstractClient{
 
     /**
      *当媒体文件的存储类型是归档存储或深度归档存储时，是不可访问的。如需访问，则需要调用本接口进行解冻，解冻后可访问的媒体文件是临时的，在有效期过后，则不可访问。
+
+**配额说明：**自 2026 年 12 月 1 日起，文件解冻将消耗每日取回配额。每个 FileId 每次解冻消耗 1 个取回配额，超出每日配额将导致解冻失败。默认每日取回配额为 30,000。如需提高配额，请[提交工单](https://console.cloud.tencent.com/workorder/category?from=doc_266)联系我们。
      * @param req RestoreMediaRequest
      * @return RestoreMediaResponse
      * @throws TencentCloudSDKException

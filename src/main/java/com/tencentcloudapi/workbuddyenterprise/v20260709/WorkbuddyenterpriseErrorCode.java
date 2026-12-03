@@ -219,6 +219,12 @@ public enum WorkbuddyenterpriseErrorCode {
      /* InvalidParameterValue.InvalidConnectorStatus */
      INVALIDPARAMETERVALUE_INVALIDCONNECTORSTATUS("InvalidParameterValue.InvalidConnectorStatus"),
      
+     /* InvalidParameterValue.InvalidMemoryEnabled */
+     INVALIDPARAMETERVALUE_INVALIDMEMORYENABLED("InvalidParameterValue.InvalidMemoryEnabled"),
+     
+     /* InvalidParameterValue.SwitchableModelList */
+     INVALIDPARAMETERVALUE_SWITCHABLEMODELLIST("InvalidParameterValue.SwitchableModelList"),
+     
      /* MissingParameter.SubAccountUinRequired */
      MISSINGPARAMETER_SUBACCOUNTUINREQUIRED("MissingParameter.SubAccountUinRequired"),
      
@@ -262,7 +268,10 @@ public enum WorkbuddyenterpriseErrorCode {
      UNAUTHORIZEDOPERATION_NOTCONNECTOROWNER("UnauthorizedOperation.NotConnectorOwner"),
      
      /* UnauthorizedOperation.UnprovisionedTenant */
-     UNAUTHORIZEDOPERATION_UNPROVISIONEDTENANT("UnauthorizedOperation.UnprovisionedTenant");
+     UNAUTHORIZEDOPERATION_UNPROVISIONEDTENANT("UnauthorizedOperation.UnprovisionedTenant"),
+     
+     /* UnsupportedOperation.MemoryNotAvailable */
+     UNSUPPORTEDOPERATION_MEMORYNOTAVAILABLE("UnsupportedOperation.MemoryNotAvailable");
      
     private String value;
     private WorkbuddyenterpriseErrorCode (String value){

@@ -24,403 +24,253 @@ import java.util.HashMap;
 public class SubtitleBoardConfig extends AbstractModel {
 
     /**
-    * 字幕压制模块背景配置开关，0关闭，1开启，默认0
+    * <p>字幕压制模块背景配置开关，0关闭，1开启，默认0</p>
     */
     @SerializedName("SubtitleBoardConfigSwitch")
     @Expose
     private Long SubtitleBoardConfigSwitch;
 
     /**
-    * 字幕背景底板的x轴坐标位置；支持像素和百分比格式：
-
-- 像素：Npx，N范围：[-4096,4096]。
-- 百分百：N%，N范围：[-100,100]；例如10%表示字幕背景底板x坐标=10%*源视频宽度。
-
-默认值：0px。
-注意：坐标轴原点位于源视频的中轴线底部，字幕底板的基准点在其中轴线底部，参考下图：
-![image](https://ie-mps-1258344699.cos.ap-nanjing.tencentcos.cn/common/cloud/mps-demo/102_ai_subtitle/subtitle_style.png)
-
+    * <p>字幕背景底板的x轴坐标位置；支持像素和百分比格式：- 像素：Npx，N范围：[-4096,4096]。- 百分比：N%，N范围：[-100,100]；例如10%表示字幕背景底板x坐标=10%*源视频宽度。默认值：0px。注意：坐标轴原点位于源视频的中轴线底部，字幕底板的基准点在其中轴线底部，参考下图：<img src="https://ie-mps-1258344699.cos.ap-nanjing.tencentcos.cn/common/cloud/mps-demo/102_ai_subtitle/subtitle_style.png" alt="image"></p>
     */
     @SerializedName("BoardX")
     @Expose
     private Long BoardX;
 
     /**
-    * BoardX单位, 0 像素，1百分比，默认为0，像素
+    * <p>BoardX单位, 0 像素，1百分比，默认为0，像素</p>
     */
     @SerializedName("BoardXUnit")
     @Expose
     private Long BoardXUnit;
 
     /**
-    * 字幕背景底板的y轴坐标位置；支持像素和百分比格式：
-
-- 像素：Npx，N范围：[0,4096]。
-- 百分百：N%，N范围：[0,100]；例如10%表示字幕背景底板y坐标=10%*源视频高度。
-
-不传表示不开启字幕背景底板。
-注意：坐标轴原点位于源视频的中轴线底部，字幕背景底板的基准点在其中轴线底部，参考下图：
-![image](https://ie-mps-1258344699.cos.ap-nanjing.tencentcos.cn/common/cloud/mps-demo/102_ai_subtitle/subtitle_style.png)
-
+    * <p>字幕背景底板的y轴坐标位置；支持像素和百分比格式：- 像素：Npx，N范围：[0,4096]。- 百分比：N%，N范围：[0,100]；例如10%表示字幕背景底板y坐标=10%*源视频高度。不传表示不开启字幕背景底板。注意：坐标轴原点位于源视频的中轴线底部，字幕背景底板的基准点在其中轴线底部，参考下图：<img src="https://ie-mps-1258344699.cos.ap-nanjing.tencentcos.cn/common/cloud/mps-demo/102_ai_subtitle/subtitle_style.png" alt="image"></p>
     */
     @SerializedName("BoardY")
     @Expose
     private Long BoardY;
 
     /**
-    * BoardY单位, 0 像素，1百分比，默认为0，像素
+    * <p>BoardY单位, 0 像素，1百分比，默认为0，像素</p>
     */
     @SerializedName("BoardYUnit")
     @Expose
     private Long BoardYUnit;
 
     /**
-    * 底板的宽度，正整数。
-- 代表像素时，取值范围：[0,4096]。
-- 代表百分数时，[0, 100]。
-开启底板且不填此值时，默认源视频宽像素的90%。
-
+    * <p>底板的宽度，正整数。</p><ul><li>代表像素时，取值范围：[0,4096]。</li><li>代表百分数时，[0, 100]。<br>开启底板且不填此值时，默认源视频宽像素的90%。</li></ul>
     */
     @SerializedName("BoardWidth")
     @Expose
     private Long BoardWidth;
 
     /**
-    * 底板的宽度单位，0 像素，1百分比，默认为0，像素
-
+    * <p>底板的宽度单位，0 像素，1百分比，默认为0，像素</p>
     */
     @SerializedName("BoardWidthUnit")
     @Expose
     private Long BoardWidthUnit;
 
     /**
-    * 底板的高度，正整数。
-- 代表像素时，取值范围：[0,4096]。
-- 代表百分数时，[0, 100]。
-开启底板且不填此值时，默认为源视频高像素的15%。
-
+    * <p>底板的高度，正整数。</p><ul><li>代表像素时，取值范围：[0,4096]。</li><li>代表百分数时，[0, 100]。<br>开启底板且不填此值时，默认为源视频高像素的15%。</li></ul>
     */
     @SerializedName("BoardHeight")
     @Expose
     private Long BoardHeight;
 
     /**
-    * 底板的高度单位，0 像素，1百分比，默认为0，像素
-
+    * <p>底板的高度单位，0 像素，1百分比，默认为0，像素</p>
     */
     @SerializedName("BoardHeightUnit")
     @Expose
     private Long BoardHeightUnit;
 
     /**
-    * 底板颜色。格式：0xRRGGBB，
-默认值：0x000000（黑色）。
+    * <p>底板颜色。格式：0xRRGGBB，<br>默认值：0x000000（黑色）。</p>
     */
     @SerializedName("BoardColor")
     @Expose
     private String BoardColor;
 
     /**
-    * 字幕背景板透明度，取值范围：[0, 1]
-<li>0：完全透明</li>
-<li>1：完全不透明</li>
-默认值：0.8。
+    * <p>字幕背景板透明度，取值范围：[0, 1]</p><li>0：完全透明</li><li>1：完全不透明</li>默认值：0.8。
     */
     @SerializedName("BoardAlpha")
     @Expose
     private Float BoardAlpha;
 
     /**
-     * Get 字幕压制模块背景配置开关，0关闭，1开启，默认0 
-     * @return SubtitleBoardConfigSwitch 字幕压制模块背景配置开关，0关闭，1开启，默认0
+     * Get <p>字幕压制模块背景配置开关，0关闭，1开启，默认0</p> 
+     * @return SubtitleBoardConfigSwitch <p>字幕压制模块背景配置开关，0关闭，1开启，默认0</p>
      */
     public Long getSubtitleBoardConfigSwitch() {
         return this.SubtitleBoardConfigSwitch;
     }
 
     /**
-     * Set 字幕压制模块背景配置开关，0关闭，1开启，默认0
-     * @param SubtitleBoardConfigSwitch 字幕压制模块背景配置开关，0关闭，1开启，默认0
+     * Set <p>字幕压制模块背景配置开关，0关闭，1开启，默认0</p>
+     * @param SubtitleBoardConfigSwitch <p>字幕压制模块背景配置开关，0关闭，1开启，默认0</p>
      */
     public void setSubtitleBoardConfigSwitch(Long SubtitleBoardConfigSwitch) {
         this.SubtitleBoardConfigSwitch = SubtitleBoardConfigSwitch;
     }
 
     /**
-     * Get 字幕背景底板的x轴坐标位置；支持像素和百分比格式：
-
-- 像素：Npx，N范围：[-4096,4096]。
-- 百分百：N%，N范围：[-100,100]；例如10%表示字幕背景底板x坐标=10%*源视频宽度。
-
-默认值：0px。
-注意：坐标轴原点位于源视频的中轴线底部，字幕底板的基准点在其中轴线底部，参考下图：
-![image](https://ie-mps-1258344699.cos.ap-nanjing.tencentcos.cn/common/cloud/mps-demo/102_ai_subtitle/subtitle_style.png)
- 
-     * @return BoardX 字幕背景底板的x轴坐标位置；支持像素和百分比格式：
-
-- 像素：Npx，N范围：[-4096,4096]。
-- 百分百：N%，N范围：[-100,100]；例如10%表示字幕背景底板x坐标=10%*源视频宽度。
-
-默认值：0px。
-注意：坐标轴原点位于源视频的中轴线底部，字幕底板的基准点在其中轴线底部，参考下图：
-![image](https://ie-mps-1258344699.cos.ap-nanjing.tencentcos.cn/common/cloud/mps-demo/102_ai_subtitle/subtitle_style.png)
-
+     * Get <p>字幕背景底板的x轴坐标位置；支持像素和百分比格式：- 像素：Npx，N范围：[-4096,4096]。- 百分比：N%，N范围：[-100,100]；例如10%表示字幕背景底板x坐标=10%*源视频宽度。默认值：0px。注意：坐标轴原点位于源视频的中轴线底部，字幕底板的基准点在其中轴线底部，参考下图：<img src="https://ie-mps-1258344699.cos.ap-nanjing.tencentcos.cn/common/cloud/mps-demo/102_ai_subtitle/subtitle_style.png" alt="image"></p> 
+     * @return BoardX <p>字幕背景底板的x轴坐标位置；支持像素和百分比格式：- 像素：Npx，N范围：[-4096,4096]。- 百分比：N%，N范围：[-100,100]；例如10%表示字幕背景底板x坐标=10%*源视频宽度。默认值：0px。注意：坐标轴原点位于源视频的中轴线底部，字幕底板的基准点在其中轴线底部，参考下图：<img src="https://ie-mps-1258344699.cos.ap-nanjing.tencentcos.cn/common/cloud/mps-demo/102_ai_subtitle/subtitle_style.png" alt="image"></p>
      */
     public Long getBoardX() {
         return this.BoardX;
     }
 
     /**
-     * Set 字幕背景底板的x轴坐标位置；支持像素和百分比格式：
-
-- 像素：Npx，N范围：[-4096,4096]。
-- 百分百：N%，N范围：[-100,100]；例如10%表示字幕背景底板x坐标=10%*源视频宽度。
-
-默认值：0px。
-注意：坐标轴原点位于源视频的中轴线底部，字幕底板的基准点在其中轴线底部，参考下图：
-![image](https://ie-mps-1258344699.cos.ap-nanjing.tencentcos.cn/common/cloud/mps-demo/102_ai_subtitle/subtitle_style.png)
-
-     * @param BoardX 字幕背景底板的x轴坐标位置；支持像素和百分比格式：
-
-- 像素：Npx，N范围：[-4096,4096]。
-- 百分百：N%，N范围：[-100,100]；例如10%表示字幕背景底板x坐标=10%*源视频宽度。
-
-默认值：0px。
-注意：坐标轴原点位于源视频的中轴线底部，字幕底板的基准点在其中轴线底部，参考下图：
-![image](https://ie-mps-1258344699.cos.ap-nanjing.tencentcos.cn/common/cloud/mps-demo/102_ai_subtitle/subtitle_style.png)
-
+     * Set <p>字幕背景底板的x轴坐标位置；支持像素和百分比格式：- 像素：Npx，N范围：[-4096,4096]。- 百分比：N%，N范围：[-100,100]；例如10%表示字幕背景底板x坐标=10%*源视频宽度。默认值：0px。注意：坐标轴原点位于源视频的中轴线底部，字幕底板的基准点在其中轴线底部，参考下图：<img src="https://ie-mps-1258344699.cos.ap-nanjing.tencentcos.cn/common/cloud/mps-demo/102_ai_subtitle/subtitle_style.png" alt="image"></p>
+     * @param BoardX <p>字幕背景底板的x轴坐标位置；支持像素和百分比格式：- 像素：Npx，N范围：[-4096,4096]。- 百分比：N%，N范围：[-100,100]；例如10%表示字幕背景底板x坐标=10%*源视频宽度。默认值：0px。注意：坐标轴原点位于源视频的中轴线底部，字幕底板的基准点在其中轴线底部，参考下图：<img src="https://ie-mps-1258344699.cos.ap-nanjing.tencentcos.cn/common/cloud/mps-demo/102_ai_subtitle/subtitle_style.png" alt="image"></p>
      */
     public void setBoardX(Long BoardX) {
         this.BoardX = BoardX;
     }
 
     /**
-     * Get BoardX单位, 0 像素，1百分比，默认为0，像素 
-     * @return BoardXUnit BoardX单位, 0 像素，1百分比，默认为0，像素
+     * Get <p>BoardX单位, 0 像素，1百分比，默认为0，像素</p> 
+     * @return BoardXUnit <p>BoardX单位, 0 像素，1百分比，默认为0，像素</p>
      */
     public Long getBoardXUnit() {
         return this.BoardXUnit;
     }
 
     /**
-     * Set BoardX单位, 0 像素，1百分比，默认为0，像素
-     * @param BoardXUnit BoardX单位, 0 像素，1百分比，默认为0，像素
+     * Set <p>BoardX单位, 0 像素，1百分比，默认为0，像素</p>
+     * @param BoardXUnit <p>BoardX单位, 0 像素，1百分比，默认为0，像素</p>
      */
     public void setBoardXUnit(Long BoardXUnit) {
         this.BoardXUnit = BoardXUnit;
     }
 
     /**
-     * Get 字幕背景底板的y轴坐标位置；支持像素和百分比格式：
-
-- 像素：Npx，N范围：[0,4096]。
-- 百分百：N%，N范围：[0,100]；例如10%表示字幕背景底板y坐标=10%*源视频高度。
-
-不传表示不开启字幕背景底板。
-注意：坐标轴原点位于源视频的中轴线底部，字幕背景底板的基准点在其中轴线底部，参考下图：
-![image](https://ie-mps-1258344699.cos.ap-nanjing.tencentcos.cn/common/cloud/mps-demo/102_ai_subtitle/subtitle_style.png)
- 
-     * @return BoardY 字幕背景底板的y轴坐标位置；支持像素和百分比格式：
-
-- 像素：Npx，N范围：[0,4096]。
-- 百分百：N%，N范围：[0,100]；例如10%表示字幕背景底板y坐标=10%*源视频高度。
-
-不传表示不开启字幕背景底板。
-注意：坐标轴原点位于源视频的中轴线底部，字幕背景底板的基准点在其中轴线底部，参考下图：
-![image](https://ie-mps-1258344699.cos.ap-nanjing.tencentcos.cn/common/cloud/mps-demo/102_ai_subtitle/subtitle_style.png)
-
+     * Get <p>字幕背景底板的y轴坐标位置；支持像素和百分比格式：- 像素：Npx，N范围：[0,4096]。- 百分比：N%，N范围：[0,100]；例如10%表示字幕背景底板y坐标=10%*源视频高度。不传表示不开启字幕背景底板。注意：坐标轴原点位于源视频的中轴线底部，字幕背景底板的基准点在其中轴线底部，参考下图：<img src="https://ie-mps-1258344699.cos.ap-nanjing.tencentcos.cn/common/cloud/mps-demo/102_ai_subtitle/subtitle_style.png" alt="image"></p> 
+     * @return BoardY <p>字幕背景底板的y轴坐标位置；支持像素和百分比格式：- 像素：Npx，N范围：[0,4096]。- 百分比：N%，N范围：[0,100]；例如10%表示字幕背景底板y坐标=10%*源视频高度。不传表示不开启字幕背景底板。注意：坐标轴原点位于源视频的中轴线底部，字幕背景底板的基准点在其中轴线底部，参考下图：<img src="https://ie-mps-1258344699.cos.ap-nanjing.tencentcos.cn/common/cloud/mps-demo/102_ai_subtitle/subtitle_style.png" alt="image"></p>
      */
     public Long getBoardY() {
         return this.BoardY;
     }
 
     /**
-     * Set 字幕背景底板的y轴坐标位置；支持像素和百分比格式：
-
-- 像素：Npx，N范围：[0,4096]。
-- 百分百：N%，N范围：[0,100]；例如10%表示字幕背景底板y坐标=10%*源视频高度。
-
-不传表示不开启字幕背景底板。
-注意：坐标轴原点位于源视频的中轴线底部，字幕背景底板的基准点在其中轴线底部，参考下图：
-![image](https://ie-mps-1258344699.cos.ap-nanjing.tencentcos.cn/common/cloud/mps-demo/102_ai_subtitle/subtitle_style.png)
-
-     * @param BoardY 字幕背景底板的y轴坐标位置；支持像素和百分比格式：
-
-- 像素：Npx，N范围：[0,4096]。
-- 百分百：N%，N范围：[0,100]；例如10%表示字幕背景底板y坐标=10%*源视频高度。
-
-不传表示不开启字幕背景底板。
-注意：坐标轴原点位于源视频的中轴线底部，字幕背景底板的基准点在其中轴线底部，参考下图：
-![image](https://ie-mps-1258344699.cos.ap-nanjing.tencentcos.cn/common/cloud/mps-demo/102_ai_subtitle/subtitle_style.png)
-
+     * Set <p>字幕背景底板的y轴坐标位置；支持像素和百分比格式：- 像素：Npx，N范围：[0,4096]。- 百分比：N%，N范围：[0,100]；例如10%表示字幕背景底板y坐标=10%*源视频高度。不传表示不开启字幕背景底板。注意：坐标轴原点位于源视频的中轴线底部，字幕背景底板的基准点在其中轴线底部，参考下图：<img src="https://ie-mps-1258344699.cos.ap-nanjing.tencentcos.cn/common/cloud/mps-demo/102_ai_subtitle/subtitle_style.png" alt="image"></p>
+     * @param BoardY <p>字幕背景底板的y轴坐标位置；支持像素和百分比格式：- 像素：Npx，N范围：[0,4096]。- 百分比：N%，N范围：[0,100]；例如10%表示字幕背景底板y坐标=10%*源视频高度。不传表示不开启字幕背景底板。注意：坐标轴原点位于源视频的中轴线底部，字幕背景底板的基准点在其中轴线底部，参考下图：<img src="https://ie-mps-1258344699.cos.ap-nanjing.tencentcos.cn/common/cloud/mps-demo/102_ai_subtitle/subtitle_style.png" alt="image"></p>
      */
     public void setBoardY(Long BoardY) {
         this.BoardY = BoardY;
     }
 
     /**
-     * Get BoardY单位, 0 像素，1百分比，默认为0，像素 
-     * @return BoardYUnit BoardY单位, 0 像素，1百分比，默认为0，像素
+     * Get <p>BoardY单位, 0 像素，1百分比，默认为0，像素</p> 
+     * @return BoardYUnit <p>BoardY单位, 0 像素，1百分比，默认为0，像素</p>
      */
     public Long getBoardYUnit() {
         return this.BoardYUnit;
     }
 
     /**
-     * Set BoardY单位, 0 像素，1百分比，默认为0，像素
-     * @param BoardYUnit BoardY单位, 0 像素，1百分比，默认为0，像素
+     * Set <p>BoardY单位, 0 像素，1百分比，默认为0，像素</p>
+     * @param BoardYUnit <p>BoardY单位, 0 像素，1百分比，默认为0，像素</p>
      */
     public void setBoardYUnit(Long BoardYUnit) {
         this.BoardYUnit = BoardYUnit;
     }
 
     /**
-     * Get 底板的宽度，正整数。
-- 代表像素时，取值范围：[0,4096]。
-- 代表百分数时，[0, 100]。
-开启底板且不填此值时，默认源视频宽像素的90%。
- 
-     * @return BoardWidth 底板的宽度，正整数。
-- 代表像素时，取值范围：[0,4096]。
-- 代表百分数时，[0, 100]。
-开启底板且不填此值时，默认源视频宽像素的90%。
-
+     * Get <p>底板的宽度，正整数。</p><ul><li>代表像素时，取值范围：[0,4096]。</li><li>代表百分数时，[0, 100]。<br>开启底板且不填此值时，默认源视频宽像素的90%。</li></ul> 
+     * @return BoardWidth <p>底板的宽度，正整数。</p><ul><li>代表像素时，取值范围：[0,4096]。</li><li>代表百分数时，[0, 100]。<br>开启底板且不填此值时，默认源视频宽像素的90%。</li></ul>
      */
     public Long getBoardWidth() {
         return this.BoardWidth;
     }
 
     /**
-     * Set 底板的宽度，正整数。
-- 代表像素时，取值范围：[0,4096]。
-- 代表百分数时，[0, 100]。
-开启底板且不填此值时，默认源视频宽像素的90%。
-
-     * @param BoardWidth 底板的宽度，正整数。
-- 代表像素时，取值范围：[0,4096]。
-- 代表百分数时，[0, 100]。
-开启底板且不填此值时，默认源视频宽像素的90%。
-
+     * Set <p>底板的宽度，正整数。</p><ul><li>代表像素时，取值范围：[0,4096]。</li><li>代表百分数时，[0, 100]。<br>开启底板且不填此值时，默认源视频宽像素的90%。</li></ul>
+     * @param BoardWidth <p>底板的宽度，正整数。</p><ul><li>代表像素时，取值范围：[0,4096]。</li><li>代表百分数时，[0, 100]。<br>开启底板且不填此值时，默认源视频宽像素的90%。</li></ul>
      */
     public void setBoardWidth(Long BoardWidth) {
         this.BoardWidth = BoardWidth;
     }
 
     /**
-     * Get 底板的宽度单位，0 像素，1百分比，默认为0，像素
- 
-     * @return BoardWidthUnit 底板的宽度单位，0 像素，1百分比，默认为0，像素
-
+     * Get <p>底板的宽度单位，0 像素，1百分比，默认为0，像素</p> 
+     * @return BoardWidthUnit <p>底板的宽度单位，0 像素，1百分比，默认为0，像素</p>
      */
     public Long getBoardWidthUnit() {
         return this.BoardWidthUnit;
     }
 
     /**
-     * Set 底板的宽度单位，0 像素，1百分比，默认为0，像素
-
-     * @param BoardWidthUnit 底板的宽度单位，0 像素，1百分比，默认为0，像素
-
+     * Set <p>底板的宽度单位，0 像素，1百分比，默认为0，像素</p>
+     * @param BoardWidthUnit <p>底板的宽度单位，0 像素，1百分比，默认为0，像素</p>
      */
     public void setBoardWidthUnit(Long BoardWidthUnit) {
         this.BoardWidthUnit = BoardWidthUnit;
     }
 
     /**
-     * Get 底板的高度，正整数。
-- 代表像素时，取值范围：[0,4096]。
-- 代表百分数时，[0, 100]。
-开启底板且不填此值时，默认为源视频高像素的15%。
- 
-     * @return BoardHeight 底板的高度，正整数。
-- 代表像素时，取值范围：[0,4096]。
-- 代表百分数时，[0, 100]。
-开启底板且不填此值时，默认为源视频高像素的15%。
-
+     * Get <p>底板的高度，正整数。</p><ul><li>代表像素时，取值范围：[0,4096]。</li><li>代表百分数时，[0, 100]。<br>开启底板且不填此值时，默认为源视频高像素的15%。</li></ul> 
+     * @return BoardHeight <p>底板的高度，正整数。</p><ul><li>代表像素时，取值范围：[0,4096]。</li><li>代表百分数时，[0, 100]。<br>开启底板且不填此值时，默认为源视频高像素的15%。</li></ul>
      */
     public Long getBoardHeight() {
         return this.BoardHeight;
     }
 
     /**
-     * Set 底板的高度，正整数。
-- 代表像素时，取值范围：[0,4096]。
-- 代表百分数时，[0, 100]。
-开启底板且不填此值时，默认为源视频高像素的15%。
-
-     * @param BoardHeight 底板的高度，正整数。
-- 代表像素时，取值范围：[0,4096]。
-- 代表百分数时，[0, 100]。
-开启底板且不填此值时，默认为源视频高像素的15%。
-
+     * Set <p>底板的高度，正整数。</p><ul><li>代表像素时，取值范围：[0,4096]。</li><li>代表百分数时，[0, 100]。<br>开启底板且不填此值时，默认为源视频高像素的15%。</li></ul>
+     * @param BoardHeight <p>底板的高度，正整数。</p><ul><li>代表像素时，取值范围：[0,4096]。</li><li>代表百分数时，[0, 100]。<br>开启底板且不填此值时，默认为源视频高像素的15%。</li></ul>
      */
     public void setBoardHeight(Long BoardHeight) {
         this.BoardHeight = BoardHeight;
     }
 
     /**
-     * Get 底板的高度单位，0 像素，1百分比，默认为0，像素
- 
-     * @return BoardHeightUnit 底板的高度单位，0 像素，1百分比，默认为0，像素
-
+     * Get <p>底板的高度单位，0 像素，1百分比，默认为0，像素</p> 
+     * @return BoardHeightUnit <p>底板的高度单位，0 像素，1百分比，默认为0，像素</p>
      */
     public Long getBoardHeightUnit() {
         return this.BoardHeightUnit;
     }
 
     /**
-     * Set 底板的高度单位，0 像素，1百分比，默认为0，像素
-
-     * @param BoardHeightUnit 底板的高度单位，0 像素，1百分比，默认为0，像素
-
+     * Set <p>底板的高度单位，0 像素，1百分比，默认为0，像素</p>
+     * @param BoardHeightUnit <p>底板的高度单位，0 像素，1百分比，默认为0，像素</p>
      */
     public void setBoardHeightUnit(Long BoardHeightUnit) {
         this.BoardHeightUnit = BoardHeightUnit;
     }
 
     /**
-     * Get 底板颜色。格式：0xRRGGBB，
-默认值：0x000000（黑色）。 
-     * @return BoardColor 底板颜色。格式：0xRRGGBB，
-默认值：0x000000（黑色）。
+     * Get <p>底板颜色。格式：0xRRGGBB，<br>默认值：0x000000（黑色）。</p> 
+     * @return BoardColor <p>底板颜色。格式：0xRRGGBB，<br>默认值：0x000000（黑色）。</p>
      */
     public String getBoardColor() {
         return this.BoardColor;
     }
 
     /**
-     * Set 底板颜色。格式：0xRRGGBB，
-默认值：0x000000（黑色）。
-     * @param BoardColor 底板颜色。格式：0xRRGGBB，
-默认值：0x000000（黑色）。
+     * Set <p>底板颜色。格式：0xRRGGBB，<br>默认值：0x000000（黑色）。</p>
+     * @param BoardColor <p>底板颜色。格式：0xRRGGBB，<br>默认值：0x000000（黑色）。</p>
      */
     public void setBoardColor(String BoardColor) {
         this.BoardColor = BoardColor;
     }
 
     /**
-     * Get 字幕背景板透明度，取值范围：[0, 1]
-<li>0：完全透明</li>
-<li>1：完全不透明</li>
-默认值：0.8。 
-     * @return BoardAlpha 字幕背景板透明度，取值范围：[0, 1]
-<li>0：完全透明</li>
-<li>1：完全不透明</li>
-默认值：0.8。
+     * Get <p>字幕背景板透明度，取值范围：[0, 1]</p><li>0：完全透明</li><li>1：完全不透明</li>默认值：0.8。 
+     * @return BoardAlpha <p>字幕背景板透明度，取值范围：[0, 1]</p><li>0：完全透明</li><li>1：完全不透明</li>默认值：0.8。
      */
     public Float getBoardAlpha() {
         return this.BoardAlpha;
     }
 
     /**
-     * Set 字幕背景板透明度，取值范围：[0, 1]
-<li>0：完全透明</li>
-<li>1：完全不透明</li>
-默认值：0.8。
-     * @param BoardAlpha 字幕背景板透明度，取值范围：[0, 1]
-<li>0：完全透明</li>
-<li>1：完全不透明</li>
-默认值：0.8。
+     * Set <p>字幕背景板透明度，取值范围：[0, 1]</p><li>0：完全透明</li><li>1：完全不透明</li>默认值：0.8。
+     * @param BoardAlpha <p>字幕背景板透明度，取值范围：[0, 1]</p><li>0：完全透明</li><li>1：完全不透明</li>默认值：0.8。
      */
     public void setBoardAlpha(Float BoardAlpha) {
         this.BoardAlpha = BoardAlpha;

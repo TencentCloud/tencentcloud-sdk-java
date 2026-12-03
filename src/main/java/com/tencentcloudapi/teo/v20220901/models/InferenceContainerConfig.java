@@ -53,6 +53,13 @@ public class InferenceContainerConfig extends AbstractModel {
     private InferenceEnvironmentVariable [] EnvironmentVariables;
 
     /**
+    * <p>容器健康检查配置。</p>
+    */
+    @SerializedName("HealthCheckConfig")
+    @Expose
+    private InferenceHealthCheckConfig HealthCheckConfig;
+
+    /**
      * Get <p>镜像类型。取值有：<li>TCR：腾讯云容器镜像服务的镜像。</li></p> 
      * @return ImageType <p>镜像类型。取值有：<li>TCR：腾讯云容器镜像服务的镜像。</li></p>
      */
@@ -120,6 +127,22 @@ public class InferenceContainerConfig extends AbstractModel {
         this.EnvironmentVariables = EnvironmentVariables;
     }
 
+    /**
+     * Get <p>容器健康检查配置。</p> 
+     * @return HealthCheckConfig <p>容器健康检查配置。</p>
+     */
+    public InferenceHealthCheckConfig getHealthCheckConfig() {
+        return this.HealthCheckConfig;
+    }
+
+    /**
+     * Set <p>容器健康检查配置。</p>
+     * @param HealthCheckConfig <p>容器健康检查配置。</p>
+     */
+    public void setHealthCheckConfig(InferenceHealthCheckConfig HealthCheckConfig) {
+        this.HealthCheckConfig = HealthCheckConfig;
+    }
+
     public InferenceContainerConfig() {
     }
 
@@ -143,6 +166,9 @@ public class InferenceContainerConfig extends AbstractModel {
                 this.EnvironmentVariables[i] = new InferenceEnvironmentVariable(source.EnvironmentVariables[i]);
             }
         }
+        if (source.HealthCheckConfig != null) {
+            this.HealthCheckConfig = new InferenceHealthCheckConfig(source.HealthCheckConfig);
+        }
     }
 
 
@@ -154,6 +180,7 @@ public class InferenceContainerConfig extends AbstractModel {
         this.setParamObj(map, prefix + "TcrRepositoryConfig.", this.TcrRepositoryConfig);
         this.setParamSimple(map, prefix + "StartupCommand", this.StartupCommand);
         this.setParamArrayObj(map, prefix + "EnvironmentVariables.", this.EnvironmentVariables);
+        this.setParamObj(map, prefix + "HealthCheckConfig.", this.HealthCheckConfig);
 
     }
 }

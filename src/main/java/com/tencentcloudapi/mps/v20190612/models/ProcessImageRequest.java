@@ -24,290 +24,253 @@ import java.util.HashMap;
 public class ProcessImageRequest extends AbstractModel {
 
     /**
-    * 图片处理的文件输入信息。
+    * <p>图片处理的文件输入信息。</p>
     */
     @SerializedName("InputInfo")
     @Expose
     private MediaInputInfo InputInfo;
 
     /**
-    * 图片处理输出文件的目标存储。不填则继承 InputInfo 中的存储位置。
+    * <p>图片处理输出文件的目标存储。不填则继承 InputInfo 中的存储位置。</p>
     */
     @SerializedName("OutputStorage")
     @Expose
     private TaskOutputStorage OutputStorage;
 
     /**
-    * 图片处理生成的文件输出的路径。如果不填表示与 InputInfo 中文件所在的目录一致。如果是目录，如`/image/201907/`，表示继承原文件名输出到该目录。
+    * <p>图片处理生成的文件输出的路径。如果不填表示与 InputInfo 中文件所在的目录一致。如果是目录，如<code>/image/201907/</code>，表示继承原文件名输出到该目录。</p>
     */
     @SerializedName("OutputDir")
     @Expose
     private String OutputDir;
 
     /**
-    * 输出路径，可以为相对路径或者绝对路径。
-若需定义输出路径，路径需以`.{format}`结尾。变量名请参考 [文件名变量说明](https://cloud.tencent.com/document/product/862/37039)。
-相对路径示例：
-<li>文件名_{变量名}.{format}</li>
-<li>文件名.{format}</li>
-绝对路径示例：
-<li>/自定义路径/文件名_{变量名}.{format}</li>
-如果不填，则默认为相对路径：{inputName}.{format}。
+    * <p>输出路径，可以为相对路径或者绝对路径。<br>若需定义输出路径，路径需以<code>.{format}</code>结尾。变量名请参考 <a href="https://cloud.tencent.com/document/product/862/37039">文件名变量说明</a>。<br>相对路径示例：</p><li>文件名_{变量名}.{format}</li><li>文件名.{format}</li>绝对路径示例：<li>/自定义路径/文件名_{变量名}.{format}</li>如果不填，则默认为相对路径：{inputName}.{format}。
     */
     @SerializedName("OutputPath")
     @Expose
     private String OutputPath;
 
     /**
-    * 图片处理模板唯一标识。
-图片模板功能内测中，如需使用请提交工单申请。
+    * <p>图片处理模板唯一标识。<br>图片模板功能内测中，如需使用请提交工单申请。</p>
     */
     @SerializedName("Definition")
     @Expose
     private Long Definition;
 
     /**
-    * 资源ID，需要保证对应资源是开启状态。默认为账号主资源ID。
+    * <p>资源ID，需要保证对应资源是开启状态。默认为账号主资源ID。</p>
     */
     @SerializedName("ResourceId")
     @Expose
     private String ResourceId;
 
     /**
-    * 图片处理参数。
+    * <p>图片处理参数。</p>
     */
     @SerializedName("ImageTask")
     @Expose
     private ImageTaskInput ImageTask;
 
     /**
-    * 图片处理编排场景 ID。
-
-- 30000：文字水印擦除
-- 30010：图片扩展
-- 30100：换装场景
+    * <p>图片处理编排场景 ID。</p><ul><li>30000：文字水印擦除</li><li>30010：图片扩展</li><li>30100：换装场景</li><li>30030：印花提取</li><li>30040：图片修复</li></ul>
     */
     @SerializedName("ScheduleId")
     @Expose
     private Long ScheduleId;
 
     /**
-    * 图片处理附加参数。
+    * <p>图片处理附加参数。</p>
     */
     @SerializedName("AddOnParameter")
     @Expose
     private AddOnParameter AddOnParameter;
 
     /**
-    * 图片处理拓展参数。
+    * <p>任务的事件通知信息，不填代表不获取事件通知。</p><ul><li>当前仅支持 URL 形式回调。</li></ul>
+    */
+    @SerializedName("TaskNotifyConfig")
+    @Expose
+    private TaskNotifyConfig TaskNotifyConfig;
+
+    /**
+    * <p>图片处理拓展参数。</p>
     */
     @SerializedName("StdExtInfo")
     @Expose
     private String StdExtInfo;
 
     /**
-     * Get 图片处理的文件输入信息。 
-     * @return InputInfo 图片处理的文件输入信息。
+     * Get <p>图片处理的文件输入信息。</p> 
+     * @return InputInfo <p>图片处理的文件输入信息。</p>
      */
     public MediaInputInfo getInputInfo() {
         return this.InputInfo;
     }
 
     /**
-     * Set 图片处理的文件输入信息。
-     * @param InputInfo 图片处理的文件输入信息。
+     * Set <p>图片处理的文件输入信息。</p>
+     * @param InputInfo <p>图片处理的文件输入信息。</p>
      */
     public void setInputInfo(MediaInputInfo InputInfo) {
         this.InputInfo = InputInfo;
     }
 
     /**
-     * Get 图片处理输出文件的目标存储。不填则继承 InputInfo 中的存储位置。 
-     * @return OutputStorage 图片处理输出文件的目标存储。不填则继承 InputInfo 中的存储位置。
+     * Get <p>图片处理输出文件的目标存储。不填则继承 InputInfo 中的存储位置。</p> 
+     * @return OutputStorage <p>图片处理输出文件的目标存储。不填则继承 InputInfo 中的存储位置。</p>
      */
     public TaskOutputStorage getOutputStorage() {
         return this.OutputStorage;
     }
 
     /**
-     * Set 图片处理输出文件的目标存储。不填则继承 InputInfo 中的存储位置。
-     * @param OutputStorage 图片处理输出文件的目标存储。不填则继承 InputInfo 中的存储位置。
+     * Set <p>图片处理输出文件的目标存储。不填则继承 InputInfo 中的存储位置。</p>
+     * @param OutputStorage <p>图片处理输出文件的目标存储。不填则继承 InputInfo 中的存储位置。</p>
      */
     public void setOutputStorage(TaskOutputStorage OutputStorage) {
         this.OutputStorage = OutputStorage;
     }
 
     /**
-     * Get 图片处理生成的文件输出的路径。如果不填表示与 InputInfo 中文件所在的目录一致。如果是目录，如`/image/201907/`，表示继承原文件名输出到该目录。 
-     * @return OutputDir 图片处理生成的文件输出的路径。如果不填表示与 InputInfo 中文件所在的目录一致。如果是目录，如`/image/201907/`，表示继承原文件名输出到该目录。
+     * Get <p>图片处理生成的文件输出的路径。如果不填表示与 InputInfo 中文件所在的目录一致。如果是目录，如<code>/image/201907/</code>，表示继承原文件名输出到该目录。</p> 
+     * @return OutputDir <p>图片处理生成的文件输出的路径。如果不填表示与 InputInfo 中文件所在的目录一致。如果是目录，如<code>/image/201907/</code>，表示继承原文件名输出到该目录。</p>
      */
     public String getOutputDir() {
         return this.OutputDir;
     }
 
     /**
-     * Set 图片处理生成的文件输出的路径。如果不填表示与 InputInfo 中文件所在的目录一致。如果是目录，如`/image/201907/`，表示继承原文件名输出到该目录。
-     * @param OutputDir 图片处理生成的文件输出的路径。如果不填表示与 InputInfo 中文件所在的目录一致。如果是目录，如`/image/201907/`，表示继承原文件名输出到该目录。
+     * Set <p>图片处理生成的文件输出的路径。如果不填表示与 InputInfo 中文件所在的目录一致。如果是目录，如<code>/image/201907/</code>，表示继承原文件名输出到该目录。</p>
+     * @param OutputDir <p>图片处理生成的文件输出的路径。如果不填表示与 InputInfo 中文件所在的目录一致。如果是目录，如<code>/image/201907/</code>，表示继承原文件名输出到该目录。</p>
      */
     public void setOutputDir(String OutputDir) {
         this.OutputDir = OutputDir;
     }
 
     /**
-     * Get 输出路径，可以为相对路径或者绝对路径。
-若需定义输出路径，路径需以`.{format}`结尾。变量名请参考 [文件名变量说明](https://cloud.tencent.com/document/product/862/37039)。
-相对路径示例：
-<li>文件名_{变量名}.{format}</li>
-<li>文件名.{format}</li>
-绝对路径示例：
-<li>/自定义路径/文件名_{变量名}.{format}</li>
-如果不填，则默认为相对路径：{inputName}.{format}。 
-     * @return OutputPath 输出路径，可以为相对路径或者绝对路径。
-若需定义输出路径，路径需以`.{format}`结尾。变量名请参考 [文件名变量说明](https://cloud.tencent.com/document/product/862/37039)。
-相对路径示例：
-<li>文件名_{变量名}.{format}</li>
-<li>文件名.{format}</li>
-绝对路径示例：
-<li>/自定义路径/文件名_{变量名}.{format}</li>
-如果不填，则默认为相对路径：{inputName}.{format}。
+     * Get <p>输出路径，可以为相对路径或者绝对路径。<br>若需定义输出路径，路径需以<code>.{format}</code>结尾。变量名请参考 <a href="https://cloud.tencent.com/document/product/862/37039">文件名变量说明</a>。<br>相对路径示例：</p><li>文件名_{变量名}.{format}</li><li>文件名.{format}</li>绝对路径示例：<li>/自定义路径/文件名_{变量名}.{format}</li>如果不填，则默认为相对路径：{inputName}.{format}。 
+     * @return OutputPath <p>输出路径，可以为相对路径或者绝对路径。<br>若需定义输出路径，路径需以<code>.{format}</code>结尾。变量名请参考 <a href="https://cloud.tencent.com/document/product/862/37039">文件名变量说明</a>。<br>相对路径示例：</p><li>文件名_{变量名}.{format}</li><li>文件名.{format}</li>绝对路径示例：<li>/自定义路径/文件名_{变量名}.{format}</li>如果不填，则默认为相对路径：{inputName}.{format}。
      */
     public String getOutputPath() {
         return this.OutputPath;
     }
 
     /**
-     * Set 输出路径，可以为相对路径或者绝对路径。
-若需定义输出路径，路径需以`.{format}`结尾。变量名请参考 [文件名变量说明](https://cloud.tencent.com/document/product/862/37039)。
-相对路径示例：
-<li>文件名_{变量名}.{format}</li>
-<li>文件名.{format}</li>
-绝对路径示例：
-<li>/自定义路径/文件名_{变量名}.{format}</li>
-如果不填，则默认为相对路径：{inputName}.{format}。
-     * @param OutputPath 输出路径，可以为相对路径或者绝对路径。
-若需定义输出路径，路径需以`.{format}`结尾。变量名请参考 [文件名变量说明](https://cloud.tencent.com/document/product/862/37039)。
-相对路径示例：
-<li>文件名_{变量名}.{format}</li>
-<li>文件名.{format}</li>
-绝对路径示例：
-<li>/自定义路径/文件名_{变量名}.{format}</li>
-如果不填，则默认为相对路径：{inputName}.{format}。
+     * Set <p>输出路径，可以为相对路径或者绝对路径。<br>若需定义输出路径，路径需以<code>.{format}</code>结尾。变量名请参考 <a href="https://cloud.tencent.com/document/product/862/37039">文件名变量说明</a>。<br>相对路径示例：</p><li>文件名_{变量名}.{format}</li><li>文件名.{format}</li>绝对路径示例：<li>/自定义路径/文件名_{变量名}.{format}</li>如果不填，则默认为相对路径：{inputName}.{format}。
+     * @param OutputPath <p>输出路径，可以为相对路径或者绝对路径。<br>若需定义输出路径，路径需以<code>.{format}</code>结尾。变量名请参考 <a href="https://cloud.tencent.com/document/product/862/37039">文件名变量说明</a>。<br>相对路径示例：</p><li>文件名_{变量名}.{format}</li><li>文件名.{format}</li>绝对路径示例：<li>/自定义路径/文件名_{变量名}.{format}</li>如果不填，则默认为相对路径：{inputName}.{format}。
      */
     public void setOutputPath(String OutputPath) {
         this.OutputPath = OutputPath;
     }
 
     /**
-     * Get 图片处理模板唯一标识。
-图片模板功能内测中，如需使用请提交工单申请。 
-     * @return Definition 图片处理模板唯一标识。
-图片模板功能内测中，如需使用请提交工单申请。
+     * Get <p>图片处理模板唯一标识。<br>图片模板功能内测中，如需使用请提交工单申请。</p> 
+     * @return Definition <p>图片处理模板唯一标识。<br>图片模板功能内测中，如需使用请提交工单申请。</p>
      */
     public Long getDefinition() {
         return this.Definition;
     }
 
     /**
-     * Set 图片处理模板唯一标识。
-图片模板功能内测中，如需使用请提交工单申请。
-     * @param Definition 图片处理模板唯一标识。
-图片模板功能内测中，如需使用请提交工单申请。
+     * Set <p>图片处理模板唯一标识。<br>图片模板功能内测中，如需使用请提交工单申请。</p>
+     * @param Definition <p>图片处理模板唯一标识。<br>图片模板功能内测中，如需使用请提交工单申请。</p>
      */
     public void setDefinition(Long Definition) {
         this.Definition = Definition;
     }
 
     /**
-     * Get 资源ID，需要保证对应资源是开启状态。默认为账号主资源ID。 
-     * @return ResourceId 资源ID，需要保证对应资源是开启状态。默认为账号主资源ID。
+     * Get <p>资源ID，需要保证对应资源是开启状态。默认为账号主资源ID。</p> 
+     * @return ResourceId <p>资源ID，需要保证对应资源是开启状态。默认为账号主资源ID。</p>
      */
     public String getResourceId() {
         return this.ResourceId;
     }
 
     /**
-     * Set 资源ID，需要保证对应资源是开启状态。默认为账号主资源ID。
-     * @param ResourceId 资源ID，需要保证对应资源是开启状态。默认为账号主资源ID。
+     * Set <p>资源ID，需要保证对应资源是开启状态。默认为账号主资源ID。</p>
+     * @param ResourceId <p>资源ID，需要保证对应资源是开启状态。默认为账号主资源ID。</p>
      */
     public void setResourceId(String ResourceId) {
         this.ResourceId = ResourceId;
     }
 
     /**
-     * Get 图片处理参数。 
-     * @return ImageTask 图片处理参数。
+     * Get <p>图片处理参数。</p> 
+     * @return ImageTask <p>图片处理参数。</p>
      */
     public ImageTaskInput getImageTask() {
         return this.ImageTask;
     }
 
     /**
-     * Set 图片处理参数。
-     * @param ImageTask 图片处理参数。
+     * Set <p>图片处理参数。</p>
+     * @param ImageTask <p>图片处理参数。</p>
      */
     public void setImageTask(ImageTaskInput ImageTask) {
         this.ImageTask = ImageTask;
     }
 
     /**
-     * Get 图片处理编排场景 ID。
-
-- 30000：文字水印擦除
-- 30010：图片扩展
-- 30100：换装场景 
-     * @return ScheduleId 图片处理编排场景 ID。
-
-- 30000：文字水印擦除
-- 30010：图片扩展
-- 30100：换装场景
+     * Get <p>图片处理编排场景 ID。</p><ul><li>30000：文字水印擦除</li><li>30010：图片扩展</li><li>30100：换装场景</li><li>30030：印花提取</li><li>30040：图片修复</li></ul> 
+     * @return ScheduleId <p>图片处理编排场景 ID。</p><ul><li>30000：文字水印擦除</li><li>30010：图片扩展</li><li>30100：换装场景</li><li>30030：印花提取</li><li>30040：图片修复</li></ul>
      */
     public Long getScheduleId() {
         return this.ScheduleId;
     }
 
     /**
-     * Set 图片处理编排场景 ID。
-
-- 30000：文字水印擦除
-- 30010：图片扩展
-- 30100：换装场景
-     * @param ScheduleId 图片处理编排场景 ID。
-
-- 30000：文字水印擦除
-- 30010：图片扩展
-- 30100：换装场景
+     * Set <p>图片处理编排场景 ID。</p><ul><li>30000：文字水印擦除</li><li>30010：图片扩展</li><li>30100：换装场景</li><li>30030：印花提取</li><li>30040：图片修复</li></ul>
+     * @param ScheduleId <p>图片处理编排场景 ID。</p><ul><li>30000：文字水印擦除</li><li>30010：图片扩展</li><li>30100：换装场景</li><li>30030：印花提取</li><li>30040：图片修复</li></ul>
      */
     public void setScheduleId(Long ScheduleId) {
         this.ScheduleId = ScheduleId;
     }
 
     /**
-     * Get 图片处理附加参数。 
-     * @return AddOnParameter 图片处理附加参数。
+     * Get <p>图片处理附加参数。</p> 
+     * @return AddOnParameter <p>图片处理附加参数。</p>
      */
     public AddOnParameter getAddOnParameter() {
         return this.AddOnParameter;
     }
 
     /**
-     * Set 图片处理附加参数。
-     * @param AddOnParameter 图片处理附加参数。
+     * Set <p>图片处理附加参数。</p>
+     * @param AddOnParameter <p>图片处理附加参数。</p>
      */
     public void setAddOnParameter(AddOnParameter AddOnParameter) {
         this.AddOnParameter = AddOnParameter;
     }
 
     /**
-     * Get 图片处理拓展参数。 
-     * @return StdExtInfo 图片处理拓展参数。
+     * Get <p>任务的事件通知信息，不填代表不获取事件通知。</p><ul><li>当前仅支持 URL 形式回调。</li></ul> 
+     * @return TaskNotifyConfig <p>任务的事件通知信息，不填代表不获取事件通知。</p><ul><li>当前仅支持 URL 形式回调。</li></ul>
+     */
+    public TaskNotifyConfig getTaskNotifyConfig() {
+        return this.TaskNotifyConfig;
+    }
+
+    /**
+     * Set <p>任务的事件通知信息，不填代表不获取事件通知。</p><ul><li>当前仅支持 URL 形式回调。</li></ul>
+     * @param TaskNotifyConfig <p>任务的事件通知信息，不填代表不获取事件通知。</p><ul><li>当前仅支持 URL 形式回调。</li></ul>
+     */
+    public void setTaskNotifyConfig(TaskNotifyConfig TaskNotifyConfig) {
+        this.TaskNotifyConfig = TaskNotifyConfig;
+    }
+
+    /**
+     * Get <p>图片处理拓展参数。</p> 
+     * @return StdExtInfo <p>图片处理拓展参数。</p>
      */
     public String getStdExtInfo() {
         return this.StdExtInfo;
     }
 
     /**
-     * Set 图片处理拓展参数。
-     * @param StdExtInfo 图片处理拓展参数。
+     * Set <p>图片处理拓展参数。</p>
+     * @param StdExtInfo <p>图片处理拓展参数。</p>
      */
     public void setStdExtInfo(String StdExtInfo) {
         this.StdExtInfo = StdExtInfo;
@@ -348,6 +311,9 @@ public class ProcessImageRequest extends AbstractModel {
         if (source.AddOnParameter != null) {
             this.AddOnParameter = new AddOnParameter(source.AddOnParameter);
         }
+        if (source.TaskNotifyConfig != null) {
+            this.TaskNotifyConfig = new TaskNotifyConfig(source.TaskNotifyConfig);
+        }
         if (source.StdExtInfo != null) {
             this.StdExtInfo = new String(source.StdExtInfo);
         }
@@ -367,6 +333,7 @@ public class ProcessImageRequest extends AbstractModel {
         this.setParamObj(map, prefix + "ImageTask.", this.ImageTask);
         this.setParamSimple(map, prefix + "ScheduleId", this.ScheduleId);
         this.setParamObj(map, prefix + "AddOnParameter.", this.AddOnParameter);
+        this.setParamObj(map, prefix + "TaskNotifyConfig.", this.TaskNotifyConfig);
         this.setParamSimple(map, prefix + "StdExtInfo", this.StdExtInfo);
 
     }

@@ -24,191 +24,161 @@ import java.util.HashMap;
 public class ComposeMediaItem extends AbstractModel {
 
     /**
-    * 元素类型。取值有：
-<li>Video：视频元素。</li>
-<li>Audio：音频元素。</li>
-<li>Image：图片元素。</li>
-<li>Transition：转场元素。</li>
-<li>Subtitle：字幕元素。</li>
-<li>Empty：空白元素。</li>
+    * <p>元素类型。取值有：</p><li>Video：视频元素。</li><li>Audio：音频元素。</li><li>Image：图片元素。</li><li>Transition：转场元素。</li><li>Subtitle：字幕元素。</li><li>Empty：空白元素。</li>
     */
     @SerializedName("Type")
     @Expose
     private String Type;
 
     /**
-    * 视频元素，当 Type = Video 时有效。
+    * <p>视频元素，当 Type = Video 时有效。</p>
     */
     @SerializedName("Video")
     @Expose
     private ComposeVideoItem Video;
 
     /**
-    * 音频元素，当 Type = Audio 时有效。
+    * <p>音频元素，当 Type = Audio 时有效。</p>
     */
     @SerializedName("Audio")
     @Expose
     private ComposeAudioItem Audio;
 
     /**
-    * 图片元素，当 Type = Image 时有效。
+    * <p>图片元素，当 Type = Image 时有效。</p>
     */
     @SerializedName("Image")
     @Expose
     private ComposeImageItem Image;
 
     /**
-    * 转场元素，当 Type = Transition 时有效。
+    * <p>转场元素，当 Type = Transition 时有效。</p>
     */
     @SerializedName("Transition")
     @Expose
     private ComposeTransitionItem Transition;
 
     /**
-    * 字幕元素，当 Type = Subtitle 是有效。
+    * <p>字幕元素，当&nbsp;Type = Subtitle 时有效。</p>
     */
     @SerializedName("Subtitle")
     @Expose
     private ComposeSubtitleItem Subtitle;
 
     /**
-    * 空白元素，当 Type = Empty 时有效。用于时间轴的占位。
+    * <p>空白元素，当 Type = Empty 时有效。用于时间轴的占位。</p>
     */
     @SerializedName("Empty")
     @Expose
     private ComposeEmptyItem Empty;
 
     /**
-     * Get 元素类型。取值有：
-<li>Video：视频元素。</li>
-<li>Audio：音频元素。</li>
-<li>Image：图片元素。</li>
-<li>Transition：转场元素。</li>
-<li>Subtitle：字幕元素。</li>
-<li>Empty：空白元素。</li> 
-     * @return Type 元素类型。取值有：
-<li>Video：视频元素。</li>
-<li>Audio：音频元素。</li>
-<li>Image：图片元素。</li>
-<li>Transition：转场元素。</li>
-<li>Subtitle：字幕元素。</li>
-<li>Empty：空白元素。</li>
+     * Get <p>元素类型。取值有：</p><li>Video：视频元素。</li><li>Audio：音频元素。</li><li>Image：图片元素。</li><li>Transition：转场元素。</li><li>Subtitle：字幕元素。</li><li>Empty：空白元素。</li> 
+     * @return Type <p>元素类型。取值有：</p><li>Video：视频元素。</li><li>Audio：音频元素。</li><li>Image：图片元素。</li><li>Transition：转场元素。</li><li>Subtitle：字幕元素。</li><li>Empty：空白元素。</li>
      */
     public String getType() {
         return this.Type;
     }
 
     /**
-     * Set 元素类型。取值有：
-<li>Video：视频元素。</li>
-<li>Audio：音频元素。</li>
-<li>Image：图片元素。</li>
-<li>Transition：转场元素。</li>
-<li>Subtitle：字幕元素。</li>
-<li>Empty：空白元素。</li>
-     * @param Type 元素类型。取值有：
-<li>Video：视频元素。</li>
-<li>Audio：音频元素。</li>
-<li>Image：图片元素。</li>
-<li>Transition：转场元素。</li>
-<li>Subtitle：字幕元素。</li>
-<li>Empty：空白元素。</li>
+     * Set <p>元素类型。取值有：</p><li>Video：视频元素。</li><li>Audio：音频元素。</li><li>Image：图片元素。</li><li>Transition：转场元素。</li><li>Subtitle：字幕元素。</li><li>Empty：空白元素。</li>
+     * @param Type <p>元素类型。取值有：</p><li>Video：视频元素。</li><li>Audio：音频元素。</li><li>Image：图片元素。</li><li>Transition：转场元素。</li><li>Subtitle：字幕元素。</li><li>Empty：空白元素。</li>
      */
     public void setType(String Type) {
         this.Type = Type;
     }
 
     /**
-     * Get 视频元素，当 Type = Video 时有效。 
-     * @return Video 视频元素，当 Type = Video 时有效。
+     * Get <p>视频元素，当 Type = Video 时有效。</p> 
+     * @return Video <p>视频元素，当 Type = Video 时有效。</p>
      */
     public ComposeVideoItem getVideo() {
         return this.Video;
     }
 
     /**
-     * Set 视频元素，当 Type = Video 时有效。
-     * @param Video 视频元素，当 Type = Video 时有效。
+     * Set <p>视频元素，当 Type = Video 时有效。</p>
+     * @param Video <p>视频元素，当 Type = Video 时有效。</p>
      */
     public void setVideo(ComposeVideoItem Video) {
         this.Video = Video;
     }
 
     /**
-     * Get 音频元素，当 Type = Audio 时有效。 
-     * @return Audio 音频元素，当 Type = Audio 时有效。
+     * Get <p>音频元素，当 Type = Audio 时有效。</p> 
+     * @return Audio <p>音频元素，当 Type = Audio 时有效。</p>
      */
     public ComposeAudioItem getAudio() {
         return this.Audio;
     }
 
     /**
-     * Set 音频元素，当 Type = Audio 时有效。
-     * @param Audio 音频元素，当 Type = Audio 时有效。
+     * Set <p>音频元素，当 Type = Audio 时有效。</p>
+     * @param Audio <p>音频元素，当 Type = Audio 时有效。</p>
      */
     public void setAudio(ComposeAudioItem Audio) {
         this.Audio = Audio;
     }
 
     /**
-     * Get 图片元素，当 Type = Image 时有效。 
-     * @return Image 图片元素，当 Type = Image 时有效。
+     * Get <p>图片元素，当 Type = Image 时有效。</p> 
+     * @return Image <p>图片元素，当 Type = Image 时有效。</p>
      */
     public ComposeImageItem getImage() {
         return this.Image;
     }
 
     /**
-     * Set 图片元素，当 Type = Image 时有效。
-     * @param Image 图片元素，当 Type = Image 时有效。
+     * Set <p>图片元素，当 Type = Image 时有效。</p>
+     * @param Image <p>图片元素，当 Type = Image 时有效。</p>
      */
     public void setImage(ComposeImageItem Image) {
         this.Image = Image;
     }
 
     /**
-     * Get 转场元素，当 Type = Transition 时有效。 
-     * @return Transition 转场元素，当 Type = Transition 时有效。
+     * Get <p>转场元素，当 Type = Transition 时有效。</p> 
+     * @return Transition <p>转场元素，当 Type = Transition 时有效。</p>
      */
     public ComposeTransitionItem getTransition() {
         return this.Transition;
     }
 
     /**
-     * Set 转场元素，当 Type = Transition 时有效。
-     * @param Transition 转场元素，当 Type = Transition 时有效。
+     * Set <p>转场元素，当 Type = Transition 时有效。</p>
+     * @param Transition <p>转场元素，当 Type = Transition 时有效。</p>
      */
     public void setTransition(ComposeTransitionItem Transition) {
         this.Transition = Transition;
     }
 
     /**
-     * Get 字幕元素，当 Type = Subtitle 是有效。 
-     * @return Subtitle 字幕元素，当 Type = Subtitle 是有效。
+     * Get <p>字幕元素，当&nbsp;Type = Subtitle 时有效。</p> 
+     * @return Subtitle <p>字幕元素，当&nbsp;Type = Subtitle 时有效。</p>
      */
     public ComposeSubtitleItem getSubtitle() {
         return this.Subtitle;
     }
 
     /**
-     * Set 字幕元素，当 Type = Subtitle 是有效。
-     * @param Subtitle 字幕元素，当 Type = Subtitle 是有效。
+     * Set <p>字幕元素，当&nbsp;Type = Subtitle 时有效。</p>
+     * @param Subtitle <p>字幕元素，当&nbsp;Type = Subtitle 时有效。</p>
      */
     public void setSubtitle(ComposeSubtitleItem Subtitle) {
         this.Subtitle = Subtitle;
     }
 
     /**
-     * Get 空白元素，当 Type = Empty 时有效。用于时间轴的占位。 
-     * @return Empty 空白元素，当 Type = Empty 时有效。用于时间轴的占位。
+     * Get <p>空白元素，当 Type = Empty 时有效。用于时间轴的占位。</p> 
+     * @return Empty <p>空白元素，当 Type = Empty 时有效。用于时间轴的占位。</p>
      */
     public ComposeEmptyItem getEmpty() {
         return this.Empty;
     }
 
     /**
-     * Set 空白元素，当 Type = Empty 时有效。用于时间轴的占位。
-     * @param Empty 空白元素，当 Type = Empty 时有效。用于时间轴的占位。
+     * Set <p>空白元素，当 Type = Empty 时有效。用于时间轴的占位。</p>
+     * @param Empty <p>空白元素，当 Type = Empty 时有效。用于时间轴的占位。</p>
      */
     public void setEmpty(ComposeEmptyItem Empty) {
         this.Empty = Empty;

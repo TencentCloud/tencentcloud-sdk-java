@@ -24,7 +24,7 @@ import java.util.HashMap;
 public class ImageEraseConfig extends AbstractModel {
 
     /**
-    * 图标擦除配置。
+    * <p>图标擦除配置。</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("ImageEraseLogo")
@@ -32,9 +32,17 @@ public class ImageEraseConfig extends AbstractModel {
     private ImageEraseLogoConfig ImageEraseLogo;
 
     /**
-     * Get 图标擦除配置。
+    * <p>通用图像物体擦除</p>
+注意：此字段可能返回 null，表示取不到有效值。
+    */
+    @SerializedName("ImageEraseObject")
+    @Expose
+    private ImageEraseObjectConfig ImageEraseObject;
+
+    /**
+     * Get <p>图标擦除配置。</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return ImageEraseLogo 图标擦除配置。
+     * @return ImageEraseLogo <p>图标擦除配置。</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public ImageEraseLogoConfig getImageEraseLogo() {
@@ -42,13 +50,33 @@ public class ImageEraseConfig extends AbstractModel {
     }
 
     /**
-     * Set 图标擦除配置。
+     * Set <p>图标擦除配置。</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param ImageEraseLogo 图标擦除配置。
+     * @param ImageEraseLogo <p>图标擦除配置。</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setImageEraseLogo(ImageEraseLogoConfig ImageEraseLogo) {
         this.ImageEraseLogo = ImageEraseLogo;
+    }
+
+    /**
+     * Get <p>通用图像物体擦除</p>
+注意：此字段可能返回 null，表示取不到有效值。 
+     * @return ImageEraseObject <p>通用图像物体擦除</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public ImageEraseObjectConfig getImageEraseObject() {
+        return this.ImageEraseObject;
+    }
+
+    /**
+     * Set <p>通用图像物体擦除</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     * @param ImageEraseObject <p>通用图像物体擦除</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public void setImageEraseObject(ImageEraseObjectConfig ImageEraseObject) {
+        this.ImageEraseObject = ImageEraseObject;
     }
 
     public ImageEraseConfig() {
@@ -62,6 +90,9 @@ public class ImageEraseConfig extends AbstractModel {
         if (source.ImageEraseLogo != null) {
             this.ImageEraseLogo = new ImageEraseLogoConfig(source.ImageEraseLogo);
         }
+        if (source.ImageEraseObject != null) {
+            this.ImageEraseObject = new ImageEraseObjectConfig(source.ImageEraseObject);
+        }
     }
 
 
@@ -70,6 +101,7 @@ public class ImageEraseConfig extends AbstractModel {
      */
     public void toMap(HashMap<String, String> map, String prefix) {
         this.setParamObj(map, prefix + "ImageEraseLogo.", this.ImageEraseLogo);
+        this.setParamObj(map, prefix + "ImageEraseObject.", this.ImageEraseObject);
 
     }
 }

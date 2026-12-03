@@ -24,87 +24,84 @@ import java.util.HashMap;
 public class DescribeCaCertificateResponse extends AbstractModel {
 
     /**
-    * 创建时间，毫秒级时间戳 。
+    * <p>创建时间，毫秒级时间戳 。</p>
     */
     @SerializedName("CreatedTime")
     @Expose
     private Long CreatedTime;
 
     /**
-    * 上次更新时间，毫秒级时间戳 。
+    * <p>上次更新时间，毫秒级时间戳 。</p>
     */
     @SerializedName("UpdateTime")
     @Expose
     private Long UpdateTime;
 
     /**
-    * 失效日期，毫秒级时间戳 。
+    * <p>失效日期，毫秒级时间戳 。</p>
     */
     @SerializedName("NotAfterTime")
     @Expose
     private Long NotAfterTime;
 
     /**
-    * 上次激活时间，毫秒级时间戳 。
+    * <p>上次激活时间，毫秒级时间戳 。</p>
     */
     @SerializedName("LastActivationTime")
     @Expose
     private Long LastActivationTime;
 
     /**
-    * 上次吊销时间，毫秒级时间戳 。
+    * <p>上次吊销时间，毫秒级时间戳 。</p>
     */
     @SerializedName("LastInactivationTime")
     @Expose
     private Long LastInactivationTime;
 
     /**
-    * CA证书状态
- ACTIVE：激活
-INACTIVE：未激活
-
+    * <p>CA证书状态<br> ACTIVE：激活<br>INACTIVE：未激活</p>
     */
     @SerializedName("Status")
     @Expose
     private String Status;
 
     /**
-    * 证书序列号
+    * <p>CA证书ID号</p>
     */
     @SerializedName("CaSn")
     @Expose
     private String CaSn;
 
     /**
-    * 证书的CN（Common Name），证书中用于标识主体的名称，通常是域名或组织名称
+    * <p>证书的CN（Common Name），证书中用于标识主体的名称，通常是域名或组织名称</p>
     */
     @SerializedName("CaCn")
     @Expose
     private String CaCn;
 
     /**
-    * 证书内容
+    * <p>证书内容</p>
     */
     @SerializedName("CaCertificate")
     @Expose
     private String CaCertificate;
 
     /**
-    * 证书格式，当仅支持PEM格式
+    * <p>证书格式，当仅支持PEM格式</p>
     */
     @SerializedName("Format")
     @Expose
     private String Format;
 
     /**
-    * Ca证书颁发者CN
+    * <p>Ca证书颁发者CN</p>
     */
     @SerializedName("CaIssuerCn")
     @Expose
     private String CaIssuerCn;
 
     /**
-    * 生效开始时间，毫秒级时间戳 。
+    * <p>生效开始时间，毫秒级时间戳 。</p>
     */
     @SerializedName("NotBeforeTime")
     @Expose
@@ -118,204 +115,192 @@ INACTIVE：未激活
     private String RequestId;
 
     /**
-     * Get 创建时间，毫秒级时间戳 。 
-     * @return CreatedTime 创建时间，毫秒级时间戳 。
+     * Get <p>创建时间，毫秒级时间戳 。</p> 
+     * @return CreatedTime <p>创建时间，毫秒级时间戳 。</p>
      */
     public Long getCreatedTime() {
         return this.CreatedTime;
     }
 
     /**
-     * Set 创建时间，毫秒级时间戳 。
-     * @param CreatedTime 创建时间，毫秒级时间戳 。
+     * Set <p>创建时间，毫秒级时间戳 。</p>
+     * @param CreatedTime <p>创建时间，毫秒级时间戳 。</p>
      */
     public void setCreatedTime(Long CreatedTime) {
         this.CreatedTime = CreatedTime;
     }
 
     /**
-     * Get 上次更新时间，毫秒级时间戳 。 
-     * @return UpdateTime 上次更新时间，毫秒级时间戳 。
+     * Get <p>上次更新时间，毫秒级时间戳 。</p> 
+     * @return UpdateTime <p>上次更新时间，毫秒级时间戳 。</p>
      */
     public Long getUpdateTime() {
         return this.UpdateTime;
     }
 
     /**
-     * Set 上次更新时间，毫秒级时间戳 。
-     * @param UpdateTime 上次更新时间，毫秒级时间戳 。
+     * Set <p>上次更新时间，毫秒级时间戳 。</p>
+     * @param UpdateTime <p>上次更新时间，毫秒级时间戳 。</p>
      */
     public void setUpdateTime(Long UpdateTime) {
         this.UpdateTime = UpdateTime;
     }
 
     /**
-     * Get 失效日期，毫秒级时间戳 。 
-     * @return NotAfterTime 失效日期，毫秒级时间戳 。
+     * Get <p>失效日期，毫秒级时间戳 。</p> 
+     * @return NotAfterTime <p>失效日期，毫秒级时间戳 。</p>
      */
     public Long getNotAfterTime() {
         return this.NotAfterTime;
     }
 
     /**
-     * Set 失效日期，毫秒级时间戳 。
-     * @param NotAfterTime 失效日期，毫秒级时间戳 。
+     * Set <p>失效日期，毫秒级时间戳 。</p>
+     * @param NotAfterTime <p>失效日期，毫秒级时间戳 。</p>
      */
     public void setNotAfterTime(Long NotAfterTime) {
         this.NotAfterTime = NotAfterTime;
     }
 
     /**
-     * Get 上次激活时间，毫秒级时间戳 。 
-     * @return LastActivationTime 上次激活时间，毫秒级时间戳 。
+     * Get <p>上次激活时间，毫秒级时间戳 。</p> 
+     * @return LastActivationTime <p>上次激活时间，毫秒级时间戳 。</p>
      */
     public Long getLastActivationTime() {
         return this.LastActivationTime;
     }
 
     /**
-     * Set 上次激活时间，毫秒级时间戳 。
-     * @param LastActivationTime 上次激活时间，毫秒级时间戳 。
+     * Set <p>上次激活时间，毫秒级时间戳 。</p>
+     * @param LastActivationTime <p>上次激活时间，毫秒级时间戳 。</p>
      */
     public void setLastActivationTime(Long LastActivationTime) {
         this.LastActivationTime = LastActivationTime;
     }
 
     /**
-     * Get 上次吊销时间，毫秒级时间戳 。 
-     * @return LastInactivationTime 上次吊销时间，毫秒级时间戳 。
+     * Get <p>上次吊销时间，毫秒级时间戳 。</p> 
+     * @return LastInactivationTime <p>上次吊销时间，毫秒级时间戳 。</p>
      */
     public Long getLastInactivationTime() {
         return this.LastInactivationTime;
     }
 
     /**
-     * Set 上次吊销时间，毫秒级时间戳 。
-     * @param LastInactivationTime 上次吊销时间，毫秒级时间戳 。
+     * Set <p>上次吊销时间，毫秒级时间戳 。</p>
+     * @param LastInactivationTime <p>上次吊销时间，毫秒级时间戳 。</p>
      */
     public void setLastInactivationTime(Long LastInactivationTime) {
         this.LastInactivationTime = LastInactivationTime;
     }
 
     /**
-     * Get CA证书状态
- ACTIVE：激活
-INACTIVE：未激活
- 
-     * @return Status CA证书状态
- ACTIVE：激活
-INACTIVE：未激活
-
+     * Get <p>CA证书状态<br> ACTIVE：激活<br>INACTIVE：未激活</p> 
+     * @return Status <p>CA证书状态<br> ACTIVE：激活<br>INACTIVE：未激活</p>
      */
     public String getStatus() {
         return this.Status;
     }
 
     /**
-     * Set CA证书状态
- ACTIVE：激活
-INACTIVE：未激活
-
-     * @param Status CA证书状态
- ACTIVE：激活
-INACTIVE：未激活
-
+     * Set <p>CA证书状态<br> ACTIVE：激活<br>INACTIVE：未激活</p>
+     * @param Status <p>CA证书状态<br> ACTIVE：激活<br>INACTIVE：未激活</p>
      */
     public void setStatus(String Status) {
         this.Status = Status;
     }
 
     /**
-     * Get 证书序列号 
-     * @return CaSn 证书序列号
+     * Get <p>CA证书ID号</p> 
+     * @return CaSn <p>CA证书ID号</p>
      */
     public String getCaSn() {
         return this.CaSn;
     }
 
     /**
-     * Set 证书序列号
-     * @param CaSn 证书序列号
+     * Set <p>CA证书ID号</p>
+     * @param CaSn <p>CA证书ID号</p>
      */
     public void setCaSn(String CaSn) {
         this.CaSn = CaSn;
     }
 
     /**
-     * Get 证书的CN（Common Name），证书中用于标识主体的名称，通常是域名或组织名称 
-     * @return CaCn 证书的CN（Common Name），证书中用于标识主体的名称，通常是域名或组织名称
+     * Get <p>证书的CN（Common Name），证书中用于标识主体的名称，通常是域名或组织名称</p> 
+     * @return CaCn <p>证书的CN（Common Name），证书中用于标识主体的名称，通常是域名或组织名称</p>
      */
     public String getCaCn() {
         return this.CaCn;
     }
 
     /**
-     * Set 证书的CN（Common Name），证书中用于标识主体的名称，通常是域名或组织名称
-     * @param CaCn 证书的CN（Common Name），证书中用于标识主体的名称，通常是域名或组织名称
+     * Set <p>证书的CN（Common Name），证书中用于标识主体的名称，通常是域名或组织名称</p>
+     * @param CaCn <p>证书的CN（Common Name），证书中用于标识主体的名称，通常是域名或组织名称</p>
      */
     public void setCaCn(String CaCn) {
         this.CaCn = CaCn;
     }
 
     /**
-     * Get 证书内容 
-     * @return CaCertificate 证书内容
+     * Get <p>证书内容</p> 
+     * @return CaCertificate <p>证书内容</p>
      */
     public String getCaCertificate() {
         return this.CaCertificate;
     }
 
     /**
-     * Set 证书内容
-     * @param CaCertificate 证书内容
+     * Set <p>证书内容</p>
+     * @param CaCertificate <p>证书内容</p>
      */
     public void setCaCertificate(String CaCertificate) {
         this.CaCertificate = CaCertificate;
     }
 
     /**
-     * Get 证书格式，当仅支持PEM格式 
-     * @return Format 证书格式，当仅支持PEM格式
+     * Get <p>证书格式，当仅支持PEM格式</p> 
+     * @return Format <p>证书格式，当仅支持PEM格式</p>
      */
     public String getFormat() {
         return this.Format;
     }
 
     /**
-     * Set 证书格式，当仅支持PEM格式
-     * @param Format 证书格式，当仅支持PEM格式
+     * Set <p>证书格式，当仅支持PEM格式</p>
+     * @param Format <p>证书格式，当仅支持PEM格式</p>
      */
     public void setFormat(String Format) {
         this.Format = Format;
     }
 
     /**
-     * Get Ca证书颁发者CN 
-     * @return CaIssuerCn Ca证书颁发者CN
+     * Get <p>Ca证书颁发者CN</p> 
+     * @return CaIssuerCn <p>Ca证书颁发者CN</p>
      */
     public String getCaIssuerCn() {
         return this.CaIssuerCn;
     }
 
     /**
-     * Set Ca证书颁发者CN
-     * @param CaIssuerCn Ca证书颁发者CN
+     * Set <p>Ca证书颁发者CN</p>
+     * @param CaIssuerCn <p>Ca证书颁发者CN</p>
      */
     public void setCaIssuerCn(String CaIssuerCn) {
         this.CaIssuerCn = CaIssuerCn;
     }
 
     /**
-     * Get 生效开始时间，毫秒级时间戳 。 
-     * @return NotBeforeTime 生效开始时间，毫秒级时间戳 。
+     * Get <p>生效开始时间，毫秒级时间戳 。</p> 
+     * @return NotBeforeTime <p>生效开始时间，毫秒级时间戳 。</p>
      */
     public Long getNotBeforeTime() {
         return this.NotBeforeTime;
     }
 
     /**
-     * Set 生效开始时间，毫秒级时间戳 。
-     * @param NotBeforeTime 生效开始时间，毫秒级时间戳 。
+     * Set <p>生效开始时间，毫秒级时间戳 。</p>
+     * @param NotBeforeTime <p>生效开始时间，毫秒级时间戳 。</p>
      */
     public void setNotBeforeTime(Long NotBeforeTime) {
         this.NotBeforeTime = NotBeforeTime;

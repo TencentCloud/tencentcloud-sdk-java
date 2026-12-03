@@ -95,7 +95,7 @@ public class KeewidbClient extends AbstractClient{
     }
 
     /**
-     *本接口（CreateInstanceAccount）用于自定义访问实例的账号。
+     *本接口（CreateInstanceAccount）用于自定义访问实例的账号（仅存储版支持）。
      * @param req CreateInstanceAccountRequest
      * @return CreateInstanceAccountResponse
      * @throws TencentCloudSDKException
@@ -117,7 +117,7 @@ public class KeewidbClient extends AbstractClient{
     }
 
     /**
-     *本接口（DeleteInstanceAccount）用于删除实例自定义账号。
+     *本接口（DeleteInstanceAccount）用于删除实例自定义账号（仅存储版支持）。
      * @param req DeleteInstanceAccountRequest
      * @return DeleteInstanceAccountResponse
      * @throws TencentCloudSDKException
@@ -161,7 +161,7 @@ public class KeewidbClient extends AbstractClient{
     }
 
     /**
-     *本接口（DescribeInstanceAccount）用于查看实例账号信息。
+     *本接口（DescribeInstanceAccount）用于查看实例账号信息（仅存储版支持）。
      * @param req DescribeInstanceAccountRequest
      * @return DescribeInstanceAccountResponse
      * @throws TencentCloudSDKException
@@ -359,6 +359,17 @@ public class KeewidbClient extends AbstractClient{
     }
 
     /**
+     *本接口（DisableReplicaReadonly）用于禁用副本只读功能（仅存储版支持）。
+     * @param req DisableReplicaReadonlyRequest
+     * @return DisableReplicaReadonlyResponse
+     * @throws TencentCloudSDKException
+     */
+    public DisableReplicaReadonlyResponse DisableReplicaReadonly(DisableReplicaReadonlyRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DisableReplicaReadonly", DisableReplicaReadonlyResponse.class);
+    }
+
+    /**
      *本接口(DisassociateSecurityGroups)用于安全组批量解绑实例。
      * @param req DisassociateSecurityGroupsRequest
      * @return DisassociateSecurityGroupsResponse
@@ -367,6 +378,17 @@ public class KeewidbClient extends AbstractClient{
     public DisassociateSecurityGroupsResponse DisassociateSecurityGroups(DisassociateSecurityGroupsRequest req) throws TencentCloudSDKException{
         req.setSkipSign(false);
         return this.internalRequest(req, "DisassociateSecurityGroups", DisassociateSecurityGroupsResponse.class);
+    }
+
+    /**
+     *本接口（EnableReplicaReadonly）用于启用副本只读功能（仅存储版支持）。
+     * @param req EnableReplicaReadonlyRequest
+     * @return EnableReplicaReadonlyResponse
+     * @throws TencentCloudSDKException
+     */
+    public EnableReplicaReadonlyResponse EnableReplicaReadonly(EnableReplicaReadonlyRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "EnableReplicaReadonly", EnableReplicaReadonlyResponse.class);
     }
 
     /**
@@ -414,7 +436,7 @@ public class KeewidbClient extends AbstractClient{
     }
 
     /**
-     *本接口（ModifyInstanceAccount）用于修改实例账号。
+     *本接口（ModifyInstanceAccount）用于修改实例账号（仅存储版支持）。
      * @param req ModifyInstanceAccountRequest
      * @return ModifyInstanceAccountResponse
      * @throws TencentCloudSDKException

@@ -31,6 +31,13 @@ public class HostAutoScaleConfig extends AbstractModel {
     private String Switch;
 
     /**
+    * <p>主机自动扩容模式</p><p>枚举值：</p><ul><li>AUTO_REPURCHASE： 预付费自动加购</li><li>POSTPAY_ELASTIC： 后付费弹性</li></ul>
+    */
+    @SerializedName("Mode")
+    @Expose
+    private String Mode;
+
+    /**
     * <p>扩容版本<br>枚举值：<br>PRO：专业版<br>ULTIMATE：旗舰版<br>补充说明：不传则不修改</p>
     */
     @SerializedName("ProtectType")
@@ -65,6 +72,22 @@ public class HostAutoScaleConfig extends AbstractModel {
      */
     public void setSwitch(String Switch) {
         this.Switch = Switch;
+    }
+
+    /**
+     * Get <p>主机自动扩容模式</p><p>枚举值：</p><ul><li>AUTO_REPURCHASE： 预付费自动加购</li><li>POSTPAY_ELASTIC： 后付费弹性</li></ul> 
+     * @return Mode <p>主机自动扩容模式</p><p>枚举值：</p><ul><li>AUTO_REPURCHASE： 预付费自动加购</li><li>POSTPAY_ELASTIC： 后付费弹性</li></ul>
+     */
+    public String getMode() {
+        return this.Mode;
+    }
+
+    /**
+     * Set <p>主机自动扩容模式</p><p>枚举值：</p><ul><li>AUTO_REPURCHASE： 预付费自动加购</li><li>POSTPAY_ELASTIC： 后付费弹性</li></ul>
+     * @param Mode <p>主机自动扩容模式</p><p>枚举值：</p><ul><li>AUTO_REPURCHASE： 预付费自动加购</li><li>POSTPAY_ELASTIC： 后付费弹性</li></ul>
+     */
+    public void setMode(String Mode) {
+        this.Mode = Mode;
     }
 
     /**
@@ -126,6 +149,9 @@ public class HostAutoScaleConfig extends AbstractModel {
         if (source.Switch != null) {
             this.Switch = new String(source.Switch);
         }
+        if (source.Mode != null) {
+            this.Mode = new String(source.Mode);
+        }
         if (source.ProtectType != null) {
             this.ProtectType = new String(source.ProtectType);
         }
@@ -146,6 +172,7 @@ public class HostAutoScaleConfig extends AbstractModel {
      */
     public void toMap(HashMap<String, String> map, String prefix) {
         this.setParamSimple(map, prefix + "Switch", this.Switch);
+        this.setParamSimple(map, prefix + "Mode", this.Mode);
         this.setParamSimple(map, prefix + "ProtectType", this.ProtectType);
         this.setParamSimple(map, prefix + "AssetRange", this.AssetRange);
         this.setParamArraySimple(map, prefix + "TagIds.", this.TagIds);

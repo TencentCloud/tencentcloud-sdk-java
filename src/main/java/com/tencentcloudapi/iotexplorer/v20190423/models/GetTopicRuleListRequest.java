@@ -24,49 +24,72 @@ import java.util.HashMap;
 public class GetTopicRuleListRequest extends AbstractModel {
 
     /**
-    * 请求的页数
+    * <p>请求的页数</p>
     */
     @SerializedName("PageNum")
     @Expose
     private Long PageNum;
 
     /**
-    * 分页的大小
+    * <p>分页的大小</p>
     */
     @SerializedName("PageSize")
     @Expose
     private Long PageSize;
 
     /**
-     * Get 请求的页数 
-     * @return PageNum 请求的页数
+    * <p>实例id</p>
+    */
+    @SerializedName("InstanceId")
+    @Expose
+    private String InstanceId;
+
+    /**
+     * Get <p>请求的页数</p> 
+     * @return PageNum <p>请求的页数</p>
      */
     public Long getPageNum() {
         return this.PageNum;
     }
 
     /**
-     * Set 请求的页数
-     * @param PageNum 请求的页数
+     * Set <p>请求的页数</p>
+     * @param PageNum <p>请求的页数</p>
      */
     public void setPageNum(Long PageNum) {
         this.PageNum = PageNum;
     }
 
     /**
-     * Get 分页的大小 
-     * @return PageSize 分页的大小
+     * Get <p>分页的大小</p> 
+     * @return PageSize <p>分页的大小</p>
      */
     public Long getPageSize() {
         return this.PageSize;
     }
 
     /**
-     * Set 分页的大小
-     * @param PageSize 分页的大小
+     * Set <p>分页的大小</p>
+     * @param PageSize <p>分页的大小</p>
      */
     public void setPageSize(Long PageSize) {
         this.PageSize = PageSize;
+    }
+
+    /**
+     * Get <p>实例id</p> 
+     * @return InstanceId <p>实例id</p>
+     */
+    public String getInstanceId() {
+        return this.InstanceId;
+    }
+
+    /**
+     * Set <p>实例id</p>
+     * @param InstanceId <p>实例id</p>
+     */
+    public void setInstanceId(String InstanceId) {
+        this.InstanceId = InstanceId;
     }
 
     public GetTopicRuleListRequest() {
@@ -83,6 +106,9 @@ public class GetTopicRuleListRequest extends AbstractModel {
         if (source.PageSize != null) {
             this.PageSize = new Long(source.PageSize);
         }
+        if (source.InstanceId != null) {
+            this.InstanceId = new String(source.InstanceId);
+        }
     }
 
 
@@ -92,6 +118,7 @@ public class GetTopicRuleListRequest extends AbstractModel {
     public void toMap(HashMap<String, String> map, String prefix) {
         this.setParamSimple(map, prefix + "PageNum", this.PageNum);
         this.setParamSimple(map, prefix + "PageSize", this.PageSize);
+        this.setParamSimple(map, prefix + "InstanceId", this.InstanceId);
 
     }
 }

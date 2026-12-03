@@ -38,14 +38,14 @@ public class DescribeDeviceCertificateBackupHistoryRequest extends AbstractModel
     private String Destination;
 
     /**
-    * <p>CA证书的SN</p>
+    * <p>CA证书的ID号</p>
     */
     @SerializedName("CaSn")
     @Expose
     private String CaSn;
 
     /**
-    * <p>设备证书的SN</p>
+    * <p>设备证书的ID号</p>
     */
     @SerializedName("DeviceCertificateSn")
     @Expose
@@ -105,32 +105,32 @@ public class DescribeDeviceCertificateBackupHistoryRequest extends AbstractModel
     }
 
     /**
-     * Get <p>CA证书的SN</p> 
-     * @return CaSn <p>CA证书的SN</p>
+     * Get <p>CA证书的ID号</p> 
+     * @return CaSn <p>CA证书的ID号</p>
      */
     public String getCaSn() {
         return this.CaSn;
     }
 
     /**
-     * Set <p>CA证书的SN</p>
-     * @param CaSn <p>CA证书的SN</p>
+     * Set <p>CA证书的ID号</p>
+     * @param CaSn <p>CA证书的ID号</p>
      */
     public void setCaSn(String CaSn) {
         this.CaSn = CaSn;
     }
 
     /**
-     * Get <p>设备证书的SN</p> 
-     * @return DeviceCertificateSn <p>设备证书的SN</p>
+     * Get <p>设备证书的ID号</p> 
+     * @return DeviceCertificateSn <p>设备证书的ID号</p>
      */
     public String getDeviceCertificateSn() {
         return this.DeviceCertificateSn;
     }
 
     /**
-     * Set <p>设备证书的SN</p>
-     * @param DeviceCertificateSn <p>设备证书的SN</p>
+     * Set <p>设备证书的ID号</p>
+     * @param DeviceCertificateSn <p>设备证书的ID号</p>
      */
     public void setDeviceCertificateSn(String DeviceCertificateSn) {
         this.DeviceCertificateSn = DeviceCertificateSn;

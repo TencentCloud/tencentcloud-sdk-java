@@ -24,21 +24,14 @@ import java.util.HashMap;
 public class AdvancedSuperResolutionConfig extends AbstractModel {
 
     /**
-    * 能力配置开关，可选值：
-<li>ON：开启；</li>
-<li>OFF：关闭。</li>
-默认值：ON。
+    * <p>能力配置开关，可选值：</p><li>ON：开启；</li><li>OFF：关闭。</li>默认值：ON。
     */
     @SerializedName("Switch")
     @Expose
     private String Switch;
 
     /**
-    * 类型，可选值：
-<li>standard：通用超分</li>
-<li>super：高级超分super版。</li>
-<li>ultra：高级超分ultra版。</li>
-默认值：standard。
+    * <p>高级超分类型。</p><p>枚举值：</p><ul><li>standard： 通用超分</li><li>super： 高级超分super版</li><li>ultra： 高级超分ultra版</li><li>fidelity： 高级超分fidelity版</li><li>fidelity_v2： 高级超分fidelity_v2版</li></ul>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("Type")
@@ -46,10 +39,7 @@ public class AdvancedSuperResolutionConfig extends AbstractModel {
     private String Type;
 
     /**
-    * 输出图片模式，默认percent。
-<li> aspect: 超分至指定宽高的较大矩形。</li>
-<li> fixed: 超分至固定宽高，强制缩放。</li>
-<li> percent: 超分倍率，可以为小数。</li>
+    * <p>输出图片模式，默认percent。</p><li> aspect: 超分至指定宽高的较大矩形。</li><li> fixed: 超分至固定宽高，强制缩放。</li><li> percent: 超分倍率，可以为小数。</li>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("Mode")
@@ -57,8 +47,7 @@ public class AdvancedSuperResolutionConfig extends AbstractModel {
     private String Mode;
 
     /**
-    * 超分倍率，可以为小数。
-注意：当Mode等于percent时使用。
+    * <p>超分倍率，可以为小数。<br>注意：当Mode等于percent时使用。</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("Percent")
@@ -66,8 +55,7 @@ public class AdvancedSuperResolutionConfig extends AbstractModel {
     private Float Percent;
 
     /**
-    * 目标图片宽度，不能超过4096。
-注意：当Mode等于aspect或fixed时，优先使用此配置。
+    * <p>目标图片宽度，不能超过4096。<br>注意：当Mode等于aspect或fixed时，优先使用此配置。</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("Width")
@@ -75,8 +63,7 @@ public class AdvancedSuperResolutionConfig extends AbstractModel {
     private Long Width;
 
     /**
-    * 目标图片高度，不能超过4096。
-注意：当Mode等于aspect或fixed时，优先使用此配置。
+    * <p>目标图片高度，不能超过4096。<br>注意：当Mode等于aspect或fixed时，优先使用此配置。</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("Height")
@@ -84,8 +71,7 @@ public class AdvancedSuperResolutionConfig extends AbstractModel {
     private Long Height;
 
     /**
-    * 目标图片长边长度，不能超过4096。
-注意：当Mode等于aspect或fixed，且未配置Width和Height字段时使用此配置。
+    * <p>目标图片长边长度，不能超过4096。<br>注意：当Mode等于aspect或fixed，且未配置Width和Height字段时使用此配置。</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("LongSide")
@@ -93,8 +79,7 @@ public class AdvancedSuperResolutionConfig extends AbstractModel {
     private Long LongSide;
 
     /**
-    * 目标图片短边长度，不能超过4096。
-注意：当Mode等于aspect或fixed，且未配置Width和Height字段时使用此配置。
+    * <p>目标图片短边长度，不能超过4096。<br>注意：当Mode等于aspect或fixed，且未配置Width和Height字段时使用此配置。</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("ShortSide")
@@ -102,45 +87,25 @@ public class AdvancedSuperResolutionConfig extends AbstractModel {
     private Long ShortSide;
 
     /**
-     * Get 能力配置开关，可选值：
-<li>ON：开启；</li>
-<li>OFF：关闭。</li>
-默认值：ON。 
-     * @return Switch 能力配置开关，可选值：
-<li>ON：开启；</li>
-<li>OFF：关闭。</li>
-默认值：ON。
+     * Get <p>能力配置开关，可选值：</p><li>ON：开启；</li><li>OFF：关闭。</li>默认值：ON。 
+     * @return Switch <p>能力配置开关，可选值：</p><li>ON：开启；</li><li>OFF：关闭。</li>默认值：ON。
      */
     public String getSwitch() {
         return this.Switch;
     }
 
     /**
-     * Set 能力配置开关，可选值：
-<li>ON：开启；</li>
-<li>OFF：关闭。</li>
-默认值：ON。
-     * @param Switch 能力配置开关，可选值：
-<li>ON：开启；</li>
-<li>OFF：关闭。</li>
-默认值：ON。
+     * Set <p>能力配置开关，可选值：</p><li>ON：开启；</li><li>OFF：关闭。</li>默认值：ON。
+     * @param Switch <p>能力配置开关，可选值：</p><li>ON：开启；</li><li>OFF：关闭。</li>默认值：ON。
      */
     public void setSwitch(String Switch) {
         this.Switch = Switch;
     }
 
     /**
-     * Get 类型，可选值：
-<li>standard：通用超分</li>
-<li>super：高级超分super版。</li>
-<li>ultra：高级超分ultra版。</li>
-默认值：standard。
+     * Get <p>高级超分类型。</p><p>枚举值：</p><ul><li>standard： 通用超分</li><li>super： 高级超分super版</li><li>ultra： 高级超分ultra版</li><li>fidelity： 高级超分fidelity版</li><li>fidelity_v2： 高级超分fidelity_v2版</li></ul>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return Type 类型，可选值：
-<li>standard：通用超分</li>
-<li>super：高级超分super版。</li>
-<li>ultra：高级超分ultra版。</li>
-默认值：standard。
+     * @return Type <p>高级超分类型。</p><p>枚举值：</p><ul><li>standard： 通用超分</li><li>super： 高级超分super版</li><li>ultra： 高级超分ultra版</li><li>fidelity： 高级超分fidelity版</li><li>fidelity_v2： 高级超分fidelity_v2版</li></ul>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public String getType() {
@@ -148,17 +113,9 @@ public class AdvancedSuperResolutionConfig extends AbstractModel {
     }
 
     /**
-     * Set 类型，可选值：
-<li>standard：通用超分</li>
-<li>super：高级超分super版。</li>
-<li>ultra：高级超分ultra版。</li>
-默认值：standard。
+     * Set <p>高级超分类型。</p><p>枚举值：</p><ul><li>standard： 通用超分</li><li>super： 高级超分super版</li><li>ultra： 高级超分ultra版</li><li>fidelity： 高级超分fidelity版</li><li>fidelity_v2： 高级超分fidelity_v2版</li></ul>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param Type 类型，可选值：
-<li>standard：通用超分</li>
-<li>super：高级超分super版。</li>
-<li>ultra：高级超分ultra版。</li>
-默认值：standard。
+     * @param Type <p>高级超分类型。</p><p>枚举值：</p><ul><li>standard： 通用超分</li><li>super： 高级超分super版</li><li>ultra： 高级超分ultra版</li><li>fidelity： 高级超分fidelity版</li><li>fidelity_v2： 高级超分fidelity_v2版</li></ul>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setType(String Type) {
@@ -166,15 +123,9 @@ public class AdvancedSuperResolutionConfig extends AbstractModel {
     }
 
     /**
-     * Get 输出图片模式，默认percent。
-<li> aspect: 超分至指定宽高的较大矩形。</li>
-<li> fixed: 超分至固定宽高，强制缩放。</li>
-<li> percent: 超分倍率，可以为小数。</li>
+     * Get <p>输出图片模式，默认percent。</p><li> aspect: 超分至指定宽高的较大矩形。</li><li> fixed: 超分至固定宽高，强制缩放。</li><li> percent: 超分倍率，可以为小数。</li>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return Mode 输出图片模式，默认percent。
-<li> aspect: 超分至指定宽高的较大矩形。</li>
-<li> fixed: 超分至固定宽高，强制缩放。</li>
-<li> percent: 超分倍率，可以为小数。</li>
+     * @return Mode <p>输出图片模式，默认percent。</p><li> aspect: 超分至指定宽高的较大矩形。</li><li> fixed: 超分至固定宽高，强制缩放。</li><li> percent: 超分倍率，可以为小数。</li>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public String getMode() {
@@ -182,15 +133,9 @@ public class AdvancedSuperResolutionConfig extends AbstractModel {
     }
 
     /**
-     * Set 输出图片模式，默认percent。
-<li> aspect: 超分至指定宽高的较大矩形。</li>
-<li> fixed: 超分至固定宽高，强制缩放。</li>
-<li> percent: 超分倍率，可以为小数。</li>
+     * Set <p>输出图片模式，默认percent。</p><li> aspect: 超分至指定宽高的较大矩形。</li><li> fixed: 超分至固定宽高，强制缩放。</li><li> percent: 超分倍率，可以为小数。</li>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param Mode 输出图片模式，默认percent。
-<li> aspect: 超分至指定宽高的较大矩形。</li>
-<li> fixed: 超分至固定宽高，强制缩放。</li>
-<li> percent: 超分倍率，可以为小数。</li>
+     * @param Mode <p>输出图片模式，默认percent。</p><li> aspect: 超分至指定宽高的较大矩形。</li><li> fixed: 超分至固定宽高，强制缩放。</li><li> percent: 超分倍率，可以为小数。</li>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setMode(String Mode) {
@@ -198,11 +143,9 @@ public class AdvancedSuperResolutionConfig extends AbstractModel {
     }
 
     /**
-     * Get 超分倍率，可以为小数。
-注意：当Mode等于percent时使用。
+     * Get <p>超分倍率，可以为小数。<br>注意：当Mode等于percent时使用。</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return Percent 超分倍率，可以为小数。
-注意：当Mode等于percent时使用。
+     * @return Percent <p>超分倍率，可以为小数。<br>注意：当Mode等于percent时使用。</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public Float getPercent() {
@@ -210,11 +153,9 @@ public class AdvancedSuperResolutionConfig extends AbstractModel {
     }
 
     /**
-     * Set 超分倍率，可以为小数。
-注意：当Mode等于percent时使用。
+     * Set <p>超分倍率，可以为小数。<br>注意：当Mode等于percent时使用。</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param Percent 超分倍率，可以为小数。
-注意：当Mode等于percent时使用。
+     * @param Percent <p>超分倍率，可以为小数。<br>注意：当Mode等于percent时使用。</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setPercent(Float Percent) {
@@ -222,11 +163,9 @@ public class AdvancedSuperResolutionConfig extends AbstractModel {
     }
 
     /**
-     * Get 目标图片宽度，不能超过4096。
-注意：当Mode等于aspect或fixed时，优先使用此配置。
+     * Get <p>目标图片宽度，不能超过4096。<br>注意：当Mode等于aspect或fixed时，优先使用此配置。</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return Width 目标图片宽度，不能超过4096。
-注意：当Mode等于aspect或fixed时，优先使用此配置。
+     * @return Width <p>目标图片宽度，不能超过4096。<br>注意：当Mode等于aspect或fixed时，优先使用此配置。</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public Long getWidth() {
@@ -234,11 +173,9 @@ public class AdvancedSuperResolutionConfig extends AbstractModel {
     }
 
     /**
-     * Set 目标图片宽度，不能超过4096。
-注意：当Mode等于aspect或fixed时，优先使用此配置。
+     * Set <p>目标图片宽度，不能超过4096。<br>注意：当Mode等于aspect或fixed时，优先使用此配置。</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param Width 目标图片宽度，不能超过4096。
-注意：当Mode等于aspect或fixed时，优先使用此配置。
+     * @param Width <p>目标图片宽度，不能超过4096。<br>注意：当Mode等于aspect或fixed时，优先使用此配置。</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setWidth(Long Width) {
@@ -246,11 +183,9 @@ public class AdvancedSuperResolutionConfig extends AbstractModel {
     }
 
     /**
-     * Get 目标图片高度，不能超过4096。
-注意：当Mode等于aspect或fixed时，优先使用此配置。
+     * Get <p>目标图片高度，不能超过4096。<br>注意：当Mode等于aspect或fixed时，优先使用此配置。</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return Height 目标图片高度，不能超过4096。
-注意：当Mode等于aspect或fixed时，优先使用此配置。
+     * @return Height <p>目标图片高度，不能超过4096。<br>注意：当Mode等于aspect或fixed时，优先使用此配置。</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public Long getHeight() {
@@ -258,11 +193,9 @@ public class AdvancedSuperResolutionConfig extends AbstractModel {
     }
 
     /**
-     * Set 目标图片高度，不能超过4096。
-注意：当Mode等于aspect或fixed时，优先使用此配置。
+     * Set <p>目标图片高度，不能超过4096。<br>注意：当Mode等于aspect或fixed时，优先使用此配置。</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param Height 目标图片高度，不能超过4096。
-注意：当Mode等于aspect或fixed时，优先使用此配置。
+     * @param Height <p>目标图片高度，不能超过4096。<br>注意：当Mode等于aspect或fixed时，优先使用此配置。</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setHeight(Long Height) {
@@ -270,11 +203,9 @@ public class AdvancedSuperResolutionConfig extends AbstractModel {
     }
 
     /**
-     * Get 目标图片长边长度，不能超过4096。
-注意：当Mode等于aspect或fixed，且未配置Width和Height字段时使用此配置。
+     * Get <p>目标图片长边长度，不能超过4096。<br>注意：当Mode等于aspect或fixed，且未配置Width和Height字段时使用此配置。</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return LongSide 目标图片长边长度，不能超过4096。
-注意：当Mode等于aspect或fixed，且未配置Width和Height字段时使用此配置。
+     * @return LongSide <p>目标图片长边长度，不能超过4096。<br>注意：当Mode等于aspect或fixed，且未配置Width和Height字段时使用此配置。</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public Long getLongSide() {
@@ -282,11 +213,9 @@ public class AdvancedSuperResolutionConfig extends AbstractModel {
     }
 
     /**
-     * Set 目标图片长边长度，不能超过4096。
-注意：当Mode等于aspect或fixed，且未配置Width和Height字段时使用此配置。
+     * Set <p>目标图片长边长度，不能超过4096。<br>注意：当Mode等于aspect或fixed，且未配置Width和Height字段时使用此配置。</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param LongSide 目标图片长边长度，不能超过4096。
-注意：当Mode等于aspect或fixed，且未配置Width和Height字段时使用此配置。
+     * @param LongSide <p>目标图片长边长度，不能超过4096。<br>注意：当Mode等于aspect或fixed，且未配置Width和Height字段时使用此配置。</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setLongSide(Long LongSide) {
@@ -294,11 +223,9 @@ public class AdvancedSuperResolutionConfig extends AbstractModel {
     }
 
     /**
-     * Get 目标图片短边长度，不能超过4096。
-注意：当Mode等于aspect或fixed，且未配置Width和Height字段时使用此配置。
+     * Get <p>目标图片短边长度，不能超过4096。<br>注意：当Mode等于aspect或fixed，且未配置Width和Height字段时使用此配置。</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return ShortSide 目标图片短边长度，不能超过4096。
-注意：当Mode等于aspect或fixed，且未配置Width和Height字段时使用此配置。
+     * @return ShortSide <p>目标图片短边长度，不能超过4096。<br>注意：当Mode等于aspect或fixed，且未配置Width和Height字段时使用此配置。</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public Long getShortSide() {
@@ -306,11 +233,9 @@ public class AdvancedSuperResolutionConfig extends AbstractModel {
     }
 
     /**
-     * Set 目标图片短边长度，不能超过4096。
-注意：当Mode等于aspect或fixed，且未配置Width和Height字段时使用此配置。
+     * Set <p>目标图片短边长度，不能超过4096。<br>注意：当Mode等于aspect或fixed，且未配置Width和Height字段时使用此配置。</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param ShortSide 目标图片短边长度，不能超过4096。
-注意：当Mode等于aspect或fixed，且未配置Width和Height字段时使用此配置。
+     * @param ShortSide <p>目标图片短边长度，不能超过4096。<br>注意：当Mode等于aspect或fixed，且未配置Width和Height字段时使用此配置。</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setShortSide(Long ShortSide) {

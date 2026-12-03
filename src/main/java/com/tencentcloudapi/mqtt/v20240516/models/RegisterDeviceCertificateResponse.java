@@ -24,21 +24,21 @@ import java.util.HashMap;
 public class RegisterDeviceCertificateResponse extends AbstractModel {
 
     /**
-    * 腾讯云MQTT实例ID，从 [DescribeInstanceList](https://cloud.tencent.com/document/api/1778/111029)接口或控制台获得。
+    * <p>腾讯云MQTT实例ID，从 <a href="https://cloud.tencent.com/document/api/1778/111029">DescribeInstanceList</a>接口或控制台获得。</p>
     */
     @SerializedName("InstanceId")
     @Expose
     private String InstanceId;
 
     /**
-    * 关联的CA证书SN
+    * <p>关联的CA证书ID号</p>
     */
     @SerializedName("CaSn")
     @Expose
     private String CaSn;
 
     /**
-    * 设备证书的SN
+    * <p>设备证书的ID号</p>
     */
     @SerializedName("DeviceCertificateSn")
     @Expose
@@ -52,48 +52,48 @@ public class RegisterDeviceCertificateResponse extends AbstractModel {
     private String RequestId;
 
     /**
-     * Get 腾讯云MQTT实例ID，从 [DescribeInstanceList](https://cloud.tencent.com/document/api/1778/111029)接口或控制台获得。 
-     * @return InstanceId 腾讯云MQTT实例ID，从 [DescribeInstanceList](https://cloud.tencent.com/document/api/1778/111029)接口或控制台获得。
+     * Get <p>腾讯云MQTT实例ID，从 <a href="https://cloud.tencent.com/document/api/1778/111029">DescribeInstanceList</a>接口或控制台获得。</p> 
+     * @return InstanceId <p>腾讯云MQTT实例ID，从 <a href="https://cloud.tencent.com/document/api/1778/111029">DescribeInstanceList</a>接口或控制台获得。</p>
      */
     public String getInstanceId() {
         return this.InstanceId;
     }
 
     /**
-     * Set 腾讯云MQTT实例ID，从 [DescribeInstanceList](https://cloud.tencent.com/document/api/1778/111029)接口或控制台获得。
-     * @param InstanceId 腾讯云MQTT实例ID，从 [DescribeInstanceList](https://cloud.tencent.com/document/api/1778/111029)接口或控制台获得。
+     * Set <p>腾讯云MQTT实例ID，从 <a href="https://cloud.tencent.com/document/api/1778/111029">DescribeInstanceList</a>接口或控制台获得。</p>
+     * @param InstanceId <p>腾讯云MQTT实例ID，从 <a href="https://cloud.tencent.com/document/api/1778/111029">DescribeInstanceList</a>接口或控制台获得。</p>
      */
     public void setInstanceId(String InstanceId) {
         this.InstanceId = InstanceId;
     }
 
     /**
-     * Get 关联的CA证书SN 
-     * @return CaSn 关联的CA证书SN
+     * Get <p>关联的CA证书ID号</p> 
+     * @return CaSn <p>关联的CA证书ID号</p>
      */
     public String getCaSn() {
         return this.CaSn;
     }
 
     /**
-     * Set 关联的CA证书SN
-     * @param CaSn 关联的CA证书SN
+     * Set <p>关联的CA证书ID号</p>
+     * @param CaSn <p>关联的CA证书ID号</p>
      */
     public void setCaSn(String CaSn) {
         this.CaSn = CaSn;
     }
 
     /**
-     * Get 设备证书的SN 
-     * @return DeviceCertificateSn 设备证书的SN
+     * Get <p>设备证书的ID号</p> 
+     * @return DeviceCertificateSn <p>设备证书的ID号</p>
      */
     public String getDeviceCertificateSn() {
         return this.DeviceCertificateSn;
     }
 
     /**
-     * Set 设备证书的SN
-     * @param DeviceCertificateSn 设备证书的SN
+     * Set <p>设备证书的ID号</p>
+     * @param DeviceCertificateSn <p>设备证书的ID号</p>
      */
     public void setDeviceCertificateSn(String DeviceCertificateSn) {
         this.DeviceCertificateSn = DeviceCertificateSn;

@@ -24,148 +24,141 @@ import java.util.HashMap;
 public class TerminateClusterNodesRequest extends AbstractModel {
 
     /**
-    * 实例ID
+    * <p>实例ID</p>
     */
     @SerializedName("InstanceId")
     @Expose
     private String InstanceId;
 
     /**
-    * 销毁资源列表
+    * <p>销毁资源列表</p>
     */
     @SerializedName("CvmInstanceIds")
     @Expose
     private String [] CvmInstanceIds;
 
     /**
-    * 销毁节点类型取值范围：
-  <li>MASTER</li>
-  <li>TASK</li>
-  <li>CORE</li>
-  <li>ROUTER</li>
+    * <p>销毁节点类型取值范围：<br>  <li>MASTER</li><br>  <li>TASK</li><br>  <li>CORE</li><br>  <li>ROUTER</li></p>
     */
     @SerializedName("NodeFlag")
     @Expose
     private String NodeFlag;
 
     /**
-    * 优雅缩容开关
-  <li>true:开启</li>
-  <li>false:不开启</li>
+    * <p>优雅缩容开关<br>  <li>true:开启</li><br>  <li>false:不开启</li></p>
     */
     @SerializedName("GraceDownFlag")
     @Expose
     private Boolean GraceDownFlag;
 
     /**
-    * 优雅缩容等待时间,时间范围60到1800  单位秒
+    * <p>优雅缩容等待时间,时间范围60到1800  单位秒</p>
     */
     @SerializedName("GraceDownTime")
     @Expose
     private Long GraceDownTime;
 
     /**
-     * Get 实例ID 
-     * @return InstanceId 实例ID
+    * <p>节点缩容前脚本</p>
+    */
+    @SerializedName("PreScaleInScriptConfig")
+    @Expose
+    private PreScaleInScriptConfig PreScaleInScriptConfig;
+
+    /**
+     * Get <p>实例ID</p> 
+     * @return InstanceId <p>实例ID</p>
      */
     public String getInstanceId() {
         return this.InstanceId;
     }
 
     /**
-     * Set 实例ID
-     * @param InstanceId 实例ID
+     * Set <p>实例ID</p>
+     * @param InstanceId <p>实例ID</p>
      */
     public void setInstanceId(String InstanceId) {
         this.InstanceId = InstanceId;
     }
 
     /**
-     * Get 销毁资源列表 
-     * @return CvmInstanceIds 销毁资源列表
+     * Get <p>销毁资源列表</p> 
+     * @return CvmInstanceIds <p>销毁资源列表</p>
      */
     public String [] getCvmInstanceIds() {
         return this.CvmInstanceIds;
     }
 
     /**
-     * Set 销毁资源列表
-     * @param CvmInstanceIds 销毁资源列表
+     * Set <p>销毁资源列表</p>
+     * @param CvmInstanceIds <p>销毁资源列表</p>
      */
     public void setCvmInstanceIds(String [] CvmInstanceIds) {
         this.CvmInstanceIds = CvmInstanceIds;
     }
 
     /**
-     * Get 销毁节点类型取值范围：
-  <li>MASTER</li>
-  <li>TASK</li>
-  <li>CORE</li>
-  <li>ROUTER</li> 
-     * @return NodeFlag 销毁节点类型取值范围：
-  <li>MASTER</li>
-  <li>TASK</li>
-  <li>CORE</li>
-  <li>ROUTER</li>
+     * Get <p>销毁节点类型取值范围：<br>  <li>MASTER</li><br>  <li>TASK</li><br>  <li>CORE</li><br>  <li>ROUTER</li></p> 
+     * @return NodeFlag <p>销毁节点类型取值范围：<br>  <li>MASTER</li><br>  <li>TASK</li><br>  <li>CORE</li><br>  <li>ROUTER</li></p>
      */
     public String getNodeFlag() {
         return this.NodeFlag;
     }
 
     /**
-     * Set 销毁节点类型取值范围：
-  <li>MASTER</li>
-  <li>TASK</li>
-  <li>CORE</li>
-  <li>ROUTER</li>
-     * @param NodeFlag 销毁节点类型取值范围：
-  <li>MASTER</li>
-  <li>TASK</li>
-  <li>CORE</li>
-  <li>ROUTER</li>
+     * Set <p>销毁节点类型取值范围：<br>  <li>MASTER</li><br>  <li>TASK</li><br>  <li>CORE</li><br>  <li>ROUTER</li></p>
+     * @param NodeFlag <p>销毁节点类型取值范围：<br>  <li>MASTER</li><br>  <li>TASK</li><br>  <li>CORE</li><br>  <li>ROUTER</li></p>
      */
     public void setNodeFlag(String NodeFlag) {
         this.NodeFlag = NodeFlag;
     }
 
     /**
-     * Get 优雅缩容开关
-  <li>true:开启</li>
-  <li>false:不开启</li> 
-     * @return GraceDownFlag 优雅缩容开关
-  <li>true:开启</li>
-  <li>false:不开启</li>
+     * Get <p>优雅缩容开关<br>  <li>true:开启</li><br>  <li>false:不开启</li></p> 
+     * @return GraceDownFlag <p>优雅缩容开关<br>  <li>true:开启</li><br>  <li>false:不开启</li></p>
      */
     public Boolean getGraceDownFlag() {
         return this.GraceDownFlag;
     }
 
     /**
-     * Set 优雅缩容开关
-  <li>true:开启</li>
-  <li>false:不开启</li>
-     * @param GraceDownFlag 优雅缩容开关
-  <li>true:开启</li>
-  <li>false:不开启</li>
+     * Set <p>优雅缩容开关<br>  <li>true:开启</li><br>  <li>false:不开启</li></p>
+     * @param GraceDownFlag <p>优雅缩容开关<br>  <li>true:开启</li><br>  <li>false:不开启</li></p>
      */
     public void setGraceDownFlag(Boolean GraceDownFlag) {
         this.GraceDownFlag = GraceDownFlag;
     }
 
     /**
-     * Get 优雅缩容等待时间,时间范围60到1800  单位秒 
-     * @return GraceDownTime 优雅缩容等待时间,时间范围60到1800  单位秒
+     * Get <p>优雅缩容等待时间,时间范围60到1800  单位秒</p> 
+     * @return GraceDownTime <p>优雅缩容等待时间,时间范围60到1800  单位秒</p>
      */
     public Long getGraceDownTime() {
         return this.GraceDownTime;
     }
 
     /**
-     * Set 优雅缩容等待时间,时间范围60到1800  单位秒
-     * @param GraceDownTime 优雅缩容等待时间,时间范围60到1800  单位秒
+     * Set <p>优雅缩容等待时间,时间范围60到1800  单位秒</p>
+     * @param GraceDownTime <p>优雅缩容等待时间,时间范围60到1800  单位秒</p>
      */
     public void setGraceDownTime(Long GraceDownTime) {
         this.GraceDownTime = GraceDownTime;
+    }
+
+    /**
+     * Get <p>节点缩容前脚本</p> 
+     * @return PreScaleInScriptConfig <p>节点缩容前脚本</p>
+     */
+    public PreScaleInScriptConfig getPreScaleInScriptConfig() {
+        return this.PreScaleInScriptConfig;
+    }
+
+    /**
+     * Set <p>节点缩容前脚本</p>
+     * @param PreScaleInScriptConfig <p>节点缩容前脚本</p>
+     */
+    public void setPreScaleInScriptConfig(PreScaleInScriptConfig PreScaleInScriptConfig) {
+        this.PreScaleInScriptConfig = PreScaleInScriptConfig;
     }
 
     public TerminateClusterNodesRequest() {
@@ -194,6 +187,9 @@ public class TerminateClusterNodesRequest extends AbstractModel {
         if (source.GraceDownTime != null) {
             this.GraceDownTime = new Long(source.GraceDownTime);
         }
+        if (source.PreScaleInScriptConfig != null) {
+            this.PreScaleInScriptConfig = new PreScaleInScriptConfig(source.PreScaleInScriptConfig);
+        }
     }
 
 
@@ -206,6 +202,7 @@ public class TerminateClusterNodesRequest extends AbstractModel {
         this.setParamSimple(map, prefix + "NodeFlag", this.NodeFlag);
         this.setParamSimple(map, prefix + "GraceDownFlag", this.GraceDownFlag);
         this.setParamSimple(map, prefix + "GraceDownTime", this.GraceDownTime);
+        this.setParamObj(map, prefix + "PreScaleInScriptConfig.", this.PreScaleInScriptConfig);
 
     }
 }

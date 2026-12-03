@@ -211,6 +211,28 @@ public class AgsClient extends AbstractClient{
     }
 
     /**
+     *创建 Volume
+     * @param req CreateVolumeRequest
+     * @return CreateVolumeResponse
+     * @throws TencentCloudSDKException
+     */
+    public CreateVolumeResponse CreateVolume(CreateVolumeRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "CreateVolume", CreateVolumeResponse.class);
+    }
+
+    /**
+     *创建 VolumeTemplate
+     * @param req CreateVolumeTemplateRequest
+     * @return CreateVolumeTemplateResponse
+     * @throws TencentCloudSDKException
+     */
+    public CreateVolumeTemplateResponse CreateVolumeTemplate(CreateVolumeTemplateRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "CreateVolumeTemplate", CreateVolumeTemplateResponse.class);
+    }
+
+    /**
      *删除API密钥。注意区别于腾讯云Secret ID Secret Key，本接口删除的是Agent Sandbox专用API key。
      * @param req DeleteAPIKeyRequest
      * @return DeleteAPIKeyResponse
@@ -331,6 +353,28 @@ public class AgsClient extends AbstractClient{
     public DeleteSessionSpaceResponse DeleteSessionSpace(DeleteSessionSpaceRequest req) throws TencentCloudSDKException{
         req.setSkipSign(false);
         return this.internalRequest(req, "DeleteSessionSpace", DeleteSessionSpaceResponse.class);
+    }
+
+    /**
+     *删除 Volume
+     * @param req DeleteVolumeRequest
+     * @return DeleteVolumeResponse
+     * @throws TencentCloudSDKException
+     */
+    public DeleteVolumeResponse DeleteVolume(DeleteVolumeRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DeleteVolume", DeleteVolumeResponse.class);
+    }
+
+    /**
+     *删除 VolumeTemplate
+     * @param req DeleteVolumeTemplateRequest
+     * @return DeleteVolumeTemplateResponse
+     * @throws TencentCloudSDKException
+     */
+    public DeleteVolumeTemplateResponse DeleteVolumeTemplate(DeleteVolumeTemplateRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DeleteVolumeTemplate", DeleteVolumeTemplateResponse.class);
     }
 
     /**
@@ -626,6 +670,28 @@ public class AgsClient extends AbstractClient{
     }
 
     /**
+     *查询 Volume 列表
+     * @param req DescribeVolumeListRequest
+     * @return DescribeVolumeListResponse
+     * @throws TencentCloudSDKException
+     */
+    public DescribeVolumeListResponse DescribeVolumeList(DescribeVolumeListRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DescribeVolumeList", DescribeVolumeListResponse.class);
+    }
+
+    /**
+     *查询 VolumeTemplate 列表
+     * @param req DescribeVolumeTemplateListRequest
+     * @return DescribeVolumeTemplateListResponse
+     * @throws TencentCloudSDKException
+     */
+    public DescribeVolumeTemplateListResponse DescribeVolumeTemplateList(DescribeVolumeTemplateListRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DescribeVolumeTemplateList", DescribeVolumeTemplateListResponse.class);
+    }
+
+    /**
      *获取 Skill 包下载 URL。VersionId 与 Label 互斥；均省略时使用 Stable。响应包含 ResolvedVersionId，便于调用方回填。
      * @param req GetSkillPackageDownloadURLRequest
      * @return GetSkillPackageDownloadURLResponse
@@ -822,6 +888,28 @@ public class AgsClient extends AbstractClient{
     public UpdateSandboxToolResponse UpdateSandboxTool(UpdateSandboxToolRequest req) throws TencentCloudSDKException{
         req.setSkipSign(false);
         return this.internalRequest(req, "UpdateSandboxTool", UpdateSandboxToolResponse.class);
+    }
+
+    /**
+     *更新 Volume
+     * @param req UpdateVolumeRequest
+     * @return UpdateVolumeResponse
+     * @throws TencentCloudSDKException
+     */
+    public UpdateVolumeResponse UpdateVolume(UpdateVolumeRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "UpdateVolume", UpdateVolumeResponse.class);
+    }
+
+    /**
+     *更新 VolumeTemplate
+     * @param req UpdateVolumeTemplateRequest
+     * @return UpdateVolumeTemplateResponse
+     * @throws TencentCloudSDKException
+     */
+    public UpdateVolumeTemplateResponse UpdateVolumeTemplate(UpdateVolumeTemplateRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "UpdateVolumeTemplate", UpdateVolumeTemplateResponse.class);
     }
 
 }

@@ -24,115 +24,115 @@ import java.util.HashMap;
 public class GetLicensesRequest extends AbstractModel {
 
     /**
-    * 页码
+    * <p>页码</p>
     */
     @SerializedName("PageNum")
     @Expose
     private Long PageNum;
 
     /**
-    * 页面数量
+    * <p>页面数量</p>
     */
     @SerializedName("PageSize")
     @Expose
     private Long PageSize;
 
     /**
-    * projectId
+    * <p>项目id</p>
     */
     @SerializedName("ProjectId")
     @Expose
     private String ProjectId;
 
     /**
-    * DeviceId
+    * <p>设备id</p>
     */
     @SerializedName("DeviceId")
     @Expose
     private String DeviceId;
 
     /**
-    * license状态：0:未绑定；1:已绑定；2:已停服；3:已退费
+    * <p>license状态：0:未绑定；1:已绑定；2:已停服；3:已退费</p>
     */
     @SerializedName("Status")
     @Expose
     private Long Status;
 
     /**
-     * Get 页码 
-     * @return PageNum 页码
+     * Get <p>页码</p> 
+     * @return PageNum <p>页码</p>
      */
     public Long getPageNum() {
         return this.PageNum;
     }
 
     /**
-     * Set 页码
-     * @param PageNum 页码
+     * Set <p>页码</p>
+     * @param PageNum <p>页码</p>
      */
     public void setPageNum(Long PageNum) {
         this.PageNum = PageNum;
     }
 
     /**
-     * Get 页面数量 
-     * @return PageSize 页面数量
+     * Get <p>页面数量</p> 
+     * @return PageSize <p>页面数量</p>
      */
     public Long getPageSize() {
         return this.PageSize;
     }
 
     /**
-     * Set 页面数量
-     * @param PageSize 页面数量
+     * Set <p>页面数量</p>
+     * @param PageSize <p>页面数量</p>
      */
     public void setPageSize(Long PageSize) {
         this.PageSize = PageSize;
     }
 
     /**
-     * Get projectId 
-     * @return ProjectId projectId
+     * Get <p>项目id</p> 
+     * @return ProjectId <p>项目id</p>
      */
     public String getProjectId() {
         return this.ProjectId;
     }
 
     /**
-     * Set projectId
-     * @param ProjectId projectId
+     * Set <p>项目id</p>
+     * @param ProjectId <p>项目id</p>
      */
     public void setProjectId(String ProjectId) {
         this.ProjectId = ProjectId;
     }
 
     /**
-     * Get DeviceId 
-     * @return DeviceId DeviceId
+     * Get <p>设备id</p> 
+     * @return DeviceId <p>设备id</p>
      */
     public String getDeviceId() {
         return this.DeviceId;
     }
 
     /**
-     * Set DeviceId
-     * @param DeviceId DeviceId
+     * Set <p>设备id</p>
+     * @param DeviceId <p>设备id</p>
      */
     public void setDeviceId(String DeviceId) {
         this.DeviceId = DeviceId;
     }
 
     /**
-     * Get license状态：0:未绑定；1:已绑定；2:已停服；3:已退费 
-     * @return Status license状态：0:未绑定；1:已绑定；2:已停服；3:已退费
+     * Get <p>license状态：0:未绑定；1:已绑定；2:已停服；3:已退费</p> 
+     * @return Status <p>license状态：0:未绑定；1:已绑定；2:已停服；3:已退费</p>
      */
     public Long getStatus() {
         return this.Status;
     }
 
     /**
-     * Set license状态：0:未绑定；1:已绑定；2:已停服；3:已退费
-     * @param Status license状态：0:未绑定；1:已绑定；2:已停服；3:已退费
+     * Set <p>license状态：0:未绑定；1:已绑定；2:已停服；3:已退费</p>
+     * @param Status <p>license状态：0:未绑定；1:已绑定；2:已停服；3:已退费</p>
      */
     public void setStatus(Long Status) {
         this.Status = Status;

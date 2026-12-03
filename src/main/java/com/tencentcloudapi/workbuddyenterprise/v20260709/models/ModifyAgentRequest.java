@@ -24,95 +24,141 @@ import java.util.HashMap;
 public class ModifyAgentRequest extends AbstractModel {
 
     /**
-    * Agent 业务 ID
+    * <p>Agent 业务 ID</p>
     */
     @SerializedName("AgentId")
     @Expose
     private String AgentId;
 
     /**
-    * Agent 名称（可选，仅传递需要更新的字段）
+    * <p>Agent 名称（可选，仅传递需要更新的字段）</p>
     */
     @SerializedName("AgentName")
     @Expose
     private String AgentName;
 
     /**
-    * Agent 描述（可选）
+    * <p>Agent 描述（可选）</p>
     */
     @SerializedName("Description")
     @Expose
     private String Description;
 
     /**
-    * 头像 URL（可选）
+    * <p>头像 URL（可选）</p>
     */
     @SerializedName("AvatarUrl")
     @Expose
     private String AvatarUrl;
 
     /**
-     * Get Agent 业务 ID 
-     * @return AgentId Agent 业务 ID
+    * <p>agent记忆功能开关</p>
+    */
+    @SerializedName("MemoryEnabled")
+    @Expose
+    private Boolean MemoryEnabled;
+
+    /**
+    * <p>agent记忆进化开关</p>
+    */
+    @SerializedName("MemoryEvolutionEnabled")
+    @Expose
+    private Boolean MemoryEvolutionEnabled;
+
+    /**
+     * Get <p>Agent 业务 ID</p> 
+     * @return AgentId <p>Agent 业务 ID</p>
      */
     public String getAgentId() {
         return this.AgentId;
     }
 
     /**
-     * Set Agent 业务 ID
-     * @param AgentId Agent 业务 ID
+     * Set <p>Agent 业务 ID</p>
+     * @param AgentId <p>Agent 业务 ID</p>
      */
     public void setAgentId(String AgentId) {
         this.AgentId = AgentId;
     }
 
     /**
-     * Get Agent 名称（可选，仅传递需要更新的字段） 
-     * @return AgentName Agent 名称（可选，仅传递需要更新的字段）
+     * Get <p>Agent 名称（可选，仅传递需要更新的字段）</p> 
+     * @return AgentName <p>Agent 名称（可选，仅传递需要更新的字段）</p>
      */
     public String getAgentName() {
         return this.AgentName;
     }
 
     /**
-     * Set Agent 名称（可选，仅传递需要更新的字段）
-     * @param AgentName Agent 名称（可选，仅传递需要更新的字段）
+     * Set <p>Agent 名称（可选，仅传递需要更新的字段）</p>
+     * @param AgentName <p>Agent 名称（可选，仅传递需要更新的字段）</p>
      */
     public void setAgentName(String AgentName) {
         this.AgentName = AgentName;
     }
 
     /**
-     * Get Agent 描述（可选） 
-     * @return Description Agent 描述（可选）
+     * Get <p>Agent 描述（可选）</p> 
+     * @return Description <p>Agent 描述（可选）</p>
      */
     public String getDescription() {
         return this.Description;
     }
 
     /**
-     * Set Agent 描述（可选）
-     * @param Description Agent 描述（可选）
+     * Set <p>Agent 描述（可选）</p>
+     * @param Description <p>Agent 描述（可选）</p>
      */
     public void setDescription(String Description) {
         this.Description = Description;
     }
 
     /**
-     * Get 头像 URL（可选） 
-     * @return AvatarUrl 头像 URL（可选）
+     * Get <p>头像 URL（可选）</p> 
+     * @return AvatarUrl <p>头像 URL（可选）</p>
      */
     public String getAvatarUrl() {
         return this.AvatarUrl;
     }
 
     /**
-     * Set 头像 URL（可选）
-     * @param AvatarUrl 头像 URL（可选）
+     * Set <p>头像 URL（可选）</p>
+     * @param AvatarUrl <p>头像 URL（可选）</p>
      */
     public void setAvatarUrl(String AvatarUrl) {
         this.AvatarUrl = AvatarUrl;
+    }
+
+    /**
+     * Get <p>agent记忆功能开关</p> 
+     * @return MemoryEnabled <p>agent记忆功能开关</p>
+     */
+    public Boolean getMemoryEnabled() {
+        return this.MemoryEnabled;
+    }
+
+    /**
+     * Set <p>agent记忆功能开关</p>
+     * @param MemoryEnabled <p>agent记忆功能开关</p>
+     */
+    public void setMemoryEnabled(Boolean MemoryEnabled) {
+        this.MemoryEnabled = MemoryEnabled;
+    }
+
+    /**
+     * Get <p>agent记忆进化开关</p> 
+     * @return MemoryEvolutionEnabled <p>agent记忆进化开关</p>
+     */
+    public Boolean getMemoryEvolutionEnabled() {
+        return this.MemoryEvolutionEnabled;
+    }
+
+    /**
+     * Set <p>agent记忆进化开关</p>
+     * @param MemoryEvolutionEnabled <p>agent记忆进化开关</p>
+     */
+    public void setMemoryEvolutionEnabled(Boolean MemoryEvolutionEnabled) {
+        this.MemoryEvolutionEnabled = MemoryEvolutionEnabled;
     }
 
     public ModifyAgentRequest() {
@@ -135,6 +181,12 @@ public class ModifyAgentRequest extends AbstractModel {
         if (source.AvatarUrl != null) {
             this.AvatarUrl = new String(source.AvatarUrl);
         }
+        if (source.MemoryEnabled != null) {
+            this.MemoryEnabled = new Boolean(source.MemoryEnabled);
+        }
+        if (source.MemoryEvolutionEnabled != null) {
+            this.MemoryEvolutionEnabled = new Boolean(source.MemoryEvolutionEnabled);
+        }
     }
 
 
@@ -146,6 +198,8 @@ public class ModifyAgentRequest extends AbstractModel {
         this.setParamSimple(map, prefix + "AgentName", this.AgentName);
         this.setParamSimple(map, prefix + "Description", this.Description);
         this.setParamSimple(map, prefix + "AvatarUrl", this.AvatarUrl);
+        this.setParamSimple(map, prefix + "MemoryEnabled", this.MemoryEnabled);
+        this.setParamSimple(map, prefix + "MemoryEvolutionEnabled", this.MemoryEvolutionEnabled);
 
     }
 }

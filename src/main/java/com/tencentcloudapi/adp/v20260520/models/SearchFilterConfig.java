@@ -24,14 +24,14 @@ import java.util.HashMap;
 public class SearchFilterConfig extends AbstractModel {
 
     /**
-    * <p>是否仅检索选中标签，true:仅检索带有选中标签的知识，false:同时检索带有选中标签和不带任何标签的知识</p>
+    * 是否仅检索选中标签，true:仅检索带有选中标签的知识，false:同时检索带有选中标签和不带任何标签的知识
     */
     @SerializedName("OnlyRetrievalSelectedLabel")
     @Expose
     private Boolean OnlyRetrievalSelectedLabel;
 
     /**
-    * <p>检索过滤</p>
+    * 检索过滤
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("SearchFilter")
@@ -39,25 +39,25 @@ public class SearchFilterConfig extends AbstractModel {
     private SearchFilter SearchFilter;
 
     /**
-     * Get <p>是否仅检索选中标签，true:仅检索带有选中标签的知识，false:同时检索带有选中标签和不带任何标签的知识</p> 
-     * @return OnlyRetrievalSelectedLabel <p>是否仅检索选中标签，true:仅检索带有选中标签的知识，false:同时检索带有选中标签和不带任何标签的知识</p>
+     * Get 是否仅检索选中标签，true:仅检索带有选中标签的知识，false:同时检索带有选中标签和不带任何标签的知识 
+     * @return OnlyRetrievalSelectedLabel 是否仅检索选中标签，true:仅检索带有选中标签的知识，false:同时检索带有选中标签和不带任何标签的知识
      */
     public Boolean getOnlyRetrievalSelectedLabel() {
         return this.OnlyRetrievalSelectedLabel;
     }
 
     /**
-     * Set <p>是否仅检索选中标签，true:仅检索带有选中标签的知识，false:同时检索带有选中标签和不带任何标签的知识</p>
-     * @param OnlyRetrievalSelectedLabel <p>是否仅检索选中标签，true:仅检索带有选中标签的知识，false:同时检索带有选中标签和不带任何标签的知识</p>
+     * Set 是否仅检索选中标签，true:仅检索带有选中标签的知识，false:同时检索带有选中标签和不带任何标签的知识
+     * @param OnlyRetrievalSelectedLabel 是否仅检索选中标签，true:仅检索带有选中标签的知识，false:同时检索带有选中标签和不带任何标签的知识
      */
     public void setOnlyRetrievalSelectedLabel(Boolean OnlyRetrievalSelectedLabel) {
         this.OnlyRetrievalSelectedLabel = OnlyRetrievalSelectedLabel;
     }
 
     /**
-     * Get <p>检索过滤</p>
+     * Get 检索过滤
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return SearchFilter <p>检索过滤</p>
+     * @return SearchFilter 检索过滤
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public SearchFilter getSearchFilter() {
@@ -65,9 +65,9 @@ public class SearchFilterConfig extends AbstractModel {
     }
 
     /**
-     * Set <p>检索过滤</p>
+     * Set 检索过滤
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param SearchFilter <p>检索过滤</p>
+     * @param SearchFilter 检索过滤
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setSearchFilter(SearchFilter SearchFilter) {

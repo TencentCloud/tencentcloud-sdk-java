@@ -24,23 +24,23 @@ import java.util.HashMap;
 public class DBRetrievalConfig extends AbstractModel {
 
     /**
-    * <p>是否启用</p>
+    * 是否启用
     */
     @SerializedName("Enabled")
     @Expose
     private Boolean Enabled;
 
     /**
-     * Get <p>是否启用</p> 
-     * @return Enabled <p>是否启用</p>
+     * Get 是否启用 
+     * @return Enabled 是否启用
      */
     public Boolean getEnabled() {
         return this.Enabled;
     }
 
     /**
-     * Set <p>是否启用</p>
-     * @param Enabled <p>是否启用</p>
+     * Set 是否启用
+     * @param Enabled 是否启用
      */
     public void setEnabled(Boolean Enabled) {
         this.Enabled = Enabled;

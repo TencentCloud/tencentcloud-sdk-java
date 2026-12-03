@@ -52,7 +52,7 @@ public class VoiceInfo extends AbstractModel {
     private String Category;
 
     /**
-    * <p>性别</p><p>枚举值：</p><ul><li>male： 男</li><li>famale： 女</li></ul>
+    * <p>性别</p><p>枚举值：</p><ul><li>male： 男</li><li>female： 女</li></ul>
     */
     @SerializedName("Gender")
     @Expose
@@ -179,16 +179,16 @@ public class VoiceInfo extends AbstractModel {
     }
 
     /**
-     * Get <p>性别</p><p>枚举值：</p><ul><li>male： 男</li><li>famale： 女</li></ul> 
-     * @return Gender <p>性别</p><p>枚举值：</p><ul><li>male： 男</li><li>famale： 女</li></ul>
+     * Get <p>性别</p><p>枚举值：</p><ul><li>male： 男</li><li>female： 女</li></ul> 
+     * @return Gender <p>性别</p><p>枚举值：</p><ul><li>male： 男</li><li>female： 女</li></ul>
      */
     public String getGender() {
         return this.Gender;
     }
 
     /**
-     * Set <p>性别</p><p>枚举值：</p><ul><li>male： 男</li><li>famale： 女</li></ul>
-     * @param Gender <p>性别</p><p>枚举值：</p><ul><li>male： 男</li><li>famale： 女</li></ul>
+     * Set <p>性别</p><p>枚举值：</p><ul><li>male： 男</li><li>female： 女</li></ul>
+     * @param Gender <p>性别</p><p>枚举值：</p><ul><li>male： 男</li><li>female： 女</li></ul>
      */
     public void setGender(String Gender) {
         this.Gender = Gender;

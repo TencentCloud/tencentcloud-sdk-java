@@ -24,72 +24,141 @@ import java.util.HashMap;
 public class RabbitMQServerlessAccessInfo extends AbstractModel {
 
     /**
-    * 公网域名
+    * <p>公网域名</p>
     */
     @SerializedName("PublicAccessEndpoint")
     @Expose
     private String PublicAccessEndpoint;
 
     /**
-    * 公网状态
+    * <p>公网状态</p>
     */
     @SerializedName("PublicDataStreamStatus")
     @Expose
     private String PublicDataStreamStatus;
 
     /**
-    * 公网CLB实例ID
+    * <p>公网CLB实例ID</p>
     */
     @SerializedName("PublicClbId")
     @Expose
     private String PublicClbId;
 
     /**
-     * Get 公网域名 
-     * @return PublicAccessEndpoint 公网域名
+    * <p>tls端口绑定的clb</p>
+    */
+    @SerializedName("TlsPublicClbId")
+    @Expose
+    private String TlsPublicClbId;
+
+    /**
+    * <p>tls公网接入点</p>
+    */
+    @SerializedName("TlsPublicAccessEndpoint")
+    @Expose
+    private String TlsPublicAccessEndpoint;
+
+    /**
+    * <p>tls公网接入点状态</p>
+    */
+    @SerializedName("TlsPublicDataStreamStatus")
+    @Expose
+    private String TlsPublicDataStreamStatus;
+
+    /**
+     * Get <p>公网域名</p> 
+     * @return PublicAccessEndpoint <p>公网域名</p>
      */
     public String getPublicAccessEndpoint() {
         return this.PublicAccessEndpoint;
     }
 
     /**
-     * Set 公网域名
-     * @param PublicAccessEndpoint 公网域名
+     * Set <p>公网域名</p>
+     * @param PublicAccessEndpoint <p>公网域名</p>
      */
     public void setPublicAccessEndpoint(String PublicAccessEndpoint) {
         this.PublicAccessEndpoint = PublicAccessEndpoint;
     }
 
     /**
-     * Get 公网状态 
-     * @return PublicDataStreamStatus 公网状态
+     * Get <p>公网状态</p> 
+     * @return PublicDataStreamStatus <p>公网状态</p>
      */
     public String getPublicDataStreamStatus() {
         return this.PublicDataStreamStatus;
     }
 
     /**
-     * Set 公网状态
-     * @param PublicDataStreamStatus 公网状态
+     * Set <p>公网状态</p>
+     * @param PublicDataStreamStatus <p>公网状态</p>
      */
     public void setPublicDataStreamStatus(String PublicDataStreamStatus) {
         this.PublicDataStreamStatus = PublicDataStreamStatus;
     }
 
     /**
-     * Get 公网CLB实例ID 
-     * @return PublicClbId 公网CLB实例ID
+     * Get <p>公网CLB实例ID</p> 
+     * @return PublicClbId <p>公网CLB实例ID</p>
      */
     public String getPublicClbId() {
         return this.PublicClbId;
     }
 
     /**
-     * Set 公网CLB实例ID
-     * @param PublicClbId 公网CLB实例ID
+     * Set <p>公网CLB实例ID</p>
+     * @param PublicClbId <p>公网CLB实例ID</p>
      */
     public void setPublicClbId(String PublicClbId) {
         this.PublicClbId = PublicClbId;
+    }
+
+    /**
+     * Get <p>tls端口绑定的clb</p> 
+     * @return TlsPublicClbId <p>tls端口绑定的clb</p>
+     */
+    public String getTlsPublicClbId() {
+        return this.TlsPublicClbId;
+    }
+
+    /**
+     * Set <p>tls端口绑定的clb</p>
+     * @param TlsPublicClbId <p>tls端口绑定的clb</p>
+     */
+    public void setTlsPublicClbId(String TlsPublicClbId) {
+        this.TlsPublicClbId = TlsPublicClbId;
+    }
+
+    /**
+     * Get <p>tls公网接入点</p> 
+     * @return TlsPublicAccessEndpoint <p>tls公网接入点</p>
+     */
+    public String getTlsPublicAccessEndpoint() {
+        return this.TlsPublicAccessEndpoint;
+    }
+
+    /**
+     * Set <p>tls公网接入点</p>
+     * @param TlsPublicAccessEndpoint <p>tls公网接入点</p>
+     */
+    public void setTlsPublicAccessEndpoint(String TlsPublicAccessEndpoint) {
+        this.TlsPublicAccessEndpoint = TlsPublicAccessEndpoint;
+    }
+
+    /**
+     * Get <p>tls公网接入点状态</p> 
+     * @return TlsPublicDataStreamStatus <p>tls公网接入点状态</p>
+     */
+    public String getTlsPublicDataStreamStatus() {
+        return this.TlsPublicDataStreamStatus;
+    }
+
+    /**
+     * Set <p>tls公网接入点状态</p>
+     * @param TlsPublicDataStreamStatus <p>tls公网接入点状态</p>
+     */
+    public void setTlsPublicDataStreamStatus(String TlsPublicDataStreamStatus) {
+        this.TlsPublicDataStreamStatus = TlsPublicDataStreamStatus;
     }
 
     public RabbitMQServerlessAccessInfo() {
@@ -109,6 +178,15 @@ public class RabbitMQServerlessAccessInfo extends AbstractModel {
         if (source.PublicClbId != null) {
             this.PublicClbId = new String(source.PublicClbId);
         }
+        if (source.TlsPublicClbId != null) {
+            this.TlsPublicClbId = new String(source.TlsPublicClbId);
+        }
+        if (source.TlsPublicAccessEndpoint != null) {
+            this.TlsPublicAccessEndpoint = new String(source.TlsPublicAccessEndpoint);
+        }
+        if (source.TlsPublicDataStreamStatus != null) {
+            this.TlsPublicDataStreamStatus = new String(source.TlsPublicDataStreamStatus);
+        }
     }
 
 
@@ -119,6 +197,9 @@ public class RabbitMQServerlessAccessInfo extends AbstractModel {
         this.setParamSimple(map, prefix + "PublicAccessEndpoint", this.PublicAccessEndpoint);
         this.setParamSimple(map, prefix + "PublicDataStreamStatus", this.PublicDataStreamStatus);
         this.setParamSimple(map, prefix + "PublicClbId", this.PublicClbId);
+        this.setParamSimple(map, prefix + "TlsPublicClbId", this.TlsPublicClbId);
+        this.setParamSimple(map, prefix + "TlsPublicAccessEndpoint", this.TlsPublicAccessEndpoint);
+        this.setParamSimple(map, prefix + "TlsPublicDataStreamStatus", this.TlsPublicDataStreamStatus);
 
     }
 }

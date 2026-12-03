@@ -24,14 +24,14 @@ import java.util.HashMap;
 public class DescribeSnapshotByTimeOffsetTemplatesResponse extends AbstractModel {
 
     /**
-    * 符合过滤条件的记录总数。
+    * <p>符合过滤条件的记录总数。</p>
     */
     @SerializedName("TotalCount")
     @Expose
     private Long TotalCount;
 
     /**
-    * 指定时间点截图模板详情列表。
+    * <p>指定时间点截图模板详情列表。</p>
     */
     @SerializedName("SnapshotByTimeOffsetTemplateSet")
     @Expose
@@ -45,32 +45,32 @@ public class DescribeSnapshotByTimeOffsetTemplatesResponse extends AbstractModel
     private String RequestId;
 
     /**
-     * Get 符合过滤条件的记录总数。 
-     * @return TotalCount 符合过滤条件的记录总数。
+     * Get <p>符合过滤条件的记录总数。</p> 
+     * @return TotalCount <p>符合过滤条件的记录总数。</p>
      */
     public Long getTotalCount() {
         return this.TotalCount;
     }
 
     /**
-     * Set 符合过滤条件的记录总数。
-     * @param TotalCount 符合过滤条件的记录总数。
+     * Set <p>符合过滤条件的记录总数。</p>
+     * @param TotalCount <p>符合过滤条件的记录总数。</p>
      */
     public void setTotalCount(Long TotalCount) {
         this.TotalCount = TotalCount;
     }
 
     /**
-     * Get 指定时间点截图模板详情列表。 
-     * @return SnapshotByTimeOffsetTemplateSet 指定时间点截图模板详情列表。
+     * Get <p>指定时间点截图模板详情列表。</p> 
+     * @return SnapshotByTimeOffsetTemplateSet <p>指定时间点截图模板详情列表。</p>
      */
     public SnapshotByTimeOffsetTemplate [] getSnapshotByTimeOffsetTemplateSet() {
         return this.SnapshotByTimeOffsetTemplateSet;
     }
 
     /**
-     * Set 指定时间点截图模板详情列表。
-     * @param SnapshotByTimeOffsetTemplateSet 指定时间点截图模板详情列表。
+     * Set <p>指定时间点截图模板详情列表。</p>
+     * @param SnapshotByTimeOffsetTemplateSet <p>指定时间点截图模板详情列表。</p>
      */
     public void setSnapshotByTimeOffsetTemplateSet(SnapshotByTimeOffsetTemplate [] SnapshotByTimeOffsetTemplateSet) {
         this.SnapshotByTimeOffsetTemplateSet = SnapshotByTimeOffsetTemplateSet;

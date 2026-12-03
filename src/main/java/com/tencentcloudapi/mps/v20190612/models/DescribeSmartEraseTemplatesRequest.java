@@ -24,163 +24,138 @@ import java.util.HashMap;
 public class DescribeSmartEraseTemplatesRequest extends AbstractModel {
 
     /**
-    * 智能擦除模板唯一标识过滤条件，数组长度限制：100。
+    * <p>智能擦除模板唯一标识过滤条件，数组长度限制：100。</p>
     */
     @SerializedName("Definitions")
     @Expose
     private Long [] Definitions;
 
     /**
-    * 分页偏移量，默认值：0。
+    * <p>分页偏移量，默认值：0。</p>
     */
     @SerializedName("Offset")
     @Expose
     private Long Offset;
 
     /**
-    * 返回记录条数，默认值：10，最大值：100。
+    * <p>返回记录条数，默认值：10，最大值：100。</p>
     */
     @SerializedName("Limit")
     @Expose
     private Long Limit;
 
     /**
-    * 模板类型过滤条件，不填则返回所有，可选值：
-* Preset：系统预置模板；
-* Custom：用户自定义模板。
+    * <p>模板类型过滤条件，不填则返回所有，可选值：</p><ul><li>Preset：系统预置模板；</li><li>Custom：用户自定义模板。</li></ul>
     */
     @SerializedName("Type")
     @Expose
     private String Type;
 
     /**
-    * 智能擦除模板擦除类型过滤条件。
-- subtitle 去字幕
-- watermark 去水印
-- privacy 隐私保护
+    * <p>智能擦除模板擦除类型过滤条件。</p><ul><li>subtitle 去字幕</li><li>watermark 去水印</li><li>privacy 隐私保护</li></ul>
     */
     @SerializedName("EraseType")
     @Expose
     private String EraseType;
 
     /**
-    * 智能擦除模板名过滤条件，长度限制：64 个字符。
+    * <p>智能擦除模板名过滤条件，长度限制：64 个字符。</p>
     */
     @SerializedName("Name")
     @Expose
     private String Name;
 
     /**
-     * Get 智能擦除模板唯一标识过滤条件，数组长度限制：100。 
-     * @return Definitions 智能擦除模板唯一标识过滤条件，数组长度限制：100。
+     * Get <p>智能擦除模板唯一标识过滤条件，数组长度限制：100。</p> 
+     * @return Definitions <p>智能擦除模板唯一标识过滤条件，数组长度限制：100。</p>
      */
     public Long [] getDefinitions() {
         return this.Definitions;
     }
 
     /**
-     * Set 智能擦除模板唯一标识过滤条件，数组长度限制：100。
-     * @param Definitions 智能擦除模板唯一标识过滤条件，数组长度限制：100。
+     * Set <p>智能擦除模板唯一标识过滤条件，数组长度限制：100。</p>
+     * @param Definitions <p>智能擦除模板唯一标识过滤条件，数组长度限制：100。</p>
      */
     public void setDefinitions(Long [] Definitions) {
         this.Definitions = Definitions;
     }
 
     /**
-     * Get 分页偏移量，默认值：0。 
-     * @return Offset 分页偏移量，默认值：0。
+     * Get <p>分页偏移量，默认值：0。</p> 
+     * @return Offset <p>分页偏移量，默认值：0。</p>
      */
     public Long getOffset() {
         return this.Offset;
     }
 
     /**
-     * Set 分页偏移量，默认值：0。
-     * @param Offset 分页偏移量，默认值：0。
+     * Set <p>分页偏移量，默认值：0。</p>
+     * @param Offset <p>分页偏移量，默认值：0。</p>
      */
     public void setOffset(Long Offset) {
         this.Offset = Offset;
     }
 
     /**
-     * Get 返回记录条数，默认值：10，最大值：100。 
-     * @return Limit 返回记录条数，默认值：10，最大值：100。
+     * Get <p>返回记录条数，默认值：10，最大值：100。</p> 
+     * @return Limit <p>返回记录条数，默认值：10，最大值：100。</p>
      */
     public Long getLimit() {
         return this.Limit;
     }
 
     /**
-     * Set 返回记录条数，默认值：10，最大值：100。
-     * @param Limit 返回记录条数，默认值：10，最大值：100。
+     * Set <p>返回记录条数，默认值：10，最大值：100。</p>
+     * @param Limit <p>返回记录条数，默认值：10，最大值：100。</p>
      */
     public void setLimit(Long Limit) {
         this.Limit = Limit;
     }
 
     /**
-     * Get 模板类型过滤条件，不填则返回所有，可选值：
-* Preset：系统预置模板；
-* Custom：用户自定义模板。 
-     * @return Type 模板类型过滤条件，不填则返回所有，可选值：
-* Preset：系统预置模板；
-* Custom：用户自定义模板。
+     * Get <p>模板类型过滤条件，不填则返回所有，可选值：</p><ul><li>Preset：系统预置模板；</li><li>Custom：用户自定义模板。</li></ul> 
+     * @return Type <p>模板类型过滤条件，不填则返回所有，可选值：</p><ul><li>Preset：系统预置模板；</li><li>Custom：用户自定义模板。</li></ul>
      */
     public String getType() {
         return this.Type;
     }
 
     /**
-     * Set 模板类型过滤条件，不填则返回所有，可选值：
-* Preset：系统预置模板；
-* Custom：用户自定义模板。
-     * @param Type 模板类型过滤条件，不填则返回所有，可选值：
-* Preset：系统预置模板；
-* Custom：用户自定义模板。
+     * Set <p>模板类型过滤条件，不填则返回所有，可选值：</p><ul><li>Preset：系统预置模板；</li><li>Custom：用户自定义模板。</li></ul>
+     * @param Type <p>模板类型过滤条件，不填则返回所有，可选值：</p><ul><li>Preset：系统预置模板；</li><li>Custom：用户自定义模板。</li></ul>
      */
     public void setType(String Type) {
         this.Type = Type;
     }
 
     /**
-     * Get 智能擦除模板擦除类型过滤条件。
-- subtitle 去字幕
-- watermark 去水印
-- privacy 隐私保护 
-     * @return EraseType 智能擦除模板擦除类型过滤条件。
-- subtitle 去字幕
-- watermark 去水印
-- privacy 隐私保护
+     * Get <p>智能擦除模板擦除类型过滤条件。</p><ul><li>subtitle 去字幕</li><li>watermark 去水印</li><li>privacy 隐私保护</li></ul> 
+     * @return EraseType <p>智能擦除模板擦除类型过滤条件。</p><ul><li>subtitle 去字幕</li><li>watermark 去水印</li><li>privacy 隐私保护</li></ul>
      */
     public String getEraseType() {
         return this.EraseType;
     }
 
     /**
-     * Set 智能擦除模板擦除类型过滤条件。
-- subtitle 去字幕
-- watermark 去水印
-- privacy 隐私保护
-     * @param EraseType 智能擦除模板擦除类型过滤条件。
-- subtitle 去字幕
-- watermark 去水印
-- privacy 隐私保护
+     * Set <p>智能擦除模板擦除类型过滤条件。</p><ul><li>subtitle 去字幕</li><li>watermark 去水印</li><li>privacy 隐私保护</li></ul>
+     * @param EraseType <p>智能擦除模板擦除类型过滤条件。</p><ul><li>subtitle 去字幕</li><li>watermark 去水印</li><li>privacy 隐私保护</li></ul>
      */
     public void setEraseType(String EraseType) {
         this.EraseType = EraseType;
     }
 
     /**
-     * Get 智能擦除模板名过滤条件，长度限制：64 个字符。 
-     * @return Name 智能擦除模板名过滤条件，长度限制：64 个字符。
+     * Get <p>智能擦除模板名过滤条件，长度限制：64 个字符。</p> 
+     * @return Name <p>智能擦除模板名过滤条件，长度限制：64 个字符。</p>
      */
     public String getName() {
         return this.Name;
     }
 
     /**
-     * Set 智能擦除模板名过滤条件，长度限制：64 个字符。
-     * @param Name 智能擦除模板名过滤条件，长度限制：64 个字符。
+     * Set <p>智能擦除模板名过滤条件，长度限制：64 个字符。</p>
+     * @param Name <p>智能擦除模板名过滤条件，长度限制：64 个字符。</p>
      */
     public void setName(String Name) {
         this.Name = Name;

@@ -250,6 +250,17 @@ public class LiveClient extends AbstractClient{
     }
 
     /**
+     *调用该接口，用于创建数字人直播间。
+     * @param req CreateAvatarRealtimeSessionRequest
+     * @return CreateAvatarRealtimeSessionResponse
+     * @throws TencentCloudSDKException
+     */
+    public CreateAvatarRealtimeSessionResponse CreateAvatarRealtimeSession(CreateAvatarRealtimeSessionRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "CreateAvatarRealtimeSession", CreateAvatarRealtimeSessionResponse.class);
+    }
+
+    /**
      *该接口用来创建新的导播台
      * @param req CreateCasterRequest
      * @return CreateCasterResponse
@@ -316,6 +327,17 @@ public class LiveClient extends AbstractClient{
     public CreateCommonMixStreamResponse CreateCommonMixStream(CreateCommonMixStreamRequest req) throws TencentCloudSDKException{
         req.setSkipSign(false);
         return this.internalRequest(req, "CreateCommonMixStream", CreateCommonMixStreamResponse.class);
+    }
+
+    /**
+     *创建单个字幕模板。
+     * @param req CreateCustomDictTemplateRequest
+     * @return CreateCustomDictTemplateResponse
+     * @throws TencentCloudSDKException
+     */
+    public CreateCustomDictTemplateResponse CreateCustomDictTemplate(CreateCustomDictTemplateRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "CreateCustomDictTemplate", CreateCustomDictTemplateResponse.class);
     }
 
     /**
@@ -660,6 +682,17 @@ public class LiveClient extends AbstractClient{
     }
 
     /**
+     *创建单个字幕模板。
+     * @param req CreateSubtitleTemplateRequest
+     * @return CreateSubtitleTemplateResponse
+     * @throws TencentCloudSDKException
+     */
+    public CreateSubtitleTemplateResponse CreateSubtitleTemplate(CreateSubtitleTemplateRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "CreateSubtitleTemplate", CreateSubtitleTemplateResponse.class);
+    }
+
+    /**
      *创建AI转绘任务
      * @param req CreateVideoRedrawTaskRequest
      * @return CreateVideoRedrawTaskResponse
@@ -791,6 +824,17 @@ public class LiveClient extends AbstractClient{
     public DeleteCasterOutputInfoResponse DeleteCasterOutputInfo(DeleteCasterOutputInfoRequest req) throws TencentCloudSDKException{
         req.setSkipSign(false);
         return this.internalRequest(req, "DeleteCasterOutputInfo", DeleteCasterOutputInfoResponse.class);
+    }
+
+    /**
+     *删除字幕热词模板。
+     * @param req DeleteCustomDictTemplateRequest
+     * @return DeleteCustomDictTemplateResponse
+     * @throws TencentCloudSDKException
+     */
+    public DeleteCustomDictTemplateResponse DeleteCustomDictTemplate(DeleteCustomDictTemplateRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DeleteCustomDictTemplate", DeleteCustomDictTemplateResponse.class);
     }
 
     /**
@@ -1084,6 +1128,17 @@ DomainName+AppName+StreamName+TemplateId唯一标识单个转码规则，如需�
     }
 
     /**
+     *删除字幕模板。
+     * @param req DeleteSubtitleTemplateRequest
+     * @return DeleteSubtitleTemplateResponse
+     * @throws TencentCloudSDKException
+     */
+    public DeleteSubtitleTemplateResponse DeleteSubtitleTemplate(DeleteSubtitleTemplateRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DeleteSubtitleTemplate", DeleteSubtitleTemplateResponse.class);
+    }
+
+    /**
      *查询视频转绘任务
      * @param req DescribeAIGCTaskStatusRequest
      * @return DescribeAIGCTaskStatusResponse
@@ -1203,6 +1258,17 @@ DomainName+AppName+StreamName+TemplateId唯一标识单个转码规则，如需�
     public DescribeAvatarEditingLiveResponse DescribeAvatarEditingLive(DescribeAvatarEditingLiveRequest req) throws TencentCloudSDKException{
         req.setSkipSign(false);
         return this.internalRequest(req, "DescribeAvatarEditingLive", DescribeAvatarEditingLiveResponse.class);
+    }
+
+    /**
+     *调用该接口，查询数字人直播间信息列表。
+     * @param req DescribeAvatarRealtimeSessionRequest
+     * @return DescribeAvatarRealtimeSessionResponse
+     * @throws TencentCloudSDKException
+     */
+    public DescribeAvatarRealtimeSessionResponse DescribeAvatarRealtimeSession(DescribeAvatarRealtimeSessionRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DescribeAvatarRealtimeSession", DescribeAvatarRealtimeSessionResponse.class);
     }
 
     /**
@@ -1384,6 +1450,28 @@ DomainName+AppName+StreamName+TemplateId唯一标识单个转码规则，如需�
     public DescribeConcurrentRecordStreamNumResponse DescribeConcurrentRecordStreamNum(DescribeConcurrentRecordStreamNumRequest req) throws TencentCloudSDKException{
         req.setSkipSign(false);
         return this.internalRequest(req, "DescribeConcurrentRecordStreamNum", DescribeConcurrentRecordStreamNumResponse.class);
+    }
+
+    /**
+     *获取单个字幕热词模板。
+     * @param req DescribeCustomDictTemplateRequest
+     * @return DescribeCustomDictTemplateResponse
+     * @throws TencentCloudSDKException
+     */
+    public DescribeCustomDictTemplateResponse DescribeCustomDictTemplate(DescribeCustomDictTemplateRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DescribeCustomDictTemplate", DescribeCustomDictTemplateResponse.class);
+    }
+
+    /**
+     *返回当前用户的字幕热词模板列表。
+     * @param req DescribeCustomDictTemplatesRequest
+     * @return DescribeCustomDictTemplatesResponse
+     * @throws TencentCloudSDKException
+     */
+    public DescribeCustomDictTemplatesResponse DescribeCustomDictTemplates(DescribeCustomDictTemplatesRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DescribeCustomDictTemplates", DescribeCustomDictTemplatesResponse.class);
     }
 
     /**
@@ -2377,6 +2465,28 @@ DomainName+AppName+StreamName+TemplateId唯一标识单个转码规则，如需�
     }
 
     /**
+     *获取单个字幕模板。
+     * @param req DescribeSubtitleTemplateRequest
+     * @return DescribeSubtitleTemplateResponse
+     * @throws TencentCloudSDKException
+     */
+    public DescribeSubtitleTemplateResponse DescribeSubtitleTemplate(DescribeSubtitleTemplateRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DescribeSubtitleTemplate", DescribeSubtitleTemplateResponse.class);
+    }
+
+    /**
+     *返回当前用户的字幕模板列表。
+     * @param req DescribeSubtitleTemplatesRequest
+     * @return DescribeSubtitleTemplatesResponse
+     * @throws TencentCloudSDKException
+     */
+    public DescribeSubtitleTemplatesResponse DescribeSubtitleTemplates(DescribeSubtitleTemplatesRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DescribeSubtitleTemplates", DescribeSubtitleTemplatesResponse.class);
+    }
+
+    /**
      *前提调用 DescribeTimeShiftStreamList 获得请求必要参数。查询指定范围内的时移流录制详情，最大支持24小时范围查询。
      * @param req DescribeTimeShiftRecordDetailRequest
      * @return DescribeTimeShiftRecordDetailResponse
@@ -2531,6 +2641,17 @@ DomainName+AppName+StreamName+TemplateId唯一标识单个转码规则，如需�
     }
 
     /**
+     *调用该接口，用于停止数字人直播间。
+     * @param req InterruptAvatarRealtimeRequest
+     * @return InterruptAvatarRealtimeResponse
+     * @throws TencentCloudSDKException
+     */
+    public InterruptAvatarRealtimeResponse InterruptAvatarRealtime(InterruptAvatarRealtimeRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "InterruptAvatarRealtime", InterruptAvatarRealtimeResponse.class);
+    }
+
+    /**
      *更新关键词库信息，直播审核功能使用。
      * @param req ModifyAuditKeywordLibRequest
      * @return ModifyAuditKeywordLibResponse
@@ -2619,6 +2740,17 @@ DomainName+AppName+StreamName+TemplateId唯一标识单个转码规则，如需�
     public ModifyCasterOutputInfoResponse ModifyCasterOutputInfo(ModifyCasterOutputInfoRequest req) throws TencentCloudSDKException{
         req.setSkipSign(false);
         return this.internalRequest(req, "ModifyCasterOutputInfo", ModifyCasterOutputInfoResponse.class);
+    }
+
+    /**
+     *新增自定义词库模板。
+     * @param req ModifyCustomDictTemplateRequest
+     * @return ModifyCustomDictTemplateResponse
+     * @throws TencentCloudSDKException
+     */
+    public ModifyCustomDictTemplateResponse ModifyCustomDictTemplate(ModifyCustomDictTemplateRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "ModifyCustomDictTemplate", ModifyCustomDictTemplateResponse.class);
     }
 
     /**
@@ -2834,6 +2966,17 @@ DomainName+AppName+StreamName+TemplateId唯一标识单个转码规则，如需�
     }
 
     /**
+     *修改字幕模板。
+     * @param req ModifySubtitleTemplateRequest
+     * @return ModifySubtitleTemplateResponse
+     * @throws TencentCloudSDKException
+     */
+    public ModifySubtitleTemplateResponse ModifySubtitleTemplate(ModifySubtitleTemplateRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "ModifySubtitleTemplate", ModifySubtitleTemplateResponse.class);
+    }
+
+    /**
      *调用该接口，释放导播台实例，但保留所有的配置。
 执行该接口，预监与主监画面停止，第三方推流停止。
 点播文件与直播地址将停止展示，客户自行推到导播台的流需要手动停止。
@@ -2880,6 +3023,17 @@ DomainName+AppName+StreamName+TemplateId唯一标识单个转码规则，如需�
     public ResumeLiveStreamResponse ResumeLiveStream(ResumeLiveStreamRequest req) throws TencentCloudSDKException{
         req.setSkipSign(false);
         return this.internalRequest(req, "ResumeLiveStream", ResumeLiveStreamResponse.class);
+    }
+
+    /**
+     *调用该接口，用于临时驱动数字人播报。
+     * @param req SendAvatarRealtimeTextRequest
+     * @return SendAvatarRealtimeTextResponse
+     * @throws TencentCloudSDKException
+     */
+    public SendAvatarRealtimeTextResponse SendAvatarRealtimeText(SendAvatarRealtimeTextRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "SendAvatarRealtimeText", SendAvatarRealtimeTextResponse.class);
     }
 
     /**
@@ -2957,6 +3111,17 @@ DomainName+AppName+StreamName+TemplateId唯一标识单个转码规则，如需�
     public StopAvatarEditingLiveResponse StopAvatarEditingLive(StopAvatarEditingLiveRequest req) throws TencentCloudSDKException{
         req.setSkipSign(false);
         return this.internalRequest(req, "StopAvatarEditingLive", StopAvatarEditingLiveResponse.class);
+    }
+
+    /**
+     *调用该接口，用于停止数字人直播间。
+     * @param req StopAvatarRealtimeSessionRequest
+     * @return StopAvatarRealtimeSessionResponse
+     * @throws TencentCloudSDKException
+     */
+    public StopAvatarRealtimeSessionResponse StopAvatarRealtimeSession(StopAvatarRealtimeSessionRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "StopAvatarRealtimeSession", StopAvatarRealtimeSessionResponse.class);
     }
 
     /**
@@ -3068,6 +3233,17 @@ DomainName+AppName+StreamName+TemplateId唯一标识单个转码规则，如需�
     public SwitchAvatarEditingSceneResponse SwitchAvatarEditingScene(SwitchAvatarEditingSceneRequest req) throws TencentCloudSDKException{
         req.setSkipSign(false);
         return this.internalRequest(req, "SwitchAvatarEditingScene", SwitchAvatarEditingSceneResponse.class);
+    }
+
+    /**
+     *调用该接口，用于临时驱动数字人播报。
+     * @param req SwitchAvatarRealtimePromptRequest
+     * @return SwitchAvatarRealtimePromptResponse
+     * @throws TencentCloudSDKException
+     */
+    public SwitchAvatarRealtimePromptResponse SwitchAvatarRealtimePrompt(SwitchAvatarRealtimePromptRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "SwitchAvatarRealtimePrompt", SwitchAvatarRealtimePromptResponse.class);
     }
 
     /**

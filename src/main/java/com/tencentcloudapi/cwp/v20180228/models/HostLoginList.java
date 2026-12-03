@@ -241,6 +241,13 @@ public class HostLoginList extends AbstractModel {
     private RecentLoginItem [] RecentLoginList;
 
     /**
+    * <p>机器类型</p>
+    */
+    @SerializedName("MachineType")
+    @Expose
+    private String MachineType;
+
+    /**
      * Get <p>记录Id</p> 
      * @return Id <p>记录Id</p>
      */
@@ -736,6 +743,22 @@ public class HostLoginList extends AbstractModel {
         this.RecentLoginList = RecentLoginList;
     }
 
+    /**
+     * Get <p>机器类型</p> 
+     * @return MachineType <p>机器类型</p>
+     */
+    public String getMachineType() {
+        return this.MachineType;
+    }
+
+    /**
+     * Set <p>机器类型</p>
+     * @param MachineType <p>机器类型</p>
+     */
+    public void setMachineType(String MachineType) {
+        this.MachineType = MachineType;
+    }
+
     public HostLoginList() {
     }
 
@@ -840,6 +863,9 @@ public class HostLoginList extends AbstractModel {
                 this.RecentLoginList[i] = new RecentLoginItem(source.RecentLoginList[i]);
             }
         }
+        if (source.MachineType != null) {
+            this.MachineType = new String(source.MachineType);
+        }
     }
 
 
@@ -878,6 +904,7 @@ public class HostLoginList extends AbstractModel {
         this.setParamSimple(map, prefix + "HarmDescribe", this.HarmDescribe);
         this.setParamSimple(map, prefix + "SuggestScheme", this.SuggestScheme);
         this.setParamArrayObj(map, prefix + "RecentLoginList.", this.RecentLoginList);
+        this.setParamSimple(map, prefix + "MachineType", this.MachineType);
 
     }
 }

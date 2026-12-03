@@ -101,6 +101,27 @@ public class DescribeAgentResponse extends AbstractModel {
     private String AccountId;
 
     /**
+    * 创建人 UIN（建号时落库的 SubAccountUin；主账号自建时为主账号 Uin）。未记录时缺省
+    */
+    @SerializedName("CreatorUin")
+    @Expose
+    private String CreatorUin;
+
+    /**
+    * 记忆开关。读路径恒下发（含 false）；字段缺失 = 状态未知，不得当作关闭。仅 DescribeAgent 读路径填充，CreateAgent / ModifyAgent 回显不下发
+    */
+    @SerializedName("MemoryEnabled")
+    @Expose
+    private Boolean MemoryEnabled;
+
+    /**
+    * Agent 进化开关，口径同 MemoryEnabled。当前只存标志，不产生外部副作用
+    */
+    @SerializedName("MemoryEvolutionEnabled")
+    @Expose
+    private Boolean MemoryEvolutionEnabled;
+
+    /**
     * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
     */
     @SerializedName("RequestId")
@@ -284,6 +305,54 @@ public class DescribeAgentResponse extends AbstractModel {
     }
 
     /**
+     * Get 创建人 UIN（建号时落库的 SubAccountUin；主账号自建时为主账号 Uin）。未记录时缺省 
+     * @return CreatorUin 创建人 UIN（建号时落库的 SubAccountUin；主账号自建时为主账号 Uin）。未记录时缺省
+     */
+    public String getCreatorUin() {
+        return this.CreatorUin;
+    }
+
+    /**
+     * Set 创建人 UIN（建号时落库的 SubAccountUin；主账号自建时为主账号 Uin）。未记录时缺省
+     * @param CreatorUin 创建人 UIN（建号时落库的 SubAccountUin；主账号自建时为主账号 Uin）。未记录时缺省
+     */
+    public void setCreatorUin(String CreatorUin) {
+        this.CreatorUin = CreatorUin;
+    }
+
+    /**
+     * Get 记忆开关。读路径恒下发（含 false）；字段缺失 = 状态未知，不得当作关闭。仅 DescribeAgent 读路径填充，CreateAgent / ModifyAgent 回显不下发 
+     * @return MemoryEnabled 记忆开关。读路径恒下发（含 false）；字段缺失 = 状态未知，不得当作关闭。仅 DescribeAgent 读路径填充，CreateAgent / ModifyAgent 回显不下发
+     */
+    public Boolean getMemoryEnabled() {
+        return this.MemoryEnabled;
+    }
+
+    /**
+     * Set 记忆开关。读路径恒下发（含 false）；字段缺失 = 状态未知，不得当作关闭。仅 DescribeAgent 读路径填充，CreateAgent / ModifyAgent 回显不下发
+     * @param MemoryEnabled 记忆开关。读路径恒下发（含 false）；字段缺失 = 状态未知，不得当作关闭。仅 DescribeAgent 读路径填充，CreateAgent / ModifyAgent 回显不下发
+     */
+    public void setMemoryEnabled(Boolean MemoryEnabled) {
+        this.MemoryEnabled = MemoryEnabled;
+    }
+
+    /**
+     * Get Agent 进化开关，口径同 MemoryEnabled。当前只存标志，不产生外部副作用 
+     * @return MemoryEvolutionEnabled Agent 进化开关，口径同 MemoryEnabled。当前只存标志，不产生外部副作用
+     */
+    public Boolean getMemoryEvolutionEnabled() {
+        return this.MemoryEvolutionEnabled;
+    }
+
+    /**
+     * Set Agent 进化开关，口径同 MemoryEnabled。当前只存标志，不产生外部副作用
+     * @param MemoryEvolutionEnabled Agent 进化开关，口径同 MemoryEnabled。当前只存标志，不产生外部副作用
+     */
+    public void setMemoryEvolutionEnabled(Boolean MemoryEvolutionEnabled) {
+        this.MemoryEvolutionEnabled = MemoryEvolutionEnabled;
+    }
+
+    /**
      * Get 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。 
      * @return RequestId 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
      */
@@ -343,6 +412,15 @@ public class DescribeAgentResponse extends AbstractModel {
         if (source.AccountId != null) {
             this.AccountId = new String(source.AccountId);
         }
+        if (source.CreatorUin != null) {
+            this.CreatorUin = new String(source.CreatorUin);
+        }
+        if (source.MemoryEnabled != null) {
+            this.MemoryEnabled = new Boolean(source.MemoryEnabled);
+        }
+        if (source.MemoryEvolutionEnabled != null) {
+            this.MemoryEvolutionEnabled = new Boolean(source.MemoryEvolutionEnabled);
+        }
         if (source.RequestId != null) {
             this.RequestId = new String(source.RequestId);
         }
@@ -364,6 +442,9 @@ public class DescribeAgentResponse extends AbstractModel {
         this.setParamArrayObj(map, prefix + "RoutingSet.", this.RoutingSet);
         this.setParamObj(map, prefix + "A2AConfig.", this.A2AConfig);
         this.setParamSimple(map, prefix + "AccountId", this.AccountId);
+        this.setParamSimple(map, prefix + "CreatorUin", this.CreatorUin);
+        this.setParamSimple(map, prefix + "MemoryEnabled", this.MemoryEnabled);
+        this.setParamSimple(map, prefix + "MemoryEvolutionEnabled", this.MemoryEvolutionEnabled);
         this.setParamSimple(map, prefix + "RequestId", this.RequestId);
 
     }

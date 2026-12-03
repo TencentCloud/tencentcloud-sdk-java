@@ -87,6 +87,14 @@ public class RequestParam extends AbstractModel {
     private Long Type;
 
     /**
+    * <p>默认值配置</p>
+注意：此字段可能返回 null，表示取不到有效值。
+    */
+    @SerializedName("DefaultValueConfig")
+    @Expose
+    private ParamValueConfig DefaultValueConfig;
+
+    /**
      * Get <p>AnyOf类型的参数</p> 
      * @return AnyOf <p>AnyOf类型的参数</p>
      */
@@ -230,6 +238,26 @@ public class RequestParam extends AbstractModel {
         this.Type = Type;
     }
 
+    /**
+     * Get <p>默认值配置</p>
+注意：此字段可能返回 null，表示取不到有效值。 
+     * @return DefaultValueConfig <p>默认值配置</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public ParamValueConfig getDefaultValueConfig() {
+        return this.DefaultValueConfig;
+    }
+
+    /**
+     * Set <p>默认值配置</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     * @param DefaultValueConfig <p>默认值配置</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public void setDefaultValueConfig(ParamValueConfig DefaultValueConfig) {
+        this.DefaultValueConfig = DefaultValueConfig;
+    }
+
     public RequestParam() {
     }
 
@@ -274,6 +302,9 @@ public class RequestParam extends AbstractModel {
         if (source.Type != null) {
             this.Type = new Long(source.Type);
         }
+        if (source.DefaultValueConfig != null) {
+            this.DefaultValueConfig = new ParamValueConfig(source.DefaultValueConfig);
+        }
     }
 
 
@@ -290,6 +321,7 @@ public class RequestParam extends AbstractModel {
         this.setParamArrayObj(map, prefix + "OneOf.", this.OneOf);
         this.setParamArrayObj(map, prefix + "SubParams.", this.SubParams);
         this.setParamSimple(map, prefix + "Type", this.Type);
+        this.setParamObj(map, prefix + "DefaultValueConfig.", this.DefaultValueConfig);
 
     }
 }

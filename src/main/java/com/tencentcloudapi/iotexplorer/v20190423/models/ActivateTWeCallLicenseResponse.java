@@ -24,21 +24,21 @@ import java.util.HashMap;
 public class ActivateTWeCallLicenseResponse extends AbstractModel {
 
     /**
-    * 设备激活返回数据
+    * <p>设备激活返回数据</p>
     */
     @SerializedName("DeviceList")
     @Expose
     private DeviceActiveResult [] DeviceList;
 
     /**
-    * 设备激活失败返回数据
+    * <p>设备激活失败返回数据</p>
     */
     @SerializedName("FailureList")
     @Expose
     private DeviceActiveResult [] FailureList;
 
     /**
-    * 设备激活成功返回数据
+    * <p>设备激活成功返回数据</p>
     */
     @SerializedName("SuccessList")
     @Expose
@@ -52,8 +52,8 @@ public class ActivateTWeCallLicenseResponse extends AbstractModel {
     private String RequestId;
 
     /**
-     * Get 设备激活返回数据 
-     * @return DeviceList 设备激活返回数据
+     * Get <p>设备激活返回数据</p> 
+     * @return DeviceList <p>设备激活返回数据</p>
      * @deprecated
      */
     @Deprecated
@@ -62,8 +62,8 @@ public class ActivateTWeCallLicenseResponse extends AbstractModel {
     }
 
     /**
-     * Set 设备激活返回数据
-     * @param DeviceList 设备激活返回数据
+     * Set <p>设备激活返回数据</p>
+     * @param DeviceList <p>设备激活返回数据</p>
      * @deprecated
      */
     @Deprecated
@@ -72,32 +72,32 @@ public class ActivateTWeCallLicenseResponse extends AbstractModel {
     }
 
     /**
-     * Get 设备激活失败返回数据 
-     * @return FailureList 设备激活失败返回数据
+     * Get <p>设备激活失败返回数据</p> 
+     * @return FailureList <p>设备激活失败返回数据</p>
      */
     public DeviceActiveResult [] getFailureList() {
         return this.FailureList;
     }
 
     /**
-     * Set 设备激活失败返回数据
-     * @param FailureList 设备激活失败返回数据
+     * Set <p>设备激活失败返回数据</p>
+     * @param FailureList <p>设备激活失败返回数据</p>
      */
     public void setFailureList(DeviceActiveResult [] FailureList) {
         this.FailureList = FailureList;
     }
 
     /**
-     * Get 设备激活成功返回数据 
-     * @return SuccessList 设备激活成功返回数据
+     * Get <p>设备激活成功返回数据</p> 
+     * @return SuccessList <p>设备激活成功返回数据</p>
      */
     public DeviceActiveResult [] getSuccessList() {
         return this.SuccessList;
     }
 
     /**
-     * Set 设备激活成功返回数据
-     * @param SuccessList 设备激活成功返回数据
+     * Set <p>设备激活成功返回数据</p>
+     * @param SuccessList <p>设备激活成功返回数据</p>
      */
     public void setSuccessList(DeviceActiveResult [] SuccessList) {
         this.SuccessList = SuccessList;

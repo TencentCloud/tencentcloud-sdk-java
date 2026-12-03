@@ -1014,6 +1014,9 @@ public enum VpcErrorCode {
      /* 公网Clb不支持该规则。 */
      UNSUPPORTEDOPERATION_CLBPOLICYLIMIT("UnsupportedOperation.ClbPolicyLimit"),
      
+     /* 存在并发操作，请稍后重试。 */
+     UNSUPPORTEDOPERATION_CONCURRENTOPERATION("UnsupportedOperation.ConcurrentOperation"),
+     
      /* 与该VPC下的TKE容器的网段重叠。 */
      UNSUPPORTEDOPERATION_CONFLICTWITHDOCKERROUTE("UnsupportedOperation.ConflictWithDockerRoute"),
      
@@ -1481,6 +1484,9 @@ public enum VpcErrorCode {
      
      /* SSL客户端状态不可用，不支持下载 */
      UNSUPPORTEDOPERATION_SSLCLIENTCERTDISABLEUNSUPPORTEDDOWNLOADSSLCLIENTCERT("UnsupportedOperation.SSLClientCertDisableUnsupportedDownloadSSLClientCert"),
+     
+     /* 托管安全组仅支持托管方操作 */
+     UNSUPPORTEDOPERATION_SECURITYGROUPSERVICEMANAGED("UnsupportedOperation.SecurityGroupServiceManaged"),
      
      /* 服务在当前地域不支持。 */
      UNSUPPORTEDOPERATION_SERVICEUNSUPPORTEDREGION("UnsupportedOperation.ServiceUnsupportedRegion"),

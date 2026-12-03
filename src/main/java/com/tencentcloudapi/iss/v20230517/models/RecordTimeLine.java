@@ -24,72 +24,95 @@ import java.util.HashMap;
 public class RecordTimeLine extends AbstractModel {
 
     /**
-    * 时间片段开始时间，UTC秒数，例如：1662114146
+    * <p>时间片段开始时间，UTC秒数，例如：1662114146</p>
     */
     @SerializedName("Begin")
     @Expose
     private Long Begin;
 
     /**
-    * 时间片段结束时间，UTC秒数，例如：1662114146
+    * <p>时间片段结束时间，UTC秒数，例如：1662114146</p>
     */
     @SerializedName("End")
     @Expose
     private Long End;
 
     /**
-    * 对应时间片段的播放url
+    * <p>对应时间片段的hls播放url</p>
     */
     @SerializedName("HlsUrl")
     @Expose
     private String HlsUrl;
 
     /**
-     * Get 时间片段开始时间，UTC秒数，例如：1662114146 
-     * @return Begin 时间片段开始时间，UTC秒数，例如：1662114146
+    * <p>对应时间片段的flv播放url</p>
+    */
+    @SerializedName("FlvUrl")
+    @Expose
+    private String FlvUrl;
+
+    /**
+     * Get <p>时间片段开始时间，UTC秒数，例如：1662114146</p> 
+     * @return Begin <p>时间片段开始时间，UTC秒数，例如：1662114146</p>
      */
     public Long getBegin() {
         return this.Begin;
     }
 
     /**
-     * Set 时间片段开始时间，UTC秒数，例如：1662114146
-     * @param Begin 时间片段开始时间，UTC秒数，例如：1662114146
+     * Set <p>时间片段开始时间，UTC秒数，例如：1662114146</p>
+     * @param Begin <p>时间片段开始时间，UTC秒数，例如：1662114146</p>
      */
     public void setBegin(Long Begin) {
         this.Begin = Begin;
     }
 
     /**
-     * Get 时间片段结束时间，UTC秒数，例如：1662114146 
-     * @return End 时间片段结束时间，UTC秒数，例如：1662114146
+     * Get <p>时间片段结束时间，UTC秒数，例如：1662114146</p> 
+     * @return End <p>时间片段结束时间，UTC秒数，例如：1662114146</p>
      */
     public Long getEnd() {
         return this.End;
     }
 
     /**
-     * Set 时间片段结束时间，UTC秒数，例如：1662114146
-     * @param End 时间片段结束时间，UTC秒数，例如：1662114146
+     * Set <p>时间片段结束时间，UTC秒数，例如：1662114146</p>
+     * @param End <p>时间片段结束时间，UTC秒数，例如：1662114146</p>
      */
     public void setEnd(Long End) {
         this.End = End;
     }
 
     /**
-     * Get 对应时间片段的播放url 
-     * @return HlsUrl 对应时间片段的播放url
+     * Get <p>对应时间片段的hls播放url</p> 
+     * @return HlsUrl <p>对应时间片段的hls播放url</p>
      */
     public String getHlsUrl() {
         return this.HlsUrl;
     }
 
     /**
-     * Set 对应时间片段的播放url
-     * @param HlsUrl 对应时间片段的播放url
+     * Set <p>对应时间片段的hls播放url</p>
+     * @param HlsUrl <p>对应时间片段的hls播放url</p>
      */
     public void setHlsUrl(String HlsUrl) {
         this.HlsUrl = HlsUrl;
+    }
+
+    /**
+     * Get <p>对应时间片段的flv播放url</p> 
+     * @return FlvUrl <p>对应时间片段的flv播放url</p>
+     */
+    public String getFlvUrl() {
+        return this.FlvUrl;
+    }
+
+    /**
+     * Set <p>对应时间片段的flv播放url</p>
+     * @param FlvUrl <p>对应时间片段的flv播放url</p>
+     */
+    public void setFlvUrl(String FlvUrl) {
+        this.FlvUrl = FlvUrl;
     }
 
     public RecordTimeLine() {
@@ -109,6 +132,9 @@ public class RecordTimeLine extends AbstractModel {
         if (source.HlsUrl != null) {
             this.HlsUrl = new String(source.HlsUrl);
         }
+        if (source.FlvUrl != null) {
+            this.FlvUrl = new String(source.FlvUrl);
+        }
     }
 
 
@@ -119,6 +145,7 @@ public class RecordTimeLine extends AbstractModel {
         this.setParamSimple(map, prefix + "Begin", this.Begin);
         this.setParamSimple(map, prefix + "End", this.End);
         this.setParamSimple(map, prefix + "HlsUrl", this.HlsUrl);
+        this.setParamSimple(map, prefix + "FlvUrl", this.FlvUrl);
 
     }
 }

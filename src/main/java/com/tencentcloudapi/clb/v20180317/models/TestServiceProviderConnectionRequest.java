@@ -66,7 +66,7 @@ public class TestServiceProviderConnectionRequest extends AbstractModel {
     private String ModelProtocol;
 
     /**
-    * <p>BYOK类型，当AccessType为PublicCustom时生效</p>
+    * <p>BYOK类型，当AccessType为PublicCustom时生效</p><p>ConnectionType为IntranetAccess时不传，由平台确定内网地址。</p>
     */
     @SerializedName("ApiBase")
     @Expose
@@ -108,7 +108,7 @@ public class TestServiceProviderConnectionRequest extends AbstractModel {
     private String CMRPrivateNetworkTunnelId;
 
     /**
-    * <p>对应模型的能力</p><p>枚举值：</p><ul><li>chat： 生文能力</li><li>embedding： 向量能力</li><li>rerank： 重排序能力</li><li>video： 生视频能力</li></ul>
+    * <p>对应模型的能力</p><p>枚举值：</p><ul><li>chat： 生文能力</li><li>embedding： 向量能力</li><li>rerank： 重排序能力</li><li>video： 生视频能力</li><li>realtime： 实时语音能力</li></ul><p>realtime 使用 ApiBase 与 EndpointPath 单端点配置，EndpointPath 必填，不支持 HealthCheckProtocol。默认采用 Model 健康检查，也可采用 Service 方式。</p>
     */
     @SerializedName("Capability")
     @Expose
@@ -134,6 +134,20 @@ public class TestServiceProviderConnectionRequest extends AbstractModel {
     @SerializedName("HealthCheckPath")
     @Expose
     private String HealthCheckPath;
+
+    /**
+    * <p>连接方式。可选值：Public（沿用原有接入方式）、IntranetAccess（内网接入 / Intranet Access）。内网接入当前仅适用于TokenHub按量服务，不支持Token Plan。内网地址及文本请求路径由平台确定，不传ApiBase、HostHeader、VerifySSL或私网管道参数。</p><p>通过ProviderKeyId读取已有接入时，不传则使用已保存的连接方式，显式传入必须与实例一致；其他情况不传默认Public。创建前内网测试须提供ModelProvider=tokenhub、ModelProtocol=tokenhub、ProviderKey、Models及IntranetSite；文本协议通过已有HealthCheckProtocol选择，无需填写EndpointPath。Service探测路径由平台确定，无需填写HealthCheckPath。</p>
+    */
+    @SerializedName("ConnectionType")
+    @Expose
+    private String ConnectionType;
+
+    /**
+    * <p>内网接入站点，标识用户选择的账号站点及地域，取值与CreateModel的IntranetSite一致。仅ConnectionType=IntranetAccess时有效；Public时不允许传入。</p><p>支持中英文输入，取值须与下列文案之一完全一致（英文 / 中文等价）：</p><ul><li>Mainland Account (Guangzhou) - Pay-as-you-go / 国内站（广州）· 按量计费：国内站账号，广州地域</li><li>Mainland Account (Singapore) - Pay-as-you-go / 国内站（新加坡）· 按量计费：国内站账号，新加坡地域</li><li>International Account (Guangzhou) - Pay-as-you-go / 国际站（广州）· 按量计费：国际站账号，广州地域</li><li>International Account (Singapore) - Pay-as-you-go / 国际站（新加坡）· 按量计费：国际站账号，新加坡地域</li></ul><p>创建前测试/查询内网时必填，服务端按该站点地域确定内网目标，不再按主账号站点及公共参数Region推断，以保证测试目标与CreateModel最终创建的目标一致。通过ServiceProviderId或ProviderKeyId读取已有内网接入时可不传，使用实例已保存的站点；显式传入必须与实例一致。取值不在上述范围内或该站点地域未配置内网目标时返回InvalidParameter。</p>
+    */
+    @SerializedName("IntranetSite")
+    @Expose
+    private String IntranetSite;
 
     /**
      * Get <p>需要探测的模型列表</p><p>入参限制：上限为20个模型</p> 
@@ -232,16 +246,16 @@ public class TestServiceProviderConnectionRequest extends AbstractModel {
     }
 
     /**
-     * Get <p>BYOK类型，当AccessType为PublicCustom时生效</p> 
-     * @return ApiBase <p>BYOK类型，当AccessType为PublicCustom时生效</p>
+     * Get <p>BYOK类型，当AccessType为PublicCustom时生效</p><p>ConnectionType为IntranetAccess时不传，由平台确定内网地址。</p> 
+     * @return ApiBase <p>BYOK类型，当AccessType为PublicCustom时生效</p><p>ConnectionType为IntranetAccess时不传，由平台确定内网地址。</p>
      */
     public String getApiBase() {
         return this.ApiBase;
     }
 
     /**
-     * Set <p>BYOK类型，当AccessType为PublicCustom时生效</p>
-     * @param ApiBase <p>BYOK类型，当AccessType为PublicCustom时生效</p>
+     * Set <p>BYOK类型，当AccessType为PublicCustom时生效</p><p>ConnectionType为IntranetAccess时不传，由平台确定内网地址。</p>
+     * @param ApiBase <p>BYOK类型，当AccessType为PublicCustom时生效</p><p>ConnectionType为IntranetAccess时不传，由平台确定内网地址。</p>
      */
     public void setApiBase(String ApiBase) {
         this.ApiBase = ApiBase;
@@ -328,16 +342,16 @@ public class TestServiceProviderConnectionRequest extends AbstractModel {
     }
 
     /**
-     * Get <p>对应模型的能力</p><p>枚举值：</p><ul><li>chat： 生文能力</li><li>embedding： 向量能力</li><li>rerank： 重排序能力</li><li>video： 生视频能力</li></ul> 
-     * @return Capability <p>对应模型的能力</p><p>枚举值：</p><ul><li>chat： 生文能力</li><li>embedding： 向量能力</li><li>rerank： 重排序能力</li><li>video： 生视频能力</li></ul>
+     * Get <p>对应模型的能力</p><p>枚举值：</p><ul><li>chat： 生文能力</li><li>embedding： 向量能力</li><li>rerank： 重排序能力</li><li>video： 生视频能力</li><li>realtime： 实时语音能力</li></ul><p>realtime 使用 ApiBase 与 EndpointPath 单端点配置，EndpointPath 必填，不支持 HealthCheckProtocol。默认采用 Model 健康检查，也可采用 Service 方式。</p> 
+     * @return Capability <p>对应模型的能力</p><p>枚举值：</p><ul><li>chat： 生文能力</li><li>embedding： 向量能力</li><li>rerank： 重排序能力</li><li>video： 生视频能力</li><li>realtime： 实时语音能力</li></ul><p>realtime 使用 ApiBase 与 EndpointPath 单端点配置，EndpointPath 必填，不支持 HealthCheckProtocol。默认采用 Model 健康检查，也可采用 Service 方式。</p>
      */
     public String getCapability() {
         return this.Capability;
     }
 
     /**
-     * Set <p>对应模型的能力</p><p>枚举值：</p><ul><li>chat： 生文能力</li><li>embedding： 向量能力</li><li>rerank： 重排序能力</li><li>video： 生视频能力</li></ul>
-     * @param Capability <p>对应模型的能力</p><p>枚举值：</p><ul><li>chat： 生文能力</li><li>embedding： 向量能力</li><li>rerank： 重排序能力</li><li>video： 生视频能力</li></ul>
+     * Set <p>对应模型的能力</p><p>枚举值：</p><ul><li>chat： 生文能力</li><li>embedding： 向量能力</li><li>rerank： 重排序能力</li><li>video： 生视频能力</li><li>realtime： 实时语音能力</li></ul><p>realtime 使用 ApiBase 与 EndpointPath 单端点配置，EndpointPath 必填，不支持 HealthCheckProtocol。默认采用 Model 健康检查，也可采用 Service 方式。</p>
+     * @param Capability <p>对应模型的能力</p><p>枚举值：</p><ul><li>chat： 生文能力</li><li>embedding： 向量能力</li><li>rerank： 重排序能力</li><li>video： 生视频能力</li><li>realtime： 实时语音能力</li></ul><p>realtime 使用 ApiBase 与 EndpointPath 单端点配置，EndpointPath 必填，不支持 HealthCheckProtocol。默认采用 Model 健康检查，也可采用 Service 方式。</p>
      */
     public void setCapability(String Capability) {
         this.Capability = Capability;
@@ -389,6 +403,38 @@ public class TestServiceProviderConnectionRequest extends AbstractModel {
      */
     public void setHealthCheckPath(String HealthCheckPath) {
         this.HealthCheckPath = HealthCheckPath;
+    }
+
+    /**
+     * Get <p>连接方式。可选值：Public（沿用原有接入方式）、IntranetAccess（内网接入 / Intranet Access）。内网接入当前仅适用于TokenHub按量服务，不支持Token Plan。内网地址及文本请求路径由平台确定，不传ApiBase、HostHeader、VerifySSL或私网管道参数。</p><p>通过ProviderKeyId读取已有接入时，不传则使用已保存的连接方式，显式传入必须与实例一致；其他情况不传默认Public。创建前内网测试须提供ModelProvider=tokenhub、ModelProtocol=tokenhub、ProviderKey、Models及IntranetSite；文本协议通过已有HealthCheckProtocol选择，无需填写EndpointPath。Service探测路径由平台确定，无需填写HealthCheckPath。</p> 
+     * @return ConnectionType <p>连接方式。可选值：Public（沿用原有接入方式）、IntranetAccess（内网接入 / Intranet Access）。内网接入当前仅适用于TokenHub按量服务，不支持Token Plan。内网地址及文本请求路径由平台确定，不传ApiBase、HostHeader、VerifySSL或私网管道参数。</p><p>通过ProviderKeyId读取已有接入时，不传则使用已保存的连接方式，显式传入必须与实例一致；其他情况不传默认Public。创建前内网测试须提供ModelProvider=tokenhub、ModelProtocol=tokenhub、ProviderKey、Models及IntranetSite；文本协议通过已有HealthCheckProtocol选择，无需填写EndpointPath。Service探测路径由平台确定，无需填写HealthCheckPath。</p>
+     */
+    public String getConnectionType() {
+        return this.ConnectionType;
+    }
+
+    /**
+     * Set <p>连接方式。可选值：Public（沿用原有接入方式）、IntranetAccess（内网接入 / Intranet Access）。内网接入当前仅适用于TokenHub按量服务，不支持Token Plan。内网地址及文本请求路径由平台确定，不传ApiBase、HostHeader、VerifySSL或私网管道参数。</p><p>通过ProviderKeyId读取已有接入时，不传则使用已保存的连接方式，显式传入必须与实例一致；其他情况不传默认Public。创建前内网测试须提供ModelProvider=tokenhub、ModelProtocol=tokenhub、ProviderKey、Models及IntranetSite；文本协议通过已有HealthCheckProtocol选择，无需填写EndpointPath。Service探测路径由平台确定，无需填写HealthCheckPath。</p>
+     * @param ConnectionType <p>连接方式。可选值：Public（沿用原有接入方式）、IntranetAccess（内网接入 / Intranet Access）。内网接入当前仅适用于TokenHub按量服务，不支持Token Plan。内网地址及文本请求路径由平台确定，不传ApiBase、HostHeader、VerifySSL或私网管道参数。</p><p>通过ProviderKeyId读取已有接入时，不传则使用已保存的连接方式，显式传入必须与实例一致；其他情况不传默认Public。创建前内网测试须提供ModelProvider=tokenhub、ModelProtocol=tokenhub、ProviderKey、Models及IntranetSite；文本协议通过已有HealthCheckProtocol选择，无需填写EndpointPath。Service探测路径由平台确定，无需填写HealthCheckPath。</p>
+     */
+    public void setConnectionType(String ConnectionType) {
+        this.ConnectionType = ConnectionType;
+    }
+
+    /**
+     * Get <p>内网接入站点，标识用户选择的账号站点及地域，取值与CreateModel的IntranetSite一致。仅ConnectionType=IntranetAccess时有效；Public时不允许传入。</p><p>支持中英文输入，取值须与下列文案之一完全一致（英文 / 中文等价）：</p><ul><li>Mainland Account (Guangzhou) - Pay-as-you-go / 国内站（广州）· 按量计费：国内站账号，广州地域</li><li>Mainland Account (Singapore) - Pay-as-you-go / 国内站（新加坡）· 按量计费：国内站账号，新加坡地域</li><li>International Account (Guangzhou) - Pay-as-you-go / 国际站（广州）· 按量计费：国际站账号，广州地域</li><li>International Account (Singapore) - Pay-as-you-go / 国际站（新加坡）· 按量计费：国际站账号，新加坡地域</li></ul><p>创建前测试/查询内网时必填，服务端按该站点地域确定内网目标，不再按主账号站点及公共参数Region推断，以保证测试目标与CreateModel最终创建的目标一致。通过ServiceProviderId或ProviderKeyId读取已有内网接入时可不传，使用实例已保存的站点；显式传入必须与实例一致。取值不在上述范围内或该站点地域未配置内网目标时返回InvalidParameter。</p> 
+     * @return IntranetSite <p>内网接入站点，标识用户选择的账号站点及地域，取值与CreateModel的IntranetSite一致。仅ConnectionType=IntranetAccess时有效；Public时不允许传入。</p><p>支持中英文输入，取值须与下列文案之一完全一致（英文 / 中文等价）：</p><ul><li>Mainland Account (Guangzhou) - Pay-as-you-go / 国内站（广州）· 按量计费：国内站账号，广州地域</li><li>Mainland Account (Singapore) - Pay-as-you-go / 国内站（新加坡）· 按量计费：国内站账号，新加坡地域</li><li>International Account (Guangzhou) - Pay-as-you-go / 国际站（广州）· 按量计费：国际站账号，广州地域</li><li>International Account (Singapore) - Pay-as-you-go / 国际站（新加坡）· 按量计费：国际站账号，新加坡地域</li></ul><p>创建前测试/查询内网时必填，服务端按该站点地域确定内网目标，不再按主账号站点及公共参数Region推断，以保证测试目标与CreateModel最终创建的目标一致。通过ServiceProviderId或ProviderKeyId读取已有内网接入时可不传，使用实例已保存的站点；显式传入必须与实例一致。取值不在上述范围内或该站点地域未配置内网目标时返回InvalidParameter。</p>
+     */
+    public String getIntranetSite() {
+        return this.IntranetSite;
+    }
+
+    /**
+     * Set <p>内网接入站点，标识用户选择的账号站点及地域，取值与CreateModel的IntranetSite一致。仅ConnectionType=IntranetAccess时有效；Public时不允许传入。</p><p>支持中英文输入，取值须与下列文案之一完全一致（英文 / 中文等价）：</p><ul><li>Mainland Account (Guangzhou) - Pay-as-you-go / 国内站（广州）· 按量计费：国内站账号，广州地域</li><li>Mainland Account (Singapore) - Pay-as-you-go / 国内站（新加坡）· 按量计费：国内站账号，新加坡地域</li><li>International Account (Guangzhou) - Pay-as-you-go / 国际站（广州）· 按量计费：国际站账号，广州地域</li><li>International Account (Singapore) - Pay-as-you-go / 国际站（新加坡）· 按量计费：国际站账号，新加坡地域</li></ul><p>创建前测试/查询内网时必填，服务端按该站点地域确定内网目标，不再按主账号站点及公共参数Region推断，以保证测试目标与CreateModel最终创建的目标一致。通过ServiceProviderId或ProviderKeyId读取已有内网接入时可不传，使用实例已保存的站点；显式传入必须与实例一致。取值不在上述范围内或该站点地域未配置内网目标时返回InvalidParameter。</p>
+     * @param IntranetSite <p>内网接入站点，标识用户选择的账号站点及地域，取值与CreateModel的IntranetSite一致。仅ConnectionType=IntranetAccess时有效；Public时不允许传入。</p><p>支持中英文输入，取值须与下列文案之一完全一致（英文 / 中文等价）：</p><ul><li>Mainland Account (Guangzhou) - Pay-as-you-go / 国内站（广州）· 按量计费：国内站账号，广州地域</li><li>Mainland Account (Singapore) - Pay-as-you-go / 国内站（新加坡）· 按量计费：国内站账号，新加坡地域</li><li>International Account (Guangzhou) - Pay-as-you-go / 国际站（广州）· 按量计费：国际站账号，广州地域</li><li>International Account (Singapore) - Pay-as-you-go / 国际站（新加坡）· 按量计费：国际站账号，新加坡地域</li></ul><p>创建前测试/查询内网时必填，服务端按该站点地域确定内网目标，不再按主账号站点及公共参数Region推断，以保证测试目标与CreateModel最终创建的目标一致。通过ServiceProviderId或ProviderKeyId读取已有内网接入时可不传，使用实例已保存的站点；显式传入必须与实例一致。取值不在上述范围内或该站点地域未配置内网目标时返回InvalidParameter。</p>
+     */
+    public void setIntranetSite(String IntranetSite) {
+        this.IntranetSite = IntranetSite;
     }
 
     public TestServiceProviderConnectionRequest() {
@@ -450,6 +496,12 @@ public class TestServiceProviderConnectionRequest extends AbstractModel {
         if (source.HealthCheckPath != null) {
             this.HealthCheckPath = new String(source.HealthCheckPath);
         }
+        if (source.ConnectionType != null) {
+            this.ConnectionType = new String(source.ConnectionType);
+        }
+        if (source.IntranetSite != null) {
+            this.IntranetSite = new String(source.IntranetSite);
+        }
     }
 
 
@@ -473,6 +525,8 @@ public class TestServiceProviderConnectionRequest extends AbstractModel {
         this.setParamSimple(map, prefix + "EndpointPath", this.EndpointPath);
         this.setParamSimple(map, prefix + "HealthCheckMethod", this.HealthCheckMethod);
         this.setParamSimple(map, prefix + "HealthCheckPath", this.HealthCheckPath);
+        this.setParamSimple(map, prefix + "ConnectionType", this.ConnectionType);
+        this.setParamSimple(map, prefix + "IntranetSite", this.IntranetSite);
 
     }
 }

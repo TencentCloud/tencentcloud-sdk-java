@@ -24,26 +24,49 @@ import java.util.HashMap;
 public class SearchTopicRuleRequest extends AbstractModel {
 
     /**
-    * 规则名
+    * <p>规则名</p>
     */
     @SerializedName("RuleName")
     @Expose
     private String RuleName;
 
     /**
-     * Get 规则名 
-     * @return RuleName 规则名
+    * <p>实例id</p>
+    */
+    @SerializedName("InstanceId")
+    @Expose
+    private String InstanceId;
+
+    /**
+     * Get <p>规则名</p> 
+     * @return RuleName <p>规则名</p>
      */
     public String getRuleName() {
         return this.RuleName;
     }
 
     /**
-     * Set 规则名
-     * @param RuleName 规则名
+     * Set <p>规则名</p>
+     * @param RuleName <p>规则名</p>
      */
     public void setRuleName(String RuleName) {
         this.RuleName = RuleName;
+    }
+
+    /**
+     * Get <p>实例id</p> 
+     * @return InstanceId <p>实例id</p>
+     */
+    public String getInstanceId() {
+        return this.InstanceId;
+    }
+
+    /**
+     * Set <p>实例id</p>
+     * @param InstanceId <p>实例id</p>
+     */
+    public void setInstanceId(String InstanceId) {
+        this.InstanceId = InstanceId;
     }
 
     public SearchTopicRuleRequest() {
@@ -57,6 +80,9 @@ public class SearchTopicRuleRequest extends AbstractModel {
         if (source.RuleName != null) {
             this.RuleName = new String(source.RuleName);
         }
+        if (source.InstanceId != null) {
+            this.InstanceId = new String(source.InstanceId);
+        }
     }
 
 
@@ -65,6 +91,7 @@ public class SearchTopicRuleRequest extends AbstractModel {
      */
     public void toMap(HashMap<String, String> map, String prefix) {
         this.setParamSimple(map, prefix + "RuleName", this.RuleName);
+        this.setParamSimple(map, prefix + "InstanceId", this.InstanceId);
 
     }
 }

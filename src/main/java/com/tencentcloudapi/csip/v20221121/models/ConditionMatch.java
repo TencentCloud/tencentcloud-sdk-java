@@ -52,6 +52,20 @@ public class ConditionMatch extends AbstractModel {
     private String MatchType;
 
     /**
+    * <p>节点ID匹配字符串</p>
+    */
+    @SerializedName("NodeIDMatchString")
+    @Expose
+    private String NodeIDMatchString;
+
+    /**
+    * <p>节点名称匹配字符串</p>
+    */
+    @SerializedName("NodeNameMatchString")
+    @Expose
+    private String NodeNameMatchString;
+
+    /**
      * Get <p>镜像ID匹配串（三选一，有且仅有一个非空）</p> 
      * @return ImageIDMatchString <p>镜像ID匹配串（三选一，有且仅有一个非空）</p>
      */
@@ -115,6 +129,38 @@ public class ConditionMatch extends AbstractModel {
         this.MatchType = MatchType;
     }
 
+    /**
+     * Get <p>节点ID匹配字符串</p> 
+     * @return NodeIDMatchString <p>节点ID匹配字符串</p>
+     */
+    public String getNodeIDMatchString() {
+        return this.NodeIDMatchString;
+    }
+
+    /**
+     * Set <p>节点ID匹配字符串</p>
+     * @param NodeIDMatchString <p>节点ID匹配字符串</p>
+     */
+    public void setNodeIDMatchString(String NodeIDMatchString) {
+        this.NodeIDMatchString = NodeIDMatchString;
+    }
+
+    /**
+     * Get <p>节点名称匹配字符串</p> 
+     * @return NodeNameMatchString <p>节点名称匹配字符串</p>
+     */
+    public String getNodeNameMatchString() {
+        return this.NodeNameMatchString;
+    }
+
+    /**
+     * Set <p>节点名称匹配字符串</p>
+     * @param NodeNameMatchString <p>节点名称匹配字符串</p>
+     */
+    public void setNodeNameMatchString(String NodeNameMatchString) {
+        this.NodeNameMatchString = NodeNameMatchString;
+    }
+
     public ConditionMatch() {
     }
 
@@ -135,6 +181,12 @@ public class ConditionMatch extends AbstractModel {
         if (source.MatchType != null) {
             this.MatchType = new String(source.MatchType);
         }
+        if (source.NodeIDMatchString != null) {
+            this.NodeIDMatchString = new String(source.NodeIDMatchString);
+        }
+        if (source.NodeNameMatchString != null) {
+            this.NodeNameMatchString = new String(source.NodeNameMatchString);
+        }
     }
 
 
@@ -146,6 +198,8 @@ public class ConditionMatch extends AbstractModel {
         this.setParamSimple(map, prefix + "ImageNameMatchString", this.ImageNameMatchString);
         this.setParamSimple(map, prefix + "ImageAddressMatchString", this.ImageAddressMatchString);
         this.setParamSimple(map, prefix + "MatchType", this.MatchType);
+        this.setParamSimple(map, prefix + "NodeIDMatchString", this.NodeIDMatchString);
+        this.setParamSimple(map, prefix + "NodeNameMatchString", this.NodeNameMatchString);
 
     }
 }

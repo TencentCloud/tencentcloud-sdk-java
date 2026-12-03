@@ -24,125 +24,115 @@ import java.util.HashMap;
 public class DescribeSnapshotByTimeOffsetTemplatesRequest extends AbstractModel {
 
     /**
-    * 指定时间点截图模板唯一标识过滤条件，数组长度限制：100。
+    * <p>指定时间点截图模板唯一标识过滤条件，数组长度限制：100。</p>
     */
     @SerializedName("Definitions")
     @Expose
     private Long [] Definitions;
 
     /**
-    * 分页偏移量，默认值：0。
+    * <p>分页偏移量，默认值：0。</p>
     */
     @SerializedName("Offset")
     @Expose
     private Long Offset;
 
     /**
-    * 返回记录条数，默认值：10，最大值：100。
+    * <p>返回记录条数，默认值：10，最大值：100。</p>
     */
     @SerializedName("Limit")
     @Expose
     private Long Limit;
 
     /**
-    * 模板类型过滤条件，可选值：
-<li>Preset：系统预置模板；</li>
-<li>Custom：用户自定义模板。</li>
+    * <p>模板类型过滤条件，可选值：</p><li>Preset：系统预置模板；</li><li>Custom：用户自定义模板。</li>
     */
     @SerializedName("Type")
     @Expose
     private String Type;
 
     /**
-    * 指定时间点截图模板标识过滤条件，长度限制：64 个字符。
+    * <p>指定时间点截图模板标识过滤条件，长度限制：64 个字符。</p>
     */
     @SerializedName("Name")
     @Expose
     private String Name;
 
     /**
-     * Get 指定时间点截图模板唯一标识过滤条件，数组长度限制：100。 
-     * @return Definitions 指定时间点截图模板唯一标识过滤条件，数组长度限制：100。
+     * Get <p>指定时间点截图模板唯一标识过滤条件，数组长度限制：100。</p> 
+     * @return Definitions <p>指定时间点截图模板唯一标识过滤条件，数组长度限制：100。</p>
      */
     public Long [] getDefinitions() {
         return this.Definitions;
     }
 
     /**
-     * Set 指定时间点截图模板唯一标识过滤条件，数组长度限制：100。
-     * @param Definitions 指定时间点截图模板唯一标识过滤条件，数组长度限制：100。
+     * Set <p>指定时间点截图模板唯一标识过滤条件，数组长度限制：100。</p>
+     * @param Definitions <p>指定时间点截图模板唯一标识过滤条件，数组长度限制：100。</p>
      */
     public void setDefinitions(Long [] Definitions) {
         this.Definitions = Definitions;
     }
 
     /**
-     * Get 分页偏移量，默认值：0。 
-     * @return Offset 分页偏移量，默认值：0。
+     * Get <p>分页偏移量，默认值：0。</p> 
+     * @return Offset <p>分页偏移量，默认值：0。</p>
      */
     public Long getOffset() {
         return this.Offset;
     }
 
     /**
-     * Set 分页偏移量，默认值：0。
-     * @param Offset 分页偏移量，默认值：0。
+     * Set <p>分页偏移量，默认值：0。</p>
+     * @param Offset <p>分页偏移量，默认值：0。</p>
      */
     public void setOffset(Long Offset) {
         this.Offset = Offset;
     }
 
     /**
-     * Get 返回记录条数，默认值：10，最大值：100。 
-     * @return Limit 返回记录条数，默认值：10，最大值：100。
+     * Get <p>返回记录条数，默认值：10，最大值：100。</p> 
+     * @return Limit <p>返回记录条数，默认值：10，最大值：100。</p>
      */
     public Long getLimit() {
         return this.Limit;
     }
 
     /**
-     * Set 返回记录条数，默认值：10，最大值：100。
-     * @param Limit 返回记录条数，默认值：10，最大值：100。
+     * Set <p>返回记录条数，默认值：10，最大值：100。</p>
+     * @param Limit <p>返回记录条数，默认值：10，最大值：100。</p>
      */
     public void setLimit(Long Limit) {
         this.Limit = Limit;
     }
 
     /**
-     * Get 模板类型过滤条件，可选值：
-<li>Preset：系统预置模板；</li>
-<li>Custom：用户自定义模板。</li> 
-     * @return Type 模板类型过滤条件，可选值：
-<li>Preset：系统预置模板；</li>
-<li>Custom：用户自定义模板。</li>
+     * Get <p>模板类型过滤条件，可选值：</p><li>Preset：系统预置模板；</li><li>Custom：用户自定义模板。</li> 
+     * @return Type <p>模板类型过滤条件，可选值：</p><li>Preset：系统预置模板；</li><li>Custom：用户自定义模板。</li>
      */
     public String getType() {
         return this.Type;
     }
 
     /**
-     * Set 模板类型过滤条件，可选值：
-<li>Preset：系统预置模板；</li>
-<li>Custom：用户自定义模板。</li>
-     * @param Type 模板类型过滤条件，可选值：
-<li>Preset：系统预置模板；</li>
-<li>Custom：用户自定义模板。</li>
+     * Set <p>模板类型过滤条件，可选值：</p><li>Preset：系统预置模板；</li><li>Custom：用户自定义模板。</li>
+     * @param Type <p>模板类型过滤条件，可选值：</p><li>Preset：系统预置模板；</li><li>Custom：用户自定义模板。</li>
      */
     public void setType(String Type) {
         this.Type = Type;
     }
 
     /**
-     * Get 指定时间点截图模板标识过滤条件，长度限制：64 个字符。 
-     * @return Name 指定时间点截图模板标识过滤条件，长度限制：64 个字符。
+     * Get <p>指定时间点截图模板标识过滤条件，长度限制：64 个字符。</p> 
+     * @return Name <p>指定时间点截图模板标识过滤条件，长度限制：64 个字符。</p>
      */
     public String getName() {
         return this.Name;
     }
 
     /**
-     * Set 指定时间点截图模板标识过滤条件，长度限制：64 个字符。
-     * @param Name 指定时间点截图模板标识过滤条件，长度限制：64 个字符。
+     * Set <p>指定时间点截图模板标识过滤条件，长度限制：64 个字符。</p>
+     * @param Name <p>指定时间点截图模板标识过滤条件，长度限制：64 个字符。</p>
      */
     public void setName(String Name) {
         this.Name = Name;

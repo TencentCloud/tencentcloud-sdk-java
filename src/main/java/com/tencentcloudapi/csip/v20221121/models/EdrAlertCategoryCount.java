@@ -24,7 +24,7 @@ import java.util.HashMap;
 public class EdrAlertCategoryCount extends AbstractModel {
 
     /**
-    * <p>告警大类</p>
+    * <p>告警大类（英文枚举：VIRUS_TROJAN/ABNORMAL_LOGIN/HOST_BEHAVIOR/NETWORK_BEHAVIOR/LINK_ENGINE/K8S_API/CONTAINER_ESCAPE）</p>
     */
     @SerializedName("AlertCategory")
     @Expose
@@ -38,16 +38,16 @@ public class EdrAlertCategoryCount extends AbstractModel {
     private Long Count;
 
     /**
-     * Get <p>告警大类</p> 
-     * @return AlertCategory <p>告警大类</p>
+     * Get <p>告警大类（英文枚举：VIRUS_TROJAN/ABNORMAL_LOGIN/HOST_BEHAVIOR/NETWORK_BEHAVIOR/LINK_ENGINE/K8S_API/CONTAINER_ESCAPE）</p> 
+     * @return AlertCategory <p>告警大类（英文枚举：VIRUS_TROJAN/ABNORMAL_LOGIN/HOST_BEHAVIOR/NETWORK_BEHAVIOR/LINK_ENGINE/K8S_API/CONTAINER_ESCAPE）</p>
      */
     public String getAlertCategory() {
         return this.AlertCategory;
     }
 
     /**
-     * Set <p>告警大类</p>
-     * @param AlertCategory <p>告警大类</p>
+     * Set <p>告警大类（英文枚举：VIRUS_TROJAN/ABNORMAL_LOGIN/HOST_BEHAVIOR/NETWORK_BEHAVIOR/LINK_ENGINE/K8S_API/CONTAINER_ESCAPE）</p>
+     * @param AlertCategory <p>告警大类（英文枚举：VIRUS_TROJAN/ABNORMAL_LOGIN/HOST_BEHAVIOR/NETWORK_BEHAVIOR/LINK_ENGINE/K8S_API/CONTAINER_ESCAPE）</p>
      */
     public void setAlertCategory(String AlertCategory) {
         this.AlertCategory = AlertCategory;

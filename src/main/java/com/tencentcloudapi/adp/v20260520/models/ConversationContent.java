@@ -76,6 +76,14 @@ public class ConversationContent extends AbstractModel {
     private ConversationFileInfo File;
 
     /**
+    * <p>MCP-APP调用信息</p>
+注意：此字段可能返回 null，表示取不到有效值。
+    */
+    @SerializedName("McpApp")
+    @Expose
+    private ConversationMcpApp McpApp;
+
+    /**
     * <p>选项卡列表</p>
     */
     @SerializedName("OptionCardList")
@@ -180,12 +188,12 @@ public class ConversationContent extends AbstractModel {
     private String WorkflowInput;
 
     /**
-    * <p>MCP-APP调用信息</p>
+    * <p>安全输入组件</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
-    @SerializedName("McpApp")
+    @SerializedName("SecureInput")
     @Expose
-    private ConversationMcpApp McpApp;
+    private ConversationSecureInput SecureInput;
 
     /**
      * Get <p>文本内容</p> 
@@ -309,6 +317,26 @@ public class ConversationContent extends AbstractModel {
      */
     public void setFile(ConversationFileInfo File) {
         this.File = File;
+    }
+
+    /**
+     * Get <p>MCP-APP调用信息</p>
+注意：此字段可能返回 null，表示取不到有效值。 
+     * @return McpApp <p>MCP-APP调用信息</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public ConversationMcpApp getMcpApp() {
+        return this.McpApp;
+    }
+
+    /**
+     * Set <p>MCP-APP调用信息</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     * @param McpApp <p>MCP-APP调用信息</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public void setMcpApp(ConversationMcpApp McpApp) {
+        this.McpApp = McpApp;
     }
 
     /**
@@ -560,23 +588,23 @@ public class ConversationContent extends AbstractModel {
     }
 
     /**
-     * Get <p>MCP-APP调用信息</p>
+     * Get <p>安全输入组件</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return McpApp <p>MCP-APP调用信息</p>
+     * @return SecureInput <p>安全输入组件</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
-    public ConversationMcpApp getMcpApp() {
-        return this.McpApp;
+    public ConversationSecureInput getSecureInput() {
+        return this.SecureInput;
     }
 
     /**
-     * Set <p>MCP-APP调用信息</p>
+     * Set <p>安全输入组件</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param McpApp <p>MCP-APP调用信息</p>
+     * @param SecureInput <p>安全输入组件</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
-    public void setMcpApp(ConversationMcpApp McpApp) {
-        this.McpApp = McpApp;
+    public void setSecureInput(ConversationSecureInput SecureInput) {
+        this.SecureInput = SecureInput;
     }
 
     public ConversationContent() {
@@ -613,6 +641,9 @@ public class ConversationContent extends AbstractModel {
         }
         if (source.File != null) {
             this.File = new ConversationFileInfo(source.File);
+        }
+        if (source.McpApp != null) {
+            this.McpApp = new ConversationMcpApp(source.McpApp);
         }
         if (source.OptionCardList != null) {
             this.OptionCardList = new String[source.OptionCardList.length];
@@ -680,8 +711,8 @@ public class ConversationContent extends AbstractModel {
         if (source.WorkflowInput != null) {
             this.WorkflowInput = new String(source.WorkflowInput);
         }
-        if (source.McpApp != null) {
-            this.McpApp = new ConversationMcpApp(source.McpApp);
+        if (source.SecureInput != null) {
+            this.SecureInput = new ConversationSecureInput(source.SecureInput);
         }
     }
 
@@ -697,6 +728,7 @@ public class ConversationContent extends AbstractModel {
         this.setParamSimple(map, prefix + "CustomVariablesData", this.CustomVariablesData);
         this.setParamSimple(map, prefix + "EnterpriseCharts", this.EnterpriseCharts);
         this.setParamObj(map, prefix + "File.", this.File);
+        this.setParamObj(map, prefix + "McpApp.", this.McpApp);
         this.setParamArraySimple(map, prefix + "OptionCardList.", this.OptionCardList);
         this.setParamArraySimple(map, prefix + "OptionCards.", this.OptionCards);
         this.setParamSimple(map, prefix + "OptionMode", this.OptionMode);
@@ -711,7 +743,7 @@ public class ConversationContent extends AbstractModel {
         this.setParamObj(map, prefix + "Widget.", this.Widget);
         this.setParamObj(map, prefix + "WidgetAction.", this.WidgetAction);
         this.setParamSimple(map, prefix + "WorkflowInput", this.WorkflowInput);
-        this.setParamObj(map, prefix + "McpApp.", this.McpApp);
+        this.setParamObj(map, prefix + "SecureInput.", this.SecureInput);
 
     }
 }

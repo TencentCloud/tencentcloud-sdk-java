@@ -52,6 +52,13 @@ public class RecognizeTableAccurateOCRRequest extends AbstractModel {
     private Boolean UseNewModel;
 
     /**
+    * <p>是否输出单元格坐标。注：仅当UseNewModel=true时支持。</p><p>默认值：false</p>
+    */
+    @SerializedName("EnableTableCellCoord")
+    @Expose
+    private Boolean EnableTableCellCoord;
+
+    /**
      * Get <p>图片/PDF的 Base64 值。要求图片/PDF经Base64编码后不超过 10M，分辨率建议600*800以上，且长宽比小于3（短边分辨率大于600, 长边分辨率小于等于短边分辨率的三倍）。支持PNG、JPG、JPEG、BMP、PDF格式。图片的 ImageUrl、ImageBase64 必须提供一个，如果都提供，只使用 ImageUrl。</p> 
      * @return ImageBase64 <p>图片/PDF的 Base64 值。要求图片/PDF经Base64编码后不超过 10M，分辨率建议600*800以上，且长宽比小于3（短边分辨率大于600, 长边分辨率小于等于短边分辨率的三倍）。支持PNG、JPG、JPEG、BMP、PDF格式。图片的 ImageUrl、ImageBase64 必须提供一个，如果都提供，只使用 ImageUrl。</p>
      */
@@ -115,6 +122,22 @@ public class RecognizeTableAccurateOCRRequest extends AbstractModel {
         this.UseNewModel = UseNewModel;
     }
 
+    /**
+     * Get <p>是否输出单元格坐标。注：仅当UseNewModel=true时支持。</p><p>默认值：false</p> 
+     * @return EnableTableCellCoord <p>是否输出单元格坐标。注：仅当UseNewModel=true时支持。</p><p>默认值：false</p>
+     */
+    public Boolean getEnableTableCellCoord() {
+        return this.EnableTableCellCoord;
+    }
+
+    /**
+     * Set <p>是否输出单元格坐标。注：仅当UseNewModel=true时支持。</p><p>默认值：false</p>
+     * @param EnableTableCellCoord <p>是否输出单元格坐标。注：仅当UseNewModel=true时支持。</p><p>默认值：false</p>
+     */
+    public void setEnableTableCellCoord(Boolean EnableTableCellCoord) {
+        this.EnableTableCellCoord = EnableTableCellCoord;
+    }
+
     public RecognizeTableAccurateOCRRequest() {
     }
 
@@ -135,6 +158,9 @@ public class RecognizeTableAccurateOCRRequest extends AbstractModel {
         if (source.UseNewModel != null) {
             this.UseNewModel = new Boolean(source.UseNewModel);
         }
+        if (source.EnableTableCellCoord != null) {
+            this.EnableTableCellCoord = new Boolean(source.EnableTableCellCoord);
+        }
     }
 
 
@@ -146,6 +172,7 @@ public class RecognizeTableAccurateOCRRequest extends AbstractModel {
         this.setParamSimple(map, prefix + "ImageUrl", this.ImageUrl);
         this.setParamSimple(map, prefix + "PdfPageNumber", this.PdfPageNumber);
         this.setParamSimple(map, prefix + "UseNewModel", this.UseNewModel);
+        this.setParamSimple(map, prefix + "EnableTableCellCoord", this.EnableTableCellCoord);
 
     }
 }

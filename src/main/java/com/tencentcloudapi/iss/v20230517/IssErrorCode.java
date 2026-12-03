@@ -72,6 +72,9 @@ public enum IssErrorCode {
      /* 必要请求头参数不能为空 */
      INVALIDPARAMETER_REQUIREDHEADERPARAMETEREMPTY("InvalidParameter.RequiredHeaderParameterEmpty"),
      
+     /* 定位与倍速参数冲突 */
+     INVALIDPARAMETER_SCALEORPOSERROR("InvalidParameter.ScaleOrPosError"),
+     
      /* TaskId不存在 */
      INVALIDPARAMETER_TASKIDNOTEXIST("InvalidParameter.TaskIdNotExist"),
      
@@ -189,6 +192,9 @@ public enum IssErrorCode {
      /* 无效的配置ID */
      INVALIDPARAMETERVALUE_INVALIDCONFIGID("InvalidParameterValue.InvalidConfigId"),
      
+     /* 无效的控制动作 */
+     INVALIDPARAMETERVALUE_INVALIDCONTROLACTION("InvalidParameterValue.InvalidControlAction"),
+     
      /* 无效的描述 */
      INVALIDPARAMETERVALUE_INVALIDDESCRIBE("InvalidParameterValue.InvalidDescribe"),
      
@@ -285,6 +291,9 @@ public enum IssErrorCode {
      /* 无效的计划ID */
      INVALIDPARAMETERVALUE_INVALIDPLANID("InvalidParameterValue.InvalidPlanId"),
      
+     /* 无效的定位位置 */
+     INVALIDPARAMETERVALUE_INVALIDPOSITION("InvalidParameterValue.InvalidPosition"),
+     
      /* 无效的提示词 */
      INVALIDPARAMETERVALUE_INVALIDPROMPT("InvalidParameterValue.InvalidPrompt"),
      
@@ -311,6 +320,9 @@ public enum IssErrorCode {
      
      /* 无效的密钥值，长度或内容不符合规则 */
      INVALIDPARAMETERVALUE_INVALIDSECRET("InvalidParameterValue.InvalidSecret"),
+     
+     /* 无效的录像会话ID，长度或内容不符合规则 */
+     INVALIDPARAMETERVALUE_INVALIDSESSION("InvalidParameterValue.InvalidSession"),
      
      /* 无效的开始时间 */
      INVALIDPARAMETERVALUE_INVALIDSTARTTIME("InvalidParameterValue.InvalidStartTime"),
@@ -594,8 +606,14 @@ public enum IssErrorCode {
      /* 计划不存在 */
      RESOURCENOTFOUND_PLANNOTEXIST("ResourceNotFound.PlanNotExist"),
      
+     /* 该时间点及之后无录像 */
+     RESOURCENOTFOUND_RECORDNODATA("ResourceNotFound.RecordNoData"),
+     
      /* 取回任务不存在 */
      RESOURCENOTFOUND_RETRIEVETASKNOTEXIST("ResourceNotFound.RetrieveTaskNotExist"),
+     
+     /* 回放会话不存在 */
+     RESOURCENOTFOUND_SESSIONNOTEXIST("ResourceNotFound.SessionNotExist"),
      
      /* 截图配置不存在 */
      RESOURCENOTFOUND_SNAPSHOTCONFIGNOTEXIST("ResourceNotFound.SnapshotConfigNotExist"),
@@ -621,6 +639,12 @@ public enum IssErrorCode {
      /* 设备离线 */
      RESOURCEUNAVAILABLE_DEVOFFLINE("ResourceUnavailable.DevOffline"),
      
+     /* 录像读取失败 */
+     RESOURCEUNAVAILABLE_RECORDREADFAILED("ResourceUnavailable.RecordReadFailed"),
+     
+     /* 回放会话已超时 */
+     RESOURCEUNAVAILABLE_SESSIONTIMEOUT("ResourceUnavailable.SessionTimeout"),
+     
      /* 录像已归档 */
      RESOURCEUNAVAILABLE_VIDEOARCHIVED("ResourceUnavailable.VideoArchived"),
      
@@ -643,7 +667,10 @@ public enum IssErrorCode {
      UNSUPPORTEDOPERATION_STREAMTYPEORRESOLUTION("UnsupportedOperation.StreamTypeOrResolution"),
      
      /* 该地域未开通内网服务 */
-     UNSUPPORTEDOPERATION_UNOPENEDINTRANETSERVICESINREGION("UnsupportedOperation.UnopenedIntranetServicesInRegion");
+     UNSUPPORTEDOPERATION_UNOPENEDINTRANETSERVICESINREGION("UnsupportedOperation.UnopenedIntranetServicesInRegion"),
+     
+     /* 录像编码发生变化，无法继续播放 */
+     UNSUPPORTEDOPERATION_UNSUPPORTEDCODEC("UnsupportedOperation.UnsupportedCodec");
      
     private String value;
     private IssErrorCode (String value){

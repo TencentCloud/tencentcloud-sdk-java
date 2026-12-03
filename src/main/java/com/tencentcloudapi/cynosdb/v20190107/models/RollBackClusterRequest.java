@@ -24,217 +24,207 @@ import java.util.HashMap;
 public class RollBackClusterRequest extends AbstractModel {
 
     /**
-    * 集群ID
+    * <p>集群ID</p>
     */
     @SerializedName("ClusterId")
     @Expose
     private String ClusterId;
 
     /**
-    * 回档策略 timeRollback-按时间点回档 snapRollback-按备份文件回档
+    * <p>回档策略 timeRollback-按时间点回档 snapRollback-按备份文件回档</p>
     */
     @SerializedName("RollbackStrategy")
     @Expose
     private String RollbackStrategy;
 
     /**
-    * 备份文件ID。
-回档策略为按备份文件回档时必填。
+    * <p>备份文件ID。<br>回档策略为按备份文件回档时必填。</p>
     */
     @SerializedName("RollbackId")
     @Expose
     private Long RollbackId;
 
     /**
-    * 期望回档时间。
-回档策略为timeRollback按时间点回档时必填。
+    * <p>期望回档时间。<br>回档策略为timeRollback按时间点回档时必填。</p>
     */
     @SerializedName("ExpectTime")
     @Expose
     private String ExpectTime;
 
     /**
-    * 期望阈值（已废弃）
+    * <p>期望阈值（已废弃）</p>
     */
     @SerializedName("ExpectTimeThresh")
     @Expose
     private Long ExpectTimeThresh;
 
     /**
-    * 回档数据库列表
+    * <p>回档数据库列表</p>
     */
     @SerializedName("RollbackDatabases")
     @Expose
     private RollbackDatabase [] RollbackDatabases;
 
     /**
-    * 回档数据库表列表
+    * <p>回档数据库表列表</p>
     */
     @SerializedName("RollbackTables")
     @Expose
     private RollbackTable [] RollbackTables;
 
     /**
-    * 按时间点回档模式，full: 普通; db: 快速; table: 极速  （默认是普通）
+    * <p>按时间点回档模式，full: 普通; db: 快速; table: 极速  （默认是普通）</p>
     */
     @SerializedName("RollbackMode")
     @Expose
     private String RollbackMode;
 
     /**
-    * 保险箱id
+    * <p>保险箱id</p>
     */
     @SerializedName("VaultId")
     @Expose
     private String VaultId;
 
     /**
-     * Get 集群ID 
-     * @return ClusterId 集群ID
+     * Get <p>集群ID</p> 
+     * @return ClusterId <p>集群ID</p>
      */
     public String getClusterId() {
         return this.ClusterId;
     }
 
     /**
-     * Set 集群ID
-     * @param ClusterId 集群ID
+     * Set <p>集群ID</p>
+     * @param ClusterId <p>集群ID</p>
      */
     public void setClusterId(String ClusterId) {
         this.ClusterId = ClusterId;
     }
 
     /**
-     * Get 回档策略 timeRollback-按时间点回档 snapRollback-按备份文件回档 
-     * @return RollbackStrategy 回档策略 timeRollback-按时间点回档 snapRollback-按备份文件回档
+     * Get <p>回档策略 timeRollback-按时间点回档 snapRollback-按备份文件回档</p> 
+     * @return RollbackStrategy <p>回档策略 timeRollback-按时间点回档 snapRollback-按备份文件回档</p>
      */
     public String getRollbackStrategy() {
         return this.RollbackStrategy;
     }
 
     /**
-     * Set 回档策略 timeRollback-按时间点回档 snapRollback-按备份文件回档
-     * @param RollbackStrategy 回档策略 timeRollback-按时间点回档 snapRollback-按备份文件回档
+     * Set <p>回档策略 timeRollback-按时间点回档 snapRollback-按备份文件回档</p>
+     * @param RollbackStrategy <p>回档策略 timeRollback-按时间点回档 snapRollback-按备份文件回档</p>
      */
     public void setRollbackStrategy(String RollbackStrategy) {
         this.RollbackStrategy = RollbackStrategy;
     }
 
     /**
-     * Get 备份文件ID。
-回档策略为按备份文件回档时必填。 
-     * @return RollbackId 备份文件ID。
-回档策略为按备份文件回档时必填。
+     * Get <p>备份文件ID。<br>回档策略为按备份文件回档时必填。</p> 
+     * @return RollbackId <p>备份文件ID。<br>回档策略为按备份文件回档时必填。</p>
      */
     public Long getRollbackId() {
         return this.RollbackId;
     }
 
     /**
-     * Set 备份文件ID。
-回档策略为按备份文件回档时必填。
-     * @param RollbackId 备份文件ID。
-回档策略为按备份文件回档时必填。
+     * Set <p>备份文件ID。<br>回档策略为按备份文件回档时必填。</p>
+     * @param RollbackId <p>备份文件ID。<br>回档策略为按备份文件回档时必填。</p>
      */
     public void setRollbackId(Long RollbackId) {
         this.RollbackId = RollbackId;
     }
 
     /**
-     * Get 期望回档时间。
-回档策略为timeRollback按时间点回档时必填。 
-     * @return ExpectTime 期望回档时间。
-回档策略为timeRollback按时间点回档时必填。
+     * Get <p>期望回档时间。<br>回档策略为timeRollback按时间点回档时必填。</p> 
+     * @return ExpectTime <p>期望回档时间。<br>回档策略为timeRollback按时间点回档时必填。</p>
      */
     public String getExpectTime() {
         return this.ExpectTime;
     }
 
     /**
-     * Set 期望回档时间。
-回档策略为timeRollback按时间点回档时必填。
-     * @param ExpectTime 期望回档时间。
-回档策略为timeRollback按时间点回档时必填。
+     * Set <p>期望回档时间。<br>回档策略为timeRollback按时间点回档时必填。</p>
+     * @param ExpectTime <p>期望回档时间。<br>回档策略为timeRollback按时间点回档时必填。</p>
      */
     public void setExpectTime(String ExpectTime) {
         this.ExpectTime = ExpectTime;
     }
 
     /**
-     * Get 期望阈值（已废弃） 
-     * @return ExpectTimeThresh 期望阈值（已废弃）
+     * Get <p>期望阈值（已废弃）</p> 
+     * @return ExpectTimeThresh <p>期望阈值（已废弃）</p>
      */
     public Long getExpectTimeThresh() {
         return this.ExpectTimeThresh;
     }
 
     /**
-     * Set 期望阈值（已废弃）
-     * @param ExpectTimeThresh 期望阈值（已废弃）
+     * Set <p>期望阈值（已废弃）</p>
+     * @param ExpectTimeThresh <p>期望阈值（已废弃）</p>
      */
     public void setExpectTimeThresh(Long ExpectTimeThresh) {
         this.ExpectTimeThresh = ExpectTimeThresh;
     }
 
     /**
-     * Get 回档数据库列表 
-     * @return RollbackDatabases 回档数据库列表
+     * Get <p>回档数据库列表</p> 
+     * @return RollbackDatabases <p>回档数据库列表</p>
      */
     public RollbackDatabase [] getRollbackDatabases() {
         return this.RollbackDatabases;
     }
 
     /**
-     * Set 回档数据库列表
-     * @param RollbackDatabases 回档数据库列表
+     * Set <p>回档数据库列表</p>
+     * @param RollbackDatabases <p>回档数据库列表</p>
      */
     public void setRollbackDatabases(RollbackDatabase [] RollbackDatabases) {
         this.RollbackDatabases = RollbackDatabases;
     }
 
     /**
-     * Get 回档数据库表列表 
-     * @return RollbackTables 回档数据库表列表
+     * Get <p>回档数据库表列表</p> 
+     * @return RollbackTables <p>回档数据库表列表</p>
      */
     public RollbackTable [] getRollbackTables() {
         return this.RollbackTables;
     }
 
     /**
-     * Set 回档数据库表列表
-     * @param RollbackTables 回档数据库表列表
+     * Set <p>回档数据库表列表</p>
+     * @param RollbackTables <p>回档数据库表列表</p>
      */
     public void setRollbackTables(RollbackTable [] RollbackTables) {
         this.RollbackTables = RollbackTables;
     }
 
     /**
-     * Get 按时间点回档模式，full: 普通; db: 快速; table: 极速  （默认是普通） 
-     * @return RollbackMode 按时间点回档模式，full: 普通; db: 快速; table: 极速  （默认是普通）
+     * Get <p>按时间点回档模式，full: 普通; db: 快速; table: 极速  （默认是普通）</p> 
+     * @return RollbackMode <p>按时间点回档模式，full: 普通; db: 快速; table: 极速  （默认是普通）</p>
      */
     public String getRollbackMode() {
         return this.RollbackMode;
     }
 
     /**
-     * Set 按时间点回档模式，full: 普通; db: 快速; table: 极速  （默认是普通）
-     * @param RollbackMode 按时间点回档模式，full: 普通; db: 快速; table: 极速  （默认是普通）
+     * Set <p>按时间点回档模式，full: 普通; db: 快速; table: 极速  （默认是普通）</p>
+     * @param RollbackMode <p>按时间点回档模式，full: 普通; db: 快速; table: 极速  （默认是普通）</p>
      */
     public void setRollbackMode(String RollbackMode) {
         this.RollbackMode = RollbackMode;
     }
 
     /**
-     * Get 保险箱id 
-     * @return VaultId 保险箱id
+     * Get <p>保险箱id</p> 
+     * @return VaultId <p>保险箱id</p>
      */
     public String getVaultId() {
         return this.VaultId;
     }
 
     /**
-     * Set 保险箱id
-     * @param VaultId 保险箱id
+     * Set <p>保险箱id</p>
+     * @param VaultId <p>保险箱id</p>
      */
     public void setVaultId(String VaultId) {
         this.VaultId = VaultId;

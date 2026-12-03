@@ -213,6 +213,13 @@ public class CCN extends AbstractModel {
     private Long ServiceLevelMode;
 
     /**
+    * <p>后付费计费状态</p><p>枚举值：</p><ul><li>NORMAL： 正常</li><li>ISOLATED： 隔离</li></ul>
+    */
+    @SerializedName("PostpaidBillingStatus")
+    @Expose
+    private String PostpaidBillingStatus;
+
+    /**
      * Get <p>云联网唯一ID</p> 
      * @return CcnId <p>云联网唯一ID</p>
      */
@@ -644,6 +651,22 @@ public class CCN extends AbstractModel {
         this.ServiceLevelMode = ServiceLevelMode;
     }
 
+    /**
+     * Get <p>后付费计费状态</p><p>枚举值：</p><ul><li>NORMAL： 正常</li><li>ISOLATED： 隔离</li></ul> 
+     * @return PostpaidBillingStatus <p>后付费计费状态</p><p>枚举值：</p><ul><li>NORMAL： 正常</li><li>ISOLATED： 隔离</li></ul>
+     */
+    public String getPostpaidBillingStatus() {
+        return this.PostpaidBillingStatus;
+    }
+
+    /**
+     * Set <p>后付费计费状态</p><p>枚举值：</p><ul><li>NORMAL： 正常</li><li>ISOLATED： 隔离</li></ul>
+     * @param PostpaidBillingStatus <p>后付费计费状态</p><p>枚举值：</p><ul><li>NORMAL： 正常</li><li>ISOLATED： 隔离</li></ul>
+     */
+    public void setPostpaidBillingStatus(String PostpaidBillingStatus) {
+        this.PostpaidBillingStatus = PostpaidBillingStatus;
+    }
+
     public CCN() {
     }
 
@@ -736,6 +759,9 @@ public class CCN extends AbstractModel {
         if (source.ServiceLevelMode != null) {
             this.ServiceLevelMode = new Long(source.ServiceLevelMode);
         }
+        if (source.PostpaidBillingStatus != null) {
+            this.PostpaidBillingStatus = new String(source.PostpaidBillingStatus);
+        }
     }
 
 
@@ -770,6 +796,7 @@ public class CCN extends AbstractModel {
         this.setParamSimple(map, prefix + "RouteTablePolicyValueCommunityFlag", this.RouteTablePolicyValueCommunityFlag);
         this.setParamSimple(map, prefix + "PolicyBasedRoutingFlag", this.PolicyBasedRoutingFlag);
         this.setParamSimple(map, prefix + "ServiceLevelMode", this.ServiceLevelMode);
+        this.setParamSimple(map, prefix + "PostpaidBillingStatus", this.PostpaidBillingStatus);
 
     }
 }

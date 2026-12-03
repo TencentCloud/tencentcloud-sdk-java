@@ -24,14 +24,14 @@ import java.util.HashMap;
 public class ModifyPolicyResponse extends AbstractModel {
 
     /**
-    * 添加关联失败的现场设备ID列表
+    * <p>添加关联失败的现场设备ID列表</p>
     */
     @SerializedName("FailedInsertIds")
     @Expose
     private String [] FailedInsertIds;
 
     /**
-    * 解除关联失败的现场设备ID列表
+    * <p>解除关联失败的现场设备ID列表</p>
     */
     @SerializedName("FailedDeleteIds")
     @Expose
@@ -45,32 +45,32 @@ public class ModifyPolicyResponse extends AbstractModel {
     private String RequestId;
 
     /**
-     * Get 添加关联失败的现场设备ID列表 
-     * @return FailedInsertIds 添加关联失败的现场设备ID列表
+     * Get <p>添加关联失败的现场设备ID列表</p> 
+     * @return FailedInsertIds <p>添加关联失败的现场设备ID列表</p>
      */
     public String [] getFailedInsertIds() {
         return this.FailedInsertIds;
     }
 
     /**
-     * Set 添加关联失败的现场设备ID列表
-     * @param FailedInsertIds 添加关联失败的现场设备ID列表
+     * Set <p>添加关联失败的现场设备ID列表</p>
+     * @param FailedInsertIds <p>添加关联失败的现场设备ID列表</p>
      */
     public void setFailedInsertIds(String [] FailedInsertIds) {
         this.FailedInsertIds = FailedInsertIds;
     }
 
     /**
-     * Get 解除关联失败的现场设备ID列表 
-     * @return FailedDeleteIds 解除关联失败的现场设备ID列表
+     * Get <p>解除关联失败的现场设备ID列表</p> 
+     * @return FailedDeleteIds <p>解除关联失败的现场设备ID列表</p>
      */
     public String [] getFailedDeleteIds() {
         return this.FailedDeleteIds;
     }
 
     /**
-     * Set 解除关联失败的现场设备ID列表
-     * @param FailedDeleteIds 解除关联失败的现场设备ID列表
+     * Set <p>解除关联失败的现场设备ID列表</p>
+     * @param FailedDeleteIds <p>解除关联失败的现场设备ID列表</p>
      */
     public void setFailedDeleteIds(String [] FailedDeleteIds) {
         this.FailedDeleteIds = FailedDeleteIds;

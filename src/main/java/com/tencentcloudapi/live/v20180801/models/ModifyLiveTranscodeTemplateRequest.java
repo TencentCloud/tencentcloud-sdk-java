@@ -185,6 +185,41 @@ public class ModifyLiveTranscodeTemplateRequest extends AbstractModel {
     private ChildTemplateInfo [] AdaptiveChildren;
 
     /**
+    * <p>HLS 分片类型。<br>可选值：ts、fmp4。<br>注：编码方式为 H.265 时生效。</p>
+    */
+    @SerializedName("HlsContainerFormat")
+    @Expose
+    private String HlsContainerFormat;
+
+    /**
+    * <p>编码标签。<br>可选值：hvc1、hev1。<br>注：HLS 分片类型选择 fmp4 时生效。</p>
+    */
+    @SerializedName("HlsMp4VideoCodecTag")
+    @Expose
+    private String HlsMp4VideoCodecTag;
+
+    /**
+    * <p>人脸模糊功能。<br>0 或不传：关闭。<br>1：开启。</p>
+    */
+    @SerializedName("OpenFaceBlur")
+    @Expose
+    private Long OpenFaceBlur;
+
+    /**
+    * <p>响度。</p>
+    */
+    @SerializedName("Loudness")
+    @Expose
+    private Float Loudness;
+
+    /**
+    * <p>直播字幕模板 Id 。</p>
+    */
+    @SerializedName("SubtitleTemplateId")
+    @Expose
+    private Long SubtitleTemplateId;
+
+    /**
     * <p>是否智能降码，1 表示智能降码。</p>
     */
     @SerializedName("AudienceDrivenTranscode")
@@ -197,6 +232,41 @@ public class ModifyLiveTranscodeTemplateRequest extends AbstractModel {
     @SerializedName("AudienceThreshold")
     @Expose
     private Long AudienceThreshold;
+
+    /**
+    * <p>音频采样率</p><p>单位：Hz</p><p>仅支持枚举值 44100、48000，0表示不配置该项</p>
+    */
+    @SerializedName("AudioSampleRate")
+    @Expose
+    private Long AudioSampleRate;
+
+    /**
+    * <p>音频声道：1/2</p><p>单位：路</p>
+    */
+    @SerializedName("AudioChannels")
+    @Expose
+    private Long AudioChannels;
+
+    /**
+    * <p>是否透传 SEI 信息</p><p>0=否，1=是</p>
+    */
+    @SerializedName("PassthroughSEI")
+    @Expose
+    private Long PassthroughSEI;
+
+    /**
+    * <p>无人观看时停止时长阈值</p><p>单位：秒</p><p>范围为15 ~ 86400，0表示不配置该项；只支持普通转码跟极速高清模版  自适应码率模版不支持转码停止时长。</p>
+    */
+    @SerializedName("IdleStopTime")
+    @Expose
+    private Long IdleStopTime;
+
+    /**
+    * <p>视频码率上限：101 ~ 2000kbps，0表示不配置该项</p><p>单位：kbps</p>
+    */
+    @SerializedName("MaxVideoBitrate")
+    @Expose
+    private Long MaxVideoBitrate;
 
     /**
      * Get <p>模板 Id。</p> 
@@ -567,6 +637,86 @@ public class ModifyLiveTranscodeTemplateRequest extends AbstractModel {
     }
 
     /**
+     * Get <p>HLS 分片类型。<br>可选值：ts、fmp4。<br>注：编码方式为 H.265 时生效。</p> 
+     * @return HlsContainerFormat <p>HLS 分片类型。<br>可选值：ts、fmp4。<br>注：编码方式为 H.265 时生效。</p>
+     */
+    public String getHlsContainerFormat() {
+        return this.HlsContainerFormat;
+    }
+
+    /**
+     * Set <p>HLS 分片类型。<br>可选值：ts、fmp4。<br>注：编码方式为 H.265 时生效。</p>
+     * @param HlsContainerFormat <p>HLS 分片类型。<br>可选值：ts、fmp4。<br>注：编码方式为 H.265 时生效。</p>
+     */
+    public void setHlsContainerFormat(String HlsContainerFormat) {
+        this.HlsContainerFormat = HlsContainerFormat;
+    }
+
+    /**
+     * Get <p>编码标签。<br>可选值：hvc1、hev1。<br>注：HLS 分片类型选择 fmp4 时生效。</p> 
+     * @return HlsMp4VideoCodecTag <p>编码标签。<br>可选值：hvc1、hev1。<br>注：HLS 分片类型选择 fmp4 时生效。</p>
+     */
+    public String getHlsMp4VideoCodecTag() {
+        return this.HlsMp4VideoCodecTag;
+    }
+
+    /**
+     * Set <p>编码标签。<br>可选值：hvc1、hev1。<br>注：HLS 分片类型选择 fmp4 时生效。</p>
+     * @param HlsMp4VideoCodecTag <p>编码标签。<br>可选值：hvc1、hev1。<br>注：HLS 分片类型选择 fmp4 时生效。</p>
+     */
+    public void setHlsMp4VideoCodecTag(String HlsMp4VideoCodecTag) {
+        this.HlsMp4VideoCodecTag = HlsMp4VideoCodecTag;
+    }
+
+    /**
+     * Get <p>人脸模糊功能。<br>0 或不传：关闭。<br>1：开启。</p> 
+     * @return OpenFaceBlur <p>人脸模糊功能。<br>0 或不传：关闭。<br>1：开启。</p>
+     */
+    public Long getOpenFaceBlur() {
+        return this.OpenFaceBlur;
+    }
+
+    /**
+     * Set <p>人脸模糊功能。<br>0 或不传：关闭。<br>1：开启。</p>
+     * @param OpenFaceBlur <p>人脸模糊功能。<br>0 或不传：关闭。<br>1：开启。</p>
+     */
+    public void setOpenFaceBlur(Long OpenFaceBlur) {
+        this.OpenFaceBlur = OpenFaceBlur;
+    }
+
+    /**
+     * Get <p>响度。</p> 
+     * @return Loudness <p>响度。</p>
+     */
+    public Float getLoudness() {
+        return this.Loudness;
+    }
+
+    /**
+     * Set <p>响度。</p>
+     * @param Loudness <p>响度。</p>
+     */
+    public void setLoudness(Float Loudness) {
+        this.Loudness = Loudness;
+    }
+
+    /**
+     * Get <p>直播字幕模板 Id 。</p> 
+     * @return SubtitleTemplateId <p>直播字幕模板 Id 。</p>
+     */
+    public Long getSubtitleTemplateId() {
+        return this.SubtitleTemplateId;
+    }
+
+    /**
+     * Set <p>直播字幕模板 Id 。</p>
+     * @param SubtitleTemplateId <p>直播字幕模板 Id 。</p>
+     */
+    public void setSubtitleTemplateId(Long SubtitleTemplateId) {
+        this.SubtitleTemplateId = SubtitleTemplateId;
+    }
+
+    /**
      * Get <p>是否智能降码，1 表示智能降码。</p> 
      * @return AudienceDrivenTranscode <p>是否智能降码，1 表示智能降码。</p>
      */
@@ -596,6 +746,86 @@ public class ModifyLiveTranscodeTemplateRequest extends AbstractModel {
      */
     public void setAudienceThreshold(Long AudienceThreshold) {
         this.AudienceThreshold = AudienceThreshold;
+    }
+
+    /**
+     * Get <p>音频采样率</p><p>单位：Hz</p><p>仅支持枚举值 44100、48000，0表示不配置该项</p> 
+     * @return AudioSampleRate <p>音频采样率</p><p>单位：Hz</p><p>仅支持枚举值 44100、48000，0表示不配置该项</p>
+     */
+    public Long getAudioSampleRate() {
+        return this.AudioSampleRate;
+    }
+
+    /**
+     * Set <p>音频采样率</p><p>单位：Hz</p><p>仅支持枚举值 44100、48000，0表示不配置该项</p>
+     * @param AudioSampleRate <p>音频采样率</p><p>单位：Hz</p><p>仅支持枚举值 44100、48000，0表示不配置该项</p>
+     */
+    public void setAudioSampleRate(Long AudioSampleRate) {
+        this.AudioSampleRate = AudioSampleRate;
+    }
+
+    /**
+     * Get <p>音频声道：1/2</p><p>单位：路</p> 
+     * @return AudioChannels <p>音频声道：1/2</p><p>单位：路</p>
+     */
+    public Long getAudioChannels() {
+        return this.AudioChannels;
+    }
+
+    /**
+     * Set <p>音频声道：1/2</p><p>单位：路</p>
+     * @param AudioChannels <p>音频声道：1/2</p><p>单位：路</p>
+     */
+    public void setAudioChannels(Long AudioChannels) {
+        this.AudioChannels = AudioChannels;
+    }
+
+    /**
+     * Get <p>是否透传 SEI 信息</p><p>0=否，1=是</p> 
+     * @return PassthroughSEI <p>是否透传 SEI 信息</p><p>0=否，1=是</p>
+     */
+    public Long getPassthroughSEI() {
+        return this.PassthroughSEI;
+    }
+
+    /**
+     * Set <p>是否透传 SEI 信息</p><p>0=否，1=是</p>
+     * @param PassthroughSEI <p>是否透传 SEI 信息</p><p>0=否，1=是</p>
+     */
+    public void setPassthroughSEI(Long PassthroughSEI) {
+        this.PassthroughSEI = PassthroughSEI;
+    }
+
+    /**
+     * Get <p>无人观看时停止时长阈值</p><p>单位：秒</p><p>范围为15 ~ 86400，0表示不配置该项；只支持普通转码跟极速高清模版  自适应码率模版不支持转码停止时长。</p> 
+     * @return IdleStopTime <p>无人观看时停止时长阈值</p><p>单位：秒</p><p>范围为15 ~ 86400，0表示不配置该项；只支持普通转码跟极速高清模版  自适应码率模版不支持转码停止时长。</p>
+     */
+    public Long getIdleStopTime() {
+        return this.IdleStopTime;
+    }
+
+    /**
+     * Set <p>无人观看时停止时长阈值</p><p>单位：秒</p><p>范围为15 ~ 86400，0表示不配置该项；只支持普通转码跟极速高清模版  自适应码率模版不支持转码停止时长。</p>
+     * @param IdleStopTime <p>无人观看时停止时长阈值</p><p>单位：秒</p><p>范围为15 ~ 86400，0表示不配置该项；只支持普通转码跟极速高清模版  自适应码率模版不支持转码停止时长。</p>
+     */
+    public void setIdleStopTime(Long IdleStopTime) {
+        this.IdleStopTime = IdleStopTime;
+    }
+
+    /**
+     * Get <p>视频码率上限：101 ~ 2000kbps，0表示不配置该项</p><p>单位：kbps</p> 
+     * @return MaxVideoBitrate <p>视频码率上限：101 ~ 2000kbps，0表示不配置该项</p><p>单位：kbps</p>
+     */
+    public Long getMaxVideoBitrate() {
+        return this.MaxVideoBitrate;
+    }
+
+    /**
+     * Set <p>视频码率上限：101 ~ 2000kbps，0表示不配置该项</p><p>单位：kbps</p>
+     * @param MaxVideoBitrate <p>视频码率上限：101 ~ 2000kbps，0表示不配置该项</p><p>单位：kbps</p>
+     */
+    public void setMaxVideoBitrate(Long MaxVideoBitrate) {
+        this.MaxVideoBitrate = MaxVideoBitrate;
     }
 
     public ModifyLiveTranscodeTemplateRequest() {
@@ -678,11 +908,41 @@ public class ModifyLiveTranscodeTemplateRequest extends AbstractModel {
                 this.AdaptiveChildren[i] = new ChildTemplateInfo(source.AdaptiveChildren[i]);
             }
         }
+        if (source.HlsContainerFormat != null) {
+            this.HlsContainerFormat = new String(source.HlsContainerFormat);
+        }
+        if (source.HlsMp4VideoCodecTag != null) {
+            this.HlsMp4VideoCodecTag = new String(source.HlsMp4VideoCodecTag);
+        }
+        if (source.OpenFaceBlur != null) {
+            this.OpenFaceBlur = new Long(source.OpenFaceBlur);
+        }
+        if (source.Loudness != null) {
+            this.Loudness = new Float(source.Loudness);
+        }
+        if (source.SubtitleTemplateId != null) {
+            this.SubtitleTemplateId = new Long(source.SubtitleTemplateId);
+        }
         if (source.AudienceDrivenTranscode != null) {
             this.AudienceDrivenTranscode = new Long(source.AudienceDrivenTranscode);
         }
         if (source.AudienceThreshold != null) {
             this.AudienceThreshold = new Long(source.AudienceThreshold);
+        }
+        if (source.AudioSampleRate != null) {
+            this.AudioSampleRate = new Long(source.AudioSampleRate);
+        }
+        if (source.AudioChannels != null) {
+            this.AudioChannels = new Long(source.AudioChannels);
+        }
+        if (source.PassthroughSEI != null) {
+            this.PassthroughSEI = new Long(source.PassthroughSEI);
+        }
+        if (source.IdleStopTime != null) {
+            this.IdleStopTime = new Long(source.IdleStopTime);
+        }
+        if (source.MaxVideoBitrate != null) {
+            this.MaxVideoBitrate = new Long(source.MaxVideoBitrate);
         }
     }
 
@@ -714,8 +974,18 @@ public class ModifyLiveTranscodeTemplateRequest extends AbstractModel {
         this.setParamSimple(map, prefix + "DRMTracks", this.DRMTracks);
         this.setParamSimple(map, prefix + "IsAdaptiveBitRate", this.IsAdaptiveBitRate);
         this.setParamArrayObj(map, prefix + "AdaptiveChildren.", this.AdaptiveChildren);
+        this.setParamSimple(map, prefix + "HlsContainerFormat", this.HlsContainerFormat);
+        this.setParamSimple(map, prefix + "HlsMp4VideoCodecTag", this.HlsMp4VideoCodecTag);
+        this.setParamSimple(map, prefix + "OpenFaceBlur", this.OpenFaceBlur);
+        this.setParamSimple(map, prefix + "Loudness", this.Loudness);
+        this.setParamSimple(map, prefix + "SubtitleTemplateId", this.SubtitleTemplateId);
         this.setParamSimple(map, prefix + "AudienceDrivenTranscode", this.AudienceDrivenTranscode);
         this.setParamSimple(map, prefix + "AudienceThreshold", this.AudienceThreshold);
+        this.setParamSimple(map, prefix + "AudioSampleRate", this.AudioSampleRate);
+        this.setParamSimple(map, prefix + "AudioChannels", this.AudioChannels);
+        this.setParamSimple(map, prefix + "PassthroughSEI", this.PassthroughSEI);
+        this.setParamSimple(map, prefix + "IdleStopTime", this.IdleStopTime);
+        this.setParamSimple(map, prefix + "MaxVideoBitrate", this.MaxVideoBitrate);
 
     }
 }

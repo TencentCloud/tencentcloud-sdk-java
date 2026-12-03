@@ -24,45 +24,45 @@ import java.util.HashMap;
 public class ActivateTWeCallLicenseRequest extends AbstractModel {
 
     /**
-    * TWecall类型：0-体验套餐；1-基础版；3-高级版；
+    * <p>微信通话(TWeCall)激活码规格：0-体验套餐；1-基础版；3-高级版；5-纯音频</p><p>枚举值：</p><ul><li>0： 体验套餐</li><li>1： 基础版</li><li>2： 高级版</li><li>5： 纯音频</li></ul>
     */
     @SerializedName("PkgType")
     @Expose
     private Long PkgType;
 
     /**
-    * 参数已弃用，不用传参
+    * <p>参数已弃用，不用传参</p>
     */
     @SerializedName("MiniProgramAppId")
     @Expose
     private String MiniProgramAppId;
 
     /**
-    * 设备列表
+    * <p>待激活的微信通话服务设备列表。每一个Sn必须是在平台创建的产品ID_设备名称的组合</p>
     */
     @SerializedName("DeviceList")
     @Expose
     private TWeCallInfo [] DeviceList;
 
     /**
-     * Get TWecall类型：0-体验套餐；1-基础版；3-高级版； 
-     * @return PkgType TWecall类型：0-体验套餐；1-基础版；3-高级版；
+     * Get <p>微信通话(TWeCall)激活码规格：0-体验套餐；1-基础版；3-高级版；5-纯音频</p><p>枚举值：</p><ul><li>0： 体验套餐</li><li>1： 基础版</li><li>2： 高级版</li><li>5： 纯音频</li></ul> 
+     * @return PkgType <p>微信通话(TWeCall)激活码规格：0-体验套餐；1-基础版；3-高级版；5-纯音频</p><p>枚举值：</p><ul><li>0： 体验套餐</li><li>1： 基础版</li><li>2： 高级版</li><li>5： 纯音频</li></ul>
      */
     public Long getPkgType() {
         return this.PkgType;
     }
 
     /**
-     * Set TWecall类型：0-体验套餐；1-基础版；3-高级版；
-     * @param PkgType TWecall类型：0-体验套餐；1-基础版；3-高级版；
+     * Set <p>微信通话(TWeCall)激活码规格：0-体验套餐；1-基础版；3-高级版；5-纯音频</p><p>枚举值：</p><ul><li>0： 体验套餐</li><li>1： 基础版</li><li>2： 高级版</li><li>5： 纯音频</li></ul>
+     * @param PkgType <p>微信通话(TWeCall)激活码规格：0-体验套餐；1-基础版；3-高级版；5-纯音频</p><p>枚举值：</p><ul><li>0： 体验套餐</li><li>1： 基础版</li><li>2： 高级版</li><li>5： 纯音频</li></ul>
      */
     public void setPkgType(Long PkgType) {
         this.PkgType = PkgType;
     }
 
     /**
-     * Get 参数已弃用，不用传参 
-     * @return MiniProgramAppId 参数已弃用，不用传参
+     * Get <p>参数已弃用，不用传参</p> 
+     * @return MiniProgramAppId <p>参数已弃用，不用传参</p>
      * @deprecated
      */
     @Deprecated
@@ -71,8 +71,8 @@ public class ActivateTWeCallLicenseRequest extends AbstractModel {
     }
 
     /**
-     * Set 参数已弃用，不用传参
-     * @param MiniProgramAppId 参数已弃用，不用传参
+     * Set <p>参数已弃用，不用传参</p>
+     * @param MiniProgramAppId <p>参数已弃用，不用传参</p>
      * @deprecated
      */
     @Deprecated
@@ -81,16 +81,16 @@ public class ActivateTWeCallLicenseRequest extends AbstractModel {
     }
 
     /**
-     * Get 设备列表 
-     * @return DeviceList 设备列表
+     * Get <p>待激活的微信通话服务设备列表。每一个Sn必须是在平台创建的产品ID_设备名称的组合</p> 
+     * @return DeviceList <p>待激活的微信通话服务设备列表。每一个Sn必须是在平台创建的产品ID_设备名称的组合</p>
      */
     public TWeCallInfo [] getDeviceList() {
         return this.DeviceList;
     }
 
     /**
-     * Set 设备列表
-     * @param DeviceList 设备列表
+     * Set <p>待激活的微信通话服务设备列表。每一个Sn必须是在平台创建的产品ID_设备名称的组合</p>
+     * @param DeviceList <p>待激活的微信通话服务设备列表。每一个Sn必须是在平台创建的产品ID_设备名称的组合</p>
      */
     public void setDeviceList(TWeCallInfo [] DeviceList) {
         this.DeviceList = DeviceList;

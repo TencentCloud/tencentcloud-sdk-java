@@ -248,6 +248,20 @@ public class RabbitMQClusterInfo extends AbstractModel {
     private Long ConsumerTimeout;
 
     /**
+    * <p>存储加密是否开启</p>
+    */
+    @SerializedName("StoreEncryptEnabled")
+    @Expose
+    private Boolean StoreEncryptEnabled;
+
+    /**
+    * <p>开启的情况下使用的kmskeyid</p>
+    */
+    @SerializedName("KmsKeyId")
+    @Expose
+    private String KmsKeyId;
+
+    /**
      * Get <p>集群ID</p> 
      * @return ClusterId <p>集群ID</p>
      */
@@ -759,6 +773,38 @@ public class RabbitMQClusterInfo extends AbstractModel {
         this.ConsumerTimeout = ConsumerTimeout;
     }
 
+    /**
+     * Get <p>存储加密是否开启</p> 
+     * @return StoreEncryptEnabled <p>存储加密是否开启</p>
+     */
+    public Boolean getStoreEncryptEnabled() {
+        return this.StoreEncryptEnabled;
+    }
+
+    /**
+     * Set <p>存储加密是否开启</p>
+     * @param StoreEncryptEnabled <p>存储加密是否开启</p>
+     */
+    public void setStoreEncryptEnabled(Boolean StoreEncryptEnabled) {
+        this.StoreEncryptEnabled = StoreEncryptEnabled;
+    }
+
+    /**
+     * Get <p>开启的情况下使用的kmskeyid</p> 
+     * @return KmsKeyId <p>开启的情况下使用的kmskeyid</p>
+     */
+    public String getKmsKeyId() {
+        return this.KmsKeyId;
+    }
+
+    /**
+     * Set <p>开启的情况下使用的kmskeyid</p>
+     * @param KmsKeyId <p>开启的情况下使用的kmskeyid</p>
+     */
+    public void setKmsKeyId(String KmsKeyId) {
+        this.KmsKeyId = KmsKeyId;
+    }
+
     public RabbitMQClusterInfo() {
     }
 
@@ -872,6 +918,12 @@ public class RabbitMQClusterInfo extends AbstractModel {
         if (source.ConsumerTimeout != null) {
             this.ConsumerTimeout = new Long(source.ConsumerTimeout);
         }
+        if (source.StoreEncryptEnabled != null) {
+            this.StoreEncryptEnabled = new Boolean(source.StoreEncryptEnabled);
+        }
+        if (source.KmsKeyId != null) {
+            this.KmsKeyId = new String(source.KmsKeyId);
+        }
     }
 
 
@@ -911,6 +963,8 @@ public class RabbitMQClusterInfo extends AbstractModel {
         this.setParamSimple(map, prefix + "ElasticTpsRatio", this.ElasticTpsRatio);
         this.setParamSimple(map, prefix + "MaxRedeliverCount", this.MaxRedeliverCount);
         this.setParamSimple(map, prefix + "ConsumerTimeout", this.ConsumerTimeout);
+        this.setParamSimple(map, prefix + "StoreEncryptEnabled", this.StoreEncryptEnabled);
+        this.setParamSimple(map, prefix + "KmsKeyId", this.KmsKeyId);
 
     }
 }

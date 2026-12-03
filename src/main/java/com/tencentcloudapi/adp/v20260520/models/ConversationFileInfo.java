@@ -66,18 +66,18 @@ public class ConversationFileInfo extends AbstractModel {
     private String FileUrl;
 
     /**
-    * <p>文件在沙箱中的原始路径</p>
-    */
-    @SerializedName("LocalPath")
-    @Expose
-    private String LocalPath;
-
-    /**
     * <p>文件审核状态</p><p>枚举值：</p><ul><li>1： 审核中</li><li>2： 审核通过</li><li>3： 审核不通过</li></ul>
     */
     @SerializedName("AuditStatus")
     @Expose
     private Long AuditStatus;
+
+    /**
+    * <p>文件在沙箱中的原始路径</p>
+    */
+    @SerializedName("LocalPath")
+    @Expose
+    private String LocalPath;
 
     /**
      * Get <p>文件创建时间</p> 
@@ -176,22 +176,6 @@ public class ConversationFileInfo extends AbstractModel {
     }
 
     /**
-     * Get <p>文件在沙箱中的原始路径</p> 
-     * @return LocalPath <p>文件在沙箱中的原始路径</p>
-     */
-    public String getLocalPath() {
-        return this.LocalPath;
-    }
-
-    /**
-     * Set <p>文件在沙箱中的原始路径</p>
-     * @param LocalPath <p>文件在沙箱中的原始路径</p>
-     */
-    public void setLocalPath(String LocalPath) {
-        this.LocalPath = LocalPath;
-    }
-
-    /**
      * Get <p>文件审核状态</p><p>枚举值：</p><ul><li>1： 审核中</li><li>2： 审核通过</li><li>3： 审核不通过</li></ul> 
      * @return AuditStatus <p>文件审核状态</p><p>枚举值：</p><ul><li>1： 审核中</li><li>2： 审核通过</li><li>3： 审核不通过</li></ul>
      */
@@ -205,6 +189,22 @@ public class ConversationFileInfo extends AbstractModel {
      */
     public void setAuditStatus(Long AuditStatus) {
         this.AuditStatus = AuditStatus;
+    }
+
+    /**
+     * Get <p>文件在沙箱中的原始路径</p> 
+     * @return LocalPath <p>文件在沙箱中的原始路径</p>
+     */
+    public String getLocalPath() {
+        return this.LocalPath;
+    }
+
+    /**
+     * Set <p>文件在沙箱中的原始路径</p>
+     * @param LocalPath <p>文件在沙箱中的原始路径</p>
+     */
+    public void setLocalPath(String LocalPath) {
+        this.LocalPath = LocalPath;
     }
 
     public ConversationFileInfo() {
@@ -233,11 +233,11 @@ public class ConversationFileInfo extends AbstractModel {
         if (source.FileUrl != null) {
             this.FileUrl = new String(source.FileUrl);
         }
-        if (source.LocalPath != null) {
-            this.LocalPath = new String(source.LocalPath);
-        }
         if (source.AuditStatus != null) {
             this.AuditStatus = new Long(source.AuditStatus);
+        }
+        if (source.LocalPath != null) {
+            this.LocalPath = new String(source.LocalPath);
         }
     }
 
@@ -252,8 +252,8 @@ public class ConversationFileInfo extends AbstractModel {
         this.setParamSimple(map, prefix + "FileSize", this.FileSize);
         this.setParamSimple(map, prefix + "FileType", this.FileType);
         this.setParamSimple(map, prefix + "FileUrl", this.FileUrl);
-        this.setParamSimple(map, prefix + "LocalPath", this.LocalPath);
         this.setParamSimple(map, prefix + "AuditStatus", this.AuditStatus);
+        this.setParamSimple(map, prefix + "LocalPath", this.LocalPath);
 
     }
 }

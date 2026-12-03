@@ -122,6 +122,20 @@ public class DeviceBaseInfo extends AbstractModel {
     private String [] AllowedRegions;
 
     /**
+    * <p>设备生效的可接入自有网关集群 ID 列表（已按「分组优先」计算）</p>
+    */
+    @SerializedName("AllowedClusterIds")
+    @Expose
+    private String [] AllowedClusterIds;
+
+    /**
+    * <p>生效配置来源：Device=设备自身配置；Group=所属分组配置；非客户自有网关设备为空串</p>
+    */
+    @SerializedName("AccessClustersSource")
+    @Expose
+    private String AccessClustersSource;
+
+    /**
      * Get <p>设备唯一ID</p> 
      * @return DeviceId <p>设备唯一ID</p>
      */
@@ -345,6 +359,38 @@ public class DeviceBaseInfo extends AbstractModel {
         this.AllowedRegions = AllowedRegions;
     }
 
+    /**
+     * Get <p>设备生效的可接入自有网关集群 ID 列表（已按「分组优先」计算）</p> 
+     * @return AllowedClusterIds <p>设备生效的可接入自有网关集群 ID 列表（已按「分组优先」计算）</p>
+     */
+    public String [] getAllowedClusterIds() {
+        return this.AllowedClusterIds;
+    }
+
+    /**
+     * Set <p>设备生效的可接入自有网关集群 ID 列表（已按「分组优先」计算）</p>
+     * @param AllowedClusterIds <p>设备生效的可接入自有网关集群 ID 列表（已按「分组优先」计算）</p>
+     */
+    public void setAllowedClusterIds(String [] AllowedClusterIds) {
+        this.AllowedClusterIds = AllowedClusterIds;
+    }
+
+    /**
+     * Get <p>生效配置来源：Device=设备自身配置；Group=所属分组配置；非客户自有网关设备为空串</p> 
+     * @return AccessClustersSource <p>生效配置来源：Device=设备自身配置；Group=所属分组配置；非客户自有网关设备为空串</p>
+     */
+    public String getAccessClustersSource() {
+        return this.AccessClustersSource;
+    }
+
+    /**
+     * Set <p>生效配置来源：Device=设备自身配置；Group=所属分组配置；非客户自有网关设备为空串</p>
+     * @param AccessClustersSource <p>生效配置来源：Device=设备自身配置；Group=所属分组配置；非客户自有网关设备为空串</p>
+     */
+    public void setAccessClustersSource(String AccessClustersSource) {
+        this.AccessClustersSource = AccessClustersSource;
+    }
+
     public DeviceBaseInfo() {
     }
 
@@ -398,6 +444,15 @@ public class DeviceBaseInfo extends AbstractModel {
                 this.AllowedRegions[i] = new String(source.AllowedRegions[i]);
             }
         }
+        if (source.AllowedClusterIds != null) {
+            this.AllowedClusterIds = new String[source.AllowedClusterIds.length];
+            for (int i = 0; i < source.AllowedClusterIds.length; i++) {
+                this.AllowedClusterIds[i] = new String(source.AllowedClusterIds[i]);
+            }
+        }
+        if (source.AccessClustersSource != null) {
+            this.AccessClustersSource = new String(source.AccessClustersSource);
+        }
     }
 
 
@@ -419,6 +474,8 @@ public class DeviceBaseInfo extends AbstractModel {
         this.setParamSimple(map, prefix + "Sn", this.Sn);
         this.setParamSimple(map, prefix + "Vendor", this.Vendor);
         this.setParamArraySimple(map, prefix + "AllowedRegions.", this.AllowedRegions);
+        this.setParamArraySimple(map, prefix + "AllowedClusterIds.", this.AllowedClusterIds);
+        this.setParamSimple(map, prefix + "AccessClustersSource", this.AccessClustersSource);
 
     }
 }

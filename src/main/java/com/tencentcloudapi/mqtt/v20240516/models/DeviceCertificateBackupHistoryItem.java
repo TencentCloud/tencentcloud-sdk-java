@@ -38,7 +38,7 @@ public class DeviceCertificateBackupHistoryItem extends AbstractModel {
     private String DeviceCertificate;
 
     /**
-    * <p>设备证书SN序列号，用于唯一标识一个设备证书</p>
+    * <p>设备证书ID号，用于唯一标识一个设备证书</p>
     */
     @SerializedName("DeviceCertificateSn")
     @Expose
@@ -52,7 +52,7 @@ public class DeviceCertificateBackupHistoryItem extends AbstractModel {
     private String DeviceCertificateCn;
 
     /**
-    * <p>签发该证书的CA证书的序列号</p>
+    * <p>签发该证书的CA证书的ID号</p>
     */
     @SerializedName("CaSn")
     @Expose
@@ -161,16 +161,16 @@ public class DeviceCertificateBackupHistoryItem extends AbstractModel {
     }
 
     /**
-     * Get <p>设备证书SN序列号，用于唯一标识一个设备证书</p> 
-     * @return DeviceCertificateSn <p>设备证书SN序列号，用于唯一标识一个设备证书</p>
+     * Get <p>设备证书ID号，用于唯一标识一个设备证书</p> 
+     * @return DeviceCertificateSn <p>设备证书ID号，用于唯一标识一个设备证书</p>
      */
     public String getDeviceCertificateSn() {
         return this.DeviceCertificateSn;
     }
 
     /**
-     * Set <p>设备证书SN序列号，用于唯一标识一个设备证书</p>
-     * @param DeviceCertificateSn <p>设备证书SN序列号，用于唯一标识一个设备证书</p>
+     * Set <p>设备证书ID号，用于唯一标识一个设备证书</p>
+     * @param DeviceCertificateSn <p>设备证书ID号，用于唯一标识一个设备证书</p>
      */
     public void setDeviceCertificateSn(String DeviceCertificateSn) {
         this.DeviceCertificateSn = DeviceCertificateSn;
@@ -193,16 +193,16 @@ public class DeviceCertificateBackupHistoryItem extends AbstractModel {
     }
 
     /**
-     * Get <p>签发该证书的CA证书的序列号</p> 
-     * @return CaSn <p>签发该证书的CA证书的序列号</p>
+     * Get <p>签发该证书的CA证书的ID号</p> 
+     * @return CaSn <p>签发该证书的CA证书的ID号</p>
      */
     public String getCaSn() {
         return this.CaSn;
     }
 
     /**
-     * Set <p>签发该证书的CA证书的序列号</p>
-     * @param CaSn <p>签发该证书的CA证书的序列号</p>
+     * Set <p>签发该证书的CA证书的ID号</p>
+     * @param CaSn <p>签发该证书的CA证书的ID号</p>
      */
     public void setCaSn(String CaSn) {
         this.CaSn = CaSn;

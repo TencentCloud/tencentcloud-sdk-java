@@ -73,7 +73,7 @@ public class ModifyEDRRuleRequest extends AbstractModel {
     private String Name;
 
     /**
-    * <p>内容类型 / Content Type: md5-文件MD5/File MD5, cmdline-命令行/Command Line, dns-DNS, ip_inbound-入站IP/Inbound IP, ip_outbound-出站IP/Outbound IP, custom_file-自定义文件/Custom File, process_network-进程网络/Process Network,k8s_api-K8s API/K8s API</p><p>枚举值：</p><ul><li>md5-文件MD5： File MD5</li></ul>
+    * <p>内容类型 / Content Type: md5-文件MD5/File MD5, cmdline-命令行/Command Line, dns-DNS, ip_inbound-入站IP/Inbound IP, ip_outbound-出站IP/Outbound IP, custom_file-自定义文件/Custom File, process_network-进程网络/Process Network,k8s_api-K8s API/K8s API,vul_def 应用防护-漏洞防御,memshell_inject 应用防护-内存马注入,memshell_scan 应用防护-内存马扫描</p><p>枚举值：</p><ul><li>md5： 文件 MD5，文件查杀-恶意文件</li><li>custom_file：  自定义文件（文件名/目录正则），文件查杀-恶意文件</li><li>cmdline： 高危命令/反弹 Shell/本地提权</li><li>dns： 恶意域名，恶意请求</li><li>ip_inbound： 入站 IP，暴破/网络攻击/异常登录</li><li>ip_outbound： 出站 IP，恶意请求</li><li>process_network： 进程网络（进程 + 目标 IP/端口），反弹shell</li><li>k8s_api： K8s API 异常请求，仅集群范围</li><li>file_operation： 文件操作，高危命令-文件监控</li><li>vul_def： 应用防护-漏洞防御</li><li>memshell_inject： 应用防护-内存马注入</li><li>memshell_scan： 应用防护-内存马扫描</li></ul>
     */
     @SerializedName("ContentType")
     @Expose
@@ -262,6 +262,41 @@ public class ModifyEDRRuleRequest extends AbstractModel {
     private RuleContentK8sAPI K8sApiRule;
 
     /**
+    * <p>容器逃逸白名单规则（ContentType=container_escape 时传入/返回）</p>
+    */
+    @SerializedName("ContainerEscapeRules")
+    @Expose
+    private RuleContentContainerEscape ContainerEscapeRules;
+
+    /**
+    * <p>内存马扫描白名单内容</p>
+    */
+    @SerializedName("MemShellScanRule")
+    @Expose
+    private RuleContentMemShellScan MemShellScanRule;
+
+    /**
+    * <p>漏洞防御和内存马注入白名单内容</p>
+    */
+    @SerializedName("RaspAllowRule")
+    @Expose
+    private RuleContentRaspAllow RaspAllowRule;
+
+    /**
+    * <p>容器高级配置-直接选择容器节点</p>
+    */
+    @SerializedName("ContainerNodeInstanceIDsWithAppId")
+    @Expose
+    private InstanceIDWithAppIdItem [] ContainerNodeInstanceIDsWithAppId;
+
+    /**
+    * <p>容器高级配置-直接选择超级节点</p>
+    */
+    @SerializedName("SuperNodeUniqueIDsWithAppId")
+    @Expose
+    private SuperNodeWithAppIdItem [] SuperNodeUniqueIDsWithAppId;
+
+    /**
      * Get <p>策略类型 / Rule Type: 0-系统策略/System Rule, 1-自定义策略/Custom Rule</p> 
      * @return RuleType <p>策略类型 / Rule Type: 0-系统策略/System Rule, 1-自定义策略/Custom Rule</p>
      */
@@ -374,16 +409,16 @@ public class ModifyEDRRuleRequest extends AbstractModel {
     }
 
     /**
-     * Get <p>内容类型 / Content Type: md5-文件MD5/File MD5, cmdline-命令行/Command Line, dns-DNS, ip_inbound-入站IP/Inbound IP, ip_outbound-出站IP/Outbound IP, custom_file-自定义文件/Custom File, process_network-进程网络/Process Network,k8s_api-K8s API/K8s API</p><p>枚举值：</p><ul><li>md5-文件MD5： File MD5</li></ul> 
-     * @return ContentType <p>内容类型 / Content Type: md5-文件MD5/File MD5, cmdline-命令行/Command Line, dns-DNS, ip_inbound-入站IP/Inbound IP, ip_outbound-出站IP/Outbound IP, custom_file-自定义文件/Custom File, process_network-进程网络/Process Network,k8s_api-K8s API/K8s API</p><p>枚举值：</p><ul><li>md5-文件MD5： File MD5</li></ul>
+     * Get <p>内容类型 / Content Type: md5-文件MD5/File MD5, cmdline-命令行/Command Line, dns-DNS, ip_inbound-入站IP/Inbound IP, ip_outbound-出站IP/Outbound IP, custom_file-自定义文件/Custom File, process_network-进程网络/Process Network,k8s_api-K8s API/K8s API,vul_def 应用防护-漏洞防御,memshell_inject 应用防护-内存马注入,memshell_scan 应用防护-内存马扫描</p><p>枚举值：</p><ul><li>md5： 文件 MD5，文件查杀-恶意文件</li><li>custom_file：  自定义文件（文件名/目录正则），文件查杀-恶意文件</li><li>cmdline： 高危命令/反弹 Shell/本地提权</li><li>dns： 恶意域名，恶意请求</li><li>ip_inbound： 入站 IP，暴破/网络攻击/异常登录</li><li>ip_outbound： 出站 IP，恶意请求</li><li>process_network： 进程网络（进程 + 目标 IP/端口），反弹shell</li><li>k8s_api： K8s API 异常请求，仅集群范围</li><li>file_operation： 文件操作，高危命令-文件监控</li><li>vul_def： 应用防护-漏洞防御</li><li>memshell_inject： 应用防护-内存马注入</li><li>memshell_scan： 应用防护-内存马扫描</li></ul> 
+     * @return ContentType <p>内容类型 / Content Type: md5-文件MD5/File MD5, cmdline-命令行/Command Line, dns-DNS, ip_inbound-入站IP/Inbound IP, ip_outbound-出站IP/Outbound IP, custom_file-自定义文件/Custom File, process_network-进程网络/Process Network,k8s_api-K8s API/K8s API,vul_def 应用防护-漏洞防御,memshell_inject 应用防护-内存马注入,memshell_scan 应用防护-内存马扫描</p><p>枚举值：</p><ul><li>md5： 文件 MD5，文件查杀-恶意文件</li><li>custom_file：  自定义文件（文件名/目录正则），文件查杀-恶意文件</li><li>cmdline： 高危命令/反弹 Shell/本地提权</li><li>dns： 恶意域名，恶意请求</li><li>ip_inbound： 入站 IP，暴破/网络攻击/异常登录</li><li>ip_outbound： 出站 IP，恶意请求</li><li>process_network： 进程网络（进程 + 目标 IP/端口），反弹shell</li><li>k8s_api： K8s API 异常请求，仅集群范围</li><li>file_operation： 文件操作，高危命令-文件监控</li><li>vul_def： 应用防护-漏洞防御</li><li>memshell_inject： 应用防护-内存马注入</li><li>memshell_scan： 应用防护-内存马扫描</li></ul>
      */
     public String getContentType() {
         return this.ContentType;
     }
 
     /**
-     * Set <p>内容类型 / Content Type: md5-文件MD5/File MD5, cmdline-命令行/Command Line, dns-DNS, ip_inbound-入站IP/Inbound IP, ip_outbound-出站IP/Outbound IP, custom_file-自定义文件/Custom File, process_network-进程网络/Process Network,k8s_api-K8s API/K8s API</p><p>枚举值：</p><ul><li>md5-文件MD5： File MD5</li></ul>
-     * @param ContentType <p>内容类型 / Content Type: md5-文件MD5/File MD5, cmdline-命令行/Command Line, dns-DNS, ip_inbound-入站IP/Inbound IP, ip_outbound-出站IP/Outbound IP, custom_file-自定义文件/Custom File, process_network-进程网络/Process Network,k8s_api-K8s API/K8s API</p><p>枚举值：</p><ul><li>md5-文件MD5： File MD5</li></ul>
+     * Set <p>内容类型 / Content Type: md5-文件MD5/File MD5, cmdline-命令行/Command Line, dns-DNS, ip_inbound-入站IP/Inbound IP, ip_outbound-出站IP/Outbound IP, custom_file-自定义文件/Custom File, process_network-进程网络/Process Network,k8s_api-K8s API/K8s API,vul_def 应用防护-漏洞防御,memshell_inject 应用防护-内存马注入,memshell_scan 应用防护-内存马扫描</p><p>枚举值：</p><ul><li>md5： 文件 MD5，文件查杀-恶意文件</li><li>custom_file：  自定义文件（文件名/目录正则），文件查杀-恶意文件</li><li>cmdline： 高危命令/反弹 Shell/本地提权</li><li>dns： 恶意域名，恶意请求</li><li>ip_inbound： 入站 IP，暴破/网络攻击/异常登录</li><li>ip_outbound： 出站 IP，恶意请求</li><li>process_network： 进程网络（进程 + 目标 IP/端口），反弹shell</li><li>k8s_api： K8s API 异常请求，仅集群范围</li><li>file_operation： 文件操作，高危命令-文件监控</li><li>vul_def： 应用防护-漏洞防御</li><li>memshell_inject： 应用防护-内存马注入</li><li>memshell_scan： 应用防护-内存马扫描</li></ul>
+     * @param ContentType <p>内容类型 / Content Type: md5-文件MD5/File MD5, cmdline-命令行/Command Line, dns-DNS, ip_inbound-入站IP/Inbound IP, ip_outbound-出站IP/Outbound IP, custom_file-自定义文件/Custom File, process_network-进程网络/Process Network,k8s_api-K8s API/K8s API,vul_def 应用防护-漏洞防御,memshell_inject 应用防护-内存马注入,memshell_scan 应用防护-内存马扫描</p><p>枚举值：</p><ul><li>md5： 文件 MD5，文件查杀-恶意文件</li><li>custom_file：  自定义文件（文件名/目录正则），文件查杀-恶意文件</li><li>cmdline： 高危命令/反弹 Shell/本地提权</li><li>dns： 恶意域名，恶意请求</li><li>ip_inbound： 入站 IP，暴破/网络攻击/异常登录</li><li>ip_outbound： 出站 IP，恶意请求</li><li>process_network： 进程网络（进程 + 目标 IP/端口），反弹shell</li><li>k8s_api： K8s API 异常请求，仅集群范围</li><li>file_operation： 文件操作，高危命令-文件监控</li><li>vul_def： 应用防护-漏洞防御</li><li>memshell_inject： 应用防护-内存马注入</li><li>memshell_scan： 应用防护-内存马扫描</li></ul>
      */
     public void setContentType(String ContentType) {
         this.ContentType = ContentType;
@@ -805,6 +840,86 @@ public class ModifyEDRRuleRequest extends AbstractModel {
         this.K8sApiRule = K8sApiRule;
     }
 
+    /**
+     * Get <p>容器逃逸白名单规则（ContentType=container_escape 时传入/返回）</p> 
+     * @return ContainerEscapeRules <p>容器逃逸白名单规则（ContentType=container_escape 时传入/返回）</p>
+     */
+    public RuleContentContainerEscape getContainerEscapeRules() {
+        return this.ContainerEscapeRules;
+    }
+
+    /**
+     * Set <p>容器逃逸白名单规则（ContentType=container_escape 时传入/返回）</p>
+     * @param ContainerEscapeRules <p>容器逃逸白名单规则（ContentType=container_escape 时传入/返回）</p>
+     */
+    public void setContainerEscapeRules(RuleContentContainerEscape ContainerEscapeRules) {
+        this.ContainerEscapeRules = ContainerEscapeRules;
+    }
+
+    /**
+     * Get <p>内存马扫描白名单内容</p> 
+     * @return MemShellScanRule <p>内存马扫描白名单内容</p>
+     */
+    public RuleContentMemShellScan getMemShellScanRule() {
+        return this.MemShellScanRule;
+    }
+
+    /**
+     * Set <p>内存马扫描白名单内容</p>
+     * @param MemShellScanRule <p>内存马扫描白名单内容</p>
+     */
+    public void setMemShellScanRule(RuleContentMemShellScan MemShellScanRule) {
+        this.MemShellScanRule = MemShellScanRule;
+    }
+
+    /**
+     * Get <p>漏洞防御和内存马注入白名单内容</p> 
+     * @return RaspAllowRule <p>漏洞防御和内存马注入白名单内容</p>
+     */
+    public RuleContentRaspAllow getRaspAllowRule() {
+        return this.RaspAllowRule;
+    }
+
+    /**
+     * Set <p>漏洞防御和内存马注入白名单内容</p>
+     * @param RaspAllowRule <p>漏洞防御和内存马注入白名单内容</p>
+     */
+    public void setRaspAllowRule(RuleContentRaspAllow RaspAllowRule) {
+        this.RaspAllowRule = RaspAllowRule;
+    }
+
+    /**
+     * Get <p>容器高级配置-直接选择容器节点</p> 
+     * @return ContainerNodeInstanceIDsWithAppId <p>容器高级配置-直接选择容器节点</p>
+     */
+    public InstanceIDWithAppIdItem [] getContainerNodeInstanceIDsWithAppId() {
+        return this.ContainerNodeInstanceIDsWithAppId;
+    }
+
+    /**
+     * Set <p>容器高级配置-直接选择容器节点</p>
+     * @param ContainerNodeInstanceIDsWithAppId <p>容器高级配置-直接选择容器节点</p>
+     */
+    public void setContainerNodeInstanceIDsWithAppId(InstanceIDWithAppIdItem [] ContainerNodeInstanceIDsWithAppId) {
+        this.ContainerNodeInstanceIDsWithAppId = ContainerNodeInstanceIDsWithAppId;
+    }
+
+    /**
+     * Get <p>容器高级配置-直接选择超级节点</p> 
+     * @return SuperNodeUniqueIDsWithAppId <p>容器高级配置-直接选择超级节点</p>
+     */
+    public SuperNodeWithAppIdItem [] getSuperNodeUniqueIDsWithAppId() {
+        return this.SuperNodeUniqueIDsWithAppId;
+    }
+
+    /**
+     * Set <p>容器高级配置-直接选择超级节点</p>
+     * @param SuperNodeUniqueIDsWithAppId <p>容器高级配置-直接选择超级节点</p>
+     */
+    public void setSuperNodeUniqueIDsWithAppId(SuperNodeWithAppIdItem [] SuperNodeUniqueIDsWithAppId) {
+        this.SuperNodeUniqueIDsWithAppId = SuperNodeUniqueIDsWithAppId;
+    }
+
     public ModifyEDRRuleRequest() {
     }
 
@@ -963,6 +1078,27 @@ public class ModifyEDRRuleRequest extends AbstractModel {
         if (source.K8sApiRule != null) {
             this.K8sApiRule = new RuleContentK8sAPI(source.K8sApiRule);
         }
+        if (source.ContainerEscapeRules != null) {
+            this.ContainerEscapeRules = new RuleContentContainerEscape(source.ContainerEscapeRules);
+        }
+        if (source.MemShellScanRule != null) {
+            this.MemShellScanRule = new RuleContentMemShellScan(source.MemShellScanRule);
+        }
+        if (source.RaspAllowRule != null) {
+            this.RaspAllowRule = new RuleContentRaspAllow(source.RaspAllowRule);
+        }
+        if (source.ContainerNodeInstanceIDsWithAppId != null) {
+            this.ContainerNodeInstanceIDsWithAppId = new InstanceIDWithAppIdItem[source.ContainerNodeInstanceIDsWithAppId.length];
+            for (int i = 0; i < source.ContainerNodeInstanceIDsWithAppId.length; i++) {
+                this.ContainerNodeInstanceIDsWithAppId[i] = new InstanceIDWithAppIdItem(source.ContainerNodeInstanceIDsWithAppId[i]);
+            }
+        }
+        if (source.SuperNodeUniqueIDsWithAppId != null) {
+            this.SuperNodeUniqueIDsWithAppId = new SuperNodeWithAppIdItem[source.SuperNodeUniqueIDsWithAppId.length];
+            for (int i = 0; i < source.SuperNodeUniqueIDsWithAppId.length; i++) {
+                this.SuperNodeUniqueIDsWithAppId[i] = new SuperNodeWithAppIdItem(source.SuperNodeUniqueIDsWithAppId[i]);
+            }
+        }
     }
 
 
@@ -1004,6 +1140,11 @@ public class ModifyEDRRuleRequest extends AbstractModel {
         this.setParamArrayObj(map, prefix + "ConditionMatches.", this.ConditionMatches);
         this.setParamObj(map, prefix + "FileOperationRules.", this.FileOperationRules);
         this.setParamObj(map, prefix + "K8sApiRule.", this.K8sApiRule);
+        this.setParamObj(map, prefix + "ContainerEscapeRules.", this.ContainerEscapeRules);
+        this.setParamObj(map, prefix + "MemShellScanRule.", this.MemShellScanRule);
+        this.setParamObj(map, prefix + "RaspAllowRule.", this.RaspAllowRule);
+        this.setParamArrayObj(map, prefix + "ContainerNodeInstanceIDsWithAppId.", this.ContainerNodeInstanceIDsWithAppId);
+        this.setParamArrayObj(map, prefix + "SuperNodeUniqueIDsWithAppId.", this.SuperNodeUniqueIDsWithAppId);
 
     }
 }

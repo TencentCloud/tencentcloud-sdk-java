@@ -24,135 +24,115 @@ import java.util.HashMap;
 public class SubtitleShadowConfig extends AbstractModel {
 
     /**
-    * 文字阴影配置开关，0关闭，1开启，默认0
+    * <p>文字阴影配置开关，0关闭，1开启，默认0</p>
     */
     @SerializedName("SubtitleShadowConfigSwitch")
     @Expose
     private Long SubtitleShadowConfigSwitch;
 
     /**
-    * 阴影宽度，默认单位像素，底层默认值为0，无阴影
-
+    * <p>阴影宽度，默认单位像素，底层默认值为0，无阴影</p>
     */
     @SerializedName("ShadowWidth")
     @Expose
     private Float ShadowWidth;
 
     /**
-    * 阴影宽度单位， 0 像素，1百分比，默认为0，像素
-
+    * <p>阴影宽度单位， 0 像素，1百分比，默认为0，像素</p>
     */
     @SerializedName("ShadowWidthUnit")
     @Expose
     private Long ShadowWidthUnit;
 
     /**
-    * 阴影颜色。6位16进制RGB。不填默认黑色（有设置阴影的情况下）
-
+    * <p>阴影颜色。6位16进制RGB。不填默认黑色（有设置阴影的情况下）</p>
     */
     @SerializedName("ShadowColor")
     @Expose
     private String ShadowColor;
 
     /**
-    * 阴影透明度。(0，1] 正浮点数。不填默认1，完全不透明（有设置阴影的情况下）
-
+    * <p>阴影透明度。(0，1] 正浮点数。不填默认1，完全不透明（有设置阴影的情况下）</p>
     */
     @SerializedName("ShadowAlpha")
     @Expose
     private Float ShadowAlpha;
 
     /**
-     * Get 文字阴影配置开关，0关闭，1开启，默认0 
-     * @return SubtitleShadowConfigSwitch 文字阴影配置开关，0关闭，1开启，默认0
+     * Get <p>文字阴影配置开关，0关闭，1开启，默认0</p> 
+     * @return SubtitleShadowConfigSwitch <p>文字阴影配置开关，0关闭，1开启，默认0</p>
      */
     public Long getSubtitleShadowConfigSwitch() {
         return this.SubtitleShadowConfigSwitch;
     }
 
     /**
-     * Set 文字阴影配置开关，0关闭，1开启，默认0
-     * @param SubtitleShadowConfigSwitch 文字阴影配置开关，0关闭，1开启，默认0
+     * Set <p>文字阴影配置开关，0关闭，1开启，默认0</p>
+     * @param SubtitleShadowConfigSwitch <p>文字阴影配置开关，0关闭，1开启，默认0</p>
      */
     public void setSubtitleShadowConfigSwitch(Long SubtitleShadowConfigSwitch) {
         this.SubtitleShadowConfigSwitch = SubtitleShadowConfigSwitch;
     }
 
     /**
-     * Get 阴影宽度，默认单位像素，底层默认值为0，无阴影
- 
-     * @return ShadowWidth 阴影宽度，默认单位像素，底层默认值为0，无阴影
-
+     * Get <p>阴影宽度，默认单位像素，底层默认值为0，无阴影</p> 
+     * @return ShadowWidth <p>阴影宽度，默认单位像素，底层默认值为0，无阴影</p>
      */
     public Float getShadowWidth() {
         return this.ShadowWidth;
     }
 
     /**
-     * Set 阴影宽度，默认单位像素，底层默认值为0，无阴影
-
-     * @param ShadowWidth 阴影宽度，默认单位像素，底层默认值为0，无阴影
-
+     * Set <p>阴影宽度，默认单位像素，底层默认值为0，无阴影</p>
+     * @param ShadowWidth <p>阴影宽度，默认单位像素，底层默认值为0，无阴影</p>
      */
     public void setShadowWidth(Float ShadowWidth) {
         this.ShadowWidth = ShadowWidth;
     }
 
     /**
-     * Get 阴影宽度单位， 0 像素，1百分比，默认为0，像素
- 
-     * @return ShadowWidthUnit 阴影宽度单位， 0 像素，1百分比，默认为0，像素
-
+     * Get <p>阴影宽度单位， 0 像素，1百分比，默认为0，像素</p> 
+     * @return ShadowWidthUnit <p>阴影宽度单位， 0 像素，1百分比，默认为0，像素</p>
      */
     public Long getShadowWidthUnit() {
         return this.ShadowWidthUnit;
     }
 
     /**
-     * Set 阴影宽度单位， 0 像素，1百分比，默认为0，像素
-
-     * @param ShadowWidthUnit 阴影宽度单位， 0 像素，1百分比，默认为0，像素
-
+     * Set <p>阴影宽度单位， 0 像素，1百分比，默认为0，像素</p>
+     * @param ShadowWidthUnit <p>阴影宽度单位， 0 像素，1百分比，默认为0，像素</p>
      */
     public void setShadowWidthUnit(Long ShadowWidthUnit) {
         this.ShadowWidthUnit = ShadowWidthUnit;
     }
 
     /**
-     * Get 阴影颜色。6位16进制RGB。不填默认黑色（有设置阴影的情况下）
- 
-     * @return ShadowColor 阴影颜色。6位16进制RGB。不填默认黑色（有设置阴影的情况下）
-
+     * Get <p>阴影颜色。6位16进制RGB。不填默认黑色（有设置阴影的情况下）</p> 
+     * @return ShadowColor <p>阴影颜色。6位16进制RGB。不填默认黑色（有设置阴影的情况下）</p>
      */
     public String getShadowColor() {
         return this.ShadowColor;
     }
 
     /**
-     * Set 阴影颜色。6位16进制RGB。不填默认黑色（有设置阴影的情况下）
-
-     * @param ShadowColor 阴影颜色。6位16进制RGB。不填默认黑色（有设置阴影的情况下）
-
+     * Set <p>阴影颜色。6位16进制RGB。不填默认黑色（有设置阴影的情况下）</p>
+     * @param ShadowColor <p>阴影颜色。6位16进制RGB。不填默认黑色（有设置阴影的情况下）</p>
      */
     public void setShadowColor(String ShadowColor) {
         this.ShadowColor = ShadowColor;
     }
 
     /**
-     * Get 阴影透明度。(0，1] 正浮点数。不填默认1，完全不透明（有设置阴影的情况下）
- 
-     * @return ShadowAlpha 阴影透明度。(0，1] 正浮点数。不填默认1，完全不透明（有设置阴影的情况下）
-
+     * Get <p>阴影透明度。(0，1] 正浮点数。不填默认1，完全不透明（有设置阴影的情况下）</p> 
+     * @return ShadowAlpha <p>阴影透明度。(0，1] 正浮点数。不填默认1，完全不透明（有设置阴影的情况下）</p>
      */
     public Float getShadowAlpha() {
         return this.ShadowAlpha;
     }
 
     /**
-     * Set 阴影透明度。(0，1] 正浮点数。不填默认1，完全不透明（有设置阴影的情况下）
-
-     * @param ShadowAlpha 阴影透明度。(0，1] 正浮点数。不填默认1，完全不透明（有设置阴影的情况下）
-
+     * Set <p>阴影透明度。(0，1] 正浮点数。不填默认1，完全不透明（有设置阴影的情况下）</p>
+     * @param ShadowAlpha <p>阴影透明度。(0，1] 正浮点数。不填默认1，完全不透明（有设置阴影的情况下）</p>
      */
     public void setShadowAlpha(Float ShadowAlpha) {
         this.ShadowAlpha = ShadowAlpha;

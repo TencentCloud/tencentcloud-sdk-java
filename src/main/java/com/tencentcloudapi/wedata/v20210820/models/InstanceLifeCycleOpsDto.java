@@ -24,7 +24,7 @@ import java.util.HashMap;
 public class InstanceLifeCycleOpsDto extends AbstractModel {
 
     /**
-    * 任务id
+    * <p>任务id</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("TaskId")
@@ -32,7 +32,7 @@ public class InstanceLifeCycleOpsDto extends AbstractModel {
     private String TaskId;
 
     /**
-    * 任务名
+    * <p>任务名</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("TaskName")
@@ -40,7 +40,7 @@ public class InstanceLifeCycleOpsDto extends AbstractModel {
     private String TaskName;
 
     /**
-    * 数据时间
+    * <p>数据时间</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("CurRunDate")
@@ -48,7 +48,7 @@ public class InstanceLifeCycleOpsDto extends AbstractModel {
     private String CurRunDate;
 
     /**
-    * 实例生命次数
+    * <p>实例生命次数</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("LifeRound")
@@ -56,7 +56,7 @@ public class InstanceLifeCycleOpsDto extends AbstractModel {
     private Long LifeRound;
 
     /**
-    * 运行类型 重跑/补录/周期/非周期
+    * <p>运行类型 重跑/补录/周期/非周期</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("RunType")
@@ -64,7 +64,7 @@ public class InstanceLifeCycleOpsDto extends AbstractModel {
     private String RunType;
 
     /**
-    * 重跑次数
+    * <p>重跑次数</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("Tries")
@@ -72,7 +72,7 @@ public class InstanceLifeCycleOpsDto extends AbstractModel {
     private Long Tries;
 
     /**
-    * 实例生命周期
+    * <p>实例生命周期</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("InstanceLifeDetailDtoList")
@@ -80,7 +80,7 @@ public class InstanceLifeCycleOpsDto extends AbstractModel {
     private InstanceLifeDetailDto [] InstanceLifeDetailDtoList;
 
     /**
-    * Runner运行状态
+    * <p>Runner运行状态</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("RunnerState")
@@ -88,7 +88,7 @@ public class InstanceLifeCycleOpsDto extends AbstractModel {
     private String RunnerState;
 
     /**
-    * 错误码
+    * <p>错误码</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("ErrorDesc")
@@ -96,7 +96,7 @@ public class InstanceLifeCycleOpsDto extends AbstractModel {
     private String ErrorDesc;
 
     /**
-    * 错误告警级别
+    * <p>错误告警级别</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("ErrorCodeLevel")
@@ -104,7 +104,7 @@ public class InstanceLifeCycleOpsDto extends AbstractModel {
     private String ErrorCodeLevel;
 
     /**
-    * 实例日志简略信息
+    * <p>实例日志简略信息</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("InstanceLogListOpsDto")
@@ -112,7 +112,7 @@ public class InstanceLifeCycleOpsDto extends AbstractModel {
     private InstanceLogInfo InstanceLogListOpsDto;
 
     /**
-    * 实例状态
+    * <p>实例状态</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("InstanceState")
@@ -120,7 +120,7 @@ public class InstanceLifeCycleOpsDto extends AbstractModel {
     private String InstanceState;
 
     /**
-    * 调度运行方式, 0: 周期调度, 1: 空跑调度
+    * <p>调度运行方式, 0: 周期调度, 1: 空跑调度</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("ScheduleRunType")
@@ -128,7 +128,7 @@ public class InstanceLifeCycleOpsDto extends AbstractModel {
     private Long ScheduleRunType;
 
     /**
-    * 统一执行平台，下发执行Id
+    * <p>统一执行平台，下发执行Id</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("ExecutionJobId")
@@ -136,7 +136,7 @@ public class InstanceLifeCycleOpsDto extends AbstractModel {
     private String ExecutionJobId;
 
     /**
-    * 实例运行类型: 0: 普通运行, 1: 空跑运行
+    * <p>实例运行类型: 0: 普通运行, 1: 空跑运行</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("InstanceRunType")
@@ -144,14 +144,14 @@ public class InstanceLifeCycleOpsDto extends AbstractModel {
     private Long InstanceRunType;
 
     /**
-    * 实例当前总生命周期数
+    * <p>实例当前总生命周期数</p>
     */
     @SerializedName("TotalLifeRound")
     @Expose
     private Long TotalLifeRound;
 
     /**
-    * 任务类型
+    * <p>任务类型</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("TaskType")
@@ -159,7 +159,7 @@ public class InstanceLifeCycleOpsDto extends AbstractModel {
     private TaskTypeOpsDto TaskType;
 
     /**
-    * 资源组id
+    * <p>资源组id</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("ResourceGroup")
@@ -167,9 +167,33 @@ public class InstanceLifeCycleOpsDto extends AbstractModel {
     private String ResourceGroup;
 
     /**
-     * Get 任务id
+    * <p>Serverless 资源规格（CU）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+    */
+    @SerializedName("ServerlessResourceSpec")
+    @Expose
+    private String ServerlessResourceSpec;
+
+    /**
+    * <p>Serverless 镜像 ID</p>
+注意：此字段可能返回 null，表示取不到有效值。
+    */
+    @SerializedName("ServerlessImageId")
+    @Expose
+    private String ServerlessImageId;
+
+    /**
+    * <p>Serverless 镜像名称，按镜像 ID 查询执行平台最新值</p>
+注意：此字段可能返回 null，表示取不到有效值。
+    */
+    @SerializedName("ServerlessImageName")
+    @Expose
+    private String ServerlessImageName;
+
+    /**
+     * Get <p>任务id</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return TaskId 任务id
+     * @return TaskId <p>任务id</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public String getTaskId() {
@@ -177,9 +201,9 @@ public class InstanceLifeCycleOpsDto extends AbstractModel {
     }
 
     /**
-     * Set 任务id
+     * Set <p>任务id</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param TaskId 任务id
+     * @param TaskId <p>任务id</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setTaskId(String TaskId) {
@@ -187,9 +211,9 @@ public class InstanceLifeCycleOpsDto extends AbstractModel {
     }
 
     /**
-     * Get 任务名
+     * Get <p>任务名</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return TaskName 任务名
+     * @return TaskName <p>任务名</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public String getTaskName() {
@@ -197,9 +221,9 @@ public class InstanceLifeCycleOpsDto extends AbstractModel {
     }
 
     /**
-     * Set 任务名
+     * Set <p>任务名</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param TaskName 任务名
+     * @param TaskName <p>任务名</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setTaskName(String TaskName) {
@@ -207,9 +231,9 @@ public class InstanceLifeCycleOpsDto extends AbstractModel {
     }
 
     /**
-     * Get 数据时间
+     * Get <p>数据时间</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return CurRunDate 数据时间
+     * @return CurRunDate <p>数据时间</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public String getCurRunDate() {
@@ -217,9 +241,9 @@ public class InstanceLifeCycleOpsDto extends AbstractModel {
     }
 
     /**
-     * Set 数据时间
+     * Set <p>数据时间</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param CurRunDate 数据时间
+     * @param CurRunDate <p>数据时间</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setCurRunDate(String CurRunDate) {
@@ -227,9 +251,9 @@ public class InstanceLifeCycleOpsDto extends AbstractModel {
     }
 
     /**
-     * Get 实例生命次数
+     * Get <p>实例生命次数</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return LifeRound 实例生命次数
+     * @return LifeRound <p>实例生命次数</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public Long getLifeRound() {
@@ -237,9 +261,9 @@ public class InstanceLifeCycleOpsDto extends AbstractModel {
     }
 
     /**
-     * Set 实例生命次数
+     * Set <p>实例生命次数</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param LifeRound 实例生命次数
+     * @param LifeRound <p>实例生命次数</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setLifeRound(Long LifeRound) {
@@ -247,9 +271,9 @@ public class InstanceLifeCycleOpsDto extends AbstractModel {
     }
 
     /**
-     * Get 运行类型 重跑/补录/周期/非周期
+     * Get <p>运行类型 重跑/补录/周期/非周期</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return RunType 运行类型 重跑/补录/周期/非周期
+     * @return RunType <p>运行类型 重跑/补录/周期/非周期</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public String getRunType() {
@@ -257,9 +281,9 @@ public class InstanceLifeCycleOpsDto extends AbstractModel {
     }
 
     /**
-     * Set 运行类型 重跑/补录/周期/非周期
+     * Set <p>运行类型 重跑/补录/周期/非周期</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param RunType 运行类型 重跑/补录/周期/非周期
+     * @param RunType <p>运行类型 重跑/补录/周期/非周期</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setRunType(String RunType) {
@@ -267,9 +291,9 @@ public class InstanceLifeCycleOpsDto extends AbstractModel {
     }
 
     /**
-     * Get 重跑次数
+     * Get <p>重跑次数</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return Tries 重跑次数
+     * @return Tries <p>重跑次数</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public Long getTries() {
@@ -277,9 +301,9 @@ public class InstanceLifeCycleOpsDto extends AbstractModel {
     }
 
     /**
-     * Set 重跑次数
+     * Set <p>重跑次数</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param Tries 重跑次数
+     * @param Tries <p>重跑次数</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setTries(Long Tries) {
@@ -287,9 +311,9 @@ public class InstanceLifeCycleOpsDto extends AbstractModel {
     }
 
     /**
-     * Get 实例生命周期
+     * Get <p>实例生命周期</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return InstanceLifeDetailDtoList 实例生命周期
+     * @return InstanceLifeDetailDtoList <p>实例生命周期</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public InstanceLifeDetailDto [] getInstanceLifeDetailDtoList() {
@@ -297,9 +321,9 @@ public class InstanceLifeCycleOpsDto extends AbstractModel {
     }
 
     /**
-     * Set 实例生命周期
+     * Set <p>实例生命周期</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param InstanceLifeDetailDtoList 实例生命周期
+     * @param InstanceLifeDetailDtoList <p>实例生命周期</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setInstanceLifeDetailDtoList(InstanceLifeDetailDto [] InstanceLifeDetailDtoList) {
@@ -307,9 +331,9 @@ public class InstanceLifeCycleOpsDto extends AbstractModel {
     }
 
     /**
-     * Get Runner运行状态
+     * Get <p>Runner运行状态</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return RunnerState Runner运行状态
+     * @return RunnerState <p>Runner运行状态</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public String getRunnerState() {
@@ -317,9 +341,9 @@ public class InstanceLifeCycleOpsDto extends AbstractModel {
     }
 
     /**
-     * Set Runner运行状态
+     * Set <p>Runner运行状态</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param RunnerState Runner运行状态
+     * @param RunnerState <p>Runner运行状态</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setRunnerState(String RunnerState) {
@@ -327,9 +351,9 @@ public class InstanceLifeCycleOpsDto extends AbstractModel {
     }
 
     /**
-     * Get 错误码
+     * Get <p>错误码</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return ErrorDesc 错误码
+     * @return ErrorDesc <p>错误码</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public String getErrorDesc() {
@@ -337,9 +361,9 @@ public class InstanceLifeCycleOpsDto extends AbstractModel {
     }
 
     /**
-     * Set 错误码
+     * Set <p>错误码</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param ErrorDesc 错误码
+     * @param ErrorDesc <p>错误码</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setErrorDesc(String ErrorDesc) {
@@ -347,9 +371,9 @@ public class InstanceLifeCycleOpsDto extends AbstractModel {
     }
 
     /**
-     * Get 错误告警级别
+     * Get <p>错误告警级别</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return ErrorCodeLevel 错误告警级别
+     * @return ErrorCodeLevel <p>错误告警级别</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public String getErrorCodeLevel() {
@@ -357,9 +381,9 @@ public class InstanceLifeCycleOpsDto extends AbstractModel {
     }
 
     /**
-     * Set 错误告警级别
+     * Set <p>错误告警级别</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param ErrorCodeLevel 错误告警级别
+     * @param ErrorCodeLevel <p>错误告警级别</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setErrorCodeLevel(String ErrorCodeLevel) {
@@ -367,9 +391,9 @@ public class InstanceLifeCycleOpsDto extends AbstractModel {
     }
 
     /**
-     * Get 实例日志简略信息
+     * Get <p>实例日志简略信息</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return InstanceLogListOpsDto 实例日志简略信息
+     * @return InstanceLogListOpsDto <p>实例日志简略信息</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public InstanceLogInfo getInstanceLogListOpsDto() {
@@ -377,9 +401,9 @@ public class InstanceLifeCycleOpsDto extends AbstractModel {
     }
 
     /**
-     * Set 实例日志简略信息
+     * Set <p>实例日志简略信息</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param InstanceLogListOpsDto 实例日志简略信息
+     * @param InstanceLogListOpsDto <p>实例日志简略信息</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setInstanceLogListOpsDto(InstanceLogInfo InstanceLogListOpsDto) {
@@ -387,9 +411,9 @@ public class InstanceLifeCycleOpsDto extends AbstractModel {
     }
 
     /**
-     * Get 实例状态
+     * Get <p>实例状态</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return InstanceState 实例状态
+     * @return InstanceState <p>实例状态</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public String getInstanceState() {
@@ -397,9 +421,9 @@ public class InstanceLifeCycleOpsDto extends AbstractModel {
     }
 
     /**
-     * Set 实例状态
+     * Set <p>实例状态</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param InstanceState 实例状态
+     * @param InstanceState <p>实例状态</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setInstanceState(String InstanceState) {
@@ -407,9 +431,9 @@ public class InstanceLifeCycleOpsDto extends AbstractModel {
     }
 
     /**
-     * Get 调度运行方式, 0: 周期调度, 1: 空跑调度
+     * Get <p>调度运行方式, 0: 周期调度, 1: 空跑调度</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return ScheduleRunType 调度运行方式, 0: 周期调度, 1: 空跑调度
+     * @return ScheduleRunType <p>调度运行方式, 0: 周期调度, 1: 空跑调度</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public Long getScheduleRunType() {
@@ -417,9 +441,9 @@ public class InstanceLifeCycleOpsDto extends AbstractModel {
     }
 
     /**
-     * Set 调度运行方式, 0: 周期调度, 1: 空跑调度
+     * Set <p>调度运行方式, 0: 周期调度, 1: 空跑调度</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param ScheduleRunType 调度运行方式, 0: 周期调度, 1: 空跑调度
+     * @param ScheduleRunType <p>调度运行方式, 0: 周期调度, 1: 空跑调度</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setScheduleRunType(Long ScheduleRunType) {
@@ -427,9 +451,9 @@ public class InstanceLifeCycleOpsDto extends AbstractModel {
     }
 
     /**
-     * Get 统一执行平台，下发执行Id
+     * Get <p>统一执行平台，下发执行Id</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return ExecutionJobId 统一执行平台，下发执行Id
+     * @return ExecutionJobId <p>统一执行平台，下发执行Id</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public String getExecutionJobId() {
@@ -437,9 +461,9 @@ public class InstanceLifeCycleOpsDto extends AbstractModel {
     }
 
     /**
-     * Set 统一执行平台，下发执行Id
+     * Set <p>统一执行平台，下发执行Id</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param ExecutionJobId 统一执行平台，下发执行Id
+     * @param ExecutionJobId <p>统一执行平台，下发执行Id</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setExecutionJobId(String ExecutionJobId) {
@@ -447,9 +471,9 @@ public class InstanceLifeCycleOpsDto extends AbstractModel {
     }
 
     /**
-     * Get 实例运行类型: 0: 普通运行, 1: 空跑运行
+     * Get <p>实例运行类型: 0: 普通运行, 1: 空跑运行</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return InstanceRunType 实例运行类型: 0: 普通运行, 1: 空跑运行
+     * @return InstanceRunType <p>实例运行类型: 0: 普通运行, 1: 空跑运行</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public Long getInstanceRunType() {
@@ -457,9 +481,9 @@ public class InstanceLifeCycleOpsDto extends AbstractModel {
     }
 
     /**
-     * Set 实例运行类型: 0: 普通运行, 1: 空跑运行
+     * Set <p>实例运行类型: 0: 普通运行, 1: 空跑运行</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param InstanceRunType 实例运行类型: 0: 普通运行, 1: 空跑运行
+     * @param InstanceRunType <p>实例运行类型: 0: 普通运行, 1: 空跑运行</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setInstanceRunType(Long InstanceRunType) {
@@ -467,25 +491,25 @@ public class InstanceLifeCycleOpsDto extends AbstractModel {
     }
 
     /**
-     * Get 实例当前总生命周期数 
-     * @return TotalLifeRound 实例当前总生命周期数
+     * Get <p>实例当前总生命周期数</p> 
+     * @return TotalLifeRound <p>实例当前总生命周期数</p>
      */
     public Long getTotalLifeRound() {
         return this.TotalLifeRound;
     }
 
     /**
-     * Set 实例当前总生命周期数
-     * @param TotalLifeRound 实例当前总生命周期数
+     * Set <p>实例当前总生命周期数</p>
+     * @param TotalLifeRound <p>实例当前总生命周期数</p>
      */
     public void setTotalLifeRound(Long TotalLifeRound) {
         this.TotalLifeRound = TotalLifeRound;
     }
 
     /**
-     * Get 任务类型
+     * Get <p>任务类型</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return TaskType 任务类型
+     * @return TaskType <p>任务类型</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public TaskTypeOpsDto getTaskType() {
@@ -493,9 +517,9 @@ public class InstanceLifeCycleOpsDto extends AbstractModel {
     }
 
     /**
-     * Set 任务类型
+     * Set <p>任务类型</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param TaskType 任务类型
+     * @param TaskType <p>任务类型</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setTaskType(TaskTypeOpsDto TaskType) {
@@ -503,9 +527,9 @@ public class InstanceLifeCycleOpsDto extends AbstractModel {
     }
 
     /**
-     * Get 资源组id
+     * Get <p>资源组id</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return ResourceGroup 资源组id
+     * @return ResourceGroup <p>资源组id</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public String getResourceGroup() {
@@ -513,13 +537,73 @@ public class InstanceLifeCycleOpsDto extends AbstractModel {
     }
 
     /**
-     * Set 资源组id
+     * Set <p>资源组id</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param ResourceGroup 资源组id
+     * @param ResourceGroup <p>资源组id</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setResourceGroup(String ResourceGroup) {
         this.ResourceGroup = ResourceGroup;
+    }
+
+    /**
+     * Get <p>Serverless 资源规格（CU）</p>
+注意：此字段可能返回 null，表示取不到有效值。 
+     * @return ServerlessResourceSpec <p>Serverless 资源规格（CU）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public String getServerlessResourceSpec() {
+        return this.ServerlessResourceSpec;
+    }
+
+    /**
+     * Set <p>Serverless 资源规格（CU）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     * @param ServerlessResourceSpec <p>Serverless 资源规格（CU）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public void setServerlessResourceSpec(String ServerlessResourceSpec) {
+        this.ServerlessResourceSpec = ServerlessResourceSpec;
+    }
+
+    /**
+     * Get <p>Serverless 镜像 ID</p>
+注意：此字段可能返回 null，表示取不到有效值。 
+     * @return ServerlessImageId <p>Serverless 镜像 ID</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public String getServerlessImageId() {
+        return this.ServerlessImageId;
+    }
+
+    /**
+     * Set <p>Serverless 镜像 ID</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     * @param ServerlessImageId <p>Serverless 镜像 ID</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public void setServerlessImageId(String ServerlessImageId) {
+        this.ServerlessImageId = ServerlessImageId;
+    }
+
+    /**
+     * Get <p>Serverless 镜像名称，按镜像 ID 查询执行平台最新值</p>
+注意：此字段可能返回 null，表示取不到有效值。 
+     * @return ServerlessImageName <p>Serverless 镜像名称，按镜像 ID 查询执行平台最新值</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public String getServerlessImageName() {
+        return this.ServerlessImageName;
+    }
+
+    /**
+     * Set <p>Serverless 镜像名称，按镜像 ID 查询执行平台最新值</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     * @param ServerlessImageName <p>Serverless 镜像名称，按镜像 ID 查询执行平台最新值</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public void setServerlessImageName(String ServerlessImageName) {
+        this.ServerlessImageName = ServerlessImageName;
     }
 
     public InstanceLifeCycleOpsDto() {
@@ -587,6 +671,15 @@ public class InstanceLifeCycleOpsDto extends AbstractModel {
         if (source.ResourceGroup != null) {
             this.ResourceGroup = new String(source.ResourceGroup);
         }
+        if (source.ServerlessResourceSpec != null) {
+            this.ServerlessResourceSpec = new String(source.ServerlessResourceSpec);
+        }
+        if (source.ServerlessImageId != null) {
+            this.ServerlessImageId = new String(source.ServerlessImageId);
+        }
+        if (source.ServerlessImageName != null) {
+            this.ServerlessImageName = new String(source.ServerlessImageName);
+        }
     }
 
 
@@ -612,6 +705,9 @@ public class InstanceLifeCycleOpsDto extends AbstractModel {
         this.setParamSimple(map, prefix + "TotalLifeRound", this.TotalLifeRound);
         this.setParamObj(map, prefix + "TaskType.", this.TaskType);
         this.setParamSimple(map, prefix + "ResourceGroup", this.ResourceGroup);
+        this.setParamSimple(map, prefix + "ServerlessResourceSpec", this.ServerlessResourceSpec);
+        this.setParamSimple(map, prefix + "ServerlessImageId", this.ServerlessImageId);
+        this.setParamSimple(map, prefix + "ServerlessImageName", this.ServerlessImageName);
 
     }
 }

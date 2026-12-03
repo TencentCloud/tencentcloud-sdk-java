@@ -39,6 +39,14 @@ public class NodeOverview extends AbstractModel {
     private String InstanceId;
 
     /**
+    * 节点内网IP。
+注意：此字段可能返回 null，表示取不到有效值。
+    */
+    @SerializedName("PrivateIp")
+    @Expose
+    private String PrivateIp;
+
+    /**
     * 节点所在可用区信息。
 注意：此字段可能返回 null，表示取不到有效值。
     */
@@ -53,6 +61,14 @@ public class NodeOverview extends AbstractModel {
     @SerializedName("NodeState")
     @Expose
     private String NodeState;
+
+    /**
+    * 节点巡检健康态(集群一致性巡检落库核销, 独立于 NodeState 生命周期态)。<li>HEALTHY：健康。</li><li>ABNORMAL：异常。</li><li>UNKNOWN：未知(从未被巡检覆盖/新加入节点)。</li>
+注意：此字段可能返回 null，表示取不到有效值。
+    */
+    @SerializedName("HealthStatus")
+    @Expose
+    private String HealthStatus;
 
     /**
     * 镜像ID。
@@ -152,6 +168,26 @@ public class NodeOverview extends AbstractModel {
     }
 
     /**
+     * Get 节点内网IP。
+注意：此字段可能返回 null，表示取不到有效值。 
+     * @return PrivateIp 节点内网IP。
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public String getPrivateIp() {
+        return this.PrivateIp;
+    }
+
+    /**
+     * Set 节点内网IP。
+注意：此字段可能返回 null，表示取不到有效值。
+     * @param PrivateIp 节点内网IP。
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public void setPrivateIp(String PrivateIp) {
+        this.PrivateIp = PrivateIp;
+    }
+
+    /**
      * Get 节点所在可用区信息。
 注意：此字段可能返回 null，表示取不到有效值。 
      * @return Zone 节点所在可用区信息。
@@ -189,6 +225,26 @@ public class NodeOverview extends AbstractModel {
      */
     public void setNodeState(String NodeState) {
         this.NodeState = NodeState;
+    }
+
+    /**
+     * Get 节点巡检健康态(集群一致性巡检落库核销, 独立于 NodeState 生命周期态)。<li>HEALTHY：健康。</li><li>ABNORMAL：异常。</li><li>UNKNOWN：未知(从未被巡检覆盖/新加入节点)。</li>
+注意：此字段可能返回 null，表示取不到有效值。 
+     * @return HealthStatus 节点巡检健康态(集群一致性巡检落库核销, 独立于 NodeState 生命周期态)。<li>HEALTHY：健康。</li><li>ABNORMAL：异常。</li><li>UNKNOWN：未知(从未被巡检覆盖/新加入节点)。</li>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public String getHealthStatus() {
+        return this.HealthStatus;
+    }
+
+    /**
+     * Set 节点巡检健康态(集群一致性巡检落库核销, 独立于 NodeState 生命周期态)。<li>HEALTHY：健康。</li><li>ABNORMAL：异常。</li><li>UNKNOWN：未知(从未被巡检覆盖/新加入节点)。</li>
+注意：此字段可能返回 null，表示取不到有效值。
+     * @param HealthStatus 节点巡检健康态(集群一致性巡检落库核销, 独立于 NodeState 生命周期态)。<li>HEALTHY：健康。</li><li>ABNORMAL：异常。</li><li>UNKNOWN：未知(从未被巡检覆盖/新加入节点)。</li>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public void setHealthStatus(String HealthStatus) {
+        this.HealthStatus = HealthStatus;
     }
 
     /**
@@ -353,11 +409,17 @@ public class NodeOverview extends AbstractModel {
         if (source.InstanceId != null) {
             this.InstanceId = new String(source.InstanceId);
         }
+        if (source.PrivateIp != null) {
+            this.PrivateIp = new String(source.PrivateIp);
+        }
         if (source.Zone != null) {
             this.Zone = new String(source.Zone);
         }
         if (source.NodeState != null) {
             this.NodeState = new String(source.NodeState);
+        }
+        if (source.HealthStatus != null) {
+            this.HealthStatus = new String(source.HealthStatus);
         }
         if (source.ImageId != null) {
             this.ImageId = new String(source.ImageId);
@@ -392,8 +454,10 @@ public class NodeOverview extends AbstractModel {
     public void toMap(HashMap<String, String> map, String prefix) {
         this.setParamSimple(map, prefix + "ClusterId", this.ClusterId);
         this.setParamSimple(map, prefix + "InstanceId", this.InstanceId);
+        this.setParamSimple(map, prefix + "PrivateIp", this.PrivateIp);
         this.setParamSimple(map, prefix + "Zone", this.Zone);
         this.setParamSimple(map, prefix + "NodeState", this.NodeState);
+        this.setParamSimple(map, prefix + "HealthStatus", this.HealthStatus);
         this.setParamSimple(map, prefix + "ImageId", this.ImageId);
         this.setParamSimple(map, prefix + "QueueName", this.QueueName);
         this.setParamSimple(map, prefix + "NodeRole", this.NodeRole);

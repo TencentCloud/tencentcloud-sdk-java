@@ -24,181 +24,161 @@ import java.util.HashMap;
 public class DescribeRabbitMQServerlessVirtualHostRequest extends AbstractModel {
 
     /**
-    * 集群实例Id
+    * <p>集群实例Id</p>
     */
     @SerializedName("InstanceId")
     @Expose
     private String InstanceId;
 
     /**
-    * vhost名,不传则查询全部
+    * <p>vhost名,不传则查询全部</p>
     */
     @SerializedName("VirtualHost")
     @Expose
     private String VirtualHost;
 
     /**
-    * 分页Offset
+    * <p>分页Offset</p>
     */
     @SerializedName("Offset")
     @Expose
     private Long Offset;
 
     /**
-    * 分页Limit
+    * <p>分页Limit</p>
     */
     @SerializedName("Limit")
     @Expose
     private Long Limit;
 
     /**
-    * search-virtual-host：vhost名称模糊查询，之前前缀和后缀匹配
+    * <p>search-virtual-host：vhost名称模糊查询，之前前缀和后缀匹配</p>
     */
     @SerializedName("Filters")
     @Expose
     private Filter Filters;
 
     /**
-    * 排序依据的字段：
-MessageHeapCount - 消息堆积数；
-MessageRateInOut - 生产消费速率之和；
-MessageRateIn - 生产速率；
-MessageRateOut - 消费速率；
+    * <p>排序依据的字段：<br>MessageHeapCount - 消息堆积数；<br>MessageRateInOut - 生产消费速率之和；<br>MessageRateIn - 生产速率；<br>MessageRateOut - 消费速率；</p>
     */
     @SerializedName("SortElement")
     @Expose
     private String SortElement;
 
     /**
-    * 排序顺序，ascend 或 descend
+    * <p>排序顺序，asc或 desc</p>
     */
     @SerializedName("SortOrder")
     @Expose
     private String SortOrder;
 
     /**
-     * Get 集群实例Id 
-     * @return InstanceId 集群实例Id
+     * Get <p>集群实例Id</p> 
+     * @return InstanceId <p>集群实例Id</p>
      */
     public String getInstanceId() {
         return this.InstanceId;
     }
 
     /**
-     * Set 集群实例Id
-     * @param InstanceId 集群实例Id
+     * Set <p>集群实例Id</p>
+     * @param InstanceId <p>集群实例Id</p>
      */
     public void setInstanceId(String InstanceId) {
         this.InstanceId = InstanceId;
     }
 
     /**
-     * Get vhost名,不传则查询全部 
-     * @return VirtualHost vhost名,不传则查询全部
+     * Get <p>vhost名,不传则查询全部</p> 
+     * @return VirtualHost <p>vhost名,不传则查询全部</p>
      */
     public String getVirtualHost() {
         return this.VirtualHost;
     }
 
     /**
-     * Set vhost名,不传则查询全部
-     * @param VirtualHost vhost名,不传则查询全部
+     * Set <p>vhost名,不传则查询全部</p>
+     * @param VirtualHost <p>vhost名,不传则查询全部</p>
      */
     public void setVirtualHost(String VirtualHost) {
         this.VirtualHost = VirtualHost;
     }
 
     /**
-     * Get 分页Offset 
-     * @return Offset 分页Offset
+     * Get <p>分页Offset</p> 
+     * @return Offset <p>分页Offset</p>
      */
     public Long getOffset() {
         return this.Offset;
     }
 
     /**
-     * Set 分页Offset
-     * @param Offset 分页Offset
+     * Set <p>分页Offset</p>
+     * @param Offset <p>分页Offset</p>
      */
     public void setOffset(Long Offset) {
         this.Offset = Offset;
     }
 
     /**
-     * Get 分页Limit 
-     * @return Limit 分页Limit
+     * Get <p>分页Limit</p> 
+     * @return Limit <p>分页Limit</p>
      */
     public Long getLimit() {
         return this.Limit;
     }
 
     /**
-     * Set 分页Limit
-     * @param Limit 分页Limit
+     * Set <p>分页Limit</p>
+     * @param Limit <p>分页Limit</p>
      */
     public void setLimit(Long Limit) {
         this.Limit = Limit;
     }
 
     /**
-     * Get search-virtual-host：vhost名称模糊查询，之前前缀和后缀匹配 
-     * @return Filters search-virtual-host：vhost名称模糊查询，之前前缀和后缀匹配
+     * Get <p>search-virtual-host：vhost名称模糊查询，之前前缀和后缀匹配</p> 
+     * @return Filters <p>search-virtual-host：vhost名称模糊查询，之前前缀和后缀匹配</p>
      */
     public Filter getFilters() {
         return this.Filters;
     }
 
     /**
-     * Set search-virtual-host：vhost名称模糊查询，之前前缀和后缀匹配
-     * @param Filters search-virtual-host：vhost名称模糊查询，之前前缀和后缀匹配
+     * Set <p>search-virtual-host：vhost名称模糊查询，之前前缀和后缀匹配</p>
+     * @param Filters <p>search-virtual-host：vhost名称模糊查询，之前前缀和后缀匹配</p>
      */
     public void setFilters(Filter Filters) {
         this.Filters = Filters;
     }
 
     /**
-     * Get 排序依据的字段：
-MessageHeapCount - 消息堆积数；
-MessageRateInOut - 生产消费速率之和；
-MessageRateIn - 生产速率；
-MessageRateOut - 消费速率； 
-     * @return SortElement 排序依据的字段：
-MessageHeapCount - 消息堆积数；
-MessageRateInOut - 生产消费速率之和；
-MessageRateIn - 生产速率；
-MessageRateOut - 消费速率；
+     * Get <p>排序依据的字段：<br>MessageHeapCount - 消息堆积数；<br>MessageRateInOut - 生产消费速率之和；<br>MessageRateIn - 生产速率；<br>MessageRateOut - 消费速率；</p> 
+     * @return SortElement <p>排序依据的字段：<br>MessageHeapCount - 消息堆积数；<br>MessageRateInOut - 生产消费速率之和；<br>MessageRateIn - 生产速率；<br>MessageRateOut - 消费速率；</p>
      */
     public String getSortElement() {
         return this.SortElement;
     }
 
     /**
-     * Set 排序依据的字段：
-MessageHeapCount - 消息堆积数；
-MessageRateInOut - 生产消费速率之和；
-MessageRateIn - 生产速率；
-MessageRateOut - 消费速率；
-     * @param SortElement 排序依据的字段：
-MessageHeapCount - 消息堆积数；
-MessageRateInOut - 生产消费速率之和；
-MessageRateIn - 生产速率；
-MessageRateOut - 消费速率；
+     * Set <p>排序依据的字段：<br>MessageHeapCount - 消息堆积数；<br>MessageRateInOut - 生产消费速率之和；<br>MessageRateIn - 生产速率；<br>MessageRateOut - 消费速率；</p>
+     * @param SortElement <p>排序依据的字段：<br>MessageHeapCount - 消息堆积数；<br>MessageRateInOut - 生产消费速率之和；<br>MessageRateIn - 生产速率；<br>MessageRateOut - 消费速率；</p>
      */
     public void setSortElement(String SortElement) {
         this.SortElement = SortElement;
     }
 
     /**
-     * Get 排序顺序，ascend 或 descend 
-     * @return SortOrder 排序顺序，ascend 或 descend
+     * Get <p>排序顺序，asc或 desc</p> 
+     * @return SortOrder <p>排序顺序，asc或 desc</p>
      */
     public String getSortOrder() {
         return this.SortOrder;
     }
 
     /**
-     * Set 排序顺序，ascend 或 descend
-     * @param SortOrder 排序顺序，ascend 或 descend
+     * Set <p>排序顺序，asc或 desc</p>
+     * @param SortOrder <p>排序顺序，asc或 desc</p>
      */
     public void setSortOrder(String SortOrder) {
         this.SortOrder = SortOrder;

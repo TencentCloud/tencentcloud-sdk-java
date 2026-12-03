@@ -68,6 +68,13 @@ public class ComputeResourceAdvanceParams extends AbstractModel {
     private String NodePoolJoinMode;
 
     /**
+    * <p>SSH密钥ID</p>
+    */
+    @SerializedName("PublicKeyId")
+    @Expose
+    private String PublicKeyId;
+
+    /**
      * Get <p>节点Label数组</p>
 注意：此字段可能返回 null，表示取不到有效值。 
      * @return Labels <p>节点Label数组</p>
@@ -171,6 +178,22 @@ public class ComputeResourceAdvanceParams extends AbstractModel {
         this.NodePoolJoinMode = NodePoolJoinMode;
     }
 
+    /**
+     * Get <p>SSH密钥ID</p> 
+     * @return PublicKeyId <p>SSH密钥ID</p>
+     */
+    public String getPublicKeyId() {
+        return this.PublicKeyId;
+    }
+
+    /**
+     * Set <p>SSH密钥ID</p>
+     * @param PublicKeyId <p>SSH密钥ID</p>
+     */
+    public void setPublicKeyId(String PublicKeyId) {
+        this.PublicKeyId = PublicKeyId;
+    }
+
     public ComputeResourceAdvanceParams() {
     }
 
@@ -203,6 +226,9 @@ public class ComputeResourceAdvanceParams extends AbstractModel {
         if (source.NodePoolJoinMode != null) {
             this.NodePoolJoinMode = new String(source.NodePoolJoinMode);
         }
+        if (source.PublicKeyId != null) {
+            this.PublicKeyId = new String(source.PublicKeyId);
+        }
     }
 
 
@@ -216,6 +242,7 @@ public class ComputeResourceAdvanceParams extends AbstractModel {
         this.setParamSimple(map, prefix + "UserScript", this.UserScript);
         this.setParamSimple(map, prefix + "TkeClusterNodePool", this.TkeClusterNodePool);
         this.setParamSimple(map, prefix + "NodePoolJoinMode", this.NodePoolJoinMode);
+        this.setParamSimple(map, prefix + "PublicKeyId", this.PublicKeyId);
 
     }
 }

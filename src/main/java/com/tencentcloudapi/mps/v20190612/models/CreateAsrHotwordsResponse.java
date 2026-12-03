@@ -24,7 +24,7 @@ import java.util.HashMap;
 public class CreateAsrHotwordsResponse extends AbstractModel {
 
     /**
-    * 热词库 id
+    * <p>热词库 id</p>
     */
     @SerializedName("HotwordsId")
     @Expose
@@ -38,16 +38,16 @@ public class CreateAsrHotwordsResponse extends AbstractModel {
     private String RequestId;
 
     /**
-     * Get 热词库 id 
-     * @return HotwordsId 热词库 id
+     * Get <p>热词库 id</p> 
+     * @return HotwordsId <p>热词库 id</p>
      */
     public String getHotwordsId() {
         return this.HotwordsId;
     }
 
     /**
-     * Set 热词库 id
-     * @param HotwordsId 热词库 id
+     * Set <p>热词库 id</p>
+     * @param HotwordsId <p>热词库 id</p>
      */
     public void setHotwordsId(String HotwordsId) {
         this.HotwordsId = HotwordsId;

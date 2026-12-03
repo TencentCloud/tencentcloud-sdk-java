@@ -2865,6 +2865,39 @@ public class CsipClient extends AbstractClient{
     }
 
     /**
+     *主机资产指纹-软件应用列表
+     * @param req DescribeCWPMachineAppsRequest
+     * @return DescribeCWPMachineAppsResponse
+     * @throws TencentCloudSDKException
+     */
+    public DescribeCWPMachineAppsResponse DescribeCWPMachineApps(DescribeCWPMachineAppsRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DescribeCWPMachineApps", DescribeCWPMachineAppsResponse.class);
+    }
+
+    /**
+     *主机资产指纹-内核模块列表
+     * @param req DescribeCWPMachineCoreModulesRequest
+     * @return DescribeCWPMachineCoreModulesResponse
+     * @throws TencentCloudSDKException
+     */
+    public DescribeCWPMachineCoreModulesResponse DescribeCWPMachineCoreModules(DescribeCWPMachineCoreModulesRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DescribeCWPMachineCoreModules", DescribeCWPMachineCoreModulesResponse.class);
+    }
+
+    /**
+     *主机资产指纹-数据库列表
+     * @param req DescribeCWPMachineDatabasesRequest
+     * @return DescribeCWPMachineDatabasesResponse
+     * @throws TencentCloudSDKException
+     */
+    public DescribeCWPMachineDatabasesResponse DescribeCWPMachineDatabases(DescribeCWPMachineDatabasesRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DescribeCWPMachineDatabases", DescribeCWPMachineDatabasesResponse.class);
+    }
+
+    /**
      *主机详情
      * @param req DescribeCWPMachineDetailRequest
      * @return DescribeCWPMachineDetailResponse
@@ -2876,6 +2909,39 @@ public class CsipClient extends AbstractClient{
     }
 
     /**
+     *主机资产指纹-环境变量列表
+     * @param req DescribeCWPMachineEnvsRequest
+     * @return DescribeCWPMachineEnvsResponse
+     * @throws TencentCloudSDKException
+     */
+    public DescribeCWPMachineEnvsResponse DescribeCWPMachineEnvs(DescribeCWPMachineEnvsRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DescribeCWPMachineEnvs", DescribeCWPMachineEnvsResponse.class);
+    }
+
+    /**
+     *主机资产指纹-启动服务列表
+     * @param req DescribeCWPMachineInitServicesRequest
+     * @return DescribeCWPMachineInitServicesResponse
+     * @throws TencentCloudSDKException
+     */
+    public DescribeCWPMachineInitServicesResponse DescribeCWPMachineInitServices(DescribeCWPMachineInitServicesRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DescribeCWPMachineInitServices", DescribeCWPMachineInitServicesResponse.class);
+    }
+
+    /**
+     *主机资产指纹-Jar包列表
+     * @param req DescribeCWPMachineJarsRequest
+     * @return DescribeCWPMachineJarsResponse
+     * @throws TencentCloudSDKException
+     */
+    public DescribeCWPMachineJarsResponse DescribeCWPMachineJars(DescribeCWPMachineJarsRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DescribeCWPMachineJars", DescribeCWPMachineJarsResponse.class);
+    }
+
+    /**
      *查询可筛选操作系统列表.
      * @param req DescribeCWPMachineOsListRequest
      * @return DescribeCWPMachineOsListResponse
@@ -2884,6 +2950,127 @@ public class CsipClient extends AbstractClient{
     public DescribeCWPMachineOsListResponse DescribeCWPMachineOsList(DescribeCWPMachineOsListRequest req) throws TencentCloudSDKException{
         req.setSkipSign(false);
         return this.internalRequest(req, "DescribeCWPMachineOsList", DescribeCWPMachineOsListResponse.class);
+    }
+
+    /**
+     *主机资产指纹-计划任务列表
+     * @param req DescribeCWPMachinePlanTasksRequest
+     * @return DescribeCWPMachinePlanTasksResponse
+     * @throws TencentCloudSDKException
+     */
+    public DescribeCWPMachinePlanTasksResponse DescribeCWPMachinePlanTasks(DescribeCWPMachinePlanTasksRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DescribeCWPMachinePlanTasks", DescribeCWPMachinePlanTasksResponse.class);
+    }
+
+    /**
+     *主机资产指纹-端口
+     * @param req DescribeCWPMachinePortsRequest
+     * @return DescribeCWPMachinePortsResponse
+     * @throws TencentCloudSDKException
+     */
+    public DescribeCWPMachinePortsResponse DescribeCWPMachinePorts(DescribeCWPMachinePortsRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DescribeCWPMachinePorts", DescribeCWPMachinePortsResponse.class);
+    }
+
+    /**
+     *主机资产指纹-进程列表
+     * @param req DescribeCWPMachineProcessRequest
+     * @return DescribeCWPMachineProcessResponse
+     * @throws TencentCloudSDKException
+     */
+    public DescribeCWPMachineProcessResponse DescribeCWPMachineProcess(DescribeCWPMachineProcessRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DescribeCWPMachineProcess", DescribeCWPMachineProcessResponse.class);
+    }
+
+    /**
+     *主机资产指纹-系统安装包列表
+     * @param req DescribeCWPMachineSystemPkgsRequest
+     * @return DescribeCWPMachineSystemPkgsResponse
+     * @throws TencentCloudSDKException
+     */
+    public DescribeCWPMachineSystemPkgsResponse DescribeCWPMachineSystemPkgs(DescribeCWPMachineSystemPkgsRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DescribeCWPMachineSystemPkgs", DescribeCWPMachineSystemPkgsResponse.class);
+    }
+
+    /**
+     *主机资产指纹-资源监控列表
+     * @param req DescribeCWPMachineSystemsRequest
+     * @return DescribeCWPMachineSystemsResponse
+     * @throws TencentCloudSDKException
+     */
+    public DescribeCWPMachineSystemsResponse DescribeCWPMachineSystems(DescribeCWPMachineSystemsRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DescribeCWPMachineSystems", DescribeCWPMachineSystemsResponse.class);
+    }
+
+    /**
+     *主机列表
+     * @param req DescribeCWPMachineUsersRequest
+     * @return DescribeCWPMachineUsersResponse
+     * @throws TencentCloudSDKException
+     */
+    public DescribeCWPMachineUsersResponse DescribeCWPMachineUsers(DescribeCWPMachineUsersRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DescribeCWPMachineUsers", DescribeCWPMachineUsersResponse.class);
+    }
+
+    /**
+     *统计主机防护版本数量
+     * @param req DescribeCWPMachineVersionStatisticsRequest
+     * @return DescribeCWPMachineVersionStatisticsResponse
+     * @throws TencentCloudSDKException
+     */
+    public DescribeCWPMachineVersionStatisticsResponse DescribeCWPMachineVersionStatistics(DescribeCWPMachineVersionStatisticsRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DescribeCWPMachineVersionStatistics", DescribeCWPMachineVersionStatisticsResponse.class);
+    }
+
+    /**
+     *主机资产指纹-Web应用列表
+     * @param req DescribeCWPMachineWebAppsRequest
+     * @return DescribeCWPMachineWebAppsResponse
+     * @throws TencentCloudSDKException
+     */
+    public DescribeCWPMachineWebAppsResponse DescribeCWPMachineWebApps(DescribeCWPMachineWebAppsRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DescribeCWPMachineWebApps", DescribeCWPMachineWebAppsResponse.class);
+    }
+
+    /**
+     *主机资产指纹-Web框架列表
+     * @param req DescribeCWPMachineWebFramesRequest
+     * @return DescribeCWPMachineWebFramesResponse
+     * @throws TencentCloudSDKException
+     */
+    public DescribeCWPMachineWebFramesResponse DescribeCWPMachineWebFrames(DescribeCWPMachineWebFramesRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DescribeCWPMachineWebFrames", DescribeCWPMachineWebFramesResponse.class);
+    }
+
+    /**
+     *主机资产指纹-Web站点列表
+     * @param req DescribeCWPMachineWebLocationsRequest
+     * @return DescribeCWPMachineWebLocationsResponse
+     * @throws TencentCloudSDKException
+     */
+    public DescribeCWPMachineWebLocationsResponse DescribeCWPMachineWebLocations(DescribeCWPMachineWebLocationsRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DescribeCWPMachineWebLocations", DescribeCWPMachineWebLocationsResponse.class);
+    }
+
+    /**
+     *主机资产指纹-Web应用列表
+     * @param req DescribeCWPMachineWebServicesRequest
+     * @return DescribeCWPMachineWebServicesResponse
+     * @throws TencentCloudSDKException
+     */
+    public DescribeCWPMachineWebServicesResponse DescribeCWPMachineWebServices(DescribeCWPMachineWebServicesRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DescribeCWPMachineWebServices", DescribeCWPMachineWebServicesResponse.class);
     }
 
     /**
@@ -2917,6 +3104,17 @@ public class CsipClient extends AbstractClient{
     public DescribeCWPScanIpInfoResponse DescribeCWPScanIpInfo(DescribeCWPScanIpInfoRequest req) throws TencentCloudSDKException{
         req.setSkipSign(false);
         return this.internalRequest(req, "DescribeCWPScanIpInfo", DescribeCWPScanIpInfoResponse.class);
+    }
+
+    /**
+     *主机数据概览
+     * @param req DescribeCWPSummaryRequest
+     * @return DescribeCWPSummaryResponse
+     * @throws TencentCloudSDKException
+     */
+    public DescribeCWPSummaryResponse DescribeCWPSummary(DescribeCWPSummaryRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DescribeCWPSummary", DescribeCWPSummaryResponse.class);
     }
 
     /**
@@ -6449,6 +6647,17 @@ public class CsipClient extends AbstractClient{
     public DescribeVulComponentRelateHostResponse DescribeVulComponentRelateHost(DescribeVulComponentRelateHostRequest req) throws TencentCloudSDKException{
         req.setSkipSign(false);
         return this.internalRequest(req, "DescribeVulComponentRelateHost", DescribeVulComponentRelateHostResponse.class);
+    }
+
+    /**
+     *查询与当前待修复漏洞处于「相同资产 + 相同组件」范围内、且支持一键修复的其他漏洞，用于在用户提交修复任务前引导其合并下发，减少同一资产重复创建快照与修复任务排队。
+     * @param req DescribeVulFixRecommendListRequest
+     * @return DescribeVulFixRecommendListResponse
+     * @throws TencentCloudSDKException
+     */
+    public DescribeVulFixRecommendListResponse DescribeVulFixRecommendList(DescribeVulFixRecommendListRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DescribeVulFixRecommendList", DescribeVulFixRecommendListResponse.class);
     }
 
     /**

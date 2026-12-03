@@ -157,13 +157,6 @@ public class UpdateFunctionConfigurationRequest extends AbstractModel {
     private String IgnoreSysLog;
 
     /**
-    * <p>固定IP配置</p>
-    */
-    @SerializedName("EipConfig")
-    @Expose
-    private FunctionEipConfigFixed [] EipConfig;
-
-    /**
      * Get <p>环境ID</p> 
      * @return EnvId <p>环境ID</p>
      */
@@ -467,22 +460,6 @@ public class UpdateFunctionConfigurationRequest extends AbstractModel {
         this.IgnoreSysLog = IgnoreSysLog;
     }
 
-    /**
-     * Get <p>固定IP配置</p> 
-     * @return EipConfig <p>固定IP配置</p>
-     */
-    public FunctionEipConfigFixed [] getEipConfig() {
-        return this.EipConfig;
-    }
-
-    /**
-     * Set <p>固定IP配置</p>
-     * @param EipConfig <p>固定IP配置</p>
-     */
-    public void setEipConfig(FunctionEipConfigFixed [] EipConfig) {
-        this.EipConfig = EipConfig;
-    }
-
     public UpdateFunctionConfigurationRequest() {
     }
 
@@ -551,12 +528,6 @@ public class UpdateFunctionConfigurationRequest extends AbstractModel {
         if (source.IgnoreSysLog != null) {
             this.IgnoreSysLog = new String(source.IgnoreSysLog);
         }
-        if (source.EipConfig != null) {
-            this.EipConfig = new FunctionEipConfigFixed[source.EipConfig.length];
-            for (int i = 0; i < source.EipConfig.length; i++) {
-                this.EipConfig[i] = new FunctionEipConfigFixed(source.EipConfig[i]);
-            }
-        }
     }
 
 
@@ -583,7 +554,6 @@ public class UpdateFunctionConfigurationRequest extends AbstractModel {
         this.setParamSimple(map, prefix + "InitTimeout", this.InitTimeout);
         this.setParamSimple(map, prefix + "DnsCache", this.DnsCache);
         this.setParamSimple(map, prefix + "IgnoreSysLog", this.IgnoreSysLog);
-        this.setParamArrayObj(map, prefix + "EipConfig.", this.EipConfig);
 
     }
 }

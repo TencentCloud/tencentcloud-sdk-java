@@ -24,7 +24,7 @@ import java.util.HashMap;
 public class RetrievalOption extends AbstractModel {
 
     /**
-    * <p>时效性检索增强配置</p>
+    * 时效性检索增强配置
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("ExpirationAwareness")
@@ -32,7 +32,7 @@ public class RetrievalOption extends AbstractModel {
     private ExpirationAwareness ExpirationAwareness;
 
     /**
-    * <p>GraphRAG配置</p>
+    * GraphRAG配置
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("GraphRag")
@@ -40,7 +40,7 @@ public class RetrievalOption extends AbstractModel {
     private GraphRAG GraphRag;
 
     /**
-    * <p>表格增强配置</p>
+    * 表格增强配置
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("TableEnhancement")
@@ -48,9 +48,9 @@ public class RetrievalOption extends AbstractModel {
     private TableEnhancement TableEnhancement;
 
     /**
-     * Get <p>时效性检索增强配置</p>
+     * Get 时效性检索增强配置
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return ExpirationAwareness <p>时效性检索增强配置</p>
+     * @return ExpirationAwareness 时效性检索增强配置
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public ExpirationAwareness getExpirationAwareness() {
@@ -58,9 +58,9 @@ public class RetrievalOption extends AbstractModel {
     }
 
     /**
-     * Set <p>时效性检索增强配置</p>
+     * Set 时效性检索增强配置
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param ExpirationAwareness <p>时效性检索增强配置</p>
+     * @param ExpirationAwareness 时效性检索增强配置
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setExpirationAwareness(ExpirationAwareness ExpirationAwareness) {
@@ -68,9 +68,9 @@ public class RetrievalOption extends AbstractModel {
     }
 
     /**
-     * Get <p>GraphRAG配置</p>
+     * Get GraphRAG配置
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return GraphRag <p>GraphRAG配置</p>
+     * @return GraphRag GraphRAG配置
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public GraphRAG getGraphRag() {
@@ -78,9 +78,9 @@ public class RetrievalOption extends AbstractModel {
     }
 
     /**
-     * Set <p>GraphRAG配置</p>
+     * Set GraphRAG配置
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param GraphRag <p>GraphRAG配置</p>
+     * @param GraphRag GraphRAG配置
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setGraphRag(GraphRAG GraphRag) {
@@ -88,9 +88,9 @@ public class RetrievalOption extends AbstractModel {
     }
 
     /**
-     * Get <p>表格增强配置</p>
+     * Get 表格增强配置
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return TableEnhancement <p>表格增强配置</p>
+     * @return TableEnhancement 表格增强配置
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public TableEnhancement getTableEnhancement() {
@@ -98,9 +98,9 @@ public class RetrievalOption extends AbstractModel {
     }
 
     /**
-     * Set <p>表格增强配置</p>
+     * Set 表格增强配置
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param TableEnhancement <p>表格增强配置</p>
+     * @param TableEnhancement 表格增强配置
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setTableEnhancement(TableEnhancement TableEnhancement) {

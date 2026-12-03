@@ -24,179 +24,187 @@ import java.util.HashMap;
 public class QuestionSplitOCRRequest extends AbstractModel {
 
     /**
-    * 图片/PDF的 Url 地址。要求图片经Base64编码后不超过10M，分辨率建议600*800以上，支持PNG、JPG、JPEG、BMP、PDF格式。图片下载时间不超过 3 秒。图片存储于腾讯云的 Url 可保障更高的下载速度和稳定性，建议图片存储于腾讯云。非腾讯云存储的 Url 速度和稳定性可能受一定影响。
+    * <p>图片/PDF的 Url 地址。要求图片经Base64编码后不超过10M，分辨率建议600*800以上，支持PNG、JPG、JPEG、BMP、PDF格式。图片下载时间不超过 3 秒。图片存储于腾讯云的 Url 可保障更高的下载速度和稳定性，建议图片存储于腾讯云。非腾讯云存储的 Url 速度和稳定性可能受一定影响。</p>
     */
     @SerializedName("ImageUrl")
     @Expose
     private String ImageUrl;
 
     /**
-    * 图片/PDF的 Base64 值。要求Base64不超过10M，分辨率建议600*800以上，支持PNG、JPG、JPEG、BMP、PDF格式。图片的 ImageUrl、ImageBase64 必须提供一个，如果都提供，只使用 ImageUrl。
+    * <p>图片/PDF的 Base64 值。要求Base64不超过10M，分辨率建议600*800以上，支持PNG、JPG、JPEG、BMP、PDF格式。图片的 ImageUrl、ImageBase64 必须提供一个，如果都提供，只使用 ImageUrl。</p>
     */
     @SerializedName("ImageBase64")
     @Expose
     private String ImageBase64;
 
     /**
-    * 是否开启PDF识别，默认值为false，开启后可同时支持图片和PDF的识别。
+    * <p>是否开启PDF识别，默认值为false，开启后可同时支持图片和PDF的识别。</p>
     */
     @SerializedName("IsPdf")
     @Expose
     private Boolean IsPdf;
 
     /**
-    * 需要识别的PDF页面的对应页码，仅支持PDF单页识别，当上传文件为PDF且IsPdf参数值为true时有效，默认值为1。
+    * <p>需要识别的PDF页面的对应页码，仅支持PDF单页识别，当上传文件为PDF且IsPdf参数值为true时有效，默认值为1。</p>
     */
     @SerializedName("PdfPageNumber")
     @Expose
     private Long PdfPageNumber;
 
     /**
-    * 是否开启切边增强和弯曲矫正,默认为false不开启
+    * <p>是否开启切边增强和弯曲矫正,默认为false不开启</p>
     */
     @SerializedName("EnableImageCrop")
     @Expose
     private Boolean EnableImageCrop;
 
     /**
-    * 是否只返回检测框，默认false
+    * <p>是否只返回检测框，默认false</p>
     */
     @SerializedName("EnableOnlyDetectBorder")
     @Expose
     private Boolean EnableOnlyDetectBorder;
 
     /**
-    * false: 使用当前默认模型(结构化信息更全面，但手写答案坐标精度一般)  
-true:  使用多模态推理模型，推理效果更强（题目框选、手写答案坐标定位能力更优，但不返回题目选项和题目类型信息）
-
-API默认false, demo默认使用的是true
+    * <p>false: 使用当前默认模型(结构化信息更全面，但手写答案坐标精度一般)<br>true:  使用多模态推理模型，推理效果更强（题目框选、手写答案坐标定位能力更优，但不返回题目选项和题目类型信息）</p><p>API默认false, demo默认使用的是true</p>
     */
     @SerializedName("UseNewModel")
     @Expose
     private Boolean UseNewModel;
 
     /**
-     * Get 图片/PDF的 Url 地址。要求图片经Base64编码后不超过10M，分辨率建议600*800以上，支持PNG、JPG、JPEG、BMP、PDF格式。图片下载时间不超过 3 秒。图片存储于腾讯云的 Url 可保障更高的下载速度和稳定性，建议图片存储于腾讯云。非腾讯云存储的 Url 速度和稳定性可能受一定影响。 
-     * @return ImageUrl 图片/PDF的 Url 地址。要求图片经Base64编码后不超过10M，分辨率建议600*800以上，支持PNG、JPG、JPEG、BMP、PDF格式。图片下载时间不超过 3 秒。图片存储于腾讯云的 Url 可保障更高的下载速度和稳定性，建议图片存储于腾讯云。非腾讯云存储的 Url 速度和稳定性可能受一定影响。
+    * <p>是否开启单题跨栏检测，默认false</p><p>true:开启，跨栏检测耗时更长（+10s）<br>false:关闭</p>
+    */
+    @SerializedName("AllowCrossColumn")
+    @Expose
+    private Boolean AllowCrossColumn;
+
+    /**
+     * Get <p>图片/PDF的 Url 地址。要求图片经Base64编码后不超过10M，分辨率建议600*800以上，支持PNG、JPG、JPEG、BMP、PDF格式。图片下载时间不超过 3 秒。图片存储于腾讯云的 Url 可保障更高的下载速度和稳定性，建议图片存储于腾讯云。非腾讯云存储的 Url 速度和稳定性可能受一定影响。</p> 
+     * @return ImageUrl <p>图片/PDF的 Url 地址。要求图片经Base64编码后不超过10M，分辨率建议600*800以上，支持PNG、JPG、JPEG、BMP、PDF格式。图片下载时间不超过 3 秒。图片存储于腾讯云的 Url 可保障更高的下载速度和稳定性，建议图片存储于腾讯云。非腾讯云存储的 Url 速度和稳定性可能受一定影响。</p>
      */
     public String getImageUrl() {
         return this.ImageUrl;
     }
 
     /**
-     * Set 图片/PDF的 Url 地址。要求图片经Base64编码后不超过10M，分辨率建议600*800以上，支持PNG、JPG、JPEG、BMP、PDF格式。图片下载时间不超过 3 秒。图片存储于腾讯云的 Url 可保障更高的下载速度和稳定性，建议图片存储于腾讯云。非腾讯云存储的 Url 速度和稳定性可能受一定影响。
-     * @param ImageUrl 图片/PDF的 Url 地址。要求图片经Base64编码后不超过10M，分辨率建议600*800以上，支持PNG、JPG、JPEG、BMP、PDF格式。图片下载时间不超过 3 秒。图片存储于腾讯云的 Url 可保障更高的下载速度和稳定性，建议图片存储于腾讯云。非腾讯云存储的 Url 速度和稳定性可能受一定影响。
+     * Set <p>图片/PDF的 Url 地址。要求图片经Base64编码后不超过10M，分辨率建议600*800以上，支持PNG、JPG、JPEG、BMP、PDF格式。图片下载时间不超过 3 秒。图片存储于腾讯云的 Url 可保障更高的下载速度和稳定性，建议图片存储于腾讯云。非腾讯云存储的 Url 速度和稳定性可能受一定影响。</p>
+     * @param ImageUrl <p>图片/PDF的 Url 地址。要求图片经Base64编码后不超过10M，分辨率建议600*800以上，支持PNG、JPG、JPEG、BMP、PDF格式。图片下载时间不超过 3 秒。图片存储于腾讯云的 Url 可保障更高的下载速度和稳定性，建议图片存储于腾讯云。非腾讯云存储的 Url 速度和稳定性可能受一定影响。</p>
      */
     public void setImageUrl(String ImageUrl) {
         this.ImageUrl = ImageUrl;
     }
 
     /**
-     * Get 图片/PDF的 Base64 值。要求Base64不超过10M，分辨率建议600*800以上，支持PNG、JPG、JPEG、BMP、PDF格式。图片的 ImageUrl、ImageBase64 必须提供一个，如果都提供，只使用 ImageUrl。 
-     * @return ImageBase64 图片/PDF的 Base64 值。要求Base64不超过10M，分辨率建议600*800以上，支持PNG、JPG、JPEG、BMP、PDF格式。图片的 ImageUrl、ImageBase64 必须提供一个，如果都提供，只使用 ImageUrl。
+     * Get <p>图片/PDF的 Base64 值。要求Base64不超过10M，分辨率建议600*800以上，支持PNG、JPG、JPEG、BMP、PDF格式。图片的 ImageUrl、ImageBase64 必须提供一个，如果都提供，只使用 ImageUrl。</p> 
+     * @return ImageBase64 <p>图片/PDF的 Base64 值。要求Base64不超过10M，分辨率建议600*800以上，支持PNG、JPG、JPEG、BMP、PDF格式。图片的 ImageUrl、ImageBase64 必须提供一个，如果都提供，只使用 ImageUrl。</p>
      */
     public String getImageBase64() {
         return this.ImageBase64;
     }
 
     /**
-     * Set 图片/PDF的 Base64 值。要求Base64不超过10M，分辨率建议600*800以上，支持PNG、JPG、JPEG、BMP、PDF格式。图片的 ImageUrl、ImageBase64 必须提供一个，如果都提供，只使用 ImageUrl。
-     * @param ImageBase64 图片/PDF的 Base64 值。要求Base64不超过10M，分辨率建议600*800以上，支持PNG、JPG、JPEG、BMP、PDF格式。图片的 ImageUrl、ImageBase64 必须提供一个，如果都提供，只使用 ImageUrl。
+     * Set <p>图片/PDF的 Base64 值。要求Base64不超过10M，分辨率建议600*800以上，支持PNG、JPG、JPEG、BMP、PDF格式。图片的 ImageUrl、ImageBase64 必须提供一个，如果都提供，只使用 ImageUrl。</p>
+     * @param ImageBase64 <p>图片/PDF的 Base64 值。要求Base64不超过10M，分辨率建议600*800以上，支持PNG、JPG、JPEG、BMP、PDF格式。图片的 ImageUrl、ImageBase64 必须提供一个，如果都提供，只使用 ImageUrl。</p>
      */
     public void setImageBase64(String ImageBase64) {
         this.ImageBase64 = ImageBase64;
     }
 
     /**
-     * Get 是否开启PDF识别，默认值为false，开启后可同时支持图片和PDF的识别。 
-     * @return IsPdf 是否开启PDF识别，默认值为false，开启后可同时支持图片和PDF的识别。
+     * Get <p>是否开启PDF识别，默认值为false，开启后可同时支持图片和PDF的识别。</p> 
+     * @return IsPdf <p>是否开启PDF识别，默认值为false，开启后可同时支持图片和PDF的识别。</p>
      */
     public Boolean getIsPdf() {
         return this.IsPdf;
     }
 
     /**
-     * Set 是否开启PDF识别，默认值为false，开启后可同时支持图片和PDF的识别。
-     * @param IsPdf 是否开启PDF识别，默认值为false，开启后可同时支持图片和PDF的识别。
+     * Set <p>是否开启PDF识别，默认值为false，开启后可同时支持图片和PDF的识别。</p>
+     * @param IsPdf <p>是否开启PDF识别，默认值为false，开启后可同时支持图片和PDF的识别。</p>
      */
     public void setIsPdf(Boolean IsPdf) {
         this.IsPdf = IsPdf;
     }
 
     /**
-     * Get 需要识别的PDF页面的对应页码，仅支持PDF单页识别，当上传文件为PDF且IsPdf参数值为true时有效，默认值为1。 
-     * @return PdfPageNumber 需要识别的PDF页面的对应页码，仅支持PDF单页识别，当上传文件为PDF且IsPdf参数值为true时有效，默认值为1。
+     * Get <p>需要识别的PDF页面的对应页码，仅支持PDF单页识别，当上传文件为PDF且IsPdf参数值为true时有效，默认值为1。</p> 
+     * @return PdfPageNumber <p>需要识别的PDF页面的对应页码，仅支持PDF单页识别，当上传文件为PDF且IsPdf参数值为true时有效，默认值为1。</p>
      */
     public Long getPdfPageNumber() {
         return this.PdfPageNumber;
     }
 
     /**
-     * Set 需要识别的PDF页面的对应页码，仅支持PDF单页识别，当上传文件为PDF且IsPdf参数值为true时有效，默认值为1。
-     * @param PdfPageNumber 需要识别的PDF页面的对应页码，仅支持PDF单页识别，当上传文件为PDF且IsPdf参数值为true时有效，默认值为1。
+     * Set <p>需要识别的PDF页面的对应页码，仅支持PDF单页识别，当上传文件为PDF且IsPdf参数值为true时有效，默认值为1。</p>
+     * @param PdfPageNumber <p>需要识别的PDF页面的对应页码，仅支持PDF单页识别，当上传文件为PDF且IsPdf参数值为true时有效，默认值为1。</p>
      */
     public void setPdfPageNumber(Long PdfPageNumber) {
         this.PdfPageNumber = PdfPageNumber;
     }
 
     /**
-     * Get 是否开启切边增强和弯曲矫正,默认为false不开启 
-     * @return EnableImageCrop 是否开启切边增强和弯曲矫正,默认为false不开启
+     * Get <p>是否开启切边增强和弯曲矫正,默认为false不开启</p> 
+     * @return EnableImageCrop <p>是否开启切边增强和弯曲矫正,默认为false不开启</p>
      */
     public Boolean getEnableImageCrop() {
         return this.EnableImageCrop;
     }
 
     /**
-     * Set 是否开启切边增强和弯曲矫正,默认为false不开启
-     * @param EnableImageCrop 是否开启切边增强和弯曲矫正,默认为false不开启
+     * Set <p>是否开启切边增强和弯曲矫正,默认为false不开启</p>
+     * @param EnableImageCrop <p>是否开启切边增强和弯曲矫正,默认为false不开启</p>
      */
     public void setEnableImageCrop(Boolean EnableImageCrop) {
         this.EnableImageCrop = EnableImageCrop;
     }
 
     /**
-     * Get 是否只返回检测框，默认false 
-     * @return EnableOnlyDetectBorder 是否只返回检测框，默认false
+     * Get <p>是否只返回检测框，默认false</p> 
+     * @return EnableOnlyDetectBorder <p>是否只返回检测框，默认false</p>
      */
     public Boolean getEnableOnlyDetectBorder() {
         return this.EnableOnlyDetectBorder;
     }
 
     /**
-     * Set 是否只返回检测框，默认false
-     * @param EnableOnlyDetectBorder 是否只返回检测框，默认false
+     * Set <p>是否只返回检测框，默认false</p>
+     * @param EnableOnlyDetectBorder <p>是否只返回检测框，默认false</p>
      */
     public void setEnableOnlyDetectBorder(Boolean EnableOnlyDetectBorder) {
         this.EnableOnlyDetectBorder = EnableOnlyDetectBorder;
     }
 
     /**
-     * Get false: 使用当前默认模型(结构化信息更全面，但手写答案坐标精度一般)  
-true:  使用多模态推理模型，推理效果更强（题目框选、手写答案坐标定位能力更优，但不返回题目选项和题目类型信息）
-
-API默认false, demo默认使用的是true 
-     * @return UseNewModel false: 使用当前默认模型(结构化信息更全面，但手写答案坐标精度一般)  
-true:  使用多模态推理模型，推理效果更强（题目框选、手写答案坐标定位能力更优，但不返回题目选项和题目类型信息）
-
-API默认false, demo默认使用的是true
+     * Get <p>false: 使用当前默认模型(结构化信息更全面，但手写答案坐标精度一般)<br>true:  使用多模态推理模型，推理效果更强（题目框选、手写答案坐标定位能力更优，但不返回题目选项和题目类型信息）</p><p>API默认false, demo默认使用的是true</p> 
+     * @return UseNewModel <p>false: 使用当前默认模型(结构化信息更全面，但手写答案坐标精度一般)<br>true:  使用多模态推理模型，推理效果更强（题目框选、手写答案坐标定位能力更优，但不返回题目选项和题目类型信息）</p><p>API默认false, demo默认使用的是true</p>
      */
     public Boolean getUseNewModel() {
         return this.UseNewModel;
     }
 
     /**
-     * Set false: 使用当前默认模型(结构化信息更全面，但手写答案坐标精度一般)  
-true:  使用多模态推理模型，推理效果更强（题目框选、手写答案坐标定位能力更优，但不返回题目选项和题目类型信息）
-
-API默认false, demo默认使用的是true
-     * @param UseNewModel false: 使用当前默认模型(结构化信息更全面，但手写答案坐标精度一般)  
-true:  使用多模态推理模型，推理效果更强（题目框选、手写答案坐标定位能力更优，但不返回题目选项和题目类型信息）
-
-API默认false, demo默认使用的是true
+     * Set <p>false: 使用当前默认模型(结构化信息更全面，但手写答案坐标精度一般)<br>true:  使用多模态推理模型，推理效果更强（题目框选、手写答案坐标定位能力更优，但不返回题目选项和题目类型信息）</p><p>API默认false, demo默认使用的是true</p>
+     * @param UseNewModel <p>false: 使用当前默认模型(结构化信息更全面，但手写答案坐标精度一般)<br>true:  使用多模态推理模型，推理效果更强（题目框选、手写答案坐标定位能力更优，但不返回题目选项和题目类型信息）</p><p>API默认false, demo默认使用的是true</p>
      */
     public void setUseNewModel(Boolean UseNewModel) {
         this.UseNewModel = UseNewModel;
+    }
+
+    /**
+     * Get <p>是否开启单题跨栏检测，默认false</p><p>true:开启，跨栏检测耗时更长（+10s）<br>false:关闭</p> 
+     * @return AllowCrossColumn <p>是否开启单题跨栏检测，默认false</p><p>true:开启，跨栏检测耗时更长（+10s）<br>false:关闭</p>
+     */
+    public Boolean getAllowCrossColumn() {
+        return this.AllowCrossColumn;
+    }
+
+    /**
+     * Set <p>是否开启单题跨栏检测，默认false</p><p>true:开启，跨栏检测耗时更长（+10s）<br>false:关闭</p>
+     * @param AllowCrossColumn <p>是否开启单题跨栏检测，默认false</p><p>true:开启，跨栏检测耗时更长（+10s）<br>false:关闭</p>
+     */
+    public void setAllowCrossColumn(Boolean AllowCrossColumn) {
+        this.AllowCrossColumn = AllowCrossColumn;
     }
 
     public QuestionSplitOCRRequest() {
@@ -228,6 +236,9 @@ API默认false, demo默认使用的是true
         if (source.UseNewModel != null) {
             this.UseNewModel = new Boolean(source.UseNewModel);
         }
+        if (source.AllowCrossColumn != null) {
+            this.AllowCrossColumn = new Boolean(source.AllowCrossColumn);
+        }
     }
 
 
@@ -242,6 +253,7 @@ API默认false, demo默认使用的是true
         this.setParamSimple(map, prefix + "EnableImageCrop", this.EnableImageCrop);
         this.setParamSimple(map, prefix + "EnableOnlyDetectBorder", this.EnableOnlyDetectBorder);
         this.setParamSimple(map, prefix + "UseNewModel", this.UseNewModel);
+        this.setParamSimple(map, prefix + "AllowCrossColumn", this.AllowCrossColumn);
 
     }
 }

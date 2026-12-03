@@ -31,6 +31,13 @@ public class AIAgentCredentialLocation extends AbstractModel {
     private String InstanceID;
 
     /**
+    * <p>实例名称</p>
+    */
+    @SerializedName("InstanceName")
+    @Expose
+    private String InstanceName;
+
+    /**
     * <p>容器 ID</p>
     */
     @SerializedName("ContainerID")
@@ -86,6 +93,22 @@ public class AIAgentCredentialLocation extends AbstractModel {
      */
     public void setInstanceID(String InstanceID) {
         this.InstanceID = InstanceID;
+    }
+
+    /**
+     * Get <p>实例名称</p> 
+     * @return InstanceName <p>实例名称</p>
+     */
+    public String getInstanceName() {
+        return this.InstanceName;
+    }
+
+    /**
+     * Set <p>实例名称</p>
+     * @param InstanceName <p>实例名称</p>
+     */
+    public void setInstanceName(String InstanceName) {
+        this.InstanceName = InstanceName;
     }
 
     /**
@@ -195,6 +218,9 @@ public class AIAgentCredentialLocation extends AbstractModel {
         if (source.InstanceID != null) {
             this.InstanceID = new String(source.InstanceID);
         }
+        if (source.InstanceName != null) {
+            this.InstanceName = new String(source.InstanceName);
+        }
         if (source.ContainerID != null) {
             this.ContainerID = new String(source.ContainerID);
         }
@@ -221,6 +247,7 @@ public class AIAgentCredentialLocation extends AbstractModel {
      */
     public void toMap(HashMap<String, String> map, String prefix) {
         this.setParamSimple(map, prefix + "InstanceID", this.InstanceID);
+        this.setParamSimple(map, prefix + "InstanceName", this.InstanceName);
         this.setParamSimple(map, prefix + "ContainerID", this.ContainerID);
         this.setParamSimple(map, prefix + "Path", this.Path);
         this.setParamSimple(map, prefix + "Line", this.Line);

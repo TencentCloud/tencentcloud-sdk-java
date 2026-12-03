@@ -24,49 +24,72 @@ import java.util.HashMap;
 public class AppTriggerTAPDWebhookConfig extends AbstractModel {
 
     /**
-    * 监听的 TAPD 事件标识，原值传递，1 至 20 个，如 story::create、bug::update。
+    * <p>监听的 TAPD 事件标识，原值传递，1 至 20 个，如 story::create、bug::update。</p>
     */
     @SerializedName("EventList")
     @Expose
     private String [] EventList;
 
     /**
-    * TAPD 项目 ID，不能为空。
+    * <p>TAPD 项目 ID，不能为空。</p>
     */
     @SerializedName("ProjectId")
     @Expose
     private String ProjectId;
 
     /**
-     * Get 监听的 TAPD 事件标识，原值传递，1 至 20 个，如 story::create、bug::update。 
-     * @return EventList 监听的 TAPD 事件标识，原值传递，1 至 20 个，如 story::create、bug::update。
+    * <p>项目名称</p>
+    */
+    @SerializedName("ProjectName")
+    @Expose
+    private String ProjectName;
+
+    /**
+     * Get <p>监听的 TAPD 事件标识，原值传递，1 至 20 个，如 story::create、bug::update。</p> 
+     * @return EventList <p>监听的 TAPD 事件标识，原值传递，1 至 20 个，如 story::create、bug::update。</p>
      */
     public String [] getEventList() {
         return this.EventList;
     }
 
     /**
-     * Set 监听的 TAPD 事件标识，原值传递，1 至 20 个，如 story::create、bug::update。
-     * @param EventList 监听的 TAPD 事件标识，原值传递，1 至 20 个，如 story::create、bug::update。
+     * Set <p>监听的 TAPD 事件标识，原值传递，1 至 20 个，如 story::create、bug::update。</p>
+     * @param EventList <p>监听的 TAPD 事件标识，原值传递，1 至 20 个，如 story::create、bug::update。</p>
      */
     public void setEventList(String [] EventList) {
         this.EventList = EventList;
     }
 
     /**
-     * Get TAPD 项目 ID，不能为空。 
-     * @return ProjectId TAPD 项目 ID，不能为空。
+     * Get <p>TAPD 项目 ID，不能为空。</p> 
+     * @return ProjectId <p>TAPD 项目 ID，不能为空。</p>
      */
     public String getProjectId() {
         return this.ProjectId;
     }
 
     /**
-     * Set TAPD 项目 ID，不能为空。
-     * @param ProjectId TAPD 项目 ID，不能为空。
+     * Set <p>TAPD 项目 ID，不能为空。</p>
+     * @param ProjectId <p>TAPD 项目 ID，不能为空。</p>
      */
     public void setProjectId(String ProjectId) {
         this.ProjectId = ProjectId;
+    }
+
+    /**
+     * Get <p>项目名称</p> 
+     * @return ProjectName <p>项目名称</p>
+     */
+    public String getProjectName() {
+        return this.ProjectName;
+    }
+
+    /**
+     * Set <p>项目名称</p>
+     * @param ProjectName <p>项目名称</p>
+     */
+    public void setProjectName(String ProjectName) {
+        this.ProjectName = ProjectName;
     }
 
     public AppTriggerTAPDWebhookConfig() {
@@ -86,6 +109,9 @@ public class AppTriggerTAPDWebhookConfig extends AbstractModel {
         if (source.ProjectId != null) {
             this.ProjectId = new String(source.ProjectId);
         }
+        if (source.ProjectName != null) {
+            this.ProjectName = new String(source.ProjectName);
+        }
     }
 
 
@@ -95,6 +121,7 @@ public class AppTriggerTAPDWebhookConfig extends AbstractModel {
     public void toMap(HashMap<String, String> map, String prefix) {
         this.setParamArraySimple(map, prefix + "EventList.", this.EventList);
         this.setParamSimple(map, prefix + "ProjectId", this.ProjectId);
+        this.setParamSimple(map, prefix + "ProjectName", this.ProjectName);
 
     }
 }

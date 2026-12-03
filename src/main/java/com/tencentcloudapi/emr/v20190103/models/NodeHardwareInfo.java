@@ -469,6 +469,62 @@ public class NodeHardwareInfo extends AbstractModel {
     private String NodeGroupName;
 
     /**
+    * <p>EMR资源节点类型</p><p>枚举值：</p><ul><li>common： 普通节点</li><li>native： 原生节点</li></ul>
+    */
+    @SerializedName("NodeType")
+    @Expose
+    private String NodeType;
+
+    /**
+    * <p>镜像ID</p>
+    */
+    @SerializedName("ImageId")
+    @Expose
+    private String ImageId;
+
+    /**
+    * <p>镜像名称</p>
+    */
+    @SerializedName("ImageName")
+    @Expose
+    private String ImageName;
+
+    /**
+    * <p>驱动版本</p>
+    */
+    @SerializedName("GpuDriverVersion")
+    @Expose
+    private String GpuDriverVersion;
+
+    /**
+    * <p>CUDA版本</p>
+    */
+    @SerializedName("CUDAVersion")
+    @Expose
+    private String CUDAVersion;
+
+    /**
+    * <p>CUDNN版本</p>
+    */
+    @SerializedName("CUDNNVersion")
+    @Expose
+    private String CUDNNVersion;
+
+    /**
+    * <p>实例规格</p>
+    */
+    @SerializedName("InstanceType")
+    @Expose
+    private String InstanceType;
+
+    /**
+    * <p>是否已安装EMR Agent</p>
+    */
+    @SerializedName("AgentInstalled")
+    @Expose
+    private Boolean AgentInstalled;
+
+    /**
      * Get <p>用户APPID</p> 
      * @return AppId <p>用户APPID</p>
      */
@@ -1492,6 +1548,134 @@ public class NodeHardwareInfo extends AbstractModel {
         this.NodeGroupName = NodeGroupName;
     }
 
+    /**
+     * Get <p>EMR资源节点类型</p><p>枚举值：</p><ul><li>common： 普通节点</li><li>native： 原生节点</li></ul> 
+     * @return NodeType <p>EMR资源节点类型</p><p>枚举值：</p><ul><li>common： 普通节点</li><li>native： 原生节点</li></ul>
+     */
+    public String getNodeType() {
+        return this.NodeType;
+    }
+
+    /**
+     * Set <p>EMR资源节点类型</p><p>枚举值：</p><ul><li>common： 普通节点</li><li>native： 原生节点</li></ul>
+     * @param NodeType <p>EMR资源节点类型</p><p>枚举值：</p><ul><li>common： 普通节点</li><li>native： 原生节点</li></ul>
+     */
+    public void setNodeType(String NodeType) {
+        this.NodeType = NodeType;
+    }
+
+    /**
+     * Get <p>镜像ID</p> 
+     * @return ImageId <p>镜像ID</p>
+     */
+    public String getImageId() {
+        return this.ImageId;
+    }
+
+    /**
+     * Set <p>镜像ID</p>
+     * @param ImageId <p>镜像ID</p>
+     */
+    public void setImageId(String ImageId) {
+        this.ImageId = ImageId;
+    }
+
+    /**
+     * Get <p>镜像名称</p> 
+     * @return ImageName <p>镜像名称</p>
+     */
+    public String getImageName() {
+        return this.ImageName;
+    }
+
+    /**
+     * Set <p>镜像名称</p>
+     * @param ImageName <p>镜像名称</p>
+     */
+    public void setImageName(String ImageName) {
+        this.ImageName = ImageName;
+    }
+
+    /**
+     * Get <p>驱动版本</p> 
+     * @return GpuDriverVersion <p>驱动版本</p>
+     */
+    public String getGpuDriverVersion() {
+        return this.GpuDriverVersion;
+    }
+
+    /**
+     * Set <p>驱动版本</p>
+     * @param GpuDriverVersion <p>驱动版本</p>
+     */
+    public void setGpuDriverVersion(String GpuDriverVersion) {
+        this.GpuDriverVersion = GpuDriverVersion;
+    }
+
+    /**
+     * Get <p>CUDA版本</p> 
+     * @return CUDAVersion <p>CUDA版本</p>
+     */
+    public String getCUDAVersion() {
+        return this.CUDAVersion;
+    }
+
+    /**
+     * Set <p>CUDA版本</p>
+     * @param CUDAVersion <p>CUDA版本</p>
+     */
+    public void setCUDAVersion(String CUDAVersion) {
+        this.CUDAVersion = CUDAVersion;
+    }
+
+    /**
+     * Get <p>CUDNN版本</p> 
+     * @return CUDNNVersion <p>CUDNN版本</p>
+     */
+    public String getCUDNNVersion() {
+        return this.CUDNNVersion;
+    }
+
+    /**
+     * Set <p>CUDNN版本</p>
+     * @param CUDNNVersion <p>CUDNN版本</p>
+     */
+    public void setCUDNNVersion(String CUDNNVersion) {
+        this.CUDNNVersion = CUDNNVersion;
+    }
+
+    /**
+     * Get <p>实例规格</p> 
+     * @return InstanceType <p>实例规格</p>
+     */
+    public String getInstanceType() {
+        return this.InstanceType;
+    }
+
+    /**
+     * Set <p>实例规格</p>
+     * @param InstanceType <p>实例规格</p>
+     */
+    public void setInstanceType(String InstanceType) {
+        this.InstanceType = InstanceType;
+    }
+
+    /**
+     * Get <p>是否已安装EMR Agent</p> 
+     * @return AgentInstalled <p>是否已安装EMR Agent</p>
+     */
+    public Boolean getAgentInstalled() {
+        return this.AgentInstalled;
+    }
+
+    /**
+     * Set <p>是否已安装EMR Agent</p>
+     * @param AgentInstalled <p>是否已安装EMR Agent</p>
+     */
+    public void setAgentInstalled(Boolean AgentInstalled) {
+        this.AgentInstalled = AgentInstalled;
+    }
+
     public NodeHardwareInfo() {
     }
 
@@ -1701,6 +1885,30 @@ public class NodeHardwareInfo extends AbstractModel {
         if (source.NodeGroupName != null) {
             this.NodeGroupName = new String(source.NodeGroupName);
         }
+        if (source.NodeType != null) {
+            this.NodeType = new String(source.NodeType);
+        }
+        if (source.ImageId != null) {
+            this.ImageId = new String(source.ImageId);
+        }
+        if (source.ImageName != null) {
+            this.ImageName = new String(source.ImageName);
+        }
+        if (source.GpuDriverVersion != null) {
+            this.GpuDriverVersion = new String(source.GpuDriverVersion);
+        }
+        if (source.CUDAVersion != null) {
+            this.CUDAVersion = new String(source.CUDAVersion);
+        }
+        if (source.CUDNNVersion != null) {
+            this.CUDNNVersion = new String(source.CUDNNVersion);
+        }
+        if (source.InstanceType != null) {
+            this.InstanceType = new String(source.InstanceType);
+        }
+        if (source.AgentInstalled != null) {
+            this.AgentInstalled = new Boolean(source.AgentInstalled);
+        }
     }
 
 
@@ -1771,6 +1979,14 @@ public class NodeHardwareInfo extends AbstractModel {
         this.setParamArrayObj(map, prefix + "DiskHealthIssues.", this.DiskHealthIssues);
         this.setParamSimple(map, prefix + "NodeGroupId", this.NodeGroupId);
         this.setParamSimple(map, prefix + "NodeGroupName", this.NodeGroupName);
+        this.setParamSimple(map, prefix + "NodeType", this.NodeType);
+        this.setParamSimple(map, prefix + "ImageId", this.ImageId);
+        this.setParamSimple(map, prefix + "ImageName", this.ImageName);
+        this.setParamSimple(map, prefix + "GpuDriverVersion", this.GpuDriverVersion);
+        this.setParamSimple(map, prefix + "CUDAVersion", this.CUDAVersion);
+        this.setParamSimple(map, prefix + "CUDNNVersion", this.CUDNNVersion);
+        this.setParamSimple(map, prefix + "InstanceType", this.InstanceType);
+        this.setParamSimple(map, prefix + "AgentInstalled", this.AgentInstalled);
 
     }
 }

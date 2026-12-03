@@ -24,98 +24,98 @@ import java.util.HashMap;
 public class GetTotalDurationResponse extends AbstractModel {
 
     /**
-    * 语音:min
+    * <p>语音:min</p>
     */
     @SerializedName("Voice")
     @Expose
     private Long Voice;
 
     /**
-    * 标清:min
+    * <p>标清:min</p>
     */
     @SerializedName("SD")
     @Expose
     private Long SD;
 
     /**
-    * 高清:min
+    * <p>高清:min</p>
     */
     @SerializedName("HD")
     @Expose
     private Long HD;
 
     /**
-    * 超高清:min
+    * <p>超高清:min</p>
     */
     @SerializedName("FHD")
     @Expose
     private Long FHD;
 
     /**
-    * 2k:min
+    * <p>2k:min</p>
     */
     @SerializedName("TwoK")
     @Expose
     private Long TwoK;
 
     /**
-    * 4k:min
+    * <p>4k:min</p>
     */
     @SerializedName("FourK")
     @Expose
     private Long FourK;
 
     /**
-    * 在线时长:min 
+    * <p>在线时长:min</p>
     */
     @SerializedName("Online")
     @Expose
     private Long Online;
 
     /**
-    * 多网标清:min
+    * <p>多网标清:min</p>
     */
     @SerializedName("MultiSD")
     @Expose
     private Long MultiSD;
 
     /**
-    * 多网高清:min
+    * <p>多网高清:min</p>
     */
     @SerializedName("MultiHD")
     @Expose
     private Long MultiHD;
 
     /**
-    * 多网超高清:min
+    * <p>多网超高清:min</p>
     */
     @SerializedName("MultiFHD")
     @Expose
     private Long MultiFHD;
 
     /**
-    * 多网2k:min
+    * <p>多网2k:min</p>
     */
     @SerializedName("MultiTwoK")
     @Expose
     private Long MultiTwoK;
 
     /**
-    * 多网4k:min
+    * <p>多网4k:min</p>
     */
     @SerializedName("MultiFourK")
     @Expose
     private Long MultiFourK;
 
     /**
-    * 多网在线时长:min 
+    * <p>多网在线时长:min</p>
     */
     @SerializedName("MultiOnline")
     @Expose
     private Long MultiOnline;
 
     /**
-    * 总抵扣时长:min 
+    * <p>总抵扣时长:min</p>
     */
     @SerializedName("DeductDuration")
     @Expose
@@ -129,224 +129,224 @@ public class GetTotalDurationResponse extends AbstractModel {
     private String RequestId;
 
     /**
-     * Get 语音:min 
-     * @return Voice 语音:min
+     * Get <p>语音:min</p> 
+     * @return Voice <p>语音:min</p>
      */
     public Long getVoice() {
         return this.Voice;
     }
 
     /**
-     * Set 语音:min
-     * @param Voice 语音:min
+     * Set <p>语音:min</p>
+     * @param Voice <p>语音:min</p>
      */
     public void setVoice(Long Voice) {
         this.Voice = Voice;
     }
 
     /**
-     * Get 标清:min 
-     * @return SD 标清:min
+     * Get <p>标清:min</p> 
+     * @return SD <p>标清:min</p>
      */
     public Long getSD() {
         return this.SD;
     }
 
     /**
-     * Set 标清:min
-     * @param SD 标清:min
+     * Set <p>标清:min</p>
+     * @param SD <p>标清:min</p>
      */
     public void setSD(Long SD) {
         this.SD = SD;
     }
 
     /**
-     * Get 高清:min 
-     * @return HD 高清:min
+     * Get <p>高清:min</p> 
+     * @return HD <p>高清:min</p>
      */
     public Long getHD() {
         return this.HD;
     }
 
     /**
-     * Set 高清:min
-     * @param HD 高清:min
+     * Set <p>高清:min</p>
+     * @param HD <p>高清:min</p>
      */
     public void setHD(Long HD) {
         this.HD = HD;
     }
 
     /**
-     * Get 超高清:min 
-     * @return FHD 超高清:min
+     * Get <p>超高清:min</p> 
+     * @return FHD <p>超高清:min</p>
      */
     public Long getFHD() {
         return this.FHD;
     }
 
     /**
-     * Set 超高清:min
-     * @param FHD 超高清:min
+     * Set <p>超高清:min</p>
+     * @param FHD <p>超高清:min</p>
      */
     public void setFHD(Long FHD) {
         this.FHD = FHD;
     }
 
     /**
-     * Get 2k:min 
-     * @return TwoK 2k:min
+     * Get <p>2k:min</p> 
+     * @return TwoK <p>2k:min</p>
      */
     public Long getTwoK() {
         return this.TwoK;
     }
 
     /**
-     * Set 2k:min
-     * @param TwoK 2k:min
+     * Set <p>2k:min</p>
+     * @param TwoK <p>2k:min</p>
      */
     public void setTwoK(Long TwoK) {
         this.TwoK = TwoK;
     }
 
     /**
-     * Get 4k:min 
-     * @return FourK 4k:min
+     * Get <p>4k:min</p> 
+     * @return FourK <p>4k:min</p>
      */
     public Long getFourK() {
         return this.FourK;
     }
 
     /**
-     * Set 4k:min
-     * @param FourK 4k:min
+     * Set <p>4k:min</p>
+     * @param FourK <p>4k:min</p>
      */
     public void setFourK(Long FourK) {
         this.FourK = FourK;
     }
 
     /**
-     * Get 在线时长:min  
-     * @return Online 在线时长:min 
+     * Get <p>在线时长:min</p> 
+     * @return Online <p>在线时长:min</p>
      */
     public Long getOnline() {
         return this.Online;
     }
 
     /**
-     * Set 在线时长:min 
-     * @param Online 在线时长:min 
+     * Set <p>在线时长:min</p>
+     * @param Online <p>在线时长:min</p>
      */
     public void setOnline(Long Online) {
         this.Online = Online;
     }
 
     /**
-     * Get 多网标清:min 
-     * @return MultiSD 多网标清:min
+     * Get <p>多网标清:min</p> 
+     * @return MultiSD <p>多网标清:min</p>
      */
     public Long getMultiSD() {
         return this.MultiSD;
     }
 
     /**
-     * Set 多网标清:min
-     * @param MultiSD 多网标清:min
+     * Set <p>多网标清:min</p>
+     * @param MultiSD <p>多网标清:min</p>
      */
     public void setMultiSD(Long MultiSD) {
         this.MultiSD = MultiSD;
     }
 
     /**
-     * Get 多网高清:min 
-     * @return MultiHD 多网高清:min
+     * Get <p>多网高清:min</p> 
+     * @return MultiHD <p>多网高清:min</p>
      */
     public Long getMultiHD() {
         return this.MultiHD;
     }
 
     /**
-     * Set 多网高清:min
-     * @param MultiHD 多网高清:min
+     * Set <p>多网高清:min</p>
+     * @param MultiHD <p>多网高清:min</p>
      */
     public void setMultiHD(Long MultiHD) {
         this.MultiHD = MultiHD;
     }
 
     /**
-     * Get 多网超高清:min 
-     * @return MultiFHD 多网超高清:min
+     * Get <p>多网超高清:min</p> 
+     * @return MultiFHD <p>多网超高清:min</p>
      */
     public Long getMultiFHD() {
         return this.MultiFHD;
     }
 
     /**
-     * Set 多网超高清:min
-     * @param MultiFHD 多网超高清:min
+     * Set <p>多网超高清:min</p>
+     * @param MultiFHD <p>多网超高清:min</p>
      */
     public void setMultiFHD(Long MultiFHD) {
         this.MultiFHD = MultiFHD;
     }
 
     /**
-     * Get 多网2k:min 
-     * @return MultiTwoK 多网2k:min
+     * Get <p>多网2k:min</p> 
+     * @return MultiTwoK <p>多网2k:min</p>
      */
     public Long getMultiTwoK() {
         return this.MultiTwoK;
     }
 
     /**
-     * Set 多网2k:min
-     * @param MultiTwoK 多网2k:min
+     * Set <p>多网2k:min</p>
+     * @param MultiTwoK <p>多网2k:min</p>
      */
     public void setMultiTwoK(Long MultiTwoK) {
         this.MultiTwoK = MultiTwoK;
     }
 
     /**
-     * Get 多网4k:min 
-     * @return MultiFourK 多网4k:min
+     * Get <p>多网4k:min</p> 
+     * @return MultiFourK <p>多网4k:min</p>
      */
     public Long getMultiFourK() {
         return this.MultiFourK;
     }
 
     /**
-     * Set 多网4k:min
-     * @param MultiFourK 多网4k:min
+     * Set <p>多网4k:min</p>
+     * @param MultiFourK <p>多网4k:min</p>
      */
     public void setMultiFourK(Long MultiFourK) {
         this.MultiFourK = MultiFourK;
     }
 
     /**
-     * Get 多网在线时长:min  
-     * @return MultiOnline 多网在线时长:min 
+     * Get <p>多网在线时长:min</p> 
+     * @return MultiOnline <p>多网在线时长:min</p>
      */
     public Long getMultiOnline() {
         return this.MultiOnline;
     }
 
     /**
-     * Set 多网在线时长:min 
-     * @param MultiOnline 多网在线时长:min 
+     * Set <p>多网在线时长:min</p>
+     * @param MultiOnline <p>多网在线时长:min</p>
      */
     public void setMultiOnline(Long MultiOnline) {
         this.MultiOnline = MultiOnline;
     }
 
     /**
-     * Get 总抵扣时长:min  
-     * @return DeductDuration 总抵扣时长:min 
+     * Get <p>总抵扣时长:min</p> 
+     * @return DeductDuration <p>总抵扣时长:min</p>
      */
     public Long getDeductDuration() {
         return this.DeductDuration;
     }
 
     /**
-     * Set 总抵扣时长:min 
-     * @param DeductDuration 总抵扣时长:min 
+     * Set <p>总抵扣时长:min</p>
+     * @param DeductDuration <p>总抵扣时长:min</p>
      */
     public void setDeductDuration(Long DeductDuration) {
         this.DeductDuration = DeductDuration;

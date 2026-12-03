@@ -53,6 +53,28 @@ https://cloud.tencent.com/document/product/1278/85305
     }
 
     /**
+     *创建聚合指标配置
+     * @param req CreateAggregatedMetricConfigRequest
+     * @return CreateAggregatedMetricConfigResponse
+     * @throws TencentCloudSDKException
+     */
+    public CreateAggregatedMetricConfigResponse CreateAggregatedMetricConfig(CreateAggregatedMetricConfigRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "CreateAggregatedMetricConfig", CreateAggregatedMetricConfigResponse.class);
+    }
+
+    /**
+     *创建基线标准
+     * @param req CreateBaselineRequest
+     * @return CreateBaselineResponse
+     * @throws TencentCloudSDKException
+     */
+    public CreateBaselineResponse CreateBaseline(CreateBaselineRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "CreateBaseline", CreateBaselineResponse.class);
+    }
+
+    /**
      *创建数据源
      * @param req CreateDataSourceRequest
      * @return CreateDataSourceResponse
@@ -72,6 +94,74 @@ https://cloud.tencent.com/document/product/1278/85305
     public CreateDatasetResponse CreateDataset(CreateDatasetRequest req) throws TencentCloudSDKException{
         req.setSkipSign(false);
         return this.internalRequest(req, "CreateDataset", CreateDatasetResponse.class);
+    }
+
+    /**
+     *创建评测任务配置
+     * @param req CreateEvaluationCustomSpecRequest
+     * @return CreateEvaluationCustomSpecResponse
+     * @throws TencentCloudSDKException
+     */
+    public CreateEvaluationCustomSpecResponse CreateEvaluationCustomSpec(CreateEvaluationCustomSpecRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "CreateEvaluationCustomSpec", CreateEvaluationCustomSpecResponse.class);
+    }
+
+    /**
+     *创建评测的数据集指标配置
+备注：因为数据集可能含有15个指标，每个指标可能含有10个步骤，每个步骤可能最长可配置400000字符的脚本/打分模板。
+因此需要单独创建每个数据集的配置，否则一个请求体可能装不下
+     * @param req CreateEvaluationDatasetMetricsRequest
+     * @return CreateEvaluationDatasetMetricsResponse
+     * @throws TencentCloudSDKException
+     */
+    public CreateEvaluationDatasetMetricsResponse CreateEvaluationDatasetMetrics(CreateEvaluationDatasetMetricsRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "CreateEvaluationDatasetMetrics", CreateEvaluationDatasetMetricsResponse.class);
+    }
+
+    /**
+     *创建评测打分模板
+     * @param req CreateEvaluationJudgeTemplateRequest
+     * @return CreateEvaluationJudgeTemplateResponse
+     * @throws TencentCloudSDKException
+     */
+    public CreateEvaluationJudgeTemplateResponse CreateEvaluationJudgeTemplate(CreateEvaluationJudgeTemplateRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "CreateEvaluationJudgeTemplate", CreateEvaluationJudgeTemplateResponse.class);
+    }
+
+    /**
+     *创建一个供应商及其下至少一个模型配置，返回供应商 ID 和模型 ID 列表
+     * @param req CreateEvaluationModelInfoRequest
+     * @return CreateEvaluationModelInfoResponse
+     * @throws TencentCloudSDKException
+     */
+    public CreateEvaluationModelInfoResponse CreateEvaluationModelInfo(CreateEvaluationModelInfoRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "CreateEvaluationModelInfo", CreateEvaluationModelInfoResponse.class);
+    }
+
+    /**
+     *创建评测项
+     * @param req CreateEvaluationSetRequest
+     * @return CreateEvaluationSetResponse
+     * @throws TencentCloudSDKException
+     */
+    public CreateEvaluationSetResponse CreateEvaluationSet(CreateEvaluationSetRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "CreateEvaluationSet", CreateEvaluationSetResponse.class);
+    }
+
+    /**
+     *创建评测模板
+     * @param req CreateEvaluationTemplateRequest
+     * @return CreateEvaluationTemplateResponse
+     * @throws TencentCloudSDKException
+     */
+    public CreateEvaluationTemplateResponse CreateEvaluationTemplate(CreateEvaluationTemplateRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "CreateEvaluationTemplate", CreateEvaluationTemplateResponse.class);
     }
 
     /**
@@ -141,6 +231,39 @@ https://cloud.tencent.com/document/product/1278/85305
     }
 
     /**
+     *创建客观评测接口
+     * @param req CreateObjectiveEvaluationRequest
+     * @return CreateObjectiveEvaluationResponse
+     * @throws TencentCloudSDKException
+     */
+    public CreateObjectiveEvaluationResponse CreateObjectiveEvaluation(CreateObjectiveEvaluationRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "CreateObjectiveEvaluation", CreateObjectiveEvaluationResponse.class);
+    }
+
+    /**
+     *创建客观评测草稿
+     * @param req CreateObjectiveEvaluationDraftRequest
+     * @return CreateObjectiveEvaluationDraftResponse
+     * @throws TencentCloudSDKException
+     */
+    public CreateObjectiveEvaluationDraftResponse CreateObjectiveEvaluationDraft(CreateObjectiveEvaluationDraftRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "CreateObjectiveEvaluationDraft", CreateObjectiveEvaluationDraftResponse.class);
+    }
+
+    /**
+     *创建性能评测接口
+     * @param req CreatePerformanceEvaluationRequest
+     * @return CreatePerformanceEvaluationResponse
+     * @throws TencentCloudSDKException
+     */
+    public CreatePerformanceEvaluationResponse CreatePerformanceEvaluation(CreatePerformanceEvaluationRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "CreatePerformanceEvaluation", CreatePerformanceEvaluationResponse.class);
+    }
+
+    /**
      *生成Notebook访问链接
      * @param req CreatePresignedNotebookUrlRequest
      * @return CreatePresignedNotebookUrlResponse
@@ -160,6 +283,17 @@ https://cloud.tencent.com/document/product/1278/85305
     public CreateRoleResponse CreateRole(CreateRoleRequest req) throws TencentCloudSDKException{
         req.setSkipSign(false);
         return this.internalRequest(req, "CreateRole", CreateRoleResponse.class);
+    }
+
+    /**
+     *创建主观评测接口
+     * @param req CreateSubjectiveEvaluationRequest
+     * @return CreateSubjectiveEvaluationResponse
+     * @throws TencentCloudSDKException
+     */
+    public CreateSubjectiveEvaluationResponse CreateSubjectiveEvaluation(CreateSubjectiveEvaluationRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "CreateSubjectiveEvaluation", CreateSubjectiveEvaluationResponse.class);
     }
 
     /**
@@ -185,6 +319,28 @@ https://cloud.tencent.com/document/product/1278/85305
     }
 
     /**
+     *删除聚合指标配置
+     * @param req DeleteAggregatedMetricConfigRequest
+     * @return DeleteAggregatedMetricConfigResponse
+     * @throws TencentCloudSDKException
+     */
+    public DeleteAggregatedMetricConfigResponse DeleteAggregatedMetricConfig(DeleteAggregatedMetricConfigRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DeleteAggregatedMetricConfig", DeleteAggregatedMetricConfigResponse.class);
+    }
+
+    /**
+     *删除基线标准
+     * @param req DeleteBaselineRequest
+     * @return DeleteBaselineResponse
+     * @throws TencentCloudSDKException
+     */
+    public DeleteBaselineResponse DeleteBaseline(DeleteBaselineRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DeleteBaseline", DeleteBaselineResponse.class);
+    }
+
+    /**
      *删除数据源
      * @param req DeleteDataSourceRequest
      * @return DeleteDataSourceResponse
@@ -204,6 +360,61 @@ https://cloud.tencent.com/document/product/1278/85305
     public DeleteDatasetResponse DeleteDataset(DeleteDatasetRequest req) throws TencentCloudSDKException{
         req.setSkipSign(false);
         return this.internalRequest(req, "DeleteDataset", DeleteDatasetResponse.class);
+    }
+
+    /**
+     *删除评测任务配置
+     * @param req DeleteEvaluationCustomSpecRequest
+     * @return DeleteEvaluationCustomSpecResponse
+     * @throws TencentCloudSDKException
+     */
+    public DeleteEvaluationCustomSpecResponse DeleteEvaluationCustomSpec(DeleteEvaluationCustomSpecRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DeleteEvaluationCustomSpec", DeleteEvaluationCustomSpecResponse.class);
+    }
+
+    /**
+     *删除评测打分模板
+     * @param req DeleteEvaluationJudgeTemplateRequest
+     * @return DeleteEvaluationJudgeTemplateResponse
+     * @throws TencentCloudSDKException
+     */
+    public DeleteEvaluationJudgeTemplateResponse DeleteEvaluationJudgeTemplate(DeleteEvaluationJudgeTemplateRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DeleteEvaluationJudgeTemplate", DeleteEvaluationJudgeTemplateResponse.class);
+    }
+
+    /**
+     *按供应商删除待评测模型服务配置，并同步删除其下所属模型
+     * @param req DeleteEvaluationModelInfoRequest
+     * @return DeleteEvaluationModelInfoResponse
+     * @throws TencentCloudSDKException
+     */
+    public DeleteEvaluationModelInfoResponse DeleteEvaluationModelInfo(DeleteEvaluationModelInfoRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DeleteEvaluationModelInfo", DeleteEvaluationModelInfoResponse.class);
+    }
+
+    /**
+     *删除评测项
+     * @param req DeleteEvaluationSetRequest
+     * @return DeleteEvaluationSetResponse
+     * @throws TencentCloudSDKException
+     */
+    public DeleteEvaluationSetResponse DeleteEvaluationSet(DeleteEvaluationSetRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DeleteEvaluationSet", DeleteEvaluationSetResponse.class);
+    }
+
+    /**
+     *删除评测模板
+     * @param req DeleteEvaluationTemplateRequest
+     * @return DeleteEvaluationTemplateResponse
+     * @throws TencentCloudSDKException
+     */
+    public DeleteEvaluationTemplateResponse DeleteEvaluationTemplate(DeleteEvaluationTemplateRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DeleteEvaluationTemplate", DeleteEvaluationTemplateResponse.class);
     }
 
     /**
@@ -273,6 +484,28 @@ https://cloud.tencent.com/document/product/1278/85305
     }
 
     /**
+     *删除客观评测接口
+     * @param req DeleteObjectiveEvaluationRequest
+     * @return DeleteObjectiveEvaluationResponse
+     * @throws TencentCloudSDKException
+     */
+    public DeleteObjectiveEvaluationResponse DeleteObjectiveEvaluation(DeleteObjectiveEvaluationRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DeleteObjectiveEvaluation", DeleteObjectiveEvaluationResponse.class);
+    }
+
+    /**
+     *删除性能评测接口
+     * @param req DeletePerformanceEvaluationRequest
+     * @return DeletePerformanceEvaluationResponse
+     * @throws TencentCloudSDKException
+     */
+    public DeletePerformanceEvaluationResponse DeletePerformanceEvaluation(DeletePerformanceEvaluationRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DeletePerformanceEvaluation", DeletePerformanceEvaluationResponse.class);
+    }
+
+    /**
      *删除权限角色
      * @param req DeleteRoleRequest
      * @return DeleteRoleResponse
@@ -281,6 +514,17 @@ https://cloud.tencent.com/document/product/1278/85305
     public DeleteRoleResponse DeleteRole(DeleteRoleRequest req) throws TencentCloudSDKException{
         req.setSkipSign(false);
         return this.internalRequest(req, "DeleteRole", DeleteRoleResponse.class);
+    }
+
+    /**
+     *删除主观评测接口
+     * @param req DeleteSubjectiveEvaluationRequest
+     * @return DeleteSubjectiveEvaluationResponse
+     * @throws TencentCloudSDKException
+     */
+    public DeleteSubjectiveEvaluationResponse DeleteSubjectiveEvaluation(DeleteSubjectiveEvaluationRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DeleteSubjectiveEvaluation", DeleteSubjectiveEvaluationResponse.class);
     }
 
     /**
@@ -317,6 +561,28 @@ https://cloud.tencent.com/document/product/1278/85305
     }
 
     /**
+     *删除已上传的聚合指标配置文件
+     * @param req DeleteUploadedAggregatedMetricsFileRequest
+     * @return DeleteUploadedAggregatedMetricsFileResponse
+     * @throws TencentCloudSDKException
+     */
+    public DeleteUploadedAggregatedMetricsFileResponse DeleteUploadedAggregatedMetricsFile(DeleteUploadedAggregatedMetricsFileRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DeleteUploadedAggregatedMetricsFile", DeleteUploadedAggregatedMetricsFileResponse.class);
+    }
+
+    /**
+     *删除已上传的指标配置文件
+     * @param req DeleteUploadedDatasetMetricsFileRequest
+     * @return DeleteUploadedDatasetMetricsFileResponse
+     * @throws TencentCloudSDKException
+     */
+    public DeleteUploadedDatasetMetricsFileResponse DeleteUploadedDatasetMetricsFile(DeleteUploadedDatasetMetricsFileRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DeleteUploadedDatasetMetricsFile", DeleteUploadedDatasetMetricsFileResponse.class);
+    }
+
+    /**
      *列取访问权限规则列表
      * @param req DescribeAccessRulesRequest
      * @return DescribeAccessRulesResponse
@@ -328,6 +594,39 @@ https://cloud.tencent.com/document/product/1278/85305
     }
 
     /**
+     *获取聚合指标配置
+     * @param req DescribeAggregatedMetricConfigsRequest
+     * @return DescribeAggregatedMetricConfigsResponse
+     * @throws TencentCloudSDKException
+     */
+    public DescribeAggregatedMetricConfigsResponse DescribeAggregatedMetricConfigs(DescribeAggregatedMetricConfigsRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DescribeAggregatedMetricConfigs", DescribeAggregatedMetricConfigsResponse.class);
+    }
+
+    /**
+     *获取聚合指标配置文件上传密钥
+     * @param req DescribeAggregatedMetricsFilesCredentialRequest
+     * @return DescribeAggregatedMetricsFilesCredentialResponse
+     * @throws TencentCloudSDKException
+     */
+    public DescribeAggregatedMetricsFilesCredentialResponse DescribeAggregatedMetricsFilesCredential(DescribeAggregatedMetricsFilesCredentialRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DescribeAggregatedMetricsFilesCredential", DescribeAggregatedMetricsFilesCredentialResponse.class);
+    }
+
+    /**
+     *获取聚合指标对比结果
+     * @param req DescribeAggregatedMetricsOutputFileRequest
+     * @return DescribeAggregatedMetricsOutputFileResponse
+     * @throws TencentCloudSDKException
+     */
+    public DescribeAggregatedMetricsOutputFileResponse DescribeAggregatedMetricsOutputFile(DescribeAggregatedMetricsOutputFileRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DescribeAggregatedMetricsOutputFile", DescribeAggregatedMetricsOutputFileResponse.class);
+    }
+
+    /**
      *本接口（DescribeAnnotatedTaskList）用于查询用户标注任务详细信息列表；支持各种过滤条件；
      * @param req DescribeAnnotatedTaskListRequest
      * @return DescribeAnnotatedTaskListResponse
@@ -336,6 +635,39 @@ https://cloud.tencent.com/document/product/1278/85305
     public DescribeAnnotatedTaskListResponse DescribeAnnotatedTaskList(DescribeAnnotatedTaskListRequest req) throws TencentCloudSDKException{
         req.setSkipSign(false);
         return this.internalRequest(req, "DescribeAnnotatedTaskList", DescribeAnnotatedTaskListResponse.class);
+    }
+
+    /**
+     *按已选基线查询可对比的评测项、指标选项和基线指标值；任一基线不存在、无权限或类别为 CAPABILITY 时整体失败，不返回部分结果
+     * @param req DescribeBaselineComparisonDataRequest
+     * @return DescribeBaselineComparisonDataResponse
+     * @throws TencentCloudSDKException
+     */
+    public DescribeBaselineComparisonDataResponse DescribeBaselineComparisonData(DescribeBaselineComparisonDataRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DescribeBaselineComparisonData", DescribeBaselineComparisonDataResponse.class);
+    }
+
+    /**
+     *查询基线标准模型能力对比的入口概览；不分页，统计和模型摘要覆盖调用方有读取权限的全部可对比基线，只统计类别为 QUALITY 或 EFFICIENCY 的基线
+     * @param req DescribeBaselineComparisonOverviewRequest
+     * @return DescribeBaselineComparisonOverviewResponse
+     * @throws TencentCloudSDKException
+     */
+    public DescribeBaselineComparisonOverviewResponse DescribeBaselineComparisonOverview(DescribeBaselineComparisonOverviewRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DescribeBaselineComparisonOverview", DescribeBaselineComparisonOverviewResponse.class);
+    }
+
+    /**
+     *获取基线标准列表
+     * @param req DescribeBaselineListRequest
+     * @return DescribeBaselineListResponse
+     * @throws TencentCloudSDKException
+     */
+    public DescribeBaselineListResponse DescribeBaselineList(DescribeBaselineListRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DescribeBaselineList", DescribeBaselineListResponse.class);
     }
 
     /**
@@ -416,6 +748,72 @@ https://cloud.tencent.com/document/product/1278/85305
     }
 
     /**
+     *对比大模型评测
+     * @param req DescribeComparisonResultsRequest
+     * @return DescribeComparisonResultsResponse
+     * @throws TencentCloudSDKException
+     */
+    public DescribeComparisonResultsResponse DescribeComparisonResults(DescribeComparisonResultsRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DescribeComparisonResults", DescribeComparisonResultsResponse.class);
+    }
+
+    /**
+     *下载对比结果
+     * @param req DescribeComparisonsOutputsRequest
+     * @return DescribeComparisonsOutputsResponse
+     * @throws TencentCloudSDKException
+     */
+    public DescribeComparisonsOutputsResponse DescribeComparisonsOutputs(DescribeComparisonsOutputsRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DescribeComparisonsOutputs", DescribeComparisonsOutputsResponse.class);
+    }
+
+    /**
+     *获取跨账号日志数量直方图
+     * @param req DescribeCrossAccountLogHistogramRequest
+     * @return DescribeCrossAccountLogHistogramResponse
+     * @throws TencentCloudSDKException
+     */
+    public DescribeCrossAccountLogHistogramResponse DescribeCrossAccountLogHistogram(DescribeCrossAccountLogHistogramRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DescribeCrossAccountLogHistogram", DescribeCrossAccountLogHistogramResponse.class);
+    }
+
+    /**
+     *跨账号检索分析日志
+     * @param req DescribeCrossAccountLogsRequest
+     * @return DescribeCrossAccountLogsResponse
+     * @throws TencentCloudSDKException
+     */
+    public DescribeCrossAccountLogsResponse DescribeCrossAccountLogs(DescribeCrossAccountLogsRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DescribeCrossAccountLogs", DescribeCrossAccountLogsResponse.class);
+    }
+
+    /**
+     *获取跨账号日志集列表
+     * @param req DescribeCrossAccountLogsetsRequest
+     * @return DescribeCrossAccountLogsetsResponse
+     * @throws TencentCloudSDKException
+     */
+    public DescribeCrossAccountLogsetsResponse DescribeCrossAccountLogsets(DescribeCrossAccountLogsetsRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DescribeCrossAccountLogsets", DescribeCrossAccountLogsetsResponse.class);
+    }
+
+    /**
+     *获取跨账号日志主题列表
+     * @param req DescribeCrossAccountTopicsRequest
+     * @return DescribeCrossAccountTopicsResponse
+     * @throws TencentCloudSDKException
+     */
+    public DescribeCrossAccountTopicsResponse DescribeCrossAccountTopics(DescribeCrossAccountTopicsRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DescribeCrossAccountTopics", DescribeCrossAccountTopicsResponse.class);
+    }
+
+    /**
      *获取数据源详情
      * @param req DescribeDataSourceRequest
      * @return DescribeDataSourceResponse
@@ -438,6 +836,17 @@ https://cloud.tencent.com/document/product/1278/85305
     }
 
     /**
+     *获取上传指标配置COS临时目录凭证
+     * @param req DescribeDatasetMetricsFilesCredentialRequest
+     * @return DescribeDatasetMetricsFilesCredentialResponse
+     * @throws TencentCloudSDKException
+     */
+    public DescribeDatasetMetricsFilesCredentialResponse DescribeDatasetMetricsFilesCredential(DescribeDatasetMetricsFilesCredentialRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DescribeDatasetMetricsFilesCredential", DescribeDatasetMetricsFilesCredentialResponse.class);
+    }
+
+    /**
      *查询数据集列表
      * @param req DescribeDatasetsRequest
      * @return DescribeDatasetsResponse
@@ -446,6 +855,204 @@ https://cloud.tencent.com/document/product/1278/85305
     public DescribeDatasetsResponse DescribeDatasets(DescribeDatasetsRequest req) throws TencentCloudSDKException{
         req.setSkipSign(false);
         return this.internalRequest(req, "DescribeDatasets", DescribeDatasetsResponse.class);
+    }
+
+    /**
+     *获取内置评测集
+     * @param req DescribeEvaluationBuiltInDatasetsRequest
+     * @return DescribeEvaluationBuiltInDatasetsResponse
+     * @throws TencentCloudSDKException
+     */
+    public DescribeEvaluationBuiltInDatasetsResponse DescribeEvaluationBuiltInDatasets(DescribeEvaluationBuiltInDatasetsRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DescribeEvaluationBuiltInDatasets", DescribeEvaluationBuiltInDatasetsResponse.class);
+    }
+
+    /**
+     *按已选模型返回模板清单、对比分组的执行记录候选与评测项指标选项；Models 与 ModelTemplateSelections 必须且只能填写一个
+     * @param req DescribeEvaluationComparisonContextRequest
+     * @return DescribeEvaluationComparisonContextResponse
+     * @throws TencentCloudSDKException
+     */
+    public DescribeEvaluationComparisonContextResponse DescribeEvaluationComparisonContext(DescribeEvaluationComparisonContextRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DescribeEvaluationComparisonContext", DescribeEvaluationComparisonContextResponse.class);
+    }
+
+    /**
+     *按模型身份聚合评测模板任务，返回可参与任务报告对比的模型列表；筛选在服务端聚合与分页之前生效
+     * @param req DescribeEvaluationComparisonModelListRequest
+     * @return DescribeEvaluationComparisonModelListResponse
+     * @throws TencentCloudSDKException
+     */
+    public DescribeEvaluationComparisonModelListResponse DescribeEvaluationComparisonModelList(DescribeEvaluationComparisonModelListRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DescribeEvaluationComparisonModelList", DescribeEvaluationComparisonModelListResponse.class);
+    }
+
+    /**
+     *按执行记录、模型下标和评测项指标范围查询对比取值；任一执行记录不存在、无权限或模型下标越界时整体失败，不返回部分结果
+     * @param req DescribeEvaluationComparisonResultsRequest
+     * @return DescribeEvaluationComparisonResultsResponse
+     * @throws TencentCloudSDKException
+     */
+    public DescribeEvaluationComparisonResultsResponse DescribeEvaluationComparisonResults(DescribeEvaluationComparisonResultsRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DescribeEvaluationComparisonResults", DescribeEvaluationComparisonResultsResponse.class);
+    }
+
+    /**
+     *获取评测任务配置
+     * @param req DescribeEvaluationCustomSpecListRequest
+     * @return DescribeEvaluationCustomSpecListResponse
+     * @throws TencentCloudSDKException
+     */
+    public DescribeEvaluationCustomSpecListResponse DescribeEvaluationCustomSpecList(DescribeEvaluationCustomSpecListRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DescribeEvaluationCustomSpecList", DescribeEvaluationCustomSpecListResponse.class);
+    }
+
+    /**
+     *获取指标配置详情（根据指标配置ID）
+     * @param req DescribeEvaluationDatasetMetricsRequest
+     * @return DescribeEvaluationDatasetMetricsResponse
+     * @throws TencentCloudSDKException
+     */
+    public DescribeEvaluationDatasetMetricsResponse DescribeEvaluationDatasetMetrics(DescribeEvaluationDatasetMetricsRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DescribeEvaluationDatasetMetrics", DescribeEvaluationDatasetMetricsResponse.class);
+    }
+
+    /**
+     *获取指标调试待评测服务响应：获取异步结果
+     * @param req DescribeEvaluationJudgeAdjustmentAsyncResponseRequest
+     * @return DescribeEvaluationJudgeAdjustmentAsyncResponseResponse
+     * @throws TencentCloudSDKException
+     */
+    public DescribeEvaluationJudgeAdjustmentAsyncResponseResponse DescribeEvaluationJudgeAdjustmentAsyncResponse(DescribeEvaluationJudgeAdjustmentAsyncResponseRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DescribeEvaluationJudgeAdjustmentAsyncResponse", DescribeEvaluationJudgeAdjustmentAsyncResponseResponse.class);
+    }
+
+    /**
+     *获取指标调试的异步打分：获取异步结果
+     * @param req DescribeEvaluationJudgeAdjustmentAsyncScoreRequest
+     * @return DescribeEvaluationJudgeAdjustmentAsyncScoreResponse
+     * @throws TencentCloudSDKException
+     */
+    public DescribeEvaluationJudgeAdjustmentAsyncScoreResponse DescribeEvaluationJudgeAdjustmentAsyncScore(DescribeEvaluationJudgeAdjustmentAsyncScoreRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DescribeEvaluationJudgeAdjustmentAsyncScore", DescribeEvaluationJudgeAdjustmentAsyncScoreResponse.class);
+    }
+
+    /**
+     *获取指标调试待评测服务响应：创建异步请求
+     * @param req DescribeEvaluationJudgeAdjustmentResponseRequest
+     * @return DescribeEvaluationJudgeAdjustmentResponseResponse
+     * @throws TencentCloudSDKException
+     */
+    public DescribeEvaluationJudgeAdjustmentResponseResponse DescribeEvaluationJudgeAdjustmentResponse(DescribeEvaluationJudgeAdjustmentResponseRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DescribeEvaluationJudgeAdjustmentResponse", DescribeEvaluationJudgeAdjustmentResponseResponse.class);
+    }
+
+    /**
+     *获取指标调试的异步打分：创建异步请求
+     * @param req DescribeEvaluationJudgeAdjustmentScoreRequest
+     * @return DescribeEvaluationJudgeAdjustmentScoreResponse
+     * @throws TencentCloudSDKException
+     */
+    public DescribeEvaluationJudgeAdjustmentScoreResponse DescribeEvaluationJudgeAdjustmentScore(DescribeEvaluationJudgeAdjustmentScoreRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DescribeEvaluationJudgeAdjustmentScore", DescribeEvaluationJudgeAdjustmentScoreResponse.class);
+    }
+
+    /**
+     *获取评测打分模板内容
+     * @param req DescribeEvaluationJudgeTemplateContentRequest
+     * @return DescribeEvaluationJudgeTemplateContentResponse
+     * @throws TencentCloudSDKException
+     */
+    public DescribeEvaluationJudgeTemplateContentResponse DescribeEvaluationJudgeTemplateContent(DescribeEvaluationJudgeTemplateContentRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DescribeEvaluationJudgeTemplateContent", DescribeEvaluationJudgeTemplateContentResponse.class);
+    }
+
+    /**
+     *获取评测打分模板名称列表
+     * @param req DescribeEvaluationJudgeTemplateListRequest
+     * @return DescribeEvaluationJudgeTemplateListResponse
+     * @throws TencentCloudSDKException
+     */
+    public DescribeEvaluationJudgeTemplateListResponse DescribeEvaluationJudgeTemplateList(DescribeEvaluationJudgeTemplateListRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DescribeEvaluationJudgeTemplateList", DescribeEvaluationJudgeTemplateListResponse.class);
+    }
+
+    /**
+     *按 BY_SUPPLIER 或 BY_MODEL 查询待评测模型服务配置；响应不返回鉴权值
+     * @param req DescribeEvaluationModelInfoListRequest
+     * @return DescribeEvaluationModelInfoListResponse
+     * @throws TencentCloudSDKException
+     */
+    public DescribeEvaluationModelInfoListResponse DescribeEvaluationModelInfoList(DescribeEvaluationModelInfoListRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DescribeEvaluationModelInfoList", DescribeEvaluationModelInfoListResponse.class);
+    }
+
+    /**
+     *查询评测路径名称
+     * @param req DescribeEvaluationPathNameRequest
+     * @return DescribeEvaluationPathNameResponse
+     * @throws TencentCloudSDKException
+     */
+    public DescribeEvaluationPathNameResponse DescribeEvaluationPathName(DescribeEvaluationPathNameRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DescribeEvaluationPathName", DescribeEvaluationPathNameResponse.class);
+    }
+
+    /**
+     *获取评测项
+     * @param req DescribeEvaluationSetListRequest
+     * @return DescribeEvaluationSetListResponse
+     * @throws TencentCloudSDKException
+     */
+    public DescribeEvaluationSetListResponse DescribeEvaluationSetList(DescribeEvaluationSetListRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DescribeEvaluationSetList", DescribeEvaluationSetListResponse.class);
+    }
+
+    /**
+     *获取评测结果
+     * @param req DescribeEvaluationSummariesRequest
+     * @return DescribeEvaluationSummariesResponse
+     * @throws TencentCloudSDKException
+     */
+    public DescribeEvaluationSummariesResponse DescribeEvaluationSummaries(DescribeEvaluationSummariesRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DescribeEvaluationSummaries", DescribeEvaluationSummariesResponse.class);
+    }
+
+    /**
+     *获取评测模板
+     * @param req DescribeEvaluationTemplateListRequest
+     * @return DescribeEvaluationTemplateListResponse
+     * @throws TencentCloudSDKException
+     */
+    public DescribeEvaluationTemplateListResponse DescribeEvaluationTemplateList(DescribeEvaluationTemplateListRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DescribeEvaluationTemplateList", DescribeEvaluationTemplateListResponse.class);
+    }
+
+    /**
+     *获取评测任务对应的所有评测指标
+     * @param req DescribeEvaluationsMetricsRequest
+     * @return DescribeEvaluationsMetricsResponse
+     * @throws TencentCloudSDKException
+     */
+    public DescribeEvaluationsMetricsResponse DescribeEvaluationsMetrics(DescribeEvaluationsMetricsRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DescribeEvaluationsMetrics", DescribeEvaluationsMetricsResponse.class);
     }
 
     /**
@@ -481,6 +1088,61 @@ https://cloud.tencent.com/document/product/1278/85305
     public DescribeInferTemplatesResponse DescribeInferTemplates(DescribeInferTemplatesRequest req) throws TencentCloudSDKException{
         req.setSkipSign(false);
         return this.internalRequest(req, "DescribeInferTemplates", DescribeInferTemplatesResponse.class);
+    }
+
+    /**
+     *获取打分模板输入提示
+     * @param req DescribeJudgeTemplateHintsRequest
+     * @return DescribeJudgeTemplateHintsResponse
+     * @throws TencentCloudSDKException
+     */
+    public DescribeJudgeTemplateHintsResponse DescribeJudgeTemplateHints(DescribeJudgeTemplateHintsRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DescribeJudgeTemplateHints", DescribeJudgeTemplateHintsResponse.class);
+    }
+
+    /**
+     *获取评测后单条评测数据集内容
+     * @param req DescribeJudgedDatumRequest
+     * @return DescribeJudgedDatumResponse
+     * @throws TencentCloudSDKException
+     */
+    public DescribeJudgedDatumResponse DescribeJudgedDatum(DescribeJudgedDatumRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DescribeJudgedDatum", DescribeJudgedDatumResponse.class);
+    }
+
+    /**
+     *获取单条评测结果详情
+     * @param req DescribeJudgedDatumScoringDetailRequest
+     * @return DescribeJudgedDatumScoringDetailResponse
+     * @throws TencentCloudSDKException
+     */
+    public DescribeJudgedDatumScoringDetailResponse DescribeJudgedDatumScoringDetail(DescribeJudgedDatumScoringDetailRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DescribeJudgedDatumScoringDetail", DescribeJudgedDatumScoringDetailResponse.class);
+    }
+
+    /**
+     *模型评测第三方API连通性测试
+     * @param req DescribeLLMAPIConnectivityRequest
+     * @return DescribeLLMAPIConnectivityResponse
+     * @throws TencentCloudSDKException
+     */
+    public DescribeLLMAPIConnectivityResponse DescribeLLMAPIConnectivity(DescribeLLMAPIConnectivityRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DescribeLLMAPIConnectivity", DescribeLLMAPIConnectivityResponse.class);
+    }
+
+    /**
+     *获取该子用户上一次的模型对比情况，包括所选的任务，以及对应任务包含的模型、CFS评测集/开源数据集
+     * @param req DescribeLatestComparisonEvaluationsRequest
+     * @return DescribeLatestComparisonEvaluationsResponse
+     * @throws TencentCloudSDKException
+     */
+    public DescribeLatestComparisonEvaluationsResponse DescribeLatestComparisonEvaluations(DescribeLatestComparisonEvaluationsRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DescribeLatestComparisonEvaluations", DescribeLatestComparisonEvaluationsResponse.class);
     }
 
     /**
@@ -627,6 +1289,138 @@ https://cloud.tencent.com/document/product/1278/85305
     }
 
     /**
+     *获取客观评测详情
+     * @param req DescribeObjectiveEvaluationRequest
+     * @return DescribeObjectiveEvaluationResponse
+     * @throws TencentCloudSDKException
+     */
+    public DescribeObjectiveEvaluationResponse DescribeObjectiveEvaluation(DescribeObjectiveEvaluationRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DescribeObjectiveEvaluation", DescribeObjectiveEvaluationResponse.class);
+    }
+
+    /**
+     *获取客观评测草稿
+     * @param req DescribeObjectiveEvaluationDraftRequest
+     * @return DescribeObjectiveEvaluationDraftResponse
+     * @throws TencentCloudSDKException
+     */
+    public DescribeObjectiveEvaluationDraftResponse DescribeObjectiveEvaluationDraft(DescribeObjectiveEvaluationDraftRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DescribeObjectiveEvaluationDraft", DescribeObjectiveEvaluationDraftResponse.class);
+    }
+
+    /**
+     *获取自动评测整体指标
+     * @param req DescribeObjectiveEvaluationMetricsRequest
+     * @return DescribeObjectiveEvaluationMetricsResponse
+     * @throws TencentCloudSDKException
+     */
+    public DescribeObjectiveEvaluationMetricsResponse DescribeObjectiveEvaluationMetrics(DescribeObjectiveEvaluationMetricsRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DescribeObjectiveEvaluationMetrics", DescribeObjectiveEvaluationMetricsResponse.class);
+    }
+
+    /**
+     *获取客观评测模型推理输出
+     * @param req DescribeObjectiveEvaluationOutputsRequest
+     * @return DescribeObjectiveEvaluationOutputsResponse
+     * @throws TencentCloudSDKException
+     */
+    public DescribeObjectiveEvaluationOutputsResponse DescribeObjectiveEvaluationOutputs(DescribeObjectiveEvaluationOutputsRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DescribeObjectiveEvaluationOutputs", DescribeObjectiveEvaluationOutputsResponse.class);
+    }
+
+    /**
+     *获取客观评测推理进度
+     * @param req DescribeObjectiveEvaluationProgressRequest
+     * @return DescribeObjectiveEvaluationProgressResponse
+     * @throws TencentCloudSDKException
+     */
+    public DescribeObjectiveEvaluationProgressResponse DescribeObjectiveEvaluationProgress(DescribeObjectiveEvaluationProgressRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DescribeObjectiveEvaluationProgress", DescribeObjectiveEvaluationProgressResponse.class);
+    }
+
+    /**
+     *获取自动评测复用已有结果的 execution 候选
+     * @param req DescribeObjectiveEvaluationReuseCandidatesRequest
+     * @return DescribeObjectiveEvaluationReuseCandidatesResponse
+     * @throws TencentCloudSDKException
+     */
+    public DescribeObjectiveEvaluationReuseCandidatesResponse DescribeObjectiveEvaluationReuseCandidates(DescribeObjectiveEvaluationReuseCandidatesRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DescribeObjectiveEvaluationReuseCandidates", DescribeObjectiveEvaluationReuseCandidatesResponse.class);
+    }
+
+    /**
+     *获取客观评测任务列表
+     * @param req DescribeObjectiveEvaluationsRequest
+     * @return DescribeObjectiveEvaluationsResponse
+     * @throws TencentCloudSDKException
+     */
+    public DescribeObjectiveEvaluationsResponse DescribeObjectiveEvaluations(DescribeObjectiveEvaluationsRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DescribeObjectiveEvaluations", DescribeObjectiveEvaluationsResponse.class);
+    }
+
+    /**
+     *获取性能评测详情
+     * @param req DescribePerformanceEvaluationRequest
+     * @return DescribePerformanceEvaluationResponse
+     * @throws TencentCloudSDKException
+     */
+    public DescribePerformanceEvaluationResponse DescribePerformanceEvaluation(DescribePerformanceEvaluationRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DescribePerformanceEvaluation", DescribePerformanceEvaluationResponse.class);
+    }
+
+    /**
+     *获取性能评测任务列表
+     * @param req DescribePerformanceEvaluationListRequest
+     * @return DescribePerformanceEvaluationListResponse
+     * @throws TencentCloudSDKException
+     */
+    public DescribePerformanceEvaluationListResponse DescribePerformanceEvaluationList(DescribePerformanceEvaluationListRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DescribePerformanceEvaluationList", DescribePerformanceEvaluationListResponse.class);
+    }
+
+    /**
+     *获取性能评测整体结果
+     * @param req DescribePerformanceEvaluationMetricsRequest
+     * @return DescribePerformanceEvaluationMetricsResponse
+     * @throws TencentCloudSDKException
+     */
+    public DescribePerformanceEvaluationMetricsResponse DescribePerformanceEvaluationMetrics(DescribePerformanceEvaluationMetricsRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DescribePerformanceEvaluationMetrics", DescribePerformanceEvaluationMetricsResponse.class);
+    }
+
+    /**
+     *获取性能评测结果下载链接
+     * @param req DescribePerformanceEvaluationOutputsRequest
+     * @return DescribePerformanceEvaluationOutputsResponse
+     * @throws TencentCloudSDKException
+     */
+    public DescribePerformanceEvaluationOutputsResponse DescribePerformanceEvaluationOutputs(DescribePerformanceEvaluationOutputsRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DescribePerformanceEvaluationOutputs", DescribePerformanceEvaluationOutputsResponse.class);
+    }
+
+    /**
+     *获取性能评测复用已有结果的执行记录候选结果
+     * @param req DescribePerformanceEvaluationReuseCandidatesRequest
+     * @return DescribePerformanceEvaluationReuseCandidatesResponse
+     * @throws TencentCloudSDKException
+     */
+    public DescribePerformanceEvaluationReuseCandidatesResponse DescribePerformanceEvaluationReuseCandidates(DescribePerformanceEvaluationReuseCandidatesRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DescribePerformanceEvaluationReuseCandidates", DescribePerformanceEvaluationReuseCandidatesResponse.class);
+    }
+
+    /**
      *查询平台镜像信息
      * @param req DescribePlatformImagesRequest
      * @return DescribePlatformImagesResponse
@@ -693,6 +1487,17 @@ https://cloud.tencent.com/document/product/1278/85305
     }
 
     /**
+     *获取打分页面的信息
+     * @param req DescribeScoringDetailRequest
+     * @return DescribeScoringDetailResponse
+     * @throws TencentCloudSDKException
+     */
+    public DescribeScoringDetailResponse DescribeScoringDetail(DescribeScoringDetailRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DescribeScoringDetail", DescribeScoringDetailResponse.class);
+    }
+
+    /**
      *批量查询子账号Linux用户信息
      * @param req DescribeSubAccountLinuxUserInfosRequest
      * @return DescribeSubAccountLinuxUserInfosResponse
@@ -701,6 +1506,50 @@ https://cloud.tencent.com/document/product/1278/85305
     public DescribeSubAccountLinuxUserInfosResponse DescribeSubAccountLinuxUserInfos(DescribeSubAccountLinuxUserInfosRequest req) throws TencentCloudSDKException{
         req.setSkipSign(false);
         return this.internalRequest(req, "DescribeSubAccountLinuxUserInfos", DescribeSubAccountLinuxUserInfosResponse.class);
+    }
+
+    /**
+     *获取主观评测详情
+     * @param req DescribeSubjectiveEvaluationRequest
+     * @return DescribeSubjectiveEvaluationResponse
+     * @throws TencentCloudSDKException
+     */
+    public DescribeSubjectiveEvaluationResponse DescribeSubjectiveEvaluation(DescribeSubjectiveEvaluationRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DescribeSubjectiveEvaluation", DescribeSubjectiveEvaluationResponse.class);
+    }
+
+    /**
+     *获取主观评测模型推理输出
+     * @param req DescribeSubjectiveEvaluationOutputsRequest
+     * @return DescribeSubjectiveEvaluationOutputsResponse
+     * @throws TencentCloudSDKException
+     */
+    public DescribeSubjectiveEvaluationOutputsResponse DescribeSubjectiveEvaluationOutputs(DescribeSubjectiveEvaluationOutputsRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DescribeSubjectiveEvaluationOutputs", DescribeSubjectiveEvaluationOutputsResponse.class);
+    }
+
+    /**
+     *获取主观评测推理进度接口
+     * @param req DescribeSubjectiveEvaluationProgressRequest
+     * @return DescribeSubjectiveEvaluationProgressResponse
+     * @throws TencentCloudSDKException
+     */
+    public DescribeSubjectiveEvaluationProgressResponse DescribeSubjectiveEvaluationProgress(DescribeSubjectiveEvaluationProgressRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DescribeSubjectiveEvaluationProgress", DescribeSubjectiveEvaluationProgressResponse.class);
+    }
+
+    /**
+     *获取主观评测任务列表
+     * @param req DescribeSubjectiveEvaluationsRequest
+     * @return DescribeSubjectiveEvaluationsResponse
+     * @throws TencentCloudSDKException
+     */
+    public DescribeSubjectiveEvaluationsResponse DescribeSubjectiveEvaluations(DescribeSubjectiveEvaluationsRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DescribeSubjectiveEvaluations", DescribeSubjectiveEvaluationsResponse.class);
     }
 
     /**
@@ -767,6 +1616,50 @@ https://cloud.tencent.com/document/product/1278/85305
     public DescribeTrainingTasksResponse DescribeTrainingTasks(DescribeTrainingTasksRequest req) throws TencentCloudSDKException{
         req.setSkipSign(false);
         return this.internalRequest(req, "DescribeTrainingTasks", DescribeTrainingTasksResponse.class);
+    }
+
+    /**
+     *获取已上传文件解析后的指标配置
+     * @param req DescribeUploadedAggregatedMetricsConfigRequest
+     * @return DescribeUploadedAggregatedMetricsConfigResponse
+     * @throws TencentCloudSDKException
+     */
+    public DescribeUploadedAggregatedMetricsConfigResponse DescribeUploadedAggregatedMetricsConfig(DescribeUploadedAggregatedMetricsConfigRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DescribeUploadedAggregatedMetricsConfig", DescribeUploadedAggregatedMetricsConfigResponse.class);
+    }
+
+    /**
+     *获取已上传的聚合指标配置文件
+     * @param req DescribeUploadedAggregatedMetricsFilesRequest
+     * @return DescribeUploadedAggregatedMetricsFilesResponse
+     * @throws TencentCloudSDKException
+     */
+    public DescribeUploadedAggregatedMetricsFilesResponse DescribeUploadedAggregatedMetricsFiles(DescribeUploadedAggregatedMetricsFilesRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DescribeUploadedAggregatedMetricsFiles", DescribeUploadedAggregatedMetricsFilesResponse.class);
+    }
+
+    /**
+     *获取已上传文件解析后的指标配置
+     * @param req DescribeUploadedDatasetMetricsConfigRequest
+     * @return DescribeUploadedDatasetMetricsConfigResponse
+     * @throws TencentCloudSDKException
+     */
+    public DescribeUploadedDatasetMetricsConfigResponse DescribeUploadedDatasetMetricsConfig(DescribeUploadedDatasetMetricsConfigRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DescribeUploadedDatasetMetricsConfig", DescribeUploadedDatasetMetricsConfigResponse.class);
+    }
+
+    /**
+     *获取已上传的指标配置文件
+     * @param req DescribeUploadedDatasetMetricsFilesRequest
+     * @return DescribeUploadedDatasetMetricsFilesResponse
+     * @throws TencentCloudSDKException
+     */
+    public DescribeUploadedDatasetMetricsFilesResponse DescribeUploadedDatasetMetricsFiles(DescribeUploadedDatasetMetricsFilesRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DescribeUploadedDatasetMetricsFiles", DescribeUploadedDatasetMetricsFilesResponse.class);
     }
 
     /**
@@ -1087,6 +1980,50 @@ X-TC-ProjectId: 123456
     }
 
     /**
+     *编辑基线标准
+     * @param req ModifyBaselineRequest
+     * @return ModifyBaselineResponse
+     * @throws TencentCloudSDKException
+     */
+    public ModifyBaselineResponse ModifyBaseline(ModifyBaselineRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "ModifyBaseline", ModifyBaselineResponse.class);
+    }
+
+    /**
+     *编辑待评测模型服务配置；按供应商编辑与单独编辑模型互斥，Supplier 与 ModelInfo 必须且只能填写一个
+     * @param req ModifyEvaluationModelInfoRequest
+     * @return ModifyEvaluationModelInfoResponse
+     * @throws TencentCloudSDKException
+     */
+    public ModifyEvaluationModelInfoResponse ModifyEvaluationModelInfo(ModifyEvaluationModelInfoRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "ModifyEvaluationModelInfo", ModifyEvaluationModelInfoResponse.class);
+    }
+
+    /**
+     *编辑评测项
+     * @param req ModifyEvaluationSetRequest
+     * @return ModifyEvaluationSetResponse
+     * @throws TencentCloudSDKException
+     */
+    public ModifyEvaluationSetResponse ModifyEvaluationSet(ModifyEvaluationSetRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "ModifyEvaluationSet", ModifyEvaluationSetResponse.class);
+    }
+
+    /**
+     *编辑评测模板
+     * @param req ModifyEvaluationTemplateRequest
+     * @return ModifyEvaluationTemplateResponse
+     * @throws TencentCloudSDKException
+     */
+    public ModifyEvaluationTemplateResponse ModifyEvaluationTemplate(ModifyEvaluationTemplateRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "ModifyEvaluationTemplate", ModifyEvaluationTemplateResponse.class);
+    }
+
+    /**
      *用于更新模型服务
      * @param req ModifyModelServiceRequest
      * @return ModifyModelServiceResponse
@@ -1142,6 +2079,72 @@ X-TC-ProjectId: 123456
     }
 
     /**
+     *编辑客观评测接口
+     * @param req ModifyObjectiveEvaluationRequest
+     * @return ModifyObjectiveEvaluationResponse
+     * @throws TencentCloudSDKException
+     */
+    public ModifyObjectiveEvaluationResponse ModifyObjectiveEvaluation(ModifyObjectiveEvaluationRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "ModifyObjectiveEvaluation", ModifyObjectiveEvaluationResponse.class);
+    }
+
+    /**
+     *修改评测整体指标权重
+     * @param req ModifyObjectiveEvaluationMetricsWeightsRequest
+     * @return ModifyObjectiveEvaluationMetricsWeightsResponse
+     * @throws TencentCloudSDKException
+     */
+    public ModifyObjectiveEvaluationMetricsWeightsResponse ModifyObjectiveEvaluationMetricsWeights(ModifyObjectiveEvaluationMetricsWeightsRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "ModifyObjectiveEvaluationMetricsWeights", ModifyObjectiveEvaluationMetricsWeightsResponse.class);
+    }
+
+    /**
+     *修改客观评测名称
+     * @param req ModifyObjectiveEvaluationNameRequest
+     * @return ModifyObjectiveEvaluationNameResponse
+     * @throws TencentCloudSDKException
+     */
+    public ModifyObjectiveEvaluationNameResponse ModifyObjectiveEvaluationName(ModifyObjectiveEvaluationNameRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "ModifyObjectiveEvaluationName", ModifyObjectiveEvaluationNameResponse.class);
+    }
+
+    /**
+     *修改客观评测任务标签
+     * @param req ModifyObjevalTagsRequest
+     * @return ModifyObjevalTagsResponse
+     * @throws TencentCloudSDKException
+     */
+    public ModifyObjevalTagsResponse ModifyObjevalTags(ModifyObjevalTagsRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "ModifyObjevalTags", ModifyObjevalTagsResponse.class);
+    }
+
+    /**
+     *修改性能评测接口
+     * @param req ModifyPerformanceEvaluationRequest
+     * @return ModifyPerformanceEvaluationResponse
+     * @throws TencentCloudSDKException
+     */
+    public ModifyPerformanceEvaluationResponse ModifyPerformanceEvaluation(ModifyPerformanceEvaluationRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "ModifyPerformanceEvaluation", ModifyPerformanceEvaluationResponse.class);
+    }
+
+    /**
+     *编辑性能评测任务最终指标配置
+     * @param req ModifyPerformanceEvaluationConclusionConfigRequest
+     * @return ModifyPerformanceEvaluationConclusionConfigResponse
+     * @throws TencentCloudSDKException
+     */
+    public ModifyPerformanceEvaluationConclusionConfigResponse ModifyPerformanceEvaluationConclusionConfig(ModifyPerformanceEvaluationConclusionConfigRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "ModifyPerformanceEvaluationConclusionConfig", ModifyPerformanceEvaluationConclusionConfigResponse.class);
+    }
+
+    /**
      *修改自定义角色
      * @param req ModifyRoleRequest
      * @return ModifyRoleResponse
@@ -1183,6 +2186,39 @@ X-TC-ProjectId: 123456
     public ModifyServiceGroupWeightsResponse ModifyServiceGroupWeights(ModifyServiceGroupWeightsRequest req) throws TencentCloudSDKException{
         req.setSkipSign(false);
         return this.internalRequest(req, "ModifyServiceGroupWeights", ModifyServiceGroupWeightsResponse.class);
+    }
+
+    /**
+     *修改主观评测任务标签
+     * @param req ModifySubevalTagsRequest
+     * @return ModifySubevalTagsResponse
+     * @throws TencentCloudSDKException
+     */
+    public ModifySubevalTagsResponse ModifySubevalTags(ModifySubevalTagsRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "ModifySubevalTags", ModifySubevalTagsResponse.class);
+    }
+
+    /**
+     *编辑主观评测接口
+     * @param req ModifySubjectiveEvaluationRequest
+     * @return ModifySubjectiveEvaluationResponse
+     * @throws TencentCloudSDKException
+     */
+    public ModifySubjectiveEvaluationResponse ModifySubjectiveEvaluation(ModifySubjectiveEvaluationRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "ModifySubjectiveEvaluation", ModifySubjectiveEvaluationResponse.class);
+    }
+
+    /**
+     *修改主观评测名称
+     * @param req ModifySubjectiveEvaluationNameRequest
+     * @return ModifySubjectiveEvaluationNameResponse
+     * @throws TencentCloudSDKException
+     */
+    public ModifySubjectiveEvaluationNameResponse ModifySubjectiveEvaluationName(ModifySubjectiveEvaluationNameRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "ModifySubjectiveEvaluationName", ModifySubjectiveEvaluationNameResponse.class);
     }
 
     /**
@@ -1274,6 +2310,39 @@ X-TC-ProjectId: 123456
     }
 
     /**
+     *停止客观评测接口
+     * @param req StopObjectiveEvaluationRequest
+     * @return StopObjectiveEvaluationResponse
+     * @throws TencentCloudSDKException
+     */
+    public StopObjectiveEvaluationResponse StopObjectiveEvaluation(StopObjectiveEvaluationRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "StopObjectiveEvaluation", StopObjectiveEvaluationResponse.class);
+    }
+
+    /**
+     *停止性能评测接口
+     * @param req StopPerformanceEvaluationRequest
+     * @return StopPerformanceEvaluationResponse
+     * @throws TencentCloudSDKException
+     */
+    public StopPerformanceEvaluationResponse StopPerformanceEvaluation(StopPerformanceEvaluationRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "StopPerformanceEvaluation", StopPerformanceEvaluationResponse.class);
+    }
+
+    /**
+     *停止主观评测接口
+     * @param req StopSubjectiveEvaluationRequest
+     * @return StopSubjectiveEvaluationResponse
+     * @throws TencentCloudSDKException
+     */
+    public StopSubjectiveEvaluationResponse StopSubjectiveEvaluation(StopSubjectiveEvaluationRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "StopSubjectiveEvaluation", StopSubjectiveEvaluationResponse.class);
+    }
+
+    /**
      *停止模型训练任务
      * @param req StopTrainingTaskRequest
      * @return StopTrainingTaskResponse
@@ -1282,6 +2351,17 @@ X-TC-ProjectId: 123456
     public StopTrainingTaskResponse StopTrainingTask(StopTrainingTaskRequest req) throws TencentCloudSDKException{
         req.setSkipSign(false);
         return this.internalRequest(req, "StopTrainingTask", StopTrainingTaskResponse.class);
+    }
+
+    /**
+     *对在线服务的回复进行打分
+     * @param req SubmitEvaluationScoreRequest
+     * @return SubmitEvaluationScoreResponse
+     * @throws TencentCloudSDKException
+     */
+    public SubmitEvaluationScoreResponse SubmitEvaluationScore(SubmitEvaluationScoreRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "SubmitEvaluationScore", SubmitEvaluationScoreResponse.class);
     }
 
     /**

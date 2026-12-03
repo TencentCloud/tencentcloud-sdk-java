@@ -50,6 +50,17 @@ public class MakersClient extends AbstractClient{
     }
 
     /**
+     *取消 Pending 或 Process 状态的部署。
+     * @param req CancelDeploymentRequest
+     * @return CancelDeploymentResponse
+     * @throws TencentCloudSDKException
+     */
+    public CancelDeploymentResponse CancelDeployment(CancelDeploymentRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "CancelDeployment", CancelDeploymentResponse.class);
+    }
+
+    /**
      *创建部署。上传制品时 ViaMeta 和 Provider 传 Upload，TempBucketPath 传已上传对象的路径。
      * @param req CreateDeploymentRequest
      * @return CreateDeploymentResponse
@@ -69,6 +80,17 @@ public class MakersClient extends AbstractClient{
     public CreateProjectResponse CreateProject(CreateProjectRequest req) throws TencentCloudSDKException{
         req.setSkipSign(false);
         return this.internalRequest(req, "CreateProject", CreateProjectResponse.class);
+    }
+
+    /**
+     *为租户签发子 API Token（Type 为 tenant）。子 Token 只能访问 TenantId 相同的项目。同一租户只有一个子 Token，再次签发会按新的 Expired 续期并返回同一个 Token。可用 DeleteTokens 接口按 TenantId 删除。
+     * @param req CreateTenantTokenRequest
+     * @return CreateTenantTokenResponse
+     * @throws TencentCloudSDKException
+     */
+    public CreateTenantTokenResponse CreateTenantToken(CreateTenantTokenRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "CreateTenantToken", CreateTenantTokenResponse.class);
     }
 
     /**
@@ -113,6 +135,17 @@ public class MakersClient extends AbstractClient{
     public DeleteProjectEnvsResponse DeleteProjectEnvs(DeleteProjectEnvsRequest req) throws TencentCloudSDKException{
         req.setSkipSign(false);
         return this.internalRequest(req, "DeleteProjectEnvs", DeleteProjectEnvsResponse.class);
+    }
+
+    /**
+     *按 TokenId 删除 API Token，或按 TenantId 作废该租户下的全部子 Token。TokenIds、TenantId 至少传一个。没有匹配的 Token 时返回 FailedOperation。
+     * @param req DeleteTokensRequest
+     * @return DeleteTokensResponse
+     * @throws TencentCloudSDKException
+     */
+    public DeleteTokensResponse DeleteTokens(DeleteTokensRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DeleteTokens", DeleteTokensResponse.class);
     }
 
     /**
@@ -223,6 +256,17 @@ public class MakersClient extends AbstractClient{
     public ModifyZoneCustomDomainEnvResponse ModifyZoneCustomDomainEnv(ModifyZoneCustomDomainEnvRequest req) throws TencentCloudSDKException{
         req.setSkipSign(false);
         return this.internalRequest(req, "ModifyZoneCustomDomainEnv", ModifyZoneCustomDomainEnvResponse.class);
+    }
+
+    /**
+     *把生产环境切到指定的历史部署：预设域名和 Production 自定义域名指向它，并设为当前生产版本。只能切到 Env 为 Production 且 Status 为 Success 的部署，否则返回 ResourceNotFound。
+     * @param req RevertDeploymentRequest
+     * @return RevertDeploymentResponse
+     * @throws TencentCloudSDKException
+     */
+    public RevertDeploymentResponse RevertDeployment(RevertDeploymentRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "RevertDeployment", RevertDeploymentResponse.class);
     }
 
 }

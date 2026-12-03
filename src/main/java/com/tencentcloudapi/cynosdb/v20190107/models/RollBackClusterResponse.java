@@ -24,7 +24,14 @@ import java.util.HashMap;
 public class RollBackClusterResponse extends AbstractModel {
 
     /**
-    * 任务流ID
+    * <p>任务ID</p>
+    */
+    @SerializedName("TaskId")
+    @Expose
+    private Long TaskId;
+
+    /**
+    * <p>异步任务流ID</p>
     */
     @SerializedName("FlowId")
     @Expose
@@ -38,16 +45,32 @@ public class RollBackClusterResponse extends AbstractModel {
     private String RequestId;
 
     /**
-     * Get 任务流ID 
-     * @return FlowId 任务流ID
+     * Get <p>任务ID</p> 
+     * @return TaskId <p>任务ID</p>
+     */
+    public Long getTaskId() {
+        return this.TaskId;
+    }
+
+    /**
+     * Set <p>任务ID</p>
+     * @param TaskId <p>任务ID</p>
+     */
+    public void setTaskId(Long TaskId) {
+        this.TaskId = TaskId;
+    }
+
+    /**
+     * Get <p>异步任务流ID</p> 
+     * @return FlowId <p>异步任务流ID</p>
      */
     public Long getFlowId() {
         return this.FlowId;
     }
 
     /**
-     * Set 任务流ID
-     * @param FlowId 任务流ID
+     * Set <p>异步任务流ID</p>
+     * @param FlowId <p>异步任务流ID</p>
      */
     public void setFlowId(Long FlowId) {
         this.FlowId = FlowId;
@@ -77,6 +100,9 @@ public class RollBackClusterResponse extends AbstractModel {
      *       and any explicit key, i.e Foo, set via .setFoo("value") will be a deep copy.
      */
     public RollBackClusterResponse(RollBackClusterResponse source) {
+        if (source.TaskId != null) {
+            this.TaskId = new Long(source.TaskId);
+        }
         if (source.FlowId != null) {
             this.FlowId = new Long(source.FlowId);
         }
@@ -90,6 +116,7 @@ public class RollBackClusterResponse extends AbstractModel {
      * Internal implementation, normal users should not use it.
      */
     public void toMap(HashMap<String, String> map, String prefix) {
+        this.setParamSimple(map, prefix + "TaskId", this.TaskId);
         this.setParamSimple(map, prefix + "FlowId", this.FlowId);
         this.setParamSimple(map, prefix + "RequestId", this.RequestId);
 

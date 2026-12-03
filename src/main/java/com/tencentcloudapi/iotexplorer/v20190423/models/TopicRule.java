@@ -24,118 +24,141 @@ import java.util.HashMap;
 public class TopicRule extends AbstractModel {
 
     /**
-    * 规则名称。
+    * <p>规则名称。</p>
     */
     @SerializedName("RuleName")
     @Expose
     private String RuleName;
 
     /**
-    * 规则的SQL语句，如： SELECT * FROM 'pid/dname/event'，然后对其进行base64编码，得：U0VMRUNUICogRlJPTSAncGlkL2RuYW1lL2V2ZW50Jw==
+    * <p>规则的SQL语句，如： SELECT * FROM &#39;pid/dname/event&#39;，然后对其进行base64编码，得：U0VMRUNUICogRlJPTSAncGlkL2RuYW1lL2V2ZW50Jw==</p>
     */
     @SerializedName("Sql")
     @Expose
     private String Sql;
 
     /**
-    * 规则描述。
+    * <p>规则描述。</p>
     */
     @SerializedName("Description")
     @Expose
     private String Description;
 
     /**
-    * 行为的JSON字符串。
+    * <p>行为的JSON字符串。</p>
     */
     @SerializedName("Actions")
     @Expose
     private String Actions;
 
     /**
-    * 是否禁用规则
+    * <p>是否禁用规则</p>
     */
     @SerializedName("RuleDisabled")
     @Expose
     private Boolean RuleDisabled;
 
     /**
-     * Get 规则名称。 
-     * @return RuleName 规则名称。
+    * <p>实例id</p>
+    */
+    @SerializedName("InstanceId")
+    @Expose
+    private String InstanceId;
+
+    /**
+     * Get <p>规则名称。</p> 
+     * @return RuleName <p>规则名称。</p>
      */
     public String getRuleName() {
         return this.RuleName;
     }
 
     /**
-     * Set 规则名称。
-     * @param RuleName 规则名称。
+     * Set <p>规则名称。</p>
+     * @param RuleName <p>规则名称。</p>
      */
     public void setRuleName(String RuleName) {
         this.RuleName = RuleName;
     }
 
     /**
-     * Get 规则的SQL语句，如： SELECT * FROM 'pid/dname/event'，然后对其进行base64编码，得：U0VMRUNUICogRlJPTSAncGlkL2RuYW1lL2V2ZW50Jw== 
-     * @return Sql 规则的SQL语句，如： SELECT * FROM 'pid/dname/event'，然后对其进行base64编码，得：U0VMRUNUICogRlJPTSAncGlkL2RuYW1lL2V2ZW50Jw==
+     * Get <p>规则的SQL语句，如： SELECT * FROM &#39;pid/dname/event&#39;，然后对其进行base64编码，得：U0VMRUNUICogRlJPTSAncGlkL2RuYW1lL2V2ZW50Jw==</p> 
+     * @return Sql <p>规则的SQL语句，如： SELECT * FROM &#39;pid/dname/event&#39;，然后对其进行base64编码，得：U0VMRUNUICogRlJPTSAncGlkL2RuYW1lL2V2ZW50Jw==</p>
      */
     public String getSql() {
         return this.Sql;
     }
 
     /**
-     * Set 规则的SQL语句，如： SELECT * FROM 'pid/dname/event'，然后对其进行base64编码，得：U0VMRUNUICogRlJPTSAncGlkL2RuYW1lL2V2ZW50Jw==
-     * @param Sql 规则的SQL语句，如： SELECT * FROM 'pid/dname/event'，然后对其进行base64编码，得：U0VMRUNUICogRlJPTSAncGlkL2RuYW1lL2V2ZW50Jw==
+     * Set <p>规则的SQL语句，如： SELECT * FROM &#39;pid/dname/event&#39;，然后对其进行base64编码，得：U0VMRUNUICogRlJPTSAncGlkL2RuYW1lL2V2ZW50Jw==</p>
+     * @param Sql <p>规则的SQL语句，如： SELECT * FROM &#39;pid/dname/event&#39;，然后对其进行base64编码，得：U0VMRUNUICogRlJPTSAncGlkL2RuYW1lL2V2ZW50Jw==</p>
      */
     public void setSql(String Sql) {
         this.Sql = Sql;
     }
 
     /**
-     * Get 规则描述。 
-     * @return Description 规则描述。
+     * Get <p>规则描述。</p> 
+     * @return Description <p>规则描述。</p>
      */
     public String getDescription() {
         return this.Description;
     }
 
     /**
-     * Set 规则描述。
-     * @param Description 规则描述。
+     * Set <p>规则描述。</p>
+     * @param Description <p>规则描述。</p>
      */
     public void setDescription(String Description) {
         this.Description = Description;
     }
 
     /**
-     * Get 行为的JSON字符串。 
-     * @return Actions 行为的JSON字符串。
+     * Get <p>行为的JSON字符串。</p> 
+     * @return Actions <p>行为的JSON字符串。</p>
      */
     public String getActions() {
         return this.Actions;
     }
 
     /**
-     * Set 行为的JSON字符串。
-     * @param Actions 行为的JSON字符串。
+     * Set <p>行为的JSON字符串。</p>
+     * @param Actions <p>行为的JSON字符串。</p>
      */
     public void setActions(String Actions) {
         this.Actions = Actions;
     }
 
     /**
-     * Get 是否禁用规则 
-     * @return RuleDisabled 是否禁用规则
+     * Get <p>是否禁用规则</p> 
+     * @return RuleDisabled <p>是否禁用规则</p>
      */
     public Boolean getRuleDisabled() {
         return this.RuleDisabled;
     }
 
     /**
-     * Set 是否禁用规则
-     * @param RuleDisabled 是否禁用规则
+     * Set <p>是否禁用规则</p>
+     * @param RuleDisabled <p>是否禁用规则</p>
      */
     public void setRuleDisabled(Boolean RuleDisabled) {
         this.RuleDisabled = RuleDisabled;
+    }
+
+    /**
+     * Get <p>实例id</p> 
+     * @return InstanceId <p>实例id</p>
+     */
+    public String getInstanceId() {
+        return this.InstanceId;
+    }
+
+    /**
+     * Set <p>实例id</p>
+     * @param InstanceId <p>实例id</p>
+     */
+    public void setInstanceId(String InstanceId) {
+        this.InstanceId = InstanceId;
     }
 
     public TopicRule() {
@@ -161,6 +184,9 @@ public class TopicRule extends AbstractModel {
         if (source.RuleDisabled != null) {
             this.RuleDisabled = new Boolean(source.RuleDisabled);
         }
+        if (source.InstanceId != null) {
+            this.InstanceId = new String(source.InstanceId);
+        }
     }
 
 
@@ -173,6 +199,7 @@ public class TopicRule extends AbstractModel {
         this.setParamSimple(map, prefix + "Description", this.Description);
         this.setParamSimple(map, prefix + "Actions", this.Actions);
         this.setParamSimple(map, prefix + "RuleDisabled", this.RuleDisabled);
+        this.setParamSimple(map, prefix + "InstanceId", this.InstanceId);
 
     }
 }

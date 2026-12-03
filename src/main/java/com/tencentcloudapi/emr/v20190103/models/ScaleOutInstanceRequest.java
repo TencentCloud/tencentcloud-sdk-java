@@ -248,6 +248,13 @@ public class ScaleOutInstanceRequest extends AbstractModel {
     private Long PartitionNumber;
 
     /**
+    * <p>EMR资源节点类型</p><p>枚举值：</p><ul><li>common： 普通节点</li><li>native： 原生节点</li></ul>
+    */
+    @SerializedName("NodeType")
+    @Expose
+    private String NodeType;
+
+    /**
      * Get <p>扩容的时间单位。取值范围：</p><li>s：表示秒。PayMode取值为0时，TimeUnit只能取值为s。</li><li>m：表示月份。PayMode取值为1时，TimeUnit只能取值为m。</li> 
      * @return TimeUnit <p>扩容的时间单位。取值范围：</p><li>s：表示秒。PayMode取值为0时，TimeUnit只能取值为s。</li><li>m：表示月份。PayMode取值为1时，TimeUnit只能取值为m。</li>
      */
@@ -759,6 +766,22 @@ public class ScaleOutInstanceRequest extends AbstractModel {
         this.PartitionNumber = PartitionNumber;
     }
 
+    /**
+     * Get <p>EMR资源节点类型</p><p>枚举值：</p><ul><li>common： 普通节点</li><li>native： 原生节点</li></ul> 
+     * @return NodeType <p>EMR资源节点类型</p><p>枚举值：</p><ul><li>common： 普通节点</li><li>native： 原生节点</li></ul>
+     */
+    public String getNodeType() {
+        return this.NodeType;
+    }
+
+    /**
+     * Set <p>EMR资源节点类型</p><p>枚举值：</p><ul><li>common： 普通节点</li><li>native： 原生节点</li></ul>
+     * @param NodeType <p>EMR资源节点类型</p><p>枚举值：</p><ul><li>common： 普通节点</li><li>native： 原生节点</li></ul>
+     */
+    public void setNodeType(String NodeType) {
+        this.NodeType = NodeType;
+    }
+
     public ScaleOutInstanceRequest() {
     }
 
@@ -881,6 +904,9 @@ public class ScaleOutInstanceRequest extends AbstractModel {
         if (source.PartitionNumber != null) {
             this.PartitionNumber = new Long(source.PartitionNumber);
         }
+        if (source.NodeType != null) {
+            this.NodeType = new String(source.NodeType);
+        }
     }
 
 
@@ -920,6 +946,7 @@ public class ScaleOutInstanceRequest extends AbstractModel {
         this.setParamObj(map, prefix + "NodeMarks.", this.NodeMarks);
         this.setParamSimple(map, prefix + "WarehouseName", this.WarehouseName);
         this.setParamSimple(map, prefix + "PartitionNumber", this.PartitionNumber);
+        this.setParamSimple(map, prefix + "NodeType", this.NodeType);
 
     }
 }

@@ -24,21 +24,21 @@ import java.util.HashMap;
 public class DescribeProjectListResponse extends AbstractModel {
 
     /**
-    * 项目信息数组
+    * <p>项目信息数组</p>
     */
     @SerializedName("Projects")
     @Expose
     private ProjectInfo [] Projects;
 
     /**
-    * 项目总数
+    * <p>项目总数</p>
     */
     @SerializedName("Total")
     @Expose
     private Long Total;
 
     /**
-    * 本次返回的项目数
+    * <p>本次返回的项目数</p>
     */
     @SerializedName("Num")
     @Expose
@@ -52,48 +52,48 @@ public class DescribeProjectListResponse extends AbstractModel {
     private String RequestId;
 
     /**
-     * Get 项目信息数组 
-     * @return Projects 项目信息数组
+     * Get <p>项目信息数组</p> 
+     * @return Projects <p>项目信息数组</p>
      */
     public ProjectInfo [] getProjects() {
         return this.Projects;
     }
 
     /**
-     * Set 项目信息数组
-     * @param Projects 项目信息数组
+     * Set <p>项目信息数组</p>
+     * @param Projects <p>项目信息数组</p>
      */
     public void setProjects(ProjectInfo [] Projects) {
         this.Projects = Projects;
     }
 
     /**
-     * Get 项目总数 
-     * @return Total 项目总数
+     * Get <p>项目总数</p> 
+     * @return Total <p>项目总数</p>
      */
     public Long getTotal() {
         return this.Total;
     }
 
     /**
-     * Set 项目总数
-     * @param Total 项目总数
+     * Set <p>项目总数</p>
+     * @param Total <p>项目总数</p>
      */
     public void setTotal(Long Total) {
         this.Total = Total;
     }
 
     /**
-     * Get 本次返回的项目数 
-     * @return Num 本次返回的项目数
+     * Get <p>本次返回的项目数</p> 
+     * @return Num <p>本次返回的项目数</p>
      */
     public Long getNum() {
         return this.Num;
     }
 
     /**
-     * Set 本次返回的项目数
-     * @param Num 本次返回的项目数
+     * Set <p>本次返回的项目数</p>
+     * @param Num <p>本次返回的项目数</p>
      */
     public void setNum(Long Num) {
         this.Num = Num;

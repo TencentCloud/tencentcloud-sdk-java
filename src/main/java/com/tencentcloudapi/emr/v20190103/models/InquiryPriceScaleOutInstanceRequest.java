@@ -122,6 +122,13 @@ public class InquiryPriceScaleOutInstanceRequest extends AbstractModel {
     private String NodeGroupId;
 
     /**
+    * <p>节点类型</p><p>枚举值：</p><ul><li>common： 普通节点</li><li>native： 原生节点</li></ul>
+    */
+    @SerializedName("NodeType")
+    @Expose
+    private String NodeType;
+
+    /**
      * Get <p>扩容的时间单位。取值范围：</p><li>s：表示秒。PayMode取值为0时，TimeUnit只能取值为s。</li><li>m：表示月份。PayMode取值为1时，TimeUnit只能取值为m。</li> 
      * @return TimeUnit <p>扩容的时间单位。取值范围：</p><li>s：表示秒。PayMode取值为0时，TimeUnit只能取值为s。</li><li>m：表示月份。PayMode取值为1时，TimeUnit只能取值为m。</li>
      */
@@ -345,6 +352,22 @@ public class InquiryPriceScaleOutInstanceRequest extends AbstractModel {
         this.NodeGroupId = NodeGroupId;
     }
 
+    /**
+     * Get <p>节点类型</p><p>枚举值：</p><ul><li>common： 普通节点</li><li>native： 原生节点</li></ul> 
+     * @return NodeType <p>节点类型</p><p>枚举值：</p><ul><li>common： 普通节点</li><li>native： 原生节点</li></ul>
+     */
+    public String getNodeType() {
+        return this.NodeType;
+    }
+
+    /**
+     * Set <p>节点类型</p><p>枚举值：</p><ul><li>common： 普通节点</li><li>native： 原生节点</li></ul>
+     * @param NodeType <p>节点类型</p><p>枚举值：</p><ul><li>common： 普通节点</li><li>native： 原生节点</li></ul>
+     */
+    public void setNodeType(String NodeType) {
+        this.NodeType = NodeType;
+    }
+
     public InquiryPriceScaleOutInstanceRequest() {
     }
 
@@ -395,6 +418,9 @@ public class InquiryPriceScaleOutInstanceRequest extends AbstractModel {
         if (source.NodeGroupId != null) {
             this.NodeGroupId = new String(source.NodeGroupId);
         }
+        if (source.NodeType != null) {
+            this.NodeType = new String(source.NodeType);
+        }
     }
 
 
@@ -416,6 +442,7 @@ public class InquiryPriceScaleOutInstanceRequest extends AbstractModel {
         this.setParamSimple(map, prefix + "ComputeResourceId", this.ComputeResourceId);
         this.setParamSimple(map, prefix + "HardwareResourceType", this.HardwareResourceType);
         this.setParamSimple(map, prefix + "NodeGroupId", this.NodeGroupId);
+        this.setParamSimple(map, prefix + "NodeType", this.NodeType);
 
     }
 }

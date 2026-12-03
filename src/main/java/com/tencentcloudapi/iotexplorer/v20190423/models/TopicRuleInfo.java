@@ -24,95 +24,118 @@ import java.util.HashMap;
 public class TopicRuleInfo extends AbstractModel {
 
     /**
-    * 规则名称
+    * <p>规则名称</p>
     */
     @SerializedName("RuleName")
     @Expose
     private String RuleName;
 
     /**
-    * 规则描述
+    * <p>规则描述</p>
     */
     @SerializedName("Description")
     @Expose
     private String Description;
 
     /**
-    * 创建时间
+    * <p>创建时间</p>
     */
     @SerializedName("CreatedAt")
     @Expose
     private Long CreatedAt;
 
     /**
-    * 规则是否禁用
+    * <p>规则是否禁用</p>
     */
     @SerializedName("RuleDisabled")
     @Expose
     private Boolean RuleDisabled;
 
     /**
-     * Get 规则名称 
-     * @return RuleName 规则名称
+    * <p>实例id</p>
+    */
+    @SerializedName("InstanceId")
+    @Expose
+    private String InstanceId;
+
+    /**
+     * Get <p>规则名称</p> 
+     * @return RuleName <p>规则名称</p>
      */
     public String getRuleName() {
         return this.RuleName;
     }
 
     /**
-     * Set 规则名称
-     * @param RuleName 规则名称
+     * Set <p>规则名称</p>
+     * @param RuleName <p>规则名称</p>
      */
     public void setRuleName(String RuleName) {
         this.RuleName = RuleName;
     }
 
     /**
-     * Get 规则描述 
-     * @return Description 规则描述
+     * Get <p>规则描述</p> 
+     * @return Description <p>规则描述</p>
      */
     public String getDescription() {
         return this.Description;
     }
 
     /**
-     * Set 规则描述
-     * @param Description 规则描述
+     * Set <p>规则描述</p>
+     * @param Description <p>规则描述</p>
      */
     public void setDescription(String Description) {
         this.Description = Description;
     }
 
     /**
-     * Get 创建时间 
-     * @return CreatedAt 创建时间
+     * Get <p>创建时间</p> 
+     * @return CreatedAt <p>创建时间</p>
      */
     public Long getCreatedAt() {
         return this.CreatedAt;
     }
 
     /**
-     * Set 创建时间
-     * @param CreatedAt 创建时间
+     * Set <p>创建时间</p>
+     * @param CreatedAt <p>创建时间</p>
      */
     public void setCreatedAt(Long CreatedAt) {
         this.CreatedAt = CreatedAt;
     }
 
     /**
-     * Get 规则是否禁用 
-     * @return RuleDisabled 规则是否禁用
+     * Get <p>规则是否禁用</p> 
+     * @return RuleDisabled <p>规则是否禁用</p>
      */
     public Boolean getRuleDisabled() {
         return this.RuleDisabled;
     }
 
     /**
-     * Set 规则是否禁用
-     * @param RuleDisabled 规则是否禁用
+     * Set <p>规则是否禁用</p>
+     * @param RuleDisabled <p>规则是否禁用</p>
      */
     public void setRuleDisabled(Boolean RuleDisabled) {
         this.RuleDisabled = RuleDisabled;
+    }
+
+    /**
+     * Get <p>实例id</p> 
+     * @return InstanceId <p>实例id</p>
+     */
+    public String getInstanceId() {
+        return this.InstanceId;
+    }
+
+    /**
+     * Set <p>实例id</p>
+     * @param InstanceId <p>实例id</p>
+     */
+    public void setInstanceId(String InstanceId) {
+        this.InstanceId = InstanceId;
     }
 
     public TopicRuleInfo() {
@@ -135,6 +158,9 @@ public class TopicRuleInfo extends AbstractModel {
         if (source.RuleDisabled != null) {
             this.RuleDisabled = new Boolean(source.RuleDisabled);
         }
+        if (source.InstanceId != null) {
+            this.InstanceId = new String(source.InstanceId);
+        }
     }
 
 
@@ -146,6 +172,7 @@ public class TopicRuleInfo extends AbstractModel {
         this.setParamSimple(map, prefix + "Description", this.Description);
         this.setParamSimple(map, prefix + "CreatedAt", this.CreatedAt);
         this.setParamSimple(map, prefix + "RuleDisabled", this.RuleDisabled);
+        this.setParamSimple(map, prefix + "InstanceId", this.InstanceId);
 
     }
 }

@@ -31,7 +31,7 @@ public class RegisterCaCertificateResponse extends AbstractModel {
     private String InstanceId;
 
     /**
-    * <p>ca 证书的序列号</p>
+    * <p>CA证书的ID号</p>
     */
     @SerializedName("CaSn")
     @Expose
@@ -61,16 +61,16 @@ public class RegisterCaCertificateResponse extends AbstractModel {
     }
 
     /**
-     * Get <p>ca 证书的序列号</p> 
-     * @return CaSn <p>ca 证书的序列号</p>
+     * Get <p>CA证书的ID号</p> 
+     * @return CaSn <p>CA证书的ID号</p>
      */
     public String getCaSn() {
         return this.CaSn;
     }
 
     /**
-     * Set <p>ca 证书的序列号</p>
-     * @param CaSn <p>ca 证书的序列号</p>
+     * Set <p>CA证书的ID号</p>
+     * @param CaSn <p>CA证书的ID号</p>
      */
     public void setCaSn(String CaSn) {
         this.CaSn = CaSn;

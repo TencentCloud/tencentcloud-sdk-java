@@ -94,6 +94,13 @@ public class CreateCfsFileSystemRequest extends AbstractModel {
     private Boolean Encrypted;
 
     /**
+    * <p>加密密钥 ID</p><p>仅通用系列文件系统加密时必须指定。通用系列文件系统加密为白名单功能，且非所有地域均支持，如需使用请提交工单申请。</p>
+    */
+    @SerializedName("KmsKeyId")
+    @Expose
+    private String KmsKeyId;
+
+    /**
     * <p>文件系统标签</p>
     */
     @SerializedName("ResourceTags")
@@ -331,6 +338,22 @@ public class CreateCfsFileSystemRequest extends AbstractModel {
     }
 
     /**
+     * Get <p>加密密钥 ID</p><p>仅通用系列文件系统加密时必须指定。通用系列文件系统加密为白名单功能，且非所有地域均支持，如需使用请提交工单申请。</p> 
+     * @return KmsKeyId <p>加密密钥 ID</p><p>仅通用系列文件系统加密时必须指定。通用系列文件系统加密为白名单功能，且非所有地域均支持，如需使用请提交工单申请。</p>
+     */
+    public String getKmsKeyId() {
+        return this.KmsKeyId;
+    }
+
+    /**
+     * Set <p>加密密钥 ID</p><p>仅通用系列文件系统加密时必须指定。通用系列文件系统加密为白名单功能，且非所有地域均支持，如需使用请提交工单申请。</p>
+     * @param KmsKeyId <p>加密密钥 ID</p><p>仅通用系列文件系统加密时必须指定。通用系列文件系统加密为白名单功能，且非所有地域均支持，如需使用请提交工单申请。</p>
+     */
+    public void setKmsKeyId(String KmsKeyId) {
+        this.KmsKeyId = KmsKeyId;
+    }
+
+    /**
      * Get <p>文件系统标签</p> 
      * @return ResourceTags <p>文件系统标签</p>
      */
@@ -544,6 +567,9 @@ public class CreateCfsFileSystemRequest extends AbstractModel {
         if (source.Encrypted != null) {
             this.Encrypted = new Boolean(source.Encrypted);
         }
+        if (source.KmsKeyId != null) {
+            this.KmsKeyId = new String(source.KmsKeyId);
+        }
         if (source.ResourceTags != null) {
             this.ResourceTags = new TagInfo[source.ResourceTags.length];
             for (int i = 0; i < source.ResourceTags.length; i++) {
@@ -597,6 +623,7 @@ public class CreateCfsFileSystemRequest extends AbstractModel {
         this.setParamSimple(map, prefix + "MountIP", this.MountIP);
         this.setParamSimple(map, prefix + "FsName", this.FsName);
         this.setParamSimple(map, prefix + "Encrypted", this.Encrypted);
+        this.setParamSimple(map, prefix + "KmsKeyId", this.KmsKeyId);
         this.setParamArrayObj(map, prefix + "ResourceTags.", this.ResourceTags);
         this.setParamSimple(map, prefix + "ClientToken", this.ClientToken);
         this.setParamSimple(map, prefix + "CcnId", this.CcnId);

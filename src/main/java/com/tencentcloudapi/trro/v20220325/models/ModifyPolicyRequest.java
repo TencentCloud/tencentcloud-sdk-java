@@ -24,115 +24,115 @@ import java.util.HashMap;
 public class ModifyPolicyRequest extends AbstractModel {
 
     /**
-    * 修改权限配置的项目ID
+    * <p>修改权限配置的项目ID</p>
     */
     @SerializedName("ProjectId")
     @Expose
     private String ProjectId;
 
     /**
-    * 修改权限配置的远端设备ID
+    * <p>修改权限配置的远端设备ID</p>
     */
     @SerializedName("RemoteDeviceId")
     @Expose
     private String RemoteDeviceId;
 
     /**
-    * 权限修改涉及的现场设备ID数组
+    * <p>权限修改涉及的现场设备ID数组</p>
     */
     @SerializedName("FieldDeviceIds")
     @Expose
     private String [] FieldDeviceIds;
 
     /**
-    * 修改的目标权限模式，black为黑名单，white为白名单
+    * <p>修改的目标权限模式，black为黑名单，white为白名单</p>
     */
     @SerializedName("PolicyMode")
     @Expose
     private String PolicyMode;
 
     /**
-    * 修改模式，add为新增（添加现场设备I关联），remove为删除（解除现场设备关联），set为设置（更新现场设备关联）
+    * <p>修改模式</p><p>枚举值：</p><ul><li>add： 新增（添加现场设备关联）</li><li>remove： 删除（解除现场设备关联）</li><li>set： 更新（更新现场设备关联）</li></ul>
     */
     @SerializedName("ModifyMode")
     @Expose
     private String ModifyMode;
 
     /**
-     * Get 修改权限配置的项目ID 
-     * @return ProjectId 修改权限配置的项目ID
+     * Get <p>修改权限配置的项目ID</p> 
+     * @return ProjectId <p>修改权限配置的项目ID</p>
      */
     public String getProjectId() {
         return this.ProjectId;
     }
 
     /**
-     * Set 修改权限配置的项目ID
-     * @param ProjectId 修改权限配置的项目ID
+     * Set <p>修改权限配置的项目ID</p>
+     * @param ProjectId <p>修改权限配置的项目ID</p>
      */
     public void setProjectId(String ProjectId) {
         this.ProjectId = ProjectId;
     }
 
     /**
-     * Get 修改权限配置的远端设备ID 
-     * @return RemoteDeviceId 修改权限配置的远端设备ID
+     * Get <p>修改权限配置的远端设备ID</p> 
+     * @return RemoteDeviceId <p>修改权限配置的远端设备ID</p>
      */
     public String getRemoteDeviceId() {
         return this.RemoteDeviceId;
     }
 
     /**
-     * Set 修改权限配置的远端设备ID
-     * @param RemoteDeviceId 修改权限配置的远端设备ID
+     * Set <p>修改权限配置的远端设备ID</p>
+     * @param RemoteDeviceId <p>修改权限配置的远端设备ID</p>
      */
     public void setRemoteDeviceId(String RemoteDeviceId) {
         this.RemoteDeviceId = RemoteDeviceId;
     }
 
     /**
-     * Get 权限修改涉及的现场设备ID数组 
-     * @return FieldDeviceIds 权限修改涉及的现场设备ID数组
+     * Get <p>权限修改涉及的现场设备ID数组</p> 
+     * @return FieldDeviceIds <p>权限修改涉及的现场设备ID数组</p>
      */
     public String [] getFieldDeviceIds() {
         return this.FieldDeviceIds;
     }
 
     /**
-     * Set 权限修改涉及的现场设备ID数组
-     * @param FieldDeviceIds 权限修改涉及的现场设备ID数组
+     * Set <p>权限修改涉及的现场设备ID数组</p>
+     * @param FieldDeviceIds <p>权限修改涉及的现场设备ID数组</p>
      */
     public void setFieldDeviceIds(String [] FieldDeviceIds) {
         this.FieldDeviceIds = FieldDeviceIds;
     }
 
     /**
-     * Get 修改的目标权限模式，black为黑名单，white为白名单 
-     * @return PolicyMode 修改的目标权限模式，black为黑名单，white为白名单
+     * Get <p>修改的目标权限模式，black为黑名单，white为白名单</p> 
+     * @return PolicyMode <p>修改的目标权限模式，black为黑名单，white为白名单</p>
      */
     public String getPolicyMode() {
         return this.PolicyMode;
     }
 
     /**
-     * Set 修改的目标权限模式，black为黑名单，white为白名单
-     * @param PolicyMode 修改的目标权限模式，black为黑名单，white为白名单
+     * Set <p>修改的目标权限模式，black为黑名单，white为白名单</p>
+     * @param PolicyMode <p>修改的目标权限模式，black为黑名单，white为白名单</p>
      */
     public void setPolicyMode(String PolicyMode) {
         this.PolicyMode = PolicyMode;
     }
 
     /**
-     * Get 修改模式，add为新增（添加现场设备I关联），remove为删除（解除现场设备关联），set为设置（更新现场设备关联） 
-     * @return ModifyMode 修改模式，add为新增（添加现场设备I关联），remove为删除（解除现场设备关联），set为设置（更新现场设备关联）
+     * Get <p>修改模式</p><p>枚举值：</p><ul><li>add： 新增（添加现场设备关联）</li><li>remove： 删除（解除现场设备关联）</li><li>set： 更新（更新现场设备关联）</li></ul> 
+     * @return ModifyMode <p>修改模式</p><p>枚举值：</p><ul><li>add： 新增（添加现场设备关联）</li><li>remove： 删除（解除现场设备关联）</li><li>set： 更新（更新现场设备关联）</li></ul>
      */
     public String getModifyMode() {
         return this.ModifyMode;
     }
 
     /**
-     * Set 修改模式，add为新增（添加现场设备I关联），remove为删除（解除现场设备关联），set为设置（更新现场设备关联）
-     * @param ModifyMode 修改模式，add为新增（添加现场设备I关联），remove为删除（解除现场设备关联），set为设置（更新现场设备关联）
+     * Set <p>修改模式</p><p>枚举值：</p><ul><li>add： 新增（添加现场设备关联）</li><li>remove： 删除（解除现场设备关联）</li><li>set： 更新（更新现场设备关联）</li></ul>
+     * @param ModifyMode <p>修改模式</p><p>枚举值：</p><ul><li>add： 新增（添加现场设备关联）</li><li>remove： 删除（解除现场设备关联）</li><li>set： 更新（更新现场设备关联）</li></ul>
      */
     public void setModifyMode(String ModifyMode) {
         this.ModifyMode = ModifyMode;

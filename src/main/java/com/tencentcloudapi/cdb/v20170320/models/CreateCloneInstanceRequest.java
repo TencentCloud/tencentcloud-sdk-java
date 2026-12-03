@@ -234,6 +234,13 @@ public class CreateCloneInstanceRequest extends AbstractModel {
     private Long UseLatestMinorVersion;
 
     /**
+    * <p>支持半同步自定义降级</p>
+    */
+    @SerializedName("SemiSyncAutoDegrade")
+    @Expose
+    private Boolean SemiSyncAutoDegrade;
+
+    /**
      * Get <p>克隆源实例 ID。可通过 <a href="https://cloud.tencent.com/document/api/236/15872">DescribeDBInstances</a> 接口获取。</p> 
      * @return InstanceId <p>克隆源实例 ID。可通过 <a href="https://cloud.tencent.com/document/api/236/15872">DescribeDBInstances</a> 接口获取。</p>
      */
@@ -717,6 +724,22 @@ public class CreateCloneInstanceRequest extends AbstractModel {
         this.UseLatestMinorVersion = UseLatestMinorVersion;
     }
 
+    /**
+     * Get <p>支持半同步自定义降级</p> 
+     * @return SemiSyncAutoDegrade <p>支持半同步自定义降级</p>
+     */
+    public Boolean getSemiSyncAutoDegrade() {
+        return this.SemiSyncAutoDegrade;
+    }
+
+    /**
+     * Set <p>支持半同步自定义降级</p>
+     * @param SemiSyncAutoDegrade <p>支持半同步自定义降级</p>
+     */
+    public void setSemiSyncAutoDegrade(Boolean SemiSyncAutoDegrade) {
+        this.SemiSyncAutoDegrade = SemiSyncAutoDegrade;
+    }
+
     public CreateCloneInstanceRequest() {
     }
 
@@ -821,6 +844,9 @@ public class CreateCloneInstanceRequest extends AbstractModel {
         if (source.UseLatestMinorVersion != null) {
             this.UseLatestMinorVersion = new Long(source.UseLatestMinorVersion);
         }
+        if (source.SemiSyncAutoDegrade != null) {
+            this.SemiSyncAutoDegrade = new Boolean(source.SemiSyncAutoDegrade);
+        }
     }
 
 
@@ -858,6 +884,7 @@ public class CreateCloneInstanceRequest extends AbstractModel {
         this.setParamSimple(map, prefix + "Zone", this.Zone);
         this.setParamSimple(map, prefix + "FourthZone", this.FourthZone);
         this.setParamSimple(map, prefix + "UseLatestMinorVersion", this.UseLatestMinorVersion);
+        this.setParamSimple(map, prefix + "SemiSyncAutoDegrade", this.SemiSyncAutoDegrade);
 
     }
 }

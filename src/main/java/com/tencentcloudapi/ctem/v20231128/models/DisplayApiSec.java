@@ -108,6 +108,13 @@ public class DisplayApiSec extends AbstractModel {
     private Long AggregationCount;
 
     /**
+    * <p>最近复测时间</p>
+    */
+    @SerializedName("LastCheckTime")
+    @Expose
+    private String LastCheckTime;
+
+    /**
      * Get <p>主键ID</p> 
      * @return Id <p>主键ID</p>
      */
@@ -299,6 +306,22 @@ public class DisplayApiSec extends AbstractModel {
         this.AggregationCount = AggregationCount;
     }
 
+    /**
+     * Get <p>最近复测时间</p> 
+     * @return LastCheckTime <p>最近复测时间</p>
+     */
+    public String getLastCheckTime() {
+        return this.LastCheckTime;
+    }
+
+    /**
+     * Set <p>最近复测时间</p>
+     * @param LastCheckTime <p>最近复测时间</p>
+     */
+    public void setLastCheckTime(String LastCheckTime) {
+        this.LastCheckTime = LastCheckTime;
+    }
+
     public DisplayApiSec() {
     }
 
@@ -343,6 +366,9 @@ public class DisplayApiSec extends AbstractModel {
         if (source.AggregationCount != null) {
             this.AggregationCount = new Long(source.AggregationCount);
         }
+        if (source.LastCheckTime != null) {
+            this.LastCheckTime = new String(source.LastCheckTime);
+        }
     }
 
 
@@ -362,6 +388,7 @@ public class DisplayApiSec extends AbstractModel {
         this.setParamSimple(map, prefix + "Response", this.Response);
         this.setParamSimple(map, prefix + "IsRiskAPI", this.IsRiskAPI);
         this.setParamSimple(map, prefix + "AggregationCount", this.AggregationCount);
+        this.setParamSimple(map, prefix + "LastCheckTime", this.LastCheckTime);
 
     }
 }

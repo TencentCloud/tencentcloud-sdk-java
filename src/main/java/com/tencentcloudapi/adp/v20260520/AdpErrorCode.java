@@ -13,7 +13,10 @@ public enum AdpErrorCode {
      MISSINGPARAMETER("MissingParameter"),
      
      /* 资源不存在。 */
-     RESOURCENOTFOUND("ResourceNotFound");
+     RESOURCENOTFOUND("ResourceNotFound"),
+     
+     /* ResourceNotFound.Plan */
+     RESOURCENOTFOUND_PLAN("ResourceNotFound.Plan");
      
     private String value;
     private AdpErrorCode (String value){

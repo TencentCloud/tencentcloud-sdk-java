@@ -24,164 +24,210 @@ import java.util.HashMap;
 public class ModifyRabbitMQServerlessQueueRequest extends AbstractModel {
 
     /**
-    * 实例Id
+    * <p>实例Id</p>
     */
     @SerializedName("InstanceId")
     @Expose
     private String InstanceId;
 
     /**
-    * Vhost参数
+    * <p>Vhost参数</p>
     */
     @SerializedName("VirtualHost")
     @Expose
     private String VirtualHost;
 
     /**
-    * 队列名称
+    * <p>队列名称</p>
     */
     @SerializedName("QueueName")
     @Expose
     private String QueueName;
 
     /**
-    * 新修改的备注
+    * <p>新修改的备注</p>
     */
     @SerializedName("Remark")
     @Expose
     private String Remark;
 
     /**
-    * MessageTTL参数单位ms,classic类型专用	
+    * <p>MessageTTL参数单位ms,classic类型专用</p>
     */
     @SerializedName("MessageTTL")
     @Expose
     private Long MessageTTL;
 
     /**
-    * DeadLetterExchange参数。可将过期或被拒绝的消息投往指定的死信 exchange。
+    * <p>DeadLetterExchange参数。可将过期或被拒绝的消息投往指定的死信 exchange。</p>
     */
     @SerializedName("DeadLetterExchange")
     @Expose
     private String DeadLetterExchange;
 
     /**
-    * DeadLetterRoutingKey参数。只能包含字母、数字、"."、"-"，"@"，"_"
+    * <p>DeadLetterRoutingKey参数。只能包含字母、数字、&quot;.&quot;、&quot;-&quot;，&quot;@&quot;，&quot;_&quot;</p>
     */
     @SerializedName("DeadLetterRoutingKey")
     @Expose
     private String DeadLetterRoutingKey;
 
     /**
-     * Get 实例Id 
-     * @return InstanceId 实例Id
+    * <p>投递次数</p><p>取值范围：[1, 16]</p><p>默认值：16</p>
+    */
+    @SerializedName("DeliveryLimit")
+    @Expose
+    private Long DeliveryLimit;
+
+    /**
+    * <p>消费超时时间</p><p>取值范围：[30, 720]</p><p>单位：分</p>
+    */
+    @SerializedName("ConsumerTimeout")
+    @Expose
+    private Long ConsumerTimeout;
+
+    /**
+     * Get <p>实例Id</p> 
+     * @return InstanceId <p>实例Id</p>
      */
     public String getInstanceId() {
         return this.InstanceId;
     }
 
     /**
-     * Set 实例Id
-     * @param InstanceId 实例Id
+     * Set <p>实例Id</p>
+     * @param InstanceId <p>实例Id</p>
      */
     public void setInstanceId(String InstanceId) {
         this.InstanceId = InstanceId;
     }
 
     /**
-     * Get Vhost参数 
-     * @return VirtualHost Vhost参数
+     * Get <p>Vhost参数</p> 
+     * @return VirtualHost <p>Vhost参数</p>
      */
     public String getVirtualHost() {
         return this.VirtualHost;
     }
 
     /**
-     * Set Vhost参数
-     * @param VirtualHost Vhost参数
+     * Set <p>Vhost参数</p>
+     * @param VirtualHost <p>Vhost参数</p>
      */
     public void setVirtualHost(String VirtualHost) {
         this.VirtualHost = VirtualHost;
     }
 
     /**
-     * Get 队列名称 
-     * @return QueueName 队列名称
+     * Get <p>队列名称</p> 
+     * @return QueueName <p>队列名称</p>
      */
     public String getQueueName() {
         return this.QueueName;
     }
 
     /**
-     * Set 队列名称
-     * @param QueueName 队列名称
+     * Set <p>队列名称</p>
+     * @param QueueName <p>队列名称</p>
      */
     public void setQueueName(String QueueName) {
         this.QueueName = QueueName;
     }
 
     /**
-     * Get 新修改的备注 
-     * @return Remark 新修改的备注
+     * Get <p>新修改的备注</p> 
+     * @return Remark <p>新修改的备注</p>
      */
     public String getRemark() {
         return this.Remark;
     }
 
     /**
-     * Set 新修改的备注
-     * @param Remark 新修改的备注
+     * Set <p>新修改的备注</p>
+     * @param Remark <p>新修改的备注</p>
      */
     public void setRemark(String Remark) {
         this.Remark = Remark;
     }
 
     /**
-     * Get MessageTTL参数单位ms,classic类型专用	 
-     * @return MessageTTL MessageTTL参数单位ms,classic类型专用	
+     * Get <p>MessageTTL参数单位ms,classic类型专用</p> 
+     * @return MessageTTL <p>MessageTTL参数单位ms,classic类型专用</p>
      */
     public Long getMessageTTL() {
         return this.MessageTTL;
     }
 
     /**
-     * Set MessageTTL参数单位ms,classic类型专用	
-     * @param MessageTTL MessageTTL参数单位ms,classic类型专用	
+     * Set <p>MessageTTL参数单位ms,classic类型专用</p>
+     * @param MessageTTL <p>MessageTTL参数单位ms,classic类型专用</p>
      */
     public void setMessageTTL(Long MessageTTL) {
         this.MessageTTL = MessageTTL;
     }
 
     /**
-     * Get DeadLetterExchange参数。可将过期或被拒绝的消息投往指定的死信 exchange。 
-     * @return DeadLetterExchange DeadLetterExchange参数。可将过期或被拒绝的消息投往指定的死信 exchange。
+     * Get <p>DeadLetterExchange参数。可将过期或被拒绝的消息投往指定的死信 exchange。</p> 
+     * @return DeadLetterExchange <p>DeadLetterExchange参数。可将过期或被拒绝的消息投往指定的死信 exchange。</p>
      */
     public String getDeadLetterExchange() {
         return this.DeadLetterExchange;
     }
 
     /**
-     * Set DeadLetterExchange参数。可将过期或被拒绝的消息投往指定的死信 exchange。
-     * @param DeadLetterExchange DeadLetterExchange参数。可将过期或被拒绝的消息投往指定的死信 exchange。
+     * Set <p>DeadLetterExchange参数。可将过期或被拒绝的消息投往指定的死信 exchange。</p>
+     * @param DeadLetterExchange <p>DeadLetterExchange参数。可将过期或被拒绝的消息投往指定的死信 exchange。</p>
      */
     public void setDeadLetterExchange(String DeadLetterExchange) {
         this.DeadLetterExchange = DeadLetterExchange;
     }
 
     /**
-     * Get DeadLetterRoutingKey参数。只能包含字母、数字、"."、"-"，"@"，"_" 
-     * @return DeadLetterRoutingKey DeadLetterRoutingKey参数。只能包含字母、数字、"."、"-"，"@"，"_"
+     * Get <p>DeadLetterRoutingKey参数。只能包含字母、数字、&quot;.&quot;、&quot;-&quot;，&quot;@&quot;，&quot;_&quot;</p> 
+     * @return DeadLetterRoutingKey <p>DeadLetterRoutingKey参数。只能包含字母、数字、&quot;.&quot;、&quot;-&quot;，&quot;@&quot;，&quot;_&quot;</p>
      */
     public String getDeadLetterRoutingKey() {
         return this.DeadLetterRoutingKey;
     }
 
     /**
-     * Set DeadLetterRoutingKey参数。只能包含字母、数字、"."、"-"，"@"，"_"
-     * @param DeadLetterRoutingKey DeadLetterRoutingKey参数。只能包含字母、数字、"."、"-"，"@"，"_"
+     * Set <p>DeadLetterRoutingKey参数。只能包含字母、数字、&quot;.&quot;、&quot;-&quot;，&quot;@&quot;，&quot;_&quot;</p>
+     * @param DeadLetterRoutingKey <p>DeadLetterRoutingKey参数。只能包含字母、数字、&quot;.&quot;、&quot;-&quot;，&quot;@&quot;，&quot;_&quot;</p>
      */
     public void setDeadLetterRoutingKey(String DeadLetterRoutingKey) {
         this.DeadLetterRoutingKey = DeadLetterRoutingKey;
+    }
+
+    /**
+     * Get <p>投递次数</p><p>取值范围：[1, 16]</p><p>默认值：16</p> 
+     * @return DeliveryLimit <p>投递次数</p><p>取值范围：[1, 16]</p><p>默认值：16</p>
+     */
+    public Long getDeliveryLimit() {
+        return this.DeliveryLimit;
+    }
+
+    /**
+     * Set <p>投递次数</p><p>取值范围：[1, 16]</p><p>默认值：16</p>
+     * @param DeliveryLimit <p>投递次数</p><p>取值范围：[1, 16]</p><p>默认值：16</p>
+     */
+    public void setDeliveryLimit(Long DeliveryLimit) {
+        this.DeliveryLimit = DeliveryLimit;
+    }
+
+    /**
+     * Get <p>消费超时时间</p><p>取值范围：[30, 720]</p><p>单位：分</p> 
+     * @return ConsumerTimeout <p>消费超时时间</p><p>取值范围：[30, 720]</p><p>单位：分</p>
+     */
+    public Long getConsumerTimeout() {
+        return this.ConsumerTimeout;
+    }
+
+    /**
+     * Set <p>消费超时时间</p><p>取值范围：[30, 720]</p><p>单位：分</p>
+     * @param ConsumerTimeout <p>消费超时时间</p><p>取值范围：[30, 720]</p><p>单位：分</p>
+     */
+    public void setConsumerTimeout(Long ConsumerTimeout) {
+        this.ConsumerTimeout = ConsumerTimeout;
     }
 
     public ModifyRabbitMQServerlessQueueRequest() {
@@ -213,6 +259,12 @@ public class ModifyRabbitMQServerlessQueueRequest extends AbstractModel {
         if (source.DeadLetterRoutingKey != null) {
             this.DeadLetterRoutingKey = new String(source.DeadLetterRoutingKey);
         }
+        if (source.DeliveryLimit != null) {
+            this.DeliveryLimit = new Long(source.DeliveryLimit);
+        }
+        if (source.ConsumerTimeout != null) {
+            this.ConsumerTimeout = new Long(source.ConsumerTimeout);
+        }
     }
 
 
@@ -227,6 +279,8 @@ public class ModifyRabbitMQServerlessQueueRequest extends AbstractModel {
         this.setParamSimple(map, prefix + "MessageTTL", this.MessageTTL);
         this.setParamSimple(map, prefix + "DeadLetterExchange", this.DeadLetterExchange);
         this.setParamSimple(map, prefix + "DeadLetterRoutingKey", this.DeadLetterRoutingKey);
+        this.setParamSimple(map, prefix + "DeliveryLimit", this.DeliveryLimit);
+        this.setParamSimple(map, prefix + "ConsumerTimeout", this.ConsumerTimeout);
 
     }
 }

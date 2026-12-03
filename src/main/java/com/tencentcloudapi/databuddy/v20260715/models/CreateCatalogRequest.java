@@ -73,6 +73,13 @@ public class CreateCatalogRequest extends AbstractModel {
     private String ConnectionCatalogName;
 
     /**
+    * 自动元数据采集配置，可选；仅适用于原接口创建 CONNECTION 直连目录，不参与目录创建逻辑。按外层 message presence 区分行为：未传时保持旧行为，仅创建目录，不创建采集任务；已传且配置合法时，目录创建成功后创建采集任务，并固定立即运行一次；显式传 {} 属于非法配置，但不阻塞目录创建、不回滚目录，目录保留且不创建采集任务。自动采集结果不扩展 CreateCatalogRsp；响应仍只返回 CatalogId。
+    */
+    @SerializedName("AutoCollectConfig")
+    @Expose
+    private CatalogAutoCollectConfig AutoCollectConfig;
+
+    /**
      * Get <p>catalog名称</p> 
      * @return Name <p>catalog名称</p>
      */
@@ -184,6 +191,22 @@ public class CreateCatalogRequest extends AbstractModel {
         this.ConnectionCatalogName = ConnectionCatalogName;
     }
 
+    /**
+     * Get 自动元数据采集配置，可选；仅适用于原接口创建 CONNECTION 直连目录，不参与目录创建逻辑。按外层 message presence 区分行为：未传时保持旧行为，仅创建目录，不创建采集任务；已传且配置合法时，目录创建成功后创建采集任务，并固定立即运行一次；显式传 {} 属于非法配置，但不阻塞目录创建、不回滚目录，目录保留且不创建采集任务。自动采集结果不扩展 CreateCatalogRsp；响应仍只返回 CatalogId。 
+     * @return AutoCollectConfig 自动元数据采集配置，可选；仅适用于原接口创建 CONNECTION 直连目录，不参与目录创建逻辑。按外层 message presence 区分行为：未传时保持旧行为，仅创建目录，不创建采集任务；已传且配置合法时，目录创建成功后创建采集任务，并固定立即运行一次；显式传 {} 属于非法配置，但不阻塞目录创建、不回滚目录，目录保留且不创建采集任务。自动采集结果不扩展 CreateCatalogRsp；响应仍只返回 CatalogId。
+     */
+    public CatalogAutoCollectConfig getAutoCollectConfig() {
+        return this.AutoCollectConfig;
+    }
+
+    /**
+     * Set 自动元数据采集配置，可选；仅适用于原接口创建 CONNECTION 直连目录，不参与目录创建逻辑。按外层 message presence 区分行为：未传时保持旧行为，仅创建目录，不创建采集任务；已传且配置合法时，目录创建成功后创建采集任务，并固定立即运行一次；显式传 {} 属于非法配置，但不阻塞目录创建、不回滚目录，目录保留且不创建采集任务。自动采集结果不扩展 CreateCatalogRsp；响应仍只返回 CatalogId。
+     * @param AutoCollectConfig 自动元数据采集配置，可选；仅适用于原接口创建 CONNECTION 直连目录，不参与目录创建逻辑。按外层 message presence 区分行为：未传时保持旧行为，仅创建目录，不创建采集任务；已传且配置合法时，目录创建成功后创建采集任务，并固定立即运行一次；显式传 {} 属于非法配置，但不阻塞目录创建、不回滚目录，目录保留且不创建采集任务。自动采集结果不扩展 CreateCatalogRsp；响应仍只返回 CatalogId。
+     */
+    public void setAutoCollectConfig(CatalogAutoCollectConfig AutoCollectConfig) {
+        this.AutoCollectConfig = AutoCollectConfig;
+    }
+
     public CreateCatalogRequest() {
     }
 
@@ -213,6 +236,9 @@ public class CreateCatalogRequest extends AbstractModel {
         if (source.ConnectionCatalogName != null) {
             this.ConnectionCatalogName = new String(source.ConnectionCatalogName);
         }
+        if (source.AutoCollectConfig != null) {
+            this.AutoCollectConfig = new CatalogAutoCollectConfig(source.AutoCollectConfig);
+        }
     }
 
 
@@ -227,6 +253,7 @@ public class CreateCatalogRequest extends AbstractModel {
         this.setParamSimple(map, prefix + "ConnectionId", this.ConnectionId);
         this.setParamSimple(map, prefix + "CatalogSource", this.CatalogSource);
         this.setParamSimple(map, prefix + "ConnectionCatalogName", this.ConnectionCatalogName);
+        this.setParamObj(map, prefix + "AutoCollectConfig.", this.AutoCollectConfig);
 
     }
 }

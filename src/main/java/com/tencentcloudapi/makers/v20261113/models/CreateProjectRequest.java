@@ -164,6 +164,13 @@ public class CreateProjectRequest extends AbstractModel {
     private Long CodingProjectId;
 
     /**
+    * <p>构建规格</p><p>枚举值：</p><ul><li>standard： 4C6G，默认档，所有套餐可用</li><li>enhanced： 8C14G，专业版及以上可用；低配套餐声明时按 standard 处理并提示升级</li></ul>
+    */
+    @SerializedName("BuildMachine")
+    @Expose
+    private String BuildMachine;
+
+    /**
      * Get <p>Makers 站点 ID</p> 
      * @return ZoneId <p>Makers 站点 ID</p>
      */
@@ -483,6 +490,22 @@ public class CreateProjectRequest extends AbstractModel {
         this.CodingProjectId = CodingProjectId;
     }
 
+    /**
+     * Get <p>构建规格</p><p>枚举值：</p><ul><li>standard： 4C6G，默认档，所有套餐可用</li><li>enhanced： 8C14G，专业版及以上可用；低配套餐声明时按 standard 处理并提示升级</li></ul> 
+     * @return BuildMachine <p>构建规格</p><p>枚举值：</p><ul><li>standard： 4C6G，默认档，所有套餐可用</li><li>enhanced： 8C14G，专业版及以上可用；低配套餐声明时按 standard 处理并提示升级</li></ul>
+     */
+    public String getBuildMachine() {
+        return this.BuildMachine;
+    }
+
+    /**
+     * Set <p>构建规格</p><p>枚举值：</p><ul><li>standard： 4C6G，默认档，所有套餐可用</li><li>enhanced： 8C14G，专业版及以上可用；低配套餐声明时按 standard 处理并提示升级</li></ul>
+     * @param BuildMachine <p>构建规格</p><p>枚举值：</p><ul><li>standard： 4C6G，默认档，所有套餐可用</li><li>enhanced： 8C14G，专业版及以上可用；低配套餐声明时按 standard 处理并提示升级</li></ul>
+     */
+    public void setBuildMachine(String BuildMachine) {
+        this.BuildMachine = BuildMachine;
+    }
+
     public CreateProjectRequest() {
     }
 
@@ -554,6 +577,9 @@ public class CreateProjectRequest extends AbstractModel {
         if (source.CodingProjectId != null) {
             this.CodingProjectId = new Long(source.CodingProjectId);
         }
+        if (source.BuildMachine != null) {
+            this.BuildMachine = new String(source.BuildMachine);
+        }
     }
 
 
@@ -581,6 +607,7 @@ public class CreateProjectRequest extends AbstractModel {
         this.setParamArrayObj(map, prefix + "EnvVars.", this.EnvVars);
         this.setParamSimple(map, prefix + "Namespace", this.Namespace);
         this.setParamSimple(map, prefix + "CodingProjectId", this.CodingProjectId);
+        this.setParamSimple(map, prefix + "BuildMachine", this.BuildMachine);
 
     }
 }

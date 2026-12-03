@@ -24,7 +24,7 @@ import java.util.HashMap;
 public class TerminateClusterNodesResponse extends AbstractModel {
 
     /**
-    * 缩容流程ID。
+    * <p>缩容流程ID。</p>
     */
     @SerializedName("FlowId")
     @Expose
@@ -38,16 +38,16 @@ public class TerminateClusterNodesResponse extends AbstractModel {
     private String RequestId;
 
     /**
-     * Get 缩容流程ID。 
-     * @return FlowId 缩容流程ID。
+     * Get <p>缩容流程ID。</p> 
+     * @return FlowId <p>缩容流程ID。</p>
      */
     public Long getFlowId() {
         return this.FlowId;
     }
 
     /**
-     * Set 缩容流程ID。
-     * @param FlowId 缩容流程ID。
+     * Set <p>缩容流程ID。</p>
+     * @param FlowId <p>缩容流程ID。</p>
      */
     public void setFlowId(Long FlowId) {
         this.FlowId = FlowId;

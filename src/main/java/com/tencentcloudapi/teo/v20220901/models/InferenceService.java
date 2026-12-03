@@ -24,299 +24,322 @@ import java.util.HashMap;
 public class InferenceService extends AbstractModel {
 
     /**
-    * 推理服务 ID。
+    * <p>推理服务 ID。</p>
     */
     @SerializedName("ServiceId")
     @Expose
     private String ServiceId;
 
     /**
-    * 推理服务的名称。
+    * <p>推理服务的名称。</p>
     */
     @SerializedName("Name")
     @Expose
     private String Name;
 
     /**
-    * 描述信息。
+    * <p>描述信息。</p>
     */
     @SerializedName("Description")
     @Expose
     private String Description;
 
     /**
-    * 模型服务需要监听的端口。仅支持 1-65535 之间的整数。
+    * <p>模型服务监听端口。</p><p>取值范围：[1024, 9999]</p>
     */
     @SerializedName("ListenPort")
     @Expose
     private Long ListenPort;
 
     /**
-    * 推理服务的请求路径列表。最多支持 20 个路径。
+    * <p>推理服务的请求路径列表。最多支持 20 个路径。</p>
     */
     @SerializedName("RequestPaths")
     @Expose
     private String [] RequestPaths;
 
     /**
-    * 推理服务的容器配置。
+    * <p>推理服务的容器配置。</p>
     */
     @SerializedName("Containers")
     @Expose
     private InferenceContainerConfig [] Containers;
 
     /**
-    * 推理服务的资源配置。
+    * <p>推理服务的资源配置。</p>
     */
     @SerializedName("ResourceConfig")
     @Expose
     private InferenceResourceConfig ResourceConfig;
 
     /**
-    * 推理服务状态，包含以下几种状态：<li>Deploying：部署中；</li><li>Running：运行中；</li><li>Stopping：停止中；</li><li>Stopped：已停止；</li><li>Exception：异常；</li><li>Banned：被封禁。</li>
+    * <p>推理服务亲和性配置。</p>
+    */
+    @SerializedName("AffinityConfig")
+    @Expose
+    private InferenceAffinityConfig AffinityConfig;
+
+    /**
+    * <p>推理服务状态，包含以下几种状态：<li>Deploying：部署中；</li><li>Running：运行中；</li><li>Stopping：停止中；</li><li>Stopped：已停止；</li><li>Exception：异常；</li><li>Banned：被封禁。</li></p>
     */
     @SerializedName("Status")
     @Expose
     private String Status;
 
     /**
-    * 伸缩状态。取值有：<li>Normal：稳定运行，无进行中的伸缩操作；</li><li>ScalingOut：扩容中；</li><li>ScalingIn：缩容中。</li>
+    * <p>伸缩状态。取值有：<li>Normal：稳定运行，无进行中的伸缩操作；</li><li>ScalingOut：扩容中；</li><li>ScalingIn：缩容中。</li></p>
     */
     @SerializedName("ScalingStatus")
     @Expose
     private String ScalingStatus;
 
     /**
-    * 当前运行中的实例数量。
+    * <p>当前运行中的实例数量。</p>
     */
     @SerializedName("CurrentInstanceCount")
     @Expose
     private Long CurrentInstanceCount;
 
     /**
-    * 推理访问地址，可通过链接访问底层模型进行推理。
+    * <p>推理访问地址，可通过链接访问底层模型进行推理。</p>
     */
     @SerializedName("InferenceURL")
     @Expose
     private String InferenceURL;
 
     /**
-    * 创建时间，使用 [ISO 日期格式](https://cloud.tencent.com/document/product/266/11732#I)。
+    * <p>创建时间，使用 <a href="https://cloud.tencent.com/document/product/266/11732#I">ISO 日期格式</a>。</p>
     */
     @SerializedName("CreateTime")
     @Expose
     private String CreateTime;
 
     /**
-    * 最后修改时间，使用 [ISO 日期格式](https://cloud.tencent.com/document/product/266/11732#I)。
+    * <p>最后修改时间，使用 <a href="https://cloud.tencent.com/document/product/266/11732#I">ISO 日期格式</a>。</p>
     */
     @SerializedName("UpdateTime")
     @Expose
     private String UpdateTime;
 
     /**
-     * Get 推理服务 ID。 
-     * @return ServiceId 推理服务 ID。
+     * Get <p>推理服务 ID。</p> 
+     * @return ServiceId <p>推理服务 ID。</p>
      */
     public String getServiceId() {
         return this.ServiceId;
     }
 
     /**
-     * Set 推理服务 ID。
-     * @param ServiceId 推理服务 ID。
+     * Set <p>推理服务 ID。</p>
+     * @param ServiceId <p>推理服务 ID。</p>
      */
     public void setServiceId(String ServiceId) {
         this.ServiceId = ServiceId;
     }
 
     /**
-     * Get 推理服务的名称。 
-     * @return Name 推理服务的名称。
+     * Get <p>推理服务的名称。</p> 
+     * @return Name <p>推理服务的名称。</p>
      */
     public String getName() {
         return this.Name;
     }
 
     /**
-     * Set 推理服务的名称。
-     * @param Name 推理服务的名称。
+     * Set <p>推理服务的名称。</p>
+     * @param Name <p>推理服务的名称。</p>
      */
     public void setName(String Name) {
         this.Name = Name;
     }
 
     /**
-     * Get 描述信息。 
-     * @return Description 描述信息。
+     * Get <p>描述信息。</p> 
+     * @return Description <p>描述信息。</p>
      */
     public String getDescription() {
         return this.Description;
     }
 
     /**
-     * Set 描述信息。
-     * @param Description 描述信息。
+     * Set <p>描述信息。</p>
+     * @param Description <p>描述信息。</p>
      */
     public void setDescription(String Description) {
         this.Description = Description;
     }
 
     /**
-     * Get 模型服务需要监听的端口。仅支持 1-65535 之间的整数。 
-     * @return ListenPort 模型服务需要监听的端口。仅支持 1-65535 之间的整数。
+     * Get <p>模型服务监听端口。</p><p>取值范围：[1024, 9999]</p> 
+     * @return ListenPort <p>模型服务监听端口。</p><p>取值范围：[1024, 9999]</p>
      */
     public Long getListenPort() {
         return this.ListenPort;
     }
 
     /**
-     * Set 模型服务需要监听的端口。仅支持 1-65535 之间的整数。
-     * @param ListenPort 模型服务需要监听的端口。仅支持 1-65535 之间的整数。
+     * Set <p>模型服务监听端口。</p><p>取值范围：[1024, 9999]</p>
+     * @param ListenPort <p>模型服务监听端口。</p><p>取值范围：[1024, 9999]</p>
      */
     public void setListenPort(Long ListenPort) {
         this.ListenPort = ListenPort;
     }
 
     /**
-     * Get 推理服务的请求路径列表。最多支持 20 个路径。 
-     * @return RequestPaths 推理服务的请求路径列表。最多支持 20 个路径。
+     * Get <p>推理服务的请求路径列表。最多支持 20 个路径。</p> 
+     * @return RequestPaths <p>推理服务的请求路径列表。最多支持 20 个路径。</p>
      */
     public String [] getRequestPaths() {
         return this.RequestPaths;
     }
 
     /**
-     * Set 推理服务的请求路径列表。最多支持 20 个路径。
-     * @param RequestPaths 推理服务的请求路径列表。最多支持 20 个路径。
+     * Set <p>推理服务的请求路径列表。最多支持 20 个路径。</p>
+     * @param RequestPaths <p>推理服务的请求路径列表。最多支持 20 个路径。</p>
      */
     public void setRequestPaths(String [] RequestPaths) {
         this.RequestPaths = RequestPaths;
     }
 
     /**
-     * Get 推理服务的容器配置。 
-     * @return Containers 推理服务的容器配置。
+     * Get <p>推理服务的容器配置。</p> 
+     * @return Containers <p>推理服务的容器配置。</p>
      */
     public InferenceContainerConfig [] getContainers() {
         return this.Containers;
     }
 
     /**
-     * Set 推理服务的容器配置。
-     * @param Containers 推理服务的容器配置。
+     * Set <p>推理服务的容器配置。</p>
+     * @param Containers <p>推理服务的容器配置。</p>
      */
     public void setContainers(InferenceContainerConfig [] Containers) {
         this.Containers = Containers;
     }
 
     /**
-     * Get 推理服务的资源配置。 
-     * @return ResourceConfig 推理服务的资源配置。
+     * Get <p>推理服务的资源配置。</p> 
+     * @return ResourceConfig <p>推理服务的资源配置。</p>
      */
     public InferenceResourceConfig getResourceConfig() {
         return this.ResourceConfig;
     }
 
     /**
-     * Set 推理服务的资源配置。
-     * @param ResourceConfig 推理服务的资源配置。
+     * Set <p>推理服务的资源配置。</p>
+     * @param ResourceConfig <p>推理服务的资源配置。</p>
      */
     public void setResourceConfig(InferenceResourceConfig ResourceConfig) {
         this.ResourceConfig = ResourceConfig;
     }
 
     /**
-     * Get 推理服务状态，包含以下几种状态：<li>Deploying：部署中；</li><li>Running：运行中；</li><li>Stopping：停止中；</li><li>Stopped：已停止；</li><li>Exception：异常；</li><li>Banned：被封禁。</li> 
-     * @return Status 推理服务状态，包含以下几种状态：<li>Deploying：部署中；</li><li>Running：运行中；</li><li>Stopping：停止中；</li><li>Stopped：已停止；</li><li>Exception：异常；</li><li>Banned：被封禁。</li>
+     * Get <p>推理服务亲和性配置。</p> 
+     * @return AffinityConfig <p>推理服务亲和性配置。</p>
+     */
+    public InferenceAffinityConfig getAffinityConfig() {
+        return this.AffinityConfig;
+    }
+
+    /**
+     * Set <p>推理服务亲和性配置。</p>
+     * @param AffinityConfig <p>推理服务亲和性配置。</p>
+     */
+    public void setAffinityConfig(InferenceAffinityConfig AffinityConfig) {
+        this.AffinityConfig = AffinityConfig;
+    }
+
+    /**
+     * Get <p>推理服务状态，包含以下几种状态：<li>Deploying：部署中；</li><li>Running：运行中；</li><li>Stopping：停止中；</li><li>Stopped：已停止；</li><li>Exception：异常；</li><li>Banned：被封禁。</li></p> 
+     * @return Status <p>推理服务状态，包含以下几种状态：<li>Deploying：部署中；</li><li>Running：运行中；</li><li>Stopping：停止中；</li><li>Stopped：已停止；</li><li>Exception：异常；</li><li>Banned：被封禁。</li></p>
      */
     public String getStatus() {
         return this.Status;
     }
 
     /**
-     * Set 推理服务状态，包含以下几种状态：<li>Deploying：部署中；</li><li>Running：运行中；</li><li>Stopping：停止中；</li><li>Stopped：已停止；</li><li>Exception：异常；</li><li>Banned：被封禁。</li>
-     * @param Status 推理服务状态，包含以下几种状态：<li>Deploying：部署中；</li><li>Running：运行中；</li><li>Stopping：停止中；</li><li>Stopped：已停止；</li><li>Exception：异常；</li><li>Banned：被封禁。</li>
+     * Set <p>推理服务状态，包含以下几种状态：<li>Deploying：部署中；</li><li>Running：运行中；</li><li>Stopping：停止中；</li><li>Stopped：已停止；</li><li>Exception：异常；</li><li>Banned：被封禁。</li></p>
+     * @param Status <p>推理服务状态，包含以下几种状态：<li>Deploying：部署中；</li><li>Running：运行中；</li><li>Stopping：停止中；</li><li>Stopped：已停止；</li><li>Exception：异常；</li><li>Banned：被封禁。</li></p>
      */
     public void setStatus(String Status) {
         this.Status = Status;
     }
 
     /**
-     * Get 伸缩状态。取值有：<li>Normal：稳定运行，无进行中的伸缩操作；</li><li>ScalingOut：扩容中；</li><li>ScalingIn：缩容中。</li> 
-     * @return ScalingStatus 伸缩状态。取值有：<li>Normal：稳定运行，无进行中的伸缩操作；</li><li>ScalingOut：扩容中；</li><li>ScalingIn：缩容中。</li>
+     * Get <p>伸缩状态。取值有：<li>Normal：稳定运行，无进行中的伸缩操作；</li><li>ScalingOut：扩容中；</li><li>ScalingIn：缩容中。</li></p> 
+     * @return ScalingStatus <p>伸缩状态。取值有：<li>Normal：稳定运行，无进行中的伸缩操作；</li><li>ScalingOut：扩容中；</li><li>ScalingIn：缩容中。</li></p>
      */
     public String getScalingStatus() {
         return this.ScalingStatus;
     }
 
     /**
-     * Set 伸缩状态。取值有：<li>Normal：稳定运行，无进行中的伸缩操作；</li><li>ScalingOut：扩容中；</li><li>ScalingIn：缩容中。</li>
-     * @param ScalingStatus 伸缩状态。取值有：<li>Normal：稳定运行，无进行中的伸缩操作；</li><li>ScalingOut：扩容中；</li><li>ScalingIn：缩容中。</li>
+     * Set <p>伸缩状态。取值有：<li>Normal：稳定运行，无进行中的伸缩操作；</li><li>ScalingOut：扩容中；</li><li>ScalingIn：缩容中。</li></p>
+     * @param ScalingStatus <p>伸缩状态。取值有：<li>Normal：稳定运行，无进行中的伸缩操作；</li><li>ScalingOut：扩容中；</li><li>ScalingIn：缩容中。</li></p>
      */
     public void setScalingStatus(String ScalingStatus) {
         this.ScalingStatus = ScalingStatus;
     }
 
     /**
-     * Get 当前运行中的实例数量。 
-     * @return CurrentInstanceCount 当前运行中的实例数量。
+     * Get <p>当前运行中的实例数量。</p> 
+     * @return CurrentInstanceCount <p>当前运行中的实例数量。</p>
      */
     public Long getCurrentInstanceCount() {
         return this.CurrentInstanceCount;
     }
 
     /**
-     * Set 当前运行中的实例数量。
-     * @param CurrentInstanceCount 当前运行中的实例数量。
+     * Set <p>当前运行中的实例数量。</p>
+     * @param CurrentInstanceCount <p>当前运行中的实例数量。</p>
      */
     public void setCurrentInstanceCount(Long CurrentInstanceCount) {
         this.CurrentInstanceCount = CurrentInstanceCount;
     }
 
     /**
-     * Get 推理访问地址，可通过链接访问底层模型进行推理。 
-     * @return InferenceURL 推理访问地址，可通过链接访问底层模型进行推理。
+     * Get <p>推理访问地址，可通过链接访问底层模型进行推理。</p> 
+     * @return InferenceURL <p>推理访问地址，可通过链接访问底层模型进行推理。</p>
      */
     public String getInferenceURL() {
         return this.InferenceURL;
     }
 
     /**
-     * Set 推理访问地址，可通过链接访问底层模型进行推理。
-     * @param InferenceURL 推理访问地址，可通过链接访问底层模型进行推理。
+     * Set <p>推理访问地址，可通过链接访问底层模型进行推理。</p>
+     * @param InferenceURL <p>推理访问地址，可通过链接访问底层模型进行推理。</p>
      */
     public void setInferenceURL(String InferenceURL) {
         this.InferenceURL = InferenceURL;
     }
 
     /**
-     * Get 创建时间，使用 [ISO 日期格式](https://cloud.tencent.com/document/product/266/11732#I)。 
-     * @return CreateTime 创建时间，使用 [ISO 日期格式](https://cloud.tencent.com/document/product/266/11732#I)。
+     * Get <p>创建时间，使用 <a href="https://cloud.tencent.com/document/product/266/11732#I">ISO 日期格式</a>。</p> 
+     * @return CreateTime <p>创建时间，使用 <a href="https://cloud.tencent.com/document/product/266/11732#I">ISO 日期格式</a>。</p>
      */
     public String getCreateTime() {
         return this.CreateTime;
     }
 
     /**
-     * Set 创建时间，使用 [ISO 日期格式](https://cloud.tencent.com/document/product/266/11732#I)。
-     * @param CreateTime 创建时间，使用 [ISO 日期格式](https://cloud.tencent.com/document/product/266/11732#I)。
+     * Set <p>创建时间，使用 <a href="https://cloud.tencent.com/document/product/266/11732#I">ISO 日期格式</a>。</p>
+     * @param CreateTime <p>创建时间，使用 <a href="https://cloud.tencent.com/document/product/266/11732#I">ISO 日期格式</a>。</p>
      */
     public void setCreateTime(String CreateTime) {
         this.CreateTime = CreateTime;
     }
 
     /**
-     * Get 最后修改时间，使用 [ISO 日期格式](https://cloud.tencent.com/document/product/266/11732#I)。 
-     * @return UpdateTime 最后修改时间，使用 [ISO 日期格式](https://cloud.tencent.com/document/product/266/11732#I)。
+     * Get <p>最后修改时间，使用 <a href="https://cloud.tencent.com/document/product/266/11732#I">ISO 日期格式</a>。</p> 
+     * @return UpdateTime <p>最后修改时间，使用 <a href="https://cloud.tencent.com/document/product/266/11732#I">ISO 日期格式</a>。</p>
      */
     public String getUpdateTime() {
         return this.UpdateTime;
     }
 
     /**
-     * Set 最后修改时间，使用 [ISO 日期格式](https://cloud.tencent.com/document/product/266/11732#I)。
-     * @param UpdateTime 最后修改时间，使用 [ISO 日期格式](https://cloud.tencent.com/document/product/266/11732#I)。
+     * Set <p>最后修改时间，使用 <a href="https://cloud.tencent.com/document/product/266/11732#I">ISO 日期格式</a>。</p>
+     * @param UpdateTime <p>最后修改时间，使用 <a href="https://cloud.tencent.com/document/product/266/11732#I">ISO 日期格式</a>。</p>
      */
     public void setUpdateTime(String UpdateTime) {
         this.UpdateTime = UpdateTime;
@@ -357,6 +380,9 @@ public class InferenceService extends AbstractModel {
         if (source.ResourceConfig != null) {
             this.ResourceConfig = new InferenceResourceConfig(source.ResourceConfig);
         }
+        if (source.AffinityConfig != null) {
+            this.AffinityConfig = new InferenceAffinityConfig(source.AffinityConfig);
+        }
         if (source.Status != null) {
             this.Status = new String(source.Status);
         }
@@ -389,6 +415,7 @@ public class InferenceService extends AbstractModel {
         this.setParamArraySimple(map, prefix + "RequestPaths.", this.RequestPaths);
         this.setParamArrayObj(map, prefix + "Containers.", this.Containers);
         this.setParamObj(map, prefix + "ResourceConfig.", this.ResourceConfig);
+        this.setParamObj(map, prefix + "AffinityConfig.", this.AffinityConfig);
         this.setParamSimple(map, prefix + "Status", this.Status);
         this.setParamSimple(map, prefix + "ScalingStatus", this.ScalingStatus);
         this.setParamSimple(map, prefix + "CurrentInstanceCount", this.CurrentInstanceCount);

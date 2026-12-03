@@ -248,6 +248,17 @@ public class DbbrainClient extends AbstractClient{
     }
 
     /**
+     *创建一个表空间数据刷新任务（扫描实例所有表空间信息，支持 MySQL 系列/MongoDB 等）。
+     * @param req CreateTableSpaceDataRefreshTaskV2Request
+     * @return CreateTableSpaceDataRefreshTaskV2Response
+     * @throws TencentCloudSDKException
+     */
+    public CreateTableSpaceDataRefreshTaskV2Response CreateTableSpaceDataRefreshTaskV2(CreateTableSpaceDataRefreshTaskV2Request req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "CreateTableSpaceDataRefreshTaskV2", CreateTableSpaceDataRefreshTaskV2Response.class);
+    }
+
+    /**
      *自治中心-终止自治任务（单次）；注意：接口需要加白名单。
      * @param req CreateUserAutonomyProfileRequest
      * @return CreateUserAutonomyProfileResponse
@@ -949,6 +960,17 @@ public class DbbrainClient extends AbstractClient{
     public DescribeSqlTemplateResponse DescribeSqlTemplate(DescribeSqlTemplateRequest req) throws TencentCloudSDKException{
         req.setSkipSign(false);
         return this.internalRequest(req, "DescribeSqlTemplate", DescribeSqlTemplateResponse.class);
+    }
+
+    /**
+     *查询表空间数据刷新任务列表及状态。
+     * @param req DescribeTableSpaceDataRefreshTasksV2Request
+     * @return DescribeTableSpaceDataRefreshTasksV2Response
+     * @throws TencentCloudSDKException
+     */
+    public DescribeTableSpaceDataRefreshTasksV2Response DescribeTableSpaceDataRefreshTasksV2(DescribeTableSpaceDataRefreshTasksV2Request req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DescribeTableSpaceDataRefreshTasksV2", DescribeTableSpaceDataRefreshTasksV2Response.class);
     }
 
     /**

@@ -56,9 +56,7 @@ public class CreatePersonSampleRequest extends AbstractModel {
     private String [] FaceContents;
 
     /**
-    * 素材标签
-<li>数组长度限制：20 个标签；</li>
-<li>单个标签长度限制：128 个字符。</li>
+    * 素材标签<li>数组长度限制：20 个标签；</li><li>单个标签长度限制：128 个字符。</li>
     */
     @SerializedName("Tags")
     @Expose
@@ -145,24 +143,16 @@ public class CreatePersonSampleRequest extends AbstractModel {
     }
 
     /**
-     * Get 素材标签
-<li>数组长度限制：20 个标签；</li>
-<li>单个标签长度限制：128 个字符。</li> 
-     * @return Tags 素材标签
-<li>数组长度限制：20 个标签；</li>
-<li>单个标签长度限制：128 个字符。</li>
+     * Get 素材标签<li>数组长度限制：20 个标签；</li><li>单个标签长度限制：128 个字符。</li> 
+     * @return Tags 素材标签<li>数组长度限制：20 个标签；</li><li>单个标签长度限制：128 个字符。</li>
      */
     public String [] getTags() {
         return this.Tags;
     }
 
     /**
-     * Set 素材标签
-<li>数组长度限制：20 个标签；</li>
-<li>单个标签长度限制：128 个字符。</li>
-     * @param Tags 素材标签
-<li>数组长度限制：20 个标签；</li>
-<li>单个标签长度限制：128 个字符。</li>
+     * Set 素材标签<li>数组长度限制：20 个标签；</li><li>单个标签长度限制：128 个字符。</li>
+     * @param Tags 素材标签<li>数组长度限制：20 个标签；</li><li>单个标签长度限制：128 个字符。</li>
      */
     public void setTags(String [] Tags) {
         this.Tags = Tags;

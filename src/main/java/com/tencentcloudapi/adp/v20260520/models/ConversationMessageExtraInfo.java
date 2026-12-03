@@ -101,6 +101,13 @@ public class ConversationMessageExtraInfo extends AbstractModel {
     private Boolean CanRate;
 
     /**
+    * <p>命令执行信息</p>
+    */
+    @SerializedName("CommandExecutionInfo")
+    @Expose
+    private CommandExecutionInfo [] CommandExecutionInfo;
+
+    /**
     * <p>消息处理开始时间戳（毫秒）</p>
     */
     @SerializedName("EndTime")
@@ -120,6 +127,20 @@ public class ConversationMessageExtraInfo extends AbstractModel {
     @SerializedName("IsModelGenerated")
     @Expose
     private Boolean IsModelGenerated;
+
+    /**
+    * <p>是否是子 Agent 的消息</p>
+    */
+    @SerializedName("IsSubAgent")
+    @Expose
+    private Boolean IsSubAgent;
+
+    /**
+    * <p>是否是 Agent Team 模式下的 teammate 成员</p>
+    */
+    @SerializedName("IsTeammate")
+    @Expose
+    private Boolean IsTeammate;
 
     /**
     * <p>用户反馈标签列表</p>
@@ -150,25 +171,11 @@ public class ConversationMessageExtraInfo extends AbstractModel {
     private String SubAgentRunId;
 
     /**
-    * <p>是否是子 Agent 的消息</p>
-    */
-    @SerializedName("IsSubAgent")
-    @Expose
-    private Boolean IsSubAgent;
-
-    /**
     * <p>子 Agent 线程 ID</p>
     */
     @SerializedName("SubAgentThreadId")
     @Expose
     private String SubAgentThreadId;
-
-    /**
-    * <p>是否是 Agent Team 模式下的 teammate 成员</p>
-    */
-    @SerializedName("IsTeammate")
-    @Expose
-    private Boolean IsTeammate;
 
     /**
     * <p>Agent Team 模式下的 teammate 名称</p>
@@ -183,6 +190,13 @@ public class ConversationMessageExtraInfo extends AbstractModel {
     @SerializedName("WorkflowNodeName")
     @Expose
     private String WorkflowNodeName;
+
+    /**
+    * <p>工具描述</p>
+    */
+    @SerializedName("ToolDescription")
+    @Expose
+    private String ToolDescription;
 
     /**
      * Get <p>智能体图标</p> 
@@ -361,6 +375,22 @@ public class ConversationMessageExtraInfo extends AbstractModel {
     }
 
     /**
+     * Get <p>命令执行信息</p> 
+     * @return CommandExecutionInfo <p>命令执行信息</p>
+     */
+    public CommandExecutionInfo [] getCommandExecutionInfo() {
+        return this.CommandExecutionInfo;
+    }
+
+    /**
+     * Set <p>命令执行信息</p>
+     * @param CommandExecutionInfo <p>命令执行信息</p>
+     */
+    public void setCommandExecutionInfo(CommandExecutionInfo [] CommandExecutionInfo) {
+        this.CommandExecutionInfo = CommandExecutionInfo;
+    }
+
+    /**
      * Get <p>消息处理开始时间戳（毫秒）</p> 
      * @return EndTime <p>消息处理开始时间戳（毫秒）</p>
      */
@@ -406,6 +436,38 @@ public class ConversationMessageExtraInfo extends AbstractModel {
      */
     public void setIsModelGenerated(Boolean IsModelGenerated) {
         this.IsModelGenerated = IsModelGenerated;
+    }
+
+    /**
+     * Get <p>是否是子 Agent 的消息</p> 
+     * @return IsSubAgent <p>是否是子 Agent 的消息</p>
+     */
+    public Boolean getIsSubAgent() {
+        return this.IsSubAgent;
+    }
+
+    /**
+     * Set <p>是否是子 Agent 的消息</p>
+     * @param IsSubAgent <p>是否是子 Agent 的消息</p>
+     */
+    public void setIsSubAgent(Boolean IsSubAgent) {
+        this.IsSubAgent = IsSubAgent;
+    }
+
+    /**
+     * Get <p>是否是 Agent Team 模式下的 teammate 成员</p> 
+     * @return IsTeammate <p>是否是 Agent Team 模式下的 teammate 成员</p>
+     */
+    public Boolean getIsTeammate() {
+        return this.IsTeammate;
+    }
+
+    /**
+     * Set <p>是否是 Agent Team 模式下的 teammate 成员</p>
+     * @param IsTeammate <p>是否是 Agent Team 模式下的 teammate 成员</p>
+     */
+    public void setIsTeammate(Boolean IsTeammate) {
+        this.IsTeammate = IsTeammate;
     }
 
     /**
@@ -473,22 +535,6 @@ public class ConversationMessageExtraInfo extends AbstractModel {
     }
 
     /**
-     * Get <p>是否是子 Agent 的消息</p> 
-     * @return IsSubAgent <p>是否是子 Agent 的消息</p>
-     */
-    public Boolean getIsSubAgent() {
-        return this.IsSubAgent;
-    }
-
-    /**
-     * Set <p>是否是子 Agent 的消息</p>
-     * @param IsSubAgent <p>是否是子 Agent 的消息</p>
-     */
-    public void setIsSubAgent(Boolean IsSubAgent) {
-        this.IsSubAgent = IsSubAgent;
-    }
-
-    /**
      * Get <p>子 Agent 线程 ID</p> 
      * @return SubAgentThreadId <p>子 Agent 线程 ID</p>
      */
@@ -502,22 +548,6 @@ public class ConversationMessageExtraInfo extends AbstractModel {
      */
     public void setSubAgentThreadId(String SubAgentThreadId) {
         this.SubAgentThreadId = SubAgentThreadId;
-    }
-
-    /**
-     * Get <p>是否是 Agent Team 模式下的 teammate 成员</p> 
-     * @return IsTeammate <p>是否是 Agent Team 模式下的 teammate 成员</p>
-     */
-    public Boolean getIsTeammate() {
-        return this.IsTeammate;
-    }
-
-    /**
-     * Set <p>是否是 Agent Team 模式下的 teammate 成员</p>
-     * @param IsTeammate <p>是否是 Agent Team 模式下的 teammate 成员</p>
-     */
-    public void setIsTeammate(Boolean IsTeammate) {
-        this.IsTeammate = IsTeammate;
     }
 
     /**
@@ -550,6 +580,22 @@ public class ConversationMessageExtraInfo extends AbstractModel {
      */
     public void setWorkflowNodeName(String WorkflowNodeName) {
         this.WorkflowNodeName = WorkflowNodeName;
+    }
+
+    /**
+     * Get <p>工具描述</p> 
+     * @return ToolDescription <p>工具描述</p>
+     */
+    public String getToolDescription() {
+        return this.ToolDescription;
+    }
+
+    /**
+     * Set <p>工具描述</p>
+     * @param ToolDescription <p>工具描述</p>
+     */
+    public void setToolDescription(String ToolDescription) {
+        this.ToolDescription = ToolDescription;
     }
 
     public ConversationMessageExtraInfo() {
@@ -593,6 +639,12 @@ public class ConversationMessageExtraInfo extends AbstractModel {
         if (source.CanRate != null) {
             this.CanRate = new Boolean(source.CanRate);
         }
+        if (source.CommandExecutionInfo != null) {
+            this.CommandExecutionInfo = new CommandExecutionInfo[source.CommandExecutionInfo.length];
+            for (int i = 0; i < source.CommandExecutionInfo.length; i++) {
+                this.CommandExecutionInfo[i] = new CommandExecutionInfo(source.CommandExecutionInfo[i]);
+            }
+        }
         if (source.EndTime != null) {
             this.EndTime = new String(source.EndTime);
         }
@@ -601,6 +653,12 @@ public class ConversationMessageExtraInfo extends AbstractModel {
         }
         if (source.IsModelGenerated != null) {
             this.IsModelGenerated = new Boolean(source.IsModelGenerated);
+        }
+        if (source.IsSubAgent != null) {
+            this.IsSubAgent = new Boolean(source.IsSubAgent);
+        }
+        if (source.IsTeammate != null) {
+            this.IsTeammate = new Boolean(source.IsTeammate);
         }
         if (source.ReasonList != null) {
             this.ReasonList = new String[source.ReasonList.length];
@@ -617,20 +675,17 @@ public class ConversationMessageExtraInfo extends AbstractModel {
         if (source.SubAgentRunId != null) {
             this.SubAgentRunId = new String(source.SubAgentRunId);
         }
-        if (source.IsSubAgent != null) {
-            this.IsSubAgent = new Boolean(source.IsSubAgent);
-        }
         if (source.SubAgentThreadId != null) {
             this.SubAgentThreadId = new String(source.SubAgentThreadId);
-        }
-        if (source.IsTeammate != null) {
-            this.IsTeammate = new Boolean(source.IsTeammate);
         }
         if (source.TeammateName != null) {
             this.TeammateName = new String(source.TeammateName);
         }
         if (source.WorkflowNodeName != null) {
             this.WorkflowNodeName = new String(source.WorkflowNodeName);
+        }
+        if (source.ToolDescription != null) {
+            this.ToolDescription = new String(source.ToolDescription);
         }
     }
 
@@ -650,18 +705,20 @@ public class ConversationMessageExtraInfo extends AbstractModel {
         this.setParamSimple(map, prefix + "TraceId", this.TraceId);
         this.setParamSimple(map, prefix + "CanFeedback", this.CanFeedback);
         this.setParamSimple(map, prefix + "CanRate", this.CanRate);
+        this.setParamArrayObj(map, prefix + "CommandExecutionInfo.", this.CommandExecutionInfo);
         this.setParamSimple(map, prefix + "EndTime", this.EndTime);
         this.setParamSimple(map, prefix + "HasRead", this.HasRead);
         this.setParamSimple(map, prefix + "IsModelGenerated", this.IsModelGenerated);
+        this.setParamSimple(map, prefix + "IsSubAgent", this.IsSubAgent);
+        this.setParamSimple(map, prefix + "IsTeammate", this.IsTeammate);
         this.setParamArraySimple(map, prefix + "ReasonList.", this.ReasonList);
         this.setParamSimple(map, prefix + "ReplyMethod", this.ReplyMethod);
         this.setParamSimple(map, prefix + "Score", this.Score);
         this.setParamSimple(map, prefix + "SubAgentRunId", this.SubAgentRunId);
-        this.setParamSimple(map, prefix + "IsSubAgent", this.IsSubAgent);
         this.setParamSimple(map, prefix + "SubAgentThreadId", this.SubAgentThreadId);
-        this.setParamSimple(map, prefix + "IsTeammate", this.IsTeammate);
         this.setParamSimple(map, prefix + "TeammateName", this.TeammateName);
         this.setParamSimple(map, prefix + "WorkflowNodeName", this.WorkflowNodeName);
+        this.setParamSimple(map, prefix + "ToolDescription", this.ToolDescription);
 
     }
 }

@@ -178,6 +178,13 @@ public class CreateAutoCalloutTaskRequest extends AbstractModel {
     private Long ConcurrencyLimit;
 
     /**
+    * <p>国际节假日设置，暂支持以下18个国家和地区：巴西、美国、日本、埃及、菲律宾、马来西亚、西班牙、墨西哥、中国澳门、沙特阿拉伯、印尼、泰国、越南、新加坡、尼日利亚、中国香港、韩国、葡萄牙，使用此字段时AvailableWorkTimeConfig字段中DayType只能设置为EveryDay或Custom。</p>
+    */
+    @SerializedName("HolidaySetting")
+    @Expose
+    private HolidaySetting HolidaySetting;
+
+    /**
      * Get <p>应用 ID（必填），可以查看 https://console.cloud.tencent.com/ccc</p> 
      * @return SdkAppId <p>应用 ID（必填），可以查看 https://console.cloud.tencent.com/ccc</p>
      */
@@ -529,6 +536,22 @@ public class CreateAutoCalloutTaskRequest extends AbstractModel {
         this.ConcurrencyLimit = ConcurrencyLimit;
     }
 
+    /**
+     * Get <p>国际节假日设置，暂支持以下18个国家和地区：巴西、美国、日本、埃及、菲律宾、马来西亚、西班牙、墨西哥、中国澳门、沙特阿拉伯、印尼、泰国、越南、新加坡、尼日利亚、中国香港、韩国、葡萄牙，使用此字段时AvailableWorkTimeConfig字段中DayType只能设置为EveryDay或Custom。</p> 
+     * @return HolidaySetting <p>国际节假日设置，暂支持以下18个国家和地区：巴西、美国、日本、埃及、菲律宾、马来西亚、西班牙、墨西哥、中国澳门、沙特阿拉伯、印尼、泰国、越南、新加坡、尼日利亚、中国香港、韩国、葡萄牙，使用此字段时AvailableWorkTimeConfig字段中DayType只能设置为EveryDay或Custom。</p>
+     */
+    public HolidaySetting getHolidaySetting() {
+        return this.HolidaySetting;
+    }
+
+    /**
+     * Set <p>国际节假日设置，暂支持以下18个国家和地区：巴西、美国、日本、埃及、菲律宾、马来西亚、西班牙、墨西哥、中国澳门、沙特阿拉伯、印尼、泰国、越南、新加坡、尼日利亚、中国香港、韩国、葡萄牙，使用此字段时AvailableWorkTimeConfig字段中DayType只能设置为EveryDay或Custom。</p>
+     * @param HolidaySetting <p>国际节假日设置，暂支持以下18个国家和地区：巴西、美国、日本、埃及、菲律宾、马来西亚、西班牙、墨西哥、中国澳门、沙特阿拉伯、印尼、泰国、越南、新加坡、尼日利亚、中国香港、韩国、葡萄牙，使用此字段时AvailableWorkTimeConfig字段中DayType只能设置为EveryDay或Custom。</p>
+     */
+    public void setHolidaySetting(HolidaySetting HolidaySetting) {
+        this.HolidaySetting = HolidaySetting;
+    }
+
     public CreateAutoCalloutTaskRequest() {
     }
 
@@ -630,6 +653,9 @@ public class CreateAutoCalloutTaskRequest extends AbstractModel {
         if (source.ConcurrencyLimit != null) {
             this.ConcurrencyLimit = new Long(source.ConcurrencyLimit);
         }
+        if (source.HolidaySetting != null) {
+            this.HolidaySetting = new HolidaySetting(source.HolidaySetting);
+        }
     }
 
 
@@ -659,6 +685,7 @@ public class CreateAutoCalloutTaskRequest extends AbstractModel {
         this.setParamArrayObj(map, prefix + "AvailableWorkTimeConfig.", this.AvailableWorkTimeConfig);
         this.setParamArrayObj(map, prefix + "TriggerStrategy.", this.TriggerStrategy);
         this.setParamSimple(map, prefix + "ConcurrencyLimit", this.ConcurrencyLimit);
+        this.setParamObj(map, prefix + "HolidaySetting.", this.HolidaySetting);
 
     }
 }

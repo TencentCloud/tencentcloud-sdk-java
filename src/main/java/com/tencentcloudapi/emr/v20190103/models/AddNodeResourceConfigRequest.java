@@ -24,233 +24,256 @@ import java.util.HashMap;
 public class AddNodeResourceConfigRequest extends AbstractModel {
 
     /**
-    * 集群实例Id
+    * <p>集群实例Id</p>
     */
     @SerializedName("InstanceId")
     @Expose
     private String InstanceId;
 
     /**
-    * 节点类型 CORE TASK ROUTER
+    * <p>节点类型 CORE TASK ROUTER</p>
     */
     @SerializedName("ResourceType")
     @Expose
     private String ResourceType;
 
     /**
-    * 资源详情
+    * <p>资源详情</p>
     */
     @SerializedName("ResourceConfig")
     @Expose
     private Resource ResourceConfig;
 
     /**
-    * 付费模式
+    * <p>付费模式</p>
     */
     @SerializedName("PayMode")
     @Expose
     private Long PayMode;
 
     /**
-    * 是否默认配置,DEFAULT,BACKUP,不填默认不是默认配置
+    * <p>是否默认配置,DEFAULT,BACKUP,不填默认不是默认配置</p>
     */
     @SerializedName("IsDefault")
     @Expose
     private String IsDefault;
 
     /**
-    * 地域ID
+    * <p>地域ID</p>
     */
     @SerializedName("ZoneId")
     @Expose
     private Long ZoneId;
 
     /**
-    * 添加多个规格时，第1个规格详情在ResourceConfig参数，第2-n个在MultipleResourceConfig参数
+    * <p>添加多个规格时，第1个规格详情在ResourceConfig参数，第2-n个在MultipleResourceConfig参数</p>
     */
     @SerializedName("MultipleResourceConfig")
     @Expose
     private Resource [] MultipleResourceConfig;
 
     /**
-    * 类型为ComputeResource和EMR以及默认，默认为EMR
+    * <p>类型为ComputeResource和EMR以及默认，默认为EMR</p>
     */
     @SerializedName("ResourceBaseType")
     @Expose
     private String ResourceBaseType;
 
     /**
-    * 计算资源id
+    * <p>计算资源id</p>
     */
     @SerializedName("ComputeResourceId")
     @Expose
     private String ComputeResourceId;
 
     /**
-    * 硬件类型
+    * <p>硬件类型</p>
     */
     @SerializedName("HardwareResourceType")
     @Expose
     private String HardwareResourceType;
 
     /**
-     * Get 集群实例Id 
-     * @return InstanceId 集群实例Id
+    * <p>EMR资源节点类型</p><p>枚举值：</p><ul><li>common： 普通节点</li><li>native： 原生节点</li></ul>
+    */
+    @SerializedName("NodeType")
+    @Expose
+    private String NodeType;
+
+    /**
+     * Get <p>集群实例Id</p> 
+     * @return InstanceId <p>集群实例Id</p>
      */
     public String getInstanceId() {
         return this.InstanceId;
     }
 
     /**
-     * Set 集群实例Id
-     * @param InstanceId 集群实例Id
+     * Set <p>集群实例Id</p>
+     * @param InstanceId <p>集群实例Id</p>
      */
     public void setInstanceId(String InstanceId) {
         this.InstanceId = InstanceId;
     }
 
     /**
-     * Get 节点类型 CORE TASK ROUTER 
-     * @return ResourceType 节点类型 CORE TASK ROUTER
+     * Get <p>节点类型 CORE TASK ROUTER</p> 
+     * @return ResourceType <p>节点类型 CORE TASK ROUTER</p>
      */
     public String getResourceType() {
         return this.ResourceType;
     }
 
     /**
-     * Set 节点类型 CORE TASK ROUTER
-     * @param ResourceType 节点类型 CORE TASK ROUTER
+     * Set <p>节点类型 CORE TASK ROUTER</p>
+     * @param ResourceType <p>节点类型 CORE TASK ROUTER</p>
      */
     public void setResourceType(String ResourceType) {
         this.ResourceType = ResourceType;
     }
 
     /**
-     * Get 资源详情 
-     * @return ResourceConfig 资源详情
+     * Get <p>资源详情</p> 
+     * @return ResourceConfig <p>资源详情</p>
      */
     public Resource getResourceConfig() {
         return this.ResourceConfig;
     }
 
     /**
-     * Set 资源详情
-     * @param ResourceConfig 资源详情
+     * Set <p>资源详情</p>
+     * @param ResourceConfig <p>资源详情</p>
      */
     public void setResourceConfig(Resource ResourceConfig) {
         this.ResourceConfig = ResourceConfig;
     }
 
     /**
-     * Get 付费模式 
-     * @return PayMode 付费模式
+     * Get <p>付费模式</p> 
+     * @return PayMode <p>付费模式</p>
      */
     public Long getPayMode() {
         return this.PayMode;
     }
 
     /**
-     * Set 付费模式
-     * @param PayMode 付费模式
+     * Set <p>付费模式</p>
+     * @param PayMode <p>付费模式</p>
      */
     public void setPayMode(Long PayMode) {
         this.PayMode = PayMode;
     }
 
     /**
-     * Get 是否默认配置,DEFAULT,BACKUP,不填默认不是默认配置 
-     * @return IsDefault 是否默认配置,DEFAULT,BACKUP,不填默认不是默认配置
+     * Get <p>是否默认配置,DEFAULT,BACKUP,不填默认不是默认配置</p> 
+     * @return IsDefault <p>是否默认配置,DEFAULT,BACKUP,不填默认不是默认配置</p>
      */
     public String getIsDefault() {
         return this.IsDefault;
     }
 
     /**
-     * Set 是否默认配置,DEFAULT,BACKUP,不填默认不是默认配置
-     * @param IsDefault 是否默认配置,DEFAULT,BACKUP,不填默认不是默认配置
+     * Set <p>是否默认配置,DEFAULT,BACKUP,不填默认不是默认配置</p>
+     * @param IsDefault <p>是否默认配置,DEFAULT,BACKUP,不填默认不是默认配置</p>
      */
     public void setIsDefault(String IsDefault) {
         this.IsDefault = IsDefault;
     }
 
     /**
-     * Get 地域ID 
-     * @return ZoneId 地域ID
+     * Get <p>地域ID</p> 
+     * @return ZoneId <p>地域ID</p>
      */
     public Long getZoneId() {
         return this.ZoneId;
     }
 
     /**
-     * Set 地域ID
-     * @param ZoneId 地域ID
+     * Set <p>地域ID</p>
+     * @param ZoneId <p>地域ID</p>
      */
     public void setZoneId(Long ZoneId) {
         this.ZoneId = ZoneId;
     }
 
     /**
-     * Get 添加多个规格时，第1个规格详情在ResourceConfig参数，第2-n个在MultipleResourceConfig参数 
-     * @return MultipleResourceConfig 添加多个规格时，第1个规格详情在ResourceConfig参数，第2-n个在MultipleResourceConfig参数
+     * Get <p>添加多个规格时，第1个规格详情在ResourceConfig参数，第2-n个在MultipleResourceConfig参数</p> 
+     * @return MultipleResourceConfig <p>添加多个规格时，第1个规格详情在ResourceConfig参数，第2-n个在MultipleResourceConfig参数</p>
      */
     public Resource [] getMultipleResourceConfig() {
         return this.MultipleResourceConfig;
     }
 
     /**
-     * Set 添加多个规格时，第1个规格详情在ResourceConfig参数，第2-n个在MultipleResourceConfig参数
-     * @param MultipleResourceConfig 添加多个规格时，第1个规格详情在ResourceConfig参数，第2-n个在MultipleResourceConfig参数
+     * Set <p>添加多个规格时，第1个规格详情在ResourceConfig参数，第2-n个在MultipleResourceConfig参数</p>
+     * @param MultipleResourceConfig <p>添加多个规格时，第1个规格详情在ResourceConfig参数，第2-n个在MultipleResourceConfig参数</p>
      */
     public void setMultipleResourceConfig(Resource [] MultipleResourceConfig) {
         this.MultipleResourceConfig = MultipleResourceConfig;
     }
 
     /**
-     * Get 类型为ComputeResource和EMR以及默认，默认为EMR 
-     * @return ResourceBaseType 类型为ComputeResource和EMR以及默认，默认为EMR
+     * Get <p>类型为ComputeResource和EMR以及默认，默认为EMR</p> 
+     * @return ResourceBaseType <p>类型为ComputeResource和EMR以及默认，默认为EMR</p>
      */
     public String getResourceBaseType() {
         return this.ResourceBaseType;
     }
 
     /**
-     * Set 类型为ComputeResource和EMR以及默认，默认为EMR
-     * @param ResourceBaseType 类型为ComputeResource和EMR以及默认，默认为EMR
+     * Set <p>类型为ComputeResource和EMR以及默认，默认为EMR</p>
+     * @param ResourceBaseType <p>类型为ComputeResource和EMR以及默认，默认为EMR</p>
      */
     public void setResourceBaseType(String ResourceBaseType) {
         this.ResourceBaseType = ResourceBaseType;
     }
 
     /**
-     * Get 计算资源id 
-     * @return ComputeResourceId 计算资源id
+     * Get <p>计算资源id</p> 
+     * @return ComputeResourceId <p>计算资源id</p>
      */
     public String getComputeResourceId() {
         return this.ComputeResourceId;
     }
 
     /**
-     * Set 计算资源id
-     * @param ComputeResourceId 计算资源id
+     * Set <p>计算资源id</p>
+     * @param ComputeResourceId <p>计算资源id</p>
      */
     public void setComputeResourceId(String ComputeResourceId) {
         this.ComputeResourceId = ComputeResourceId;
     }
 
     /**
-     * Get 硬件类型 
-     * @return HardwareResourceType 硬件类型
+     * Get <p>硬件类型</p> 
+     * @return HardwareResourceType <p>硬件类型</p>
      */
     public String getHardwareResourceType() {
         return this.HardwareResourceType;
     }
 
     /**
-     * Set 硬件类型
-     * @param HardwareResourceType 硬件类型
+     * Set <p>硬件类型</p>
+     * @param HardwareResourceType <p>硬件类型</p>
      */
     public void setHardwareResourceType(String HardwareResourceType) {
         this.HardwareResourceType = HardwareResourceType;
+    }
+
+    /**
+     * Get <p>EMR资源节点类型</p><p>枚举值：</p><ul><li>common： 普通节点</li><li>native： 原生节点</li></ul> 
+     * @return NodeType <p>EMR资源节点类型</p><p>枚举值：</p><ul><li>common： 普通节点</li><li>native： 原生节点</li></ul>
+     */
+    public String getNodeType() {
+        return this.NodeType;
+    }
+
+    /**
+     * Set <p>EMR资源节点类型</p><p>枚举值：</p><ul><li>common： 普通节点</li><li>native： 原生节点</li></ul>
+     * @param NodeType <p>EMR资源节点类型</p><p>枚举值：</p><ul><li>common： 普通节点</li><li>native： 原生节点</li></ul>
+     */
+    public void setNodeType(String NodeType) {
+        this.NodeType = NodeType;
     }
 
     public AddNodeResourceConfigRequest() {
@@ -294,6 +317,9 @@ public class AddNodeResourceConfigRequest extends AbstractModel {
         if (source.HardwareResourceType != null) {
             this.HardwareResourceType = new String(source.HardwareResourceType);
         }
+        if (source.NodeType != null) {
+            this.NodeType = new String(source.NodeType);
+        }
     }
 
 
@@ -311,6 +337,7 @@ public class AddNodeResourceConfigRequest extends AbstractModel {
         this.setParamSimple(map, prefix + "ResourceBaseType", this.ResourceBaseType);
         this.setParamSimple(map, prefix + "ComputeResourceId", this.ComputeResourceId);
         this.setParamSimple(map, prefix + "HardwareResourceType", this.HardwareResourceType);
+        this.setParamSimple(map, prefix + "NodeType", this.NodeType);
 
     }
 }

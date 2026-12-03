@@ -24,161 +24,161 @@ import java.util.HashMap;
 public class ModifyCcnAttributeRequest extends AbstractModel {
 
     /**
-    * CCN实例ID。形如：ccn-f49l6u0z。
+    * <p>CCN实例ID。形如：ccn-f49l6u0z。</p>
     */
     @SerializedName("CcnId")
     @Expose
     private String CcnId;
 
     /**
-    * CCN名称，最大长度不能超过60个字节，限制：CcnName和CcnDescription必须至少选择一个参数输入，否则报错。
+    * <p>CCN名称，最大长度不能超过60个字节，限制：CcnName和CcnDescription必须至少选择一个参数输入，否则报错。</p>
     */
     @SerializedName("CcnName")
     @Expose
     private String CcnName;
 
     /**
-    * CCN描述信息，最大长度不能超过100个字节，限制：CcnName和CcnDescription必须至少选择一个参数输入，否则报错。
+    * <p>CCN描述信息，最大长度不能超过100个字节，限制：CcnName和CcnDescription必须至少选择一个参数输入，否则报错。</p>
     */
     @SerializedName("CcnDescription")
     @Expose
     private String CcnDescription;
 
     /**
-    * 是否开启等价路由功能。`False` 不开启，`True` 开启。
+    * <p>是否开启等价路由功能。<code>False</code> 不开启，<code>True</code> 开启。</p>
     */
     @SerializedName("RouteECMPFlag")
     @Expose
     private Boolean RouteECMPFlag;
 
     /**
-    * 是否开启路由重叠功能。`False` 不开启，`True` 开启。
+    * <p>是否开启路由重叠功能。<code>False</code> 不开启，<code>True</code> 开启。</p>
     */
     @SerializedName("RouteOverlapFlag")
     @Expose
     private Boolean RouteOverlapFlag;
 
     /**
-    * 是否开启qos功能。`False` 不开启，`True` 开启。
+    * <p>是否开启qos功能。<code>False</code> 不开启，<code>True</code> 开启。</p>
     */
     @SerializedName("TrafficMarkingPolicyFlag")
     @Expose
     private Boolean TrafficMarkingPolicyFlag;
 
     /**
-    * 是否切换为混合计费
+    * <p>是否切换为混合计费</p>
     */
     @SerializedName("MixedBillingFlag")
     @Expose
     private Boolean MixedBillingFlag;
 
     /**
-     * Get CCN实例ID。形如：ccn-f49l6u0z。 
-     * @return CcnId CCN实例ID。形如：ccn-f49l6u0z。
+     * Get <p>CCN实例ID。形如：ccn-f49l6u0z。</p> 
+     * @return CcnId <p>CCN实例ID。形如：ccn-f49l6u0z。</p>
      */
     public String getCcnId() {
         return this.CcnId;
     }
 
     /**
-     * Set CCN实例ID。形如：ccn-f49l6u0z。
-     * @param CcnId CCN实例ID。形如：ccn-f49l6u0z。
+     * Set <p>CCN实例ID。形如：ccn-f49l6u0z。</p>
+     * @param CcnId <p>CCN实例ID。形如：ccn-f49l6u0z。</p>
      */
     public void setCcnId(String CcnId) {
         this.CcnId = CcnId;
     }
 
     /**
-     * Get CCN名称，最大长度不能超过60个字节，限制：CcnName和CcnDescription必须至少选择一个参数输入，否则报错。 
-     * @return CcnName CCN名称，最大长度不能超过60个字节，限制：CcnName和CcnDescription必须至少选择一个参数输入，否则报错。
+     * Get <p>CCN名称，最大长度不能超过60个字节，限制：CcnName和CcnDescription必须至少选择一个参数输入，否则报错。</p> 
+     * @return CcnName <p>CCN名称，最大长度不能超过60个字节，限制：CcnName和CcnDescription必须至少选择一个参数输入，否则报错。</p>
      */
     public String getCcnName() {
         return this.CcnName;
     }
 
     /**
-     * Set CCN名称，最大长度不能超过60个字节，限制：CcnName和CcnDescription必须至少选择一个参数输入，否则报错。
-     * @param CcnName CCN名称，最大长度不能超过60个字节，限制：CcnName和CcnDescription必须至少选择一个参数输入，否则报错。
+     * Set <p>CCN名称，最大长度不能超过60个字节，限制：CcnName和CcnDescription必须至少选择一个参数输入，否则报错。</p>
+     * @param CcnName <p>CCN名称，最大长度不能超过60个字节，限制：CcnName和CcnDescription必须至少选择一个参数输入，否则报错。</p>
      */
     public void setCcnName(String CcnName) {
         this.CcnName = CcnName;
     }
 
     /**
-     * Get CCN描述信息，最大长度不能超过100个字节，限制：CcnName和CcnDescription必须至少选择一个参数输入，否则报错。 
-     * @return CcnDescription CCN描述信息，最大长度不能超过100个字节，限制：CcnName和CcnDescription必须至少选择一个参数输入，否则报错。
+     * Get <p>CCN描述信息，最大长度不能超过100个字节，限制：CcnName和CcnDescription必须至少选择一个参数输入，否则报错。</p> 
+     * @return CcnDescription <p>CCN描述信息，最大长度不能超过100个字节，限制：CcnName和CcnDescription必须至少选择一个参数输入，否则报错。</p>
      */
     public String getCcnDescription() {
         return this.CcnDescription;
     }
 
     /**
-     * Set CCN描述信息，最大长度不能超过100个字节，限制：CcnName和CcnDescription必须至少选择一个参数输入，否则报错。
-     * @param CcnDescription CCN描述信息，最大长度不能超过100个字节，限制：CcnName和CcnDescription必须至少选择一个参数输入，否则报错。
+     * Set <p>CCN描述信息，最大长度不能超过100个字节，限制：CcnName和CcnDescription必须至少选择一个参数输入，否则报错。</p>
+     * @param CcnDescription <p>CCN描述信息，最大长度不能超过100个字节，限制：CcnName和CcnDescription必须至少选择一个参数输入，否则报错。</p>
      */
     public void setCcnDescription(String CcnDescription) {
         this.CcnDescription = CcnDescription;
     }
 
     /**
-     * Get 是否开启等价路由功能。`False` 不开启，`True` 开启。 
-     * @return RouteECMPFlag 是否开启等价路由功能。`False` 不开启，`True` 开启。
+     * Get <p>是否开启等价路由功能。<code>False</code> 不开启，<code>True</code> 开启。</p> 
+     * @return RouteECMPFlag <p>是否开启等价路由功能。<code>False</code> 不开启，<code>True</code> 开启。</p>
      */
     public Boolean getRouteECMPFlag() {
         return this.RouteECMPFlag;
     }
 
     /**
-     * Set 是否开启等价路由功能。`False` 不开启，`True` 开启。
-     * @param RouteECMPFlag 是否开启等价路由功能。`False` 不开启，`True` 开启。
+     * Set <p>是否开启等价路由功能。<code>False</code> 不开启，<code>True</code> 开启。</p>
+     * @param RouteECMPFlag <p>是否开启等价路由功能。<code>False</code> 不开启，<code>True</code> 开启。</p>
      */
     public void setRouteECMPFlag(Boolean RouteECMPFlag) {
         this.RouteECMPFlag = RouteECMPFlag;
     }
 
     /**
-     * Get 是否开启路由重叠功能。`False` 不开启，`True` 开启。 
-     * @return RouteOverlapFlag 是否开启路由重叠功能。`False` 不开启，`True` 开启。
+     * Get <p>是否开启路由重叠功能。<code>False</code> 不开启，<code>True</code> 开启。</p> 
+     * @return RouteOverlapFlag <p>是否开启路由重叠功能。<code>False</code> 不开启，<code>True</code> 开启。</p>
      */
     public Boolean getRouteOverlapFlag() {
         return this.RouteOverlapFlag;
     }
 
     /**
-     * Set 是否开启路由重叠功能。`False` 不开启，`True` 开启。
-     * @param RouteOverlapFlag 是否开启路由重叠功能。`False` 不开启，`True` 开启。
+     * Set <p>是否开启路由重叠功能。<code>False</code> 不开启，<code>True</code> 开启。</p>
+     * @param RouteOverlapFlag <p>是否开启路由重叠功能。<code>False</code> 不开启，<code>True</code> 开启。</p>
      */
     public void setRouteOverlapFlag(Boolean RouteOverlapFlag) {
         this.RouteOverlapFlag = RouteOverlapFlag;
     }
 
     /**
-     * Get 是否开启qos功能。`False` 不开启，`True` 开启。 
-     * @return TrafficMarkingPolicyFlag 是否开启qos功能。`False` 不开启，`True` 开启。
+     * Get <p>是否开启qos功能。<code>False</code> 不开启，<code>True</code> 开启。</p> 
+     * @return TrafficMarkingPolicyFlag <p>是否开启qos功能。<code>False</code> 不开启，<code>True</code> 开启。</p>
      */
     public Boolean getTrafficMarkingPolicyFlag() {
         return this.TrafficMarkingPolicyFlag;
     }
 
     /**
-     * Set 是否开启qos功能。`False` 不开启，`True` 开启。
-     * @param TrafficMarkingPolicyFlag 是否开启qos功能。`False` 不开启，`True` 开启。
+     * Set <p>是否开启qos功能。<code>False</code> 不开启，<code>True</code> 开启。</p>
+     * @param TrafficMarkingPolicyFlag <p>是否开启qos功能。<code>False</code> 不开启，<code>True</code> 开启。</p>
      */
     public void setTrafficMarkingPolicyFlag(Boolean TrafficMarkingPolicyFlag) {
         this.TrafficMarkingPolicyFlag = TrafficMarkingPolicyFlag;
     }
 
     /**
-     * Get 是否切换为混合计费 
-     * @return MixedBillingFlag 是否切换为混合计费
+     * Get <p>是否切换为混合计费</p> 
+     * @return MixedBillingFlag <p>是否切换为混合计费</p>
      */
     public Boolean getMixedBillingFlag() {
         return this.MixedBillingFlag;
     }
 
     /**
-     * Set 是否切换为混合计费
-     * @param MixedBillingFlag 是否切换为混合计费
+     * Set <p>是否切换为混合计费</p>
+     * @param MixedBillingFlag <p>是否切换为混合计费</p>
      */
     public void setMixedBillingFlag(Boolean MixedBillingFlag) {
         this.MixedBillingFlag = MixedBillingFlag;

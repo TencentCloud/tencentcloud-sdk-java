@@ -24,46 +24,46 @@ import java.util.HashMap;
 public class RevokedDeviceCertificateRequest extends AbstractModel {
 
     /**
-    * 集群id
+    * <p>集群id</p>
     */
     @SerializedName("InstanceId")
     @Expose
     private String InstanceId;
 
     /**
-    * 设备证书序列号
+    * <p>设备证书ID号</p>
     */
     @SerializedName("DeviceCertificateSn")
     @Expose
     private String DeviceCertificateSn;
 
     /**
-     * Get 集群id 
-     * @return InstanceId 集群id
+     * Get <p>集群id</p> 
+     * @return InstanceId <p>集群id</p>
      */
     public String getInstanceId() {
         return this.InstanceId;
     }
 
     /**
-     * Set 集群id
-     * @param InstanceId 集群id
+     * Set <p>集群id</p>
+     * @param InstanceId <p>集群id</p>
      */
     public void setInstanceId(String InstanceId) {
         this.InstanceId = InstanceId;
     }
 
     /**
-     * Get 设备证书序列号 
-     * @return DeviceCertificateSn 设备证书序列号
+     * Get <p>设备证书ID号</p> 
+     * @return DeviceCertificateSn <p>设备证书ID号</p>
      */
     public String getDeviceCertificateSn() {
         return this.DeviceCertificateSn;
     }
 
     /**
-     * Set 设备证书序列号
-     * @param DeviceCertificateSn 设备证书序列号
+     * Set <p>设备证书ID号</p>
+     * @param DeviceCertificateSn <p>设备证书ID号</p>
      */
     public void setDeviceCertificateSn(String DeviceCertificateSn) {
         this.DeviceCertificateSn = DeviceCertificateSn;

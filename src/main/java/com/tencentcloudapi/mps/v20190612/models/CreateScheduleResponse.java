@@ -24,7 +24,7 @@ import java.util.HashMap;
 public class CreateScheduleResponse extends AbstractModel {
 
     /**
-    * 编排 ID。
+    * <p>编排 ID。</p>
     */
     @SerializedName("ScheduleId")
     @Expose
@@ -38,16 +38,16 @@ public class CreateScheduleResponse extends AbstractModel {
     private String RequestId;
 
     /**
-     * Get 编排 ID。 
-     * @return ScheduleId 编排 ID。
+     * Get <p>编排 ID。</p> 
+     * @return ScheduleId <p>编排 ID。</p>
      */
     public Long getScheduleId() {
         return this.ScheduleId;
     }
 
     /**
-     * Set 编排 ID。
-     * @param ScheduleId 编排 ID。
+     * Set <p>编排 ID。</p>
+     * @param ScheduleId <p>编排 ID。</p>
      */
     public void setScheduleId(Long ScheduleId) {
         this.ScheduleId = ScheduleId;

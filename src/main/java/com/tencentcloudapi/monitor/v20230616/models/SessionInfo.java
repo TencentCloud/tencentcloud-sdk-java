@@ -64,6 +64,13 @@ public class SessionInfo extends AbstractModel {
     private String TaskId;
 
     /**
+    * <p>会话已记录的推理等级</p>
+    */
+    @SerializedName("ThinkingLevel")
+    @Expose
+    private String ThinkingLevel;
+
+    /**
      * Get <p>会话 ID</p>
 注意：此字段可能返回 null，表示取不到有效值。 
      * @return SessionId <p>会话 ID</p>
@@ -163,6 +170,22 @@ public class SessionInfo extends AbstractModel {
         this.TaskId = TaskId;
     }
 
+    /**
+     * Get <p>会话已记录的推理等级</p> 
+     * @return ThinkingLevel <p>会话已记录的推理等级</p>
+     */
+    public String getThinkingLevel() {
+        return this.ThinkingLevel;
+    }
+
+    /**
+     * Set <p>会话已记录的推理等级</p>
+     * @param ThinkingLevel <p>会话已记录的推理等级</p>
+     */
+    public void setThinkingLevel(String ThinkingLevel) {
+        this.ThinkingLevel = ThinkingLevel;
+    }
+
     public SessionInfo() {
     }
 
@@ -186,6 +209,9 @@ public class SessionInfo extends AbstractModel {
         if (source.TaskId != null) {
             this.TaskId = new String(source.TaskId);
         }
+        if (source.ThinkingLevel != null) {
+            this.ThinkingLevel = new String(source.ThinkingLevel);
+        }
     }
 
 
@@ -198,6 +224,7 @@ public class SessionInfo extends AbstractModel {
         this.setParamSimple(map, prefix + "Title", this.Title);
         this.setParamSimple(map, prefix + "Status", this.Status);
         this.setParamSimple(map, prefix + "TaskId", this.TaskId);
+        this.setParamSimple(map, prefix + "ThinkingLevel", this.ThinkingLevel);
 
     }
 }

@@ -101,6 +101,14 @@ public class ExplorationEventItem extends AbstractModel {
     private String NormalizedPageUrl;
 
     /**
+    * <p>来源页 URL；无来源页时省略</p>
+注意：此字段可能返回 null，表示取不到有效值。
+    */
+    @SerializedName("Referrer")
+    @Expose
+    private String Referrer;
+
+    /**
     * <p>页面标题</p>
     */
     @SerializedName("PageTitle")
@@ -438,6 +446,26 @@ public class ExplorationEventItem extends AbstractModel {
      */
     public void setNormalizedPageUrl(String NormalizedPageUrl) {
         this.NormalizedPageUrl = NormalizedPageUrl;
+    }
+
+    /**
+     * Get <p>来源页 URL；无来源页时省略</p>
+注意：此字段可能返回 null，表示取不到有效值。 
+     * @return Referrer <p>来源页 URL；无来源页时省略</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public String getReferrer() {
+        return this.Referrer;
+    }
+
+    /**
+     * Set <p>来源页 URL；无来源页时省略</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     * @param Referrer <p>来源页 URL；无来源页时省略</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public void setReferrer(String Referrer) {
+        this.Referrer = Referrer;
     }
 
     /**
@@ -861,6 +889,9 @@ public class ExplorationEventItem extends AbstractModel {
         if (source.NormalizedPageUrl != null) {
             this.NormalizedPageUrl = new String(source.NormalizedPageUrl);
         }
+        if (source.Referrer != null) {
+            this.Referrer = new String(source.Referrer);
+        }
         if (source.PageTitle != null) {
             this.PageTitle = new String(source.PageTitle);
         }
@@ -960,6 +991,7 @@ public class ExplorationEventItem extends AbstractModel {
         this.setParamSimple(map, prefix + "DeviceId", this.DeviceId);
         this.setParamSimple(map, prefix + "PageUrl", this.PageUrl);
         this.setParamSimple(map, prefix + "NormalizedPageUrl", this.NormalizedPageUrl);
+        this.setParamSimple(map, prefix + "Referrer", this.Referrer);
         this.setParamSimple(map, prefix + "PageTitle", this.PageTitle);
         this.setParamSimple(map, prefix + "Platform", this.Platform);
         this.setParamSimple(map, prefix + "AppVersion", this.AppVersion);

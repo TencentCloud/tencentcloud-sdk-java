@@ -24,23 +24,23 @@ import java.util.HashMap;
 public class DisableScheduleRequest extends AbstractModel {
 
     /**
-    * 编排唯一表示。
+    * <p>编排唯一标识。</p>
     */
     @SerializedName("ScheduleId")
     @Expose
     private Long ScheduleId;
 
     /**
-     * Get 编排唯一表示。 
-     * @return ScheduleId 编排唯一表示。
+     * Get <p>编排唯一标识。</p> 
+     * @return ScheduleId <p>编排唯一标识。</p>
      */
     public Long getScheduleId() {
         return this.ScheduleId;
     }
 
     /**
-     * Set 编排唯一表示。
-     * @param ScheduleId 编排唯一表示。
+     * Set <p>编排唯一标识。</p>
+     * @param ScheduleId <p>编排唯一标识。</p>
      */
     public void setScheduleId(Long ScheduleId) {
         this.ScheduleId = ScheduleId;

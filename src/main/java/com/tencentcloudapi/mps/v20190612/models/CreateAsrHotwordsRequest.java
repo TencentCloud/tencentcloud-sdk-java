@@ -24,125 +24,115 @@ import java.util.HashMap;
 public class CreateAsrHotwordsRequest extends AbstractModel {
 
     /**
-    * 0 临时热词 1 文件热词
+    * <p>0 临时热词 1 文件热词</p>
     */
     @SerializedName("Type")
     @Expose
     private Long Type;
 
     /**
-    * 热词库名称
+    * <p>热词库名称</p>
     */
     @SerializedName("Name")
     @Expose
     private String Name;
 
     /**
-    * 热词库文本，Type为 0 必选
+    * <p>热词库文本，Type为 0 必选</p>
     */
     @SerializedName("Content")
     @Expose
     private String Content;
 
     /**
-    * 热词库文件的 base64 的内容，Type 为 1 必选
-
-
+    * <p>热词库文件的 base64 的内容（可携带 data URI），Type 为 1 必选</p>
     */
     @SerializedName("FileContent")
     @Expose
     private String FileContent;
 
     /**
-    * 上传的文件名
+    * <p>上传的文件名</p>
     */
     @SerializedName("FileName")
     @Expose
     private String FileName;
 
     /**
-     * Get 0 临时热词 1 文件热词 
-     * @return Type 0 临时热词 1 文件热词
+     * Get <p>0 临时热词 1 文件热词</p> 
+     * @return Type <p>0 临时热词 1 文件热词</p>
      */
     public Long getType() {
         return this.Type;
     }
 
     /**
-     * Set 0 临时热词 1 文件热词
-     * @param Type 0 临时热词 1 文件热词
+     * Set <p>0 临时热词 1 文件热词</p>
+     * @param Type <p>0 临时热词 1 文件热词</p>
      */
     public void setType(Long Type) {
         this.Type = Type;
     }
 
     /**
-     * Get 热词库名称 
-     * @return Name 热词库名称
+     * Get <p>热词库名称</p> 
+     * @return Name <p>热词库名称</p>
      */
     public String getName() {
         return this.Name;
     }
 
     /**
-     * Set 热词库名称
-     * @param Name 热词库名称
+     * Set <p>热词库名称</p>
+     * @param Name <p>热词库名称</p>
      */
     public void setName(String Name) {
         this.Name = Name;
     }
 
     /**
-     * Get 热词库文本，Type为 0 必选 
-     * @return Content 热词库文本，Type为 0 必选
+     * Get <p>热词库文本，Type为 0 必选</p> 
+     * @return Content <p>热词库文本，Type为 0 必选</p>
      */
     public String getContent() {
         return this.Content;
     }
 
     /**
-     * Set 热词库文本，Type为 0 必选
-     * @param Content 热词库文本，Type为 0 必选
+     * Set <p>热词库文本，Type为 0 必选</p>
+     * @param Content <p>热词库文本，Type为 0 必选</p>
      */
     public void setContent(String Content) {
         this.Content = Content;
     }
 
     /**
-     * Get 热词库文件的 base64 的内容，Type 为 1 必选
-
- 
-     * @return FileContent 热词库文件的 base64 的内容，Type 为 1 必选
-
-
+     * Get <p>热词库文件的 base64 的内容（可携带 data URI），Type 为 1 必选</p> 
+     * @return FileContent <p>热词库文件的 base64 的内容（可携带 data URI），Type 为 1 必选</p>
      */
     public String getFileContent() {
         return this.FileContent;
     }
 
     /**
-     * Set 热词库文件的 base64 的内容，Type 为 1 必选
-
-
-     * @param FileContent 热词库文件的 base64 的内容，Type 为 1 必选
-
-
+     * Set <p>热词库文件的 base64 的内容（可携带 data URI），Type 为 1 必选</p>
+     * @param FileContent <p>热词库文件的 base64 的内容（可携带 data URI），Type 为 1 必选</p>
      */
     public void setFileContent(String FileContent) {
         this.FileContent = FileContent;
     }
 
     /**
-     * Get 上传的文件名 
-     * @return FileName 上传的文件名
+     * Get <p>上传的文件名</p> 
+     * @return FileName <p>上传的文件名</p>
      */
     public String getFileName() {
         return this.FileName;
     }
 
     /**
-     * Set 上传的文件名
-     * @param FileName 上传的文件名
+     * Set <p>上传的文件名</p>
+     * @param FileName <p>上传的文件名</p>
      */
     public void setFileName(String FileName) {
         this.FileName = FileName;

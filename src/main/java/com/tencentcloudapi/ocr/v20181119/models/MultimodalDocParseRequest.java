@@ -45,7 +45,7 @@ public class MultimodalDocParseRequest extends AbstractModel {
     private Long ResultType;
 
     /**
-    * <p>是否支持子图解析。</p><p></p><p>默认值：false</p>
+    * <p>是否支持子图解析。仅输入格式为 Markdown 时生效，且子图需使用 Markdown 图片语法传入。</p><p></p><p>默认值：false</p>
     */
     @SerializedName("EnableSubImg")
     @Expose
@@ -121,16 +121,16 @@ public class MultimodalDocParseRequest extends AbstractModel {
     }
 
     /**
-     * Get <p>是否支持子图解析。</p><p></p><p>默认值：false</p> 
-     * @return EnableSubImg <p>是否支持子图解析。</p><p></p><p>默认值：false</p>
+     * Get <p>是否支持子图解析。仅输入格式为 Markdown 时生效，且子图需使用 Markdown 图片语法传入。</p><p></p><p>默认值：false</p> 
+     * @return EnableSubImg <p>是否支持子图解析。仅输入格式为 Markdown 时生效，且子图需使用 Markdown 图片语法传入。</p><p></p><p>默认值：false</p>
      */
     public Boolean getEnableSubImg() {
         return this.EnableSubImg;
     }
 
     /**
-     * Set <p>是否支持子图解析。</p><p></p><p>默认值：false</p>
-     * @param EnableSubImg <p>是否支持子图解析。</p><p></p><p>默认值：false</p>
+     * Set <p>是否支持子图解析。仅输入格式为 Markdown 时生效，且子图需使用 Markdown 图片语法传入。</p><p></p><p>默认值：false</p>
+     * @param EnableSubImg <p>是否支持子图解析。仅输入格式为 Markdown 时生效，且子图需使用 Markdown 图片语法传入。</p><p></p><p>默认值：false</p>
      */
     public void setEnableSubImg(Boolean EnableSubImg) {
         this.EnableSubImg = EnableSubImg;

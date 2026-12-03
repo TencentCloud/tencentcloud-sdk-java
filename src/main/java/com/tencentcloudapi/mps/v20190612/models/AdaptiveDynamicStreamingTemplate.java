@@ -24,85 +24,77 @@ import java.util.HashMap;
 public class AdaptiveDynamicStreamingTemplate extends AbstractModel {
 
     /**
-    * 转自适应码流模板唯一标识。
+    * <p>转自适应码流模板唯一标识。</p>
     */
     @SerializedName("Definition")
     @Expose
     private Long Definition;
 
     /**
-    * 模板类型，取值范围：
-<li>Preset：系统预置模板；</li>
-<li>Custom：用户自定义模板。</li>
+    * <p>模板类型，取值范围：</p><li>Preset：系统预置模板；</li><li>Custom：用户自定义模板。</li>
     */
     @SerializedName("Type")
     @Expose
     private String Type;
 
     /**
-    * 转自适应码流模板名称。
+    * <p>转自适应码流模板名称。</p>
     */
     @SerializedName("Name")
     @Expose
     private String Name;
 
     /**
-    * 转自适应码流模板描述信息。
+    * <p>转自适应码流模板描述信息。</p>
     */
     @SerializedName("Comment")
     @Expose
     private String Comment;
 
     /**
-    * 转自适应码流格式，取值范围：
-<li>HLS，</li>
-<li>MPEG-DASH。</li>
+    * <p>转自适应码流格式，取值范围：</p><li>HLS，</li><li>MPEG-DASH。</li>
     */
     @SerializedName("Format")
     @Expose
     private String Format;
 
     /**
-    * 转自适应码流输入流参数信息，最多输入10路流。
+    * <p>转自适应码流输入流参数信息，最多输入10路流。</p>
     */
     @SerializedName("StreamInfos")
     @Expose
     private AdaptiveStreamTemplate [] StreamInfos;
 
     /**
-    * 是否禁止视频低码率转高码率，取值范围：
-<li>0：否，</li>
-<li>1：是。</li>
+    * <p>是否禁止视频低码率转高码率，取值范围：</p><li>0：否，</li><li>1：是。</li>
     */
     @SerializedName("DisableHigherVideoBitrate")
     @Expose
     private Long DisableHigherVideoBitrate;
 
     /**
-    * 是否禁止视频分辨率转高分辨率，取值范围：
-<li>0：否，</li>
-<li>1：是。</li>
+    * <p>是否禁止视频分辨率转高分辨率，取值范围：</p><li>0：否，</li><li>1：是。</li>
     */
     @SerializedName("DisableHigherVideoResolution")
     @Expose
     private Long DisableHigherVideoResolution;
 
     /**
-    * 模板创建时间，使用 [ISO 日期格式](https://cloud.tencent.com/document/product/266/11732#I)。
+    * <p>模板创建时间，使用 <a href="https://cloud.tencent.com/document/product/266/11732#I">ISO 日期格式</a>。</p>
     */
     @SerializedName("CreateTime")
     @Expose
     private String CreateTime;
 
     /**
-    * 模板最后修改时间，使用 [ISO 日期格式](https://cloud.tencent.com/document/product/266/11732#I)。
+    * <p>模板最后修改时间，使用 <a href="https://cloud.tencent.com/document/product/266/11732#I">ISO 日期格式</a>。</p>
     */
     @SerializedName("UpdateTime")
     @Expose
     private String UpdateTime;
 
     /**
-    * 是否为纯音频，0表示视频，1表示纯音频
+    * <p>是否为纯音频，0表示视频，1表示纯音频</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("PureAudio")
@@ -110,16 +102,7 @@ public class AdaptiveDynamicStreamingTemplate extends AbstractModel {
     private Long PureAudio;
 
     /**
-    * hls 分片类型，可选值：
-<li>ts-segment：HLS+TS 切片</li>
-<li>ts-byterange：HLS+TS byte range</li>
-<li>mp4-segment：HLS+MP4 切片</li>
-<li>mp4-byterange：HLS+MP4 byte range</li>
-<li>ts-packed-audio：TS+Packed Audio</li>
-<li>mp4-packed-audio：MP4+Packed Audio</li>
-默认值：ts-segment
-
-注：自适应码流的hls分片格式已此字段为准
+    * <p>分片类型，可选值：</p><li>ts-segment：HLS+TS 切片</li><li>ts-byterange：HLS+TS byte range</li><li>mp4-segment：HLS+MP4 切片</li><li>mp4-byterange：HLS/DASH+MP4 byte range</li><li>ts-packed-audio：TS+Packed Audio</li><li>mp4-packed-audio：MP4+Packed Audio</li>DASH格式下SegmentType只能为mp4-byterange<p>默认值：ts-segment<br>注：自适应码流的hls分片格式以此字段为准</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("SegmentType")
@@ -127,201 +110,169 @@ public class AdaptiveDynamicStreamingTemplate extends AbstractModel {
     private String SegmentType;
 
     /**
-     * Get 转自适应码流模板唯一标识。 
-     * @return Definition 转自适应码流模板唯一标识。
+     * Get <p>转自适应码流模板唯一标识。</p> 
+     * @return Definition <p>转自适应码流模板唯一标识。</p>
      */
     public Long getDefinition() {
         return this.Definition;
     }
 
     /**
-     * Set 转自适应码流模板唯一标识。
-     * @param Definition 转自适应码流模板唯一标识。
+     * Set <p>转自适应码流模板唯一标识。</p>
+     * @param Definition <p>转自适应码流模板唯一标识。</p>
      */
     public void setDefinition(Long Definition) {
         this.Definition = Definition;
     }
 
     /**
-     * Get 模板类型，取值范围：
-<li>Preset：系统预置模板；</li>
-<li>Custom：用户自定义模板。</li> 
-     * @return Type 模板类型，取值范围：
-<li>Preset：系统预置模板；</li>
-<li>Custom：用户自定义模板。</li>
+     * Get <p>模板类型，取值范围：</p><li>Preset：系统预置模板；</li><li>Custom：用户自定义模板。</li> 
+     * @return Type <p>模板类型，取值范围：</p><li>Preset：系统预置模板；</li><li>Custom：用户自定义模板。</li>
      */
     public String getType() {
         return this.Type;
     }
 
     /**
-     * Set 模板类型，取值范围：
-<li>Preset：系统预置模板；</li>
-<li>Custom：用户自定义模板。</li>
-     * @param Type 模板类型，取值范围：
-<li>Preset：系统预置模板；</li>
-<li>Custom：用户自定义模板。</li>
+     * Set <p>模板类型，取值范围：</p><li>Preset：系统预置模板；</li><li>Custom：用户自定义模板。</li>
+     * @param Type <p>模板类型，取值范围：</p><li>Preset：系统预置模板；</li><li>Custom：用户自定义模板。</li>
      */
     public void setType(String Type) {
         this.Type = Type;
     }
 
     /**
-     * Get 转自适应码流模板名称。 
-     * @return Name 转自适应码流模板名称。
+     * Get <p>转自适应码流模板名称。</p> 
+     * @return Name <p>转自适应码流模板名称。</p>
      */
     public String getName() {
         return this.Name;
     }
 
     /**
-     * Set 转自适应码流模板名称。
-     * @param Name 转自适应码流模板名称。
+     * Set <p>转自适应码流模板名称。</p>
+     * @param Name <p>转自适应码流模板名称。</p>
      */
     public void setName(String Name) {
         this.Name = Name;
     }
 
     /**
-     * Get 转自适应码流模板描述信息。 
-     * @return Comment 转自适应码流模板描述信息。
+     * Get <p>转自适应码流模板描述信息。</p> 
+     * @return Comment <p>转自适应码流模板描述信息。</p>
      */
     public String getComment() {
         return this.Comment;
     }
 
     /**
-     * Set 转自适应码流模板描述信息。
-     * @param Comment 转自适应码流模板描述信息。
+     * Set <p>转自适应码流模板描述信息。</p>
+     * @param Comment <p>转自适应码流模板描述信息。</p>
      */
     public void setComment(String Comment) {
         this.Comment = Comment;
     }
 
     /**
-     * Get 转自适应码流格式，取值范围：
-<li>HLS，</li>
-<li>MPEG-DASH。</li> 
-     * @return Format 转自适应码流格式，取值范围：
-<li>HLS，</li>
-<li>MPEG-DASH。</li>
+     * Get <p>转自适应码流格式，取值范围：</p><li>HLS，</li><li>MPEG-DASH。</li> 
+     * @return Format <p>转自适应码流格式，取值范围：</p><li>HLS，</li><li>MPEG-DASH。</li>
      */
     public String getFormat() {
         return this.Format;
     }
 
     /**
-     * Set 转自适应码流格式，取值范围：
-<li>HLS，</li>
-<li>MPEG-DASH。</li>
-     * @param Format 转自适应码流格式，取值范围：
-<li>HLS，</li>
-<li>MPEG-DASH。</li>
+     * Set <p>转自适应码流格式，取值范围：</p><li>HLS，</li><li>MPEG-DASH。</li>
+     * @param Format <p>转自适应码流格式，取值范围：</p><li>HLS，</li><li>MPEG-DASH。</li>
      */
     public void setFormat(String Format) {
         this.Format = Format;
     }
 
     /**
-     * Get 转自适应码流输入流参数信息，最多输入10路流。 
-     * @return StreamInfos 转自适应码流输入流参数信息，最多输入10路流。
+     * Get <p>转自适应码流输入流参数信息，最多输入10路流。</p> 
+     * @return StreamInfos <p>转自适应码流输入流参数信息，最多输入10路流。</p>
      */
     public AdaptiveStreamTemplate [] getStreamInfos() {
         return this.StreamInfos;
     }
 
     /**
-     * Set 转自适应码流输入流参数信息，最多输入10路流。
-     * @param StreamInfos 转自适应码流输入流参数信息，最多输入10路流。
+     * Set <p>转自适应码流输入流参数信息，最多输入10路流。</p>
+     * @param StreamInfos <p>转自适应码流输入流参数信息，最多输入10路流。</p>
      */
     public void setStreamInfos(AdaptiveStreamTemplate [] StreamInfos) {
         this.StreamInfos = StreamInfos;
     }
 
     /**
-     * Get 是否禁止视频低码率转高码率，取值范围：
-<li>0：否，</li>
-<li>1：是。</li> 
-     * @return DisableHigherVideoBitrate 是否禁止视频低码率转高码率，取值范围：
-<li>0：否，</li>
-<li>1：是。</li>
+     * Get <p>是否禁止视频低码率转高码率，取值范围：</p><li>0：否，</li><li>1：是。</li> 
+     * @return DisableHigherVideoBitrate <p>是否禁止视频低码率转高码率，取值范围：</p><li>0：否，</li><li>1：是。</li>
      */
     public Long getDisableHigherVideoBitrate() {
         return this.DisableHigherVideoBitrate;
     }
 
     /**
-     * Set 是否禁止视频低码率转高码率，取值范围：
-<li>0：否，</li>
-<li>1：是。</li>
-     * @param DisableHigherVideoBitrate 是否禁止视频低码率转高码率，取值范围：
-<li>0：否，</li>
-<li>1：是。</li>
+     * Set <p>是否禁止视频低码率转高码率，取值范围：</p><li>0：否，</li><li>1：是。</li>
+     * @param DisableHigherVideoBitrate <p>是否禁止视频低码率转高码率，取值范围：</p><li>0：否，</li><li>1：是。</li>
      */
     public void setDisableHigherVideoBitrate(Long DisableHigherVideoBitrate) {
         this.DisableHigherVideoBitrate = DisableHigherVideoBitrate;
     }
 
     /**
-     * Get 是否禁止视频分辨率转高分辨率，取值范围：
-<li>0：否，</li>
-<li>1：是。</li> 
-     * @return DisableHigherVideoResolution 是否禁止视频分辨率转高分辨率，取值范围：
-<li>0：否，</li>
-<li>1：是。</li>
+     * Get <p>是否禁止视频分辨率转高分辨率，取值范围：</p><li>0：否，</li><li>1：是。</li> 
+     * @return DisableHigherVideoResolution <p>是否禁止视频分辨率转高分辨率，取值范围：</p><li>0：否，</li><li>1：是。</li>
      */
     public Long getDisableHigherVideoResolution() {
         return this.DisableHigherVideoResolution;
     }
 
     /**
-     * Set 是否禁止视频分辨率转高分辨率，取值范围：
-<li>0：否，</li>
-<li>1：是。</li>
-     * @param DisableHigherVideoResolution 是否禁止视频分辨率转高分辨率，取值范围：
-<li>0：否，</li>
-<li>1：是。</li>
+     * Set <p>是否禁止视频分辨率转高分辨率，取值范围：</p><li>0：否，</li><li>1：是。</li>
+     * @param DisableHigherVideoResolution <p>是否禁止视频分辨率转高分辨率，取值范围：</p><li>0：否，</li><li>1：是。</li>
      */
     public void setDisableHigherVideoResolution(Long DisableHigherVideoResolution) {
         this.DisableHigherVideoResolution = DisableHigherVideoResolution;
     }
 
     /**
-     * Get 模板创建时间，使用 [ISO 日期格式](https://cloud.tencent.com/document/product/266/11732#I)。 
-     * @return CreateTime 模板创建时间，使用 [ISO 日期格式](https://cloud.tencent.com/document/product/266/11732#I)。
+     * Get <p>模板创建时间，使用 <a href="https://cloud.tencent.com/document/product/266/11732#I">ISO 日期格式</a>。</p> 
+     * @return CreateTime <p>模板创建时间，使用 <a href="https://cloud.tencent.com/document/product/266/11732#I">ISO 日期格式</a>。</p>
      */
     public String getCreateTime() {
         return this.CreateTime;
     }
 
     /**
-     * Set 模板创建时间，使用 [ISO 日期格式](https://cloud.tencent.com/document/product/266/11732#I)。
-     * @param CreateTime 模板创建时间，使用 [ISO 日期格式](https://cloud.tencent.com/document/product/266/11732#I)。
+     * Set <p>模板创建时间，使用 <a href="https://cloud.tencent.com/document/product/266/11732#I">ISO 日期格式</a>。</p>
+     * @param CreateTime <p>模板创建时间，使用 <a href="https://cloud.tencent.com/document/product/266/11732#I">ISO 日期格式</a>。</p>
      */
     public void setCreateTime(String CreateTime) {
         this.CreateTime = CreateTime;
     }
 
     /**
-     * Get 模板最后修改时间，使用 [ISO 日期格式](https://cloud.tencent.com/document/product/266/11732#I)。 
-     * @return UpdateTime 模板最后修改时间，使用 [ISO 日期格式](https://cloud.tencent.com/document/product/266/11732#I)。
+     * Get <p>模板最后修改时间，使用 <a href="https://cloud.tencent.com/document/product/266/11732#I">ISO 日期格式</a>。</p> 
+     * @return UpdateTime <p>模板最后修改时间，使用 <a href="https://cloud.tencent.com/document/product/266/11732#I">ISO 日期格式</a>。</p>
      */
     public String getUpdateTime() {
         return this.UpdateTime;
     }
 
     /**
-     * Set 模板最后修改时间，使用 [ISO 日期格式](https://cloud.tencent.com/document/product/266/11732#I)。
-     * @param UpdateTime 模板最后修改时间，使用 [ISO 日期格式](https://cloud.tencent.com/document/product/266/11732#I)。
+     * Set <p>模板最后修改时间，使用 <a href="https://cloud.tencent.com/document/product/266/11732#I">ISO 日期格式</a>。</p>
+     * @param UpdateTime <p>模板最后修改时间，使用 <a href="https://cloud.tencent.com/document/product/266/11732#I">ISO 日期格式</a>。</p>
      */
     public void setUpdateTime(String UpdateTime) {
         this.UpdateTime = UpdateTime;
     }
 
     /**
-     * Get 是否为纯音频，0表示视频，1表示纯音频
+     * Get <p>是否为纯音频，0表示视频，1表示纯音频</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return PureAudio 是否为纯音频，0表示视频，1表示纯音频
+     * @return PureAudio <p>是否为纯音频，0表示视频，1表示纯音频</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public Long getPureAudio() {
@@ -329,9 +280,9 @@ public class AdaptiveDynamicStreamingTemplate extends AbstractModel {
     }
 
     /**
-     * Set 是否为纯音频，0表示视频，1表示纯音频
+     * Set <p>是否为纯音频，0表示视频，1表示纯音频</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param PureAudio 是否为纯音频，0表示视频，1表示纯音频
+     * @param PureAudio <p>是否为纯音频，0表示视频，1表示纯音频</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setPureAudio(Long PureAudio) {
@@ -339,27 +290,9 @@ public class AdaptiveDynamicStreamingTemplate extends AbstractModel {
     }
 
     /**
-     * Get hls 分片类型，可选值：
-<li>ts-segment：HLS+TS 切片</li>
-<li>ts-byterange：HLS+TS byte range</li>
-<li>mp4-segment：HLS+MP4 切片</li>
-<li>mp4-byterange：HLS+MP4 byte range</li>
-<li>ts-packed-audio：TS+Packed Audio</li>
-<li>mp4-packed-audio：MP4+Packed Audio</li>
-默认值：ts-segment
-
-注：自适应码流的hls分片格式已此字段为准
+     * Get <p>分片类型，可选值：</p><li>ts-segment：HLS+TS 切片</li><li>ts-byterange：HLS+TS byte range</li><li>mp4-segment：HLS+MP4 切片</li><li>mp4-byterange：HLS/DASH+MP4 byte range</li><li>ts-packed-audio：TS+Packed Audio</li><li>mp4-packed-audio：MP4+Packed Audio</li>DASH格式下SegmentType只能为mp4-byterange<p>默认值：ts-segment<br>注：自适应码流的hls分片格式以此字段为准</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return SegmentType hls 分片类型，可选值：
-<li>ts-segment：HLS+TS 切片</li>
-<li>ts-byterange：HLS+TS byte range</li>
-<li>mp4-segment：HLS+MP4 切片</li>
-<li>mp4-byterange：HLS+MP4 byte range</li>
-<li>ts-packed-audio：TS+Packed Audio</li>
-<li>mp4-packed-audio：MP4+Packed Audio</li>
-默认值：ts-segment
-
-注：自适应码流的hls分片格式已此字段为准
+     * @return SegmentType <p>分片类型，可选值：</p><li>ts-segment：HLS+TS 切片</li><li>ts-byterange：HLS+TS byte range</li><li>mp4-segment：HLS+MP4 切片</li><li>mp4-byterange：HLS/DASH+MP4 byte range</li><li>ts-packed-audio：TS+Packed Audio</li><li>mp4-packed-audio：MP4+Packed Audio</li>DASH格式下SegmentType只能为mp4-byterange<p>默认值：ts-segment<br>注：自适应码流的hls分片格式以此字段为准</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public String getSegmentType() {
@@ -367,27 +300,9 @@ public class AdaptiveDynamicStreamingTemplate extends AbstractModel {
     }
 
     /**
-     * Set hls 分片类型，可选值：
-<li>ts-segment：HLS+TS 切片</li>
-<li>ts-byterange：HLS+TS byte range</li>
-<li>mp4-segment：HLS+MP4 切片</li>
-<li>mp4-byterange：HLS+MP4 byte range</li>
-<li>ts-packed-audio：TS+Packed Audio</li>
-<li>mp4-packed-audio：MP4+Packed Audio</li>
-默认值：ts-segment
-
-注：自适应码流的hls分片格式已此字段为准
+     * Set <p>分片类型，可选值：</p><li>ts-segment：HLS+TS 切片</li><li>ts-byterange：HLS+TS byte range</li><li>mp4-segment：HLS+MP4 切片</li><li>mp4-byterange：HLS/DASH+MP4 byte range</li><li>ts-packed-audio：TS+Packed Audio</li><li>mp4-packed-audio：MP4+Packed Audio</li>DASH格式下SegmentType只能为mp4-byterange<p>默认值：ts-segment<br>注：自适应码流的hls分片格式以此字段为准</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param SegmentType hls 分片类型，可选值：
-<li>ts-segment：HLS+TS 切片</li>
-<li>ts-byterange：HLS+TS byte range</li>
-<li>mp4-segment：HLS+MP4 切片</li>
-<li>mp4-byterange：HLS+MP4 byte range</li>
-<li>ts-packed-audio：TS+Packed Audio</li>
-<li>mp4-packed-audio：MP4+Packed Audio</li>
-默认值：ts-segment
-
-注：自适应码流的hls分片格式已此字段为准
+     * @param SegmentType <p>分片类型，可选值：</p><li>ts-segment：HLS+TS 切片</li><li>ts-byterange：HLS+TS byte range</li><li>mp4-segment：HLS+MP4 切片</li><li>mp4-byterange：HLS/DASH+MP4 byte range</li><li>ts-packed-audio：TS+Packed Audio</li><li>mp4-packed-audio：MP4+Packed Audio</li>DASH格式下SegmentType只能为mp4-byterange<p>默认值：ts-segment<br>注：自适应码流的hls分片格式以此字段为准</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setSegmentType(String SegmentType) {

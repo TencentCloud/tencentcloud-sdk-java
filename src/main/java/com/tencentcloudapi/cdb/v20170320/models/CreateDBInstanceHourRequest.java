@@ -346,6 +346,13 @@ public class CreateDBInstanceHourRequest extends AbstractModel {
     private AutoStrategy AutoStrategy;
 
     /**
+    * <p>支持半同步自定义降级</p>
+    */
+    @SerializedName("SemiSyncAutoDegrade")
+    @Expose
+    private Boolean SemiSyncAutoDegrade;
+
+    /**
      * Get <p>实例数量，默认值为 1，最小值 1，最大值为 100。</p> 
      * @return GoodsNum <p>实例数量，默认值为 1，最小值 1，最大值为 100。</p>
      */
@@ -1081,6 +1088,22 @@ public class CreateDBInstanceHourRequest extends AbstractModel {
         this.AutoStrategy = AutoStrategy;
     }
 
+    /**
+     * Get <p>支持半同步自定义降级</p> 
+     * @return SemiSyncAutoDegrade <p>支持半同步自定义降级</p>
+     */
+    public Boolean getSemiSyncAutoDegrade() {
+        return this.SemiSyncAutoDegrade;
+    }
+
+    /**
+     * Set <p>支持半同步自定义降级</p>
+     * @param SemiSyncAutoDegrade <p>支持半同步自定义降级</p>
+     */
+    public void setSemiSyncAutoDegrade(Boolean SemiSyncAutoDegrade) {
+        this.SemiSyncAutoDegrade = SemiSyncAutoDegrade;
+    }
+
     public CreateDBInstanceHourRequest() {
     }
 
@@ -1245,6 +1268,9 @@ public class CreateDBInstanceHourRequest extends AbstractModel {
         if (source.AutoStrategy != null) {
             this.AutoStrategy = new AutoStrategy(source.AutoStrategy);
         }
+        if (source.SemiSyncAutoDegrade != null) {
+            this.SemiSyncAutoDegrade = new Boolean(source.SemiSyncAutoDegrade);
+        }
     }
 
 
@@ -1298,6 +1324,7 @@ public class CreateDBInstanceHourRequest extends AbstractModel {
         this.setParamSimple(map, prefix + "DestroyProtect", this.DestroyProtect);
         this.setParamSimple(map, prefix + "FourthZone", this.FourthZone);
         this.setParamObj(map, prefix + "AutoStrategy.", this.AutoStrategy);
+        this.setParamSimple(map, prefix + "SemiSyncAutoDegrade", this.SemiSyncAutoDegrade);
 
     }
 }

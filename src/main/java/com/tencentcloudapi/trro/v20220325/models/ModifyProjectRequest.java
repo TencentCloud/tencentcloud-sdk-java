@@ -24,92 +24,92 @@ import java.util.HashMap;
 public class ModifyProjectRequest extends AbstractModel {
 
     /**
-    * 目标修改项目的项目ID
+    * <p>项目ID</p>
     */
     @SerializedName("ProjectId")
     @Expose
     private String ProjectId;
 
     /**
-    * 修改后的项目名称，不填则不修改
+    * <p>修改后的项目名称，不填则不修改</p>
     */
     @SerializedName("ProjectName")
     @Expose
     private String ProjectName;
 
     /**
-    * 修改后的项目描述，不填则不修改
+    * <p>修改后的项目描述，不填则不修改</p>
     */
     @SerializedName("ProjectDescription")
     @Expose
     private String ProjectDescription;
 
     /**
-    * 修改后的权限模式，black为黑名单，white为白名单,不填则不修改
+    * <p>修改后的权限模式，black为黑名单，white为白名单,不填则不修改</p>
     */
     @SerializedName("PolicyMode")
     @Expose
     private String PolicyMode;
 
     /**
-     * Get 目标修改项目的项目ID 
-     * @return ProjectId 目标修改项目的项目ID
+     * Get <p>项目ID</p> 
+     * @return ProjectId <p>项目ID</p>
      */
     public String getProjectId() {
         return this.ProjectId;
     }
 
     /**
-     * Set 目标修改项目的项目ID
-     * @param ProjectId 目标修改项目的项目ID
+     * Set <p>项目ID</p>
+     * @param ProjectId <p>项目ID</p>
      */
     public void setProjectId(String ProjectId) {
         this.ProjectId = ProjectId;
     }
 
     /**
-     * Get 修改后的项目名称，不填则不修改 
-     * @return ProjectName 修改后的项目名称，不填则不修改
+     * Get <p>修改后的项目名称，不填则不修改</p> 
+     * @return ProjectName <p>修改后的项目名称，不填则不修改</p>
      */
     public String getProjectName() {
         return this.ProjectName;
     }
 
     /**
-     * Set 修改后的项目名称，不填则不修改
-     * @param ProjectName 修改后的项目名称，不填则不修改
+     * Set <p>修改后的项目名称，不填则不修改</p>
+     * @param ProjectName <p>修改后的项目名称，不填则不修改</p>
      */
     public void setProjectName(String ProjectName) {
         this.ProjectName = ProjectName;
     }
 
     /**
-     * Get 修改后的项目描述，不填则不修改 
-     * @return ProjectDescription 修改后的项目描述，不填则不修改
+     * Get <p>修改后的项目描述，不填则不修改</p> 
+     * @return ProjectDescription <p>修改后的项目描述，不填则不修改</p>
      */
     public String getProjectDescription() {
         return this.ProjectDescription;
     }
 
     /**
-     * Set 修改后的项目描述，不填则不修改
-     * @param ProjectDescription 修改后的项目描述，不填则不修改
+     * Set <p>修改后的项目描述，不填则不修改</p>
+     * @param ProjectDescription <p>修改后的项目描述，不填则不修改</p>
      */
     public void setProjectDescription(String ProjectDescription) {
         this.ProjectDescription = ProjectDescription;
     }
 
     /**
-     * Get 修改后的权限模式，black为黑名单，white为白名单,不填则不修改 
-     * @return PolicyMode 修改后的权限模式，black为黑名单，white为白名单,不填则不修改
+     * Get <p>修改后的权限模式，black为黑名单，white为白名单,不填则不修改</p> 
+     * @return PolicyMode <p>修改后的权限模式，black为黑名单，white为白名单,不填则不修改</p>
      */
     public String getPolicyMode() {
         return this.PolicyMode;
     }
 
     /**
-     * Set 修改后的权限模式，black为黑名单，white为白名单,不填则不修改
-     * @param PolicyMode 修改后的权限模式，black为黑名单，white为白名单,不填则不修改
+     * Set <p>修改后的权限模式，black为黑名单，white为白名单,不填则不修改</p>
+     * @param PolicyMode <p>修改后的权限模式，black为黑名单，white为白名单,不填则不修改</p>
      */
     public void setPolicyMode(String PolicyMode) {
         this.PolicyMode = PolicyMode;

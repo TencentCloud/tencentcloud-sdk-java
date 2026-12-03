@@ -94,6 +94,13 @@ public class ModifyProjectRequest extends AbstractModel {
     private String NodeJsVersion;
 
     /**
+    * <p>构建规格</p><p>枚举值：</p><ul><li>standard： 4C6G，默认档，所有套餐可用</li><li>enhanced： 8C14G，专业版及以上可用；低配套餐声明时按 standard 处理并提示升级</li></ul>
+    */
+    @SerializedName("BuildMachine")
+    @Expose
+    private String BuildMachine;
+
+    /**
      * Get <p>Makers 站点 ID</p> 
      * @return ZoneId <p>Makers 站点 ID</p>
      */
@@ -253,6 +260,22 @@ public class ModifyProjectRequest extends AbstractModel {
         this.NodeJsVersion = NodeJsVersion;
     }
 
+    /**
+     * Get <p>构建规格</p><p>枚举值：</p><ul><li>standard： 4C6G，默认档，所有套餐可用</li><li>enhanced： 8C14G，专业版及以上可用；低配套餐声明时按 standard 处理并提示升级</li></ul> 
+     * @return BuildMachine <p>构建规格</p><p>枚举值：</p><ul><li>standard： 4C6G，默认档，所有套餐可用</li><li>enhanced： 8C14G，专业版及以上可用；低配套餐声明时按 standard 处理并提示升级</li></ul>
+     */
+    public String getBuildMachine() {
+        return this.BuildMachine;
+    }
+
+    /**
+     * Set <p>构建规格</p><p>枚举值：</p><ul><li>standard： 4C6G，默认档，所有套餐可用</li><li>enhanced： 8C14G，专业版及以上可用；低配套餐声明时按 standard 处理并提示升级</li></ul>
+     * @param BuildMachine <p>构建规格</p><p>枚举值：</p><ul><li>standard： 4C6G，默认档，所有套餐可用</li><li>enhanced： 8C14G，专业版及以上可用；低配套餐声明时按 standard 处理并提示升级</li></ul>
+     */
+    public void setBuildMachine(String BuildMachine) {
+        this.BuildMachine = BuildMachine;
+    }
+
     public ModifyProjectRequest() {
     }
 
@@ -291,6 +314,9 @@ public class ModifyProjectRequest extends AbstractModel {
         if (source.NodeJsVersion != null) {
             this.NodeJsVersion = new String(source.NodeJsVersion);
         }
+        if (source.BuildMachine != null) {
+            this.BuildMachine = new String(source.BuildMachine);
+        }
     }
 
 
@@ -308,6 +334,7 @@ public class ModifyProjectRequest extends AbstractModel {
         this.setParamSimple(map, prefix + "Framework", this.Framework);
         this.setParamSimple(map, prefix + "CoverUrl", this.CoverUrl);
         this.setParamSimple(map, prefix + "NodeJsVersion", this.NodeJsVersion);
+        this.setParamSimple(map, prefix + "BuildMachine", this.BuildMachine);
 
     }
 }

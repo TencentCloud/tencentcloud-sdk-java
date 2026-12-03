@@ -242,6 +242,19 @@ public class TokenhubClient extends AbstractClient{
     }
 
     /**
+     *查询模型能力列表。
+
+支持查询所有能力或指定模型的能力列表，支持分页。
+     * @param req DescribeModelCapabilityListRequest
+     * @return DescribeModelCapabilityListResponse
+     * @throws TencentCloudSDKException
+     */
+    public DescribeModelCapabilityListResponse DescribeModelCapabilityList(DescribeModelCapabilityListRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DescribeModelCapabilityList", DescribeModelCapabilityListResponse.class);
+    }
+
+    /**
      *查询模型接入点列表。
 
 以模型为基准展示所有在线文本类型模型的接入点概览，支持按状态、计费方式、创建来源等条件筛选，使用 Offset/Limit 分页。
@@ -257,7 +270,7 @@ public class TokenhubClient extends AbstractClient{
     /**
      *查询模型列表。
 
-支持按模型 ID、模型名称、模型能力等条件筛选，支持分页和排序。
+支持按模型 ID、模型名称等条件筛选，支持分页和排序。
      * @param req DescribeModelListRequest
      * @return DescribeModelListResponse
      * @throws TencentCloudSDKException

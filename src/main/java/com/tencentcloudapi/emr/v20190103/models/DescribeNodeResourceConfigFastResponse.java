@@ -24,7 +24,7 @@ import java.util.HashMap;
 public class DescribeNodeResourceConfigFastResponse extends AbstractModel {
 
     /**
-    * DescribeResourceConfig接口返回值
+    * <p>DescribeResourceConfig接口返回值</p>
     */
     @SerializedName("Data")
     @Expose
@@ -38,16 +38,16 @@ public class DescribeNodeResourceConfigFastResponse extends AbstractModel {
     private String RequestId;
 
     /**
-     * Get DescribeResourceConfig接口返回值 
-     * @return Data DescribeResourceConfig接口返回值
+     * Get <p>DescribeResourceConfig接口返回值</p> 
+     * @return Data <p>DescribeResourceConfig接口返回值</p>
      */
     public DescribeResourceConfig [] getData() {
         return this.Data;
     }
 
     /**
-     * Set DescribeResourceConfig接口返回值
-     * @param Data DescribeResourceConfig接口返回值
+     * Set <p>DescribeResourceConfig接口返回值</p>
+     * @param Data <p>DescribeResourceConfig接口返回值</p>
      */
     public void setData(DescribeResourceConfig [] Data) {
         this.Data = Data;

@@ -24,166 +24,161 @@ import java.util.HashMap;
 public class DescribeNodeDataDisksRequest extends AbstractModel {
 
     /**
-    * EMR集群实例ID
+    * <p>EMR集群实例ID</p>
     */
     @SerializedName("InstanceId")
     @Expose
     private String InstanceId;
 
     /**
-    * 节点CVM实例Id列表
+    * <p>节点CVM实例Id列表</p>
     */
     @SerializedName("CvmInstanceIds")
     @Expose
     private String [] CvmInstanceIds;
 
     /**
-    * 查询云盘的过滤条件
+    * <p>查询云盘的过滤条件</p>
     */
     @SerializedName("Filters")
     @Expose
     private Filters [] Filters;
 
     /**
-    * 模糊搜索
+    * <p>模糊搜索</p>
     */
     @SerializedName("InnerSearch")
     @Expose
     private String InnerSearch;
 
     /**
-    * 每页返回数量，默认值为100，最大值为100。
+    * <p>每页返回数量，默认值为100，最大值为100。</p>
     */
     @SerializedName("Limit")
     @Expose
     private Long Limit;
 
     /**
-    * 数据偏移值
+    * <p>数据偏移值</p>
     */
     @SerializedName("Offset")
     @Expose
     private Long Offset;
 
     /**
-    * 场景值：
-ModifyDiskExtraPerformance ：调整数据盘额外性能
+    * <p>场景值：<br>ModifyDiskExtraPerformance ：调整数据盘额外性能</p>
     */
     @SerializedName("Scene")
     @Expose
     private String Scene;
 
     /**
-     * Get EMR集群实例ID 
-     * @return InstanceId EMR集群实例ID
+     * Get <p>EMR集群实例ID</p> 
+     * @return InstanceId <p>EMR集群实例ID</p>
      */
     public String getInstanceId() {
         return this.InstanceId;
     }
 
     /**
-     * Set EMR集群实例ID
-     * @param InstanceId EMR集群实例ID
+     * Set <p>EMR集群实例ID</p>
+     * @param InstanceId <p>EMR集群实例ID</p>
      */
     public void setInstanceId(String InstanceId) {
         this.InstanceId = InstanceId;
     }
 
     /**
-     * Get 节点CVM实例Id列表 
-     * @return CvmInstanceIds 节点CVM实例Id列表
+     * Get <p>节点CVM实例Id列表</p> 
+     * @return CvmInstanceIds <p>节点CVM实例Id列表</p>
      */
     public String [] getCvmInstanceIds() {
         return this.CvmInstanceIds;
     }
 
     /**
-     * Set 节点CVM实例Id列表
-     * @param CvmInstanceIds 节点CVM实例Id列表
+     * Set <p>节点CVM实例Id列表</p>
+     * @param CvmInstanceIds <p>节点CVM实例Id列表</p>
      */
     public void setCvmInstanceIds(String [] CvmInstanceIds) {
         this.CvmInstanceIds = CvmInstanceIds;
     }
 
     /**
-     * Get 查询云盘的过滤条件 
-     * @return Filters 查询云盘的过滤条件
+     * Get <p>查询云盘的过滤条件</p> 
+     * @return Filters <p>查询云盘的过滤条件</p>
      */
     public Filters [] getFilters() {
         return this.Filters;
     }
 
     /**
-     * Set 查询云盘的过滤条件
-     * @param Filters 查询云盘的过滤条件
+     * Set <p>查询云盘的过滤条件</p>
+     * @param Filters <p>查询云盘的过滤条件</p>
      */
     public void setFilters(Filters [] Filters) {
         this.Filters = Filters;
     }
 
     /**
-     * Get 模糊搜索 
-     * @return InnerSearch 模糊搜索
+     * Get <p>模糊搜索</p> 
+     * @return InnerSearch <p>模糊搜索</p>
      */
     public String getInnerSearch() {
         return this.InnerSearch;
     }
 
     /**
-     * Set 模糊搜索
-     * @param InnerSearch 模糊搜索
+     * Set <p>模糊搜索</p>
+     * @param InnerSearch <p>模糊搜索</p>
      */
     public void setInnerSearch(String InnerSearch) {
         this.InnerSearch = InnerSearch;
     }
 
     /**
-     * Get 每页返回数量，默认值为100，最大值为100。 
-     * @return Limit 每页返回数量，默认值为100，最大值为100。
+     * Get <p>每页返回数量，默认值为100，最大值为100。</p> 
+     * @return Limit <p>每页返回数量，默认值为100，最大值为100。</p>
      */
     public Long getLimit() {
         return this.Limit;
     }
 
     /**
-     * Set 每页返回数量，默认值为100，最大值为100。
-     * @param Limit 每页返回数量，默认值为100，最大值为100。
+     * Set <p>每页返回数量，默认值为100，最大值为100。</p>
+     * @param Limit <p>每页返回数量，默认值为100，最大值为100。</p>
      */
     public void setLimit(Long Limit) {
         this.Limit = Limit;
     }
 
     /**
-     * Get 数据偏移值 
-     * @return Offset 数据偏移值
+     * Get <p>数据偏移值</p> 
+     * @return Offset <p>数据偏移值</p>
      */
     public Long getOffset() {
         return this.Offset;
     }
 
     /**
-     * Set 数据偏移值
-     * @param Offset 数据偏移值
+     * Set <p>数据偏移值</p>
+     * @param Offset <p>数据偏移值</p>
      */
     public void setOffset(Long Offset) {
         this.Offset = Offset;
     }
 
     /**
-     * Get 场景值：
-ModifyDiskExtraPerformance ：调整数据盘额外性能 
-     * @return Scene 场景值：
-ModifyDiskExtraPerformance ：调整数据盘额外性能
+     * Get <p>场景值：<br>ModifyDiskExtraPerformance ：调整数据盘额外性能</p> 
+     * @return Scene <p>场景值：<br>ModifyDiskExtraPerformance ：调整数据盘额外性能</p>
      */
     public String getScene() {
         return this.Scene;
     }
 
     /**
-     * Set 场景值：
-ModifyDiskExtraPerformance ：调整数据盘额外性能
-     * @param Scene 场景值：
-ModifyDiskExtraPerformance ：调整数据盘额外性能
+     * Set <p>场景值：<br>ModifyDiskExtraPerformance ：调整数据盘额外性能</p>
+     * @param Scene <p>场景值：<br>ModifyDiskExtraPerformance ：调整数据盘额外性能</p>
      */
     public void setScene(String Scene) {
         this.Scene = Scene;

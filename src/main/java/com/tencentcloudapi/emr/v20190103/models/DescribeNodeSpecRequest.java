@@ -80,6 +80,13 @@ public class DescribeNodeSpecRequest extends AbstractModel {
     private String ComputeResourceId;
 
     /**
+    * <p>EMR资源节点类型</p><p>枚举值：</p><ul><li>common： 普通节点</li><li>native： 原生节点</li></ul>
+    */
+    @SerializedName("NativeNodeType")
+    @Expose
+    private String NativeNodeType;
+
+    /**
      * Get <p>可用区Id，可以通过<a href="https://cloud.tencent.com/document/product/1596/77929">可用区列表</a>查询相关信息</p> 
      * @return ZoneId <p>可用区Id，可以通过<a href="https://cloud.tencent.com/document/product/1596/77929">可用区列表</a>查询相关信息</p>
      */
@@ -207,6 +214,22 @@ public class DescribeNodeSpecRequest extends AbstractModel {
         this.ComputeResourceId = ComputeResourceId;
     }
 
+    /**
+     * Get <p>EMR资源节点类型</p><p>枚举值：</p><ul><li>common： 普通节点</li><li>native： 原生节点</li></ul> 
+     * @return NativeNodeType <p>EMR资源节点类型</p><p>枚举值：</p><ul><li>common： 普通节点</li><li>native： 原生节点</li></ul>
+     */
+    public String getNativeNodeType() {
+        return this.NativeNodeType;
+    }
+
+    /**
+     * Set <p>EMR资源节点类型</p><p>枚举值：</p><ul><li>common： 普通节点</li><li>native： 原生节点</li></ul>
+     * @param NativeNodeType <p>EMR资源节点类型</p><p>枚举值：</p><ul><li>common： 普通节点</li><li>native： 原生节点</li></ul>
+     */
+    public void setNativeNodeType(String NativeNodeType) {
+        this.NativeNodeType = NativeNodeType;
+    }
+
     public DescribeNodeSpecRequest() {
     }
 
@@ -239,6 +262,9 @@ public class DescribeNodeSpecRequest extends AbstractModel {
         if (source.ComputeResourceId != null) {
             this.ComputeResourceId = new String(source.ComputeResourceId);
         }
+        if (source.NativeNodeType != null) {
+            this.NativeNodeType = new String(source.NativeNodeType);
+        }
     }
 
 
@@ -254,6 +280,7 @@ public class DescribeNodeSpecRequest extends AbstractModel {
         this.setParamSimple(map, prefix + "SceneName", this.SceneName);
         this.setParamSimple(map, prefix + "ResourceBaseType", this.ResourceBaseType);
         this.setParamSimple(map, prefix + "ComputeResourceId", this.ComputeResourceId);
+        this.setParamSimple(map, prefix + "NativeNodeType", this.NativeNodeType);
 
     }
 }

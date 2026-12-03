@@ -24,707 +24,670 @@ import java.util.HashMap;
 public class BruteAttackInfo extends AbstractModel {
 
     /**
-    * 唯一Id
+    * <p>唯一Id</p>
     */
     @SerializedName("Id")
     @Expose
     private Long Id;
 
     /**
-    * 主机安全客户端唯一标识UUID
+    * <p>主机安全客户端唯一标识UUID</p>
     */
     @SerializedName("Uuid")
     @Expose
     private String Uuid;
 
     /**
-    * 主机ip
+    * <p>主机ip</p>
     */
     @SerializedName("MachineIp")
     @Expose
     private String MachineIp;
 
     /**
-    * 主机名
+    * <p>主机名</p>
     */
     @SerializedName("MachineName")
     @Expose
     private String MachineName;
 
     /**
-    * 用户名
+    * <p>用户名</p>
     */
     @SerializedName("UserName")
     @Expose
     private String UserName;
 
     /**
-    * 来源ip
+    * <p>来源ip</p>
     */
     @SerializedName("SrcIp")
     @Expose
     private String SrcIp;
 
     /**
-    * SUCCESS：破解成功；FAILED：破解失败
+    * <p>SUCCESS：破解成功；FAILED：破解失败</p>
     */
     @SerializedName("Status")
     @Expose
     private String Status;
 
     /**
-    * 国家id
+    * <p>国家id</p>
     */
     @SerializedName("Country")
     @Expose
     private Long Country;
 
     /**
-    * 城市id
+    * <p>城市id</p>
     */
     @SerializedName("City")
     @Expose
     private Long City;
 
     /**
-    * 省份id
+    * <p>省份id</p>
     */
     @SerializedName("Province")
     @Expose
     private Long Province;
 
     /**
-    * 创建时间
+    * <p>创建时间</p>
     */
     @SerializedName("CreateTime")
     @Expose
     private String CreateTime;
 
     /**
-    * 0 -不阻断(客户端版本不支持)
-1 -已阻断
-2 -阻断失败(程序异常)
-3 -不阻断(内网不阻断)
-4 -可用区不支持阻断
-10-阻断中
-81-不阻断(未开启阻断)
-82-不阻断(非专业版)
-83-不阻断(已加白名单)
-86-不阻断(系统白名单)
-87-不阻断(客户端离线)
-88-不阻断(来源Ip归属相同客户)
-89-不阻断(ipv6不支持阻断)
+    * <p>0 -未阻断(客户端版本过低或阻断尝试下发中（10秒内会更新阻断状态）。)<br>1 -阻断(本次已完成。)<br>2 -阻断失败(服务暂不可用，本次未成功阻断。)<br>3 -不阻断(来源 IP 为内网 IP，为降低误拦本次未阻断。)<br>4 -不阻断(可用区不支持阻断)<br>10-阻断中<br>81-不阻断(未开启自动阻断。)<br>82-不阻断(主机防护版本不支持阻断。)<br>83-不阻断(来源 IP 命中用户白名单。)<br>86-不阻断(来源 IP 命中智能过白（威胁情报白名单），为降低误拦本次未阻断。)<br>87-不阻断(客户端离线，无法下发阻断。)<br>88-不阻断(来源 IP 命中智能过白（归属于本账号下的公网IP），为降低误拦本次未阻断。)<br>89-不阻断(来源 IP 为 IPv6，暂不支持阻断。)<br>90-不阻断(来源 IP 命中智能过白（影响客户广度较低），为降低误拦本次未阻断。)</p>
     */
     @SerializedName("BanStatus")
     @Expose
     private Long BanStatus;
 
     /**
-    * 事件类型：200-暴力破解事件，300-暴力破解成功事件（页面展示），400-暴力破解不存在的账号事件
+    * <p>事件类型：200-暴力破解事件，300-暴力破解成功事件（页面展示），400-暴力破解不存在的账号事件</p>
     */
     @SerializedName("EventType")
     @Expose
     private Long EventType;
 
     /**
-    * 发生次数
+    * <p>发生次数</p>
     */
     @SerializedName("Count")
     @Expose
     private Long Count;
 
     /**
-    * 机器UUID
+    * <p>机器UUID</p>
     */
     @SerializedName("Quuid")
     @Expose
     private String Quuid;
 
     /**
-    * 是否为专业版（true/false）
+    * <p>是否为专业版（true/false）</p>
     */
     @SerializedName("IsProVersion")
     @Expose
     private Boolean IsProVersion;
 
     /**
-    * 被攻击的服务的用户名
+    * <p>被攻击的服务的用户名</p>
     */
     @SerializedName("Protocol")
     @Expose
     private String Protocol;
 
     /**
-    * 端口
+    * <p>端口</p>
     */
     @SerializedName("Port")
     @Expose
     private Long Port;
 
     /**
-    * 最近攻击时间
+    * <p>最近攻击时间</p>
     */
     @SerializedName("ModifyTime")
     @Expose
     private String ModifyTime;
 
     /**
-    * 实例ID
+    * <p>实例ID</p>
     */
     @SerializedName("InstanceId")
     @Expose
     private String InstanceId;
 
     /**
-    * 0：待处理，1：忽略，5：已处理，6：加入白名单
+    * <p>0：待处理，1：忽略，5：已处理，6：加入白名单</p>
     */
     @SerializedName("DataStatus")
     @Expose
     private Long DataStatus;
 
     /**
-    * 附加信息
+    * <p>附加信息</p>
     */
     @SerializedName("MachineExtraInfo")
     @Expose
     private MachineExtraInfo MachineExtraInfo;
 
     /**
-    * 地理位置中文名
+    * <p>地理位置中文名</p>
     */
     @SerializedName("Location")
     @Expose
     private String Location;
 
     /**
-    * 威胁等级：0低危，1中危，2高危
+    * <p>威胁等级：0低危，1中危，2高危</p>
     */
     @SerializedName("RiskLevel")
     @Expose
     private Long RiskLevel;
 
     /**
-    * 事件来源：0--阻断规则，1--威胁情报
+    * <p>事件来源：0--阻断规则，1--威胁情报</p>
     */
     @SerializedName("DataFrom")
     @Expose
     private Long DataFrom;
 
     /**
-    * 破解状态说明
+    * <p>破解状态说明</p>
     */
     @SerializedName("AttackStatusDesc")
     @Expose
     private String AttackStatusDesc;
 
     /**
-    * 阻断过期时间（仅阻断中事件有效）
+    * <p>阻断过期时间（仅阻断中事件有效）</p>
     */
     @SerializedName("BanExpiredTime")
     @Expose
     private String BanExpiredTime;
 
     /**
-    * IP分析
+    * <p>IP分析</p>
     */
     @SerializedName("IPAnalyse")
     @Expose
     private IPAnalyse IPAnalyse;
 
     /**
-     * Get 唯一Id 
-     * @return Id 唯一Id
+    * <p>机器类型</p>
+    */
+    @SerializedName("MachineType")
+    @Expose
+    private String MachineType;
+
+    /**
+     * Get <p>唯一Id</p> 
+     * @return Id <p>唯一Id</p>
      */
     public Long getId() {
         return this.Id;
     }
 
     /**
-     * Set 唯一Id
-     * @param Id 唯一Id
+     * Set <p>唯一Id</p>
+     * @param Id <p>唯一Id</p>
      */
     public void setId(Long Id) {
         this.Id = Id;
     }
 
     /**
-     * Get 主机安全客户端唯一标识UUID 
-     * @return Uuid 主机安全客户端唯一标识UUID
+     * Get <p>主机安全客户端唯一标识UUID</p> 
+     * @return Uuid <p>主机安全客户端唯一标识UUID</p>
      */
     public String getUuid() {
         return this.Uuid;
     }
 
     /**
-     * Set 主机安全客户端唯一标识UUID
-     * @param Uuid 主机安全客户端唯一标识UUID
+     * Set <p>主机安全客户端唯一标识UUID</p>
+     * @param Uuid <p>主机安全客户端唯一标识UUID</p>
      */
     public void setUuid(String Uuid) {
         this.Uuid = Uuid;
     }
 
     /**
-     * Get 主机ip 
-     * @return MachineIp 主机ip
+     * Get <p>主机ip</p> 
+     * @return MachineIp <p>主机ip</p>
      */
     public String getMachineIp() {
         return this.MachineIp;
     }
 
     /**
-     * Set 主机ip
-     * @param MachineIp 主机ip
+     * Set <p>主机ip</p>
+     * @param MachineIp <p>主机ip</p>
      */
     public void setMachineIp(String MachineIp) {
         this.MachineIp = MachineIp;
     }
 
     /**
-     * Get 主机名 
-     * @return MachineName 主机名
+     * Get <p>主机名</p> 
+     * @return MachineName <p>主机名</p>
      */
     public String getMachineName() {
         return this.MachineName;
     }
 
     /**
-     * Set 主机名
-     * @param MachineName 主机名
+     * Set <p>主机名</p>
+     * @param MachineName <p>主机名</p>
      */
     public void setMachineName(String MachineName) {
         this.MachineName = MachineName;
     }
 
     /**
-     * Get 用户名 
-     * @return UserName 用户名
+     * Get <p>用户名</p> 
+     * @return UserName <p>用户名</p>
      */
     public String getUserName() {
         return this.UserName;
     }
 
     /**
-     * Set 用户名
-     * @param UserName 用户名
+     * Set <p>用户名</p>
+     * @param UserName <p>用户名</p>
      */
     public void setUserName(String UserName) {
         this.UserName = UserName;
     }
 
     /**
-     * Get 来源ip 
-     * @return SrcIp 来源ip
+     * Get <p>来源ip</p> 
+     * @return SrcIp <p>来源ip</p>
      */
     public String getSrcIp() {
         return this.SrcIp;
     }
 
     /**
-     * Set 来源ip
-     * @param SrcIp 来源ip
+     * Set <p>来源ip</p>
+     * @param SrcIp <p>来源ip</p>
      */
     public void setSrcIp(String SrcIp) {
         this.SrcIp = SrcIp;
     }
 
     /**
-     * Get SUCCESS：破解成功；FAILED：破解失败 
-     * @return Status SUCCESS：破解成功；FAILED：破解失败
+     * Get <p>SUCCESS：破解成功；FAILED：破解失败</p> 
+     * @return Status <p>SUCCESS：破解成功；FAILED：破解失败</p>
      */
     public String getStatus() {
         return this.Status;
     }
 
     /**
-     * Set SUCCESS：破解成功；FAILED：破解失败
-     * @param Status SUCCESS：破解成功；FAILED：破解失败
+     * Set <p>SUCCESS：破解成功；FAILED：破解失败</p>
+     * @param Status <p>SUCCESS：破解成功；FAILED：破解失败</p>
      */
     public void setStatus(String Status) {
         this.Status = Status;
     }
 
     /**
-     * Get 国家id 
-     * @return Country 国家id
+     * Get <p>国家id</p> 
+     * @return Country <p>国家id</p>
      */
     public Long getCountry() {
         return this.Country;
     }
 
     /**
-     * Set 国家id
-     * @param Country 国家id
+     * Set <p>国家id</p>
+     * @param Country <p>国家id</p>
      */
     public void setCountry(Long Country) {
         this.Country = Country;
     }
 
     /**
-     * Get 城市id 
-     * @return City 城市id
+     * Get <p>城市id</p> 
+     * @return City <p>城市id</p>
      */
     public Long getCity() {
         return this.City;
     }
 
     /**
-     * Set 城市id
-     * @param City 城市id
+     * Set <p>城市id</p>
+     * @param City <p>城市id</p>
      */
     public void setCity(Long City) {
         this.City = City;
     }
 
     /**
-     * Get 省份id 
-     * @return Province 省份id
+     * Get <p>省份id</p> 
+     * @return Province <p>省份id</p>
      */
     public Long getProvince() {
         return this.Province;
     }
 
     /**
-     * Set 省份id
-     * @param Province 省份id
+     * Set <p>省份id</p>
+     * @param Province <p>省份id</p>
      */
     public void setProvince(Long Province) {
         this.Province = Province;
     }
 
     /**
-     * Get 创建时间 
-     * @return CreateTime 创建时间
+     * Get <p>创建时间</p> 
+     * @return CreateTime <p>创建时间</p>
      */
     public String getCreateTime() {
         return this.CreateTime;
     }
 
     /**
-     * Set 创建时间
-     * @param CreateTime 创建时间
+     * Set <p>创建时间</p>
+     * @param CreateTime <p>创建时间</p>
      */
     public void setCreateTime(String CreateTime) {
         this.CreateTime = CreateTime;
     }
 
     /**
-     * Get 0 -不阻断(客户端版本不支持)
-1 -已阻断
-2 -阻断失败(程序异常)
-3 -不阻断(内网不阻断)
-4 -可用区不支持阻断
-10-阻断中
-81-不阻断(未开启阻断)
-82-不阻断(非专业版)
-83-不阻断(已加白名单)
-86-不阻断(系统白名单)
-87-不阻断(客户端离线)
-88-不阻断(来源Ip归属相同客户)
-89-不阻断(ipv6不支持阻断) 
-     * @return BanStatus 0 -不阻断(客户端版本不支持)
-1 -已阻断
-2 -阻断失败(程序异常)
-3 -不阻断(内网不阻断)
-4 -可用区不支持阻断
-10-阻断中
-81-不阻断(未开启阻断)
-82-不阻断(非专业版)
-83-不阻断(已加白名单)
-86-不阻断(系统白名单)
-87-不阻断(客户端离线)
-88-不阻断(来源Ip归属相同客户)
-89-不阻断(ipv6不支持阻断)
+     * Get <p>0 -未阻断(客户端版本过低或阻断尝试下发中（10秒内会更新阻断状态）。)<br>1 -阻断(本次已完成。)<br>2 -阻断失败(服务暂不可用，本次未成功阻断。)<br>3 -不阻断(来源 IP 为内网 IP，为降低误拦本次未阻断。)<br>4 -不阻断(可用区不支持阻断)<br>10-阻断中<br>81-不阻断(未开启自动阻断。)<br>82-不阻断(主机防护版本不支持阻断。)<br>83-不阻断(来源 IP 命中用户白名单。)<br>86-不阻断(来源 IP 命中智能过白（威胁情报白名单），为降低误拦本次未阻断。)<br>87-不阻断(客户端离线，无法下发阻断。)<br>88-不阻断(来源 IP 命中智能过白（归属于本账号下的公网IP），为降低误拦本次未阻断。)<br>89-不阻断(来源 IP 为 IPv6，暂不支持阻断。)<br>90-不阻断(来源 IP 命中智能过白（影响客户广度较低），为降低误拦本次未阻断。)</p> 
+     * @return BanStatus <p>0 -未阻断(客户端版本过低或阻断尝试下发中（10秒内会更新阻断状态）。)<br>1 -阻断(本次已完成。)<br>2 -阻断失败(服务暂不可用，本次未成功阻断。)<br>3 -不阻断(来源 IP 为内网 IP，为降低误拦本次未阻断。)<br>4 -不阻断(可用区不支持阻断)<br>10-阻断中<br>81-不阻断(未开启自动阻断。)<br>82-不阻断(主机防护版本不支持阻断。)<br>83-不阻断(来源 IP 命中用户白名单。)<br>86-不阻断(来源 IP 命中智能过白（威胁情报白名单），为降低误拦本次未阻断。)<br>87-不阻断(客户端离线，无法下发阻断。)<br>88-不阻断(来源 IP 命中智能过白（归属于本账号下的公网IP），为降低误拦本次未阻断。)<br>89-不阻断(来源 IP 为 IPv6，暂不支持阻断。)<br>90-不阻断(来源 IP 命中智能过白（影响客户广度较低），为降低误拦本次未阻断。)</p>
      */
     public Long getBanStatus() {
         return this.BanStatus;
     }
 
     /**
-     * Set 0 -不阻断(客户端版本不支持)
-1 -已阻断
-2 -阻断失败(程序异常)
-3 -不阻断(内网不阻断)
-4 -可用区不支持阻断
-10-阻断中
-81-不阻断(未开启阻断)
-82-不阻断(非专业版)
-83-不阻断(已加白名单)
-86-不阻断(系统白名单)
-87-不阻断(客户端离线)
-88-不阻断(来源Ip归属相同客户)
-89-不阻断(ipv6不支持阻断)
-     * @param BanStatus 0 -不阻断(客户端版本不支持)
-1 -已阻断
-2 -阻断失败(程序异常)
-3 -不阻断(内网不阻断)
-4 -可用区不支持阻断
-10-阻断中
-81-不阻断(未开启阻断)
-82-不阻断(非专业版)
-83-不阻断(已加白名单)
-86-不阻断(系统白名单)
-87-不阻断(客户端离线)
-88-不阻断(来源Ip归属相同客户)
-89-不阻断(ipv6不支持阻断)
+     * Set <p>0 -未阻断(客户端版本过低或阻断尝试下发中（10秒内会更新阻断状态）。)<br>1 -阻断(本次已完成。)<br>2 -阻断失败(服务暂不可用，本次未成功阻断。)<br>3 -不阻断(来源 IP 为内网 IP，为降低误拦本次未阻断。)<br>4 -不阻断(可用区不支持阻断)<br>10-阻断中<br>81-不阻断(未开启自动阻断。)<br>82-不阻断(主机防护版本不支持阻断。)<br>83-不阻断(来源 IP 命中用户白名单。)<br>86-不阻断(来源 IP 命中智能过白（威胁情报白名单），为降低误拦本次未阻断。)<br>87-不阻断(客户端离线，无法下发阻断。)<br>88-不阻断(来源 IP 命中智能过白（归属于本账号下的公网IP），为降低误拦本次未阻断。)<br>89-不阻断(来源 IP 为 IPv6，暂不支持阻断。)<br>90-不阻断(来源 IP 命中智能过白（影响客户广度较低），为降低误拦本次未阻断。)</p>
+     * @param BanStatus <p>0 -未阻断(客户端版本过低或阻断尝试下发中（10秒内会更新阻断状态）。)<br>1 -阻断(本次已完成。)<br>2 -阻断失败(服务暂不可用，本次未成功阻断。)<br>3 -不阻断(来源 IP 为内网 IP，为降低误拦本次未阻断。)<br>4 -不阻断(可用区不支持阻断)<br>10-阻断中<br>81-不阻断(未开启自动阻断。)<br>82-不阻断(主机防护版本不支持阻断。)<br>83-不阻断(来源 IP 命中用户白名单。)<br>86-不阻断(来源 IP 命中智能过白（威胁情报白名单），为降低误拦本次未阻断。)<br>87-不阻断(客户端离线，无法下发阻断。)<br>88-不阻断(来源 IP 命中智能过白（归属于本账号下的公网IP），为降低误拦本次未阻断。)<br>89-不阻断(来源 IP 为 IPv6，暂不支持阻断。)<br>90-不阻断(来源 IP 命中智能过白（影响客户广度较低），为降低误拦本次未阻断。)</p>
      */
     public void setBanStatus(Long BanStatus) {
         this.BanStatus = BanStatus;
     }
 
     /**
-     * Get 事件类型：200-暴力破解事件，300-暴力破解成功事件（页面展示），400-暴力破解不存在的账号事件 
-     * @return EventType 事件类型：200-暴力破解事件，300-暴力破解成功事件（页面展示），400-暴力破解不存在的账号事件
+     * Get <p>事件类型：200-暴力破解事件，300-暴力破解成功事件（页面展示），400-暴力破解不存在的账号事件</p> 
+     * @return EventType <p>事件类型：200-暴力破解事件，300-暴力破解成功事件（页面展示），400-暴力破解不存在的账号事件</p>
      */
     public Long getEventType() {
         return this.EventType;
     }
 
     /**
-     * Set 事件类型：200-暴力破解事件，300-暴力破解成功事件（页面展示），400-暴力破解不存在的账号事件
-     * @param EventType 事件类型：200-暴力破解事件，300-暴力破解成功事件（页面展示），400-暴力破解不存在的账号事件
+     * Set <p>事件类型：200-暴力破解事件，300-暴力破解成功事件（页面展示），400-暴力破解不存在的账号事件</p>
+     * @param EventType <p>事件类型：200-暴力破解事件，300-暴力破解成功事件（页面展示），400-暴力破解不存在的账号事件</p>
      */
     public void setEventType(Long EventType) {
         this.EventType = EventType;
     }
 
     /**
-     * Get 发生次数 
-     * @return Count 发生次数
+     * Get <p>发生次数</p> 
+     * @return Count <p>发生次数</p>
      */
     public Long getCount() {
         return this.Count;
     }
 
     /**
-     * Set 发生次数
-     * @param Count 发生次数
+     * Set <p>发生次数</p>
+     * @param Count <p>发生次数</p>
      */
     public void setCount(Long Count) {
         this.Count = Count;
     }
 
     /**
-     * Get 机器UUID 
-     * @return Quuid 机器UUID
+     * Get <p>机器UUID</p> 
+     * @return Quuid <p>机器UUID</p>
      */
     public String getQuuid() {
         return this.Quuid;
     }
 
     /**
-     * Set 机器UUID
-     * @param Quuid 机器UUID
+     * Set <p>机器UUID</p>
+     * @param Quuid <p>机器UUID</p>
      */
     public void setQuuid(String Quuid) {
         this.Quuid = Quuid;
     }
 
     /**
-     * Get 是否为专业版（true/false） 
-     * @return IsProVersion 是否为专业版（true/false）
+     * Get <p>是否为专业版（true/false）</p> 
+     * @return IsProVersion <p>是否为专业版（true/false）</p>
      */
     public Boolean getIsProVersion() {
         return this.IsProVersion;
     }
 
     /**
-     * Set 是否为专业版（true/false）
-     * @param IsProVersion 是否为专业版（true/false）
+     * Set <p>是否为专业版（true/false）</p>
+     * @param IsProVersion <p>是否为专业版（true/false）</p>
      */
     public void setIsProVersion(Boolean IsProVersion) {
         this.IsProVersion = IsProVersion;
     }
 
     /**
-     * Get 被攻击的服务的用户名 
-     * @return Protocol 被攻击的服务的用户名
+     * Get <p>被攻击的服务的用户名</p> 
+     * @return Protocol <p>被攻击的服务的用户名</p>
      */
     public String getProtocol() {
         return this.Protocol;
     }
 
     /**
-     * Set 被攻击的服务的用户名
-     * @param Protocol 被攻击的服务的用户名
+     * Set <p>被攻击的服务的用户名</p>
+     * @param Protocol <p>被攻击的服务的用户名</p>
      */
     public void setProtocol(String Protocol) {
         this.Protocol = Protocol;
     }
 
     /**
-     * Get 端口 
-     * @return Port 端口
+     * Get <p>端口</p> 
+     * @return Port <p>端口</p>
      */
     public Long getPort() {
         return this.Port;
     }
 
     /**
-     * Set 端口
-     * @param Port 端口
+     * Set <p>端口</p>
+     * @param Port <p>端口</p>
      */
     public void setPort(Long Port) {
         this.Port = Port;
     }
 
     /**
-     * Get 最近攻击时间 
-     * @return ModifyTime 最近攻击时间
+     * Get <p>最近攻击时间</p> 
+     * @return ModifyTime <p>最近攻击时间</p>
      */
     public String getModifyTime() {
         return this.ModifyTime;
     }
 
     /**
-     * Set 最近攻击时间
-     * @param ModifyTime 最近攻击时间
+     * Set <p>最近攻击时间</p>
+     * @param ModifyTime <p>最近攻击时间</p>
      */
     public void setModifyTime(String ModifyTime) {
         this.ModifyTime = ModifyTime;
     }
 
     /**
-     * Get 实例ID 
-     * @return InstanceId 实例ID
+     * Get <p>实例ID</p> 
+     * @return InstanceId <p>实例ID</p>
      */
     public String getInstanceId() {
         return this.InstanceId;
     }
 
     /**
-     * Set 实例ID
-     * @param InstanceId 实例ID
+     * Set <p>实例ID</p>
+     * @param InstanceId <p>实例ID</p>
      */
     public void setInstanceId(String InstanceId) {
         this.InstanceId = InstanceId;
     }
 
     /**
-     * Get 0：待处理，1：忽略，5：已处理，6：加入白名单 
-     * @return DataStatus 0：待处理，1：忽略，5：已处理，6：加入白名单
+     * Get <p>0：待处理，1：忽略，5：已处理，6：加入白名单</p> 
+     * @return DataStatus <p>0：待处理，1：忽略，5：已处理，6：加入白名单</p>
      */
     public Long getDataStatus() {
         return this.DataStatus;
     }
 
     /**
-     * Set 0：待处理，1：忽略，5：已处理，6：加入白名单
-     * @param DataStatus 0：待处理，1：忽略，5：已处理，6：加入白名单
+     * Set <p>0：待处理，1：忽略，5：已处理，6：加入白名单</p>
+     * @param DataStatus <p>0：待处理，1：忽略，5：已处理，6：加入白名单</p>
      */
     public void setDataStatus(Long DataStatus) {
         this.DataStatus = DataStatus;
     }
 
     /**
-     * Get 附加信息 
-     * @return MachineExtraInfo 附加信息
+     * Get <p>附加信息</p> 
+     * @return MachineExtraInfo <p>附加信息</p>
      */
     public MachineExtraInfo getMachineExtraInfo() {
         return this.MachineExtraInfo;
     }
 
     /**
-     * Set 附加信息
-     * @param MachineExtraInfo 附加信息
+     * Set <p>附加信息</p>
+     * @param MachineExtraInfo <p>附加信息</p>
      */
     public void setMachineExtraInfo(MachineExtraInfo MachineExtraInfo) {
         this.MachineExtraInfo = MachineExtraInfo;
     }
 
     /**
-     * Get 地理位置中文名 
-     * @return Location 地理位置中文名
+     * Get <p>地理位置中文名</p> 
+     * @return Location <p>地理位置中文名</p>
      */
     public String getLocation() {
         return this.Location;
     }
 
     /**
-     * Set 地理位置中文名
-     * @param Location 地理位置中文名
+     * Set <p>地理位置中文名</p>
+     * @param Location <p>地理位置中文名</p>
      */
     public void setLocation(String Location) {
         this.Location = Location;
     }
 
     /**
-     * Get 威胁等级：0低危，1中危，2高危 
-     * @return RiskLevel 威胁等级：0低危，1中危，2高危
+     * Get <p>威胁等级：0低危，1中危，2高危</p> 
+     * @return RiskLevel <p>威胁等级：0低危，1中危，2高危</p>
      */
     public Long getRiskLevel() {
         return this.RiskLevel;
     }
 
     /**
-     * Set 威胁等级：0低危，1中危，2高危
-     * @param RiskLevel 威胁等级：0低危，1中危，2高危
+     * Set <p>威胁等级：0低危，1中危，2高危</p>
+     * @param RiskLevel <p>威胁等级：0低危，1中危，2高危</p>
      */
     public void setRiskLevel(Long RiskLevel) {
         this.RiskLevel = RiskLevel;
     }
 
     /**
-     * Get 事件来源：0--阻断规则，1--威胁情报 
-     * @return DataFrom 事件来源：0--阻断规则，1--威胁情报
+     * Get <p>事件来源：0--阻断规则，1--威胁情报</p> 
+     * @return DataFrom <p>事件来源：0--阻断规则，1--威胁情报</p>
      */
     public Long getDataFrom() {
         return this.DataFrom;
     }
 
     /**
-     * Set 事件来源：0--阻断规则，1--威胁情报
-     * @param DataFrom 事件来源：0--阻断规则，1--威胁情报
+     * Set <p>事件来源：0--阻断规则，1--威胁情报</p>
+     * @param DataFrom <p>事件来源：0--阻断规则，1--威胁情报</p>
      */
     public void setDataFrom(Long DataFrom) {
         this.DataFrom = DataFrom;
     }
 
     /**
-     * Get 破解状态说明 
-     * @return AttackStatusDesc 破解状态说明
+     * Get <p>破解状态说明</p> 
+     * @return AttackStatusDesc <p>破解状态说明</p>
      */
     public String getAttackStatusDesc() {
         return this.AttackStatusDesc;
     }
 
     /**
-     * Set 破解状态说明
-     * @param AttackStatusDesc 破解状态说明
+     * Set <p>破解状态说明</p>
+     * @param AttackStatusDesc <p>破解状态说明</p>
      */
     public void setAttackStatusDesc(String AttackStatusDesc) {
         this.AttackStatusDesc = AttackStatusDesc;
     }
 
     /**
-     * Get 阻断过期时间（仅阻断中事件有效） 
-     * @return BanExpiredTime 阻断过期时间（仅阻断中事件有效）
+     * Get <p>阻断过期时间（仅阻断中事件有效）</p> 
+     * @return BanExpiredTime <p>阻断过期时间（仅阻断中事件有效）</p>
      */
     public String getBanExpiredTime() {
         return this.BanExpiredTime;
     }
 
     /**
-     * Set 阻断过期时间（仅阻断中事件有效）
-     * @param BanExpiredTime 阻断过期时间（仅阻断中事件有效）
+     * Set <p>阻断过期时间（仅阻断中事件有效）</p>
+     * @param BanExpiredTime <p>阻断过期时间（仅阻断中事件有效）</p>
      */
     public void setBanExpiredTime(String BanExpiredTime) {
         this.BanExpiredTime = BanExpiredTime;
     }
 
     /**
-     * Get IP分析 
-     * @return IPAnalyse IP分析
+     * Get <p>IP分析</p> 
+     * @return IPAnalyse <p>IP分析</p>
      */
     public IPAnalyse getIPAnalyse() {
         return this.IPAnalyse;
     }
 
     /**
-     * Set IP分析
-     * @param IPAnalyse IP分析
+     * Set <p>IP分析</p>
+     * @param IPAnalyse <p>IP分析</p>
      */
     public void setIPAnalyse(IPAnalyse IPAnalyse) {
         this.IPAnalyse = IPAnalyse;
+    }
+
+    /**
+     * Get <p>机器类型</p> 
+     * @return MachineType <p>机器类型</p>
+     */
+    public String getMachineType() {
+        return this.MachineType;
+    }
+
+    /**
+     * Set <p>机器类型</p>
+     * @param MachineType <p>机器类型</p>
+     */
+    public void setMachineType(String MachineType) {
+        this.MachineType = MachineType;
     }
 
     public BruteAttackInfo() {
@@ -819,6 +782,9 @@ public class BruteAttackInfo extends AbstractModel {
         if (source.IPAnalyse != null) {
             this.IPAnalyse = new IPAnalyse(source.IPAnalyse);
         }
+        if (source.MachineType != null) {
+            this.MachineType = new String(source.MachineType);
+        }
     }
 
 
@@ -854,6 +820,7 @@ public class BruteAttackInfo extends AbstractModel {
         this.setParamSimple(map, prefix + "AttackStatusDesc", this.AttackStatusDesc);
         this.setParamSimple(map, prefix + "BanExpiredTime", this.BanExpiredTime);
         this.setParamObj(map, prefix + "IPAnalyse.", this.IPAnalyse);
+        this.setParamSimple(map, prefix + "MachineType", this.MachineType);
 
     }
 }

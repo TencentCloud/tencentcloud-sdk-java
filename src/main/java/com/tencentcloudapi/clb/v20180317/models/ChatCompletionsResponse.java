@@ -38,6 +38,13 @@ public class ChatCompletionsResponse extends AbstractModel {
     private String ErrorInChat;
 
     /**
+    * <p>Realtime 单轮调试返回的音频，内容为 PCM WAV 文件的纯 Base64 字符串，不带 data URL 前缀。</p><p>仅 RequestPath=/v1/realtime 且产生音频时返回；无音频或普通聊天请求时省略此字段。文本或转写内容通过 ChatResponseMessage 返回。</p>
+    */
+    @SerializedName("ChatResponseAudio")
+    @Expose
+    private String ChatResponseAudio;
+
+    /**
     * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
     */
     @SerializedName("RequestId")
@@ -77,6 +84,22 @@ public class ChatCompletionsResponse extends AbstractModel {
     }
 
     /**
+     * Get <p>Realtime 单轮调试返回的音频，内容为 PCM WAV 文件的纯 Base64 字符串，不带 data URL 前缀。</p><p>仅 RequestPath=/v1/realtime 且产生音频时返回；无音频或普通聊天请求时省略此字段。文本或转写内容通过 ChatResponseMessage 返回。</p> 
+     * @return ChatResponseAudio <p>Realtime 单轮调试返回的音频，内容为 PCM WAV 文件的纯 Base64 字符串，不带 data URL 前缀。</p><p>仅 RequestPath=/v1/realtime 且产生音频时返回；无音频或普通聊天请求时省略此字段。文本或转写内容通过 ChatResponseMessage 返回。</p>
+     */
+    public String getChatResponseAudio() {
+        return this.ChatResponseAudio;
+    }
+
+    /**
+     * Set <p>Realtime 单轮调试返回的音频，内容为 PCM WAV 文件的纯 Base64 字符串，不带 data URL 前缀。</p><p>仅 RequestPath=/v1/realtime 且产生音频时返回；无音频或普通聊天请求时省略此字段。文本或转写内容通过 ChatResponseMessage 返回。</p>
+     * @param ChatResponseAudio <p>Realtime 单轮调试返回的音频，内容为 PCM WAV 文件的纯 Base64 字符串，不带 data URL 前缀。</p><p>仅 RequestPath=/v1/realtime 且产生音频时返回；无音频或普通聊天请求时省略此字段。文本或转写内容通过 ChatResponseMessage 返回。</p>
+     */
+    public void setChatResponseAudio(String ChatResponseAudio) {
+        this.ChatResponseAudio = ChatResponseAudio;
+    }
+
+    /**
      * Get 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。 
      * @return RequestId 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
      */
@@ -106,6 +129,9 @@ public class ChatCompletionsResponse extends AbstractModel {
         if (source.ErrorInChat != null) {
             this.ErrorInChat = new String(source.ErrorInChat);
         }
+        if (source.ChatResponseAudio != null) {
+            this.ChatResponseAudio = new String(source.ChatResponseAudio);
+        }
         if (source.RequestId != null) {
             this.RequestId = new String(source.RequestId);
         }
@@ -118,6 +144,7 @@ public class ChatCompletionsResponse extends AbstractModel {
     public void toMap(HashMap<String, String> map, String prefix) {
         this.setParamSimple(map, prefix + "ChatResponseMessage", this.ChatResponseMessage);
         this.setParamSimple(map, prefix + "ErrorInChat", this.ErrorInChat);
+        this.setParamSimple(map, prefix + "ChatResponseAudio", this.ChatResponseAudio);
         this.setParamSimple(map, prefix + "RequestId", this.RequestId);
 
     }

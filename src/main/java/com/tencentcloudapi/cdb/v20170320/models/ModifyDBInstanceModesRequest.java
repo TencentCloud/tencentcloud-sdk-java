@@ -45,6 +45,13 @@ public class ModifyDBInstanceModesRequest extends AbstractModel {
     private Long ProtectMode;
 
     /**
+    * <p>支持半同步自定义降级</p>
+    */
+    @SerializedName("SemiSyncAutoDegrade")
+    @Expose
+    private Boolean SemiSyncAutoDegrade;
+
+    /**
      * Get <p>实例ID，格式如：cdb-c1nl9rpv，与云数据库控制台页面中显示的实例ID相同。</p> 
      * @return InstanceId <p>实例ID，格式如：cdb-c1nl9rpv，与云数据库控制台页面中显示的实例ID相同。</p>
      */
@@ -92,6 +99,22 @@ public class ModifyDBInstanceModesRequest extends AbstractModel {
         this.ProtectMode = ProtectMode;
     }
 
+    /**
+     * Get <p>支持半同步自定义降级</p> 
+     * @return SemiSyncAutoDegrade <p>支持半同步自定义降级</p>
+     */
+    public Boolean getSemiSyncAutoDegrade() {
+        return this.SemiSyncAutoDegrade;
+    }
+
+    /**
+     * Set <p>支持半同步自定义降级</p>
+     * @param SemiSyncAutoDegrade <p>支持半同步自定义降级</p>
+     */
+    public void setSemiSyncAutoDegrade(Boolean SemiSyncAutoDegrade) {
+        this.SemiSyncAutoDegrade = SemiSyncAutoDegrade;
+    }
+
     public ModifyDBInstanceModesRequest() {
     }
 
@@ -109,6 +132,9 @@ public class ModifyDBInstanceModesRequest extends AbstractModel {
         if (source.ProtectMode != null) {
             this.ProtectMode = new Long(source.ProtectMode);
         }
+        if (source.SemiSyncAutoDegrade != null) {
+            this.SemiSyncAutoDegrade = new Boolean(source.SemiSyncAutoDegrade);
+        }
     }
 
 
@@ -119,6 +145,7 @@ public class ModifyDBInstanceModesRequest extends AbstractModel {
         this.setParamSimple(map, prefix + "InstanceId", this.InstanceId);
         this.setParamSimple(map, prefix + "Mode", this.Mode);
         this.setParamSimple(map, prefix + "ProtectMode", this.ProtectMode);
+        this.setParamSimple(map, prefix + "SemiSyncAutoDegrade", this.SemiSyncAutoDegrade);
 
     }
 }

@@ -24,161 +24,161 @@ import java.util.HashMap;
 public class Filter extends AbstractModel {
 
     /**
-    * 查询数量限制
+    * <p>查询数量限制</p>
     */
     @SerializedName("Limit")
     @Expose
     private Long Limit;
 
     /**
-    * 查询偏移位置
+    * <p>查询偏移位置</p>
     */
     @SerializedName("Offset")
     @Expose
     private Long Offset;
 
     /**
-    * 排序采用升序还是降序 升:asc 降 desc
+    * <p>排序采用升序还是降序 升:asc 降 desc</p>
     */
     @SerializedName("Order")
     @Expose
     private String Order;
 
     /**
-    * 需排序的字段
+    * <p>需排序的字段</p>
     */
     @SerializedName("By")
     @Expose
     private String By;
 
     /**
-    * 过滤的列及内容
+    * <p>过滤的列及内容</p>
     */
     @SerializedName("Filters")
     @Expose
     private WhereFilter [] Filters;
 
     /**
-    * 可填无， 日志使用查询时间
+    * <p>可填无， 日志使用查询时间</p>
     */
     @SerializedName("StartTime")
     @Expose
     private String StartTime;
 
     /**
-    * 可填无， 日志使用查询时间
+    * <p>可填无， 日志使用查询时间</p>
     */
     @SerializedName("EndTime")
     @Expose
     private String EndTime;
 
     /**
-     * Get 查询数量限制 
-     * @return Limit 查询数量限制
+     * Get <p>查询数量限制</p> 
+     * @return Limit <p>查询数量限制</p>
      */
     public Long getLimit() {
         return this.Limit;
     }
 
     /**
-     * Set 查询数量限制
-     * @param Limit 查询数量限制
+     * Set <p>查询数量限制</p>
+     * @param Limit <p>查询数量限制</p>
      */
     public void setLimit(Long Limit) {
         this.Limit = Limit;
     }
 
     /**
-     * Get 查询偏移位置 
-     * @return Offset 查询偏移位置
+     * Get <p>查询偏移位置</p> 
+     * @return Offset <p>查询偏移位置</p>
      */
     public Long getOffset() {
         return this.Offset;
     }
 
     /**
-     * Set 查询偏移位置
-     * @param Offset 查询偏移位置
+     * Set <p>查询偏移位置</p>
+     * @param Offset <p>查询偏移位置</p>
      */
     public void setOffset(Long Offset) {
         this.Offset = Offset;
     }
 
     /**
-     * Get 排序采用升序还是降序 升:asc 降 desc 
-     * @return Order 排序采用升序还是降序 升:asc 降 desc
+     * Get <p>排序采用升序还是降序 升:asc 降 desc</p> 
+     * @return Order <p>排序采用升序还是降序 升:asc 降 desc</p>
      */
     public String getOrder() {
         return this.Order;
     }
 
     /**
-     * Set 排序采用升序还是降序 升:asc 降 desc
-     * @param Order 排序采用升序还是降序 升:asc 降 desc
+     * Set <p>排序采用升序还是降序 升:asc 降 desc</p>
+     * @param Order <p>排序采用升序还是降序 升:asc 降 desc</p>
      */
     public void setOrder(String Order) {
         this.Order = Order;
     }
 
     /**
-     * Get 需排序的字段 
-     * @return By 需排序的字段
+     * Get <p>需排序的字段</p> 
+     * @return By <p>需排序的字段</p>
      */
     public String getBy() {
         return this.By;
     }
 
     /**
-     * Set 需排序的字段
-     * @param By 需排序的字段
+     * Set <p>需排序的字段</p>
+     * @param By <p>需排序的字段</p>
      */
     public void setBy(String By) {
         this.By = By;
     }
 
     /**
-     * Get 过滤的列及内容 
-     * @return Filters 过滤的列及内容
+     * Get <p>过滤的列及内容</p> 
+     * @return Filters <p>过滤的列及内容</p>
      */
     public WhereFilter [] getFilters() {
         return this.Filters;
     }
 
     /**
-     * Set 过滤的列及内容
-     * @param Filters 过滤的列及内容
+     * Set <p>过滤的列及内容</p>
+     * @param Filters <p>过滤的列及内容</p>
      */
     public void setFilters(WhereFilter [] Filters) {
         this.Filters = Filters;
     }
 
     /**
-     * Get 可填无， 日志使用查询时间 
-     * @return StartTime 可填无， 日志使用查询时间
+     * Get <p>可填无， 日志使用查询时间</p> 
+     * @return StartTime <p>可填无， 日志使用查询时间</p>
      */
     public String getStartTime() {
         return this.StartTime;
     }
 
     /**
-     * Set 可填无， 日志使用查询时间
-     * @param StartTime 可填无， 日志使用查询时间
+     * Set <p>可填无， 日志使用查询时间</p>
+     * @param StartTime <p>可填无， 日志使用查询时间</p>
      */
     public void setStartTime(String StartTime) {
         this.StartTime = StartTime;
     }
 
     /**
-     * Get 可填无， 日志使用查询时间 
-     * @return EndTime 可填无， 日志使用查询时间
+     * Get <p>可填无， 日志使用查询时间</p> 
+     * @return EndTime <p>可填无， 日志使用查询时间</p>
      */
     public String getEndTime() {
         return this.EndTime;
     }
 
     /**
-     * Set 可填无， 日志使用查询时间
-     * @param EndTime 可填无， 日志使用查询时间
+     * Set <p>可填无， 日志使用查询时间</p>
+     * @param EndTime <p>可填无， 日志使用查询时间</p>
      */
     public void setEndTime(String EndTime) {
         this.EndTime = EndTime;

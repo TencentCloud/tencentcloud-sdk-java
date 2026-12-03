@@ -73,6 +73,13 @@ public class CreateAgentRequest extends AbstractModel {
     private String AccountId;
 
     /**
+    * 
+    */
+    @SerializedName("MemoryEnabled")
+    @Expose
+    private Boolean MemoryEnabled;
+
+    /**
      * Get Agent 名称 
      * @return AgentName Agent 名称
      */
@@ -184,6 +191,22 @@ public class CreateAgentRequest extends AbstractModel {
         this.AccountId = AccountId;
     }
 
+    /**
+     * Get  
+     * @return MemoryEnabled 
+     */
+    public Boolean getMemoryEnabled() {
+        return this.MemoryEnabled;
+    }
+
+    /**
+     * Set 
+     * @param MemoryEnabled 
+     */
+    public void setMemoryEnabled(Boolean MemoryEnabled) {
+        this.MemoryEnabled = MemoryEnabled;
+    }
+
     public CreateAgentRequest() {
     }
 
@@ -216,6 +239,9 @@ public class CreateAgentRequest extends AbstractModel {
         if (source.AccountId != null) {
             this.AccountId = new String(source.AccountId);
         }
+        if (source.MemoryEnabled != null) {
+            this.MemoryEnabled = new Boolean(source.MemoryEnabled);
+        }
     }
 
 
@@ -230,6 +256,7 @@ public class CreateAgentRequest extends AbstractModel {
         this.setParamSimple(map, prefix + "Manifest", this.Manifest);
         this.setParamArrayObj(map, prefix + "ConnectorSet.", this.ConnectorSet);
         this.setParamSimple(map, prefix + "AccountId", this.AccountId);
+        this.setParamSimple(map, prefix + "MemoryEnabled", this.MemoryEnabled);
 
     }
 }

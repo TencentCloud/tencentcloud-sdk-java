@@ -24,46 +24,46 @@ import java.util.HashMap;
 public class RerankConfig extends AbstractModel {
 
     /**
-    * <p>是否启用</p>
+    * 是否启用
     */
     @SerializedName("Enabled")
     @Expose
     private Boolean Enabled;
 
     /**
-    * <p>模型名称</p>
+    * 模型名称
     */
     @SerializedName("ModelName")
     @Expose
     private String ModelName;
 
     /**
-     * Get <p>是否启用</p> 
-     * @return Enabled <p>是否启用</p>
+     * Get 是否启用 
+     * @return Enabled 是否启用
      */
     public Boolean getEnabled() {
         return this.Enabled;
     }
 
     /**
-     * Set <p>是否启用</p>
-     * @param Enabled <p>是否启用</p>
+     * Set 是否启用
+     * @param Enabled 是否启用
      */
     public void setEnabled(Boolean Enabled) {
         this.Enabled = Enabled;
     }
 
     /**
-     * Get <p>模型名称</p> 
-     * @return ModelName <p>模型名称</p>
+     * Get 模型名称 
+     * @return ModelName 模型名称
      */
     public String getModelName() {
         return this.ModelName;
     }
 
     /**
-     * Set <p>模型名称</p>
-     * @param ModelName <p>模型名称</p>
+     * Set 模型名称
+     * @param ModelName 模型名称
      */
     public void setModelName(String ModelName) {
         this.ModelName = ModelName;

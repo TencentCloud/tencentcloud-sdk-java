@@ -3318,6 +3318,17 @@ LimitTypes取值范围：
     }
 
     /**
+     *本接口（DescribeVpnGatewaySslServerLogs）用于查询SSL-VPN-SERVER日志。
+     * @param req DescribeVpnGatewaySslServerLogsRequest
+     * @return DescribeVpnGatewaySslServerLogsResponse
+     * @throws TencentCloudSDKException
+     */
+    public DescribeVpnGatewaySslServerLogsResponse DescribeVpnGatewaySslServerLogs(DescribeVpnGatewaySslServerLogsRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DescribeVpnGatewaySslServerLogs", DescribeVpnGatewaySslServerLogsResponse.class);
+    }
+
+    /**
      *本接口（DescribeVpnGatewaySslServers）用于查询SSL-VPN SERVER 列表信息。
      * @param req DescribeVpnGatewaySslServersRequest
      * @return DescribeVpnGatewaySslServersResponse

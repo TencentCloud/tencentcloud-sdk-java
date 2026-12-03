@@ -24,166 +24,161 @@ import java.util.HashMap;
 public class CreateScheduleRequest extends AbstractModel {
 
     /**
-    * 编排名称，最多128字符。同一个用户该名称唯一。
+    * <p>编排名称，最多128字符。同一个用户该名称唯一。</p>
     */
     @SerializedName("ScheduleName")
     @Expose
     private String ScheduleName;
 
     /**
-    * 编排绑定的触发规则，当上传视频命中该规则到该对象时即触发编排。
+    * <p>编排绑定的触发规则，当上传视频命中该规则到该对象时即触发编排。</p>
     */
     @SerializedName("Trigger")
     @Expose
     private WorkflowTrigger Trigger;
 
     /**
-    * 编排任务列表。
+    * <p>编排任务列表。</p>
     */
     @SerializedName("Activities")
     @Expose
     private Activity [] Activities;
 
     /**
-    * 媒体处理的文件输出存储位置。不填则继承 Trigger 中的存储位置。
+    * <p>媒体处理的文件输出存储位置。不填则继承 Trigger 中的存储位置。</p>
     */
     @SerializedName("OutputStorage")
     @Expose
     private TaskOutputStorage OutputStorage;
 
     /**
-    * 媒体处理生成的文件输出的目标目录，必选以 / 开头和结尾，如`/movie/201907/`。
-如果不填，表示与触发文件所在的目录一致。
+    * <p>媒体处理生成的文件输出的目标目录，必须以 / 开头和结尾。如<code>/movie/201907/</code>。<br>如果不填，表示与触发文件所在的目录一致。</p>
     */
     @SerializedName("OutputDir")
     @Expose
     private String OutputDir;
 
     /**
-    * 任务的事件通知配置，不填代表不获取事件通知。
+    * <p>任务的事件通知配置，不填代表不获取事件通知。</p>
     */
     @SerializedName("TaskNotifyConfig")
     @Expose
     private TaskNotifyConfig TaskNotifyConfig;
 
     /**
-    * 资源ID，需要保证对应资源是开启状态。默认为账号主资源ID。
+    * <p>资源ID，需要保证对应资源是开启状态。默认为账号主资源ID。</p>
     */
     @SerializedName("ResourceId")
     @Expose
     private String ResourceId;
 
     /**
-     * Get 编排名称，最多128字符。同一个用户该名称唯一。 
-     * @return ScheduleName 编排名称，最多128字符。同一个用户该名称唯一。
+     * Get <p>编排名称，最多128字符。同一个用户该名称唯一。</p> 
+     * @return ScheduleName <p>编排名称，最多128字符。同一个用户该名称唯一。</p>
      */
     public String getScheduleName() {
         return this.ScheduleName;
     }
 
     /**
-     * Set 编排名称，最多128字符。同一个用户该名称唯一。
-     * @param ScheduleName 编排名称，最多128字符。同一个用户该名称唯一。
+     * Set <p>编排名称，最多128字符。同一个用户该名称唯一。</p>
+     * @param ScheduleName <p>编排名称，最多128字符。同一个用户该名称唯一。</p>
      */
     public void setScheduleName(String ScheduleName) {
         this.ScheduleName = ScheduleName;
     }
 
     /**
-     * Get 编排绑定的触发规则，当上传视频命中该规则到该对象时即触发编排。 
-     * @return Trigger 编排绑定的触发规则，当上传视频命中该规则到该对象时即触发编排。
+     * Get <p>编排绑定的触发规则，当上传视频命中该规则到该对象时即触发编排。</p> 
+     * @return Trigger <p>编排绑定的触发规则，当上传视频命中该规则到该对象时即触发编排。</p>
      */
     public WorkflowTrigger getTrigger() {
         return this.Trigger;
     }
 
     /**
-     * Set 编排绑定的触发规则，当上传视频命中该规则到该对象时即触发编排。
-     * @param Trigger 编排绑定的触发规则，当上传视频命中该规则到该对象时即触发编排。
+     * Set <p>编排绑定的触发规则，当上传视频命中该规则到该对象时即触发编排。</p>
+     * @param Trigger <p>编排绑定的触发规则，当上传视频命中该规则到该对象时即触发编排。</p>
      */
     public void setTrigger(WorkflowTrigger Trigger) {
         this.Trigger = Trigger;
     }
 
     /**
-     * Get 编排任务列表。 
-     * @return Activities 编排任务列表。
+     * Get <p>编排任务列表。</p> 
+     * @return Activities <p>编排任务列表。</p>
      */
     public Activity [] getActivities() {
         return this.Activities;
     }
 
     /**
-     * Set 编排任务列表。
-     * @param Activities 编排任务列表。
+     * Set <p>编排任务列表。</p>
+     * @param Activities <p>编排任务列表。</p>
      */
     public void setActivities(Activity [] Activities) {
         this.Activities = Activities;
     }
 
     /**
-     * Get 媒体处理的文件输出存储位置。不填则继承 Trigger 中的存储位置。 
-     * @return OutputStorage 媒体处理的文件输出存储位置。不填则继承 Trigger 中的存储位置。
+     * Get <p>媒体处理的文件输出存储位置。不填则继承 Trigger 中的存储位置。</p> 
+     * @return OutputStorage <p>媒体处理的文件输出存储位置。不填则继承 Trigger 中的存储位置。</p>
      */
     public TaskOutputStorage getOutputStorage() {
         return this.OutputStorage;
     }
 
     /**
-     * Set 媒体处理的文件输出存储位置。不填则继承 Trigger 中的存储位置。
-     * @param OutputStorage 媒体处理的文件输出存储位置。不填则继承 Trigger 中的存储位置。
+     * Set <p>媒体处理的文件输出存储位置。不填则继承 Trigger 中的存储位置。</p>
+     * @param OutputStorage <p>媒体处理的文件输出存储位置。不填则继承 Trigger 中的存储位置。</p>
      */
     public void setOutputStorage(TaskOutputStorage OutputStorage) {
         this.OutputStorage = OutputStorage;
     }
 
     /**
-     * Get 媒体处理生成的文件输出的目标目录，必选以 / 开头和结尾，如`/movie/201907/`。
-如果不填，表示与触发文件所在的目录一致。 
-     * @return OutputDir 媒体处理生成的文件输出的目标目录，必选以 / 开头和结尾，如`/movie/201907/`。
-如果不填，表示与触发文件所在的目录一致。
+     * Get <p>媒体处理生成的文件输出的目标目录，必须以 / 开头和结尾。如<code>/movie/201907/</code>。<br>如果不填，表示与触发文件所在的目录一致。</p> 
+     * @return OutputDir <p>媒体处理生成的文件输出的目标目录，必须以 / 开头和结尾。如<code>/movie/201907/</code>。<br>如果不填，表示与触发文件所在的目录一致。</p>
      */
     public String getOutputDir() {
         return this.OutputDir;
     }
 
     /**
-     * Set 媒体处理生成的文件输出的目标目录，必选以 / 开头和结尾，如`/movie/201907/`。
-如果不填，表示与触发文件所在的目录一致。
-     * @param OutputDir 媒体处理生成的文件输出的目标目录，必选以 / 开头和结尾，如`/movie/201907/`。
-如果不填，表示与触发文件所在的目录一致。
+     * Set <p>媒体处理生成的文件输出的目标目录，必须以 / 开头和结尾。如<code>/movie/201907/</code>。<br>如果不填，表示与触发文件所在的目录一致。</p>
+     * @param OutputDir <p>媒体处理生成的文件输出的目标目录，必须以 / 开头和结尾。如<code>/movie/201907/</code>。<br>如果不填，表示与触发文件所在的目录一致。</p>
      */
     public void setOutputDir(String OutputDir) {
         this.OutputDir = OutputDir;
     }
 
     /**
-     * Get 任务的事件通知配置，不填代表不获取事件通知。 
-     * @return TaskNotifyConfig 任务的事件通知配置，不填代表不获取事件通知。
+     * Get <p>任务的事件通知配置，不填代表不获取事件通知。</p> 
+     * @return TaskNotifyConfig <p>任务的事件通知配置，不填代表不获取事件通知。</p>
      */
     public TaskNotifyConfig getTaskNotifyConfig() {
         return this.TaskNotifyConfig;
     }
 
     /**
-     * Set 任务的事件通知配置，不填代表不获取事件通知。
-     * @param TaskNotifyConfig 任务的事件通知配置，不填代表不获取事件通知。
+     * Set <p>任务的事件通知配置，不填代表不获取事件通知。</p>
+     * @param TaskNotifyConfig <p>任务的事件通知配置，不填代表不获取事件通知。</p>
      */
     public void setTaskNotifyConfig(TaskNotifyConfig TaskNotifyConfig) {
         this.TaskNotifyConfig = TaskNotifyConfig;
     }
 
     /**
-     * Get 资源ID，需要保证对应资源是开启状态。默认为账号主资源ID。 
-     * @return ResourceId 资源ID，需要保证对应资源是开启状态。默认为账号主资源ID。
+     * Get <p>资源ID，需要保证对应资源是开启状态。默认为账号主资源ID。</p> 
+     * @return ResourceId <p>资源ID，需要保证对应资源是开启状态。默认为账号主资源ID。</p>
      */
     public String getResourceId() {
         return this.ResourceId;
     }
 
     /**
-     * Set 资源ID，需要保证对应资源是开启状态。默认为账号主资源ID。
-     * @param ResourceId 资源ID，需要保证对应资源是开启状态。默认为账号主资源ID。
+     * Set <p>资源ID，需要保证对应资源是开启状态。默认为账号主资源ID。</p>
+     * @param ResourceId <p>资源ID，需要保证对应资源是开启状态。默认为账号主资源ID。</p>
      */
     public void setResourceId(String ResourceId) {
         this.ResourceId = ResourceId;

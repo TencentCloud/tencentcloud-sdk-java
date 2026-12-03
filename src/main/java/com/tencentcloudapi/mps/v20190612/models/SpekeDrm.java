@@ -24,195 +24,115 @@ import java.util.HashMap;
 public class SpekeDrm extends AbstractModel {
 
     /**
-    * 资源标记，该字段内容为用户自定义；
-支持1-128个字符的数字、字母、下划线(`_`)、中划线(-)。
-该字段对应Speke请求中的cid字段。
-注：不同DRM厂商对该字段的限制有所区别（如：华曦达不支持该字段带`_`），具体规则请与DRM厂商进行确认。
+    * <p>资源标记，该字段内容为用户自定义；<br>支持1-128个字符的数字、字母、下划线(<code>_</code>)、中划线(-)。<br>该字段对应Speke请求中的cid字段。<br>注：不同DRM厂商对该字段的限制有所区别（如：华曦达不支持该字段带<code>_</code>），具体规则请与DRM厂商进行确认。</p>
     */
     @SerializedName("ResourceId")
     @Expose
     private String ResourceId;
 
     /**
-    * DRM厂商访问地址，该字段内容从DRM厂商获取。
-
-注: 不同DRM厂商对子流的数量限制不一样，如 PallyCon 限制不能超过5条子流，DRMtoday厂商最多仅支持9条子流加密
+    * <p>DRM厂商访问地址，该字段内容从DRM厂商获取。</p><p>注: 不同DRM厂商对子流的数量限制不一样，如 PallyCon 限制不能超过5条子流，DRMtoday厂商最多仅支持9条子流加密</p>
     */
     @SerializedName("KeyServerUrl")
     @Expose
     private String KeyServerUrl;
 
     /**
-    * 加密初始化向量(十六进制32字节字符串)，该字段内容为用户自定义。
+    * <p>加密初始化向量(十六进制32字节字符串)，该字段内容为用户自定义。</p>
     */
     @SerializedName("Vector")
     @Expose
     private String Vector;
 
     /**
-    * 加密方式，可选值：
-cbcs：PlayReady，Widevine，FairPlay，WideVine+FairPlay，Widevine+Playready，Playready+Fairplay，Widevine+Playready+Fairplay支持；
-cenc：PlayReady，Widevine，Widevine+Playready支持；
-
-若不填
-FairPlay 默认cbcs;
-PlayReady，Widevine 默认cenc;
-WideVine+FairPlay，Playready+Fairplay，Widevine+Playready+Fairplay默认cbcs;
-Widevine+Playready默认cenc;
+    * <p>加密方式，可选值：<br>cbcs：PlayReady，Widevine，FairPlay，WideVine+FairPlay，Widevine+Playready，Playready+Fairplay，Widevine+Playready+Fairplay支持；<br>cenc：PlayReady，Widevine，Widevine+Playready支持；</p><p>若不填<br>FairPlay 默认cbcs;<br>PlayReady，Widevine 默认cenc;<br>WideVine+FairPlay，Playready+Fairplay，Widevine+Playready+Fairplay默认cbcs;<br>Widevine+Playready默认cenc;</p>
     */
     @SerializedName("EncryptionMethod")
     @Expose
     private String EncryptionMethod;
 
     /**
-    * 子流加密规则，默认 preset0
-preset0：全部子流使用同一个key加密；
-preset1：每个子流使用不同的key加密；
-
+    * <p>子流加密规则，默认 preset0<br>preset0：全部子流使用同一个key加密；<br>preset1：每个子流使用不同的key加密；</p>
     */
     @SerializedName("EncryptionPreset")
     @Expose
     private String EncryptionPreset;
 
     /**
-     * Get 资源标记，该字段内容为用户自定义；
-支持1-128个字符的数字、字母、下划线(`_`)、中划线(-)。
-该字段对应Speke请求中的cid字段。
-注：不同DRM厂商对该字段的限制有所区别（如：华曦达不支持该字段带`_`），具体规则请与DRM厂商进行确认。 
-     * @return ResourceId 资源标记，该字段内容为用户自定义；
-支持1-128个字符的数字、字母、下划线(`_`)、中划线(-)。
-该字段对应Speke请求中的cid字段。
-注：不同DRM厂商对该字段的限制有所区别（如：华曦达不支持该字段带`_`），具体规则请与DRM厂商进行确认。
+     * Get <p>资源标记，该字段内容为用户自定义；<br>支持1-128个字符的数字、字母、下划线(<code>_</code>)、中划线(-)。<br>该字段对应Speke请求中的cid字段。<br>注：不同DRM厂商对该字段的限制有所区别（如：华曦达不支持该字段带<code>_</code>），具体规则请与DRM厂商进行确认。</p> 
+     * @return ResourceId <p>资源标记，该字段内容为用户自定义；<br>支持1-128个字符的数字、字母、下划线(<code>_</code>)、中划线(-)。<br>该字段对应Speke请求中的cid字段。<br>注：不同DRM厂商对该字段的限制有所区别（如：华曦达不支持该字段带<code>_</code>），具体规则请与DRM厂商进行确认。</p>
      */
     public String getResourceId() {
         return this.ResourceId;
     }
 
     /**
-     * Set 资源标记，该字段内容为用户自定义；
-支持1-128个字符的数字、字母、下划线(`_`)、中划线(-)。
-该字段对应Speke请求中的cid字段。
-注：不同DRM厂商对该字段的限制有所区别（如：华曦达不支持该字段带`_`），具体规则请与DRM厂商进行确认。
-     * @param ResourceId 资源标记，该字段内容为用户自定义；
-支持1-128个字符的数字、字母、下划线(`_`)、中划线(-)。
-该字段对应Speke请求中的cid字段。
-注：不同DRM厂商对该字段的限制有所区别（如：华曦达不支持该字段带`_`），具体规则请与DRM厂商进行确认。
+     * Set <p>资源标记，该字段内容为用户自定义；<br>支持1-128个字符的数字、字母、下划线(<code>_</code>)、中划线(-)。<br>该字段对应Speke请求中的cid字段。<br>注：不同DRM厂商对该字段的限制有所区别（如：华曦达不支持该字段带<code>_</code>），具体规则请与DRM厂商进行确认。</p>
+     * @param ResourceId <p>资源标记，该字段内容为用户自定义；<br>支持1-128个字符的数字、字母、下划线(<code>_</code>)、中划线(-)。<br>该字段对应Speke请求中的cid字段。<br>注：不同DRM厂商对该字段的限制有所区别（如：华曦达不支持该字段带<code>_</code>），具体规则请与DRM厂商进行确认。</p>
      */
     public void setResourceId(String ResourceId) {
         this.ResourceId = ResourceId;
     }
 
     /**
-     * Get DRM厂商访问地址，该字段内容从DRM厂商获取。
-
-注: 不同DRM厂商对子流的数量限制不一样，如 PallyCon 限制不能超过5条子流，DRMtoday厂商最多仅支持9条子流加密 
-     * @return KeyServerUrl DRM厂商访问地址，该字段内容从DRM厂商获取。
-
-注: 不同DRM厂商对子流的数量限制不一样，如 PallyCon 限制不能超过5条子流，DRMtoday厂商最多仅支持9条子流加密
+     * Get <p>DRM厂商访问地址，该字段内容从DRM厂商获取。</p><p>注: 不同DRM厂商对子流的数量限制不一样，如 PallyCon 限制不能超过5条子流，DRMtoday厂商最多仅支持9条子流加密</p> 
+     * @return KeyServerUrl <p>DRM厂商访问地址，该字段内容从DRM厂商获取。</p><p>注: 不同DRM厂商对子流的数量限制不一样，如 PallyCon 限制不能超过5条子流，DRMtoday厂商最多仅支持9条子流加密</p>
      */
     public String getKeyServerUrl() {
         return this.KeyServerUrl;
     }
 
     /**
-     * Set DRM厂商访问地址，该字段内容从DRM厂商获取。
-
-注: 不同DRM厂商对子流的数量限制不一样，如 PallyCon 限制不能超过5条子流，DRMtoday厂商最多仅支持9条子流加密
-     * @param KeyServerUrl DRM厂商访问地址，该字段内容从DRM厂商获取。
-
-注: 不同DRM厂商对子流的数量限制不一样，如 PallyCon 限制不能超过5条子流，DRMtoday厂商最多仅支持9条子流加密
+     * Set <p>DRM厂商访问地址，该字段内容从DRM厂商获取。</p><p>注: 不同DRM厂商对子流的数量限制不一样，如 PallyCon 限制不能超过5条子流，DRMtoday厂商最多仅支持9条子流加密</p>
+     * @param KeyServerUrl <p>DRM厂商访问地址，该字段内容从DRM厂商获取。</p><p>注: 不同DRM厂商对子流的数量限制不一样，如 PallyCon 限制不能超过5条子流，DRMtoday厂商最多仅支持9条子流加密</p>
      */
     public void setKeyServerUrl(String KeyServerUrl) {
         this.KeyServerUrl = KeyServerUrl;
     }
 
     /**
-     * Get 加密初始化向量(十六进制32字节字符串)，该字段内容为用户自定义。 
-     * @return Vector 加密初始化向量(十六进制32字节字符串)，该字段内容为用户自定义。
+     * Get <p>加密初始化向量(十六进制32字节字符串)，该字段内容为用户自定义。</p> 
+     * @return Vector <p>加密初始化向量(十六进制32字节字符串)，该字段内容为用户自定义。</p>
      */
     public String getVector() {
         return this.Vector;
     }
 
     /**
-     * Set 加密初始化向量(十六进制32字节字符串)，该字段内容为用户自定义。
-     * @param Vector 加密初始化向量(十六进制32字节字符串)，该字段内容为用户自定义。
+     * Set <p>加密初始化向量(十六进制32字节字符串)，该字段内容为用户自定义。</p>
+     * @param Vector <p>加密初始化向量(十六进制32字节字符串)，该字段内容为用户自定义。</p>
      */
     public void setVector(String Vector) {
         this.Vector = Vector;
     }
 
     /**
-     * Get 加密方式，可选值：
-cbcs：PlayReady，Widevine，FairPlay，WideVine+FairPlay，Widevine+Playready，Playready+Fairplay，Widevine+Playready+Fairplay支持；
-cenc：PlayReady，Widevine，Widevine+Playready支持；
-
-若不填
-FairPlay 默认cbcs;
-PlayReady，Widevine 默认cenc;
-WideVine+FairPlay，Playready+Fairplay，Widevine+Playready+Fairplay默认cbcs;
-Widevine+Playready默认cenc; 
-     * @return EncryptionMethod 加密方式，可选值：
-cbcs：PlayReady，Widevine，FairPlay，WideVine+FairPlay，Widevine+Playready，Playready+Fairplay，Widevine+Playready+Fairplay支持；
-cenc：PlayReady，Widevine，Widevine+Playready支持；
-
-若不填
-FairPlay 默认cbcs;
-PlayReady，Widevine 默认cenc;
-WideVine+FairPlay，Playready+Fairplay，Widevine+Playready+Fairplay默认cbcs;
-Widevine+Playready默认cenc;
+     * Get <p>加密方式，可选值：<br>cbcs：PlayReady，Widevine，FairPlay，WideVine+FairPlay，Widevine+Playready，Playready+Fairplay，Widevine+Playready+Fairplay支持；<br>cenc：PlayReady，Widevine，Widevine+Playready支持；</p><p>若不填<br>FairPlay 默认cbcs;<br>PlayReady，Widevine 默认cenc;<br>WideVine+FairPlay，Playready+Fairplay，Widevine+Playready+Fairplay默认cbcs;<br>Widevine+Playready默认cenc;</p> 
+     * @return EncryptionMethod <p>加密方式，可选值：<br>cbcs：PlayReady，Widevine，FairPlay，WideVine+FairPlay，Widevine+Playready，Playready+Fairplay，Widevine+Playready+Fairplay支持；<br>cenc：PlayReady，Widevine，Widevine+Playready支持；</p><p>若不填<br>FairPlay 默认cbcs;<br>PlayReady，Widevine 默认cenc;<br>WideVine+FairPlay，Playready+Fairplay，Widevine+Playready+Fairplay默认cbcs;<br>Widevine+Playready默认cenc;</p>
      */
     public String getEncryptionMethod() {
         return this.EncryptionMethod;
     }
 
     /**
-     * Set 加密方式，可选值：
-cbcs：PlayReady，Widevine，FairPlay，WideVine+FairPlay，Widevine+Playready，Playready+Fairplay，Widevine+Playready+Fairplay支持；
-cenc：PlayReady，Widevine，Widevine+Playready支持；
-
-若不填
-FairPlay 默认cbcs;
-PlayReady，Widevine 默认cenc;
-WideVine+FairPlay，Playready+Fairplay，Widevine+Playready+Fairplay默认cbcs;
-Widevine+Playready默认cenc;
-     * @param EncryptionMethod 加密方式，可选值：
-cbcs：PlayReady，Widevine，FairPlay，WideVine+FairPlay，Widevine+Playready，Playready+Fairplay，Widevine+Playready+Fairplay支持；
-cenc：PlayReady，Widevine，Widevine+Playready支持；
-
-若不填
-FairPlay 默认cbcs;
-PlayReady，Widevine 默认cenc;
-WideVine+FairPlay，Playready+Fairplay，Widevine+Playready+Fairplay默认cbcs;
-Widevine+Playready默认cenc;
+     * Set <p>加密方式，可选值：<br>cbcs：PlayReady，Widevine，FairPlay，WideVine+FairPlay，Widevine+Playready，Playready+Fairplay，Widevine+Playready+Fairplay支持；<br>cenc：PlayReady，Widevine，Widevine+Playready支持；</p><p>若不填<br>FairPlay 默认cbcs;<br>PlayReady，Widevine 默认cenc;<br>WideVine+FairPlay，Playready+Fairplay，Widevine+Playready+Fairplay默认cbcs;<br>Widevine+Playready默认cenc;</p>
+     * @param EncryptionMethod <p>加密方式，可选值：<br>cbcs：PlayReady，Widevine，FairPlay，WideVine+FairPlay，Widevine+Playready，Playready+Fairplay，Widevine+Playready+Fairplay支持；<br>cenc：PlayReady，Widevine，Widevine+Playready支持；</p><p>若不填<br>FairPlay 默认cbcs;<br>PlayReady，Widevine 默认cenc;<br>WideVine+FairPlay，Playready+Fairplay，Widevine+Playready+Fairplay默认cbcs;<br>Widevine+Playready默认cenc;</p>
      */
     public void setEncryptionMethod(String EncryptionMethod) {
         this.EncryptionMethod = EncryptionMethod;
     }
 
     /**
-     * Get 子流加密规则，默认 preset0
-preset0：全部子流使用同一个key加密；
-preset1：每个子流使用不同的key加密；
- 
-     * @return EncryptionPreset 子流加密规则，默认 preset0
-preset0：全部子流使用同一个key加密；
-preset1：每个子流使用不同的key加密；
-
+     * Get <p>子流加密规则，默认 preset0<br>preset0：全部子流使用同一个key加密；<br>preset1：每个子流使用不同的key加密；</p> 
+     * @return EncryptionPreset <p>子流加密规则，默认 preset0<br>preset0：全部子流使用同一个key加密；<br>preset1：每个子流使用不同的key加密；</p>
      */
     public String getEncryptionPreset() {
         return this.EncryptionPreset;
     }
 
     /**
-     * Set 子流加密规则，默认 preset0
-preset0：全部子流使用同一个key加密；
-preset1：每个子流使用不同的key加密；
-
-     * @param EncryptionPreset 子流加密规则，默认 preset0
-preset0：全部子流使用同一个key加密；
-preset1：每个子流使用不同的key加密；
-
+     * Set <p>子流加密规则，默认 preset0<br>preset0：全部子流使用同一个key加密；<br>preset1：每个子流使用不同的key加密；</p>
+     * @param EncryptionPreset <p>子流加密规则，默认 preset0<br>preset0：全部子流使用同一个key加密；<br>preset1：每个子流使用不同的key加密；</p>
      */
     public void setEncryptionPreset(String EncryptionPreset) {
         this.EncryptionPreset = EncryptionPreset;

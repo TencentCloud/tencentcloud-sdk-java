@@ -87,6 +87,13 @@ public class DescribeDBFeaturesResponse extends AbstractModel {
     private String TargetSubVersion;
 
     /**
+    * <p>单点故障时是否自动从半同步降级成异步</p>
+    */
+    @SerializedName("SemiSyncAuto")
+    @Expose
+    private Boolean SemiSyncAuto;
+
+    /**
     * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
     */
     @SerializedName("RequestId")
@@ -238,6 +245,22 @@ public class DescribeDBFeaturesResponse extends AbstractModel {
     }
 
     /**
+     * Get <p>单点故障时是否自动从半同步降级成异步</p> 
+     * @return SemiSyncAuto <p>单点故障时是否自动从半同步降级成异步</p>
+     */
+    public Boolean getSemiSyncAuto() {
+        return this.SemiSyncAuto;
+    }
+
+    /**
+     * Set <p>单点故障时是否自动从半同步降级成异步</p>
+     * @param SemiSyncAuto <p>单点故障时是否自动从半同步降级成异步</p>
+     */
+    public void setSemiSyncAuto(Boolean SemiSyncAuto) {
+        this.SemiSyncAuto = SemiSyncAuto;
+    }
+
+    /**
      * Get 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。 
      * @return RequestId 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
      */
@@ -288,6 +311,9 @@ public class DescribeDBFeaturesResponse extends AbstractModel {
         if (source.TargetSubVersion != null) {
             this.TargetSubVersion = new String(source.TargetSubVersion);
         }
+        if (source.SemiSyncAuto != null) {
+            this.SemiSyncAuto = new Boolean(source.SemiSyncAuto);
+        }
         if (source.RequestId != null) {
             this.RequestId = new String(source.RequestId);
         }
@@ -307,6 +333,7 @@ public class DescribeDBFeaturesResponse extends AbstractModel {
         this.setParamSimple(map, prefix + "IsSupportUpdateSubVersion", this.IsSupportUpdateSubVersion);
         this.setParamSimple(map, prefix + "CurrentSubVersion", this.CurrentSubVersion);
         this.setParamSimple(map, prefix + "TargetSubVersion", this.TargetSubVersion);
+        this.setParamSimple(map, prefix + "SemiSyncAuto", this.SemiSyncAuto);
         this.setParamSimple(map, prefix + "RequestId", this.RequestId);
 
     }

@@ -66,6 +66,20 @@ public class GatewayClusterInfo extends AbstractModel {
     private GatewayInfo [] GatewayList;
 
     /**
+    * <p>集群是否被禁用0：正常，1:禁用</p>
+    */
+    @SerializedName("ManualIsolated")
+    @Expose
+    private Long ManualIsolated;
+
+    /**
+    * <p>集群是否可用</p><p>枚举值：</p><ul><li>0： 可用</li><li>1： 不可用</li></ul>
+    */
+    @SerializedName("Available")
+    @Expose
+    private Long Available;
+
+    /**
      * Get <p>集群 ID。</p> 
      * @return ClusterId <p>集群 ID。</p>
      */
@@ -161,6 +175,38 @@ public class GatewayClusterInfo extends AbstractModel {
         this.GatewayList = GatewayList;
     }
 
+    /**
+     * Get <p>集群是否被禁用0：正常，1:禁用</p> 
+     * @return ManualIsolated <p>集群是否被禁用0：正常，1:禁用</p>
+     */
+    public Long getManualIsolated() {
+        return this.ManualIsolated;
+    }
+
+    /**
+     * Set <p>集群是否被禁用0：正常，1:禁用</p>
+     * @param ManualIsolated <p>集群是否被禁用0：正常，1:禁用</p>
+     */
+    public void setManualIsolated(Long ManualIsolated) {
+        this.ManualIsolated = ManualIsolated;
+    }
+
+    /**
+     * Get <p>集群是否可用</p><p>枚举值：</p><ul><li>0： 可用</li><li>1： 不可用</li></ul> 
+     * @return Available <p>集群是否可用</p><p>枚举值：</p><ul><li>0： 可用</li><li>1： 不可用</li></ul>
+     */
+    public Long getAvailable() {
+        return this.Available;
+    }
+
+    /**
+     * Set <p>集群是否可用</p><p>枚举值：</p><ul><li>0： 可用</li><li>1： 不可用</li></ul>
+     * @param Available <p>集群是否可用</p><p>枚举值：</p><ul><li>0： 可用</li><li>1： 不可用</li></ul>
+     */
+    public void setAvailable(Long Available) {
+        this.Available = Available;
+    }
+
     public GatewayClusterInfo() {
     }
 
@@ -190,6 +236,12 @@ public class GatewayClusterInfo extends AbstractModel {
                 this.GatewayList[i] = new GatewayInfo(source.GatewayList[i]);
             }
         }
+        if (source.ManualIsolated != null) {
+            this.ManualIsolated = new Long(source.ManualIsolated);
+        }
+        if (source.Available != null) {
+            this.Available = new Long(source.Available);
+        }
     }
 
 
@@ -203,6 +255,8 @@ public class GatewayClusterInfo extends AbstractModel {
         this.setParamSimple(map, prefix + "PublicIp", this.PublicIp);
         this.setParamSimple(map, prefix + "InstanceCount", this.InstanceCount);
         this.setParamArrayObj(map, prefix + "GatewayList.", this.GatewayList);
+        this.setParamSimple(map, prefix + "ManualIsolated", this.ManualIsolated);
+        this.setParamSimple(map, prefix + "Available", this.Available);
 
     }
 }

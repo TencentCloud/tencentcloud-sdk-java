@@ -24,46 +24,46 @@ import java.util.HashMap;
 public class DescribeProjectListRequest extends AbstractModel {
 
     /**
-    * 每页返回的最大项目数量，不填默认为10
+    * <p>每页返回的最大项目数量，不填默认为10</p>
     */
     @SerializedName("PageSize")
     @Expose
     private Long PageSize;
 
     /**
-    * 当前页码，不填默认为1（首页）
+    * <p>当前页码，不填默认为1（首页）</p>
     */
     @SerializedName("PageNumber")
     @Expose
     private Long PageNumber;
 
     /**
-     * Get 每页返回的最大项目数量，不填默认为10 
-     * @return PageSize 每页返回的最大项目数量，不填默认为10
+     * Get <p>每页返回的最大项目数量，不填默认为10</p> 
+     * @return PageSize <p>每页返回的最大项目数量，不填默认为10</p>
      */
     public Long getPageSize() {
         return this.PageSize;
     }
 
     /**
-     * Set 每页返回的最大项目数量，不填默认为10
-     * @param PageSize 每页返回的最大项目数量，不填默认为10
+     * Set <p>每页返回的最大项目数量，不填默认为10</p>
+     * @param PageSize <p>每页返回的最大项目数量，不填默认为10</p>
      */
     public void setPageSize(Long PageSize) {
         this.PageSize = PageSize;
     }
 
     /**
-     * Get 当前页码，不填默认为1（首页） 
-     * @return PageNumber 当前页码，不填默认为1（首页）
+     * Get <p>当前页码，不填默认为1（首页）</p> 
+     * @return PageNumber <p>当前页码，不填默认为1（首页）</p>
      */
     public Long getPageNumber() {
         return this.PageNumber;
     }
 
     /**
-     * Set 当前页码，不填默认为1（首页）
-     * @param PageNumber 当前页码，不填默认为1（首页）
+     * Set <p>当前页码，不填默认为1（首页）</p>
+     * @param PageNumber <p>当前页码，不填默认为1（首页）</p>
      */
     public void setPageNumber(Long PageNumber) {
         this.PageNumber = PageNumber;

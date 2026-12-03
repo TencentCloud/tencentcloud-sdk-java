@@ -24,28 +24,28 @@ import java.util.HashMap;
 public class LookUpEventsResponse extends AbstractModel {
 
     /**
-    * 查看更多日志的凭证
+    * <p>查看更多日志的凭证</p>
     */
     @SerializedName("NextToken")
     @Expose
     private String NextToken;
 
     /**
-    * 日志集合
+    * <p>日志集合</p>
     */
     @SerializedName("Events")
     @Expose
     private Event [] Events;
 
     /**
-    * 日志集合是否结束
+    * <p>日志集合是否结束</p>
     */
     @SerializedName("ListOver")
     @Expose
     private Boolean ListOver;
 
     /**
-    * 数量
+    * <p>数量</p>
     */
     @SerializedName("TotalCount")
     @Expose
@@ -59,64 +59,64 @@ public class LookUpEventsResponse extends AbstractModel {
     private String RequestId;
 
     /**
-     * Get 查看更多日志的凭证 
-     * @return NextToken 查看更多日志的凭证
+     * Get <p>查看更多日志的凭证</p> 
+     * @return NextToken <p>查看更多日志的凭证</p>
      */
     public String getNextToken() {
         return this.NextToken;
     }
 
     /**
-     * Set 查看更多日志的凭证
-     * @param NextToken 查看更多日志的凭证
+     * Set <p>查看更多日志的凭证</p>
+     * @param NextToken <p>查看更多日志的凭证</p>
      */
     public void setNextToken(String NextToken) {
         this.NextToken = NextToken;
     }
 
     /**
-     * Get 日志集合 
-     * @return Events 日志集合
+     * Get <p>日志集合</p> 
+     * @return Events <p>日志集合</p>
      */
     public Event [] getEvents() {
         return this.Events;
     }
 
     /**
-     * Set 日志集合
-     * @param Events 日志集合
+     * Set <p>日志集合</p>
+     * @param Events <p>日志集合</p>
      */
     public void setEvents(Event [] Events) {
         this.Events = Events;
     }
 
     /**
-     * Get 日志集合是否结束 
-     * @return ListOver 日志集合是否结束
+     * Get <p>日志集合是否结束</p> 
+     * @return ListOver <p>日志集合是否结束</p>
      */
     public Boolean getListOver() {
         return this.ListOver;
     }
 
     /**
-     * Set 日志集合是否结束
-     * @param ListOver 日志集合是否结束
+     * Set <p>日志集合是否结束</p>
+     * @param ListOver <p>日志集合是否结束</p>
      */
     public void setListOver(Boolean ListOver) {
         this.ListOver = ListOver;
     }
 
     /**
-     * Get 数量 
-     * @return TotalCount 数量
+     * Get <p>数量</p> 
+     * @return TotalCount <p>数量</p>
      */
     public Long getTotalCount() {
         return this.TotalCount;
     }
 
     /**
-     * Set 数量
-     * @param TotalCount 数量
+     * Set <p>数量</p>
+     * @param TotalCount <p>数量</p>
      */
     public void setTotalCount(Long TotalCount) {
         this.TotalCount = TotalCount;

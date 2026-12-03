@@ -24,7 +24,7 @@ import java.util.HashMap;
 public class CosPathInfo extends AbstractModel {
 
     /**
-    * 存储桶
+    * <p>存储桶</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("Bucket")
@@ -32,7 +32,7 @@ public class CosPathInfo extends AbstractModel {
     private String Bucket;
 
     /**
-    * 所在地域
+    * <p>所在地域</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("Region")
@@ -40,7 +40,7 @@ public class CosPathInfo extends AbstractModel {
     private String Region;
 
     /**
-    * 路径列表，目前只支持单个
+    * <p>路径列表，目前只支持单个</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("Paths")
@@ -48,9 +48,16 @@ public class CosPathInfo extends AbstractModel {
     private String [] Paths;
 
     /**
-     * Get 存储桶
+    * <p>COSFS 自定义挂载参数，用于覆盖 cosfs2 默认配置。</p>
+    */
+    @SerializedName("MountParams")
+    @Expose
+    private String MountParams;
+
+    /**
+     * Get <p>存储桶</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return Bucket 存储桶
+     * @return Bucket <p>存储桶</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public String getBucket() {
@@ -58,9 +65,9 @@ public class CosPathInfo extends AbstractModel {
     }
 
     /**
-     * Set 存储桶
+     * Set <p>存储桶</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param Bucket 存储桶
+     * @param Bucket <p>存储桶</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setBucket(String Bucket) {
@@ -68,9 +75,9 @@ public class CosPathInfo extends AbstractModel {
     }
 
     /**
-     * Get 所在地域
+     * Get <p>所在地域</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return Region 所在地域
+     * @return Region <p>所在地域</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public String getRegion() {
@@ -78,9 +85,9 @@ public class CosPathInfo extends AbstractModel {
     }
 
     /**
-     * Set 所在地域
+     * Set <p>所在地域</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param Region 所在地域
+     * @param Region <p>所在地域</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setRegion(String Region) {
@@ -88,9 +95,9 @@ public class CosPathInfo extends AbstractModel {
     }
 
     /**
-     * Get 路径列表，目前只支持单个
+     * Get <p>路径列表，目前只支持单个</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return Paths 路径列表，目前只支持单个
+     * @return Paths <p>路径列表，目前只支持单个</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public String [] getPaths() {
@@ -98,13 +105,29 @@ public class CosPathInfo extends AbstractModel {
     }
 
     /**
-     * Set 路径列表，目前只支持单个
+     * Set <p>路径列表，目前只支持单个</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param Paths 路径列表，目前只支持单个
+     * @param Paths <p>路径列表，目前只支持单个</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setPaths(String [] Paths) {
         this.Paths = Paths;
+    }
+
+    /**
+     * Get <p>COSFS 自定义挂载参数，用于覆盖 cosfs2 默认配置。</p> 
+     * @return MountParams <p>COSFS 自定义挂载参数，用于覆盖 cosfs2 默认配置。</p>
+     */
+    public String getMountParams() {
+        return this.MountParams;
+    }
+
+    /**
+     * Set <p>COSFS 自定义挂载参数，用于覆盖 cosfs2 默认配置。</p>
+     * @param MountParams <p>COSFS 自定义挂载参数，用于覆盖 cosfs2 默认配置。</p>
+     */
+    public void setMountParams(String MountParams) {
+        this.MountParams = MountParams;
     }
 
     public CosPathInfo() {
@@ -127,6 +150,9 @@ public class CosPathInfo extends AbstractModel {
                 this.Paths[i] = new String(source.Paths[i]);
             }
         }
+        if (source.MountParams != null) {
+            this.MountParams = new String(source.MountParams);
+        }
     }
 
 
@@ -137,6 +163,7 @@ public class CosPathInfo extends AbstractModel {
         this.setParamSimple(map, prefix + "Bucket", this.Bucket);
         this.setParamSimple(map, prefix + "Region", this.Region);
         this.setParamArraySimple(map, prefix + "Paths.", this.Paths);
+        this.setParamSimple(map, prefix + "MountParams", this.MountParams);
 
     }
 }

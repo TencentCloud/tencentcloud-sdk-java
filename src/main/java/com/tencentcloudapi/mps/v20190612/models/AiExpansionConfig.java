@@ -31,21 +31,21 @@ public class AiExpansionConfig extends AbstractModel {
     private String Switch;
 
     /**
-    * <p>目标比例，如 &quot;16:9&quot;</p>
+    * <p>扩图目标比例，需与 Width 或 Height 之一搭配使用，用于推算另一边（Width、Height 都指定时忽略）</p><p>入参限制：当前支持&quot;1:1&quot; &quot;3:2&quot; &quot;2:3&quot; &quot;3:4&quot; &quot;4:3&quot; &quot;4:5&quot; &quot;5:4&quot; &quot;9:16&quot; &quot;16:9&quot; &quot;21:9&quot;</p>
     */
     @SerializedName("AspectRatio")
     @Expose
     private String AspectRatio;
 
     /**
-    * <p>目标宽度（像素）</p><p>取值范围：[0, 2048]</p>
+    * <p>目标宽度，需与 Height 或 AspectRatio 搭配使用。 宽、高中较短的一边不能超过 2048（最大 4096×2048）</p><p>取值范围：[128, 4096]</p>
     */
     @SerializedName("Width")
     @Expose
     private Long Width;
 
     /**
-    * <p>目标高度（像素）</p><p>取值范围：[0, 2048]</p>
+    * <p>目标高度。需与 Width 或 AspectRatio 搭配使用。 宽、高中较短的一边不能超过 2048（最大 4096×2048）</p><p>取值范围：[128, 4096]</p>
     */
     @SerializedName("Height")
     @Expose
@@ -68,48 +68,48 @@ public class AiExpansionConfig extends AbstractModel {
     }
 
     /**
-     * Get <p>目标比例，如 &quot;16:9&quot;</p> 
-     * @return AspectRatio <p>目标比例，如 &quot;16:9&quot;</p>
+     * Get <p>扩图目标比例，需与 Width 或 Height 之一搭配使用，用于推算另一边（Width、Height 都指定时忽略）</p><p>入参限制：当前支持&quot;1:1&quot; &quot;3:2&quot; &quot;2:3&quot; &quot;3:4&quot; &quot;4:3&quot; &quot;4:5&quot; &quot;5:4&quot; &quot;9:16&quot; &quot;16:9&quot; &quot;21:9&quot;</p> 
+     * @return AspectRatio <p>扩图目标比例，需与 Width 或 Height 之一搭配使用，用于推算另一边（Width、Height 都指定时忽略）</p><p>入参限制：当前支持&quot;1:1&quot; &quot;3:2&quot; &quot;2:3&quot; &quot;3:4&quot; &quot;4:3&quot; &quot;4:5&quot; &quot;5:4&quot; &quot;9:16&quot; &quot;16:9&quot; &quot;21:9&quot;</p>
      */
     public String getAspectRatio() {
         return this.AspectRatio;
     }
 
     /**
-     * Set <p>目标比例，如 &quot;16:9&quot;</p>
-     * @param AspectRatio <p>目标比例，如 &quot;16:9&quot;</p>
+     * Set <p>扩图目标比例，需与 Width 或 Height 之一搭配使用，用于推算另一边（Width、Height 都指定时忽略）</p><p>入参限制：当前支持&quot;1:1&quot; &quot;3:2&quot; &quot;2:3&quot; &quot;3:4&quot; &quot;4:3&quot; &quot;4:5&quot; &quot;5:4&quot; &quot;9:16&quot; &quot;16:9&quot; &quot;21:9&quot;</p>
+     * @param AspectRatio <p>扩图目标比例，需与 Width 或 Height 之一搭配使用，用于推算另一边（Width、Height 都指定时忽略）</p><p>入参限制：当前支持&quot;1:1&quot; &quot;3:2&quot; &quot;2:3&quot; &quot;3:4&quot; &quot;4:3&quot; &quot;4:5&quot; &quot;5:4&quot; &quot;9:16&quot; &quot;16:9&quot; &quot;21:9&quot;</p>
      */
     public void setAspectRatio(String AspectRatio) {
         this.AspectRatio = AspectRatio;
     }
 
     /**
-     * Get <p>目标宽度（像素）</p><p>取值范围：[0, 2048]</p> 
-     * @return Width <p>目标宽度（像素）</p><p>取值范围：[0, 2048]</p>
+     * Get <p>目标宽度，需与 Height 或 AspectRatio 搭配使用。 宽、高中较短的一边不能超过 2048（最大 4096×2048）</p><p>取值范围：[128, 4096]</p> 
+     * @return Width <p>目标宽度，需与 Height 或 AspectRatio 搭配使用。 宽、高中较短的一边不能超过 2048（最大 4096×2048）</p><p>取值范围：[128, 4096]</p>
      */
     public Long getWidth() {
         return this.Width;
     }
 
     /**
-     * Set <p>目标宽度（像素）</p><p>取值范围：[0, 2048]</p>
-     * @param Width <p>目标宽度（像素）</p><p>取值范围：[0, 2048]</p>
+     * Set <p>目标宽度，需与 Height 或 AspectRatio 搭配使用。 宽、高中较短的一边不能超过 2048（最大 4096×2048）</p><p>取值范围：[128, 4096]</p>
+     * @param Width <p>目标宽度，需与 Height 或 AspectRatio 搭配使用。 宽、高中较短的一边不能超过 2048（最大 4096×2048）</p><p>取值范围：[128, 4096]</p>
      */
     public void setWidth(Long Width) {
         this.Width = Width;
     }
 
     /**
-     * Get <p>目标高度（像素）</p><p>取值范围：[0, 2048]</p> 
-     * @return Height <p>目标高度（像素）</p><p>取值范围：[0, 2048]</p>
+     * Get <p>目标高度。需与 Width 或 AspectRatio 搭配使用。 宽、高中较短的一边不能超过 2048（最大 4096×2048）</p><p>取值范围：[128, 4096]</p> 
+     * @return Height <p>目标高度。需与 Width 或 AspectRatio 搭配使用。 宽、高中较短的一边不能超过 2048（最大 4096×2048）</p><p>取值范围：[128, 4096]</p>
      */
     public Long getHeight() {
         return this.Height;
     }
 
     /**
-     * Set <p>目标高度（像素）</p><p>取值范围：[0, 2048]</p>
-     * @param Height <p>目标高度（像素）</p><p>取值范围：[0, 2048]</p>
+     * Set <p>目标高度。需与 Width 或 AspectRatio 搭配使用。 宽、高中较短的一边不能超过 2048（最大 4096×2048）</p><p>取值范围：[128, 4096]</p>
+     * @param Height <p>目标高度。需与 Width 或 AspectRatio 搭配使用。 宽、高中较短的一边不能超过 2048（最大 4096×2048）</p><p>取值范围：[128, 4096]</p>
      */
     public void setHeight(Long Height) {
         this.Height = Height;

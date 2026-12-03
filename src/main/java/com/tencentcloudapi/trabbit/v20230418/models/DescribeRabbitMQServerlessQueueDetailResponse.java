@@ -24,214 +24,221 @@ import java.util.HashMap;
 public class DescribeRabbitMQServerlessQueueDetailResponse extends AbstractModel {
 
     /**
-    * 实例id
+    * <p>实例id</p>
     */
     @SerializedName("InstanceId")
     @Expose
     private String InstanceId;
 
     /**
-    * Vhost参数
+    * <p>Vhost参数</p>
     */
     @SerializedName("VirtualHost")
     @Expose
     private String VirtualHost;
 
     /**
-    * 队列名称
+    * <p>队列名称</p>
     */
     @SerializedName("QueueName")
     @Expose
     private String QueueName;
 
     /**
-    * 队列类型,取值classic或quorum
+    * <p>队列类型,取值classic或quorum</p>
     */
     @SerializedName("QueueType")
     @Expose
     private String QueueType;
 
     /**
-    * 在线消费者数量
+    * <p>在线消费者数量</p>
     */
     @SerializedName("Consumers")
     @Expose
     private Long Consumers;
 
     /**
-    * 持久标记
+    * <p>持久标记</p>
     */
     @SerializedName("Durable")
     @Expose
     private Boolean Durable;
 
     /**
-    * 自动清除
+    * <p>自动清除</p>
     */
     @SerializedName("AutoDelete")
     @Expose
     private Boolean AutoDelete;
 
     /**
-    * 备注
+    * <p>备注</p>
     */
     @SerializedName("Remark")
     @Expose
     private String Remark;
 
     /**
-    * MessageTTL参数,classic类型专用
+    * <p>MessageTTL参数,classic类型专用</p>
     */
     @SerializedName("MessageTTL")
     @Expose
     private Long MessageTTL;
 
     /**
-    * AutoExpire参数
+    * <p>AutoExpire参数</p>
     */
     @SerializedName("AutoExpire")
     @Expose
     private Long AutoExpire;
 
     /**
-    * MaxLength参数
+    * <p>MaxLength参数</p>
     */
     @SerializedName("MaxLength")
     @Expose
     private Long MaxLength;
 
     /**
-    * MaxLengthBytes参数
+    * <p>MaxLengthBytes参数</p>
     */
     @SerializedName("MaxLengthBytes")
     @Expose
     private Long MaxLengthBytes;
 
     /**
-    * DeliveryLimit参数,quorum类型专用
+    * <p>DeliveryLimit参数,quorum类型专用</p>
     */
     @SerializedName("DeliveryLimit")
     @Expose
     private Long DeliveryLimit;
 
     /**
-    * OverflowBehaviour参数,取值为drop-head, reject-publish或reject-publish-dlx
+    * <p>OverflowBehaviour参数,取值为drop-head, reject-publish或reject-publish-dlx</p>
     */
     @SerializedName("OverflowBehaviour")
     @Expose
     private String OverflowBehaviour;
 
     /**
-    * DeadLetterExchange参数
+    * <p>DeadLetterExchange参数</p>
     */
     @SerializedName("DeadLetterExchange")
     @Expose
     private String DeadLetterExchange;
 
     /**
-    * DeadLetterRoutingKey参数
+    * <p>DeadLetterRoutingKey参数</p>
     */
     @SerializedName("DeadLetterRoutingKey")
     @Expose
     private String DeadLetterRoutingKey;
 
     /**
-    * SingleActiveConsumer参数
+    * <p>SingleActiveConsumer参数</p>
     */
     @SerializedName("SingleActiveConsumer")
     @Expose
     private Boolean SingleActiveConsumer;
 
     /**
-    * MaximumPriority参数,classic类型专用
+    * <p>MaximumPriority参数,classic类型专用</p>
     */
     @SerializedName("MaximumPriority")
     @Expose
     private Long MaximumPriority;
 
     /**
-    * LazyMode参数,classic类型专用
+    * <p>LazyMode参数,classic类型专用</p>
     */
     @SerializedName("LazyMode")
     @Expose
     private Boolean LazyMode;
 
     /**
-    * MasterLocator参数,classic类型专用
+    * <p>MasterLocator参数,classic类型专用</p>
     */
     @SerializedName("MasterLocator")
     @Expose
     private String MasterLocator;
 
     /**
-    * MaxInMemoryLength参数,quorum类型专用
+    * <p>MaxInMemoryLength参数,quorum类型专用</p>
     */
     @SerializedName("MaxInMemoryLength")
     @Expose
     private Long MaxInMemoryLength;
 
     /**
-    * MaxInMemoryBytes参数,quorum类型专用
+    * <p>MaxInMemoryBytes参数,quorum类型专用</p>
     */
     @SerializedName("MaxInMemoryBytes")
     @Expose
     private Long MaxInMemoryBytes;
 
     /**
-    * 创建时间戳,单位秒
+    * <p>创建时间戳,单位秒</p>
     */
     @SerializedName("CreateTime")
     @Expose
     private Long CreateTime;
 
     /**
-    * 节点
+    * <p>节点</p>
     */
     @SerializedName("Node")
     @Expose
     private String Node;
 
     /**
-    * 仲裁队列死信一致性策略
+    * <p>仲裁队列死信一致性策略</p>
     */
     @SerializedName("DeadLetterStrategy")
     @Expose
     private String DeadLetterStrategy;
 
     /**
-    * 仲裁队列的领导者选举策略
+    * <p>仲裁队列的领导者选举策略</p>
     */
     @SerializedName("QueueLeaderLocator")
     @Expose
     private String QueueLeaderLocator;
 
     /**
-    * 仲裁队列的初始副本组大小
+    * <p>仲裁队列的初始副本组大小</p>
     */
     @SerializedName("QuorumInitialGroupSize")
     @Expose
     private Long QuorumInitialGroupSize;
 
     /**
-    * 是否为独占队列
+    * <p>是否为独占队列</p>
     */
     @SerializedName("Exclusive")
     @Expose
     private Boolean Exclusive;
 
     /**
-    * 生效的策略名
+    * <p>生效的策略名</p>
     */
     @SerializedName("Policy")
     @Expose
     private String Policy;
 
     /**
-    * 扩展参数 key-value
+    * <p>扩展参数 key-value</p>
     */
     @SerializedName("Arguments")
     @Expose
     private String Arguments;
+
+    /**
+    * <p>消费超时时间</p><p>单位：分</p><p>默认值：30</p>
+    */
+    @SerializedName("ConsumerTimeout")
+    @Expose
+    private Long ConsumerTimeout;
 
     /**
     * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
@@ -241,483 +248,499 @@ public class DescribeRabbitMQServerlessQueueDetailResponse extends AbstractModel
     private String RequestId;
 
     /**
-     * Get 实例id 
-     * @return InstanceId 实例id
+     * Get <p>实例id</p> 
+     * @return InstanceId <p>实例id</p>
      */
     public String getInstanceId() {
         return this.InstanceId;
     }
 
     /**
-     * Set 实例id
-     * @param InstanceId 实例id
+     * Set <p>实例id</p>
+     * @param InstanceId <p>实例id</p>
      */
     public void setInstanceId(String InstanceId) {
         this.InstanceId = InstanceId;
     }
 
     /**
-     * Get Vhost参数 
-     * @return VirtualHost Vhost参数
+     * Get <p>Vhost参数</p> 
+     * @return VirtualHost <p>Vhost参数</p>
      */
     public String getVirtualHost() {
         return this.VirtualHost;
     }
 
     /**
-     * Set Vhost参数
-     * @param VirtualHost Vhost参数
+     * Set <p>Vhost参数</p>
+     * @param VirtualHost <p>Vhost参数</p>
      */
     public void setVirtualHost(String VirtualHost) {
         this.VirtualHost = VirtualHost;
     }
 
     /**
-     * Get 队列名称 
-     * @return QueueName 队列名称
+     * Get <p>队列名称</p> 
+     * @return QueueName <p>队列名称</p>
      */
     public String getQueueName() {
         return this.QueueName;
     }
 
     /**
-     * Set 队列名称
-     * @param QueueName 队列名称
+     * Set <p>队列名称</p>
+     * @param QueueName <p>队列名称</p>
      */
     public void setQueueName(String QueueName) {
         this.QueueName = QueueName;
     }
 
     /**
-     * Get 队列类型,取值classic或quorum 
-     * @return QueueType 队列类型,取值classic或quorum
+     * Get <p>队列类型,取值classic或quorum</p> 
+     * @return QueueType <p>队列类型,取值classic或quorum</p>
      */
     public String getQueueType() {
         return this.QueueType;
     }
 
     /**
-     * Set 队列类型,取值classic或quorum
-     * @param QueueType 队列类型,取值classic或quorum
+     * Set <p>队列类型,取值classic或quorum</p>
+     * @param QueueType <p>队列类型,取值classic或quorum</p>
      */
     public void setQueueType(String QueueType) {
         this.QueueType = QueueType;
     }
 
     /**
-     * Get 在线消费者数量 
-     * @return Consumers 在线消费者数量
+     * Get <p>在线消费者数量</p> 
+     * @return Consumers <p>在线消费者数量</p>
      */
     public Long getConsumers() {
         return this.Consumers;
     }
 
     /**
-     * Set 在线消费者数量
-     * @param Consumers 在线消费者数量
+     * Set <p>在线消费者数量</p>
+     * @param Consumers <p>在线消费者数量</p>
      */
     public void setConsumers(Long Consumers) {
         this.Consumers = Consumers;
     }
 
     /**
-     * Get 持久标记 
-     * @return Durable 持久标记
+     * Get <p>持久标记</p> 
+     * @return Durable <p>持久标记</p>
      */
     public Boolean getDurable() {
         return this.Durable;
     }
 
     /**
-     * Set 持久标记
-     * @param Durable 持久标记
+     * Set <p>持久标记</p>
+     * @param Durable <p>持久标记</p>
      */
     public void setDurable(Boolean Durable) {
         this.Durable = Durable;
     }
 
     /**
-     * Get 自动清除 
-     * @return AutoDelete 自动清除
+     * Get <p>自动清除</p> 
+     * @return AutoDelete <p>自动清除</p>
      */
     public Boolean getAutoDelete() {
         return this.AutoDelete;
     }
 
     /**
-     * Set 自动清除
-     * @param AutoDelete 自动清除
+     * Set <p>自动清除</p>
+     * @param AutoDelete <p>自动清除</p>
      */
     public void setAutoDelete(Boolean AutoDelete) {
         this.AutoDelete = AutoDelete;
     }
 
     /**
-     * Get 备注 
-     * @return Remark 备注
+     * Get <p>备注</p> 
+     * @return Remark <p>备注</p>
      */
     public String getRemark() {
         return this.Remark;
     }
 
     /**
-     * Set 备注
-     * @param Remark 备注
+     * Set <p>备注</p>
+     * @param Remark <p>备注</p>
      */
     public void setRemark(String Remark) {
         this.Remark = Remark;
     }
 
     /**
-     * Get MessageTTL参数,classic类型专用 
-     * @return MessageTTL MessageTTL参数,classic类型专用
+     * Get <p>MessageTTL参数,classic类型专用</p> 
+     * @return MessageTTL <p>MessageTTL参数,classic类型专用</p>
      */
     public Long getMessageTTL() {
         return this.MessageTTL;
     }
 
     /**
-     * Set MessageTTL参数,classic类型专用
-     * @param MessageTTL MessageTTL参数,classic类型专用
+     * Set <p>MessageTTL参数,classic类型专用</p>
+     * @param MessageTTL <p>MessageTTL参数,classic类型专用</p>
      */
     public void setMessageTTL(Long MessageTTL) {
         this.MessageTTL = MessageTTL;
     }
 
     /**
-     * Get AutoExpire参数 
-     * @return AutoExpire AutoExpire参数
+     * Get <p>AutoExpire参数</p> 
+     * @return AutoExpire <p>AutoExpire参数</p>
      */
     public Long getAutoExpire() {
         return this.AutoExpire;
     }
 
     /**
-     * Set AutoExpire参数
-     * @param AutoExpire AutoExpire参数
+     * Set <p>AutoExpire参数</p>
+     * @param AutoExpire <p>AutoExpire参数</p>
      */
     public void setAutoExpire(Long AutoExpire) {
         this.AutoExpire = AutoExpire;
     }
 
     /**
-     * Get MaxLength参数 
-     * @return MaxLength MaxLength参数
+     * Get <p>MaxLength参数</p> 
+     * @return MaxLength <p>MaxLength参数</p>
      */
     public Long getMaxLength() {
         return this.MaxLength;
     }
 
     /**
-     * Set MaxLength参数
-     * @param MaxLength MaxLength参数
+     * Set <p>MaxLength参数</p>
+     * @param MaxLength <p>MaxLength参数</p>
      */
     public void setMaxLength(Long MaxLength) {
         this.MaxLength = MaxLength;
     }
 
     /**
-     * Get MaxLengthBytes参数 
-     * @return MaxLengthBytes MaxLengthBytes参数
+     * Get <p>MaxLengthBytes参数</p> 
+     * @return MaxLengthBytes <p>MaxLengthBytes参数</p>
      */
     public Long getMaxLengthBytes() {
         return this.MaxLengthBytes;
     }
 
     /**
-     * Set MaxLengthBytes参数
-     * @param MaxLengthBytes MaxLengthBytes参数
+     * Set <p>MaxLengthBytes参数</p>
+     * @param MaxLengthBytes <p>MaxLengthBytes参数</p>
      */
     public void setMaxLengthBytes(Long MaxLengthBytes) {
         this.MaxLengthBytes = MaxLengthBytes;
     }
 
     /**
-     * Get DeliveryLimit参数,quorum类型专用 
-     * @return DeliveryLimit DeliveryLimit参数,quorum类型专用
+     * Get <p>DeliveryLimit参数,quorum类型专用</p> 
+     * @return DeliveryLimit <p>DeliveryLimit参数,quorum类型专用</p>
      */
     public Long getDeliveryLimit() {
         return this.DeliveryLimit;
     }
 
     /**
-     * Set DeliveryLimit参数,quorum类型专用
-     * @param DeliveryLimit DeliveryLimit参数,quorum类型专用
+     * Set <p>DeliveryLimit参数,quorum类型专用</p>
+     * @param DeliveryLimit <p>DeliveryLimit参数,quorum类型专用</p>
      */
     public void setDeliveryLimit(Long DeliveryLimit) {
         this.DeliveryLimit = DeliveryLimit;
     }
 
     /**
-     * Get OverflowBehaviour参数,取值为drop-head, reject-publish或reject-publish-dlx 
-     * @return OverflowBehaviour OverflowBehaviour参数,取值为drop-head, reject-publish或reject-publish-dlx
+     * Get <p>OverflowBehaviour参数,取值为drop-head, reject-publish或reject-publish-dlx</p> 
+     * @return OverflowBehaviour <p>OverflowBehaviour参数,取值为drop-head, reject-publish或reject-publish-dlx</p>
      */
     public String getOverflowBehaviour() {
         return this.OverflowBehaviour;
     }
 
     /**
-     * Set OverflowBehaviour参数,取值为drop-head, reject-publish或reject-publish-dlx
-     * @param OverflowBehaviour OverflowBehaviour参数,取值为drop-head, reject-publish或reject-publish-dlx
+     * Set <p>OverflowBehaviour参数,取值为drop-head, reject-publish或reject-publish-dlx</p>
+     * @param OverflowBehaviour <p>OverflowBehaviour参数,取值为drop-head, reject-publish或reject-publish-dlx</p>
      */
     public void setOverflowBehaviour(String OverflowBehaviour) {
         this.OverflowBehaviour = OverflowBehaviour;
     }
 
     /**
-     * Get DeadLetterExchange参数 
-     * @return DeadLetterExchange DeadLetterExchange参数
+     * Get <p>DeadLetterExchange参数</p> 
+     * @return DeadLetterExchange <p>DeadLetterExchange参数</p>
      */
     public String getDeadLetterExchange() {
         return this.DeadLetterExchange;
     }
 
     /**
-     * Set DeadLetterExchange参数
-     * @param DeadLetterExchange DeadLetterExchange参数
+     * Set <p>DeadLetterExchange参数</p>
+     * @param DeadLetterExchange <p>DeadLetterExchange参数</p>
      */
     public void setDeadLetterExchange(String DeadLetterExchange) {
         this.DeadLetterExchange = DeadLetterExchange;
     }
 
     /**
-     * Get DeadLetterRoutingKey参数 
-     * @return DeadLetterRoutingKey DeadLetterRoutingKey参数
+     * Get <p>DeadLetterRoutingKey参数</p> 
+     * @return DeadLetterRoutingKey <p>DeadLetterRoutingKey参数</p>
      */
     public String getDeadLetterRoutingKey() {
         return this.DeadLetterRoutingKey;
     }
 
     /**
-     * Set DeadLetterRoutingKey参数
-     * @param DeadLetterRoutingKey DeadLetterRoutingKey参数
+     * Set <p>DeadLetterRoutingKey参数</p>
+     * @param DeadLetterRoutingKey <p>DeadLetterRoutingKey参数</p>
      */
     public void setDeadLetterRoutingKey(String DeadLetterRoutingKey) {
         this.DeadLetterRoutingKey = DeadLetterRoutingKey;
     }
 
     /**
-     * Get SingleActiveConsumer参数 
-     * @return SingleActiveConsumer SingleActiveConsumer参数
+     * Get <p>SingleActiveConsumer参数</p> 
+     * @return SingleActiveConsumer <p>SingleActiveConsumer参数</p>
      */
     public Boolean getSingleActiveConsumer() {
         return this.SingleActiveConsumer;
     }
 
     /**
-     * Set SingleActiveConsumer参数
-     * @param SingleActiveConsumer SingleActiveConsumer参数
+     * Set <p>SingleActiveConsumer参数</p>
+     * @param SingleActiveConsumer <p>SingleActiveConsumer参数</p>
      */
     public void setSingleActiveConsumer(Boolean SingleActiveConsumer) {
         this.SingleActiveConsumer = SingleActiveConsumer;
     }
 
     /**
-     * Get MaximumPriority参数,classic类型专用 
-     * @return MaximumPriority MaximumPriority参数,classic类型专用
+     * Get <p>MaximumPriority参数,classic类型专用</p> 
+     * @return MaximumPriority <p>MaximumPriority参数,classic类型专用</p>
      */
     public Long getMaximumPriority() {
         return this.MaximumPriority;
     }
 
     /**
-     * Set MaximumPriority参数,classic类型专用
-     * @param MaximumPriority MaximumPriority参数,classic类型专用
+     * Set <p>MaximumPriority参数,classic类型专用</p>
+     * @param MaximumPriority <p>MaximumPriority参数,classic类型专用</p>
      */
     public void setMaximumPriority(Long MaximumPriority) {
         this.MaximumPriority = MaximumPriority;
     }
 
     /**
-     * Get LazyMode参数,classic类型专用 
-     * @return LazyMode LazyMode参数,classic类型专用
+     * Get <p>LazyMode参数,classic类型专用</p> 
+     * @return LazyMode <p>LazyMode参数,classic类型专用</p>
      */
     public Boolean getLazyMode() {
         return this.LazyMode;
     }
 
     /**
-     * Set LazyMode参数,classic类型专用
-     * @param LazyMode LazyMode参数,classic类型专用
+     * Set <p>LazyMode参数,classic类型专用</p>
+     * @param LazyMode <p>LazyMode参数,classic类型专用</p>
      */
     public void setLazyMode(Boolean LazyMode) {
         this.LazyMode = LazyMode;
     }
 
     /**
-     * Get MasterLocator参数,classic类型专用 
-     * @return MasterLocator MasterLocator参数,classic类型专用
+     * Get <p>MasterLocator参数,classic类型专用</p> 
+     * @return MasterLocator <p>MasterLocator参数,classic类型专用</p>
      */
     public String getMasterLocator() {
         return this.MasterLocator;
     }
 
     /**
-     * Set MasterLocator参数,classic类型专用
-     * @param MasterLocator MasterLocator参数,classic类型专用
+     * Set <p>MasterLocator参数,classic类型专用</p>
+     * @param MasterLocator <p>MasterLocator参数,classic类型专用</p>
      */
     public void setMasterLocator(String MasterLocator) {
         this.MasterLocator = MasterLocator;
     }
 
     /**
-     * Get MaxInMemoryLength参数,quorum类型专用 
-     * @return MaxInMemoryLength MaxInMemoryLength参数,quorum类型专用
+     * Get <p>MaxInMemoryLength参数,quorum类型专用</p> 
+     * @return MaxInMemoryLength <p>MaxInMemoryLength参数,quorum类型专用</p>
      */
     public Long getMaxInMemoryLength() {
         return this.MaxInMemoryLength;
     }
 
     /**
-     * Set MaxInMemoryLength参数,quorum类型专用
-     * @param MaxInMemoryLength MaxInMemoryLength参数,quorum类型专用
+     * Set <p>MaxInMemoryLength参数,quorum类型专用</p>
+     * @param MaxInMemoryLength <p>MaxInMemoryLength参数,quorum类型专用</p>
      */
     public void setMaxInMemoryLength(Long MaxInMemoryLength) {
         this.MaxInMemoryLength = MaxInMemoryLength;
     }
 
     /**
-     * Get MaxInMemoryBytes参数,quorum类型专用 
-     * @return MaxInMemoryBytes MaxInMemoryBytes参数,quorum类型专用
+     * Get <p>MaxInMemoryBytes参数,quorum类型专用</p> 
+     * @return MaxInMemoryBytes <p>MaxInMemoryBytes参数,quorum类型专用</p>
      */
     public Long getMaxInMemoryBytes() {
         return this.MaxInMemoryBytes;
     }
 
     /**
-     * Set MaxInMemoryBytes参数,quorum类型专用
-     * @param MaxInMemoryBytes MaxInMemoryBytes参数,quorum类型专用
+     * Set <p>MaxInMemoryBytes参数,quorum类型专用</p>
+     * @param MaxInMemoryBytes <p>MaxInMemoryBytes参数,quorum类型专用</p>
      */
     public void setMaxInMemoryBytes(Long MaxInMemoryBytes) {
         this.MaxInMemoryBytes = MaxInMemoryBytes;
     }
 
     /**
-     * Get 创建时间戳,单位秒 
-     * @return CreateTime 创建时间戳,单位秒
+     * Get <p>创建时间戳,单位秒</p> 
+     * @return CreateTime <p>创建时间戳,单位秒</p>
      */
     public Long getCreateTime() {
         return this.CreateTime;
     }
 
     /**
-     * Set 创建时间戳,单位秒
-     * @param CreateTime 创建时间戳,单位秒
+     * Set <p>创建时间戳,单位秒</p>
+     * @param CreateTime <p>创建时间戳,单位秒</p>
      */
     public void setCreateTime(Long CreateTime) {
         this.CreateTime = CreateTime;
     }
 
     /**
-     * Get 节点 
-     * @return Node 节点
+     * Get <p>节点</p> 
+     * @return Node <p>节点</p>
      */
     public String getNode() {
         return this.Node;
     }
 
     /**
-     * Set 节点
-     * @param Node 节点
+     * Set <p>节点</p>
+     * @param Node <p>节点</p>
      */
     public void setNode(String Node) {
         this.Node = Node;
     }
 
     /**
-     * Get 仲裁队列死信一致性策略 
-     * @return DeadLetterStrategy 仲裁队列死信一致性策略
+     * Get <p>仲裁队列死信一致性策略</p> 
+     * @return DeadLetterStrategy <p>仲裁队列死信一致性策略</p>
      */
     public String getDeadLetterStrategy() {
         return this.DeadLetterStrategy;
     }
 
     /**
-     * Set 仲裁队列死信一致性策略
-     * @param DeadLetterStrategy 仲裁队列死信一致性策略
+     * Set <p>仲裁队列死信一致性策略</p>
+     * @param DeadLetterStrategy <p>仲裁队列死信一致性策略</p>
      */
     public void setDeadLetterStrategy(String DeadLetterStrategy) {
         this.DeadLetterStrategy = DeadLetterStrategy;
     }
 
     /**
-     * Get 仲裁队列的领导者选举策略 
-     * @return QueueLeaderLocator 仲裁队列的领导者选举策略
+     * Get <p>仲裁队列的领导者选举策略</p> 
+     * @return QueueLeaderLocator <p>仲裁队列的领导者选举策略</p>
      */
     public String getQueueLeaderLocator() {
         return this.QueueLeaderLocator;
     }
 
     /**
-     * Set 仲裁队列的领导者选举策略
-     * @param QueueLeaderLocator 仲裁队列的领导者选举策略
+     * Set <p>仲裁队列的领导者选举策略</p>
+     * @param QueueLeaderLocator <p>仲裁队列的领导者选举策略</p>
      */
     public void setQueueLeaderLocator(String QueueLeaderLocator) {
         this.QueueLeaderLocator = QueueLeaderLocator;
     }
 
     /**
-     * Get 仲裁队列的初始副本组大小 
-     * @return QuorumInitialGroupSize 仲裁队列的初始副本组大小
+     * Get <p>仲裁队列的初始副本组大小</p> 
+     * @return QuorumInitialGroupSize <p>仲裁队列的初始副本组大小</p>
      */
     public Long getQuorumInitialGroupSize() {
         return this.QuorumInitialGroupSize;
     }
 
     /**
-     * Set 仲裁队列的初始副本组大小
-     * @param QuorumInitialGroupSize 仲裁队列的初始副本组大小
+     * Set <p>仲裁队列的初始副本组大小</p>
+     * @param QuorumInitialGroupSize <p>仲裁队列的初始副本组大小</p>
      */
     public void setQuorumInitialGroupSize(Long QuorumInitialGroupSize) {
         this.QuorumInitialGroupSize = QuorumInitialGroupSize;
     }
 
     /**
-     * Get 是否为独占队列 
-     * @return Exclusive 是否为独占队列
+     * Get <p>是否为独占队列</p> 
+     * @return Exclusive <p>是否为独占队列</p>
      */
     public Boolean getExclusive() {
         return this.Exclusive;
     }
 
     /**
-     * Set 是否为独占队列
-     * @param Exclusive 是否为独占队列
+     * Set <p>是否为独占队列</p>
+     * @param Exclusive <p>是否为独占队列</p>
      */
     public void setExclusive(Boolean Exclusive) {
         this.Exclusive = Exclusive;
     }
 
     /**
-     * Get 生效的策略名 
-     * @return Policy 生效的策略名
+     * Get <p>生效的策略名</p> 
+     * @return Policy <p>生效的策略名</p>
      */
     public String getPolicy() {
         return this.Policy;
     }
 
     /**
-     * Set 生效的策略名
-     * @param Policy 生效的策略名
+     * Set <p>生效的策略名</p>
+     * @param Policy <p>生效的策略名</p>
      */
     public void setPolicy(String Policy) {
         this.Policy = Policy;
     }
 
     /**
-     * Get 扩展参数 key-value 
-     * @return Arguments 扩展参数 key-value
+     * Get <p>扩展参数 key-value</p> 
+     * @return Arguments <p>扩展参数 key-value</p>
      */
     public String getArguments() {
         return this.Arguments;
     }
 
     /**
-     * Set 扩展参数 key-value
-     * @param Arguments 扩展参数 key-value
+     * Set <p>扩展参数 key-value</p>
+     * @param Arguments <p>扩展参数 key-value</p>
      */
     public void setArguments(String Arguments) {
         this.Arguments = Arguments;
+    }
+
+    /**
+     * Get <p>消费超时时间</p><p>单位：分</p><p>默认值：30</p> 
+     * @return ConsumerTimeout <p>消费超时时间</p><p>单位：分</p><p>默认值：30</p>
+     */
+    public Long getConsumerTimeout() {
+        return this.ConsumerTimeout;
+    }
+
+    /**
+     * Set <p>消费超时时间</p><p>单位：分</p><p>默认值：30</p>
+     * @param ConsumerTimeout <p>消费超时时间</p><p>单位：分</p><p>默认值：30</p>
+     */
+    public void setConsumerTimeout(Long ConsumerTimeout) {
+        this.ConsumerTimeout = ConsumerTimeout;
     }
 
     /**
@@ -834,6 +857,9 @@ public class DescribeRabbitMQServerlessQueueDetailResponse extends AbstractModel
         if (source.Arguments != null) {
             this.Arguments = new String(source.Arguments);
         }
+        if (source.ConsumerTimeout != null) {
+            this.ConsumerTimeout = new Long(source.ConsumerTimeout);
+        }
         if (source.RequestId != null) {
             this.RequestId = new String(source.RequestId);
         }
@@ -874,6 +900,7 @@ public class DescribeRabbitMQServerlessQueueDetailResponse extends AbstractModel
         this.setParamSimple(map, prefix + "Exclusive", this.Exclusive);
         this.setParamSimple(map, prefix + "Policy", this.Policy);
         this.setParamSimple(map, prefix + "Arguments", this.Arguments);
+        this.setParamSimple(map, prefix + "ConsumerTimeout", this.ConsumerTimeout);
         this.setParamSimple(map, prefix + "RequestId", this.RequestId);
 
     }

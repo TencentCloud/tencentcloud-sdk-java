@@ -24,26 +24,49 @@ import java.util.HashMap;
 public class RecordPlaybackUrl extends AbstractModel {
 
     /**
-    * hls回放url
+    * <p>hls回放url</p>
     */
     @SerializedName("Hls")
     @Expose
     private String Hls;
 
     /**
-     * Get hls回放url 
-     * @return Hls hls回放url
+    * <p>flv播放地址</p>
+    */
+    @SerializedName("Flv")
+    @Expose
+    private String Flv;
+
+    /**
+     * Get <p>hls回放url</p> 
+     * @return Hls <p>hls回放url</p>
      */
     public String getHls() {
         return this.Hls;
     }
 
     /**
-     * Set hls回放url
-     * @param Hls hls回放url
+     * Set <p>hls回放url</p>
+     * @param Hls <p>hls回放url</p>
      */
     public void setHls(String Hls) {
         this.Hls = Hls;
+    }
+
+    /**
+     * Get <p>flv播放地址</p> 
+     * @return Flv <p>flv播放地址</p>
+     */
+    public String getFlv() {
+        return this.Flv;
+    }
+
+    /**
+     * Set <p>flv播放地址</p>
+     * @param Flv <p>flv播放地址</p>
+     */
+    public void setFlv(String Flv) {
+        this.Flv = Flv;
     }
 
     public RecordPlaybackUrl() {
@@ -57,6 +80,9 @@ public class RecordPlaybackUrl extends AbstractModel {
         if (source.Hls != null) {
             this.Hls = new String(source.Hls);
         }
+        if (source.Flv != null) {
+            this.Flv = new String(source.Flv);
+        }
     }
 
 
@@ -65,6 +91,7 @@ public class RecordPlaybackUrl extends AbstractModel {
      */
     public void toMap(HashMap<String, String> map, String prefix) {
         this.setParamSimple(map, prefix + "Hls", this.Hls);
+        this.setParamSimple(map, prefix + "Flv", this.Flv);
 
     }
 }

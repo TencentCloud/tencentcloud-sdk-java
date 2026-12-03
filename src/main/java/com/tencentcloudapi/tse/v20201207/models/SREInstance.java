@@ -325,6 +325,13 @@ public class SREInstance extends AbstractModel {
     private MaintenanceWindow [] MaintenanceWindow;
 
     /**
+    * <p>标签信息</p>
+    */
+    @SerializedName("TagInfos")
+    @Expose
+    private InstanceTagInfo [] TagInfos;
+
+    /**
      * Get <p>实例ID</p> 
      * @return InstanceId <p>实例ID</p>
      */
@@ -1012,6 +1019,22 @@ public class SREInstance extends AbstractModel {
         this.MaintenanceWindow = MaintenanceWindow;
     }
 
+    /**
+     * Get <p>标签信息</p> 
+     * @return TagInfos <p>标签信息</p>
+     */
+    public InstanceTagInfo [] getTagInfos() {
+        return this.TagInfos;
+    }
+
+    /**
+     * Set <p>标签信息</p>
+     * @param TagInfos <p>标签信息</p>
+     */
+    public void setTagInfos(InstanceTagInfo [] TagInfos) {
+        this.TagInfos = TagInfos;
+    }
+
     public SREInstance() {
     }
 
@@ -1176,6 +1199,12 @@ public class SREInstance extends AbstractModel {
                 this.MaintenanceWindow[i] = new MaintenanceWindow(source.MaintenanceWindow[i]);
             }
         }
+        if (source.TagInfos != null) {
+            this.TagInfos = new InstanceTagInfo[source.TagInfos.length];
+            for (int i = 0; i < source.TagInfos.length; i++) {
+                this.TagInfos[i] = new InstanceTagInfo(source.TagInfos[i]);
+            }
+        }
     }
 
 
@@ -1226,6 +1255,7 @@ public class SREInstance extends AbstractModel {
         this.setParamSimple(map, prefix + "MutationEnabled", this.MutationEnabled);
         this.setParamSimple(map, prefix + "MaxCapacityLimitEnabled", this.MaxCapacityLimitEnabled);
         this.setParamArrayObj(map, prefix + "MaintenanceWindow.", this.MaintenanceWindow);
+        this.setParamArrayObj(map, prefix + "TagInfos.", this.TagInfos);
 
     }
 }

@@ -24,46 +24,46 @@ import java.util.HashMap;
 public class ExecuteFunctionRequest extends AbstractModel {
 
     /**
-    * 调用后端接口名称。
+    * <p>调用后端接口名称。</p>
     */
     @SerializedName("FunctionName")
     @Expose
     private String FunctionName;
 
     /**
-    * 接口参数，具体参数格式调用时与后端协调。
+    * <p>接口参数，具体参数格式调用时与后端协调。</p>
     */
     @SerializedName("FunctionArg")
     @Expose
     private String FunctionArg;
 
     /**
-     * Get 调用后端接口名称。 
-     * @return FunctionName 调用后端接口名称。
+     * Get <p>调用后端接口名称。</p> 
+     * @return FunctionName <p>调用后端接口名称。</p>
      */
     public String getFunctionName() {
         return this.FunctionName;
     }
 
     /**
-     * Set 调用后端接口名称。
-     * @param FunctionName 调用后端接口名称。
+     * Set <p>调用后端接口名称。</p>
+     * @param FunctionName <p>调用后端接口名称。</p>
      */
     public void setFunctionName(String FunctionName) {
         this.FunctionName = FunctionName;
     }
 
     /**
-     * Get 接口参数，具体参数格式调用时与后端协调。 
-     * @return FunctionArg 接口参数，具体参数格式调用时与后端协调。
+     * Get <p>接口参数，具体参数格式调用时与后端协调。</p> 
+     * @return FunctionArg <p>接口参数，具体参数格式调用时与后端协调。</p>
      */
     public String getFunctionArg() {
         return this.FunctionArg;
     }
 
     /**
-     * Set 接口参数，具体参数格式调用时与后端协调。
-     * @param FunctionArg 接口参数，具体参数格式调用时与后端协调。
+     * Set <p>接口参数，具体参数格式调用时与后端协调。</p>
+     * @param FunctionArg <p>接口参数，具体参数格式调用时与后端协调。</p>
      */
     public void setFunctionArg(String FunctionArg) {
         this.FunctionArg = FunctionArg;

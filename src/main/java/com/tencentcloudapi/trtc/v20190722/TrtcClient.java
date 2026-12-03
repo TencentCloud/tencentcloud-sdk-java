@@ -1332,4 +1332,15 @@ MCU 混流转码费用，请参考文档：[云端混流转码计费说明](http
         return this.internalRequest(req, "VoiceClone", VoiceCloneResponse.class);
     }
 
+    /**
+     *声音设计
+     * @param req VoiceDesignRequest
+     * @return VoiceDesignResponse
+     * @throws TencentCloudSDKException
+     */
+    public VoiceDesignResponse VoiceDesign(VoiceDesignRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "VoiceDesign", VoiceDesignResponse.class);
+    }
+
 }

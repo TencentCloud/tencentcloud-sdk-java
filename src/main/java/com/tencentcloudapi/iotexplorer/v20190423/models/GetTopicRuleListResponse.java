@@ -24,14 +24,14 @@ import java.util.HashMap;
 public class GetTopicRuleListResponse extends AbstractModel {
 
     /**
-    * 规则总数量
+    * <p>规则总数量</p>
     */
     @SerializedName("TotalCnt")
     @Expose
     private Long TotalCnt;
 
     /**
-    * 规则列表
+    * <p>规则列表</p>
     */
     @SerializedName("Rules")
     @Expose
@@ -45,32 +45,32 @@ public class GetTopicRuleListResponse extends AbstractModel {
     private String RequestId;
 
     /**
-     * Get 规则总数量 
-     * @return TotalCnt 规则总数量
+     * Get <p>规则总数量</p> 
+     * @return TotalCnt <p>规则总数量</p>
      */
     public Long getTotalCnt() {
         return this.TotalCnt;
     }
 
     /**
-     * Set 规则总数量
-     * @param TotalCnt 规则总数量
+     * Set <p>规则总数量</p>
+     * @param TotalCnt <p>规则总数量</p>
      */
     public void setTotalCnt(Long TotalCnt) {
         this.TotalCnt = TotalCnt;
     }
 
     /**
-     * Get 规则列表 
-     * @return Rules 规则列表
+     * Get <p>规则列表</p> 
+     * @return Rules <p>规则列表</p>
      */
     public TopicRuleInfo [] getRules() {
         return this.Rules;
     }
 
     /**
-     * Set 规则列表
-     * @param Rules 规则列表
+     * Set <p>规则列表</p>
+     * @param Rules <p>规则列表</p>
      */
     public void setRules(TopicRuleInfo [] Rules) {
         this.Rules = Rules;

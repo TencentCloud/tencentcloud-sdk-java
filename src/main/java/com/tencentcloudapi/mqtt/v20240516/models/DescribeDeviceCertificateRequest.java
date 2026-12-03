@@ -24,46 +24,46 @@ import java.util.HashMap;
 public class DescribeDeviceCertificateRequest extends AbstractModel {
 
     /**
-    * 设备证书的SN序列号，用于唯一标识一个设备证书。
+    * <p>设备证书的ID号，用于唯一标识一个设备证书。</p>
     */
     @SerializedName("DeviceCertificateSn")
     @Expose
     private String DeviceCertificateSn;
 
     /**
-    * 腾讯云MQTT实例ID，从 [DescribeInstanceList](https://cloud.tencent.com/document/api/1778/111029)接口或控制台获得。
+    * <p>腾讯云MQTT实例ID，从 <a href="https://cloud.tencent.com/document/api/1778/111029">DescribeInstanceList</a>接口或控制台获得。</p>
     */
     @SerializedName("InstanceId")
     @Expose
     private String InstanceId;
 
     /**
-     * Get 设备证书的SN序列号，用于唯一标识一个设备证书。 
-     * @return DeviceCertificateSn 设备证书的SN序列号，用于唯一标识一个设备证书。
+     * Get <p>设备证书的ID号，用于唯一标识一个设备证书。</p> 
+     * @return DeviceCertificateSn <p>设备证书的ID号，用于唯一标识一个设备证书。</p>
      */
     public String getDeviceCertificateSn() {
         return this.DeviceCertificateSn;
     }
 
     /**
-     * Set 设备证书的SN序列号，用于唯一标识一个设备证书。
-     * @param DeviceCertificateSn 设备证书的SN序列号，用于唯一标识一个设备证书。
+     * Set <p>设备证书的ID号，用于唯一标识一个设备证书。</p>
+     * @param DeviceCertificateSn <p>设备证书的ID号，用于唯一标识一个设备证书。</p>
      */
     public void setDeviceCertificateSn(String DeviceCertificateSn) {
         this.DeviceCertificateSn = DeviceCertificateSn;
     }
 
     /**
-     * Get 腾讯云MQTT实例ID，从 [DescribeInstanceList](https://cloud.tencent.com/document/api/1778/111029)接口或控制台获得。 
-     * @return InstanceId 腾讯云MQTT实例ID，从 [DescribeInstanceList](https://cloud.tencent.com/document/api/1778/111029)接口或控制台获得。
+     * Get <p>腾讯云MQTT实例ID，从 <a href="https://cloud.tencent.com/document/api/1778/111029">DescribeInstanceList</a>接口或控制台获得。</p> 
+     * @return InstanceId <p>腾讯云MQTT实例ID，从 <a href="https://cloud.tencent.com/document/api/1778/111029">DescribeInstanceList</a>接口或控制台获得。</p>
      */
     public String getInstanceId() {
         return this.InstanceId;
     }
 
     /**
-     * Set 腾讯云MQTT实例ID，从 [DescribeInstanceList](https://cloud.tencent.com/document/api/1778/111029)接口或控制台获得。
-     * @param InstanceId 腾讯云MQTT实例ID，从 [DescribeInstanceList](https://cloud.tencent.com/document/api/1778/111029)接口或控制台获得。
+     * Set <p>腾讯云MQTT实例ID，从 <a href="https://cloud.tencent.com/document/api/1778/111029">DescribeInstanceList</a>接口或控制台获得。</p>
+     * @param InstanceId <p>腾讯云MQTT实例ID，从 <a href="https://cloud.tencent.com/document/api/1778/111029">DescribeInstanceList</a>接口或控制台获得。</p>
      */
     public void setInstanceId(String InstanceId) {
         this.InstanceId = InstanceId;

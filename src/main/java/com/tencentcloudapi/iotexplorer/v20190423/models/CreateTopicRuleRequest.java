@@ -24,49 +24,72 @@ import java.util.HashMap;
 public class CreateTopicRuleRequest extends AbstractModel {
 
     /**
-    * 规则名称
+    * <p>规则名称</p>
     */
     @SerializedName("RuleName")
     @Expose
     private String RuleName;
 
     /**
-    * 规则内容
+    * <p>规则内容</p>
     */
     @SerializedName("TopicRulePayload")
     @Expose
     private TopicRulePayload TopicRulePayload;
 
     /**
-     * Get 规则名称 
-     * @return RuleName 规则名称
+    * <p>实例id</p>
+    */
+    @SerializedName("InstanceId")
+    @Expose
+    private String InstanceId;
+
+    /**
+     * Get <p>规则名称</p> 
+     * @return RuleName <p>规则名称</p>
      */
     public String getRuleName() {
         return this.RuleName;
     }
 
     /**
-     * Set 规则名称
-     * @param RuleName 规则名称
+     * Set <p>规则名称</p>
+     * @param RuleName <p>规则名称</p>
      */
     public void setRuleName(String RuleName) {
         this.RuleName = RuleName;
     }
 
     /**
-     * Get 规则内容 
-     * @return TopicRulePayload 规则内容
+     * Get <p>规则内容</p> 
+     * @return TopicRulePayload <p>规则内容</p>
      */
     public TopicRulePayload getTopicRulePayload() {
         return this.TopicRulePayload;
     }
 
     /**
-     * Set 规则内容
-     * @param TopicRulePayload 规则内容
+     * Set <p>规则内容</p>
+     * @param TopicRulePayload <p>规则内容</p>
      */
     public void setTopicRulePayload(TopicRulePayload TopicRulePayload) {
         this.TopicRulePayload = TopicRulePayload;
+    }
+
+    /**
+     * Get <p>实例id</p> 
+     * @return InstanceId <p>实例id</p>
+     */
+    public String getInstanceId() {
+        return this.InstanceId;
+    }
+
+    /**
+     * Set <p>实例id</p>
+     * @param InstanceId <p>实例id</p>
+     */
+    public void setInstanceId(String InstanceId) {
+        this.InstanceId = InstanceId;
     }
 
     public CreateTopicRuleRequest() {
@@ -83,6 +106,9 @@ public class CreateTopicRuleRequest extends AbstractModel {
         if (source.TopicRulePayload != null) {
             this.TopicRulePayload = new TopicRulePayload(source.TopicRulePayload);
         }
+        if (source.InstanceId != null) {
+            this.InstanceId = new String(source.InstanceId);
+        }
     }
 
 
@@ -92,6 +118,7 @@ public class CreateTopicRuleRequest extends AbstractModel {
     public void toMap(HashMap<String, String> map, String prefix) {
         this.setParamSimple(map, prefix + "RuleName", this.RuleName);
         this.setParamObj(map, prefix + "TopicRulePayload.", this.TopicRulePayload);
+        this.setParamSimple(map, prefix + "InstanceId", this.InstanceId);
 
     }
 }

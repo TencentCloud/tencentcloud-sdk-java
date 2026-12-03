@@ -465,6 +465,13 @@ public class AfterPayInstanceInfo extends AbstractModel {
     private TagInfo [] TagInfos;
 
     /**
+    * <p>RCE QPS扩展包</p>
+    */
+    @SerializedName("RCEExtendPkg")
+    @Expose
+    private RCEExtendPkg RCEExtendPkg;
+
+    /**
      * Get <p>用户appid</p> 
      * @return AppId <p>用户appid</p>
      */
@@ -1472,6 +1479,22 @@ public class AfterPayInstanceInfo extends AbstractModel {
         this.TagInfos = TagInfos;
     }
 
+    /**
+     * Get <p>RCE QPS扩展包</p> 
+     * @return RCEExtendPkg <p>RCE QPS扩展包</p>
+     */
+    public RCEExtendPkg getRCEExtendPkg() {
+        return this.RCEExtendPkg;
+    }
+
+    /**
+     * Set <p>RCE QPS扩展包</p>
+     * @param RCEExtendPkg <p>RCE QPS扩展包</p>
+     */
+    public void setRCEExtendPkg(RCEExtendPkg RCEExtendPkg) {
+        this.RCEExtendPkg = RCEExtendPkg;
+    }
+
     public AfterPayInstanceInfo() {
     }
 
@@ -1672,6 +1695,9 @@ public class AfterPayInstanceInfo extends AbstractModel {
                 this.TagInfos[i] = new TagInfo(source.TagInfos[i]);
             }
         }
+        if (source.RCEExtendPkg != null) {
+            this.RCEExtendPkg = new RCEExtendPkg(source.RCEExtendPkg);
+        }
     }
 
 
@@ -1742,6 +1768,7 @@ public class AfterPayInstanceInfo extends AbstractModel {
         this.setParamObj(map, prefix + "DedicatedIPPkg.", this.DedicatedIPPkg);
         this.setParamSimple(map, prefix + "DedicatedIPCount", this.DedicatedIPCount);
         this.setParamArrayObj(map, prefix + "TagInfos.", this.TagInfos);
+        this.setParamObj(map, prefix + "RCEExtendPkg.", this.RCEExtendPkg);
 
     }
 }

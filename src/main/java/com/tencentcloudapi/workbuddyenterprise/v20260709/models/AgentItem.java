@@ -160,6 +160,14 @@ public class AgentItem extends AbstractModel {
     private String AccountId;
 
     /**
+    * 记忆开关。仅本企业自建的 Agent 下发，推送给本企业的 Agent 不下发；字段缺失 = 状态未知，不得当作关闭
+注意：此字段可能返回 null，表示取不到有效值。
+    */
+    @SerializedName("MemoryEnabled")
+    @Expose
+    private Boolean MemoryEnabled;
+
+    /**
      * Get Agent 业务 ID（全局唯一，数字字符串形态）
 注意：此字段可能返回 null，表示取不到有效值。 
      * @return AgentId Agent 业务 ID（全局唯一，数字字符串形态）
@@ -499,6 +507,26 @@ public class AgentItem extends AbstractModel {
         this.AccountId = AccountId;
     }
 
+    /**
+     * Get 记忆开关。仅本企业自建的 Agent 下发，推送给本企业的 Agent 不下发；字段缺失 = 状态未知，不得当作关闭
+注意：此字段可能返回 null，表示取不到有效值。 
+     * @return MemoryEnabled 记忆开关。仅本企业自建的 Agent 下发，推送给本企业的 Agent 不下发；字段缺失 = 状态未知，不得当作关闭
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public Boolean getMemoryEnabled() {
+        return this.MemoryEnabled;
+    }
+
+    /**
+     * Set 记忆开关。仅本企业自建的 Agent 下发，推送给本企业的 Agent 不下发；字段缺失 = 状态未知，不得当作关闭
+注意：此字段可能返回 null，表示取不到有效值。
+     * @param MemoryEnabled 记忆开关。仅本企业自建的 Agent 下发，推送给本企业的 Agent 不下发；字段缺失 = 状态未知，不得当作关闭
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public void setMemoryEnabled(Boolean MemoryEnabled) {
+        this.MemoryEnabled = MemoryEnabled;
+    }
+
     public AgentItem() {
     }
 
@@ -558,6 +586,9 @@ public class AgentItem extends AbstractModel {
         if (source.AccountId != null) {
             this.AccountId = new String(source.AccountId);
         }
+        if (source.MemoryEnabled != null) {
+            this.MemoryEnabled = new Boolean(source.MemoryEnabled);
+        }
     }
 
 
@@ -582,6 +613,7 @@ public class AgentItem extends AbstractModel {
         this.setParamSimple(map, prefix + "PublicApiUrl", this.PublicApiUrl);
         this.setParamSimple(map, prefix + "CreatorUin", this.CreatorUin);
         this.setParamSimple(map, prefix + "AccountId", this.AccountId);
+        this.setParamSimple(map, prefix + "MemoryEnabled", this.MemoryEnabled);
 
     }
 }

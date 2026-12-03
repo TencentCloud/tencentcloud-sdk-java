@@ -24,111 +24,105 @@ import java.util.HashMap;
 public class DescribeDeviceCertificateResponse extends AbstractModel {
 
     /**
-    * 创建时间，毫秒级时间戳 。
+    * <p>创建时间，毫秒级时间戳 。</p>
     */
     @SerializedName("CreatedTime")
     @Expose
     private Long CreatedTime;
 
     /**
-    * 上次更新时间，毫秒级时间戳 。
+    * <p>上次更新时间，毫秒级时间戳 。</p>
     */
     @SerializedName("UpdateTime")
     @Expose
     private Long UpdateTime;
 
     /**
-    * 证书失效日期，毫秒级时间戳 。
+    * <p>证书失效日期，毫秒级时间戳 。</p>
     */
     @SerializedName("NotAfterTime")
     @Expose
     private Long NotAfterTime;
 
     /**
-    * 上次激活时间，毫秒级时间戳 。
+    * <p>上次激活时间，毫秒级时间戳 。</p>
     */
     @SerializedName("LastActivationTime")
     @Expose
     private Long LastActivationTime;
 
     /**
-    * 上次取消激活时间，毫秒级时间戳 。
+    * <p>上次取消激活时间，毫秒级时间戳 。</p>
     */
     @SerializedName("LastInactivationTime")
     @Expose
     private Long LastInactivationTime;
 
     /**
-    * 设备证书的状态
-    ACTIVE：激活 
-    INACTIVE：未激活
-    REVOKED：吊销
-    PENDING_ACTIVATION：注册待激活
+    * <p>设备证书的状态<br>    ACTIVE：激活<br>    INACTIVE：未激活<br>    REVOKED：吊销<br>    PENDING_ACTIVATION：注册待激活</p>
     */
     @SerializedName("Status")
     @Expose
     private String Status;
 
     /**
-    * Ca证书序列号
+    * <p>Ca证书序列号</p>
     */
     @SerializedName("CaSn")
     @Expose
     private String CaSn;
 
     /**
-    * 设备证书序列号
+    * <p>设备证书序列号</p>
     */
     @SerializedName("DeviceCertificateSn")
     @Expose
     private String DeviceCertificateSn;
 
     /**
-    * 设备证书内容
+    * <p>设备证书内容</p>
     */
     @SerializedName("DeviceCertificate")
     @Expose
     private String DeviceCertificate;
 
     /**
-    * 设备证书common name
+    * <p>设备证书common name</p>
     */
     @SerializedName("DeviceCertificateCn")
     @Expose
     private String DeviceCertificateCn;
 
     /**
-    * 证书格式，当前仅支持PEM格式
+    * <p>证书格式，当前仅支持PEM格式</p>
     */
     @SerializedName("Format")
     @Expose
     private String Format;
 
     /**
-    * 客户端id
+    * <p>客户端id</p>
     */
     @SerializedName("ClientId")
     @Expose
     private String ClientId;
 
     /**
-    * 证书来源    
-API：手动注册   
-JITP：自动注册
+    * <p>证书来源<br>API：手动注册<br>JITP：自动注册</p>
     */
     @SerializedName("CertificateSource")
     @Expose
     private String CertificateSource;
 
     /**
-    * 证书生效开始时间，毫秒级时间戳 。
+    * <p>证书生效开始时间，毫秒级时间戳 。</p>
     */
     @SerializedName("NotBeforeTime")
     @Expose
     private Long NotBeforeTime;
 
     /**
-    * 组织单位
+    * <p>组织单位</p>
     */
     @SerializedName("OrganizationalUnit")
     @Expose
@@ -142,264 +136,240 @@ JITP：自动注册
     private String RequestId;
 
     /**
-     * Get 创建时间，毫秒级时间戳 。 
-     * @return CreatedTime 创建时间，毫秒级时间戳 。
+     * Get <p>创建时间，毫秒级时间戳 。</p> 
+     * @return CreatedTime <p>创建时间，毫秒级时间戳 。</p>
      */
     public Long getCreatedTime() {
         return this.CreatedTime;
     }
 
     /**
-     * Set 创建时间，毫秒级时间戳 。
-     * @param CreatedTime 创建时间，毫秒级时间戳 。
+     * Set <p>创建时间，毫秒级时间戳 。</p>
+     * @param CreatedTime <p>创建时间，毫秒级时间戳 。</p>
      */
     public void setCreatedTime(Long CreatedTime) {
         this.CreatedTime = CreatedTime;
     }
 
     /**
-     * Get 上次更新时间，毫秒级时间戳 。 
-     * @return UpdateTime 上次更新时间，毫秒级时间戳 。
+     * Get <p>上次更新时间，毫秒级时间戳 。</p> 
+     * @return UpdateTime <p>上次更新时间，毫秒级时间戳 。</p>
      */
     public Long getUpdateTime() {
         return this.UpdateTime;
     }
 
     /**
-     * Set 上次更新时间，毫秒级时间戳 。
-     * @param UpdateTime 上次更新时间，毫秒级时间戳 。
+     * Set <p>上次更新时间，毫秒级时间戳 。</p>
+     * @param UpdateTime <p>上次更新时间，毫秒级时间戳 。</p>
      */
     public void setUpdateTime(Long UpdateTime) {
         this.UpdateTime = UpdateTime;
     }
 
     /**
-     * Get 证书失效日期，毫秒级时间戳 。 
-     * @return NotAfterTime 证书失效日期，毫秒级时间戳 。
+     * Get <p>证书失效日期，毫秒级时间戳 。</p> 
+     * @return NotAfterTime <p>证书失效日期，毫秒级时间戳 。</p>
      */
     public Long getNotAfterTime() {
         return this.NotAfterTime;
     }
 
     /**
-     * Set 证书失效日期，毫秒级时间戳 。
-     * @param NotAfterTime 证书失效日期，毫秒级时间戳 。
+     * Set <p>证书失效日期，毫秒级时间戳 。</p>
+     * @param NotAfterTime <p>证书失效日期，毫秒级时间戳 。</p>
      */
     public void setNotAfterTime(Long NotAfterTime) {
         this.NotAfterTime = NotAfterTime;
     }
 
     /**
-     * Get 上次激活时间，毫秒级时间戳 。 
-     * @return LastActivationTime 上次激活时间，毫秒级时间戳 。
+     * Get <p>上次激活时间，毫秒级时间戳 。</p> 
+     * @return LastActivationTime <p>上次激活时间，毫秒级时间戳 。</p>
      */
     public Long getLastActivationTime() {
         return this.LastActivationTime;
     }
 
     /**
-     * Set 上次激活时间，毫秒级时间戳 。
-     * @param LastActivationTime 上次激活时间，毫秒级时间戳 。
+     * Set <p>上次激活时间，毫秒级时间戳 。</p>
+     * @param LastActivationTime <p>上次激活时间，毫秒级时间戳 。</p>
      */
     public void setLastActivationTime(Long LastActivationTime) {
         this.LastActivationTime = LastActivationTime;
     }
 
     /**
-     * Get 上次取消激活时间，毫秒级时间戳 。 
-     * @return LastInactivationTime 上次取消激活时间，毫秒级时间戳 。
+     * Get <p>上次取消激活时间，毫秒级时间戳 。</p> 
+     * @return LastInactivationTime <p>上次取消激活时间，毫秒级时间戳 。</p>
      */
     public Long getLastInactivationTime() {
         return this.LastInactivationTime;
     }
 
     /**
-     * Set 上次取消激活时间，毫秒级时间戳 。
-     * @param LastInactivationTime 上次取消激活时间，毫秒级时间戳 。
+     * Set <p>上次取消激活时间，毫秒级时间戳 。</p>
+     * @param LastInactivationTime <p>上次取消激活时间，毫秒级时间戳 。</p>
      */
     public void setLastInactivationTime(Long LastInactivationTime) {
         this.LastInactivationTime = LastInactivationTime;
     }
 
     /**
-     * Get 设备证书的状态
-    ACTIVE：激活 
-    INACTIVE：未激活
-    REVOKED：吊销
-    PENDING_ACTIVATION：注册待激活 
-     * @return Status 设备证书的状态
-    ACTIVE：激活 
-    INACTIVE：未激活
-    REVOKED：吊销
-    PENDING_ACTIVATION：注册待激活
+     * Get <p>设备证书的状态<br>    ACTIVE：激活<br>    INACTIVE：未激活<br>    REVOKED：吊销<br>    PENDING_ACTIVATION：注册待激活</p> 
+     * @return Status <p>设备证书的状态<br>    ACTIVE：激活<br>    INACTIVE：未激活<br>    REVOKED：吊销<br>    PENDING_ACTIVATION：注册待激活</p>
      */
     public String getStatus() {
         return this.Status;
     }
 
     /**
-     * Set 设备证书的状态
-    ACTIVE：激活 
-    INACTIVE：未激活
-    REVOKED：吊销
-    PENDING_ACTIVATION：注册待激活
-     * @param Status 设备证书的状态
-    ACTIVE：激活 
-    INACTIVE：未激活
-    REVOKED：吊销
-    PENDING_ACTIVATION：注册待激活
+     * Set <p>设备证书的状态<br>    ACTIVE：激活<br>    INACTIVE：未激活<br>    REVOKED：吊销<br>    PENDING_ACTIVATION：注册待激活</p>
+     * @param Status <p>设备证书的状态<br>    ACTIVE：激活<br>    INACTIVE：未激活<br>    REVOKED：吊销<br>    PENDING_ACTIVATION：注册待激活</p>
      */
     public void setStatus(String Status) {
         this.Status = Status;
     }
 
     /**
-     * Get Ca证书序列号 
-     * @return CaSn Ca证书序列号
+     * Get <p>Ca证书序列号</p> 
+     * @return CaSn <p>Ca证书序列号</p>
      */
     public String getCaSn() {
         return this.CaSn;
     }
 
     /**
-     * Set Ca证书序列号
-     * @param CaSn Ca证书序列号
+     * Set <p>Ca证书序列号</p>
+     * @param CaSn <p>Ca证书序列号</p>
      */
     public void setCaSn(String CaSn) {
         this.CaSn = CaSn;
     }
 
     /**
-     * Get 设备证书序列号 
-     * @return DeviceCertificateSn 设备证书序列号
+     * Get <p>设备证书序列号</p> 
+     * @return DeviceCertificateSn <p>设备证书序列号</p>
      */
     public String getDeviceCertificateSn() {
         return this.DeviceCertificateSn;
     }
 
     /**
-     * Set 设备证书序列号
-     * @param DeviceCertificateSn 设备证书序列号
+     * Set <p>设备证书序列号</p>
+     * @param DeviceCertificateSn <p>设备证书序列号</p>
      */
     public void setDeviceCertificateSn(String DeviceCertificateSn) {
         this.DeviceCertificateSn = DeviceCertificateSn;
     }
 
     /**
-     * Get 设备证书内容 
-     * @return DeviceCertificate 设备证书内容
+     * Get <p>设备证书内容</p> 
+     * @return DeviceCertificate <p>设备证书内容</p>
      */
     public String getDeviceCertificate() {
         return this.DeviceCertificate;
     }
 
     /**
-     * Set 设备证书内容
-     * @param DeviceCertificate 设备证书内容
+     * Set <p>设备证书内容</p>
+     * @param DeviceCertificate <p>设备证书内容</p>
      */
     public void setDeviceCertificate(String DeviceCertificate) {
         this.DeviceCertificate = DeviceCertificate;
     }
 
     /**
-     * Get 设备证书common name 
-     * @return DeviceCertificateCn 设备证书common name
+     * Get <p>设备证书common name</p> 
+     * @return DeviceCertificateCn <p>设备证书common name</p>
      */
     public String getDeviceCertificateCn() {
         return this.DeviceCertificateCn;
     }
 
     /**
-     * Set 设备证书common name
-     * @param DeviceCertificateCn 设备证书common name
+     * Set <p>设备证书common name</p>
+     * @param DeviceCertificateCn <p>设备证书common name</p>
      */
     public void setDeviceCertificateCn(String DeviceCertificateCn) {
         this.DeviceCertificateCn = DeviceCertificateCn;
     }
 
     /**
-     * Get 证书格式，当前仅支持PEM格式 
-     * @return Format 证书格式，当前仅支持PEM格式
+     * Get <p>证书格式，当前仅支持PEM格式</p> 
+     * @return Format <p>证书格式，当前仅支持PEM格式</p>
      */
     public String getFormat() {
         return this.Format;
     }
 
     /**
-     * Set 证书格式，当前仅支持PEM格式
-     * @param Format 证书格式，当前仅支持PEM格式
+     * Set <p>证书格式，当前仅支持PEM格式</p>
+     * @param Format <p>证书格式，当前仅支持PEM格式</p>
      */
     public void setFormat(String Format) {
         this.Format = Format;
     }
 
     /**
-     * Get 客户端id 
-     * @return ClientId 客户端id
+     * Get <p>客户端id</p> 
+     * @return ClientId <p>客户端id</p>
      */
     public String getClientId() {
         return this.ClientId;
     }
 
     /**
-     * Set 客户端id
-     * @param ClientId 客户端id
+     * Set <p>客户端id</p>
+     * @param ClientId <p>客户端id</p>
      */
     public void setClientId(String ClientId) {
         this.ClientId = ClientId;
     }
 
     /**
-     * Get 证书来源    
-API：手动注册   
-JITP：自动注册 
-     * @return CertificateSource 证书来源    
-API：手动注册   
-JITP：自动注册
+     * Get <p>证书来源<br>API：手动注册<br>JITP：自动注册</p> 
+     * @return CertificateSource <p>证书来源<br>API：手动注册<br>JITP：自动注册</p>
      */
     public String getCertificateSource() {
         return this.CertificateSource;
     }
 
     /**
-     * Set 证书来源    
-API：手动注册   
-JITP：自动注册
-     * @param CertificateSource 证书来源    
-API：手动注册   
-JITP：自动注册
+     * Set <p>证书来源<br>API：手动注册<br>JITP：自动注册</p>
+     * @param CertificateSource <p>证书来源<br>API：手动注册<br>JITP：自动注册</p>
      */
     public void setCertificateSource(String CertificateSource) {
         this.CertificateSource = CertificateSource;
     }
 
     /**
-     * Get 证书生效开始时间，毫秒级时间戳 。 
-     * @return NotBeforeTime 证书生效开始时间，毫秒级时间戳 。
+     * Get <p>证书生效开始时间，毫秒级时间戳 。</p> 
+     * @return NotBeforeTime <p>证书生效开始时间，毫秒级时间戳 。</p>
      */
     public Long getNotBeforeTime() {
         return this.NotBeforeTime;
     }
 
     /**
-     * Set 证书生效开始时间，毫秒级时间戳 。
-     * @param NotBeforeTime 证书生效开始时间，毫秒级时间戳 。
+     * Set <p>证书生效开始时间，毫秒级时间戳 。</p>
+     * @param NotBeforeTime <p>证书生效开始时间，毫秒级时间戳 。</p>
      */
     public void setNotBeforeTime(Long NotBeforeTime) {
         this.NotBeforeTime = NotBeforeTime;
     }
 
     /**
-     * Get 组织单位 
-     * @return OrganizationalUnit 组织单位
+     * Get <p>组织单位</p> 
+     * @return OrganizationalUnit <p>组织单位</p>
      */
     public String getOrganizationalUnit() {
         return this.OrganizationalUnit;
     }
 
     /**
-     * Set 组织单位
-     * @param OrganizationalUnit 组织单位
+     * Set <p>组织单位</p>
+     * @param OrganizationalUnit <p>组织单位</p>
      */
     public void setOrganizationalUnit(String OrganizationalUnit) {
         this.OrganizationalUnit = OrganizationalUnit;

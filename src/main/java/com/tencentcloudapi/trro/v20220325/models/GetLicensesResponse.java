@@ -24,14 +24,14 @@ import java.util.HashMap;
 public class GetLicensesResponse extends AbstractModel {
 
     /**
-    * license列表
+    * <p>license列表</p>
     */
     @SerializedName("Licenses")
     @Expose
     private License [] Licenses;
 
     /**
-    * license列表项数量
+    * <p>license列表项数量</p>
     */
     @SerializedName("TotalCount")
     @Expose
@@ -45,32 +45,32 @@ public class GetLicensesResponse extends AbstractModel {
     private String RequestId;
 
     /**
-     * Get license列表 
-     * @return Licenses license列表
+     * Get <p>license列表</p> 
+     * @return Licenses <p>license列表</p>
      */
     public License [] getLicenses() {
         return this.Licenses;
     }
 
     /**
-     * Set license列表
-     * @param Licenses license列表
+     * Set <p>license列表</p>
+     * @param Licenses <p>license列表</p>
      */
     public void setLicenses(License [] Licenses) {
         this.Licenses = Licenses;
     }
 
     /**
-     * Get license列表项数量 
-     * @return TotalCount license列表项数量
+     * Get <p>license列表项数量</p> 
+     * @return TotalCount <p>license列表项数量</p>
      */
     public Long getTotalCount() {
         return this.TotalCount;
     }
 
     /**
-     * Set license列表项数量
-     * @param TotalCount license列表项数量
+     * Set <p>license列表项数量</p>
+     * @param TotalCount <p>license列表项数量</p>
      */
     public void setTotalCount(Long TotalCount) {
         this.TotalCount = TotalCount;

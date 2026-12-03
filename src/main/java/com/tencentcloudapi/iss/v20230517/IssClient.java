@@ -207,6 +207,17 @@ public class IssClient extends AbstractClient{
     }
 
     /**
+     *用于云端录像回放过程中的倍速、跳转、播放/暂停/停止等控制。
+     * @param req ControlCloudRecordRequest
+     * @return ControlCloudRecordResponse
+     * @throws TencentCloudSDKException
+     */
+    public ControlCloudRecordResponse ControlCloudRecord(ControlCloudRecordRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "ControlCloudRecord", ControlCloudRecordResponse.class);
+    }
+
+    /**
      *用于设备通道云台控制，包括转动、变倍、变焦、光圈等。
      * @param req ControlDevicePTZRequest
      * @return ControlDevicePTZResponse

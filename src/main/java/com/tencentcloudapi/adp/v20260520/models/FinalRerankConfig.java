@@ -24,23 +24,23 @@ import java.util.HashMap;
 public class FinalRerankConfig extends AbstractModel {
 
     /**
-    * <p>模型名称</p>
+    * 模型名称
     */
     @SerializedName("ModelName")
     @Expose
     private String ModelName;
 
     /**
-     * Get <p>模型名称</p> 
-     * @return ModelName <p>模型名称</p>
+     * Get 模型名称 
+     * @return ModelName 模型名称
      */
     public String getModelName() {
         return this.ModelName;
     }
 
     /**
-     * Set <p>模型名称</p>
-     * @param ModelName <p>模型名称</p>
+     * Set 模型名称
+     * @param ModelName 模型名称
      */
     public void setModelName(String ModelName) {
         this.ModelName = ModelName;

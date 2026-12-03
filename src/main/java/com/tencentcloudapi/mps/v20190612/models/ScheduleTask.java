@@ -24,37 +24,35 @@ import java.util.HashMap;
 public class ScheduleTask extends AbstractModel {
 
     /**
-    * 编排任务 ID。
+    * <p>编排任务 ID。</p>
     */
     @SerializedName("TaskId")
     @Expose
     private String TaskId;
 
     /**
-    * 任务流状态，取值：
-<li>PROCESSING：处理中；</li>
-<li>FINISH：已完成。</li>
+    * <p>任务流状态，取值：</p><li>PROCESSING：处理中；</li><li>FINISH：已完成。</li>
     */
     @SerializedName("Status")
     @Expose
     private String Status;
 
     /**
-    * 源异常时返回非0错误码，返回0 时请使用各个具体任务的 ErrCode。
+    * <p>源异常时返回非0错误码，返回0 时请使用各个具体任务的 ErrCode。</p>
     */
     @SerializedName("ErrCode")
     @Expose
     private Long ErrCode;
 
     /**
-    * 源异常时返回对应异常Message，否则请使用各个具体任务的 Message。
+    * <p>源异常时返回对应异常Message，否则请使用各个具体任务的 Message。</p>
     */
     @SerializedName("Message")
     @Expose
     private String Message;
 
     /**
-    * 媒体处理的目标文件信息。
+    * <p>媒体处理的目标文件信息。</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("InputInfo")
@@ -62,7 +60,7 @@ public class ScheduleTask extends AbstractModel {
     private MediaInputInfo InputInfo;
 
     /**
-    * 原始视频的元信息。
+    * <p>原始视频的元信息。</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("MetaData")
@@ -70,7 +68,7 @@ public class ScheduleTask extends AbstractModel {
     private MediaMetaData MetaData;
 
     /**
-    * 编排任务输出。
+    * <p>编排任务输出。</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("ActivityResultSet")
@@ -78,81 +76,73 @@ public class ScheduleTask extends AbstractModel {
     private ActivityResult [] ActivityResultSet;
 
     /**
-     * Get 编排任务 ID。 
-     * @return TaskId 编排任务 ID。
+     * Get <p>编排任务 ID。</p> 
+     * @return TaskId <p>编排任务 ID。</p>
      */
     public String getTaskId() {
         return this.TaskId;
     }
 
     /**
-     * Set 编排任务 ID。
-     * @param TaskId 编排任务 ID。
+     * Set <p>编排任务 ID。</p>
+     * @param TaskId <p>编排任务 ID。</p>
      */
     public void setTaskId(String TaskId) {
         this.TaskId = TaskId;
     }
 
     /**
-     * Get 任务流状态，取值：
-<li>PROCESSING：处理中；</li>
-<li>FINISH：已完成。</li> 
-     * @return Status 任务流状态，取值：
-<li>PROCESSING：处理中；</li>
-<li>FINISH：已完成。</li>
+     * Get <p>任务流状态，取值：</p><li>PROCESSING：处理中；</li><li>FINISH：已完成。</li> 
+     * @return Status <p>任务流状态，取值：</p><li>PROCESSING：处理中；</li><li>FINISH：已完成。</li>
      */
     public String getStatus() {
         return this.Status;
     }
 
     /**
-     * Set 任务流状态，取值：
-<li>PROCESSING：处理中；</li>
-<li>FINISH：已完成。</li>
-     * @param Status 任务流状态，取值：
-<li>PROCESSING：处理中；</li>
-<li>FINISH：已完成。</li>
+     * Set <p>任务流状态，取值：</p><li>PROCESSING：处理中；</li><li>FINISH：已完成。</li>
+     * @param Status <p>任务流状态，取值：</p><li>PROCESSING：处理中；</li><li>FINISH：已完成。</li>
      */
     public void setStatus(String Status) {
         this.Status = Status;
     }
 
     /**
-     * Get 源异常时返回非0错误码，返回0 时请使用各个具体任务的 ErrCode。 
-     * @return ErrCode 源异常时返回非0错误码，返回0 时请使用各个具体任务的 ErrCode。
+     * Get <p>源异常时返回非0错误码，返回0 时请使用各个具体任务的 ErrCode。</p> 
+     * @return ErrCode <p>源异常时返回非0错误码，返回0 时请使用各个具体任务的 ErrCode。</p>
      */
     public Long getErrCode() {
         return this.ErrCode;
     }
 
     /**
-     * Set 源异常时返回非0错误码，返回0 时请使用各个具体任务的 ErrCode。
-     * @param ErrCode 源异常时返回非0错误码，返回0 时请使用各个具体任务的 ErrCode。
+     * Set <p>源异常时返回非0错误码，返回0 时请使用各个具体任务的 ErrCode。</p>
+     * @param ErrCode <p>源异常时返回非0错误码，返回0 时请使用各个具体任务的 ErrCode。</p>
      */
     public void setErrCode(Long ErrCode) {
         this.ErrCode = ErrCode;
     }
 
     /**
-     * Get 源异常时返回对应异常Message，否则请使用各个具体任务的 Message。 
-     * @return Message 源异常时返回对应异常Message，否则请使用各个具体任务的 Message。
+     * Get <p>源异常时返回对应异常Message，否则请使用各个具体任务的 Message。</p> 
+     * @return Message <p>源异常时返回对应异常Message，否则请使用各个具体任务的 Message。</p>
      */
     public String getMessage() {
         return this.Message;
     }
 
     /**
-     * Set 源异常时返回对应异常Message，否则请使用各个具体任务的 Message。
-     * @param Message 源异常时返回对应异常Message，否则请使用各个具体任务的 Message。
+     * Set <p>源异常时返回对应异常Message，否则请使用各个具体任务的 Message。</p>
+     * @param Message <p>源异常时返回对应异常Message，否则请使用各个具体任务的 Message。</p>
      */
     public void setMessage(String Message) {
         this.Message = Message;
     }
 
     /**
-     * Get 媒体处理的目标文件信息。
+     * Get <p>媒体处理的目标文件信息。</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return InputInfo 媒体处理的目标文件信息。
+     * @return InputInfo <p>媒体处理的目标文件信息。</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public MediaInputInfo getInputInfo() {
@@ -160,9 +150,9 @@ public class ScheduleTask extends AbstractModel {
     }
 
     /**
-     * Set 媒体处理的目标文件信息。
+     * Set <p>媒体处理的目标文件信息。</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param InputInfo 媒体处理的目标文件信息。
+     * @param InputInfo <p>媒体处理的目标文件信息。</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setInputInfo(MediaInputInfo InputInfo) {
@@ -170,9 +160,9 @@ public class ScheduleTask extends AbstractModel {
     }
 
     /**
-     * Get 原始视频的元信息。
+     * Get <p>原始视频的元信息。</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return MetaData 原始视频的元信息。
+     * @return MetaData <p>原始视频的元信息。</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public MediaMetaData getMetaData() {
@@ -180,9 +170,9 @@ public class ScheduleTask extends AbstractModel {
     }
 
     /**
-     * Set 原始视频的元信息。
+     * Set <p>原始视频的元信息。</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param MetaData 原始视频的元信息。
+     * @param MetaData <p>原始视频的元信息。</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setMetaData(MediaMetaData MetaData) {
@@ -190,9 +180,9 @@ public class ScheduleTask extends AbstractModel {
     }
 
     /**
-     * Get 编排任务输出。
+     * Get <p>编排任务输出。</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return ActivityResultSet 编排任务输出。
+     * @return ActivityResultSet <p>编排任务输出。</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public ActivityResult [] getActivityResultSet() {
@@ -200,9 +190,9 @@ public class ScheduleTask extends AbstractModel {
     }
 
     /**
-     * Set 编排任务输出。
+     * Set <p>编排任务输出。</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param ActivityResultSet 编排任务输出。
+     * @param ActivityResultSet <p>编排任务输出。</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setActivityResultSet(ActivityResult [] ActivityResultSet) {

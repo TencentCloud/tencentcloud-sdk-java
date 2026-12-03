@@ -24,6 +24,13 @@ import java.util.HashMap;
 public class SubmitHunyuan3DTaskRequest extends AbstractModel {
 
     /**
+    * <p>指定模型特定版本号。默认使用系统当前所支持的3.1稳定版本</p><p>枚举值：</p><ul><li>3.1： 混元v3.1</li></ul>
+    */
+    @SerializedName("ModelVersion")
+    @Expose
+    private String ModelVersion;
+
+    /**
     * <p>文生 3D 的提示词</p><p>入参限制：最长 1024 utf-8 字符</p>
     */
     @SerializedName("Prompt")
@@ -106,6 +113,22 @@ public class SubmitHunyuan3DTaskRequest extends AbstractModel {
     @SerializedName("StoreCosParam")
     @Expose
     private AigcStoreCosParam StoreCosParam;
+
+    /**
+     * Get <p>指定模型特定版本号。默认使用系统当前所支持的3.1稳定版本</p><p>枚举值：</p><ul><li>3.1： 混元v3.1</li></ul> 
+     * @return ModelVersion <p>指定模型特定版本号。默认使用系统当前所支持的3.1稳定版本</p><p>枚举值：</p><ul><li>3.1： 混元v3.1</li></ul>
+     */
+    public String getModelVersion() {
+        return this.ModelVersion;
+    }
+
+    /**
+     * Set <p>指定模型特定版本号。默认使用系统当前所支持的3.1稳定版本</p><p>枚举值：</p><ul><li>3.1： 混元v3.1</li></ul>
+     * @param ModelVersion <p>指定模型特定版本号。默认使用系统当前所支持的3.1稳定版本</p><p>枚举值：</p><ul><li>3.1： 混元v3.1</li></ul>
+     */
+    public void setModelVersion(String ModelVersion) {
+        this.ModelVersion = ModelVersion;
+    }
 
     /**
      * Get <p>文生 3D 的提示词</p><p>入参限制：最长 1024 utf-8 字符</p> 
@@ -307,6 +330,9 @@ public class SubmitHunyuan3DTaskRequest extends AbstractModel {
      *       and any explicit key, i.e Foo, set via .setFoo("value") will be a deep copy.
      */
     public SubmitHunyuan3DTaskRequest(SubmitHunyuan3DTaskRequest source) {
+        if (source.ModelVersion != null) {
+            this.ModelVersion = new String(source.ModelVersion);
+        }
         if (source.Prompt != null) {
             this.Prompt = new String(source.Prompt);
         }
@@ -353,6 +379,7 @@ public class SubmitHunyuan3DTaskRequest extends AbstractModel {
      * Internal implementation, normal users should not use it.
      */
     public void toMap(HashMap<String, String> map, String prefix) {
+        this.setParamSimple(map, prefix + "ModelVersion", this.ModelVersion);
         this.setParamSimple(map, prefix + "Prompt", this.Prompt);
         this.setParamSimple(map, prefix + "ImageUrl", this.ImageUrl);
         this.setParamArrayObj(map, prefix + "MultiViewImages.", this.MultiViewImages);

@@ -24,79 +24,69 @@ import java.util.HashMap;
 public class RemindFlowRecords extends AbstractModel {
 
     /**
-    * 合同流程是否可以催办：
-true - 可以，false - 不可以。
-若无法催办，将返回RemindMessage以解释原因。
+    * <p>合同流程是否可以催办：<br>true - 可以，false - 不可以。<br>若无法催办，将返回RemindMessage以解释原因。</p>
     */
     @SerializedName("CanRemind")
     @Expose
     private Boolean CanRemind;
 
     /**
-    * 合同流程ID，为32位字符串。
+    * <p>合同流程ID，为32位字符串。</p>
     */
     @SerializedName("FlowId")
     @Expose
     private String FlowId;
 
     /**
-    * 在合同流程无法催办的情况下，系统将返回RemindMessage以阐述原因。
+    * <p>在合同流程无法催办的情况下，系统将返回RemindMessage以阐述原因。</p>
     */
     @SerializedName("RemindMessage")
     @Expose
     private String RemindMessage;
 
     /**
-     * Get 合同流程是否可以催办：
-true - 可以，false - 不可以。
-若无法催办，将返回RemindMessage以解释原因。 
-     * @return CanRemind 合同流程是否可以催办：
-true - 可以，false - 不可以。
-若无法催办，将返回RemindMessage以解释原因。
+     * Get <p>合同流程是否可以催办：<br>true - 可以，false - 不可以。<br>若无法催办，将返回RemindMessage以解释原因。</p> 
+     * @return CanRemind <p>合同流程是否可以催办：<br>true - 可以，false - 不可以。<br>若无法催办，将返回RemindMessage以解释原因。</p>
      */
     public Boolean getCanRemind() {
         return this.CanRemind;
     }
 
     /**
-     * Set 合同流程是否可以催办：
-true - 可以，false - 不可以。
-若无法催办，将返回RemindMessage以解释原因。
-     * @param CanRemind 合同流程是否可以催办：
-true - 可以，false - 不可以。
-若无法催办，将返回RemindMessage以解释原因。
+     * Set <p>合同流程是否可以催办：<br>true - 可以，false - 不可以。<br>若无法催办，将返回RemindMessage以解释原因。</p>
+     * @param CanRemind <p>合同流程是否可以催办：<br>true - 可以，false - 不可以。<br>若无法催办，将返回RemindMessage以解释原因。</p>
      */
     public void setCanRemind(Boolean CanRemind) {
         this.CanRemind = CanRemind;
     }
 
     /**
-     * Get 合同流程ID，为32位字符串。 
-     * @return FlowId 合同流程ID，为32位字符串。
+     * Get <p>合同流程ID，为32位字符串。</p> 
+     * @return FlowId <p>合同流程ID，为32位字符串。</p>
      */
     public String getFlowId() {
         return this.FlowId;
     }
 
     /**
-     * Set 合同流程ID，为32位字符串。
-     * @param FlowId 合同流程ID，为32位字符串。
+     * Set <p>合同流程ID，为32位字符串。</p>
+     * @param FlowId <p>合同流程ID，为32位字符串。</p>
      */
     public void setFlowId(String FlowId) {
         this.FlowId = FlowId;
     }
 
     /**
-     * Get 在合同流程无法催办的情况下，系统将返回RemindMessage以阐述原因。 
-     * @return RemindMessage 在合同流程无法催办的情况下，系统将返回RemindMessage以阐述原因。
+     * Get <p>在合同流程无法催办的情况下，系统将返回RemindMessage以阐述原因。</p> 
+     * @return RemindMessage <p>在合同流程无法催办的情况下，系统将返回RemindMessage以阐述原因。</p>
      */
     public String getRemindMessage() {
         return this.RemindMessage;
     }
 
     /**
-     * Set 在合同流程无法催办的情况下，系统将返回RemindMessage以阐述原因。
-     * @param RemindMessage 在合同流程无法催办的情况下，系统将返回RemindMessage以阐述原因。
+     * Set <p>在合同流程无法催办的情况下，系统将返回RemindMessage以阐述原因。</p>
+     * @param RemindMessage <p>在合同流程无法催办的情况下，系统将返回RemindMessage以阐述原因。</p>
      */
     public void setRemindMessage(String RemindMessage) {
         this.RemindMessage = RemindMessage;

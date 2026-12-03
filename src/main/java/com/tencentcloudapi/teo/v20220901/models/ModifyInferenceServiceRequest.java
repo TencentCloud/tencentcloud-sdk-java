@@ -38,7 +38,7 @@ public class ModifyInferenceServiceRequest extends AbstractModel {
     private String ServiceId;
 
     /**
-    * <p>模型服务需要监听的端口。仅支持 1-65535 之间的整数。</p>
+    * <p>模型服务监听端口。</p><p>取值范围：[1024, 9999]</p>
     */
     @SerializedName("ListenPort")
     @Expose
@@ -112,16 +112,16 @@ public class ModifyInferenceServiceRequest extends AbstractModel {
     }
 
     /**
-     * Get <p>模型服务需要监听的端口。仅支持 1-65535 之间的整数。</p> 
-     * @return ListenPort <p>模型服务需要监听的端口。仅支持 1-65535 之间的整数。</p>
+     * Get <p>模型服务监听端口。</p><p>取值范围：[1024, 9999]</p> 
+     * @return ListenPort <p>模型服务监听端口。</p><p>取值范围：[1024, 9999]</p>
      */
     public Long getListenPort() {
         return this.ListenPort;
     }
 
     /**
-     * Set <p>模型服务需要监听的端口。仅支持 1-65535 之间的整数。</p>
-     * @param ListenPort <p>模型服务需要监听的端口。仅支持 1-65535 之间的整数。</p>
+     * Set <p>模型服务监听端口。</p><p>取值范围：[1024, 9999]</p>
+     * @param ListenPort <p>模型服务监听端口。</p><p>取值范围：[1024, 9999]</p>
      */
     public void setListenPort(Long ListenPort) {
         this.ListenPort = ListenPort;

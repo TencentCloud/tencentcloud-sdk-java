@@ -24,95 +24,123 @@ import java.util.HashMap;
 public class PluginParam extends AbstractModel {
 
     /**
-    * 参数配置是否隐藏不可见
+    * <p>参数配置是否隐藏不可见</p>
     */
     @SerializedName("IsGlobalHidden")
     @Expose
     private Boolean IsGlobalHidden;
 
     /**
-    * 参数是否必填
+    * <p>参数是否必填</p>
     */
     @SerializedName("IsRequired")
     @Expose
     private Boolean IsRequired;
 
     /**
-    * 参数名称
+    * <p>参数名称</p>
     */
     @SerializedName("Name")
     @Expose
     private String Name;
 
     /**
-    * 参数值
+    * <p>参数值</p>
     */
     @SerializedName("Value")
     @Expose
     private String Value;
 
     /**
-     * Get 参数配置是否隐藏不可见 
-     * @return IsGlobalHidden 参数配置是否隐藏不可见
+    * <p>默认值配置</p>
+注意：此字段可能返回 null，表示取不到有效值。
+    */
+    @SerializedName("DefaultValueConfig")
+    @Expose
+    private ParamValueConfig DefaultValueConfig;
+
+    /**
+     * Get <p>参数配置是否隐藏不可见</p> 
+     * @return IsGlobalHidden <p>参数配置是否隐藏不可见</p>
      */
     public Boolean getIsGlobalHidden() {
         return this.IsGlobalHidden;
     }
 
     /**
-     * Set 参数配置是否隐藏不可见
-     * @param IsGlobalHidden 参数配置是否隐藏不可见
+     * Set <p>参数配置是否隐藏不可见</p>
+     * @param IsGlobalHidden <p>参数配置是否隐藏不可见</p>
      */
     public void setIsGlobalHidden(Boolean IsGlobalHidden) {
         this.IsGlobalHidden = IsGlobalHidden;
     }
 
     /**
-     * Get 参数是否必填 
-     * @return IsRequired 参数是否必填
+     * Get <p>参数是否必填</p> 
+     * @return IsRequired <p>参数是否必填</p>
      */
     public Boolean getIsRequired() {
         return this.IsRequired;
     }
 
     /**
-     * Set 参数是否必填
-     * @param IsRequired 参数是否必填
+     * Set <p>参数是否必填</p>
+     * @param IsRequired <p>参数是否必填</p>
      */
     public void setIsRequired(Boolean IsRequired) {
         this.IsRequired = IsRequired;
     }
 
     /**
-     * Get 参数名称 
-     * @return Name 参数名称
+     * Get <p>参数名称</p> 
+     * @return Name <p>参数名称</p>
      */
     public String getName() {
         return this.Name;
     }
 
     /**
-     * Set 参数名称
-     * @param Name 参数名称
+     * Set <p>参数名称</p>
+     * @param Name <p>参数名称</p>
      */
     public void setName(String Name) {
         this.Name = Name;
     }
 
     /**
-     * Get 参数值 
-     * @return Value 参数值
+     * Get <p>参数值</p> 
+     * @return Value <p>参数值</p>
      */
     public String getValue() {
         return this.Value;
     }
 
     /**
-     * Set 参数值
-     * @param Value 参数值
+     * Set <p>参数值</p>
+     * @param Value <p>参数值</p>
      */
     public void setValue(String Value) {
         this.Value = Value;
+    }
+
+    /**
+     * Get <p>默认值配置</p>
+注意：此字段可能返回 null，表示取不到有效值。 
+     * @return DefaultValueConfig <p>默认值配置</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public ParamValueConfig getDefaultValueConfig() {
+        return this.DefaultValueConfig;
+    }
+
+    /**
+     * Set <p>默认值配置</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     * @param DefaultValueConfig <p>默认值配置</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public void setDefaultValueConfig(ParamValueConfig DefaultValueConfig) {
+        this.DefaultValueConfig = DefaultValueConfig;
     }
 
     public PluginParam() {
@@ -135,6 +163,9 @@ public class PluginParam extends AbstractModel {
         if (source.Value != null) {
             this.Value = new String(source.Value);
         }
+        if (source.DefaultValueConfig != null) {
+            this.DefaultValueConfig = new ParamValueConfig(source.DefaultValueConfig);
+        }
     }
 
 
@@ -146,6 +177,7 @@ public class PluginParam extends AbstractModel {
         this.setParamSimple(map, prefix + "IsRequired", this.IsRequired);
         this.setParamSimple(map, prefix + "Name", this.Name);
         this.setParamSimple(map, prefix + "Value", this.Value);
+        this.setParamObj(map, prefix + "DefaultValueConfig.", this.DefaultValueConfig);
 
     }
 }

@@ -25,7 +25,10 @@ public enum MakersErrorCode {
      RESOURCENOTFOUND("ResourceNotFound"),
      
      /* 资源不可用。 */
-     RESOURCEUNAVAILABLE("ResourceUnavailable");
+     RESOURCEUNAVAILABLE("ResourceUnavailable"),
+     
+     /* 未授权操作。 */
+     UNAUTHORIZEDOPERATION("UnauthorizedOperation");
      
     private String value;
     private MakersErrorCode (String value){

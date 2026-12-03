@@ -31,7 +31,7 @@ public class CreateSubdomainValidateTXTValueResponse extends AbstractModel {
     private String Domain;
 
     /**
-    * <p>需要添加 TXT 记录的主机记录。</p>
+    * <p>需要添加 TXT 记录的主机记录。</p><p>新增规范参数，建议优先使用SubDomain参数</p>
     */
     @SerializedName("Subdomain")
     @Expose
@@ -66,6 +66,13 @@ public class CreateSubdomainValidateTXTValueResponse extends AbstractModel {
     private String SubDomain;
 
     /**
+    * <p>TXT 记录到期时间</p><p>参数格式：时间格式：Y-m-d H:i</p>
+    */
+    @SerializedName("ExpireTime")
+    @Expose
+    private String ExpireTime;
+
+    /**
     * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
     */
     @SerializedName("RequestId")
@@ -89,8 +96,8 @@ public class CreateSubdomainValidateTXTValueResponse extends AbstractModel {
     }
 
     /**
-     * Get <p>需要添加 TXT 记录的主机记录。</p> 
-     * @return Subdomain <p>需要添加 TXT 记录的主机记录。</p>
+     * Get <p>需要添加 TXT 记录的主机记录。</p><p>新增规范参数，建议优先使用SubDomain参数</p> 
+     * @return Subdomain <p>需要添加 TXT 记录的主机记录。</p><p>新增规范参数，建议优先使用SubDomain参数</p>
      * @deprecated
      */
     @Deprecated
@@ -99,8 +106,8 @@ public class CreateSubdomainValidateTXTValueResponse extends AbstractModel {
     }
 
     /**
-     * Set <p>需要添加 TXT 记录的主机记录。</p>
-     * @param Subdomain <p>需要添加 TXT 记录的主机记录。</p>
+     * Set <p>需要添加 TXT 记录的主机记录。</p><p>新增规范参数，建议优先使用SubDomain参数</p>
+     * @param Subdomain <p>需要添加 TXT 记录的主机记录。</p><p>新增规范参数，建议优先使用SubDomain参数</p>
      * @deprecated
      */
     @Deprecated
@@ -173,6 +180,22 @@ public class CreateSubdomainValidateTXTValueResponse extends AbstractModel {
     }
 
     /**
+     * Get <p>TXT 记录到期时间</p><p>参数格式：时间格式：Y-m-d H:i</p> 
+     * @return ExpireTime <p>TXT 记录到期时间</p><p>参数格式：时间格式：Y-m-d H:i</p>
+     */
+    public String getExpireTime() {
+        return this.ExpireTime;
+    }
+
+    /**
+     * Set <p>TXT 记录到期时间</p><p>参数格式：时间格式：Y-m-d H:i</p>
+     * @param ExpireTime <p>TXT 记录到期时间</p><p>参数格式：时间格式：Y-m-d H:i</p>
+     */
+    public void setExpireTime(String ExpireTime) {
+        this.ExpireTime = ExpireTime;
+    }
+
+    /**
      * Get 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。 
      * @return RequestId 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
      */
@@ -214,6 +237,9 @@ public class CreateSubdomainValidateTXTValueResponse extends AbstractModel {
         if (source.SubDomain != null) {
             this.SubDomain = new String(source.SubDomain);
         }
+        if (source.ExpireTime != null) {
+            this.ExpireTime = new String(source.ExpireTime);
+        }
         if (source.RequestId != null) {
             this.RequestId = new String(source.RequestId);
         }
@@ -230,6 +256,7 @@ public class CreateSubdomainValidateTXTValueResponse extends AbstractModel {
         this.setParamSimple(map, prefix + "Value", this.Value);
         this.setParamSimple(map, prefix + "ParentDomain", this.ParentDomain);
         this.setParamSimple(map, prefix + "SubDomain", this.SubDomain);
+        this.setParamSimple(map, prefix + "ExpireTime", this.ExpireTime);
         this.setParamSimple(map, prefix + "RequestId", this.RequestId);
 
     }

@@ -24,514 +24,532 @@ import java.util.HashMap;
 public class RabbitMQServerlessInstance extends AbstractModel {
 
     /**
-    * 实例Id
+    * <p>实例Id</p>
     */
     @SerializedName("InstanceId")
     @Expose
     private String InstanceId;
 
     /**
-    * 实例名称
+    * <p>实例名称</p>
     */
     @SerializedName("InstanceName")
     @Expose
     private String InstanceName;
 
     /**
-    * 实例版本号
+    * <p>实例版本号</p>
     */
     @SerializedName("InstanceVersion")
     @Expose
     private String InstanceVersion;
 
     /**
-    * 实例状态，0表示创建中，1表示正常，2表示隔离中，3表示已销毁，4 - 异常, 5 - 发货失败
+    * <p>实例状态，0表示创建中，1表示正常，2表示隔离中，3表示已销毁，4 - 异常, 5 - 发货失败</p>
     */
     @SerializedName("Status")
     @Expose
     private Long Status;
 
     /**
-    * TPS
+    * <p>TPS</p>
     */
     @SerializedName("MaxTps")
     @Expose
     private Long MaxTps;
 
     /**
-    * 带宽
+    * <p>带宽</p>
     */
     @SerializedName("MaxBandWidth")
     @Expose
     private Long MaxBandWidth;
 
     /**
-    * 集群过期时间
+    * <p>集群过期时间</p>
     */
     @SerializedName("ExpireTime")
     @Expose
     private Long ExpireTime;
 
     /**
-    * 自动续费标记，0表示默认状态(用户未设置，即初始状态即手动续费)， 1表示自动续费，2表示明确不自动续费(用户设置)
+    * <p>自动续费标记，0表示默认状态(用户未设置，即初始状态即手动续费)， 1表示自动续费，2表示明确不自动续费(用户设置)</p>
     */
     @SerializedName("AutoRenewFlag")
     @Expose
     private Long AutoRenewFlag;
 
     /**
-    * 0-后付费，1-预付费
+    * <p>0-后付费，1-预付费</p>
     */
     @SerializedName("PayMode")
     @Expose
     private Long PayMode;
 
     /**
-    * 备注
+    * <p>备注</p>
     */
     @SerializedName("Remark")
     @Expose
     private String Remark;
 
     /**
-    * 集群规格
+    * <p>集群规格</p>
     */
     @SerializedName("SpecName")
     @Expose
     private String SpecName;
 
     /**
-    * 异常信息
+    * <p>异常信息</p>
     */
     @SerializedName("ExceptionInformation")
     @Expose
     private String ExceptionInformation;
 
     /**
-    * 公网接入点
+    * <p>公网接入点</p>
     */
     @SerializedName("PublicAccessEndpoint")
     @Expose
     private String PublicAccessEndpoint;
 
     /**
-    * 私有网络接入点
+    * <p>私有网络接入点</p>
     */
     @SerializedName("Vpcs")
     @Expose
     private RabbitMQServerlessEndpoint [] Vpcs;
 
     /**
-    * 实例状态，0表示创建中，1表示正常，2表示隔离中，3表示已销毁，4 - 异常, 5 - 发货失败
-
+    * <p>实例状态，0表示创建中，1表示正常，2表示隔离中，3表示已销毁，4 - 异常, 5 - 发货失败</p>
     */
     @SerializedName("ClusterStatus")
     @Expose
     private Long ClusterStatus;
 
     /**
-    * 集群类型：1
+    * <p>集群类型：1</p>
     */
     @SerializedName("InstanceType")
     @Expose
     private Long InstanceType;
 
     /**
-    * 过期时间
+    * <p>过期时间</p>
     */
     @SerializedName("CreateTime")
     @Expose
     private Long CreateTime;
 
     /**
-    * 为了兼容托管版，固定值 0
+    * <p>为了兼容托管版，固定值 0</p>
     */
     @SerializedName("NodeCount")
     @Expose
     private Long NodeCount;
 
     /**
-    * 为了兼容托管版，固定值 0
+    * <p>为了兼容托管版，固定值 0</p>
     */
     @SerializedName("MaxStorage")
     @Expose
     private Long MaxStorage;
 
     /**
-    * 隔离时间
+    * <p>隔离时间</p>
     */
     @SerializedName("IsolatedTime")
     @Expose
     private Long IsolatedTime;
 
     /**
-    * Serverless 扩展字段
+    * <p>Serverless 扩展字段</p>
     */
     @SerializedName("ServerlessExt")
     @Expose
     private String ServerlessExt;
 
     /**
-    * 实例标签列表
+    * <p>实例标签列表</p>
     */
     @SerializedName("Tags")
     @Expose
     private RabbitMQServerlessTag [] Tags;
 
     /**
-     * Get 实例Id 
-     * @return InstanceId 实例Id
+    * <p>公网TLS接入点</p>
+    */
+    @SerializedName("TlsPublicAccessEndpoint")
+    @Expose
+    private String TlsPublicAccessEndpoint;
+
+    /**
+     * Get <p>实例Id</p> 
+     * @return InstanceId <p>实例Id</p>
      */
     public String getInstanceId() {
         return this.InstanceId;
     }
 
     /**
-     * Set 实例Id
-     * @param InstanceId 实例Id
+     * Set <p>实例Id</p>
+     * @param InstanceId <p>实例Id</p>
      */
     public void setInstanceId(String InstanceId) {
         this.InstanceId = InstanceId;
     }
 
     /**
-     * Get 实例名称 
-     * @return InstanceName 实例名称
+     * Get <p>实例名称</p> 
+     * @return InstanceName <p>实例名称</p>
      */
     public String getInstanceName() {
         return this.InstanceName;
     }
 
     /**
-     * Set 实例名称
-     * @param InstanceName 实例名称
+     * Set <p>实例名称</p>
+     * @param InstanceName <p>实例名称</p>
      */
     public void setInstanceName(String InstanceName) {
         this.InstanceName = InstanceName;
     }
 
     /**
-     * Get 实例版本号 
-     * @return InstanceVersion 实例版本号
+     * Get <p>实例版本号</p> 
+     * @return InstanceVersion <p>实例版本号</p>
      */
     public String getInstanceVersion() {
         return this.InstanceVersion;
     }
 
     /**
-     * Set 实例版本号
-     * @param InstanceVersion 实例版本号
+     * Set <p>实例版本号</p>
+     * @param InstanceVersion <p>实例版本号</p>
      */
     public void setInstanceVersion(String InstanceVersion) {
         this.InstanceVersion = InstanceVersion;
     }
 
     /**
-     * Get 实例状态，0表示创建中，1表示正常，2表示隔离中，3表示已销毁，4 - 异常, 5 - 发货失败 
-     * @return Status 实例状态，0表示创建中，1表示正常，2表示隔离中，3表示已销毁，4 - 异常, 5 - 发货失败
+     * Get <p>实例状态，0表示创建中，1表示正常，2表示隔离中，3表示已销毁，4 - 异常, 5 - 发货失败</p> 
+     * @return Status <p>实例状态，0表示创建中，1表示正常，2表示隔离中，3表示已销毁，4 - 异常, 5 - 发货失败</p>
      */
     public Long getStatus() {
         return this.Status;
     }
 
     /**
-     * Set 实例状态，0表示创建中，1表示正常，2表示隔离中，3表示已销毁，4 - 异常, 5 - 发货失败
-     * @param Status 实例状态，0表示创建中，1表示正常，2表示隔离中，3表示已销毁，4 - 异常, 5 - 发货失败
+     * Set <p>实例状态，0表示创建中，1表示正常，2表示隔离中，3表示已销毁，4 - 异常, 5 - 发货失败</p>
+     * @param Status <p>实例状态，0表示创建中，1表示正常，2表示隔离中，3表示已销毁，4 - 异常, 5 - 发货失败</p>
      */
     public void setStatus(Long Status) {
         this.Status = Status;
     }
 
     /**
-     * Get TPS 
-     * @return MaxTps TPS
+     * Get <p>TPS</p> 
+     * @return MaxTps <p>TPS</p>
      */
     public Long getMaxTps() {
         return this.MaxTps;
     }
 
     /**
-     * Set TPS
-     * @param MaxTps TPS
+     * Set <p>TPS</p>
+     * @param MaxTps <p>TPS</p>
      */
     public void setMaxTps(Long MaxTps) {
         this.MaxTps = MaxTps;
     }
 
     /**
-     * Get 带宽 
-     * @return MaxBandWidth 带宽
+     * Get <p>带宽</p> 
+     * @return MaxBandWidth <p>带宽</p>
      */
     public Long getMaxBandWidth() {
         return this.MaxBandWidth;
     }
 
     /**
-     * Set 带宽
-     * @param MaxBandWidth 带宽
+     * Set <p>带宽</p>
+     * @param MaxBandWidth <p>带宽</p>
      */
     public void setMaxBandWidth(Long MaxBandWidth) {
         this.MaxBandWidth = MaxBandWidth;
     }
 
     /**
-     * Get 集群过期时间 
-     * @return ExpireTime 集群过期时间
+     * Get <p>集群过期时间</p> 
+     * @return ExpireTime <p>集群过期时间</p>
      */
     public Long getExpireTime() {
         return this.ExpireTime;
     }
 
     /**
-     * Set 集群过期时间
-     * @param ExpireTime 集群过期时间
+     * Set <p>集群过期时间</p>
+     * @param ExpireTime <p>集群过期时间</p>
      */
     public void setExpireTime(Long ExpireTime) {
         this.ExpireTime = ExpireTime;
     }
 
     /**
-     * Get 自动续费标记，0表示默认状态(用户未设置，即初始状态即手动续费)， 1表示自动续费，2表示明确不自动续费(用户设置) 
-     * @return AutoRenewFlag 自动续费标记，0表示默认状态(用户未设置，即初始状态即手动续费)， 1表示自动续费，2表示明确不自动续费(用户设置)
+     * Get <p>自动续费标记，0表示默认状态(用户未设置，即初始状态即手动续费)， 1表示自动续费，2表示明确不自动续费(用户设置)</p> 
+     * @return AutoRenewFlag <p>自动续费标记，0表示默认状态(用户未设置，即初始状态即手动续费)， 1表示自动续费，2表示明确不自动续费(用户设置)</p>
      */
     public Long getAutoRenewFlag() {
         return this.AutoRenewFlag;
     }
 
     /**
-     * Set 自动续费标记，0表示默认状态(用户未设置，即初始状态即手动续费)， 1表示自动续费，2表示明确不自动续费(用户设置)
-     * @param AutoRenewFlag 自动续费标记，0表示默认状态(用户未设置，即初始状态即手动续费)， 1表示自动续费，2表示明确不自动续费(用户设置)
+     * Set <p>自动续费标记，0表示默认状态(用户未设置，即初始状态即手动续费)， 1表示自动续费，2表示明确不自动续费(用户设置)</p>
+     * @param AutoRenewFlag <p>自动续费标记，0表示默认状态(用户未设置，即初始状态即手动续费)， 1表示自动续费，2表示明确不自动续费(用户设置)</p>
      */
     public void setAutoRenewFlag(Long AutoRenewFlag) {
         this.AutoRenewFlag = AutoRenewFlag;
     }
 
     /**
-     * Get 0-后付费，1-预付费 
-     * @return PayMode 0-后付费，1-预付费
+     * Get <p>0-后付费，1-预付费</p> 
+     * @return PayMode <p>0-后付费，1-预付费</p>
      */
     public Long getPayMode() {
         return this.PayMode;
     }
 
     /**
-     * Set 0-后付费，1-预付费
-     * @param PayMode 0-后付费，1-预付费
+     * Set <p>0-后付费，1-预付费</p>
+     * @param PayMode <p>0-后付费，1-预付费</p>
      */
     public void setPayMode(Long PayMode) {
         this.PayMode = PayMode;
     }
 
     /**
-     * Get 备注 
-     * @return Remark 备注
+     * Get <p>备注</p> 
+     * @return Remark <p>备注</p>
      */
     public String getRemark() {
         return this.Remark;
     }
 
     /**
-     * Set 备注
-     * @param Remark 备注
+     * Set <p>备注</p>
+     * @param Remark <p>备注</p>
      */
     public void setRemark(String Remark) {
         this.Remark = Remark;
     }
 
     /**
-     * Get 集群规格 
-     * @return SpecName 集群规格
+     * Get <p>集群规格</p> 
+     * @return SpecName <p>集群规格</p>
      */
     public String getSpecName() {
         return this.SpecName;
     }
 
     /**
-     * Set 集群规格
-     * @param SpecName 集群规格
+     * Set <p>集群规格</p>
+     * @param SpecName <p>集群规格</p>
      */
     public void setSpecName(String SpecName) {
         this.SpecName = SpecName;
     }
 
     /**
-     * Get 异常信息 
-     * @return ExceptionInformation 异常信息
+     * Get <p>异常信息</p> 
+     * @return ExceptionInformation <p>异常信息</p>
      */
     public String getExceptionInformation() {
         return this.ExceptionInformation;
     }
 
     /**
-     * Set 异常信息
-     * @param ExceptionInformation 异常信息
+     * Set <p>异常信息</p>
+     * @param ExceptionInformation <p>异常信息</p>
      */
     public void setExceptionInformation(String ExceptionInformation) {
         this.ExceptionInformation = ExceptionInformation;
     }
 
     /**
-     * Get 公网接入点 
-     * @return PublicAccessEndpoint 公网接入点
+     * Get <p>公网接入点</p> 
+     * @return PublicAccessEndpoint <p>公网接入点</p>
      */
     public String getPublicAccessEndpoint() {
         return this.PublicAccessEndpoint;
     }
 
     /**
-     * Set 公网接入点
-     * @param PublicAccessEndpoint 公网接入点
+     * Set <p>公网接入点</p>
+     * @param PublicAccessEndpoint <p>公网接入点</p>
      */
     public void setPublicAccessEndpoint(String PublicAccessEndpoint) {
         this.PublicAccessEndpoint = PublicAccessEndpoint;
     }
 
     /**
-     * Get 私有网络接入点 
-     * @return Vpcs 私有网络接入点
+     * Get <p>私有网络接入点</p> 
+     * @return Vpcs <p>私有网络接入点</p>
      */
     public RabbitMQServerlessEndpoint [] getVpcs() {
         return this.Vpcs;
     }
 
     /**
-     * Set 私有网络接入点
-     * @param Vpcs 私有网络接入点
+     * Set <p>私有网络接入点</p>
+     * @param Vpcs <p>私有网络接入点</p>
      */
     public void setVpcs(RabbitMQServerlessEndpoint [] Vpcs) {
         this.Vpcs = Vpcs;
     }
 
     /**
-     * Get 实例状态，0表示创建中，1表示正常，2表示隔离中，3表示已销毁，4 - 异常, 5 - 发货失败
- 
-     * @return ClusterStatus 实例状态，0表示创建中，1表示正常，2表示隔离中，3表示已销毁，4 - 异常, 5 - 发货失败
-
+     * Get <p>实例状态，0表示创建中，1表示正常，2表示隔离中，3表示已销毁，4 - 异常, 5 - 发货失败</p> 
+     * @return ClusterStatus <p>实例状态，0表示创建中，1表示正常，2表示隔离中，3表示已销毁，4 - 异常, 5 - 发货失败</p>
      */
     public Long getClusterStatus() {
         return this.ClusterStatus;
     }
 
     /**
-     * Set 实例状态，0表示创建中，1表示正常，2表示隔离中，3表示已销毁，4 - 异常, 5 - 发货失败
-
-     * @param ClusterStatus 实例状态，0表示创建中，1表示正常，2表示隔离中，3表示已销毁，4 - 异常, 5 - 发货失败
-
+     * Set <p>实例状态，0表示创建中，1表示正常，2表示隔离中，3表示已销毁，4 - 异常, 5 - 发货失败</p>
+     * @param ClusterStatus <p>实例状态，0表示创建中，1表示正常，2表示隔离中，3表示已销毁，4 - 异常, 5 - 发货失败</p>
      */
     public void setClusterStatus(Long ClusterStatus) {
         this.ClusterStatus = ClusterStatus;
     }
 
     /**
-     * Get 集群类型：1 
-     * @return InstanceType 集群类型：1
+     * Get <p>集群类型：1</p> 
+     * @return InstanceType <p>集群类型：1</p>
      */
     public Long getInstanceType() {
         return this.InstanceType;
     }
 
     /**
-     * Set 集群类型：1
-     * @param InstanceType 集群类型：1
+     * Set <p>集群类型：1</p>
+     * @param InstanceType <p>集群类型：1</p>
      */
     public void setInstanceType(Long InstanceType) {
         this.InstanceType = InstanceType;
     }
 
     /**
-     * Get 过期时间 
-     * @return CreateTime 过期时间
+     * Get <p>过期时间</p> 
+     * @return CreateTime <p>过期时间</p>
      */
     public Long getCreateTime() {
         return this.CreateTime;
     }
 
     /**
-     * Set 过期时间
-     * @param CreateTime 过期时间
+     * Set <p>过期时间</p>
+     * @param CreateTime <p>过期时间</p>
      */
     public void setCreateTime(Long CreateTime) {
         this.CreateTime = CreateTime;
     }
 
     /**
-     * Get 为了兼容托管版，固定值 0 
-     * @return NodeCount 为了兼容托管版，固定值 0
+     * Get <p>为了兼容托管版，固定值 0</p> 
+     * @return NodeCount <p>为了兼容托管版，固定值 0</p>
      */
     public Long getNodeCount() {
         return this.NodeCount;
     }
 
     /**
-     * Set 为了兼容托管版，固定值 0
-     * @param NodeCount 为了兼容托管版，固定值 0
+     * Set <p>为了兼容托管版，固定值 0</p>
+     * @param NodeCount <p>为了兼容托管版，固定值 0</p>
      */
     public void setNodeCount(Long NodeCount) {
         this.NodeCount = NodeCount;
     }
 
     /**
-     * Get 为了兼容托管版，固定值 0 
-     * @return MaxStorage 为了兼容托管版，固定值 0
+     * Get <p>为了兼容托管版，固定值 0</p> 
+     * @return MaxStorage <p>为了兼容托管版，固定值 0</p>
      */
     public Long getMaxStorage() {
         return this.MaxStorage;
     }
 
     /**
-     * Set 为了兼容托管版，固定值 0
-     * @param MaxStorage 为了兼容托管版，固定值 0
+     * Set <p>为了兼容托管版，固定值 0</p>
+     * @param MaxStorage <p>为了兼容托管版，固定值 0</p>
      */
     public void setMaxStorage(Long MaxStorage) {
         this.MaxStorage = MaxStorage;
     }
 
     /**
-     * Get 隔离时间 
-     * @return IsolatedTime 隔离时间
+     * Get <p>隔离时间</p> 
+     * @return IsolatedTime <p>隔离时间</p>
      */
     public Long getIsolatedTime() {
         return this.IsolatedTime;
     }
 
     /**
-     * Set 隔离时间
-     * @param IsolatedTime 隔离时间
+     * Set <p>隔离时间</p>
+     * @param IsolatedTime <p>隔离时间</p>
      */
     public void setIsolatedTime(Long IsolatedTime) {
         this.IsolatedTime = IsolatedTime;
     }
 
     /**
-     * Get Serverless 扩展字段 
-     * @return ServerlessExt Serverless 扩展字段
+     * Get <p>Serverless 扩展字段</p> 
+     * @return ServerlessExt <p>Serverless 扩展字段</p>
      */
     public String getServerlessExt() {
         return this.ServerlessExt;
     }
 
     /**
-     * Set Serverless 扩展字段
-     * @param ServerlessExt Serverless 扩展字段
+     * Set <p>Serverless 扩展字段</p>
+     * @param ServerlessExt <p>Serverless 扩展字段</p>
      */
     public void setServerlessExt(String ServerlessExt) {
         this.ServerlessExt = ServerlessExt;
     }
 
     /**
-     * Get 实例标签列表 
-     * @return Tags 实例标签列表
+     * Get <p>实例标签列表</p> 
+     * @return Tags <p>实例标签列表</p>
      */
     public RabbitMQServerlessTag [] getTags() {
         return this.Tags;
     }
 
     /**
-     * Set 实例标签列表
-     * @param Tags 实例标签列表
+     * Set <p>实例标签列表</p>
+     * @param Tags <p>实例标签列表</p>
      */
     public void setTags(RabbitMQServerlessTag [] Tags) {
         this.Tags = Tags;
+    }
+
+    /**
+     * Get <p>公网TLS接入点</p> 
+     * @return TlsPublicAccessEndpoint <p>公网TLS接入点</p>
+     */
+    public String getTlsPublicAccessEndpoint() {
+        return this.TlsPublicAccessEndpoint;
+    }
+
+    /**
+     * Set <p>公网TLS接入点</p>
+     * @param TlsPublicAccessEndpoint <p>公网TLS接入点</p>
+     */
+    public void setTlsPublicAccessEndpoint(String TlsPublicAccessEndpoint) {
+        this.TlsPublicAccessEndpoint = TlsPublicAccessEndpoint;
     }
 
     public RabbitMQServerlessInstance() {
@@ -614,6 +632,9 @@ public class RabbitMQServerlessInstance extends AbstractModel {
                 this.Tags[i] = new RabbitMQServerlessTag(source.Tags[i]);
             }
         }
+        if (source.TlsPublicAccessEndpoint != null) {
+            this.TlsPublicAccessEndpoint = new String(source.TlsPublicAccessEndpoint);
+        }
     }
 
 
@@ -643,6 +664,7 @@ public class RabbitMQServerlessInstance extends AbstractModel {
         this.setParamSimple(map, prefix + "IsolatedTime", this.IsolatedTime);
         this.setParamSimple(map, prefix + "ServerlessExt", this.ServerlessExt);
         this.setParamArrayObj(map, prefix + "Tags.", this.Tags);
+        this.setParamSimple(map, prefix + "TlsPublicAccessEndpoint", this.TlsPublicAccessEndpoint);
 
     }
 }

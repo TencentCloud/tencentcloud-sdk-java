@@ -72,6 +72,28 @@ public class DatabuddyClient extends AbstractClient{
     }
 
     /**
+     *对多个资产批量打标，按资产维度独立处理，支持资产级标签和字段级标签同时更新。
+     * @param req BatchAttachAssetTagRequest
+     * @return BatchAttachAssetTagResponse
+     * @throws TencentCloudSDKException
+     */
+    public BatchAttachAssetTagResponse BatchAttachAssetTag(BatchAttachAssetTagRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "BatchAttachAssetTag", BatchAttachAssetTagResponse.class);
+    }
+
+    /**
+     *创建分析空间，可同时绑定 TABLE、SEMANTIC_MODEL、ENTITY、LOGICAL_VIEW 四类资源。后端会按资源类型校验 ResourceId 格式及上游资源有效性；创建成功后返回 AnalysisSpaceId。
+     * @param req CreateAnalysisSpaceRequest
+     * @return CreateAnalysisSpaceResponse
+     * @throws TencentCloudSDKException
+     */
+    public CreateAnalysisSpaceResponse CreateAnalysisSpace(CreateAnalysisSpaceRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "CreateAnalysisSpace", CreateAnalysisSpaceResponse.class);
+    }
+
+    /**
      *创建数据目录接口
      * @param req CreateCatalogRequest
      * @return CreateCatalogResponse
@@ -168,6 +190,28 @@ public class DatabuddyClient extends AbstractClient{
     }
 
     /**
+     *创建SQL脚本
+     * @param req CreateQueryRequest
+     * @return CreateQueryResponse
+     * @throws TencentCloudSDKException
+     */
+    public CreateQueryResponse CreateQuery(CreateQueryRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "CreateQuery", CreateQueryResponse.class);
+    }
+
+    /**
+     *创建定时任务。
+     * @param req CreateScheduledTaskRequest
+     * @return CreateScheduledTaskResponse
+     * @throws TencentCloudSDKException
+     */
+    public CreateScheduledTaskResponse CreateScheduledTask(CreateScheduledTaskRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "CreateScheduledTask", CreateScheduledTaskResponse.class);
+    }
+
+    /**
      *创建schema
      * @param req CreateSchemaRequest
      * @return CreateSchemaResponse
@@ -176,6 +220,17 @@ public class DatabuddyClient extends AbstractClient{
     public CreateSchemaResponse CreateSchema(CreateSchemaRequest req) throws TencentCloudSDKException{
         req.setSkipSign(false);
         return this.internalRequest(req, "CreateSchema", CreateSchemaResponse.class);
+    }
+
+    /**
+     *创建标签，支持批量创建标签及其标签值。
+     * @param req CreateTagsRequest
+     * @return CreateTagsResponse
+     * @throws TencentCloudSDKException
+     */
+    public CreateTagsResponse CreateTags(CreateTagsRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "CreateTags", CreateTagsResponse.class);
     }
 
     /**
@@ -223,6 +278,17 @@ public class DatabuddyClient extends AbstractClient{
     }
 
     /**
+     *删除分析空间（软删除）。AnalysisSpaceId 可通过 CreateAnalysisSpace、ListAnalysisSpaces 或 GetAnalysisSpace 获取。
+     * @param req DeleteAnalysisSpaceRequest
+     * @return DeleteAnalysisSpaceResponse
+     * @throws TencentCloudSDKException
+     */
+    public DeleteAnalysisSpaceResponse DeleteAnalysisSpace(DeleteAnalysisSpaceRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DeleteAnalysisSpace", DeleteAnalysisSpaceResponse.class);
+    }
+
+    /**
      *删除catalog
      * @param req DeleteCatalogRequest
      * @return DeleteCatalogResponse
@@ -231,6 +297,17 @@ public class DatabuddyClient extends AbstractClient{
     public DeleteCatalogResponse DeleteCatalog(DeleteCatalogRequest req) throws TencentCloudSDKException{
         req.setSkipSign(false);
         return this.internalRequest(req, "DeleteCatalog", DeleteCatalogResponse.class);
+    }
+
+    /**
+     *删除计算资源
+     * @param req DeleteComputeRequest
+     * @return DeleteComputeResponse
+     * @throws TencentCloudSDKException
+     */
+    public DeleteComputeResponse DeleteCompute(DeleteComputeRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DeleteCompute", DeleteComputeResponse.class);
     }
 
     /**
@@ -309,6 +386,28 @@ public class DatabuddyClient extends AbstractClient{
     }
 
     /**
+     *删除SQL脚本
+     * @param req DeleteQueryRequest
+     * @return DeleteQueryResponse
+     * @throws TencentCloudSDKException
+     */
+    public DeleteQueryResponse DeleteQuery(DeleteQueryRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DeleteQuery", DeleteQueryResponse.class);
+    }
+
+    /**
+     *删除定时任务。
+     * @param req DeleteScheduledTaskRequest
+     * @return DeleteScheduledTaskResponse
+     * @throws TencentCloudSDKException
+     */
+    public DeleteScheduledTaskResponse DeleteScheduledTask(DeleteScheduledTaskRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DeleteScheduledTask", DeleteScheduledTaskResponse.class);
+    }
+
+    /**
      *删除schema
      * @param req DeleteSchemaRequest
      * @return DeleteSchemaResponse
@@ -320,6 +419,17 @@ public class DatabuddyClient extends AbstractClient{
     }
 
     /**
+     *删除语义实体（YAML格式）
+     * @param req DeleteSemanticModelRequest
+     * @return DeleteSemanticModelResponse
+     * @throws TencentCloudSDKException
+     */
+    public DeleteSemanticModelResponse DeleteSemanticModel(DeleteSemanticModelRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DeleteSemanticModel", DeleteSemanticModelResponse.class);
+    }
+
+    /**
      *删除table
      * @param req DeleteTableRequest
      * @return DeleteTableResponse
@@ -328,6 +438,17 @@ public class DatabuddyClient extends AbstractClient{
     public DeleteTableResponse DeleteTable(DeleteTableRequest req) throws TencentCloudSDKException{
         req.setSkipSign(false);
         return this.internalRequest(req, "DeleteTable", DeleteTableResponse.class);
+    }
+
+    /**
+     *批量删除标签。治理标签会转换为自定义标签而非物理删除。
+     * @param req DeleteTagsRequest
+     * @return DeleteTagsResponse
+     * @throws TencentCloudSDKException
+     */
+    public DeleteTagsResponse DeleteTags(DeleteTagsRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DeleteTags", DeleteTagsResponse.class);
     }
 
     /**
@@ -383,6 +504,61 @@ public class DatabuddyClient extends AbstractClient{
     public DeleteWorkspaceRoleResponse DeleteWorkspaceRole(DeleteWorkspaceRoleRequest req) throws TencentCloudSDKException{
         req.setSkipSign(false);
         return this.internalRequest(req, "DeleteWorkspaceRole", DeleteWorkspaceRoleResponse.class);
+    }
+
+    /**
+     *下线语义实体（YAML格式）
+     * @param req DisableSemanticModelRequest
+     * @return DisableSemanticModelResponse
+     * @throws TencentCloudSDKException
+     */
+    public DisableSemanticModelResponse DisableSemanticModel(DisableSemanticModelRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DisableSemanticModel", DisableSemanticModelResponse.class);
+    }
+
+    /**
+     *上线语义实体（YAML格式）
+     * @param req EnableSemanticModelRequest
+     * @return EnableSemanticModelResponse
+     * @throws TencentCloudSDKException
+     */
+    public EnableSemanticModelResponse EnableSemanticModel(EnableSemanticModelRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "EnableSemanticModel", EnableSemanticModelResponse.class);
+    }
+
+    /**
+     *导出语义资产（YAML格式）
+     * @param req ExportSemanticModelRequest
+     * @return ExportSemanticModelResponse
+     * @throws TencentCloudSDKException
+     */
+    public ExportSemanticModelResponse ExportSemanticModel(ExportSemanticModelRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "ExportSemanticModel", ExportSemanticModelResponse.class);
+    }
+
+    /**
+     *获取分析空间详情（仅基础信息，不含资源列表）。资源列表请调用 ListAnalysisSpaceResources。
+     * @param req GetAnalysisSpaceRequest
+     * @return GetAnalysisSpaceResponse
+     * @throws TencentCloudSDKException
+     */
+    public GetAnalysisSpaceResponse GetAnalysisSpace(GetAnalysisSpaceRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "GetAnalysisSpace", GetAnalysisSpaceResponse.class);
+    }
+
+    /**
+     *批量查询资产的标签信息。
+     * @param req GetAssetTagsRequest
+     * @return GetAssetTagsResponse
+     * @throws TencentCloudSDKException
+     */
+    public GetAssetTagsResponse GetAssetTags(GetAssetTagsRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "GetAssetTags", GetAssetTagsResponse.class);
     }
 
     /**
@@ -483,6 +659,28 @@ public class DatabuddyClient extends AbstractClient{
     }
 
     /**
+     *获取SQL脚本详情
+     * @param req GetQueryRequest
+     * @return GetQueryResponse
+     * @throws TencentCloudSDKException
+     */
+    public GetQueryResponse GetQuery(GetQueryRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "GetQuery", GetQueryResponse.class);
+    }
+
+    /**
+     *获取SQL脚本运行记录的结果
+     * @param req GetQueryRunRequest
+     * @return GetQueryRunResponse
+     * @throws TencentCloudSDKException
+     */
+    public GetQueryRunResponse GetQueryRun(GetQueryRunRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "GetQueryRun", GetQueryRunResponse.class);
+    }
+
+    /**
      *查询schema详情
      * @param req GetSchemaRequest
      * @return GetSchemaResponse
@@ -491,6 +689,17 @@ public class DatabuddyClient extends AbstractClient{
     public GetSchemaResponse GetSchema(GetSchemaRequest req) throws TencentCloudSDKException{
         req.setSkipSign(false);
         return this.internalRequest(req, "GetSchema", GetSchemaResponse.class);
+    }
+
+    /**
+     *查询单个语义模型详情
+     * @param req GetSemanticModelRequest
+     * @return GetSemanticModelResponse
+     * @throws TencentCloudSDKException
+     */
+    public GetSemanticModelResponse GetSemanticModel(GetSemanticModelRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "GetSemanticModel", GetSemanticModelResponse.class);
     }
 
     /**
@@ -524,6 +733,17 @@ public class DatabuddyClient extends AbstractClient{
     public GetTablesResponse GetTables(GetTablesRequest req) throws TencentCloudSDKException{
         req.setSkipSign(false);
         return this.internalRequest(req, "GetTables", GetTablesResponse.class);
+    }
+
+    /**
+     *根据标签ID和值ID批量查询标签名称和标签值，结果与请求QueryItems保持顺序对应。
+     * @param req GetTagsRequest
+     * @return GetTagsResponse
+     * @throws TencentCloudSDKException
+     */
+    public GetTagsResponse GetTags(GetTagsRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "GetTags", GetTagsResponse.class);
     }
 
     /**
@@ -593,6 +813,17 @@ public class DatabuddyClient extends AbstractClient{
     }
 
     /**
+     *批量授予实体操作权限
+     * @param req GrantEntityPermissionRequest
+     * @return GrantEntityPermissionResponse
+     * @throws TencentCloudSDKException
+     */
+    public GrantEntityPermissionResponse GrantEntityPermission(GrantEntityPermissionRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "GrantEntityPermission", GrantEntityPermissionResponse.class);
+    }
+
+    /**
      *终止工作流的运行
      * @param req KillWorkflowRunRequest
      * @return KillWorkflowRunResponse
@@ -601,6 +832,17 @@ public class DatabuddyClient extends AbstractClient{
     public KillWorkflowRunResponse KillWorkflowRun(KillWorkflowRunRequest req) throws TencentCloudSDKException{
         req.setSkipSign(false);
         return this.internalRequest(req, "KillWorkflowRun", KillWorkflowRunResponse.class);
+    }
+
+    /**
+     *查询分析空间列表（页码分页）。企业级共享：同企业同工作空间下的成员均可见。按创建时间倒序固定排序。
+     * @param req ListAnalysisSpacesRequest
+     * @return ListAnalysisSpacesResponse
+     * @throws TencentCloudSDKException
+     */
+    public ListAnalysisSpacesResponse ListAnalysisSpaces(ListAnalysisSpacesRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "ListAnalysisSpaces", ListAnalysisSpacesResponse.class);
     }
 
     /**
@@ -670,6 +912,39 @@ public class DatabuddyClient extends AbstractClient{
     }
 
     /**
+     *查询实体权限类型
+     * @param req ListEntityPermissionScopesRequest
+     * @return ListEntityPermissionScopesResponse
+     * @throws TencentCloudSDKException
+     */
+    public ListEntityPermissionScopesResponse ListEntityPermissionScopes(ListEntityPermissionScopesRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "ListEntityPermissionScopes", ListEntityPermissionScopesResponse.class);
+    }
+
+    /**
+     *查询实体已授权列表
+     * @param req ListEntityPermissionsRequest
+     * @return ListEntityPermissionsResponse
+     * @throws TencentCloudSDKException
+     */
+    public ListEntityPermissionsResponse ListEntityPermissions(ListEntityPermissionsRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "ListEntityPermissions", ListEntityPermissionsResponse.class);
+    }
+
+    /**
+     *查询所有支持的实体类型及显示名称
+     * @param req ListEntityTypeMetasRequest
+     * @return ListEntityTypeMetasResponse
+     * @throws TencentCloudSDKException
+     */
+    public ListEntityTypeMetasResponse ListEntityTypeMetas(ListEntityTypeMetasRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "ListEntityTypeMetas", ListEntityTypeMetasResponse.class);
+    }
+
+    /**
      *查询特征表列表
      * @param req ListFeatureTablesRequest
      * @return ListFeatureTablesResponse
@@ -715,6 +990,50 @@ public class DatabuddyClient extends AbstractClient{
     }
 
     /**
+     *获取SQL脚本列表
+     * @param req ListQueriesRequest
+     * @return ListQueriesResponse
+     * @throws TencentCloudSDKException
+     */
+    public ListQueriesResponse ListQueries(ListQueriesRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "ListQueries", ListQueriesResponse.class);
+    }
+
+    /**
+     *获取SQL脚本的所有运行记录
+     * @param req ListQueryRunsRequest
+     * @return ListQueryRunsResponse
+     * @throws TencentCloudSDKException
+     */
+    public ListQueryRunsResponse ListQueryRuns(ListQueryRunsRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "ListQueryRuns", ListQueryRunsResponse.class);
+    }
+
+    /**
+     *获取已发布的SQL脚本列表
+     * @param req ListReleasedQueriesRequest
+     * @return ListReleasedQueriesResponse
+     * @throws TencentCloudSDKException
+     */
+    public ListReleasedQueriesResponse ListReleasedQueries(ListReleasedQueriesRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "ListReleasedQueries", ListReleasedQueriesResponse.class);
+    }
+
+    /**
+     *查询执行记录列表
+     * @param req ListScheduledTaskLogsRequest
+     * @return ListScheduledTaskLogsResponse
+     * @throws TencentCloudSDKException
+     */
+    public ListScheduledTaskLogsResponse ListScheduledTaskLogs(ListScheduledTaskLogsRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "ListScheduledTaskLogs", ListScheduledTaskLogsResponse.class);
+    }
+
+    /**
      *分页查询工作空间下的定时任务列表；支持按 SessionType、AnalysisSpaceId、TaskName 过滤。返回内容包含任务的完整详情，含 SkillIds 与 MCPIds。
      * @param req ListScheduledTasksRequest
      * @return ListScheduledTasksResponse
@@ -748,6 +1067,17 @@ public class DatabuddyClient extends AbstractClient{
     }
 
     /**
+     *查询语义模型列表
+     * @param req ListSemanticModelsRequest
+     * @return ListSemanticModelsResponse
+     * @throws TencentCloudSDKException
+     */
+    public ListSemanticModelsResponse ListSemanticModels(ListSemanticModelsRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "ListSemanticModels", ListSemanticModelsResponse.class);
+    }
+
+    /**
      *分页查询数据表名称列表
      * @param req ListTableNamesRequest
      * @return ListTableNamesResponse
@@ -767,6 +1097,17 @@ public class DatabuddyClient extends AbstractClient{
     public ListTablesResponse ListTables(ListTablesRequest req) throws TencentCloudSDKException{
         req.setSkipSign(false);
         return this.internalRequest(req, "ListTables", ListTablesResponse.class);
+    }
+
+    /**
+     *查询标签列表，支持按条件过滤，包含分页功能。
+     * @param req ListTagsRequest
+     * @return ListTagsResponse
+     * @throws TencentCloudSDKException
+     */
+    public ListTagsResponse ListTags(ListTagsRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "ListTags", ListTagsResponse.class);
     }
 
     /**
@@ -891,6 +1232,17 @@ public class DatabuddyClient extends AbstractClient{
     }
 
     /**
+     *发布SQL脚本
+     * @param req PublishQueryRequest
+     * @return PublishQueryResponse
+     * @throws TencentCloudSDKException
+     */
+    public PublishQueryResponse PublishQuery(PublishQueryRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "PublishQuery", PublishQueryResponse.class);
+    }
+
+    /**
      *databuddy 产物获取接口
      * @param req ReadProductJsonRequest
      * @return ReadProductJsonResponse
@@ -943,6 +1295,17 @@ public class DatabuddyClient extends AbstractClient{
     public RerunWorkflowRunResponse RerunWorkflowRun(RerunWorkflowRunRequest req) throws TencentCloudSDKException{
         req.setSkipSign(false);
         return this.internalRequest(req, "RerunWorkflowRun", RerunWorkflowRunResponse.class);
+    }
+
+    /**
+     *批量回收实体操作权限
+     * @param req RevokeEntityPermissionRequest
+     * @return RevokeEntityPermissionResponse
+     * @throws TencentCloudSDKException
+     */
+    public RevokeEntityPermissionResponse RevokeEntityPermission(RevokeEntityPermissionRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "RevokeEntityPermission", RevokeEntityPermissionResponse.class);
     }
 
     /**
@@ -1002,6 +1365,17 @@ public class DatabuddyClient extends AbstractClient{
     }
 
     /**
+     *更新分析空间基础信息（名称、描述、示例问题）。Name 和 Description 未传时保持不变；ExampleQuestions 为必填全量覆盖字段。资源绑定更新请调用 UpdateAnalysisSpaceResources。
+     * @param req UpdateAnalysisSpaceRequest
+     * @return UpdateAnalysisSpaceResponse
+     * @throws TencentCloudSDKException
+     */
+    public UpdateAnalysisSpaceResponse UpdateAnalysisSpace(UpdateAnalysisSpaceRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "UpdateAnalysisSpace", UpdateAnalysisSpaceResponse.class);
+    }
+
+    /**
      *修改数据目录信息
 使用场景：修改数据目录的注释，按需传入NewComment字段
 前置条件：数据目录必须存在
@@ -1034,6 +1408,17 @@ public class DatabuddyClient extends AbstractClient{
     public UpdateConsoleUsersResponse UpdateConsoleUsers(UpdateConsoleUsersRequest req) throws TencentCloudSDKException{
         req.setSkipSign(false);
         return this.internalRequest(req, "UpdateConsoleUsers", UpdateConsoleUsersResponse.class);
+    }
+
+    /**
+     *批量更新实体操作权限
+     * @param req UpdateEntityPermissionRequest
+     * @return UpdateEntityPermissionResponse
+     * @throws TencentCloudSDKException
+     */
+    public UpdateEntityPermissionResponse UpdateEntityPermission(UpdateEntityPermissionRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "UpdateEntityPermission", UpdateEntityPermissionResponse.class);
     }
 
     /**
@@ -1131,6 +1516,28 @@ public class DatabuddyClient extends AbstractClient{
     }
 
     /**
+     *更新SQL脚本
+     * @param req UpdateQueryRequest
+     * @return UpdateQueryResponse
+     * @throws TencentCloudSDKException
+     */
+    public UpdateQueryResponse UpdateQuery(UpdateQueryRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "UpdateQuery", UpdateQueryResponse.class);
+    }
+
+    /**
+     *更新定时任务（PATCH 语义，只传需要更新的字段）。SkillIds/ModelId 变化会在下次执行时重建沙箱 Runtime；MCPIds 变化仅刷新 prompt 软引导，不重建 Runtime。三态字段（SkillIds、MCPIds）：不传保持原值、传空串清空、传非空覆盖。
+     * @param req UpdateScheduledTaskRequest
+     * @return UpdateScheduledTaskResponse
+     * @throws TencentCloudSDKException
+     */
+    public UpdateScheduledTaskResponse UpdateScheduledTask(UpdateScheduledTaskRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "UpdateScheduledTask", UpdateScheduledTaskResponse.class);
+    }
+
+    /**
      *修改schema信息
 使用场景：修改schema的注释，按需传入NewComment字段
 前置条件：schema必须存在
@@ -1167,6 +1574,17 @@ public class DatabuddyClient extends AbstractClient{
     public UpdateTableColumnResponse UpdateTableColumn(UpdateTableColumnRequest req) throws TencentCloudSDKException{
         req.setSkipSign(false);
         return this.internalRequest(req, "UpdateTableColumn", UpdateTableColumnResponse.class);
+    }
+
+    /**
+     *修改标签基本信息和标签值。
+     * @param req UpdateTagsRequest
+     * @return UpdateTagsResponse
+     * @throws TencentCloudSDKException
+     */
+    public UpdateTagsResponse UpdateTags(UpdateTagsRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "UpdateTags", UpdateTagsResponse.class);
     }
 
     /**

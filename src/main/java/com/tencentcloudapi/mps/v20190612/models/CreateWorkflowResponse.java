@@ -24,7 +24,7 @@ import java.util.HashMap;
 public class CreateWorkflowResponse extends AbstractModel {
 
     /**
-    * 工作流 ID。
+    * <p>工作流 ID。</p>
     */
     @SerializedName("WorkflowId")
     @Expose
@@ -38,16 +38,16 @@ public class CreateWorkflowResponse extends AbstractModel {
     private String RequestId;
 
     /**
-     * Get 工作流 ID。 
-     * @return WorkflowId 工作流 ID。
+     * Get <p>工作流 ID。</p> 
+     * @return WorkflowId <p>工作流 ID。</p>
      */
     public Long getWorkflowId() {
         return this.WorkflowId;
     }
 
     /**
-     * Set 工作流 ID。
-     * @param WorkflowId 工作流 ID。
+     * Set <p>工作流 ID。</p>
+     * @param WorkflowId <p>工作流 ID。</p>
      */
     public void setWorkflowId(Long WorkflowId) {
         this.WorkflowId = WorkflowId;

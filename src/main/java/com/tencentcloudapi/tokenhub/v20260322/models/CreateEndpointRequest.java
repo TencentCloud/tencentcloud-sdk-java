@@ -38,6 +38,13 @@ public class CreateEndpointRequest extends AbstractModel {
     private String ModelId;
 
     /**
+    * <p>服务类型。取值：TEXT_GENERATION（文本生成）、IMAGE_GENERATION（图片生成）、VIDEO_GENERATION（视频生成）。</p>
+    */
+    @SerializedName("ServiceType")
+    @Expose
+    private String ServiceType;
+
+    /**
     * <p>计费方式。取值：FREE（免费体验）、TOKEN（按 Token 计费）、TPM（TPM 保障）、COMPUTE_UNIT（按算力单元计费）。</p>
     */
     @SerializedName("ChargeType")
@@ -102,6 +109,22 @@ public class CreateEndpointRequest extends AbstractModel {
      */
     public void setModelId(String ModelId) {
         this.ModelId = ModelId;
+    }
+
+    /**
+     * Get <p>服务类型。取值：TEXT_GENERATION（文本生成）、IMAGE_GENERATION（图片生成）、VIDEO_GENERATION（视频生成）。</p> 
+     * @return ServiceType <p>服务类型。取值：TEXT_GENERATION（文本生成）、IMAGE_GENERATION（图片生成）、VIDEO_GENERATION（视频生成）。</p>
+     */
+    public String getServiceType() {
+        return this.ServiceType;
+    }
+
+    /**
+     * Set <p>服务类型。取值：TEXT_GENERATION（文本生成）、IMAGE_GENERATION（图片生成）、VIDEO_GENERATION（视频生成）。</p>
+     * @param ServiceType <p>服务类型。取值：TEXT_GENERATION（文本生成）、IMAGE_GENERATION（图片生成）、VIDEO_GENERATION（视频生成）。</p>
+     */
+    public void setServiceType(String ServiceType) {
+        this.ServiceType = ServiceType;
     }
 
     /**
@@ -198,6 +221,9 @@ public class CreateEndpointRequest extends AbstractModel {
         if (source.ModelId != null) {
             this.ModelId = new String(source.ModelId);
         }
+        if (source.ServiceType != null) {
+            this.ServiceType = new String(source.ServiceType);
+        }
         if (source.ChargeType != null) {
             this.ChargeType = new String(source.ChargeType);
         }
@@ -222,6 +248,7 @@ public class CreateEndpointRequest extends AbstractModel {
     public void toMap(HashMap<String, String> map, String prefix) {
         this.setParamSimple(map, prefix + "EndpointName", this.EndpointName);
         this.setParamSimple(map, prefix + "ModelId", this.ModelId);
+        this.setParamSimple(map, prefix + "ServiceType", this.ServiceType);
         this.setParamSimple(map, prefix + "ChargeType", this.ChargeType);
         this.setParamSimple(map, prefix + "RPM", this.RPM);
         this.setParamSimple(map, prefix + "TPM", this.TPM);

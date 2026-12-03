@@ -45,6 +45,13 @@ public class DescribeEdrAlertCountForAssetRequest extends AbstractModel {
     private EDRFilters [] Filters;
 
     /**
+    * <p>返回内容模式，可选，不传等价于 FULL</p><p>枚举值：</p><ul><li>FULL： 返回 TotalCount 与四个大类计数，全局模式另含 InstancesCount</li><li>TOTAL_ONLY： 只有 InstanceId 与 TotalCount 有值，其余计数字段恒为 0</li></ul>
+    */
+    @SerializedName("ResponseMode")
+    @Expose
+    private String ResponseMode;
+
+    /**
      * Get <p>集团账号的成员id</p> 
      * @return MemberId <p>集团账号的成员id</p>
      */
@@ -92,6 +99,22 @@ public class DescribeEdrAlertCountForAssetRequest extends AbstractModel {
         this.Filters = Filters;
     }
 
+    /**
+     * Get <p>返回内容模式，可选，不传等价于 FULL</p><p>枚举值：</p><ul><li>FULL： 返回 TotalCount 与四个大类计数，全局模式另含 InstancesCount</li><li>TOTAL_ONLY： 只有 InstanceId 与 TotalCount 有值，其余计数字段恒为 0</li></ul> 
+     * @return ResponseMode <p>返回内容模式，可选，不传等价于 FULL</p><p>枚举值：</p><ul><li>FULL： 返回 TotalCount 与四个大类计数，全局模式另含 InstancesCount</li><li>TOTAL_ONLY： 只有 InstanceId 与 TotalCount 有值，其余计数字段恒为 0</li></ul>
+     */
+    public String getResponseMode() {
+        return this.ResponseMode;
+    }
+
+    /**
+     * Set <p>返回内容模式，可选，不传等价于 FULL</p><p>枚举值：</p><ul><li>FULL： 返回 TotalCount 与四个大类计数，全局模式另含 InstancesCount</li><li>TOTAL_ONLY： 只有 InstanceId 与 TotalCount 有值，其余计数字段恒为 0</li></ul>
+     * @param ResponseMode <p>返回内容模式，可选，不传等价于 FULL</p><p>枚举值：</p><ul><li>FULL： 返回 TotalCount 与四个大类计数，全局模式另含 InstancesCount</li><li>TOTAL_ONLY： 只有 InstanceId 与 TotalCount 有值，其余计数字段恒为 0</li></ul>
+     */
+    public void setResponseMode(String ResponseMode) {
+        this.ResponseMode = ResponseMode;
+    }
+
     public DescribeEdrAlertCountForAssetRequest() {
     }
 
@@ -118,6 +141,9 @@ public class DescribeEdrAlertCountForAssetRequest extends AbstractModel {
                 this.Filters[i] = new EDRFilters(source.Filters[i]);
             }
         }
+        if (source.ResponseMode != null) {
+            this.ResponseMode = new String(source.ResponseMode);
+        }
     }
 
 
@@ -128,6 +154,7 @@ public class DescribeEdrAlertCountForAssetRequest extends AbstractModel {
         this.setParamArraySimple(map, prefix + "MemberId.", this.MemberId);
         this.setParamArraySimple(map, prefix + "InstanceIds.", this.InstanceIds);
         this.setParamArrayObj(map, prefix + "Filters.", this.Filters);
+        this.setParamSimple(map, prefix + "ResponseMode", this.ResponseMode);
 
     }
 }

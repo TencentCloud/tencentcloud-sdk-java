@@ -24,217 +24,207 @@ import java.util.HashMap;
 public class LiveRecordTemplate extends AbstractModel {
 
     /**
-    * 录制模板唯一标识。
+    * <p>录制模板唯一标识。</p>
     */
     @SerializedName("Definition")
     @Expose
     private Long Definition;
 
     /**
-    * HLS 配置参数
+    * <p>HLS 配置参数</p>
     */
     @SerializedName("HLSConfigure")
     @Expose
     private HLSConfigureInfo HLSConfigure;
 
     /**
-    * MP4配置参数
+    * <p>MP4配置参数</p>
     */
     @SerializedName("MP4Configure")
     @Expose
     private MP4ConfigureInfo MP4Configure;
 
     /**
-    * 录制模板名称。
+    * <p>录制模板名称。</p>
     */
     @SerializedName("Name")
     @Expose
     private String Name;
 
     /**
-    * 模板描述信息。
+    * <p>模板描述信息。</p>
     */
     @SerializedName("Comment")
     @Expose
     private String Comment;
 
     /**
-    * 模板类型，取值：
-<li>Preset：系统预置模板；</li>
-<li>Custom：用户自定义模板。</li>
+    * <p>模板类型，取值：</p><li>Preset：系统预置模板；</li><li>Custom：用户自定义模板。</li>
     */
     @SerializedName("Type")
     @Expose
     private String Type;
 
     /**
-    * 模板创建时间，使用 [ISO 日期格式](https://cloud.tencent.com/document/product/862/37710#52)。
+    * <p>模板创建时间，使用 <a href="https://cloud.tencent.com/document/product/862/37710#52">ISO 日期格式</a>。</p>
     */
     @SerializedName("CreateTime")
     @Expose
     private String CreateTime;
 
     /**
-    * 模板最后修改时间，使用 [ISO 日期格式](https://cloud.tencent.com/document/product/862/37710#52)。
+    * <p>模板最后修改时间，使用 <a href="https://cloud.tencent.com/document/product/862/37710#52">ISO 日期格式</a>。</p>
     */
     @SerializedName("UpdateTime")
     @Expose
     private String UpdateTime;
 
     /**
-    * 录制类型，取值为video（音视频录制）、audio（纯音频录制）、auto（自动探测）。
+    * <p>录制类型，取值为video（音视频录制）、audio（纯音频录制）、auto（自动探测）。</p>
     */
     @SerializedName("RecordType")
     @Expose
     private String RecordType;
 
     /**
-     * Get 录制模板唯一标识。 
-     * @return Definition 录制模板唯一标识。
+     * Get <p>录制模板唯一标识。</p> 
+     * @return Definition <p>录制模板唯一标识。</p>
      */
     public Long getDefinition() {
         return this.Definition;
     }
 
     /**
-     * Set 录制模板唯一标识。
-     * @param Definition 录制模板唯一标识。
+     * Set <p>录制模板唯一标识。</p>
+     * @param Definition <p>录制模板唯一标识。</p>
      */
     public void setDefinition(Long Definition) {
         this.Definition = Definition;
     }
 
     /**
-     * Get HLS 配置参数 
-     * @return HLSConfigure HLS 配置参数
+     * Get <p>HLS 配置参数</p> 
+     * @return HLSConfigure <p>HLS 配置参数</p>
      */
     public HLSConfigureInfo getHLSConfigure() {
         return this.HLSConfigure;
     }
 
     /**
-     * Set HLS 配置参数
-     * @param HLSConfigure HLS 配置参数
+     * Set <p>HLS 配置参数</p>
+     * @param HLSConfigure <p>HLS 配置参数</p>
      */
     public void setHLSConfigure(HLSConfigureInfo HLSConfigure) {
         this.HLSConfigure = HLSConfigure;
     }
 
     /**
-     * Get MP4配置参数 
-     * @return MP4Configure MP4配置参数
+     * Get <p>MP4配置参数</p> 
+     * @return MP4Configure <p>MP4配置参数</p>
      */
     public MP4ConfigureInfo getMP4Configure() {
         return this.MP4Configure;
     }
 
     /**
-     * Set MP4配置参数
-     * @param MP4Configure MP4配置参数
+     * Set <p>MP4配置参数</p>
+     * @param MP4Configure <p>MP4配置参数</p>
      */
     public void setMP4Configure(MP4ConfigureInfo MP4Configure) {
         this.MP4Configure = MP4Configure;
     }
 
     /**
-     * Get 录制模板名称。 
-     * @return Name 录制模板名称。
+     * Get <p>录制模板名称。</p> 
+     * @return Name <p>录制模板名称。</p>
      */
     public String getName() {
         return this.Name;
     }
 
     /**
-     * Set 录制模板名称。
-     * @param Name 录制模板名称。
+     * Set <p>录制模板名称。</p>
+     * @param Name <p>录制模板名称。</p>
      */
     public void setName(String Name) {
         this.Name = Name;
     }
 
     /**
-     * Get 模板描述信息。 
-     * @return Comment 模板描述信息。
+     * Get <p>模板描述信息。</p> 
+     * @return Comment <p>模板描述信息。</p>
      */
     public String getComment() {
         return this.Comment;
     }
 
     /**
-     * Set 模板描述信息。
-     * @param Comment 模板描述信息。
+     * Set <p>模板描述信息。</p>
+     * @param Comment <p>模板描述信息。</p>
      */
     public void setComment(String Comment) {
         this.Comment = Comment;
     }
 
     /**
-     * Get 模板类型，取值：
-<li>Preset：系统预置模板；</li>
-<li>Custom：用户自定义模板。</li> 
-     * @return Type 模板类型，取值：
-<li>Preset：系统预置模板；</li>
-<li>Custom：用户自定义模板。</li>
+     * Get <p>模板类型，取值：</p><li>Preset：系统预置模板；</li><li>Custom：用户自定义模板。</li> 
+     * @return Type <p>模板类型，取值：</p><li>Preset：系统预置模板；</li><li>Custom：用户自定义模板。</li>
      */
     public String getType() {
         return this.Type;
     }
 
     /**
-     * Set 模板类型，取值：
-<li>Preset：系统预置模板；</li>
-<li>Custom：用户自定义模板。</li>
-     * @param Type 模板类型，取值：
-<li>Preset：系统预置模板；</li>
-<li>Custom：用户自定义模板。</li>
+     * Set <p>模板类型，取值：</p><li>Preset：系统预置模板；</li><li>Custom：用户自定义模板。</li>
+     * @param Type <p>模板类型，取值：</p><li>Preset：系统预置模板；</li><li>Custom：用户自定义模板。</li>
      */
     public void setType(String Type) {
         this.Type = Type;
     }
 
     /**
-     * Get 模板创建时间，使用 [ISO 日期格式](https://cloud.tencent.com/document/product/862/37710#52)。 
-     * @return CreateTime 模板创建时间，使用 [ISO 日期格式](https://cloud.tencent.com/document/product/862/37710#52)。
+     * Get <p>模板创建时间，使用 <a href="https://cloud.tencent.com/document/product/862/37710#52">ISO 日期格式</a>。</p> 
+     * @return CreateTime <p>模板创建时间，使用 <a href="https://cloud.tencent.com/document/product/862/37710#52">ISO 日期格式</a>。</p>
      */
     public String getCreateTime() {
         return this.CreateTime;
     }
 
     /**
-     * Set 模板创建时间，使用 [ISO 日期格式](https://cloud.tencent.com/document/product/862/37710#52)。
-     * @param CreateTime 模板创建时间，使用 [ISO 日期格式](https://cloud.tencent.com/document/product/862/37710#52)。
+     * Set <p>模板创建时间，使用 <a href="https://cloud.tencent.com/document/product/862/37710#52">ISO 日期格式</a>。</p>
+     * @param CreateTime <p>模板创建时间，使用 <a href="https://cloud.tencent.com/document/product/862/37710#52">ISO 日期格式</a>。</p>
      */
     public void setCreateTime(String CreateTime) {
         this.CreateTime = CreateTime;
     }
 
     /**
-     * Get 模板最后修改时间，使用 [ISO 日期格式](https://cloud.tencent.com/document/product/862/37710#52)。 
-     * @return UpdateTime 模板最后修改时间，使用 [ISO 日期格式](https://cloud.tencent.com/document/product/862/37710#52)。
+     * Get <p>模板最后修改时间，使用 <a href="https://cloud.tencent.com/document/product/862/37710#52">ISO 日期格式</a>。</p> 
+     * @return UpdateTime <p>模板最后修改时间，使用 <a href="https://cloud.tencent.com/document/product/862/37710#52">ISO 日期格式</a>。</p>
      */
     public String getUpdateTime() {
         return this.UpdateTime;
     }
 
     /**
-     * Set 模板最后修改时间，使用 [ISO 日期格式](https://cloud.tencent.com/document/product/862/37710#52)。
-     * @param UpdateTime 模板最后修改时间，使用 [ISO 日期格式](https://cloud.tencent.com/document/product/862/37710#52)。
+     * Set <p>模板最后修改时间，使用 <a href="https://cloud.tencent.com/document/product/862/37710#52">ISO 日期格式</a>。</p>
+     * @param UpdateTime <p>模板最后修改时间，使用 <a href="https://cloud.tencent.com/document/product/862/37710#52">ISO 日期格式</a>。</p>
      */
     public void setUpdateTime(String UpdateTime) {
         this.UpdateTime = UpdateTime;
     }
 
     /**
-     * Get 录制类型，取值为video（音视频录制）、audio（纯音频录制）、auto（自动探测）。 
-     * @return RecordType 录制类型，取值为video（音视频录制）、audio（纯音频录制）、auto（自动探测）。
+     * Get <p>录制类型，取值为video（音视频录制）、audio（纯音频录制）、auto（自动探测）。</p> 
+     * @return RecordType <p>录制类型，取值为video（音视频录制）、audio（纯音频录制）、auto（自动探测）。</p>
      */
     public String getRecordType() {
         return this.RecordType;
     }
 
     /**
-     * Set 录制类型，取值为video（音视频录制）、audio（纯音频录制）、auto（自动探测）。
-     * @param RecordType 录制类型，取值为video（音视频录制）、audio（纯音频录制）、auto（自动探测）。
+     * Set <p>录制类型，取值为video（音视频录制）、audio（纯音频录制）、auto（自动探测）。</p>
+     * @param RecordType <p>录制类型，取值为video（音视频录制）、audio（纯音频录制）、auto（自动探测）。</p>
      */
     public void setRecordType(String RecordType) {
         this.RecordType = RecordType;

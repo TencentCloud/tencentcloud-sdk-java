@@ -32,6 +32,13 @@ public class CreateCatalogRsp extends AbstractModel {
     private String CatalogId;
 
     /**
+    * 采集任务是否正常配置：仅确认任务已持久化时为 true；未开启、创建失败或无法确认时为 false。不包含首次执行结果，目录创建结果不受该字段影响。
+    */
+    @SerializedName("MetaCollectTaskConfigured")
+    @Expose
+    private Boolean MetaCollectTaskConfigured;
+
+    /**
      * Get 新创建的数据目录的id
 注意：此字段可能返回 null，表示取不到有效值。 
      * @return CatalogId 新创建的数据目录的id
@@ -51,6 +58,22 @@ public class CreateCatalogRsp extends AbstractModel {
         this.CatalogId = CatalogId;
     }
 
+    /**
+     * Get 采集任务是否正常配置：仅确认任务已持久化时为 true；未开启、创建失败或无法确认时为 false。不包含首次执行结果，目录创建结果不受该字段影响。 
+     * @return MetaCollectTaskConfigured 采集任务是否正常配置：仅确认任务已持久化时为 true；未开启、创建失败或无法确认时为 false。不包含首次执行结果，目录创建结果不受该字段影响。
+     */
+    public Boolean getMetaCollectTaskConfigured() {
+        return this.MetaCollectTaskConfigured;
+    }
+
+    /**
+     * Set 采集任务是否正常配置：仅确认任务已持久化时为 true；未开启、创建失败或无法确认时为 false。不包含首次执行结果，目录创建结果不受该字段影响。
+     * @param MetaCollectTaskConfigured 采集任务是否正常配置：仅确认任务已持久化时为 true；未开启、创建失败或无法确认时为 false。不包含首次执行结果，目录创建结果不受该字段影响。
+     */
+    public void setMetaCollectTaskConfigured(Boolean MetaCollectTaskConfigured) {
+        this.MetaCollectTaskConfigured = MetaCollectTaskConfigured;
+    }
+
     public CreateCatalogRsp() {
     }
 
@@ -62,6 +85,9 @@ public class CreateCatalogRsp extends AbstractModel {
         if (source.CatalogId != null) {
             this.CatalogId = new String(source.CatalogId);
         }
+        if (source.MetaCollectTaskConfigured != null) {
+            this.MetaCollectTaskConfigured = new Boolean(source.MetaCollectTaskConfigured);
+        }
     }
 
 
@@ -70,6 +96,7 @@ public class CreateCatalogRsp extends AbstractModel {
      */
     public void toMap(HashMap<String, String> map, String prefix) {
         this.setParamSimple(map, prefix + "CatalogId", this.CatalogId);
+        this.setParamSimple(map, prefix + "MetaCollectTaskConfigured", this.MetaCollectTaskConfigured);
 
     }
 }

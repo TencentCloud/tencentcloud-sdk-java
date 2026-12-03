@@ -24,7 +24,7 @@ import java.util.HashMap;
 public class KBRetrievalConfig extends AbstractModel {
 
     /**
-    * <p>数据库检索配置</p>
+    * 数据库检索配置
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("DbRetrievalConfig")
@@ -32,7 +32,7 @@ public class KBRetrievalConfig extends AbstractModel {
     private DBRetrievalConfig DbRetrievalConfig;
 
     /**
-    * <p>文档检索配置</p>
+    * 文档检索配置
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("DocRetrievalConfig")
@@ -40,14 +40,14 @@ public class KBRetrievalConfig extends AbstractModel {
     private DocRetrievalConfig DocRetrievalConfig;
 
     /**
-    * <p>知识库 ID</p>
+    * 知识库 ID
     */
     @SerializedName("KbId")
     @Expose
     private String KbId;
 
     /**
-    * <p>检索可选配置</p>
+    * 检索可选配置
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("OptionConfig")
@@ -55,7 +55,7 @@ public class KBRetrievalConfig extends AbstractModel {
     private RetrievalOption OptionConfig;
 
     /**
-    * <p>QA 检索配置</p>
+    * QA 检索配置
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("QaRetrievalConfig")
@@ -63,7 +63,7 @@ public class KBRetrievalConfig extends AbstractModel {
     private QARetrievalConfig QaRetrievalConfig;
 
     /**
-    * <p>rerank 配置</p>
+    * rerank 配置
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("RerankConfig")
@@ -71,7 +71,7 @@ public class KBRetrievalConfig extends AbstractModel {
     private RerankConfig RerankConfig;
 
     /**
-    * <p>检索过滤配置</p>
+    * 检索过滤配置
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("SearchFilterConfig")
@@ -79,14 +79,14 @@ public class KBRetrievalConfig extends AbstractModel {
     private SearchFilterConfig SearchFilterConfig;
 
     /**
-    * <p>检索策略：1=混合，2=语义，3=关键词，4=无<table><tbody><tr><td>枚举项</td><td>枚举值</td><td>描述</td></tr><tr><td>SEARCH_STRATEGY_TYPE_UNKNOWN</td><td>0</td><td></td></tr><tr><td>SEARCH_STRATEGY_TYPE_MIXING</td><td>1</td><td>混合检索</td></tr><tr><td>SEARCH_STRATEGY_TYPE_SEMANTIC</td><td>2</td><td>语义检索</td></tr><tr><td>SEARCH_STRATEGY_TYPE_KEYWORD</td><td>3</td><td>关键词检索</td></tr><tr><td>SEARCH_STRATEGY_TYPE_NONE</td><td>4</td><td>无语义/向量检索</td></tr></tbody></table></p>
+    * 检索策略：1=混合，2=语义，3=关键词，4=无<table><tr><td>枚举项</td><td>枚举值</td><td>描述</td></tr><tr><td>SEARCH_STRATEGY_TYPE_UNKNOWN</td><td>0</td><td></td></tr><tr><td>SEARCH_STRATEGY_TYPE_MIXING</td><td>1</td><td>混合检索</td></tr><tr><td>SEARCH_STRATEGY_TYPE_SEMANTIC</td><td>2</td><td>语义检索</td></tr><tr><td>SEARCH_STRATEGY_TYPE_KEYWORD</td><td>3</td><td>关键词检索</td></tr><tr><td>SEARCH_STRATEGY_TYPE_NONE</td><td>4</td><td>无语义/向量检索</td></tr></table>
     */
     @SerializedName("StrategyType")
     @Expose
     private Long StrategyType;
 
     /**
-    * <p>text2sql 模型</p>
+    * text2sql 模型
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("TextToSqlModel")
@@ -94,9 +94,9 @@ public class KBRetrievalConfig extends AbstractModel {
     private ModelDetailInfo TextToSqlModel;
 
     /**
-     * Get <p>数据库检索配置</p>
+     * Get 数据库检索配置
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return DbRetrievalConfig <p>数据库检索配置</p>
+     * @return DbRetrievalConfig 数据库检索配置
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public DBRetrievalConfig getDbRetrievalConfig() {
@@ -104,9 +104,9 @@ public class KBRetrievalConfig extends AbstractModel {
     }
 
     /**
-     * Set <p>数据库检索配置</p>
+     * Set 数据库检索配置
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param DbRetrievalConfig <p>数据库检索配置</p>
+     * @param DbRetrievalConfig 数据库检索配置
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setDbRetrievalConfig(DBRetrievalConfig DbRetrievalConfig) {
@@ -114,9 +114,9 @@ public class KBRetrievalConfig extends AbstractModel {
     }
 
     /**
-     * Get <p>文档检索配置</p>
+     * Get 文档检索配置
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return DocRetrievalConfig <p>文档检索配置</p>
+     * @return DocRetrievalConfig 文档检索配置
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public DocRetrievalConfig getDocRetrievalConfig() {
@@ -124,9 +124,9 @@ public class KBRetrievalConfig extends AbstractModel {
     }
 
     /**
-     * Set <p>文档检索配置</p>
+     * Set 文档检索配置
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param DocRetrievalConfig <p>文档检索配置</p>
+     * @param DocRetrievalConfig 文档检索配置
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setDocRetrievalConfig(DocRetrievalConfig DocRetrievalConfig) {
@@ -134,25 +134,25 @@ public class KBRetrievalConfig extends AbstractModel {
     }
 
     /**
-     * Get <p>知识库 ID</p> 
-     * @return KbId <p>知识库 ID</p>
+     * Get 知识库 ID 
+     * @return KbId 知识库 ID
      */
     public String getKbId() {
         return this.KbId;
     }
 
     /**
-     * Set <p>知识库 ID</p>
-     * @param KbId <p>知识库 ID</p>
+     * Set 知识库 ID
+     * @param KbId 知识库 ID
      */
     public void setKbId(String KbId) {
         this.KbId = KbId;
     }
 
     /**
-     * Get <p>检索可选配置</p>
+     * Get 检索可选配置
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return OptionConfig <p>检索可选配置</p>
+     * @return OptionConfig 检索可选配置
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public RetrievalOption getOptionConfig() {
@@ -160,9 +160,9 @@ public class KBRetrievalConfig extends AbstractModel {
     }
 
     /**
-     * Set <p>检索可选配置</p>
+     * Set 检索可选配置
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param OptionConfig <p>检索可选配置</p>
+     * @param OptionConfig 检索可选配置
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setOptionConfig(RetrievalOption OptionConfig) {
@@ -170,9 +170,9 @@ public class KBRetrievalConfig extends AbstractModel {
     }
 
     /**
-     * Get <p>QA 检索配置</p>
+     * Get QA 检索配置
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return QaRetrievalConfig <p>QA 检索配置</p>
+     * @return QaRetrievalConfig QA 检索配置
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public QARetrievalConfig getQaRetrievalConfig() {
@@ -180,9 +180,9 @@ public class KBRetrievalConfig extends AbstractModel {
     }
 
     /**
-     * Set <p>QA 检索配置</p>
+     * Set QA 检索配置
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param QaRetrievalConfig <p>QA 检索配置</p>
+     * @param QaRetrievalConfig QA 检索配置
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setQaRetrievalConfig(QARetrievalConfig QaRetrievalConfig) {
@@ -190,9 +190,9 @@ public class KBRetrievalConfig extends AbstractModel {
     }
 
     /**
-     * Get <p>rerank 配置</p>
+     * Get rerank 配置
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return RerankConfig <p>rerank 配置</p>
+     * @return RerankConfig rerank 配置
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public RerankConfig getRerankConfig() {
@@ -200,9 +200,9 @@ public class KBRetrievalConfig extends AbstractModel {
     }
 
     /**
-     * Set <p>rerank 配置</p>
+     * Set rerank 配置
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param RerankConfig <p>rerank 配置</p>
+     * @param RerankConfig rerank 配置
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setRerankConfig(RerankConfig RerankConfig) {
@@ -210,9 +210,9 @@ public class KBRetrievalConfig extends AbstractModel {
     }
 
     /**
-     * Get <p>检索过滤配置</p>
+     * Get 检索过滤配置
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return SearchFilterConfig <p>检索过滤配置</p>
+     * @return SearchFilterConfig 检索过滤配置
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public SearchFilterConfig getSearchFilterConfig() {
@@ -220,9 +220,9 @@ public class KBRetrievalConfig extends AbstractModel {
     }
 
     /**
-     * Set <p>检索过滤配置</p>
+     * Set 检索过滤配置
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param SearchFilterConfig <p>检索过滤配置</p>
+     * @param SearchFilterConfig 检索过滤配置
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setSearchFilterConfig(SearchFilterConfig SearchFilterConfig) {
@@ -230,25 +230,25 @@ public class KBRetrievalConfig extends AbstractModel {
     }
 
     /**
-     * Get <p>检索策略：1=混合，2=语义，3=关键词，4=无<table><tbody><tr><td>枚举项</td><td>枚举值</td><td>描述</td></tr><tr><td>SEARCH_STRATEGY_TYPE_UNKNOWN</td><td>0</td><td></td></tr><tr><td>SEARCH_STRATEGY_TYPE_MIXING</td><td>1</td><td>混合检索</td></tr><tr><td>SEARCH_STRATEGY_TYPE_SEMANTIC</td><td>2</td><td>语义检索</td></tr><tr><td>SEARCH_STRATEGY_TYPE_KEYWORD</td><td>3</td><td>关键词检索</td></tr><tr><td>SEARCH_STRATEGY_TYPE_NONE</td><td>4</td><td>无语义/向量检索</td></tr></tbody></table></p> 
-     * @return StrategyType <p>检索策略：1=混合，2=语义，3=关键词，4=无<table><tbody><tr><td>枚举项</td><td>枚举值</td><td>描述</td></tr><tr><td>SEARCH_STRATEGY_TYPE_UNKNOWN</td><td>0</td><td></td></tr><tr><td>SEARCH_STRATEGY_TYPE_MIXING</td><td>1</td><td>混合检索</td></tr><tr><td>SEARCH_STRATEGY_TYPE_SEMANTIC</td><td>2</td><td>语义检索</td></tr><tr><td>SEARCH_STRATEGY_TYPE_KEYWORD</td><td>3</td><td>关键词检索</td></tr><tr><td>SEARCH_STRATEGY_TYPE_NONE</td><td>4</td><td>无语义/向量检索</td></tr></tbody></table></p>
+     * Get 检索策略：1=混合，2=语义，3=关键词，4=无<table><tr><td>枚举项</td><td>枚举值</td><td>描述</td></tr><tr><td>SEARCH_STRATEGY_TYPE_UNKNOWN</td><td>0</td><td></td></tr><tr><td>SEARCH_STRATEGY_TYPE_MIXING</td><td>1</td><td>混合检索</td></tr><tr><td>SEARCH_STRATEGY_TYPE_SEMANTIC</td><td>2</td><td>语义检索</td></tr><tr><td>SEARCH_STRATEGY_TYPE_KEYWORD</td><td>3</td><td>关键词检索</td></tr><tr><td>SEARCH_STRATEGY_TYPE_NONE</td><td>4</td><td>无语义/向量检索</td></tr></table> 
+     * @return StrategyType 检索策略：1=混合，2=语义，3=关键词，4=无<table><tr><td>枚举项</td><td>枚举值</td><td>描述</td></tr><tr><td>SEARCH_STRATEGY_TYPE_UNKNOWN</td><td>0</td><td></td></tr><tr><td>SEARCH_STRATEGY_TYPE_MIXING</td><td>1</td><td>混合检索</td></tr><tr><td>SEARCH_STRATEGY_TYPE_SEMANTIC</td><td>2</td><td>语义检索</td></tr><tr><td>SEARCH_STRATEGY_TYPE_KEYWORD</td><td>3</td><td>关键词检索</td></tr><tr><td>SEARCH_STRATEGY_TYPE_NONE</td><td>4</td><td>无语义/向量检索</td></tr></table>
      */
     public Long getStrategyType() {
         return this.StrategyType;
     }
 
     /**
-     * Set <p>检索策略：1=混合，2=语义，3=关键词，4=无<table><tbody><tr><td>枚举项</td><td>枚举值</td><td>描述</td></tr><tr><td>SEARCH_STRATEGY_TYPE_UNKNOWN</td><td>0</td><td></td></tr><tr><td>SEARCH_STRATEGY_TYPE_MIXING</td><td>1</td><td>混合检索</td></tr><tr><td>SEARCH_STRATEGY_TYPE_SEMANTIC</td><td>2</td><td>语义检索</td></tr><tr><td>SEARCH_STRATEGY_TYPE_KEYWORD</td><td>3</td><td>关键词检索</td></tr><tr><td>SEARCH_STRATEGY_TYPE_NONE</td><td>4</td><td>无语义/向量检索</td></tr></tbody></table></p>
-     * @param StrategyType <p>检索策略：1=混合，2=语义，3=关键词，4=无<table><tbody><tr><td>枚举项</td><td>枚举值</td><td>描述</td></tr><tr><td>SEARCH_STRATEGY_TYPE_UNKNOWN</td><td>0</td><td></td></tr><tr><td>SEARCH_STRATEGY_TYPE_MIXING</td><td>1</td><td>混合检索</td></tr><tr><td>SEARCH_STRATEGY_TYPE_SEMANTIC</td><td>2</td><td>语义检索</td></tr><tr><td>SEARCH_STRATEGY_TYPE_KEYWORD</td><td>3</td><td>关键词检索</td></tr><tr><td>SEARCH_STRATEGY_TYPE_NONE</td><td>4</td><td>无语义/向量检索</td></tr></tbody></table></p>
+     * Set 检索策略：1=混合，2=语义，3=关键词，4=无<table><tr><td>枚举项</td><td>枚举值</td><td>描述</td></tr><tr><td>SEARCH_STRATEGY_TYPE_UNKNOWN</td><td>0</td><td></td></tr><tr><td>SEARCH_STRATEGY_TYPE_MIXING</td><td>1</td><td>混合检索</td></tr><tr><td>SEARCH_STRATEGY_TYPE_SEMANTIC</td><td>2</td><td>语义检索</td></tr><tr><td>SEARCH_STRATEGY_TYPE_KEYWORD</td><td>3</td><td>关键词检索</td></tr><tr><td>SEARCH_STRATEGY_TYPE_NONE</td><td>4</td><td>无语义/向量检索</td></tr></table>
+     * @param StrategyType 检索策略：1=混合，2=语义，3=关键词，4=无<table><tr><td>枚举项</td><td>枚举值</td><td>描述</td></tr><tr><td>SEARCH_STRATEGY_TYPE_UNKNOWN</td><td>0</td><td></td></tr><tr><td>SEARCH_STRATEGY_TYPE_MIXING</td><td>1</td><td>混合检索</td></tr><tr><td>SEARCH_STRATEGY_TYPE_SEMANTIC</td><td>2</td><td>语义检索</td></tr><tr><td>SEARCH_STRATEGY_TYPE_KEYWORD</td><td>3</td><td>关键词检索</td></tr><tr><td>SEARCH_STRATEGY_TYPE_NONE</td><td>4</td><td>无语义/向量检索</td></tr></table>
      */
     public void setStrategyType(Long StrategyType) {
         this.StrategyType = StrategyType;
     }
 
     /**
-     * Get <p>text2sql 模型</p>
+     * Get text2sql 模型
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return TextToSqlModel <p>text2sql 模型</p>
+     * @return TextToSqlModel text2sql 模型
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public ModelDetailInfo getTextToSqlModel() {
@@ -256,9 +256,9 @@ public class KBRetrievalConfig extends AbstractModel {
     }
 
     /**
-     * Set <p>text2sql 模型</p>
+     * Set text2sql 模型
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param TextToSqlModel <p>text2sql 模型</p>
+     * @param TextToSqlModel text2sql 模型
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setTextToSqlModel(ModelDetailInfo TextToSqlModel) {

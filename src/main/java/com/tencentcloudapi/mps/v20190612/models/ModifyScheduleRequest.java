@@ -24,194 +24,184 @@ import java.util.HashMap;
 public class ModifyScheduleRequest extends AbstractModel {
 
     /**
-    * 编排唯一标识。
+    * <p>编排唯一标识。</p>
     */
     @SerializedName("ScheduleId")
     @Expose
     private Long ScheduleId;
 
     /**
-    * 编排名称。
+    * <p>编排名称。</p>
     */
     @SerializedName("ScheduleName")
     @Expose
     private String ScheduleName;
 
     /**
-    * 编排绑定的触发规则。
+    * <p>编排绑定的触发规则。</p>
     */
     @SerializedName("Trigger")
     @Expose
     private WorkflowTrigger Trigger;
 
     /**
-    * 编排任务列表。
-注意：内部不允许部分更新，如果需要更新需全量提交编排任务列表。
+    * <p>编排任务列表。<br>注意：内部不允许部分更新，如果需要更新需全量提交编排任务列表。</p>
     */
     @SerializedName("Activities")
     @Expose
     private Activity [] Activities;
 
     /**
-    * 媒体处理的文件输出存储位置。
+    * <p>媒体处理的文件输出存储位置。</p>
     */
     @SerializedName("OutputStorage")
     @Expose
     private TaskOutputStorage OutputStorage;
 
     /**
-    * 媒体处理生成的文件输出的目标目录，必选以 / 开头和结尾。
-注意：如果设置为空，则表示取消老配置的OutputDir值。
+    * <p>媒体处理生成的文件输出的目标目录，必须以 / 开头和结尾。<br>注意：如果设置为空，则表示取消老配置的OutputDir值。</p>
     */
     @SerializedName("OutputDir")
     @Expose
     private String OutputDir;
 
     /**
-    * 任务的事件通知配置。
+    * <p>任务的事件通知配置。</p>
     */
     @SerializedName("TaskNotifyConfig")
     @Expose
     private TaskNotifyConfig TaskNotifyConfig;
 
     /**
-    * 资源ID，需要保证对应资源是开启状态。
+    * <p>资源ID，需要保证对应资源是开启状态。</p>
     */
     @SerializedName("ResourceId")
     @Expose
     private String ResourceId;
 
     /**
-     * Get 编排唯一标识。 
-     * @return ScheduleId 编排唯一标识。
+     * Get <p>编排唯一标识。</p> 
+     * @return ScheduleId <p>编排唯一标识。</p>
      */
     public Long getScheduleId() {
         return this.ScheduleId;
     }
 
     /**
-     * Set 编排唯一标识。
-     * @param ScheduleId 编排唯一标识。
+     * Set <p>编排唯一标识。</p>
+     * @param ScheduleId <p>编排唯一标识。</p>
      */
     public void setScheduleId(Long ScheduleId) {
         this.ScheduleId = ScheduleId;
     }
 
     /**
-     * Get 编排名称。 
-     * @return ScheduleName 编排名称。
+     * Get <p>编排名称。</p> 
+     * @return ScheduleName <p>编排名称。</p>
      */
     public String getScheduleName() {
         return this.ScheduleName;
     }
 
     /**
-     * Set 编排名称。
-     * @param ScheduleName 编排名称。
+     * Set <p>编排名称。</p>
+     * @param ScheduleName <p>编排名称。</p>
      */
     public void setScheduleName(String ScheduleName) {
         this.ScheduleName = ScheduleName;
     }
 
     /**
-     * Get 编排绑定的触发规则。 
-     * @return Trigger 编排绑定的触发规则。
+     * Get <p>编排绑定的触发规则。</p> 
+     * @return Trigger <p>编排绑定的触发规则。</p>
      */
     public WorkflowTrigger getTrigger() {
         return this.Trigger;
     }
 
     /**
-     * Set 编排绑定的触发规则。
-     * @param Trigger 编排绑定的触发规则。
+     * Set <p>编排绑定的触发规则。</p>
+     * @param Trigger <p>编排绑定的触发规则。</p>
      */
     public void setTrigger(WorkflowTrigger Trigger) {
         this.Trigger = Trigger;
     }
 
     /**
-     * Get 编排任务列表。
-注意：内部不允许部分更新，如果需要更新需全量提交编排任务列表。 
-     * @return Activities 编排任务列表。
-注意：内部不允许部分更新，如果需要更新需全量提交编排任务列表。
+     * Get <p>编排任务列表。<br>注意：内部不允许部分更新，如果需要更新需全量提交编排任务列表。</p> 
+     * @return Activities <p>编排任务列表。<br>注意：内部不允许部分更新，如果需要更新需全量提交编排任务列表。</p>
      */
     public Activity [] getActivities() {
         return this.Activities;
     }
 
     /**
-     * Set 编排任务列表。
-注意：内部不允许部分更新，如果需要更新需全量提交编排任务列表。
-     * @param Activities 编排任务列表。
-注意：内部不允许部分更新，如果需要更新需全量提交编排任务列表。
+     * Set <p>编排任务列表。<br>注意：内部不允许部分更新，如果需要更新需全量提交编排任务列表。</p>
+     * @param Activities <p>编排任务列表。<br>注意：内部不允许部分更新，如果需要更新需全量提交编排任务列表。</p>
      */
     public void setActivities(Activity [] Activities) {
         this.Activities = Activities;
     }
 
     /**
-     * Get 媒体处理的文件输出存储位置。 
-     * @return OutputStorage 媒体处理的文件输出存储位置。
+     * Get <p>媒体处理的文件输出存储位置。</p> 
+     * @return OutputStorage <p>媒体处理的文件输出存储位置。</p>
      */
     public TaskOutputStorage getOutputStorage() {
         return this.OutputStorage;
     }
 
     /**
-     * Set 媒体处理的文件输出存储位置。
-     * @param OutputStorage 媒体处理的文件输出存储位置。
+     * Set <p>媒体处理的文件输出存储位置。</p>
+     * @param OutputStorage <p>媒体处理的文件输出存储位置。</p>
      */
     public void setOutputStorage(TaskOutputStorage OutputStorage) {
         this.OutputStorage = OutputStorage;
     }
 
     /**
-     * Get 媒体处理生成的文件输出的目标目录，必选以 / 开头和结尾。
-注意：如果设置为空，则表示取消老配置的OutputDir值。 
-     * @return OutputDir 媒体处理生成的文件输出的目标目录，必选以 / 开头和结尾。
-注意：如果设置为空，则表示取消老配置的OutputDir值。
+     * Get <p>媒体处理生成的文件输出的目标目录，必须以 / 开头和结尾。<br>注意：如果设置为空，则表示取消老配置的OutputDir值。</p> 
+     * @return OutputDir <p>媒体处理生成的文件输出的目标目录，必须以 / 开头和结尾。<br>注意：如果设置为空，则表示取消老配置的OutputDir值。</p>
      */
     public String getOutputDir() {
         return this.OutputDir;
     }
 
     /**
-     * Set 媒体处理生成的文件输出的目标目录，必选以 / 开头和结尾。
-注意：如果设置为空，则表示取消老配置的OutputDir值。
-     * @param OutputDir 媒体处理生成的文件输出的目标目录，必选以 / 开头和结尾。
-注意：如果设置为空，则表示取消老配置的OutputDir值。
+     * Set <p>媒体处理生成的文件输出的目标目录，必须以 / 开头和结尾。<br>注意：如果设置为空，则表示取消老配置的OutputDir值。</p>
+     * @param OutputDir <p>媒体处理生成的文件输出的目标目录，必须以 / 开头和结尾。<br>注意：如果设置为空，则表示取消老配置的OutputDir值。</p>
      */
     public void setOutputDir(String OutputDir) {
         this.OutputDir = OutputDir;
     }
 
     /**
-     * Get 任务的事件通知配置。 
-     * @return TaskNotifyConfig 任务的事件通知配置。
+     * Get <p>任务的事件通知配置。</p> 
+     * @return TaskNotifyConfig <p>任务的事件通知配置。</p>
      */
     public TaskNotifyConfig getTaskNotifyConfig() {
         return this.TaskNotifyConfig;
     }
 
     /**
-     * Set 任务的事件通知配置。
-     * @param TaskNotifyConfig 任务的事件通知配置。
+     * Set <p>任务的事件通知配置。</p>
+     * @param TaskNotifyConfig <p>任务的事件通知配置。</p>
      */
     public void setTaskNotifyConfig(TaskNotifyConfig TaskNotifyConfig) {
         this.TaskNotifyConfig = TaskNotifyConfig;
     }
 
     /**
-     * Get 资源ID，需要保证对应资源是开启状态。 
-     * @return ResourceId 资源ID，需要保证对应资源是开启状态。
+     * Get <p>资源ID，需要保证对应资源是开启状态。</p> 
+     * @return ResourceId <p>资源ID，需要保证对应资源是开启状态。</p>
      */
     public String getResourceId() {
         return this.ResourceId;
     }
 
     /**
-     * Set 资源ID，需要保证对应资源是开启状态。
-     * @param ResourceId 资源ID，需要保证对应资源是开启状态。
+     * Set <p>资源ID，需要保证对应资源是开启状态。</p>
+     * @param ResourceId <p>资源ID，需要保证对应资源是开启状态。</p>
      */
     public void setResourceId(String ResourceId) {
         this.ResourceId = ResourceId;

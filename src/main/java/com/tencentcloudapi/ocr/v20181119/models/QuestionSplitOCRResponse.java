@@ -24,7 +24,7 @@ import java.util.HashMap;
 public class QuestionSplitOCRResponse extends AbstractModel {
 
     /**
-    * 检测到的文本信息
+    * <p>检测到的文本信息</p>
     */
     @SerializedName("QuestionInfo")
     @Expose
@@ -38,16 +38,16 @@ public class QuestionSplitOCRResponse extends AbstractModel {
     private String RequestId;
 
     /**
-     * Get 检测到的文本信息 
-     * @return QuestionInfo 检测到的文本信息
+     * Get <p>检测到的文本信息</p> 
+     * @return QuestionInfo <p>检测到的文本信息</p>
      */
     public QuestionInfo [] getQuestionInfo() {
         return this.QuestionInfo;
     }
 
     /**
-     * Set 检测到的文本信息
-     * @param QuestionInfo 检测到的文本信息
+     * Set <p>检测到的文本信息</p>
+     * @param QuestionInfo <p>检测到的文本信息</p>
      */
     public void setQuestionInfo(QuestionInfo [] QuestionInfo) {
         this.QuestionInfo = QuestionInfo;

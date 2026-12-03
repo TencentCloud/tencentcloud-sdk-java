@@ -24,23 +24,23 @@ import java.util.HashMap;
 public class ExpirationAwareness extends AbstractModel {
 
     /**
-    * <p>是否启用时效性检索，开启后检索结果会结合知识的有效时间进行排序</p>
+    * 是否启用时效性检索，开启后检索结果会结合知识的有效时间进行排序
     */
     @SerializedName("Enabled")
     @Expose
     private Boolean Enabled;
 
     /**
-     * Get <p>是否启用时效性检索，开启后检索结果会结合知识的有效时间进行排序</p> 
-     * @return Enabled <p>是否启用时效性检索，开启后检索结果会结合知识的有效时间进行排序</p>
+     * Get 是否启用时效性检索，开启后检索结果会结合知识的有效时间进行排序 
+     * @return Enabled 是否启用时效性检索，开启后检索结果会结合知识的有效时间进行排序
      */
     public Boolean getEnabled() {
         return this.Enabled;
     }
 
     /**
-     * Set <p>是否启用时效性检索，开启后检索结果会结合知识的有效时间进行排序</p>
-     * @param Enabled <p>是否启用时效性检索，开启后检索结果会结合知识的有效时间进行排序</p>
+     * Set 是否启用时效性检索，开启后检索结果会结合知识的有效时间进行排序
+     * @param Enabled 是否启用时效性检索，开启后检索结果会结合知识的有效时间进行排序
      */
     public void setEnabled(Boolean Enabled) {
         this.Enabled = Enabled;

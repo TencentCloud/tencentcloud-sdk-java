@@ -339,6 +339,13 @@ public class CreateDBInstanceRequest extends AbstractModel {
     private AutoStrategy AutoStrategy;
 
     /**
+    * <p>支持半同步自定义降级</p>
+    */
+    @SerializedName("SemiSyncAutoDegrade")
+    @Expose
+    private Boolean SemiSyncAutoDegrade;
+
+    /**
      * Get <p>实例内存大小，单位：MB，请使用 <a href="https://cloud.tencent.com/document/api/236/17229">获取云数据库可售卖规格</a> 接口获取可创建的内存规格。</p> 
      * @return Memory <p>实例内存大小，单位：MB，请使用 <a href="https://cloud.tencent.com/document/api/236/17229">获取云数据库可售卖规格</a> 接口获取可创建的内存规格。</p>
      */
@@ -1058,6 +1065,22 @@ public class CreateDBInstanceRequest extends AbstractModel {
         this.AutoStrategy = AutoStrategy;
     }
 
+    /**
+     * Get <p>支持半同步自定义降级</p> 
+     * @return SemiSyncAutoDegrade <p>支持半同步自定义降级</p>
+     */
+    public Boolean getSemiSyncAutoDegrade() {
+        return this.SemiSyncAutoDegrade;
+    }
+
+    /**
+     * Set <p>支持半同步自定义降级</p>
+     * @param SemiSyncAutoDegrade <p>支持半同步自定义降级</p>
+     */
+    public void setSemiSyncAutoDegrade(Boolean SemiSyncAutoDegrade) {
+        this.SemiSyncAutoDegrade = SemiSyncAutoDegrade;
+    }
+
     public CreateDBInstanceRequest() {
     }
 
@@ -1219,6 +1242,9 @@ public class CreateDBInstanceRequest extends AbstractModel {
         if (source.AutoStrategy != null) {
             this.AutoStrategy = new AutoStrategy(source.AutoStrategy);
         }
+        if (source.SemiSyncAutoDegrade != null) {
+            this.SemiSyncAutoDegrade = new Boolean(source.SemiSyncAutoDegrade);
+        }
     }
 
 
@@ -1271,6 +1297,7 @@ public class CreateDBInstanceRequest extends AbstractModel {
         this.setParamSimple(map, prefix + "DestroyProtect", this.DestroyProtect);
         this.setParamSimple(map, prefix + "FourthZone", this.FourthZone);
         this.setParamObj(map, prefix + "AutoStrategy.", this.AutoStrategy);
+        this.setParamSimple(map, prefix + "SemiSyncAutoDegrade", this.SemiSyncAutoDegrade);
 
     }
 }

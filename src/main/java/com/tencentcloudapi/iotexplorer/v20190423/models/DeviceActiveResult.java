@@ -24,7 +24,7 @@ import java.util.HashMap;
 public class DeviceActiveResult extends AbstractModel {
 
     /**
-    * 模板ID
+    * <p>模板ID</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("ModelId")
@@ -32,37 +32,37 @@ public class DeviceActiveResult extends AbstractModel {
     private String ModelId;
 
     /**
-    * SN信息
+    * <p>SN信息</p>
     */
     @SerializedName("Sn")
     @Expose
     private String Sn;
 
     /**
-    * 设备激活状态，0：激活成功；50011：系统错误；50012：产品不存在；50013：设备不存在；50014：产品无权限；50015：不是音视频产品；50016：SN格式错误；50017：激活码类型错误；50018：激活次数限频；50019：激活码不足；50020：SN已暂停；
+    * <p>设备激活结果（错误码）</p><p>枚举值：</p><ul><li>0： 激活成功</li><li>50011： 系统错误</li><li>50012： 产品不存在</li><li>50013： 设备不存在</li><li>50014： 产品无权限</li><li>50015： 不是音视频产品</li><li>50016： SN格式错误</li><li>50017： 激活码类型错误</li><li>50018： 激活次数限频</li><li>50019： 激活码不足</li><li>50020： SN已暂停</li></ul>
     */
     @SerializedName("ErrCode")
     @Expose
     private Long ErrCode;
 
     /**
-    * 错误信息
+    * <p>错误信息</p>
     */
     @SerializedName("ErrMessage")
     @Expose
     private String ErrMessage;
 
     /**
-    * 过期时间
+    * <p>过期时间</p>
     */
     @SerializedName("ExpireTime")
     @Expose
     private Long ExpireTime;
 
     /**
-     * Get 模板ID
+     * Get <p>模板ID</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return ModelId 模板ID
+     * @return ModelId <p>模板ID</p>
 注意：此字段可能返回 null，表示取不到有效值。
      * @deprecated
      */
@@ -72,9 +72,9 @@ public class DeviceActiveResult extends AbstractModel {
     }
 
     /**
-     * Set 模板ID
+     * Set <p>模板ID</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param ModelId 模板ID
+     * @param ModelId <p>模板ID</p>
 注意：此字段可能返回 null，表示取不到有效值。
      * @deprecated
      */
@@ -84,64 +84,64 @@ public class DeviceActiveResult extends AbstractModel {
     }
 
     /**
-     * Get SN信息 
-     * @return Sn SN信息
+     * Get <p>SN信息</p> 
+     * @return Sn <p>SN信息</p>
      */
     public String getSn() {
         return this.Sn;
     }
 
     /**
-     * Set SN信息
-     * @param Sn SN信息
+     * Set <p>SN信息</p>
+     * @param Sn <p>SN信息</p>
      */
     public void setSn(String Sn) {
         this.Sn = Sn;
     }
 
     /**
-     * Get 设备激活状态，0：激活成功；50011：系统错误；50012：产品不存在；50013：设备不存在；50014：产品无权限；50015：不是音视频产品；50016：SN格式错误；50017：激活码类型错误；50018：激活次数限频；50019：激活码不足；50020：SN已暂停； 
-     * @return ErrCode 设备激活状态，0：激活成功；50011：系统错误；50012：产品不存在；50013：设备不存在；50014：产品无权限；50015：不是音视频产品；50016：SN格式错误；50017：激活码类型错误；50018：激活次数限频；50019：激活码不足；50020：SN已暂停；
+     * Get <p>设备激活结果（错误码）</p><p>枚举值：</p><ul><li>0： 激活成功</li><li>50011： 系统错误</li><li>50012： 产品不存在</li><li>50013： 设备不存在</li><li>50014： 产品无权限</li><li>50015： 不是音视频产品</li><li>50016： SN格式错误</li><li>50017： 激活码类型错误</li><li>50018： 激活次数限频</li><li>50019： 激活码不足</li><li>50020： SN已暂停</li></ul> 
+     * @return ErrCode <p>设备激活结果（错误码）</p><p>枚举值：</p><ul><li>0： 激活成功</li><li>50011： 系统错误</li><li>50012： 产品不存在</li><li>50013： 设备不存在</li><li>50014： 产品无权限</li><li>50015： 不是音视频产品</li><li>50016： SN格式错误</li><li>50017： 激活码类型错误</li><li>50018： 激活次数限频</li><li>50019： 激活码不足</li><li>50020： SN已暂停</li></ul>
      */
     public Long getErrCode() {
         return this.ErrCode;
     }
 
     /**
-     * Set 设备激活状态，0：激活成功；50011：系统错误；50012：产品不存在；50013：设备不存在；50014：产品无权限；50015：不是音视频产品；50016：SN格式错误；50017：激活码类型错误；50018：激活次数限频；50019：激活码不足；50020：SN已暂停；
-     * @param ErrCode 设备激活状态，0：激活成功；50011：系统错误；50012：产品不存在；50013：设备不存在；50014：产品无权限；50015：不是音视频产品；50016：SN格式错误；50017：激活码类型错误；50018：激活次数限频；50019：激活码不足；50020：SN已暂停；
+     * Set <p>设备激活结果（错误码）</p><p>枚举值：</p><ul><li>0： 激活成功</li><li>50011： 系统错误</li><li>50012： 产品不存在</li><li>50013： 设备不存在</li><li>50014： 产品无权限</li><li>50015： 不是音视频产品</li><li>50016： SN格式错误</li><li>50017： 激活码类型错误</li><li>50018： 激活次数限频</li><li>50019： 激活码不足</li><li>50020： SN已暂停</li></ul>
+     * @param ErrCode <p>设备激活结果（错误码）</p><p>枚举值：</p><ul><li>0： 激活成功</li><li>50011： 系统错误</li><li>50012： 产品不存在</li><li>50013： 设备不存在</li><li>50014： 产品无权限</li><li>50015： 不是音视频产品</li><li>50016： SN格式错误</li><li>50017： 激活码类型错误</li><li>50018： 激活次数限频</li><li>50019： 激活码不足</li><li>50020： SN已暂停</li></ul>
      */
     public void setErrCode(Long ErrCode) {
         this.ErrCode = ErrCode;
     }
 
     /**
-     * Get 错误信息 
-     * @return ErrMessage 错误信息
+     * Get <p>错误信息</p> 
+     * @return ErrMessage <p>错误信息</p>
      */
     public String getErrMessage() {
         return this.ErrMessage;
     }
 
     /**
-     * Set 错误信息
-     * @param ErrMessage 错误信息
+     * Set <p>错误信息</p>
+     * @param ErrMessage <p>错误信息</p>
      */
     public void setErrMessage(String ErrMessage) {
         this.ErrMessage = ErrMessage;
     }
 
     /**
-     * Get 过期时间 
-     * @return ExpireTime 过期时间
+     * Get <p>过期时间</p> 
+     * @return ExpireTime <p>过期时间</p>
      */
     public Long getExpireTime() {
         return this.ExpireTime;
     }
 
     /**
-     * Set 过期时间
-     * @param ExpireTime 过期时间
+     * Set <p>过期时间</p>
+     * @param ExpireTime <p>过期时间</p>
      */
     public void setExpireTime(Long ExpireTime) {
         this.ExpireTime = ExpireTime;

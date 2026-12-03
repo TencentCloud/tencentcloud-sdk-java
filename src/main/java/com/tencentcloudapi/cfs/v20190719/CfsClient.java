@@ -50,6 +50,17 @@ public class CfsClient extends AbstractClient{
     }
 
     /**
+     *绑定访问凭证
+     * @param req BindAccessCertRequest
+     * @return BindAccessCertResponse
+     * @throws TencentCloudSDKException
+     */
+    public BindAccessCertResponse BindAccessCert(BindAccessCertRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "BindAccessCert", BindAccessCertResponse.class);
+    }
+
+    /**
      *文件系统绑定快照策略，可以同时绑定多个fs，一个fs 只能跟一个策略绑定
      * @param req BindAutoSnapshotPolicyRequest
      * @return BindAutoSnapshotPolicyResponse
@@ -204,6 +215,17 @@ public class CfsClient extends AbstractClient{
     }
 
     /**
+     *删除访问凭证
+     * @param req DeleteAccessCertRequest
+     * @return DeleteAccessCertResponse
+     * @throws TencentCloudSDKException
+     */
+    public DeleteAccessCertResponse DeleteAccessCert(DeleteAccessCertRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DeleteAccessCert", DeleteAccessCertResponse.class);
+    }
+
+    /**
      *删除指定自动删除策略
      * @param req DeleteAutoDeletePolicyRequest
      * @return DeleteAutoDeletePolicyResponse
@@ -324,6 +346,17 @@ public class CfsClient extends AbstractClient{
     public DeleteUserQuotaResponse DeleteUserQuota(DeleteUserQuotaRequest req) throws TencentCloudSDKException{
         req.setSkipSign(false);
         return this.internalRequest(req, "DeleteUserQuota", DeleteUserQuotaResponse.class);
+    }
+
+    /**
+     *查询访问凭证列表
+     * @param req DescribeAccessCertsRequest
+     * @return DescribeAccessCertsResponse
+     * @throws TencentCloudSDKException
+     */
+    public DescribeAccessCertsResponse DescribeAccessCerts(DescribeAccessCertsRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DescribeAccessCerts", DescribeAccessCertsResponse.class);
     }
 
     /**
@@ -561,6 +594,17 @@ public class CfsClient extends AbstractClient{
     }
 
     /**
+     *下载访问凭证
+     * @param req DownloadAccessCertRequest
+     * @return DownloadAccessCertResponse
+     * @throws TencentCloudSDKException
+     */
+    public DownloadAccessCertResponse DownloadAccessCert(DownloadAccessCertRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DownloadAccessCert", DownloadAccessCertResponse.class);
+    }
+
+    /**
      *修改自动删除策略名称或清理路径
      * @param req ModifyAutoDeletePolicyRequest
      * @return ModifyAutoDeletePolicyResponse
@@ -695,6 +739,17 @@ public class CfsClient extends AbstractClient{
     }
 
     /**
+     *解绑访问凭证
+     * @param req UnbindAccessCertRequest
+     * @return UnbindAccessCertResponse
+     * @throws TencentCloudSDKException
+     */
+    public UnbindAccessCertResponse UnbindAccessCert(UnbindAccessCertRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "UnbindAccessCert", UnbindAccessCertResponse.class);
+    }
+
+    /**
      *解除文件系统绑定的快照策略
      * @param req UnbindAutoSnapshotPolicyRequest
      * @return UnbindAutoSnapshotPolicyResponse
@@ -703,6 +758,17 @@ public class CfsClient extends AbstractClient{
     public UnbindAutoSnapshotPolicyResponse UnbindAutoSnapshotPolicy(UnbindAutoSnapshotPolicyRequest req) throws TencentCloudSDKException{
         req.setSkipSign(false);
         return this.internalRequest(req, "UnbindAutoSnapshotPolicy", UnbindAutoSnapshotPolicyResponse.class);
+    }
+
+    /**
+     *更新访问凭证描述信息
+     * @param req UpdateAccessCertRequest
+     * @return UpdateAccessCertResponse
+     * @throws TencentCloudSDKException
+     */
+    public UpdateAccessCertResponse UpdateAccessCert(UpdateAccessCertRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "UpdateAccessCert", UpdateAccessCertResponse.class);
     }
 
     /**

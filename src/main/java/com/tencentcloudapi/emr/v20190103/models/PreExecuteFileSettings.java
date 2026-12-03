@@ -24,299 +24,299 @@ import java.util.HashMap;
 public class PreExecuteFileSettings extends AbstractModel {
 
     /**
-    * 脚本在COS上路径，已废弃
+    * <p>脚本在COS上路径，已废弃</p>
     */
     @SerializedName("Path")
     @Expose
     private String Path;
 
     /**
-    * 执行脚本参数
+    * <p>执行脚本参数</p>
     */
     @SerializedName("Args")
     @Expose
     private String [] Args;
 
     /**
-    * COS的Bucket名称，已废弃
+    * <p>COS的Bucket名称，已废弃</p>
     */
     @SerializedName("Bucket")
     @Expose
     private String Bucket;
 
     /**
-    * COS的Region名称，已废弃
+    * <p>COS的Region名称，已废弃</p>
     */
     @SerializedName("Region")
     @Expose
     private String Region;
 
     /**
-    * COS的Domain数据，已废弃
+    * <p>COS的Domain数据，已废弃</p>
     */
     @SerializedName("Domain")
     @Expose
     private String Domain;
 
     /**
-    * 执行顺序
+    * <p>执行顺序</p>
     */
     @SerializedName("RunOrder")
     @Expose
     private Long RunOrder;
 
     /**
-    * resourceAfter 或 clusterAfter
+    * <p>resourceAfter 或 clusterAfter</p>
     */
     @SerializedName("WhenRun")
     @Expose
     private String WhenRun;
 
     /**
-    * 脚本文件名，已废弃
+    * <p>脚本文件名，已废弃</p>
     */
     @SerializedName("CosFileName")
     @Expose
     private String CosFileName;
 
     /**
-    * 脚本的cos地址
+    * <p>脚本的cos地址</p>
     */
     @SerializedName("CosFileURI")
     @Expose
     private String CosFileURI;
 
     /**
-    * cos的SecretId
+    * <p>cos的SecretId</p>
     */
     @SerializedName("CosSecretId")
     @Expose
     private String CosSecretId;
 
     /**
-    * Cos的SecretKey
+    * <p>Cos的SecretKey</p>
     */
     @SerializedName("CosSecretKey")
     @Expose
     private String CosSecretKey;
 
     /**
-    * cos的appid，已废弃
+    * <p>cos的appid，已废弃</p>
     */
     @SerializedName("AppId")
     @Expose
     private String AppId;
 
     /**
-    * 备注
+    * <p>备注</p>
     */
     @SerializedName("Remark")
     @Expose
     private String Remark;
 
     /**
-     * Get 脚本在COS上路径，已废弃 
-     * @return Path 脚本在COS上路径，已废弃
+     * Get <p>脚本在COS上路径，已废弃</p> 
+     * @return Path <p>脚本在COS上路径，已废弃</p>
      */
     public String getPath() {
         return this.Path;
     }
 
     /**
-     * Set 脚本在COS上路径，已废弃
-     * @param Path 脚本在COS上路径，已废弃
+     * Set <p>脚本在COS上路径，已废弃</p>
+     * @param Path <p>脚本在COS上路径，已废弃</p>
      */
     public void setPath(String Path) {
         this.Path = Path;
     }
 
     /**
-     * Get 执行脚本参数 
-     * @return Args 执行脚本参数
+     * Get <p>执行脚本参数</p> 
+     * @return Args <p>执行脚本参数</p>
      */
     public String [] getArgs() {
         return this.Args;
     }
 
     /**
-     * Set 执行脚本参数
-     * @param Args 执行脚本参数
+     * Set <p>执行脚本参数</p>
+     * @param Args <p>执行脚本参数</p>
      */
     public void setArgs(String [] Args) {
         this.Args = Args;
     }
 
     /**
-     * Get COS的Bucket名称，已废弃 
-     * @return Bucket COS的Bucket名称，已废弃
+     * Get <p>COS的Bucket名称，已废弃</p> 
+     * @return Bucket <p>COS的Bucket名称，已废弃</p>
      */
     public String getBucket() {
         return this.Bucket;
     }
 
     /**
-     * Set COS的Bucket名称，已废弃
-     * @param Bucket COS的Bucket名称，已废弃
+     * Set <p>COS的Bucket名称，已废弃</p>
+     * @param Bucket <p>COS的Bucket名称，已废弃</p>
      */
     public void setBucket(String Bucket) {
         this.Bucket = Bucket;
     }
 
     /**
-     * Get COS的Region名称，已废弃 
-     * @return Region COS的Region名称，已废弃
+     * Get <p>COS的Region名称，已废弃</p> 
+     * @return Region <p>COS的Region名称，已废弃</p>
      */
     public String getRegion() {
         return this.Region;
     }
 
     /**
-     * Set COS的Region名称，已废弃
-     * @param Region COS的Region名称，已废弃
+     * Set <p>COS的Region名称，已废弃</p>
+     * @param Region <p>COS的Region名称，已废弃</p>
      */
     public void setRegion(String Region) {
         this.Region = Region;
     }
 
     /**
-     * Get COS的Domain数据，已废弃 
-     * @return Domain COS的Domain数据，已废弃
+     * Get <p>COS的Domain数据，已废弃</p> 
+     * @return Domain <p>COS的Domain数据，已废弃</p>
      */
     public String getDomain() {
         return this.Domain;
     }
 
     /**
-     * Set COS的Domain数据，已废弃
-     * @param Domain COS的Domain数据，已废弃
+     * Set <p>COS的Domain数据，已废弃</p>
+     * @param Domain <p>COS的Domain数据，已废弃</p>
      */
     public void setDomain(String Domain) {
         this.Domain = Domain;
     }
 
     /**
-     * Get 执行顺序 
-     * @return RunOrder 执行顺序
+     * Get <p>执行顺序</p> 
+     * @return RunOrder <p>执行顺序</p>
      */
     public Long getRunOrder() {
         return this.RunOrder;
     }
 
     /**
-     * Set 执行顺序
-     * @param RunOrder 执行顺序
+     * Set <p>执行顺序</p>
+     * @param RunOrder <p>执行顺序</p>
      */
     public void setRunOrder(Long RunOrder) {
         this.RunOrder = RunOrder;
     }
 
     /**
-     * Get resourceAfter 或 clusterAfter 
-     * @return WhenRun resourceAfter 或 clusterAfter
+     * Get <p>resourceAfter 或 clusterAfter</p> 
+     * @return WhenRun <p>resourceAfter 或 clusterAfter</p>
      */
     public String getWhenRun() {
         return this.WhenRun;
     }
 
     /**
-     * Set resourceAfter 或 clusterAfter
-     * @param WhenRun resourceAfter 或 clusterAfter
+     * Set <p>resourceAfter 或 clusterAfter</p>
+     * @param WhenRun <p>resourceAfter 或 clusterAfter</p>
      */
     public void setWhenRun(String WhenRun) {
         this.WhenRun = WhenRun;
     }
 
     /**
-     * Get 脚本文件名，已废弃 
-     * @return CosFileName 脚本文件名，已废弃
+     * Get <p>脚本文件名，已废弃</p> 
+     * @return CosFileName <p>脚本文件名，已废弃</p>
      */
     public String getCosFileName() {
         return this.CosFileName;
     }
 
     /**
-     * Set 脚本文件名，已废弃
-     * @param CosFileName 脚本文件名，已废弃
+     * Set <p>脚本文件名，已废弃</p>
+     * @param CosFileName <p>脚本文件名，已废弃</p>
      */
     public void setCosFileName(String CosFileName) {
         this.CosFileName = CosFileName;
     }
 
     /**
-     * Get 脚本的cos地址 
-     * @return CosFileURI 脚本的cos地址
+     * Get <p>脚本的cos地址</p> 
+     * @return CosFileURI <p>脚本的cos地址</p>
      */
     public String getCosFileURI() {
         return this.CosFileURI;
     }
 
     /**
-     * Set 脚本的cos地址
-     * @param CosFileURI 脚本的cos地址
+     * Set <p>脚本的cos地址</p>
+     * @param CosFileURI <p>脚本的cos地址</p>
      */
     public void setCosFileURI(String CosFileURI) {
         this.CosFileURI = CosFileURI;
     }
 
     /**
-     * Get cos的SecretId 
-     * @return CosSecretId cos的SecretId
+     * Get <p>cos的SecretId</p> 
+     * @return CosSecretId <p>cos的SecretId</p>
      */
     public String getCosSecretId() {
         return this.CosSecretId;
     }
 
     /**
-     * Set cos的SecretId
-     * @param CosSecretId cos的SecretId
+     * Set <p>cos的SecretId</p>
+     * @param CosSecretId <p>cos的SecretId</p>
      */
     public void setCosSecretId(String CosSecretId) {
         this.CosSecretId = CosSecretId;
     }
 
     /**
-     * Get Cos的SecretKey 
-     * @return CosSecretKey Cos的SecretKey
+     * Get <p>Cos的SecretKey</p> 
+     * @return CosSecretKey <p>Cos的SecretKey</p>
      */
     public String getCosSecretKey() {
         return this.CosSecretKey;
     }
 
     /**
-     * Set Cos的SecretKey
-     * @param CosSecretKey Cos的SecretKey
+     * Set <p>Cos的SecretKey</p>
+     * @param CosSecretKey <p>Cos的SecretKey</p>
      */
     public void setCosSecretKey(String CosSecretKey) {
         this.CosSecretKey = CosSecretKey;
     }
 
     /**
-     * Get cos的appid，已废弃 
-     * @return AppId cos的appid，已废弃
+     * Get <p>cos的appid，已废弃</p> 
+     * @return AppId <p>cos的appid，已废弃</p>
      */
     public String getAppId() {
         return this.AppId;
     }
 
     /**
-     * Set cos的appid，已废弃
-     * @param AppId cos的appid，已废弃
+     * Set <p>cos的appid，已废弃</p>
+     * @param AppId <p>cos的appid，已废弃</p>
      */
     public void setAppId(String AppId) {
         this.AppId = AppId;
     }
 
     /**
-     * Get 备注 
-     * @return Remark 备注
+     * Get <p>备注</p> 
+     * @return Remark <p>备注</p>
      */
     public String getRemark() {
         return this.Remark;
     }
 
     /**
-     * Set 备注
-     * @param Remark 备注
+     * Set <p>备注</p>
+     * @param Remark <p>备注</p>
      */
     public void setRemark(String Remark) {
         this.Remark = Remark;

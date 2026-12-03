@@ -24,14 +24,14 @@ import java.util.HashMap;
 public class DescribeRabbitMQServerlessVirtualHostResponse extends AbstractModel {
 
     /**
-    * 返回vhost数量
+    * <p>返回vhost数量</p>
     */
     @SerializedName("TotalCount")
     @Expose
     private Long TotalCount;
 
     /**
-    * vhost详情列表
+    * <p>vhost详情列表</p>
     */
     @SerializedName("VirtualHostList")
     @Expose
@@ -45,32 +45,32 @@ public class DescribeRabbitMQServerlessVirtualHostResponse extends AbstractModel
     private String RequestId;
 
     /**
-     * Get 返回vhost数量 
-     * @return TotalCount 返回vhost数量
+     * Get <p>返回vhost数量</p> 
+     * @return TotalCount <p>返回vhost数量</p>
      */
     public Long getTotalCount() {
         return this.TotalCount;
     }
 
     /**
-     * Set 返回vhost数量
-     * @param TotalCount 返回vhost数量
+     * Set <p>返回vhost数量</p>
+     * @param TotalCount <p>返回vhost数量</p>
      */
     public void setTotalCount(Long TotalCount) {
         this.TotalCount = TotalCount;
     }
 
     /**
-     * Get vhost详情列表 
-     * @return VirtualHostList vhost详情列表
+     * Get <p>vhost详情列表</p> 
+     * @return VirtualHostList <p>vhost详情列表</p>
      */
     public RabbitMQVirtualHostInfo [] getVirtualHostList() {
         return this.VirtualHostList;
     }
 
     /**
-     * Set vhost详情列表
-     * @param VirtualHostList vhost详情列表
+     * Set <p>vhost详情列表</p>
+     * @param VirtualHostList <p>vhost详情列表</p>
      */
     public void setVirtualHostList(RabbitMQVirtualHostInfo [] VirtualHostList) {
         this.VirtualHostList = VirtualHostList;

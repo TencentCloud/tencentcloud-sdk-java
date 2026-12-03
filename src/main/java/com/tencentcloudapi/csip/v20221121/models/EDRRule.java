@@ -297,6 +297,41 @@ public class EDRRule extends AbstractModel {
     private RuleContentK8sAPI K8sApiRule;
 
     /**
+    * <p>容器逃逸白名单规则（ContentType=container_escape 时传入/返回）</p>
+    */
+    @SerializedName("ContainerEscapeRules")
+    @Expose
+    private RuleContentContainerEscape ContainerEscapeRules;
+
+    /**
+    * <p>内存马扫描白名单内容</p>
+    */
+    @SerializedName("MemShellScanRule")
+    @Expose
+    private RuleContentMemShellScan MemShellScanRule;
+
+    /**
+    * <p>漏洞防御和内存马注入白名单内容</p>
+    */
+    @SerializedName("RaspAllowRule")
+    @Expose
+    private RuleContentRaspAllow RaspAllowRule;
+
+    /**
+    * <p>直接选择的容器节点列表</p>
+    */
+    @SerializedName("ContainerNodeInstanceIDs")
+    @Expose
+    private String [] ContainerNodeInstanceIDs;
+
+    /**
+    * <p>直接选择的超级节点列表</p>
+    */
+    @SerializedName("SuperNodeUniqueIDs")
+    @Expose
+    private String [] SuperNodeUniqueIDs;
+
+    /**
      * Get <p>策略ID</p> 
      * @return RuleID <p>策略ID</p>
      */
@@ -920,6 +955,86 @@ public class EDRRule extends AbstractModel {
         this.K8sApiRule = K8sApiRule;
     }
 
+    /**
+     * Get <p>容器逃逸白名单规则（ContentType=container_escape 时传入/返回）</p> 
+     * @return ContainerEscapeRules <p>容器逃逸白名单规则（ContentType=container_escape 时传入/返回）</p>
+     */
+    public RuleContentContainerEscape getContainerEscapeRules() {
+        return this.ContainerEscapeRules;
+    }
+
+    /**
+     * Set <p>容器逃逸白名单规则（ContentType=container_escape 时传入/返回）</p>
+     * @param ContainerEscapeRules <p>容器逃逸白名单规则（ContentType=container_escape 时传入/返回）</p>
+     */
+    public void setContainerEscapeRules(RuleContentContainerEscape ContainerEscapeRules) {
+        this.ContainerEscapeRules = ContainerEscapeRules;
+    }
+
+    /**
+     * Get <p>内存马扫描白名单内容</p> 
+     * @return MemShellScanRule <p>内存马扫描白名单内容</p>
+     */
+    public RuleContentMemShellScan getMemShellScanRule() {
+        return this.MemShellScanRule;
+    }
+
+    /**
+     * Set <p>内存马扫描白名单内容</p>
+     * @param MemShellScanRule <p>内存马扫描白名单内容</p>
+     */
+    public void setMemShellScanRule(RuleContentMemShellScan MemShellScanRule) {
+        this.MemShellScanRule = MemShellScanRule;
+    }
+
+    /**
+     * Get <p>漏洞防御和内存马注入白名单内容</p> 
+     * @return RaspAllowRule <p>漏洞防御和内存马注入白名单内容</p>
+     */
+    public RuleContentRaspAllow getRaspAllowRule() {
+        return this.RaspAllowRule;
+    }
+
+    /**
+     * Set <p>漏洞防御和内存马注入白名单内容</p>
+     * @param RaspAllowRule <p>漏洞防御和内存马注入白名单内容</p>
+     */
+    public void setRaspAllowRule(RuleContentRaspAllow RaspAllowRule) {
+        this.RaspAllowRule = RaspAllowRule;
+    }
+
+    /**
+     * Get <p>直接选择的容器节点列表</p> 
+     * @return ContainerNodeInstanceIDs <p>直接选择的容器节点列表</p>
+     */
+    public String [] getContainerNodeInstanceIDs() {
+        return this.ContainerNodeInstanceIDs;
+    }
+
+    /**
+     * Set <p>直接选择的容器节点列表</p>
+     * @param ContainerNodeInstanceIDs <p>直接选择的容器节点列表</p>
+     */
+    public void setContainerNodeInstanceIDs(String [] ContainerNodeInstanceIDs) {
+        this.ContainerNodeInstanceIDs = ContainerNodeInstanceIDs;
+    }
+
+    /**
+     * Get <p>直接选择的超级节点列表</p> 
+     * @return SuperNodeUniqueIDs <p>直接选择的超级节点列表</p>
+     */
+    public String [] getSuperNodeUniqueIDs() {
+        return this.SuperNodeUniqueIDs;
+    }
+
+    /**
+     * Set <p>直接选择的超级节点列表</p>
+     * @param SuperNodeUniqueIDs <p>直接选择的超级节点列表</p>
+     */
+    public void setSuperNodeUniqueIDs(String [] SuperNodeUniqueIDs) {
+        this.SuperNodeUniqueIDs = SuperNodeUniqueIDs;
+    }
+
     public EDRRule() {
     }
 
@@ -1093,6 +1208,27 @@ public class EDRRule extends AbstractModel {
         if (source.K8sApiRule != null) {
             this.K8sApiRule = new RuleContentK8sAPI(source.K8sApiRule);
         }
+        if (source.ContainerEscapeRules != null) {
+            this.ContainerEscapeRules = new RuleContentContainerEscape(source.ContainerEscapeRules);
+        }
+        if (source.MemShellScanRule != null) {
+            this.MemShellScanRule = new RuleContentMemShellScan(source.MemShellScanRule);
+        }
+        if (source.RaspAllowRule != null) {
+            this.RaspAllowRule = new RuleContentRaspAllow(source.RaspAllowRule);
+        }
+        if (source.ContainerNodeInstanceIDs != null) {
+            this.ContainerNodeInstanceIDs = new String[source.ContainerNodeInstanceIDs.length];
+            for (int i = 0; i < source.ContainerNodeInstanceIDs.length; i++) {
+                this.ContainerNodeInstanceIDs[i] = new String(source.ContainerNodeInstanceIDs[i]);
+            }
+        }
+        if (source.SuperNodeUniqueIDs != null) {
+            this.SuperNodeUniqueIDs = new String[source.SuperNodeUniqueIDs.length];
+            for (int i = 0; i < source.SuperNodeUniqueIDs.length; i++) {
+                this.SuperNodeUniqueIDs[i] = new String(source.SuperNodeUniqueIDs[i]);
+            }
+        }
     }
 
 
@@ -1139,6 +1275,11 @@ public class EDRRule extends AbstractModel {
         this.setParamArrayObj(map, prefix + "TagItems.", this.TagItems);
         this.setParamObj(map, prefix + "FileOperationRules.", this.FileOperationRules);
         this.setParamObj(map, prefix + "K8sApiRule.", this.K8sApiRule);
+        this.setParamObj(map, prefix + "ContainerEscapeRules.", this.ContainerEscapeRules);
+        this.setParamObj(map, prefix + "MemShellScanRule.", this.MemShellScanRule);
+        this.setParamObj(map, prefix + "RaspAllowRule.", this.RaspAllowRule);
+        this.setParamArraySimple(map, prefix + "ContainerNodeInstanceIDs.", this.ContainerNodeInstanceIDs);
+        this.setParamArraySimple(map, prefix + "SuperNodeUniqueIDs.", this.SuperNodeUniqueIDs);
 
     }
 }

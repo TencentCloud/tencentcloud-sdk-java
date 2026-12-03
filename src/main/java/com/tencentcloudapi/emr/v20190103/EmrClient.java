@@ -61,6 +61,17 @@ public class EmrClient extends AbstractClient{
     }
 
     /**
+     *生成集群脚本任务
+     * @param req AddShellScriptTaskRequest
+     * @return AddShellScriptTaskResponse
+     * @throws TencentCloudSDKException
+     */
+    public AddShellScriptTaskResponse AddShellScriptTask(AddShellScriptTaskRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "AddShellScriptTask", AddShellScriptTaskResponse.class);
+    }
+
+    /**
      *该接口支持安装了OpenLdap组件的集群。
 新增用户列表（用户管理）。
      * @param req AddUsersForUserManagerRequest

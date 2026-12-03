@@ -24,70 +24,70 @@ import java.util.HashMap;
 public class ModifyAgentResponse extends AbstractModel {
 
     /**
-    * Agent 业务 ID
+    * <p>Agent 业务 ID</p>
     */
     @SerializedName("AgentId")
     @Expose
     private String AgentId;
 
     /**
-    * Agent 名称
+    * <p>Agent 名称</p>
     */
     @SerializedName("AgentName")
     @Expose
     private String AgentName;
 
     /**
-    * Agent 描述
+    * <p>Agent 描述</p>
     */
     @SerializedName("Description")
     @Expose
     private String Description;
 
     /**
-    * 头像 URL
+    * <p>头像 URL</p>
     */
     @SerializedName("AvatarUrl")
     @Expose
     private String AvatarUrl;
 
     /**
-    * 是否调试 Agent
+    * <p>是否调试 Agent</p>
     */
     @SerializedName("IsDebug")
     @Expose
     private Boolean IsDebug;
 
     /**
-    * 创建时间（RFC3339）
+    * <p>创建时间（RFC3339）</p>
     */
     @SerializedName("CreatedTime")
     @Expose
     private String CreatedTime;
 
     /**
-    * 更新时间（RFC3339）
+    * <p>更新时间（RFC3339）</p>
     */
     @SerializedName("ModifiedTime")
     @Expose
     private String ModifiedTime;
 
     /**
-    * 流量路由配置（VersionId 恒为字符串，防 JS 精度丢失）
+    * <p>流量路由配置（VersionId 恒为字符串，防 JS 精度丢失）</p>
     */
     @SerializedName("RoutingSet")
     @Expose
     private RoutingItem [] RoutingSet;
 
     /**
-    * A2A 对外互通配置与注册态（只读回显；原四个平铺字段收进结构）
+    * <p>A2A 对外互通配置与注册态（只读回显；原四个平铺字段收进结构）</p>
     */
     @SerializedName("A2AConfig")
     @Expose
     private A2AConfig A2AConfig;
 
     /**
-    * 绑定的 OneID 企业账号 ID。允许为空：未绑定的存量与新建 Agent 该字段缺省，绑定后回显绑定值
+    * <p>绑定的 OneID 企业账号 ID。允许为空：未绑定的存量与新建 Agent 该字段缺省，绑定后回显绑定值</p>
     */
     @SerializedName("AccountId")
     @Expose
@@ -101,160 +101,160 @@ public class ModifyAgentResponse extends AbstractModel {
     private String RequestId;
 
     /**
-     * Get Agent 业务 ID 
-     * @return AgentId Agent 业务 ID
+     * Get <p>Agent 业务 ID</p> 
+     * @return AgentId <p>Agent 业务 ID</p>
      */
     public String getAgentId() {
         return this.AgentId;
     }
 
     /**
-     * Set Agent 业务 ID
-     * @param AgentId Agent 业务 ID
+     * Set <p>Agent 业务 ID</p>
+     * @param AgentId <p>Agent 业务 ID</p>
      */
     public void setAgentId(String AgentId) {
         this.AgentId = AgentId;
     }
 
     /**
-     * Get Agent 名称 
-     * @return AgentName Agent 名称
+     * Get <p>Agent 名称</p> 
+     * @return AgentName <p>Agent 名称</p>
      */
     public String getAgentName() {
         return this.AgentName;
     }
 
     /**
-     * Set Agent 名称
-     * @param AgentName Agent 名称
+     * Set <p>Agent 名称</p>
+     * @param AgentName <p>Agent 名称</p>
      */
     public void setAgentName(String AgentName) {
         this.AgentName = AgentName;
     }
 
     /**
-     * Get Agent 描述 
-     * @return Description Agent 描述
+     * Get <p>Agent 描述</p> 
+     * @return Description <p>Agent 描述</p>
      */
     public String getDescription() {
         return this.Description;
     }
 
     /**
-     * Set Agent 描述
-     * @param Description Agent 描述
+     * Set <p>Agent 描述</p>
+     * @param Description <p>Agent 描述</p>
      */
     public void setDescription(String Description) {
         this.Description = Description;
     }
 
     /**
-     * Get 头像 URL 
-     * @return AvatarUrl 头像 URL
+     * Get <p>头像 URL</p> 
+     * @return AvatarUrl <p>头像 URL</p>
      */
     public String getAvatarUrl() {
         return this.AvatarUrl;
     }
 
     /**
-     * Set 头像 URL
-     * @param AvatarUrl 头像 URL
+     * Set <p>头像 URL</p>
+     * @param AvatarUrl <p>头像 URL</p>
      */
     public void setAvatarUrl(String AvatarUrl) {
         this.AvatarUrl = AvatarUrl;
     }
 
     /**
-     * Get 是否调试 Agent 
-     * @return IsDebug 是否调试 Agent
+     * Get <p>是否调试 Agent</p> 
+     * @return IsDebug <p>是否调试 Agent</p>
      */
     public Boolean getIsDebug() {
         return this.IsDebug;
     }
 
     /**
-     * Set 是否调试 Agent
-     * @param IsDebug 是否调试 Agent
+     * Set <p>是否调试 Agent</p>
+     * @param IsDebug <p>是否调试 Agent</p>
      */
     public void setIsDebug(Boolean IsDebug) {
         this.IsDebug = IsDebug;
     }
 
     /**
-     * Get 创建时间（RFC3339） 
-     * @return CreatedTime 创建时间（RFC3339）
+     * Get <p>创建时间（RFC3339）</p> 
+     * @return CreatedTime <p>创建时间（RFC3339）</p>
      */
     public String getCreatedTime() {
         return this.CreatedTime;
     }
 
     /**
-     * Set 创建时间（RFC3339）
-     * @param CreatedTime 创建时间（RFC3339）
+     * Set <p>创建时间（RFC3339）</p>
+     * @param CreatedTime <p>创建时间（RFC3339）</p>
      */
     public void setCreatedTime(String CreatedTime) {
         this.CreatedTime = CreatedTime;
     }
 
     /**
-     * Get 更新时间（RFC3339） 
-     * @return ModifiedTime 更新时间（RFC3339）
+     * Get <p>更新时间（RFC3339）</p> 
+     * @return ModifiedTime <p>更新时间（RFC3339）</p>
      */
     public String getModifiedTime() {
         return this.ModifiedTime;
     }
 
     /**
-     * Set 更新时间（RFC3339）
-     * @param ModifiedTime 更新时间（RFC3339）
+     * Set <p>更新时间（RFC3339）</p>
+     * @param ModifiedTime <p>更新时间（RFC3339）</p>
      */
     public void setModifiedTime(String ModifiedTime) {
         this.ModifiedTime = ModifiedTime;
     }
 
     /**
-     * Get 流量路由配置（VersionId 恒为字符串，防 JS 精度丢失） 
-     * @return RoutingSet 流量路由配置（VersionId 恒为字符串，防 JS 精度丢失）
+     * Get <p>流量路由配置（VersionId 恒为字符串，防 JS 精度丢失）</p> 
+     * @return RoutingSet <p>流量路由配置（VersionId 恒为字符串，防 JS 精度丢失）</p>
      */
     public RoutingItem [] getRoutingSet() {
         return this.RoutingSet;
     }
 
     /**
-     * Set 流量路由配置（VersionId 恒为字符串，防 JS 精度丢失）
-     * @param RoutingSet 流量路由配置（VersionId 恒为字符串，防 JS 精度丢失）
+     * Set <p>流量路由配置（VersionId 恒为字符串，防 JS 精度丢失）</p>
+     * @param RoutingSet <p>流量路由配置（VersionId 恒为字符串，防 JS 精度丢失）</p>
      */
     public void setRoutingSet(RoutingItem [] RoutingSet) {
         this.RoutingSet = RoutingSet;
     }
 
     /**
-     * Get A2A 对外互通配置与注册态（只读回显；原四个平铺字段收进结构） 
-     * @return A2AConfig A2A 对外互通配置与注册态（只读回显；原四个平铺字段收进结构）
+     * Get <p>A2A 对外互通配置与注册态（只读回显；原四个平铺字段收进结构）</p> 
+     * @return A2AConfig <p>A2A 对外互通配置与注册态（只读回显；原四个平铺字段收进结构）</p>
      */
     public A2AConfig getA2AConfig() {
         return this.A2AConfig;
     }
 
     /**
-     * Set A2A 对外互通配置与注册态（只读回显；原四个平铺字段收进结构）
-     * @param A2AConfig A2A 对外互通配置与注册态（只读回显；原四个平铺字段收进结构）
+     * Set <p>A2A 对外互通配置与注册态（只读回显；原四个平铺字段收进结构）</p>
+     * @param A2AConfig <p>A2A 对外互通配置与注册态（只读回显；原四个平铺字段收进结构）</p>
      */
     public void setA2AConfig(A2AConfig A2AConfig) {
         this.A2AConfig = A2AConfig;
     }
 
     /**
-     * Get 绑定的 OneID 企业账号 ID。允许为空：未绑定的存量与新建 Agent 该字段缺省，绑定后回显绑定值 
-     * @return AccountId 绑定的 OneID 企业账号 ID。允许为空：未绑定的存量与新建 Agent 该字段缺省，绑定后回显绑定值
+     * Get <p>绑定的 OneID 企业账号 ID。允许为空：未绑定的存量与新建 Agent 该字段缺省，绑定后回显绑定值</p> 
+     * @return AccountId <p>绑定的 OneID 企业账号 ID。允许为空：未绑定的存量与新建 Agent 该字段缺省，绑定后回显绑定值</p>
      */
     public String getAccountId() {
         return this.AccountId;
     }
 
     /**
-     * Set 绑定的 OneID 企业账号 ID。允许为空：未绑定的存量与新建 Agent 该字段缺省，绑定后回显绑定值
-     * @param AccountId 绑定的 OneID 企业账号 ID。允许为空：未绑定的存量与新建 Agent 该字段缺省，绑定后回显绑定值
+     * Set <p>绑定的 OneID 企业账号 ID。允许为空：未绑定的存量与新建 Agent 该字段缺省，绑定后回显绑定值</p>
+     * @param AccountId <p>绑定的 OneID 企业账号 ID。允许为空：未绑定的存量与新建 Agent 该字段缺省，绑定后回显绑定值</p>
      */
     public void setAccountId(String AccountId) {
         this.AccountId = AccountId;

@@ -45,7 +45,7 @@ public class CreatePlatformEnvRequest extends AbstractModel {
     private String ReqKey;
 
     /**
-    * <p>postgresql可选参数配置，不传默认发货1c2g独享pg</p>
+    * <p>postgresql可选参数配置，不传默认发货1c2g标准pg</p>
     */
     @SerializedName("PGConfig")
     @Expose
@@ -100,16 +100,16 @@ public class CreatePlatformEnvRequest extends AbstractModel {
     }
 
     /**
-     * Get <p>postgresql可选参数配置，不传默认发货1c2g独享pg</p> 
-     * @return PGConfig <p>postgresql可选参数配置，不传默认发货1c2g独享pg</p>
+     * Get <p>postgresql可选参数配置，不传默认发货1c2g标准pg</p> 
+     * @return PGConfig <p>postgresql可选参数配置，不传默认发货1c2g标准pg</p>
      */
     public PGConfig getPGConfig() {
         return this.PGConfig;
     }
 
     /**
-     * Set <p>postgresql可选参数配置，不传默认发货1c2g独享pg</p>
-     * @param PGConfig <p>postgresql可选参数配置，不传默认发货1c2g独享pg</p>
+     * Set <p>postgresql可选参数配置，不传默认发货1c2g标准pg</p>
+     * @param PGConfig <p>postgresql可选参数配置，不传默认发货1c2g标准pg</p>
      */
     public void setPGConfig(PGConfig PGConfig) {
         this.PGConfig = PGConfig;
