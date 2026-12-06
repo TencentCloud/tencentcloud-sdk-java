@@ -24,7 +24,7 @@ import java.util.HashMap;
 public class SubmitHunyuan3DTaskRequest extends AbstractModel {
 
     /**
-    * <p>指定模型特定版本号。默认使用系统当前所支持的3.1稳定版本</p><p>枚举值：</p><ul><li>3.1： 混元v3.1</li></ul>
+    * <p>指定模型特定版本号。默认使用系统当前所支持的3.1稳定版本</p><p>枚举值：</p><ul><li>3.1： 混元v3.1</li><li>3.6： 混元v3.6</li></ul>
     */
     @SerializedName("ModelVersion")
     @Expose
@@ -73,7 +73,7 @@ public class SubmitHunyuan3DTaskRequest extends AbstractModel {
     private Boolean EnablePBR;
 
     /**
-    * <p>面片数，范围 [3000, 1500000]。仅 Normal / Geometry 分支生效</p><p>取值范围：[3000, 1500000]</p><p>默认值：500000</p>
+    * <p>面片数，范围 [3000, 1500000]。仅 Normal / Geometry 分支生效, 范围[1500001，2000000]区间仅3.6版本有效</p><p>取值范围：[3000, 2000000]</p><p>默认值：500000</p>
     */
     @SerializedName("FaceCount")
     @Expose
@@ -108,6 +108,62 @@ public class SubmitHunyuan3DTaskRequest extends AbstractModel {
     private String Style;
 
     /**
+    * <p>是否按 FaceCount 强制生成。false 时模型按几何误差调整面数</p><p>仅 3.6 的 gen / geometry 模型支持；3.1 或 texture 传入会报错</p><p>默认值：false</p>
+    */
+    @SerializedName("FaceStrictMode")
+    @Expose
+    private Boolean FaceStrictMode;
+
+    /**
+    * <p>纹理贴图偏好：true 优先减少接缝，false 优先保留细节</p><p>仅 3.6 的 gen / texture 模型支持；3.1 传入会报错，Geometry 传入后忽略</p><p>默认值：false</p>
+    */
+    @SerializedName("SeamLess")
+    @Expose
+    private Boolean SeamLess;
+
+    /**
+    * <p>纹理贴图分辨率</p><p>枚举值：</p><ul><li>2k： 2K</li><li>4k： 4K</li><li>8k： 8K</li></ul><p>仅 3.6 的 gen / texture 模型支持；3.1 传入会报错，Geometry 传入后忽略</p><p>默认值：4k</p>
+    */
+    @SerializedName("TexRes")
+    @Expose
+    private String TexRes;
+
+    /**
+    * <p>纹理贴图格式</p><p>枚举值：</p><ul><li>png： PNG</li><li>jpeg： JPEG</li><li>jpg： JPG</li><li>webp： WebP</li></ul><p>仅 3.6 的 gen / texture 模型支持；3.1 传入会报错，Geometry 传入后忽略</p><p>默认值：jpeg</p>
+    */
+    @SerializedName("TexFmt")
+    @Expose
+    private String TexFmt;
+
+    /**
+    * <p>是否将输入图中的光照效果烘焙到贴图。开启后贴图保留原图光影；关闭时去除光照，生成固有色贴图</p><p>仅 3.6 的 gen / texture 模型支持；3.1 传入会报错，Geometry 传入后忽略</p><p>默认值：false</p>
+    */
+    @SerializedName("BakeLighting")
+    @Expose
+    private Boolean BakeLighting;
+
+    /**
+    * <p>AO（环境光遮蔽）强度</p><p>取值范围：[0, 1]</p><p>仅 3.6 的 views2gen（Normal）与 views2texture 支持；其他模型传入会报错，Geometry 传入后忽略</p><p>默认值：0</p>
+    */
+    @SerializedName("AoStrength")
+    @Expose
+    private Float AoStrength;
+
+    /**
+    * <p>是否额外输出 RMA 贴图</p><p>仅 3.6 的 image2texture / views2texture 支持；其他模型传入会报错</p><p>默认值：false</p>
+    */
+    @SerializedName("AddRma")
+    @Expose
+    private Boolean AddRma;
+
+    /**
+    * <p>业务自定义水印内容，生成在图片右下角。去除换行与空格后最多 16 个字符</p><p>仅 3.6 的 image2texture / views2texture 支持；其他模型传入会报错</p>
+    */
+    @SerializedName("Footnote")
+    @Expose
+    private String Footnote;
+
+    /**
     * <p>客户自己申请创建的COS存储桶</p>
     */
     @SerializedName("StoreCosParam")
@@ -115,16 +171,16 @@ public class SubmitHunyuan3DTaskRequest extends AbstractModel {
     private AigcStoreCosParam StoreCosParam;
 
     /**
-     * Get <p>指定模型特定版本号。默认使用系统当前所支持的3.1稳定版本</p><p>枚举值：</p><ul><li>3.1： 混元v3.1</li></ul> 
-     * @return ModelVersion <p>指定模型特定版本号。默认使用系统当前所支持的3.1稳定版本</p><p>枚举值：</p><ul><li>3.1： 混元v3.1</li></ul>
+     * Get <p>指定模型特定版本号。默认使用系统当前所支持的3.1稳定版本</p><p>枚举值：</p><ul><li>3.1： 混元v3.1</li><li>3.6： 混元v3.6</li></ul> 
+     * @return ModelVersion <p>指定模型特定版本号。默认使用系统当前所支持的3.1稳定版本</p><p>枚举值：</p><ul><li>3.1： 混元v3.1</li><li>3.6： 混元v3.6</li></ul>
      */
     public String getModelVersion() {
         return this.ModelVersion;
     }
 
     /**
-     * Set <p>指定模型特定版本号。默认使用系统当前所支持的3.1稳定版本</p><p>枚举值：</p><ul><li>3.1： 混元v3.1</li></ul>
-     * @param ModelVersion <p>指定模型特定版本号。默认使用系统当前所支持的3.1稳定版本</p><p>枚举值：</p><ul><li>3.1： 混元v3.1</li></ul>
+     * Set <p>指定模型特定版本号。默认使用系统当前所支持的3.1稳定版本</p><p>枚举值：</p><ul><li>3.1： 混元v3.1</li><li>3.6： 混元v3.6</li></ul>
+     * @param ModelVersion <p>指定模型特定版本号。默认使用系统当前所支持的3.1稳定版本</p><p>枚举值：</p><ul><li>3.1： 混元v3.1</li><li>3.6： 混元v3.6</li></ul>
      */
     public void setModelVersion(String ModelVersion) {
         this.ModelVersion = ModelVersion;
@@ -227,16 +283,16 @@ public class SubmitHunyuan3DTaskRequest extends AbstractModel {
     }
 
     /**
-     * Get <p>面片数，范围 [3000, 1500000]。仅 Normal / Geometry 分支生效</p><p>取值范围：[3000, 1500000]</p><p>默认值：500000</p> 
-     * @return FaceCount <p>面片数，范围 [3000, 1500000]。仅 Normal / Geometry 分支生效</p><p>取值范围：[3000, 1500000]</p><p>默认值：500000</p>
+     * Get <p>面片数，范围 [3000, 1500000]。仅 Normal / Geometry 分支生效, 范围[1500001，2000000]区间仅3.6版本有效</p><p>取值范围：[3000, 2000000]</p><p>默认值：500000</p> 
+     * @return FaceCount <p>面片数，范围 [3000, 1500000]。仅 Normal / Geometry 分支生效, 范围[1500001，2000000]区间仅3.6版本有效</p><p>取值范围：[3000, 2000000]</p><p>默认值：500000</p>
      */
     public Long getFaceCount() {
         return this.FaceCount;
     }
 
     /**
-     * Set <p>面片数，范围 [3000, 1500000]。仅 Normal / Geometry 分支生效</p><p>取值范围：[3000, 1500000]</p><p>默认值：500000</p>
-     * @param FaceCount <p>面片数，范围 [3000, 1500000]。仅 Normal / Geometry 分支生效</p><p>取值范围：[3000, 1500000]</p><p>默认值：500000</p>
+     * Set <p>面片数，范围 [3000, 1500000]。仅 Normal / Geometry 分支生效, 范围[1500001，2000000]区间仅3.6版本有效</p><p>取值范围：[3000, 2000000]</p><p>默认值：500000</p>
+     * @param FaceCount <p>面片数，范围 [3000, 1500000]。仅 Normal / Geometry 分支生效, 范围[1500001，2000000]区间仅3.6版本有效</p><p>取值范围：[3000, 2000000]</p><p>默认值：500000</p>
      */
     public void setFaceCount(Long FaceCount) {
         this.FaceCount = FaceCount;
@@ -307,6 +363,134 @@ public class SubmitHunyuan3DTaskRequest extends AbstractModel {
     }
 
     /**
+     * Get <p>是否按 FaceCount 强制生成。false 时模型按几何误差调整面数</p><p>仅 3.6 的 gen / geometry 模型支持；3.1 或 texture 传入会报错</p><p>默认值：false</p> 
+     * @return FaceStrictMode <p>是否按 FaceCount 强制生成。false 时模型按几何误差调整面数</p><p>仅 3.6 的 gen / geometry 模型支持；3.1 或 texture 传入会报错</p><p>默认值：false</p>
+     */
+    public Boolean getFaceStrictMode() {
+        return this.FaceStrictMode;
+    }
+
+    /**
+     * Set <p>是否按 FaceCount 强制生成。false 时模型按几何误差调整面数</p><p>仅 3.6 的 gen / geometry 模型支持；3.1 或 texture 传入会报错</p><p>默认值：false</p>
+     * @param FaceStrictMode <p>是否按 FaceCount 强制生成。false 时模型按几何误差调整面数</p><p>仅 3.6 的 gen / geometry 模型支持；3.1 或 texture 传入会报错</p><p>默认值：false</p>
+     */
+    public void setFaceStrictMode(Boolean FaceStrictMode) {
+        this.FaceStrictMode = FaceStrictMode;
+    }
+
+    /**
+     * Get <p>纹理贴图偏好：true 优先减少接缝，false 优先保留细节</p><p>仅 3.6 的 gen / texture 模型支持；3.1 传入会报错，Geometry 传入后忽略</p><p>默认值：false</p> 
+     * @return SeamLess <p>纹理贴图偏好：true 优先减少接缝，false 优先保留细节</p><p>仅 3.6 的 gen / texture 模型支持；3.1 传入会报错，Geometry 传入后忽略</p><p>默认值：false</p>
+     */
+    public Boolean getSeamLess() {
+        return this.SeamLess;
+    }
+
+    /**
+     * Set <p>纹理贴图偏好：true 优先减少接缝，false 优先保留细节</p><p>仅 3.6 的 gen / texture 模型支持；3.1 传入会报错，Geometry 传入后忽略</p><p>默认值：false</p>
+     * @param SeamLess <p>纹理贴图偏好：true 优先减少接缝，false 优先保留细节</p><p>仅 3.6 的 gen / texture 模型支持；3.1 传入会报错，Geometry 传入后忽略</p><p>默认值：false</p>
+     */
+    public void setSeamLess(Boolean SeamLess) {
+        this.SeamLess = SeamLess;
+    }
+
+    /**
+     * Get <p>纹理贴图分辨率</p><p>枚举值：</p><ul><li>2k： 2K</li><li>4k： 4K</li><li>8k： 8K</li></ul><p>仅 3.6 的 gen / texture 模型支持；3.1 传入会报错，Geometry 传入后忽略</p><p>默认值：4k</p> 
+     * @return TexRes <p>纹理贴图分辨率</p><p>枚举值：</p><ul><li>2k： 2K</li><li>4k： 4K</li><li>8k： 8K</li></ul><p>仅 3.6 的 gen / texture 模型支持；3.1 传入会报错，Geometry 传入后忽略</p><p>默认值：4k</p>
+     */
+    public String getTexRes() {
+        return this.TexRes;
+    }
+
+    /**
+     * Set <p>纹理贴图分辨率</p><p>枚举值：</p><ul><li>2k： 2K</li><li>4k： 4K</li><li>8k： 8K</li></ul><p>仅 3.6 的 gen / texture 模型支持；3.1 传入会报错，Geometry 传入后忽略</p><p>默认值：4k</p>
+     * @param TexRes <p>纹理贴图分辨率</p><p>枚举值：</p><ul><li>2k： 2K</li><li>4k： 4K</li><li>8k： 8K</li></ul><p>仅 3.6 的 gen / texture 模型支持；3.1 传入会报错，Geometry 传入后忽略</p><p>默认值：4k</p>
+     */
+    public void setTexRes(String TexRes) {
+        this.TexRes = TexRes;
+    }
+
+    /**
+     * Get <p>纹理贴图格式</p><p>枚举值：</p><ul><li>png： PNG</li><li>jpeg： JPEG</li><li>jpg： JPG</li><li>webp： WebP</li></ul><p>仅 3.6 的 gen / texture 模型支持；3.1 传入会报错，Geometry 传入后忽略</p><p>默认值：jpeg</p> 
+     * @return TexFmt <p>纹理贴图格式</p><p>枚举值：</p><ul><li>png： PNG</li><li>jpeg： JPEG</li><li>jpg： JPG</li><li>webp： WebP</li></ul><p>仅 3.6 的 gen / texture 模型支持；3.1 传入会报错，Geometry 传入后忽略</p><p>默认值：jpeg</p>
+     */
+    public String getTexFmt() {
+        return this.TexFmt;
+    }
+
+    /**
+     * Set <p>纹理贴图格式</p><p>枚举值：</p><ul><li>png： PNG</li><li>jpeg： JPEG</li><li>jpg： JPG</li><li>webp： WebP</li></ul><p>仅 3.6 的 gen / texture 模型支持；3.1 传入会报错，Geometry 传入后忽略</p><p>默认值：jpeg</p>
+     * @param TexFmt <p>纹理贴图格式</p><p>枚举值：</p><ul><li>png： PNG</li><li>jpeg： JPEG</li><li>jpg： JPG</li><li>webp： WebP</li></ul><p>仅 3.6 的 gen / texture 模型支持；3.1 传入会报错，Geometry 传入后忽略</p><p>默认值：jpeg</p>
+     */
+    public void setTexFmt(String TexFmt) {
+        this.TexFmt = TexFmt;
+    }
+
+    /**
+     * Get <p>是否将输入图中的光照效果烘焙到贴图。开启后贴图保留原图光影；关闭时去除光照，生成固有色贴图</p><p>仅 3.6 的 gen / texture 模型支持；3.1 传入会报错，Geometry 传入后忽略</p><p>默认值：false</p> 
+     * @return BakeLighting <p>是否将输入图中的光照效果烘焙到贴图。开启后贴图保留原图光影；关闭时去除光照，生成固有色贴图</p><p>仅 3.6 的 gen / texture 模型支持；3.1 传入会报错，Geometry 传入后忽略</p><p>默认值：false</p>
+     */
+    public Boolean getBakeLighting() {
+        return this.BakeLighting;
+    }
+
+    /**
+     * Set <p>是否将输入图中的光照效果烘焙到贴图。开启后贴图保留原图光影；关闭时去除光照，生成固有色贴图</p><p>仅 3.6 的 gen / texture 模型支持；3.1 传入会报错，Geometry 传入后忽略</p><p>默认值：false</p>
+     * @param BakeLighting <p>是否将输入图中的光照效果烘焙到贴图。开启后贴图保留原图光影；关闭时去除光照，生成固有色贴图</p><p>仅 3.6 的 gen / texture 模型支持；3.1 传入会报错，Geometry 传入后忽略</p><p>默认值：false</p>
+     */
+    public void setBakeLighting(Boolean BakeLighting) {
+        this.BakeLighting = BakeLighting;
+    }
+
+    /**
+     * Get <p>AO（环境光遮蔽）强度</p><p>取值范围：[0, 1]</p><p>仅 3.6 的 views2gen（Normal）与 views2texture 支持；其他模型传入会报错，Geometry 传入后忽略</p><p>默认值：0</p> 
+     * @return AoStrength <p>AO（环境光遮蔽）强度</p><p>取值范围：[0, 1]</p><p>仅 3.6 的 views2gen（Normal）与 views2texture 支持；其他模型传入会报错，Geometry 传入后忽略</p><p>默认值：0</p>
+     */
+    public Float getAoStrength() {
+        return this.AoStrength;
+    }
+
+    /**
+     * Set <p>AO（环境光遮蔽）强度</p><p>取值范围：[0, 1]</p><p>仅 3.6 的 views2gen（Normal）与 views2texture 支持；其他模型传入会报错，Geometry 传入后忽略</p><p>默认值：0</p>
+     * @param AoStrength <p>AO（环境光遮蔽）强度</p><p>取值范围：[0, 1]</p><p>仅 3.6 的 views2gen（Normal）与 views2texture 支持；其他模型传入会报错，Geometry 传入后忽略</p><p>默认值：0</p>
+     */
+    public void setAoStrength(Float AoStrength) {
+        this.AoStrength = AoStrength;
+    }
+
+    /**
+     * Get <p>是否额外输出 RMA 贴图</p><p>仅 3.6 的 image2texture / views2texture 支持；其他模型传入会报错</p><p>默认值：false</p> 
+     * @return AddRma <p>是否额外输出 RMA 贴图</p><p>仅 3.6 的 image2texture / views2texture 支持；其他模型传入会报错</p><p>默认值：false</p>
+     */
+    public Boolean getAddRma() {
+        return this.AddRma;
+    }
+
+    /**
+     * Set <p>是否额外输出 RMA 贴图</p><p>仅 3.6 的 image2texture / views2texture 支持；其他模型传入会报错</p><p>默认值：false</p>
+     * @param AddRma <p>是否额外输出 RMA 贴图</p><p>仅 3.6 的 image2texture / views2texture 支持；其他模型传入会报错</p><p>默认值：false</p>
+     */
+    public void setAddRma(Boolean AddRma) {
+        this.AddRma = AddRma;
+    }
+
+    /**
+     * Get <p>业务自定义水印内容，生成在图片右下角。去除换行与空格后最多 16 个字符</p><p>仅 3.6 的 image2texture / views2texture 支持；其他模型传入会报错</p> 
+     * @return Footnote <p>业务自定义水印内容，生成在图片右下角。去除换行与空格后最多 16 个字符</p><p>仅 3.6 的 image2texture / views2texture 支持；其他模型传入会报错</p>
+     */
+    public String getFootnote() {
+        return this.Footnote;
+    }
+
+    /**
+     * Set <p>业务自定义水印内容，生成在图片右下角。去除换行与空格后最多 16 个字符</p><p>仅 3.6 的 image2texture / views2texture 支持；其他模型传入会报错</p>
+     * @param Footnote <p>业务自定义水印内容，生成在图片右下角。去除换行与空格后最多 16 个字符</p><p>仅 3.6 的 image2texture / views2texture 支持；其他模型传入会报错</p>
+     */
+    public void setFootnote(String Footnote) {
+        this.Footnote = Footnote;
+    }
+
+    /**
      * Get <p>客户自己申请创建的COS存储桶</p> 
      * @return StoreCosParam <p>客户自己申请创建的COS存储桶</p>
      */
@@ -369,6 +553,30 @@ public class SubmitHunyuan3DTaskRequest extends AbstractModel {
         if (source.Style != null) {
             this.Style = new String(source.Style);
         }
+        if (source.FaceStrictMode != null) {
+            this.FaceStrictMode = new Boolean(source.FaceStrictMode);
+        }
+        if (source.SeamLess != null) {
+            this.SeamLess = new Boolean(source.SeamLess);
+        }
+        if (source.TexRes != null) {
+            this.TexRes = new String(source.TexRes);
+        }
+        if (source.TexFmt != null) {
+            this.TexFmt = new String(source.TexFmt);
+        }
+        if (source.BakeLighting != null) {
+            this.BakeLighting = new Boolean(source.BakeLighting);
+        }
+        if (source.AoStrength != null) {
+            this.AoStrength = new Float(source.AoStrength);
+        }
+        if (source.AddRma != null) {
+            this.AddRma = new Boolean(source.AddRma);
+        }
+        if (source.Footnote != null) {
+            this.Footnote = new String(source.Footnote);
+        }
         if (source.StoreCosParam != null) {
             this.StoreCosParam = new AigcStoreCosParam(source.StoreCosParam);
         }
@@ -391,6 +599,14 @@ public class SubmitHunyuan3DTaskRequest extends AbstractModel {
         this.setParamSimple(map, prefix + "ResultFormat", this.ResultFormat);
         this.setParamSimple(map, prefix + "Seed", this.Seed);
         this.setParamSimple(map, prefix + "Style", this.Style);
+        this.setParamSimple(map, prefix + "FaceStrictMode", this.FaceStrictMode);
+        this.setParamSimple(map, prefix + "SeamLess", this.SeamLess);
+        this.setParamSimple(map, prefix + "TexRes", this.TexRes);
+        this.setParamSimple(map, prefix + "TexFmt", this.TexFmt);
+        this.setParamSimple(map, prefix + "BakeLighting", this.BakeLighting);
+        this.setParamSimple(map, prefix + "AoStrength", this.AoStrength);
+        this.setParamSimple(map, prefix + "AddRma", this.AddRma);
+        this.setParamSimple(map, prefix + "Footnote", this.Footnote);
         this.setParamObj(map, prefix + "StoreCosParam.", this.StoreCosParam);
 
     }

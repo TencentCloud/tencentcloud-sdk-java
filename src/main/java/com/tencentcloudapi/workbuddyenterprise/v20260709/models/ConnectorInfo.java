@@ -80,7 +80,7 @@ public class ConnectorInfo extends AbstractModel {
     private String EnterpriseId;
 
     /**
-    * <p>连接器类型：MCP_SERVER / A2A / API_SERVICE</p>
+    * <p>连接器类型：MCP_SERVER / A2A / API_SERVICE / CUSTOM</p>
     */
     @SerializedName("Type")
     @Expose
@@ -279,16 +279,16 @@ public class ConnectorInfo extends AbstractModel {
     }
 
     /**
-     * Get <p>连接器类型：MCP_SERVER / A2A / API_SERVICE</p> 
-     * @return Type <p>连接器类型：MCP_SERVER / A2A / API_SERVICE</p>
+     * Get <p>连接器类型：MCP_SERVER / A2A / API_SERVICE / CUSTOM</p> 
+     * @return Type <p>连接器类型：MCP_SERVER / A2A / API_SERVICE / CUSTOM</p>
      */
     public String getType() {
         return this.Type;
     }
 
     /**
-     * Set <p>连接器类型：MCP_SERVER / A2A / API_SERVICE</p>
-     * @param Type <p>连接器类型：MCP_SERVER / A2A / API_SERVICE</p>
+     * Set <p>连接器类型：MCP_SERVER / A2A / API_SERVICE / CUSTOM</p>
+     * @param Type <p>连接器类型：MCP_SERVER / A2A / API_SERVICE / CUSTOM</p>
      */
     public void setType(String Type) {
         this.Type = Type;

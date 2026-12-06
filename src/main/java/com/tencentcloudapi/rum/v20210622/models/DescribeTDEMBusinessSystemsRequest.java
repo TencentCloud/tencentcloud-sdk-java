@@ -45,6 +45,13 @@ public class DescribeTDEMBusinessSystemsRequest extends AbstractModel {
     private Boolean DemoMode;
 
     /**
+    * <p>搜索关键词</p>
+    */
+    @SerializedName("Keyword")
+    @Expose
+    private String Keyword;
+
+    /**
      * Get <p>分页偏移，默认 0</p> 
      * @return Offset <p>分页偏移，默认 0</p>
      */
@@ -92,6 +99,22 @@ public class DescribeTDEMBusinessSystemsRequest extends AbstractModel {
         this.DemoMode = DemoMode;
     }
 
+    /**
+     * Get <p>搜索关键词</p> 
+     * @return Keyword <p>搜索关键词</p>
+     */
+    public String getKeyword() {
+        return this.Keyword;
+    }
+
+    /**
+     * Set <p>搜索关键词</p>
+     * @param Keyword <p>搜索关键词</p>
+     */
+    public void setKeyword(String Keyword) {
+        this.Keyword = Keyword;
+    }
+
     public DescribeTDEMBusinessSystemsRequest() {
     }
 
@@ -109,6 +132,9 @@ public class DescribeTDEMBusinessSystemsRequest extends AbstractModel {
         if (source.DemoMode != null) {
             this.DemoMode = new Boolean(source.DemoMode);
         }
+        if (source.Keyword != null) {
+            this.Keyword = new String(source.Keyword);
+        }
     }
 
 
@@ -119,6 +145,7 @@ public class DescribeTDEMBusinessSystemsRequest extends AbstractModel {
         this.setParamSimple(map, prefix + "Offset", this.Offset);
         this.setParamSimple(map, prefix + "Limit", this.Limit);
         this.setParamSimple(map, prefix + "DemoMode", this.DemoMode);
+        this.setParamSimple(map, prefix + "Keyword", this.Keyword);
 
     }
 }

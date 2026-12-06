@@ -24,14 +24,14 @@ import java.util.HashMap;
 public class DescribeRansomDefenseEventsListResponse extends AbstractModel {
 
     /**
-    * 事件列表
+    * <p>事件列表</p>
     */
     @SerializedName("List")
     @Expose
     private RansomDefenseEvent [] List;
 
     /**
-    * 分页查询记录总数
+    * <p>分页查询记录总数</p>
     */
     @SerializedName("TotalCount")
     @Expose
@@ -45,32 +45,32 @@ public class DescribeRansomDefenseEventsListResponse extends AbstractModel {
     private String RequestId;
 
     /**
-     * Get 事件列表 
-     * @return List 事件列表
+     * Get <p>事件列表</p> 
+     * @return List <p>事件列表</p>
      */
     public RansomDefenseEvent [] getList() {
         return this.List;
     }
 
     /**
-     * Set 事件列表
-     * @param List 事件列表
+     * Set <p>事件列表</p>
+     * @param List <p>事件列表</p>
      */
     public void setList(RansomDefenseEvent [] List) {
         this.List = List;
     }
 
     /**
-     * Get 分页查询记录总数 
-     * @return TotalCount 分页查询记录总数
+     * Get <p>分页查询记录总数</p> 
+     * @return TotalCount <p>分页查询记录总数</p>
      */
     public Long getTotalCount() {
         return this.TotalCount;
     }
 
     /**
-     * Set 分页查询记录总数
-     * @param TotalCount 分页查询记录总数
+     * Set <p>分页查询记录总数</p>
+     * @param TotalCount <p>分页查询记录总数</p>
      */
     public void setTotalCount(Long TotalCount) {
         this.TotalCount = TotalCount;

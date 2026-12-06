@@ -45,7 +45,7 @@ public class CreatePartitionQueueRequest extends AbstractModel {
     private Long QueueType;
 
     /**
-    * <p>队列编码（不可变 code）：透传时按 RFC1123 校验并作为队列的固定标识；未透传时系统自动生成（格式 dlc-rg-xxxxxxxx）。落库后不可修改</p>
+    * <p>队列名称</p>
     */
     @SerializedName("QueueName")
     @Expose
@@ -64,6 +64,20 @@ public class CreatePartitionQueueRequest extends AbstractModel {
     @SerializedName("Description")
     @Expose
     private String Description;
+
+    /**
+    * <p>创建同时开通混合弹性（可选，仅 true 生效）：开通后队列可按需弹性扩容，超出包月配额部分按量计费。仅独占型（QueueType=1）且单一标准 CU 计费项的队列允许开通，共享型携带返回 InvalidParameterValue.HybridQueueNotExclusive</p>
+    */
+    @SerializedName("HybridElasticEnabled")
+    @Expose
+    private Boolean HybridElasticEnabled;
+
+    /**
+    * <p>混合弹性上限（CU，可选）：HybridElasticEnabled=true 时必传；须大于 0、为采购对齐单元的整数倍且不超过全局护栏 hybrid_elastic_max_cu</p>
+    */
+    @SerializedName("MaxElasticCu")
+    @Expose
+    private Long MaxElasticCu;
 
     /**
      * Get <p>分区编码</p> 
@@ -114,16 +128,16 @@ public class CreatePartitionQueueRequest extends AbstractModel {
     }
 
     /**
-     * Get <p>队列编码（不可变 code）：透传时按 RFC1123 校验并作为队列的固定标识；未透传时系统自动生成（格式 dlc-rg-xxxxxxxx）。落库后不可修改</p> 
-     * @return QueueName <p>队列编码（不可变 code）：透传时按 RFC1123 校验并作为队列的固定标识；未透传时系统自动生成（格式 dlc-rg-xxxxxxxx）。落库后不可修改</p>
+     * Get <p>队列名称</p> 
+     * @return QueueName <p>队列名称</p>
      */
     public String getQueueName() {
         return this.QueueName;
     }
 
     /**
-     * Set <p>队列编码（不可变 code）：透传时按 RFC1123 校验并作为队列的固定标识；未透传时系统自动生成（格式 dlc-rg-xxxxxxxx）。落库后不可修改</p>
-     * @param QueueName <p>队列编码（不可变 code）：透传时按 RFC1123 校验并作为队列的固定标识；未透传时系统自动生成（格式 dlc-rg-xxxxxxxx）。落库后不可修改</p>
+     * Set <p>队列名称</p>
+     * @param QueueName <p>队列名称</p>
      */
     public void setQueueName(String QueueName) {
         this.QueueName = QueueName;
@@ -161,6 +175,38 @@ public class CreatePartitionQueueRequest extends AbstractModel {
         this.Description = Description;
     }
 
+    /**
+     * Get <p>创建同时开通混合弹性（可选，仅 true 生效）：开通后队列可按需弹性扩容，超出包月配额部分按量计费。仅独占型（QueueType=1）且单一标准 CU 计费项的队列允许开通，共享型携带返回 InvalidParameterValue.HybridQueueNotExclusive</p> 
+     * @return HybridElasticEnabled <p>创建同时开通混合弹性（可选，仅 true 生效）：开通后队列可按需弹性扩容，超出包月配额部分按量计费。仅独占型（QueueType=1）且单一标准 CU 计费项的队列允许开通，共享型携带返回 InvalidParameterValue.HybridQueueNotExclusive</p>
+     */
+    public Boolean getHybridElasticEnabled() {
+        return this.HybridElasticEnabled;
+    }
+
+    /**
+     * Set <p>创建同时开通混合弹性（可选，仅 true 生效）：开通后队列可按需弹性扩容，超出包月配额部分按量计费。仅独占型（QueueType=1）且单一标准 CU 计费项的队列允许开通，共享型携带返回 InvalidParameterValue.HybridQueueNotExclusive</p>
+     * @param HybridElasticEnabled <p>创建同时开通混合弹性（可选，仅 true 生效）：开通后队列可按需弹性扩容，超出包月配额部分按量计费。仅独占型（QueueType=1）且单一标准 CU 计费项的队列允许开通，共享型携带返回 InvalidParameterValue.HybridQueueNotExclusive</p>
+     */
+    public void setHybridElasticEnabled(Boolean HybridElasticEnabled) {
+        this.HybridElasticEnabled = HybridElasticEnabled;
+    }
+
+    /**
+     * Get <p>混合弹性上限（CU，可选）：HybridElasticEnabled=true 时必传；须大于 0、为采购对齐单元的整数倍且不超过全局护栏 hybrid_elastic_max_cu</p> 
+     * @return MaxElasticCu <p>混合弹性上限（CU，可选）：HybridElasticEnabled=true 时必传；须大于 0、为采购对齐单元的整数倍且不超过全局护栏 hybrid_elastic_max_cu</p>
+     */
+    public Long getMaxElasticCu() {
+        return this.MaxElasticCu;
+    }
+
+    /**
+     * Set <p>混合弹性上限（CU，可选）：HybridElasticEnabled=true 时必传；须大于 0、为采购对齐单元的整数倍且不超过全局护栏 hybrid_elastic_max_cu</p>
+     * @param MaxElasticCu <p>混合弹性上限（CU，可选）：HybridElasticEnabled=true 时必传；须大于 0、为采购对齐单元的整数倍且不超过全局护栏 hybrid_elastic_max_cu</p>
+     */
+    public void setMaxElasticCu(Long MaxElasticCu) {
+        this.MaxElasticCu = MaxElasticCu;
+    }
+
     public CreatePartitionQueueRequest() {
     }
 
@@ -190,6 +236,12 @@ public class CreatePartitionQueueRequest extends AbstractModel {
         if (source.Description != null) {
             this.Description = new String(source.Description);
         }
+        if (source.HybridElasticEnabled != null) {
+            this.HybridElasticEnabled = new Boolean(source.HybridElasticEnabled);
+        }
+        if (source.MaxElasticCu != null) {
+            this.MaxElasticCu = new Long(source.MaxElasticCu);
+        }
     }
 
 
@@ -203,6 +255,8 @@ public class CreatePartitionQueueRequest extends AbstractModel {
         this.setParamSimple(map, prefix + "QueueName", this.QueueName);
         this.setParamSimple(map, prefix + "Alias", this.Alias);
         this.setParamSimple(map, prefix + "Description", this.Description);
+        this.setParamSimple(map, prefix + "HybridElasticEnabled", this.HybridElasticEnabled);
+        this.setParamSimple(map, prefix + "MaxElasticCu", this.MaxElasticCu);
 
     }
 }

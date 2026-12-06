@@ -24,49 +24,49 @@ import java.util.HashMap;
 public class BackupPlan extends AbstractModel {
 
     /**
-    * 实例ID
+    * <p>实例ID</p>
     */
     @SerializedName("InstanceId")
     @Expose
     private String InstanceId;
 
     /**
-    * 备份策略ID
+    * <p>备份策略ID</p>
     */
     @SerializedName("AutoBackupPolicyId")
     @Expose
     private String AutoBackupPolicyId;
 
     /**
-    * 修改时间
+    * <p>修改时间</p>
     */
     @SerializedName("ModifyTime")
     @Expose
     private String ModifyTime;
 
     /**
-    * 创建时间
+    * <p>创建时间</p>
     */
     @SerializedName("CreateTime")
     @Expose
     private String CreateTime;
 
     /**
-    * APP ID
+    * <p>APP ID。<b>仅运营端查询（AppId=1）时返回</b>；普通租户查询的响应中不包含该字段。</p>
     */
     @SerializedName("AppId")
     @Expose
     private Long AppId;
 
     /**
-    * 备份数量
+    * <p>备份数量</p>
     */
     @SerializedName("BackupCount")
     @Expose
     private Long BackupCount;
 
     /**
-    * 上次执行时间
+    * <p>上次执行时间</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("LastTriggerTime")
@@ -74,7 +74,7 @@ public class BackupPlan extends AbstractModel {
     private String LastTriggerTime;
 
     /**
-    * 上次执行错误信息，如果为空表示上次执行成功。
+    * <p>上次执行错误信息，如果为空表示上次执行成功。</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("LastTriggerError")
@@ -82,105 +82,113 @@ public class BackupPlan extends AbstractModel {
     private String LastTriggerError;
 
     /**
-     * Get 实例ID 
-     * @return InstanceId 实例ID
+    * <p>备份计划最近一次备份的执行状态。该字段反映最近一次备份动作的结果，而非当前备份组的状态；备份点被删除不会改变该结果。若该备份计划从未触发过备份，则返回 null。</p><p>枚举值：</p><ul><li>SUCCESS： 最近一次备份成功</li><li>CREATING： 最近一次备份进行中</li><li>FAILED： 最近一次备份失败</li></ul><p>默认值：null</p>
+注意：此字段可能返回 null，表示取不到有效值。
+    */
+    @SerializedName("LatestBackupState")
+    @Expose
+    private String LatestBackupState;
+
+    /**
+     * Get <p>实例ID</p> 
+     * @return InstanceId <p>实例ID</p>
      */
     public String getInstanceId() {
         return this.InstanceId;
     }
 
     /**
-     * Set 实例ID
-     * @param InstanceId 实例ID
+     * Set <p>实例ID</p>
+     * @param InstanceId <p>实例ID</p>
      */
     public void setInstanceId(String InstanceId) {
         this.InstanceId = InstanceId;
     }
 
     /**
-     * Get 备份策略ID 
-     * @return AutoBackupPolicyId 备份策略ID
+     * Get <p>备份策略ID</p> 
+     * @return AutoBackupPolicyId <p>备份策略ID</p>
      */
     public String getAutoBackupPolicyId() {
         return this.AutoBackupPolicyId;
     }
 
     /**
-     * Set 备份策略ID
-     * @param AutoBackupPolicyId 备份策略ID
+     * Set <p>备份策略ID</p>
+     * @param AutoBackupPolicyId <p>备份策略ID</p>
      */
     public void setAutoBackupPolicyId(String AutoBackupPolicyId) {
         this.AutoBackupPolicyId = AutoBackupPolicyId;
     }
 
     /**
-     * Get 修改时间 
-     * @return ModifyTime 修改时间
+     * Get <p>修改时间</p> 
+     * @return ModifyTime <p>修改时间</p>
      */
     public String getModifyTime() {
         return this.ModifyTime;
     }
 
     /**
-     * Set 修改时间
-     * @param ModifyTime 修改时间
+     * Set <p>修改时间</p>
+     * @param ModifyTime <p>修改时间</p>
      */
     public void setModifyTime(String ModifyTime) {
         this.ModifyTime = ModifyTime;
     }
 
     /**
-     * Get 创建时间 
-     * @return CreateTime 创建时间
+     * Get <p>创建时间</p> 
+     * @return CreateTime <p>创建时间</p>
      */
     public String getCreateTime() {
         return this.CreateTime;
     }
 
     /**
-     * Set 创建时间
-     * @param CreateTime 创建时间
+     * Set <p>创建时间</p>
+     * @param CreateTime <p>创建时间</p>
      */
     public void setCreateTime(String CreateTime) {
         this.CreateTime = CreateTime;
     }
 
     /**
-     * Get APP ID 
-     * @return AppId APP ID
+     * Get <p>APP ID。<b>仅运营端查询（AppId=1）时返回</b>；普通租户查询的响应中不包含该字段。</p> 
+     * @return AppId <p>APP ID。<b>仅运营端查询（AppId=1）时返回</b>；普通租户查询的响应中不包含该字段。</p>
      */
     public Long getAppId() {
         return this.AppId;
     }
 
     /**
-     * Set APP ID
-     * @param AppId APP ID
+     * Set <p>APP ID。<b>仅运营端查询（AppId=1）时返回</b>；普通租户查询的响应中不包含该字段。</p>
+     * @param AppId <p>APP ID。<b>仅运营端查询（AppId=1）时返回</b>；普通租户查询的响应中不包含该字段。</p>
      */
     public void setAppId(Long AppId) {
         this.AppId = AppId;
     }
 
     /**
-     * Get 备份数量 
-     * @return BackupCount 备份数量
+     * Get <p>备份数量</p> 
+     * @return BackupCount <p>备份数量</p>
      */
     public Long getBackupCount() {
         return this.BackupCount;
     }
 
     /**
-     * Set 备份数量
-     * @param BackupCount 备份数量
+     * Set <p>备份数量</p>
+     * @param BackupCount <p>备份数量</p>
      */
     public void setBackupCount(Long BackupCount) {
         this.BackupCount = BackupCount;
     }
 
     /**
-     * Get 上次执行时间
+     * Get <p>上次执行时间</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return LastTriggerTime 上次执行时间
+     * @return LastTriggerTime <p>上次执行时间</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public String getLastTriggerTime() {
@@ -188,9 +196,9 @@ public class BackupPlan extends AbstractModel {
     }
 
     /**
-     * Set 上次执行时间
+     * Set <p>上次执行时间</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param LastTriggerTime 上次执行时间
+     * @param LastTriggerTime <p>上次执行时间</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setLastTriggerTime(String LastTriggerTime) {
@@ -198,9 +206,9 @@ public class BackupPlan extends AbstractModel {
     }
 
     /**
-     * Get 上次执行错误信息，如果为空表示上次执行成功。
+     * Get <p>上次执行错误信息，如果为空表示上次执行成功。</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return LastTriggerError 上次执行错误信息，如果为空表示上次执行成功。
+     * @return LastTriggerError <p>上次执行错误信息，如果为空表示上次执行成功。</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public String getLastTriggerError() {
@@ -208,13 +216,33 @@ public class BackupPlan extends AbstractModel {
     }
 
     /**
-     * Set 上次执行错误信息，如果为空表示上次执行成功。
+     * Set <p>上次执行错误信息，如果为空表示上次执行成功。</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param LastTriggerError 上次执行错误信息，如果为空表示上次执行成功。
+     * @param LastTriggerError <p>上次执行错误信息，如果为空表示上次执行成功。</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setLastTriggerError(String LastTriggerError) {
         this.LastTriggerError = LastTriggerError;
+    }
+
+    /**
+     * Get <p>备份计划最近一次备份的执行状态。该字段反映最近一次备份动作的结果，而非当前备份组的状态；备份点被删除不会改变该结果。若该备份计划从未触发过备份，则返回 null。</p><p>枚举值：</p><ul><li>SUCCESS： 最近一次备份成功</li><li>CREATING： 最近一次备份进行中</li><li>FAILED： 最近一次备份失败</li></ul><p>默认值：null</p>
+注意：此字段可能返回 null，表示取不到有效值。 
+     * @return LatestBackupState <p>备份计划最近一次备份的执行状态。该字段反映最近一次备份动作的结果，而非当前备份组的状态；备份点被删除不会改变该结果。若该备份计划从未触发过备份，则返回 null。</p><p>枚举值：</p><ul><li>SUCCESS： 最近一次备份成功</li><li>CREATING： 最近一次备份进行中</li><li>FAILED： 最近一次备份失败</li></ul><p>默认值：null</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public String getLatestBackupState() {
+        return this.LatestBackupState;
+    }
+
+    /**
+     * Set <p>备份计划最近一次备份的执行状态。该字段反映最近一次备份动作的结果，而非当前备份组的状态；备份点被删除不会改变该结果。若该备份计划从未触发过备份，则返回 null。</p><p>枚举值：</p><ul><li>SUCCESS： 最近一次备份成功</li><li>CREATING： 最近一次备份进行中</li><li>FAILED： 最近一次备份失败</li></ul><p>默认值：null</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     * @param LatestBackupState <p>备份计划最近一次备份的执行状态。该字段反映最近一次备份动作的结果，而非当前备份组的状态；备份点被删除不会改变该结果。若该备份计划从未触发过备份，则返回 null。</p><p>枚举值：</p><ul><li>SUCCESS： 最近一次备份成功</li><li>CREATING： 最近一次备份进行中</li><li>FAILED： 最近一次备份失败</li></ul><p>默认值：null</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public void setLatestBackupState(String LatestBackupState) {
+        this.LatestBackupState = LatestBackupState;
     }
 
     public BackupPlan() {
@@ -249,6 +277,9 @@ public class BackupPlan extends AbstractModel {
         if (source.LastTriggerError != null) {
             this.LastTriggerError = new String(source.LastTriggerError);
         }
+        if (source.LatestBackupState != null) {
+            this.LatestBackupState = new String(source.LatestBackupState);
+        }
     }
 
 
@@ -264,6 +295,7 @@ public class BackupPlan extends AbstractModel {
         this.setParamSimple(map, prefix + "BackupCount", this.BackupCount);
         this.setParamSimple(map, prefix + "LastTriggerTime", this.LastTriggerTime);
         this.setParamSimple(map, prefix + "LastTriggerError", this.LastTriggerError);
+        this.setParamSimple(map, prefix + "LatestBackupState", this.LatestBackupState);
 
     }
 }

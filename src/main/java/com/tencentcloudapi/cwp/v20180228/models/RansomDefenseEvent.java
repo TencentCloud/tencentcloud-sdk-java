@@ -24,506 +24,506 @@ import java.util.HashMap;
 public class RansomDefenseEvent extends AbstractModel {
 
     /**
-    * 事件id
+    * <p>事件id</p>
     */
     @SerializedName("Id")
     @Expose
     private Long Id;
 
     /**
-    * 主机uuid
+    * <p>主机uuid</p>
     */
     @SerializedName("Uuid")
     @Expose
     private String Uuid;
 
     /**
-    * cvm uuid
+    * <p>cvm uuid</p>
     */
     @SerializedName("Quuid")
     @Expose
     private String Quuid;
 
     /**
-    * 主机名称
+    * <p>主机名称</p>
     */
     @SerializedName("HostName")
     @Expose
     private String HostName;
 
     /**
-    * 事件状态 0待处理，1已处理，2已信任，3处理中，4已恢复备份
+    * <p>事件状态 0待处理，1已处理，2已信任，3处理中，4已恢复备份</p>
     */
     @SerializedName("Status")
     @Expose
     private Long Status;
 
     /**
-    * 被篡改文件路径
+    * <p>被篡改文件路径</p>
     */
     @SerializedName("BaitFilePath")
     @Expose
     private String BaitFilePath;
 
     /**
-    * 恶意文件路径
+    * <p>恶意文件路径</p>
     */
     @SerializedName("FilePath")
     @Expose
     private String FilePath;
 
     /**
-    * 恶意进程id
+    * <p>恶意进程id</p>
     */
     @SerializedName("Pid")
     @Expose
     private Long Pid;
 
     /**
-    * 恶意进程参数
+    * <p>恶意进程参数</p>
     */
     @SerializedName("PidParam")
     @Expose
     private String PidParam;
 
     /**
-    * 恶意文件大小
+    * <p>恶意文件大小</p>
     */
     @SerializedName("FileSize")
     @Expose
     private Long FileSize;
 
     /**
-    * 恶意文件md5
+    * <p>恶意文件md5</p>
     */
     @SerializedName("FileMd5")
     @Expose
     private String FileMd5;
 
     /**
-    * 事件类型：0加密勒索，1文件篡改
+    * <p>事件类型：0加密勒索，1文件篡改</p>
     */
     @SerializedName("Type")
     @Expose
     private Long Type;
 
     /**
-    * 事件发送时间
+    * <p>事件发送时间</p>
     */
     @SerializedName("CreateTime")
     @Expose
     private String CreateTime;
 
     /**
-    * cvm 实例id
+    * <p>cvm 实例id</p>
     */
     @SerializedName("InstanceId")
     @Expose
     private String InstanceId;
 
     /**
-    * 事件修改事件
+    * <p>事件修改事件</p>
     */
     @SerializedName("ModifyTime")
     @Expose
     private String ModifyTime;
 
     /**
-    * 策略id
+    * <p>策略id</p>
     */
     @SerializedName("StrategyId")
     @Expose
     private Long StrategyId;
 
     /**
-    * 策略名称
+    * <p>策略名称</p>
     */
     @SerializedName("StrategyName")
     @Expose
     private String StrategyName;
 
     /**
-    * 主机外网ip
+    * <p>主机外网ip</p>
     */
     @SerializedName("HostIp")
     @Expose
     private String HostIp;
 
     /**
-    * 主机内网ip
+    * <p>主机内网ip</p>
     */
     @SerializedName("WanIp")
     @Expose
     private String WanIp;
 
     /**
-    * 进程树 base64 json
+    * <p>进程树 base64 json</p>
     */
     @SerializedName("PsTree")
     @Expose
     private String PsTree;
 
     /**
-    * 进程启动时间
+    * <p>进程启动时间</p>
     */
     @SerializedName("ProcessStartTime")
     @Expose
     private String ProcessStartTime;
 
     /**
-    * 主机拥有快照备份数
+    * <p>主机拥有快照备份数</p>
     */
     @SerializedName("SnapshotNum")
     @Expose
     private Long SnapshotNum;
 
     /**
-     * Get 事件id 
-     * @return Id 事件id
+     * Get <p>事件id</p> 
+     * @return Id <p>事件id</p>
      */
     public Long getId() {
         return this.Id;
     }
 
     /**
-     * Set 事件id
-     * @param Id 事件id
+     * Set <p>事件id</p>
+     * @param Id <p>事件id</p>
      */
     public void setId(Long Id) {
         this.Id = Id;
     }
 
     /**
-     * Get 主机uuid 
-     * @return Uuid 主机uuid
+     * Get <p>主机uuid</p> 
+     * @return Uuid <p>主机uuid</p>
      */
     public String getUuid() {
         return this.Uuid;
     }
 
     /**
-     * Set 主机uuid
-     * @param Uuid 主机uuid
+     * Set <p>主机uuid</p>
+     * @param Uuid <p>主机uuid</p>
      */
     public void setUuid(String Uuid) {
         this.Uuid = Uuid;
     }
 
     /**
-     * Get cvm uuid 
-     * @return Quuid cvm uuid
+     * Get <p>cvm uuid</p> 
+     * @return Quuid <p>cvm uuid</p>
      */
     public String getQuuid() {
         return this.Quuid;
     }
 
     /**
-     * Set cvm uuid
-     * @param Quuid cvm uuid
+     * Set <p>cvm uuid</p>
+     * @param Quuid <p>cvm uuid</p>
      */
     public void setQuuid(String Quuid) {
         this.Quuid = Quuid;
     }
 
     /**
-     * Get 主机名称 
-     * @return HostName 主机名称
+     * Get <p>主机名称</p> 
+     * @return HostName <p>主机名称</p>
      */
     public String getHostName() {
         return this.HostName;
     }
 
     /**
-     * Set 主机名称
-     * @param HostName 主机名称
+     * Set <p>主机名称</p>
+     * @param HostName <p>主机名称</p>
      */
     public void setHostName(String HostName) {
         this.HostName = HostName;
     }
 
     /**
-     * Get 事件状态 0待处理，1已处理，2已信任，3处理中，4已恢复备份 
-     * @return Status 事件状态 0待处理，1已处理，2已信任，3处理中，4已恢复备份
+     * Get <p>事件状态 0待处理，1已处理，2已信任，3处理中，4已恢复备份</p> 
+     * @return Status <p>事件状态 0待处理，1已处理，2已信任，3处理中，4已恢复备份</p>
      */
     public Long getStatus() {
         return this.Status;
     }
 
     /**
-     * Set 事件状态 0待处理，1已处理，2已信任，3处理中，4已恢复备份
-     * @param Status 事件状态 0待处理，1已处理，2已信任，3处理中，4已恢复备份
+     * Set <p>事件状态 0待处理，1已处理，2已信任，3处理中，4已恢复备份</p>
+     * @param Status <p>事件状态 0待处理，1已处理，2已信任，3处理中，4已恢复备份</p>
      */
     public void setStatus(Long Status) {
         this.Status = Status;
     }
 
     /**
-     * Get 被篡改文件路径 
-     * @return BaitFilePath 被篡改文件路径
+     * Get <p>被篡改文件路径</p> 
+     * @return BaitFilePath <p>被篡改文件路径</p>
      */
     public String getBaitFilePath() {
         return this.BaitFilePath;
     }
 
     /**
-     * Set 被篡改文件路径
-     * @param BaitFilePath 被篡改文件路径
+     * Set <p>被篡改文件路径</p>
+     * @param BaitFilePath <p>被篡改文件路径</p>
      */
     public void setBaitFilePath(String BaitFilePath) {
         this.BaitFilePath = BaitFilePath;
     }
 
     /**
-     * Get 恶意文件路径 
-     * @return FilePath 恶意文件路径
+     * Get <p>恶意文件路径</p> 
+     * @return FilePath <p>恶意文件路径</p>
      */
     public String getFilePath() {
         return this.FilePath;
     }
 
     /**
-     * Set 恶意文件路径
-     * @param FilePath 恶意文件路径
+     * Set <p>恶意文件路径</p>
+     * @param FilePath <p>恶意文件路径</p>
      */
     public void setFilePath(String FilePath) {
         this.FilePath = FilePath;
     }
 
     /**
-     * Get 恶意进程id 
-     * @return Pid 恶意进程id
+     * Get <p>恶意进程id</p> 
+     * @return Pid <p>恶意进程id</p>
      */
     public Long getPid() {
         return this.Pid;
     }
 
     /**
-     * Set 恶意进程id
-     * @param Pid 恶意进程id
+     * Set <p>恶意进程id</p>
+     * @param Pid <p>恶意进程id</p>
      */
     public void setPid(Long Pid) {
         this.Pid = Pid;
     }
 
     /**
-     * Get 恶意进程参数 
-     * @return PidParam 恶意进程参数
+     * Get <p>恶意进程参数</p> 
+     * @return PidParam <p>恶意进程参数</p>
      */
     public String getPidParam() {
         return this.PidParam;
     }
 
     /**
-     * Set 恶意进程参数
-     * @param PidParam 恶意进程参数
+     * Set <p>恶意进程参数</p>
+     * @param PidParam <p>恶意进程参数</p>
      */
     public void setPidParam(String PidParam) {
         this.PidParam = PidParam;
     }
 
     /**
-     * Get 恶意文件大小 
-     * @return FileSize 恶意文件大小
+     * Get <p>恶意文件大小</p> 
+     * @return FileSize <p>恶意文件大小</p>
      */
     public Long getFileSize() {
         return this.FileSize;
     }
 
     /**
-     * Set 恶意文件大小
-     * @param FileSize 恶意文件大小
+     * Set <p>恶意文件大小</p>
+     * @param FileSize <p>恶意文件大小</p>
      */
     public void setFileSize(Long FileSize) {
         this.FileSize = FileSize;
     }
 
     /**
-     * Get 恶意文件md5 
-     * @return FileMd5 恶意文件md5
+     * Get <p>恶意文件md5</p> 
+     * @return FileMd5 <p>恶意文件md5</p>
      */
     public String getFileMd5() {
         return this.FileMd5;
     }
 
     /**
-     * Set 恶意文件md5
-     * @param FileMd5 恶意文件md5
+     * Set <p>恶意文件md5</p>
+     * @param FileMd5 <p>恶意文件md5</p>
      */
     public void setFileMd5(String FileMd5) {
         this.FileMd5 = FileMd5;
     }
 
     /**
-     * Get 事件类型：0加密勒索，1文件篡改 
-     * @return Type 事件类型：0加密勒索，1文件篡改
+     * Get <p>事件类型：0加密勒索，1文件篡改</p> 
+     * @return Type <p>事件类型：0加密勒索，1文件篡改</p>
      */
     public Long getType() {
         return this.Type;
     }
 
     /**
-     * Set 事件类型：0加密勒索，1文件篡改
-     * @param Type 事件类型：0加密勒索，1文件篡改
+     * Set <p>事件类型：0加密勒索，1文件篡改</p>
+     * @param Type <p>事件类型：0加密勒索，1文件篡改</p>
      */
     public void setType(Long Type) {
         this.Type = Type;
     }
 
     /**
-     * Get 事件发送时间 
-     * @return CreateTime 事件发送时间
+     * Get <p>事件发送时间</p> 
+     * @return CreateTime <p>事件发送时间</p>
      */
     public String getCreateTime() {
         return this.CreateTime;
     }
 
     /**
-     * Set 事件发送时间
-     * @param CreateTime 事件发送时间
+     * Set <p>事件发送时间</p>
+     * @param CreateTime <p>事件发送时间</p>
      */
     public void setCreateTime(String CreateTime) {
         this.CreateTime = CreateTime;
     }
 
     /**
-     * Get cvm 实例id 
-     * @return InstanceId cvm 实例id
+     * Get <p>cvm 实例id</p> 
+     * @return InstanceId <p>cvm 实例id</p>
      */
     public String getInstanceId() {
         return this.InstanceId;
     }
 
     /**
-     * Set cvm 实例id
-     * @param InstanceId cvm 实例id
+     * Set <p>cvm 实例id</p>
+     * @param InstanceId <p>cvm 实例id</p>
      */
     public void setInstanceId(String InstanceId) {
         this.InstanceId = InstanceId;
     }
 
     /**
-     * Get 事件修改事件 
-     * @return ModifyTime 事件修改事件
+     * Get <p>事件修改事件</p> 
+     * @return ModifyTime <p>事件修改事件</p>
      */
     public String getModifyTime() {
         return this.ModifyTime;
     }
 
     /**
-     * Set 事件修改事件
-     * @param ModifyTime 事件修改事件
+     * Set <p>事件修改事件</p>
+     * @param ModifyTime <p>事件修改事件</p>
      */
     public void setModifyTime(String ModifyTime) {
         this.ModifyTime = ModifyTime;
     }
 
     /**
-     * Get 策略id 
-     * @return StrategyId 策略id
+     * Get <p>策略id</p> 
+     * @return StrategyId <p>策略id</p>
      */
     public Long getStrategyId() {
         return this.StrategyId;
     }
 
     /**
-     * Set 策略id
-     * @param StrategyId 策略id
+     * Set <p>策略id</p>
+     * @param StrategyId <p>策略id</p>
      */
     public void setStrategyId(Long StrategyId) {
         this.StrategyId = StrategyId;
     }
 
     /**
-     * Get 策略名称 
-     * @return StrategyName 策略名称
+     * Get <p>策略名称</p> 
+     * @return StrategyName <p>策略名称</p>
      */
     public String getStrategyName() {
         return this.StrategyName;
     }
 
     /**
-     * Set 策略名称
-     * @param StrategyName 策略名称
+     * Set <p>策略名称</p>
+     * @param StrategyName <p>策略名称</p>
      */
     public void setStrategyName(String StrategyName) {
         this.StrategyName = StrategyName;
     }
 
     /**
-     * Get 主机外网ip 
-     * @return HostIp 主机外网ip
+     * Get <p>主机外网ip</p> 
+     * @return HostIp <p>主机外网ip</p>
      */
     public String getHostIp() {
         return this.HostIp;
     }
 
     /**
-     * Set 主机外网ip
-     * @param HostIp 主机外网ip
+     * Set <p>主机外网ip</p>
+     * @param HostIp <p>主机外网ip</p>
      */
     public void setHostIp(String HostIp) {
         this.HostIp = HostIp;
     }
 
     /**
-     * Get 主机内网ip 
-     * @return WanIp 主机内网ip
+     * Get <p>主机内网ip</p> 
+     * @return WanIp <p>主机内网ip</p>
      */
     public String getWanIp() {
         return this.WanIp;
     }
 
     /**
-     * Set 主机内网ip
-     * @param WanIp 主机内网ip
+     * Set <p>主机内网ip</p>
+     * @param WanIp <p>主机内网ip</p>
      */
     public void setWanIp(String WanIp) {
         this.WanIp = WanIp;
     }
 
     /**
-     * Get 进程树 base64 json 
-     * @return PsTree 进程树 base64 json
+     * Get <p>进程树 base64 json</p> 
+     * @return PsTree <p>进程树 base64 json</p>
      */
     public String getPsTree() {
         return this.PsTree;
     }
 
     /**
-     * Set 进程树 base64 json
-     * @param PsTree 进程树 base64 json
+     * Set <p>进程树 base64 json</p>
+     * @param PsTree <p>进程树 base64 json</p>
      */
     public void setPsTree(String PsTree) {
         this.PsTree = PsTree;
     }
 
     /**
-     * Get 进程启动时间 
-     * @return ProcessStartTime 进程启动时间
+     * Get <p>进程启动时间</p> 
+     * @return ProcessStartTime <p>进程启动时间</p>
      */
     public String getProcessStartTime() {
         return this.ProcessStartTime;
     }
 
     /**
-     * Set 进程启动时间
-     * @param ProcessStartTime 进程启动时间
+     * Set <p>进程启动时间</p>
+     * @param ProcessStartTime <p>进程启动时间</p>
      */
     public void setProcessStartTime(String ProcessStartTime) {
         this.ProcessStartTime = ProcessStartTime;
     }
 
     /**
-     * Get 主机拥有快照备份数 
-     * @return SnapshotNum 主机拥有快照备份数
+     * Get <p>主机拥有快照备份数</p> 
+     * @return SnapshotNum <p>主机拥有快照备份数</p>
      */
     public Long getSnapshotNum() {
         return this.SnapshotNum;
     }
 
     /**
-     * Set 主机拥有快照备份数
-     * @param SnapshotNum 主机拥有快照备份数
+     * Set <p>主机拥有快照备份数</p>
+     * @param SnapshotNum <p>主机拥有快照备份数</p>
      */
     public void setSnapshotNum(Long SnapshotNum) {
         this.SnapshotNum = SnapshotNum;

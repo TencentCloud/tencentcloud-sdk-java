@@ -115,6 +115,14 @@ public class PartitionInfo extends AbstractModel {
     private String ExpireTime;
 
     /**
+    * <p>资源隔离时间，格式：yyyy-MM-dd HH:mm:ss。仅分区处于隔离中时返回该字段，用于展示分区被隔离后多久会被自动删除；未隔离或已恢复的分区不返回该字段</p>
+注意：此字段可能返回 null，表示取不到有效值。
+    */
+    @SerializedName("IsolatedTime")
+    @Expose
+    private String IsolatedTime;
+
+    /**
     * <p>资源池形态：SYSTEM（系统）/ USER（用户）/ EXTERNAL_TKE（纳管外部 TKE 集群）</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
@@ -359,6 +367,26 @@ public class PartitionInfo extends AbstractModel {
     }
 
     /**
+     * Get <p>资源隔离时间，格式：yyyy-MM-dd HH:mm:ss。仅分区处于隔离中时返回该字段，用于展示分区被隔离后多久会被自动删除；未隔离或已恢复的分区不返回该字段</p>
+注意：此字段可能返回 null，表示取不到有效值。 
+     * @return IsolatedTime <p>资源隔离时间，格式：yyyy-MM-dd HH:mm:ss。仅分区处于隔离中时返回该字段，用于展示分区被隔离后多久会被自动删除；未隔离或已恢复的分区不返回该字段</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public String getIsolatedTime() {
+        return this.IsolatedTime;
+    }
+
+    /**
+     * Set <p>资源隔离时间，格式：yyyy-MM-dd HH:mm:ss。仅分区处于隔离中时返回该字段，用于展示分区被隔离后多久会被自动删除；未隔离或已恢复的分区不返回该字段</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     * @param IsolatedTime <p>资源隔离时间，格式：yyyy-MM-dd HH:mm:ss。仅分区处于隔离中时返回该字段，用于展示分区被隔离后多久会被自动删除；未隔离或已恢复的分区不返回该字段</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public void setIsolatedTime(String IsolatedTime) {
+        this.IsolatedTime = IsolatedTime;
+    }
+
+    /**
      * Get <p>资源池形态：SYSTEM（系统）/ USER（用户）/ EXTERNAL_TKE（纳管外部 TKE 集群）</p>
 注意：此字段可能返回 null，表示取不到有效值。 
      * @return ResourcePoolKind <p>资源池形态：SYSTEM（系统）/ USER（用户）/ EXTERNAL_TKE（纳管外部 TKE 集群）</p>
@@ -468,6 +496,9 @@ public class PartitionInfo extends AbstractModel {
         if (source.ExpireTime != null) {
             this.ExpireTime = new String(source.ExpireTime);
         }
+        if (source.IsolatedTime != null) {
+            this.IsolatedTime = new String(source.IsolatedTime);
+        }
         if (source.ResourcePoolKind != null) {
             this.ResourcePoolKind = new String(source.ResourcePoolKind);
         }
@@ -499,6 +530,7 @@ public class PartitionInfo extends AbstractModel {
         this.setParamSimple(map, prefix + "CreateTime", this.CreateTime);
         this.setParamSimple(map, prefix + "UpdateTime", this.UpdateTime);
         this.setParamSimple(map, prefix + "ExpireTime", this.ExpireTime);
+        this.setParamSimple(map, prefix + "IsolatedTime", this.IsolatedTime);
         this.setParamSimple(map, prefix + "ResourcePoolKind", this.ResourcePoolKind);
         this.setParamSimple(map, prefix + "ExternalClusterId", this.ExternalClusterId);
         this.setParamArrayObj(map, prefix + "Tags.", this.Tags);

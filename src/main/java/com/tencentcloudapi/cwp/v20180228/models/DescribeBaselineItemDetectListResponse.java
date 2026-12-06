@@ -24,14 +24,14 @@ import java.util.HashMap;
 public class DescribeBaselineItemDetectListResponse extends AbstractModel {
 
     /**
-    * 总数
+    * <p>总数</p>
     */
     @SerializedName("Total")
     @Expose
     private Long Total;
 
     /**
-    * 无
+    * <p>无</p>
     */
     @SerializedName("List")
     @Expose
@@ -45,32 +45,32 @@ public class DescribeBaselineItemDetectListResponse extends AbstractModel {
     private String RequestId;
 
     /**
-     * Get 总数 
-     * @return Total 总数
+     * Get <p>总数</p> 
+     * @return Total <p>总数</p>
      */
     public Long getTotal() {
         return this.Total;
     }
 
     /**
-     * Set 总数
-     * @param Total 总数
+     * Set <p>总数</p>
+     * @param Total <p>总数</p>
      */
     public void setTotal(Long Total) {
         this.Total = Total;
     }
 
     /**
-     * Get 无 
-     * @return List 无
+     * Get <p>无</p> 
+     * @return List <p>无</p>
      */
     public BaselineItemDetect [] getList() {
         return this.List;
     }
 
     /**
-     * Set 无
-     * @param List 无
+     * Set <p>无</p>
+     * @param List <p>无</p>
      */
     public void setList(BaselineItemDetect [] List) {
         this.List = List;

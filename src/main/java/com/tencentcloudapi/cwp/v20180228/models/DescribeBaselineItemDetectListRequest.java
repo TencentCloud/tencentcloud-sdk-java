@@ -24,150 +24,115 @@ import java.util.HashMap;
 public class DescribeBaselineItemDetectListRequest extends AbstractModel {
 
     /**
-    * <li>HostId - string - 是否必填：否 - 主机Id</li>
-<li>RuleId - int64 - 是否必填：否 - 规则Id</li>
-<li>PolicyId - int64 - 是否必填：否 - 规则Id</li>
-<li>ItemName - string - 是否必填：否 - 项名称</li>
-<li>DetectStatus - int - 是否必填：否 - 检测状态</li>
-<li>Level - int - 是否必填：否 - 风险等级</li>
-<li>StartTime - string - 是否必填：否 - 开始时间</li>
-<li>EndTime - string - 是否必填：否 - 结束时间</li>
+    * <li>HostId - string - 是否必填：否 - 主机Id</li><li>RuleId - int64 - 是否必填：否 - 规则Id</li><li>PolicyId - int64 - 是否必填：否 - 规则Id</li><li>ItemName - string - 是否必填：否 - 项名称</li><li>DetectStatus - int - 是否必填：否 - 检测状态</li><li>Level - int - 是否必填：否 - 风险等级</li><li>StartTime - string - 是否必填：否 - 开始时间</li><li>EndTime - string - 是否必填：否 - 结束时间</li>
     */
     @SerializedName("Filters")
     @Expose
     private Filter [] Filters;
 
     /**
-    * 限制条数,默认10,最大100
+    * <p>限制条数,默认10,最大100</p>
     */
     @SerializedName("Limit")
     @Expose
     private Long Limit;
 
     /**
-    * 偏移量,默认0
+    * <p>偏移量,默认0</p>
     */
     @SerializedName("Offset")
     @Expose
     private Long Offset;
 
     /**
-    * 排序方式: [ASC:升序|DESC:降序]
+    * <p>排序方式: [ASC:升序|DESC:降序]</p>
     */
     @SerializedName("Order")
     @Expose
     private String Order;
 
     /**
-    * 可选排序列: [HostCount|FirstTime|LastTime]
+    * <p>可选排序列: [HostCount|FirstTime|LastTime]</p>
     */
     @SerializedName("By")
     @Expose
     private String By;
 
     /**
-     * Get <li>HostId - string - 是否必填：否 - 主机Id</li>
-<li>RuleId - int64 - 是否必填：否 - 规则Id</li>
-<li>PolicyId - int64 - 是否必填：否 - 规则Id</li>
-<li>ItemName - string - 是否必填：否 - 项名称</li>
-<li>DetectStatus - int - 是否必填：否 - 检测状态</li>
-<li>Level - int - 是否必填：否 - 风险等级</li>
-<li>StartTime - string - 是否必填：否 - 开始时间</li>
-<li>EndTime - string - 是否必填：否 - 结束时间</li> 
-     * @return Filters <li>HostId - string - 是否必填：否 - 主机Id</li>
-<li>RuleId - int64 - 是否必填：否 - 规则Id</li>
-<li>PolicyId - int64 - 是否必填：否 - 规则Id</li>
-<li>ItemName - string - 是否必填：否 - 项名称</li>
-<li>DetectStatus - int - 是否必填：否 - 检测状态</li>
-<li>Level - int - 是否必填：否 - 风险等级</li>
-<li>StartTime - string - 是否必填：否 - 开始时间</li>
-<li>EndTime - string - 是否必填：否 - 结束时间</li>
+     * Get <li>HostId - string - 是否必填：否 - 主机Id</li><li>RuleId - int64 - 是否必填：否 - 规则Id</li><li>PolicyId - int64 - 是否必填：否 - 规则Id</li><li>ItemName - string - 是否必填：否 - 项名称</li><li>DetectStatus - int - 是否必填：否 - 检测状态</li><li>Level - int - 是否必填：否 - 风险等级</li><li>StartTime - string - 是否必填：否 - 开始时间</li><li>EndTime - string - 是否必填：否 - 结束时间</li> 
+     * @return Filters <li>HostId - string - 是否必填：否 - 主机Id</li><li>RuleId - int64 - 是否必填：否 - 规则Id</li><li>PolicyId - int64 - 是否必填：否 - 规则Id</li><li>ItemName - string - 是否必填：否 - 项名称</li><li>DetectStatus - int - 是否必填：否 - 检测状态</li><li>Level - int - 是否必填：否 - 风险等级</li><li>StartTime - string - 是否必填：否 - 开始时间</li><li>EndTime - string - 是否必填：否 - 结束时间</li>
      */
     public Filter [] getFilters() {
         return this.Filters;
     }
 
     /**
-     * Set <li>HostId - string - 是否必填：否 - 主机Id</li>
-<li>RuleId - int64 - 是否必填：否 - 规则Id</li>
-<li>PolicyId - int64 - 是否必填：否 - 规则Id</li>
-<li>ItemName - string - 是否必填：否 - 项名称</li>
-<li>DetectStatus - int - 是否必填：否 - 检测状态</li>
-<li>Level - int - 是否必填：否 - 风险等级</li>
-<li>StartTime - string - 是否必填：否 - 开始时间</li>
-<li>EndTime - string - 是否必填：否 - 结束时间</li>
-     * @param Filters <li>HostId - string - 是否必填：否 - 主机Id</li>
-<li>RuleId - int64 - 是否必填：否 - 规则Id</li>
-<li>PolicyId - int64 - 是否必填：否 - 规则Id</li>
-<li>ItemName - string - 是否必填：否 - 项名称</li>
-<li>DetectStatus - int - 是否必填：否 - 检测状态</li>
-<li>Level - int - 是否必填：否 - 风险等级</li>
-<li>StartTime - string - 是否必填：否 - 开始时间</li>
-<li>EndTime - string - 是否必填：否 - 结束时间</li>
+     * Set <li>HostId - string - 是否必填：否 - 主机Id</li><li>RuleId - int64 - 是否必填：否 - 规则Id</li><li>PolicyId - int64 - 是否必填：否 - 规则Id</li><li>ItemName - string - 是否必填：否 - 项名称</li><li>DetectStatus - int - 是否必填：否 - 检测状态</li><li>Level - int - 是否必填：否 - 风险等级</li><li>StartTime - string - 是否必填：否 - 开始时间</li><li>EndTime - string - 是否必填：否 - 结束时间</li>
+     * @param Filters <li>HostId - string - 是否必填：否 - 主机Id</li><li>RuleId - int64 - 是否必填：否 - 规则Id</li><li>PolicyId - int64 - 是否必填：否 - 规则Id</li><li>ItemName - string - 是否必填：否 - 项名称</li><li>DetectStatus - int - 是否必填：否 - 检测状态</li><li>Level - int - 是否必填：否 - 风险等级</li><li>StartTime - string - 是否必填：否 - 开始时间</li><li>EndTime - string - 是否必填：否 - 结束时间</li>
      */
     public void setFilters(Filter [] Filters) {
         this.Filters = Filters;
     }
 
     /**
-     * Get 限制条数,默认10,最大100 
-     * @return Limit 限制条数,默认10,最大100
+     * Get <p>限制条数,默认10,最大100</p> 
+     * @return Limit <p>限制条数,默认10,最大100</p>
      */
     public Long getLimit() {
         return this.Limit;
     }
 
     /**
-     * Set 限制条数,默认10,最大100
-     * @param Limit 限制条数,默认10,最大100
+     * Set <p>限制条数,默认10,最大100</p>
+     * @param Limit <p>限制条数,默认10,最大100</p>
      */
     public void setLimit(Long Limit) {
         this.Limit = Limit;
     }
 
     /**
-     * Get 偏移量,默认0 
-     * @return Offset 偏移量,默认0
+     * Get <p>偏移量,默认0</p> 
+     * @return Offset <p>偏移量,默认0</p>
      */
     public Long getOffset() {
         return this.Offset;
     }
 
     /**
-     * Set 偏移量,默认0
-     * @param Offset 偏移量,默认0
+     * Set <p>偏移量,默认0</p>
+     * @param Offset <p>偏移量,默认0</p>
      */
     public void setOffset(Long Offset) {
         this.Offset = Offset;
     }
 
     /**
-     * Get 排序方式: [ASC:升序|DESC:降序] 
-     * @return Order 排序方式: [ASC:升序|DESC:降序]
+     * Get <p>排序方式: [ASC:升序|DESC:降序]</p> 
+     * @return Order <p>排序方式: [ASC:升序|DESC:降序]</p>
      */
     public String getOrder() {
         return this.Order;
     }
 
     /**
-     * Set 排序方式: [ASC:升序|DESC:降序]
-     * @param Order 排序方式: [ASC:升序|DESC:降序]
+     * Set <p>排序方式: [ASC:升序|DESC:降序]</p>
+     * @param Order <p>排序方式: [ASC:升序|DESC:降序]</p>
      */
     public void setOrder(String Order) {
         this.Order = Order;
     }
 
     /**
-     * Get 可选排序列: [HostCount|FirstTime|LastTime] 
-     * @return By 可选排序列: [HostCount|FirstTime|LastTime]
+     * Get <p>可选排序列: [HostCount|FirstTime|LastTime]</p> 
+     * @return By <p>可选排序列: [HostCount|FirstTime|LastTime]</p>
      */
     public String getBy() {
         return this.By;
     }
 
     /**
-     * Set 可选排序列: [HostCount|FirstTime|LastTime]
-     * @param By 可选排序列: [HostCount|FirstTime|LastTime]
+     * Set <p>可选排序列: [HostCount|FirstTime|LastTime]</p>
+     * @param By <p>可选排序列: [HostCount|FirstTime|LastTime]</p>
      */
     public void setBy(String By) {
         this.By = By;

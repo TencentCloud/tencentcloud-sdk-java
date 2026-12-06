@@ -40,6 +40,13 @@ public class DescribeTDEMMetricSummaryResponse extends AbstractModel {
     private MetricSummaryBatchItem [] Results;
 
     /**
+    * <p>是否可能尚未采集该子类型的指标。单项查询中已知可能未接入采集的子类型计数为 0 时返回 true，其余情况省略。</p>
+    */
+    @SerializedName("MaybeUncollected")
+    @Expose
+    private Boolean MaybeUncollected;
+
+    /**
     * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
     */
     @SerializedName("RequestId")
@@ -87,6 +94,22 @@ public class DescribeTDEMMetricSummaryResponse extends AbstractModel {
     }
 
     /**
+     * Get <p>是否可能尚未采集该子类型的指标。单项查询中已知可能未接入采集的子类型计数为 0 时返回 true，其余情况省略。</p> 
+     * @return MaybeUncollected <p>是否可能尚未采集该子类型的指标。单项查询中已知可能未接入采集的子类型计数为 0 时返回 true，其余情况省略。</p>
+     */
+    public Boolean getMaybeUncollected() {
+        return this.MaybeUncollected;
+    }
+
+    /**
+     * Set <p>是否可能尚未采集该子类型的指标。单项查询中已知可能未接入采集的子类型计数为 0 时返回 true，其余情况省略。</p>
+     * @param MaybeUncollected <p>是否可能尚未采集该子类型的指标。单项查询中已知可能未接入采集的子类型计数为 0 时返回 true，其余情况省略。</p>
+     */
+    public void setMaybeUncollected(Boolean MaybeUncollected) {
+        this.MaybeUncollected = MaybeUncollected;
+    }
+
+    /**
      * Get 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。 
      * @return RequestId 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
      */
@@ -122,6 +145,9 @@ public class DescribeTDEMMetricSummaryResponse extends AbstractModel {
                 this.Results[i] = new MetricSummaryBatchItem(source.Results[i]);
             }
         }
+        if (source.MaybeUncollected != null) {
+            this.MaybeUncollected = new Boolean(source.MaybeUncollected);
+        }
         if (source.RequestId != null) {
             this.RequestId = new String(source.RequestId);
         }
@@ -134,6 +160,7 @@ public class DescribeTDEMMetricSummaryResponse extends AbstractModel {
     public void toMap(HashMap<String, String> map, String prefix) {
         this.setParamArrayObj(map, prefix + "Metrics.", this.Metrics);
         this.setParamArrayObj(map, prefix + "Results.", this.Results);
+        this.setParamSimple(map, prefix + "MaybeUncollected", this.MaybeUncollected);
         this.setParamSimple(map, prefix + "RequestId", this.RequestId);
 
     }

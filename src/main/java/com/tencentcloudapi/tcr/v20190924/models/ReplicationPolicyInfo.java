@@ -24,7 +24,7 @@ import java.util.HashMap;
 public class ReplicationPolicyInfo extends AbstractModel {
 
     /**
-    * 策略ID
+    * <p>策略ID</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("ID")
@@ -32,7 +32,7 @@ public class ReplicationPolicyInfo extends AbstractModel {
     private Long ID;
 
     /**
-    * 策略名字
+    * <p>策略名字</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("Name")
@@ -40,7 +40,7 @@ public class ReplicationPolicyInfo extends AbstractModel {
     private String Name;
 
     /**
-    * 策略描述信息
+    * <p>策略描述信息</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("Description")
@@ -48,7 +48,7 @@ public class ReplicationPolicyInfo extends AbstractModel {
     private String Description;
 
     /**
-    * 策略过滤条件
+    * <p>策略过滤条件</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("Filters")
@@ -56,7 +56,7 @@ public class ReplicationPolicyInfo extends AbstractModel {
     private PolicyFilter [] Filters;
 
     /**
-    * 是否覆盖对端同名镜像
+    * <p>是否覆盖对端同名镜像</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("Override")
@@ -64,7 +64,14 @@ public class ReplicationPolicyInfo extends AbstractModel {
     private Boolean Override;
 
     /**
-    * 是否开启
+    * <p>是否删除对端同名镜像</p>
+    */
+    @SerializedName("Deletion")
+    @Expose
+    private Boolean Deletion;
+
+    /**
+    * <p>是否开启</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("Enabled")
@@ -72,7 +79,7 @@ public class ReplicationPolicyInfo extends AbstractModel {
     private Boolean Enabled;
 
     /**
-    * 源信息
+    * <p>源信息</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("SrcResource")
@@ -80,7 +87,7 @@ public class ReplicationPolicyInfo extends AbstractModel {
     private String SrcResource;
 
     /**
-    * 目的资源
+    * <p>目的资源</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("DestResource")
@@ -88,7 +95,7 @@ public class ReplicationPolicyInfo extends AbstractModel {
     private String DestResource;
 
     /**
-    * 创建时间
+    * <p>创建时间</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("CreationTime")
@@ -96,7 +103,7 @@ public class ReplicationPolicyInfo extends AbstractModel {
     private String CreationTime;
 
     /**
-    * 更新时间
+    * <p>更新时间</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("UpdateTime")
@@ -104,9 +111,9 @@ public class ReplicationPolicyInfo extends AbstractModel {
     private String UpdateTime;
 
     /**
-     * Get 策略ID
+     * Get <p>策略ID</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return ID 策略ID
+     * @return ID <p>策略ID</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public Long getID() {
@@ -114,9 +121,9 @@ public class ReplicationPolicyInfo extends AbstractModel {
     }
 
     /**
-     * Set 策略ID
+     * Set <p>策略ID</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param ID 策略ID
+     * @param ID <p>策略ID</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setID(Long ID) {
@@ -124,9 +131,9 @@ public class ReplicationPolicyInfo extends AbstractModel {
     }
 
     /**
-     * Get 策略名字
+     * Get <p>策略名字</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return Name 策略名字
+     * @return Name <p>策略名字</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public String getName() {
@@ -134,9 +141,9 @@ public class ReplicationPolicyInfo extends AbstractModel {
     }
 
     /**
-     * Set 策略名字
+     * Set <p>策略名字</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param Name 策略名字
+     * @param Name <p>策略名字</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setName(String Name) {
@@ -144,9 +151,9 @@ public class ReplicationPolicyInfo extends AbstractModel {
     }
 
     /**
-     * Get 策略描述信息
+     * Get <p>策略描述信息</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return Description 策略描述信息
+     * @return Description <p>策略描述信息</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public String getDescription() {
@@ -154,9 +161,9 @@ public class ReplicationPolicyInfo extends AbstractModel {
     }
 
     /**
-     * Set 策略描述信息
+     * Set <p>策略描述信息</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param Description 策略描述信息
+     * @param Description <p>策略描述信息</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setDescription(String Description) {
@@ -164,9 +171,9 @@ public class ReplicationPolicyInfo extends AbstractModel {
     }
 
     /**
-     * Get 策略过滤条件
+     * Get <p>策略过滤条件</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return Filters 策略过滤条件
+     * @return Filters <p>策略过滤条件</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public PolicyFilter [] getFilters() {
@@ -174,9 +181,9 @@ public class ReplicationPolicyInfo extends AbstractModel {
     }
 
     /**
-     * Set 策略过滤条件
+     * Set <p>策略过滤条件</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param Filters 策略过滤条件
+     * @param Filters <p>策略过滤条件</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setFilters(PolicyFilter [] Filters) {
@@ -184,9 +191,9 @@ public class ReplicationPolicyInfo extends AbstractModel {
     }
 
     /**
-     * Get 是否覆盖对端同名镜像
+     * Get <p>是否覆盖对端同名镜像</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return Override 是否覆盖对端同名镜像
+     * @return Override <p>是否覆盖对端同名镜像</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public Boolean getOverride() {
@@ -194,9 +201,9 @@ public class ReplicationPolicyInfo extends AbstractModel {
     }
 
     /**
-     * Set 是否覆盖对端同名镜像
+     * Set <p>是否覆盖对端同名镜像</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param Override 是否覆盖对端同名镜像
+     * @param Override <p>是否覆盖对端同名镜像</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setOverride(Boolean Override) {
@@ -204,9 +211,25 @@ public class ReplicationPolicyInfo extends AbstractModel {
     }
 
     /**
-     * Get 是否开启
+     * Get <p>是否删除对端同名镜像</p> 
+     * @return Deletion <p>是否删除对端同名镜像</p>
+     */
+    public Boolean getDeletion() {
+        return this.Deletion;
+    }
+
+    /**
+     * Set <p>是否删除对端同名镜像</p>
+     * @param Deletion <p>是否删除对端同名镜像</p>
+     */
+    public void setDeletion(Boolean Deletion) {
+        this.Deletion = Deletion;
+    }
+
+    /**
+     * Get <p>是否开启</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return Enabled 是否开启
+     * @return Enabled <p>是否开启</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public Boolean getEnabled() {
@@ -214,9 +237,9 @@ public class ReplicationPolicyInfo extends AbstractModel {
     }
 
     /**
-     * Set 是否开启
+     * Set <p>是否开启</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param Enabled 是否开启
+     * @param Enabled <p>是否开启</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setEnabled(Boolean Enabled) {
@@ -224,9 +247,9 @@ public class ReplicationPolicyInfo extends AbstractModel {
     }
 
     /**
-     * Get 源信息
+     * Get <p>源信息</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return SrcResource 源信息
+     * @return SrcResource <p>源信息</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public String getSrcResource() {
@@ -234,9 +257,9 @@ public class ReplicationPolicyInfo extends AbstractModel {
     }
 
     /**
-     * Set 源信息
+     * Set <p>源信息</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param SrcResource 源信息
+     * @param SrcResource <p>源信息</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setSrcResource(String SrcResource) {
@@ -244,9 +267,9 @@ public class ReplicationPolicyInfo extends AbstractModel {
     }
 
     /**
-     * Get 目的资源
+     * Get <p>目的资源</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return DestResource 目的资源
+     * @return DestResource <p>目的资源</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public String getDestResource() {
@@ -254,9 +277,9 @@ public class ReplicationPolicyInfo extends AbstractModel {
     }
 
     /**
-     * Set 目的资源
+     * Set <p>目的资源</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param DestResource 目的资源
+     * @param DestResource <p>目的资源</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setDestResource(String DestResource) {
@@ -264,9 +287,9 @@ public class ReplicationPolicyInfo extends AbstractModel {
     }
 
     /**
-     * Get 创建时间
+     * Get <p>创建时间</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return CreationTime 创建时间
+     * @return CreationTime <p>创建时间</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public String getCreationTime() {
@@ -274,9 +297,9 @@ public class ReplicationPolicyInfo extends AbstractModel {
     }
 
     /**
-     * Set 创建时间
+     * Set <p>创建时间</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param CreationTime 创建时间
+     * @param CreationTime <p>创建时间</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setCreationTime(String CreationTime) {
@@ -284,9 +307,9 @@ public class ReplicationPolicyInfo extends AbstractModel {
     }
 
     /**
-     * Get 更新时间
+     * Get <p>更新时间</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return UpdateTime 更新时间
+     * @return UpdateTime <p>更新时间</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public String getUpdateTime() {
@@ -294,9 +317,9 @@ public class ReplicationPolicyInfo extends AbstractModel {
     }
 
     /**
-     * Set 更新时间
+     * Set <p>更新时间</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param UpdateTime 更新时间
+     * @param UpdateTime <p>更新时间</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setUpdateTime(String UpdateTime) {
@@ -329,6 +352,9 @@ public class ReplicationPolicyInfo extends AbstractModel {
         if (source.Override != null) {
             this.Override = new Boolean(source.Override);
         }
+        if (source.Deletion != null) {
+            this.Deletion = new Boolean(source.Deletion);
+        }
         if (source.Enabled != null) {
             this.Enabled = new Boolean(source.Enabled);
         }
@@ -356,6 +382,7 @@ public class ReplicationPolicyInfo extends AbstractModel {
         this.setParamSimple(map, prefix + "Description", this.Description);
         this.setParamArrayObj(map, prefix + "Filters.", this.Filters);
         this.setParamSimple(map, prefix + "Override", this.Override);
+        this.setParamSimple(map, prefix + "Deletion", this.Deletion);
         this.setParamSimple(map, prefix + "Enabled", this.Enabled);
         this.setParamSimple(map, prefix + "SrcResource", this.SrcResource);
         this.setParamSimple(map, prefix + "DestResource", this.DestResource);

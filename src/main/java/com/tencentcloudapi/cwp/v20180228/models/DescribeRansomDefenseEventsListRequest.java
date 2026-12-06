@@ -24,176 +24,161 @@ import java.util.HashMap;
 public class DescribeRansomDefenseEventsListRequest extends AbstractModel {
 
     /**
-    * 分页参数 最大100条
+    * <p>分页参数 最大100条</p>
     */
     @SerializedName("Limit")
     @Expose
     private Long Limit;
 
     /**
-    * 分页参数
+    * <p>分页参数</p>
     */
     @SerializedName("Offset")
     @Expose
     private Long Offset;
 
     /**
-    * 过滤条件。
-<li>HostName- string- 主机名称</li>
-<li>Status - Uint64 - 0待处理，1已处理，2已信任</li>
-<li>HostIp- String - 主机ip</li>
+    * <p>过滤条件。</p><li>HostName- string- 主机名称</li><li>Status - Uint64 - 0待处理，1已处理，2已信任</li><li>HostIp- String - 主机ip</li>
     */
     @SerializedName("Filters")
     @Expose
     private Filters [] Filters;
 
     /**
-    * 排序方法 ASC DESC
+    * <p>排序方法 ASC DESC</p>
     */
     @SerializedName("Order")
     @Expose
     private String Order;
 
     /**
-    * 排序字段支持CreateTime
+    * <p>排序字段支持CreateTime</p>
     */
     @SerializedName("By")
     @Expose
     private String By;
 
     /**
-    * 事件创建起始时间
+    * <p>事件创建起始时间</p>
     */
     @SerializedName("CreateBeginTime")
     @Expose
     private String CreateBeginTime;
 
     /**
-    * 事件创建结束时间
+    * <p>事件创建结束时间</p>
     */
     @SerializedName("CreateEndTime")
     @Expose
     private String CreateEndTime;
 
     /**
-     * Get 分页参数 最大100条 
-     * @return Limit 分页参数 最大100条
+     * Get <p>分页参数 最大100条</p> 
+     * @return Limit <p>分页参数 最大100条</p>
      */
     public Long getLimit() {
         return this.Limit;
     }
 
     /**
-     * Set 分页参数 最大100条
-     * @param Limit 分页参数 最大100条
+     * Set <p>分页参数 最大100条</p>
+     * @param Limit <p>分页参数 最大100条</p>
      */
     public void setLimit(Long Limit) {
         this.Limit = Limit;
     }
 
     /**
-     * Get 分页参数 
-     * @return Offset 分页参数
+     * Get <p>分页参数</p> 
+     * @return Offset <p>分页参数</p>
      */
     public Long getOffset() {
         return this.Offset;
     }
 
     /**
-     * Set 分页参数
-     * @param Offset 分页参数
+     * Set <p>分页参数</p>
+     * @param Offset <p>分页参数</p>
      */
     public void setOffset(Long Offset) {
         this.Offset = Offset;
     }
 
     /**
-     * Get 过滤条件。
-<li>HostName- string- 主机名称</li>
-<li>Status - Uint64 - 0待处理，1已处理，2已信任</li>
-<li>HostIp- String - 主机ip</li> 
-     * @return Filters 过滤条件。
-<li>HostName- string- 主机名称</li>
-<li>Status - Uint64 - 0待处理，1已处理，2已信任</li>
-<li>HostIp- String - 主机ip</li>
+     * Get <p>过滤条件。</p><li>HostName- string- 主机名称</li><li>Status - Uint64 - 0待处理，1已处理，2已信任</li><li>HostIp- String - 主机ip</li> 
+     * @return Filters <p>过滤条件。</p><li>HostName- string- 主机名称</li><li>Status - Uint64 - 0待处理，1已处理，2已信任</li><li>HostIp- String - 主机ip</li>
      */
     public Filters [] getFilters() {
         return this.Filters;
     }
 
     /**
-     * Set 过滤条件。
-<li>HostName- string- 主机名称</li>
-<li>Status - Uint64 - 0待处理，1已处理，2已信任</li>
-<li>HostIp- String - 主机ip</li>
-     * @param Filters 过滤条件。
-<li>HostName- string- 主机名称</li>
-<li>Status - Uint64 - 0待处理，1已处理，2已信任</li>
-<li>HostIp- String - 主机ip</li>
+     * Set <p>过滤条件。</p><li>HostName- string- 主机名称</li><li>Status - Uint64 - 0待处理，1已处理，2已信任</li><li>HostIp- String - 主机ip</li>
+     * @param Filters <p>过滤条件。</p><li>HostName- string- 主机名称</li><li>Status - Uint64 - 0待处理，1已处理，2已信任</li><li>HostIp- String - 主机ip</li>
      */
     public void setFilters(Filters [] Filters) {
         this.Filters = Filters;
     }
 
     /**
-     * Get 排序方法 ASC DESC 
-     * @return Order 排序方法 ASC DESC
+     * Get <p>排序方法 ASC DESC</p> 
+     * @return Order <p>排序方法 ASC DESC</p>
      */
     public String getOrder() {
         return this.Order;
     }
 
     /**
-     * Set 排序方法 ASC DESC
-     * @param Order 排序方法 ASC DESC
+     * Set <p>排序方法 ASC DESC</p>
+     * @param Order <p>排序方法 ASC DESC</p>
      */
     public void setOrder(String Order) {
         this.Order = Order;
     }
 
     /**
-     * Get 排序字段支持CreateTime 
-     * @return By 排序字段支持CreateTime
+     * Get <p>排序字段支持CreateTime</p> 
+     * @return By <p>排序字段支持CreateTime</p>
      */
     public String getBy() {
         return this.By;
     }
 
     /**
-     * Set 排序字段支持CreateTime
-     * @param By 排序字段支持CreateTime
+     * Set <p>排序字段支持CreateTime</p>
+     * @param By <p>排序字段支持CreateTime</p>
      */
     public void setBy(String By) {
         this.By = By;
     }
 
     /**
-     * Get 事件创建起始时间 
-     * @return CreateBeginTime 事件创建起始时间
+     * Get <p>事件创建起始时间</p> 
+     * @return CreateBeginTime <p>事件创建起始时间</p>
      */
     public String getCreateBeginTime() {
         return this.CreateBeginTime;
     }
 
     /**
-     * Set 事件创建起始时间
-     * @param CreateBeginTime 事件创建起始时间
+     * Set <p>事件创建起始时间</p>
+     * @param CreateBeginTime <p>事件创建起始时间</p>
      */
     public void setCreateBeginTime(String CreateBeginTime) {
         this.CreateBeginTime = CreateBeginTime;
     }
 
     /**
-     * Get 事件创建结束时间 
-     * @return CreateEndTime 事件创建结束时间
+     * Get <p>事件创建结束时间</p> 
+     * @return CreateEndTime <p>事件创建结束时间</p>
      */
     public String getCreateEndTime() {
         return this.CreateEndTime;
     }
 
     /**
-     * Set 事件创建结束时间
-     * @param CreateEndTime 事件创建结束时间
+     * Set <p>事件创建结束时间</p>
+     * @param CreateEndTime <p>事件创建结束时间</p>
      */
     public void setCreateEndTime(String CreateEndTime) {
         this.CreateEndTime = CreateEndTime;

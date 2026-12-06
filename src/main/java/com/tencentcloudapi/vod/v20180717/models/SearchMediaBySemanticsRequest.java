@@ -73,6 +73,13 @@ public class SearchMediaBySemanticsRequest extends AbstractModel {
     private String [] Categories;
 
     /**
+    * <p>分类 ID 集合，匹配集合指定 ID 的分类及其所有子类。</p><li>数组长度限制：10。</li>
+    */
+    @SerializedName("ClassIds")
+    @Expose
+    private Long [] ClassIds;
+
+    /**
     * <p>标签集合，匹配集合中任意元素。</p><p>入参限制：单个标签长度限制：32个字符。数组长度限制：16。</p>
     */
     @SerializedName("Tags")
@@ -206,6 +213,22 @@ public class SearchMediaBySemanticsRequest extends AbstractModel {
     }
 
     /**
+     * Get <p>分类 ID 集合，匹配集合指定 ID 的分类及其所有子类。</p><li>数组长度限制：10。</li> 
+     * @return ClassIds <p>分类 ID 集合，匹配集合指定 ID 的分类及其所有子类。</p><li>数组长度限制：10。</li>
+     */
+    public Long [] getClassIds() {
+        return this.ClassIds;
+    }
+
+    /**
+     * Set <p>分类 ID 集合，匹配集合指定 ID 的分类及其所有子类。</p><li>数组长度限制：10。</li>
+     * @param ClassIds <p>分类 ID 集合，匹配集合指定 ID 的分类及其所有子类。</p><li>数组长度限制：10。</li>
+     */
+    public void setClassIds(Long [] ClassIds) {
+        this.ClassIds = ClassIds;
+    }
+
+    /**
      * Get <p>标签集合，匹配集合中任意元素。</p><p>入参限制：单个标签长度限制：32个字符。数组长度限制：16。</p> 
      * @return Tags <p>标签集合，匹配集合中任意元素。</p><p>入参限制：单个标签长度限制：32个字符。数组长度限制：16。</p>
      */
@@ -285,6 +308,12 @@ public class SearchMediaBySemanticsRequest extends AbstractModel {
                 this.Categories[i] = new String(source.Categories[i]);
             }
         }
+        if (source.ClassIds != null) {
+            this.ClassIds = new Long[source.ClassIds.length];
+            for (int i = 0; i < source.ClassIds.length; i++) {
+                this.ClassIds[i] = new Long(source.ClassIds[i]);
+            }
+        }
         if (source.Tags != null) {
             this.Tags = new String[source.Tags.length];
             for (int i = 0; i < source.Tags.length; i++) {
@@ -317,6 +346,7 @@ public class SearchMediaBySemanticsRequest extends AbstractModel {
         this.setParamSimple(map, prefix + "KnowledgeBaseId", this.KnowledgeBaseId);
         this.setParamSimple(map, prefix + "Limit", this.Limit);
         this.setParamArraySimple(map, prefix + "Categories.", this.Categories);
+        this.setParamArraySimple(map, prefix + "ClassIds.", this.ClassIds);
         this.setParamArraySimple(map, prefix + "Tags.", this.Tags);
         this.setParamArraySimple(map, prefix + "Persons.", this.Persons);
         this.setParamArraySimple(map, prefix + "TaskTypes.", this.TaskTypes);

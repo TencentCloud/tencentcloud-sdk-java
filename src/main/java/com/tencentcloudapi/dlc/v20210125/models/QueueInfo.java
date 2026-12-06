@@ -83,6 +83,21 @@ public class QueueInfo extends AbstractModel {
     private Long QueueType;
 
     /**
+    * <p>队列混合计费弹性状态（由队列开关与分区按量身份状态派生）</p><p>枚举值：</p><ul><li>NONE：未开通</li><li>PENDING：已提交开通，等待分区按量身份创建完成</li><li>ENABLED：已开通，分区按量身份运行中</li><li>FROZEN：已开通，但分区按量身份非运行中（欠费冻结等），弹性量已清零，恢复前不可扩容</li></ul>
+    */
+    @SerializedName("HybridElasticStatus")
+    @Expose
+    private String HybridElasticStatus;
+
+    /**
+    * <p>队列级混合弹性上限（CU），开通（HybridElasticEnabled=true）/修改（MaxElasticCu）时指定</p><p>仅 PENDING / ENABLED / FROZEN 状态的队列返回；未开通（NONE）或已关闭（自然回落中）时省略</p>
+注意：此字段可能返回 null，表示取不到有效值。
+    */
+    @SerializedName("MaxElasticCu")
+    @Expose
+    private Long MaxElasticCu;
+
+    /**
      * Get <p>队列ID</p> 
      * @return Id <p>队列ID</p>
      */
@@ -222,6 +237,42 @@ public class QueueInfo extends AbstractModel {
         this.QueueType = QueueType;
     }
 
+    /**
+     * Get <p>队列混合计费弹性状态（由队列开关与分区按量身份状态派生）</p><p>枚举值：</p><ul><li>NONE：未开通</li><li>PENDING：已提交开通，等待分区按量身份创建完成</li><li>ENABLED：已开通，分区按量身份运行中</li><li>FROZEN：已开通，但分区按量身份非运行中（欠费冻结等），弹性量已清零，恢复前不可扩容</li></ul> 
+     * @return HybridElasticStatus <p>队列混合计费弹性状态（由队列开关与分区按量身份状态派生）</p><p>枚举值：</p><ul><li>NONE：未开通</li><li>PENDING：已提交开通，等待分区按量身份创建完成</li><li>ENABLED：已开通，分区按量身份运行中</li><li>FROZEN：已开通，但分区按量身份非运行中（欠费冻结等），弹性量已清零，恢复前不可扩容</li></ul>
+     */
+    public String getHybridElasticStatus() {
+        return this.HybridElasticStatus;
+    }
+
+    /**
+     * Set <p>队列混合计费弹性状态（由队列开关与分区按量身份状态派生）</p><p>枚举值：</p><ul><li>NONE：未开通</li><li>PENDING：已提交开通，等待分区按量身份创建完成</li><li>ENABLED：已开通，分区按量身份运行中</li><li>FROZEN：已开通，但分区按量身份非运行中（欠费冻结等），弹性量已清零，恢复前不可扩容</li></ul>
+     * @param HybridElasticStatus <p>队列混合计费弹性状态（由队列开关与分区按量身份状态派生）</p><p>枚举值：</p><ul><li>NONE：未开通</li><li>PENDING：已提交开通，等待分区按量身份创建完成</li><li>ENABLED：已开通，分区按量身份运行中</li><li>FROZEN：已开通，但分区按量身份非运行中（欠费冻结等），弹性量已清零，恢复前不可扩容</li></ul>
+     */
+    public void setHybridElasticStatus(String HybridElasticStatus) {
+        this.HybridElasticStatus = HybridElasticStatus;
+    }
+
+    /**
+     * Get <p>队列级混合弹性上限（CU），开通（HybridElasticEnabled=true）/修改（MaxElasticCu）时指定</p><p>仅 PENDING / ENABLED / FROZEN 状态的队列返回；未开通（NONE）或已关闭（自然回落中）时省略</p>
+注意：此字段可能返回 null，表示取不到有效值。 
+     * @return MaxElasticCu <p>队列级混合弹性上限（CU），开通（HybridElasticEnabled=true）/修改（MaxElasticCu）时指定</p><p>仅 PENDING / ENABLED / FROZEN 状态的队列返回；未开通（NONE）或已关闭（自然回落中）时省略</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public Long getMaxElasticCu() {
+        return this.MaxElasticCu;
+    }
+
+    /**
+     * Set <p>队列级混合弹性上限（CU），开通（HybridElasticEnabled=true）/修改（MaxElasticCu）时指定</p><p>仅 PENDING / ENABLED / FROZEN 状态的队列返回；未开通（NONE）或已关闭（自然回落中）时省略</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     * @param MaxElasticCu <p>队列级混合弹性上限（CU），开通（HybridElasticEnabled=true）/修改（MaxElasticCu）时指定</p><p>仅 PENDING / ENABLED / FROZEN 状态的队列返回；未开通（NONE）或已关闭（自然回落中）时省略</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public void setMaxElasticCu(Long MaxElasticCu) {
+        this.MaxElasticCu = MaxElasticCu;
+    }
+
     public QueueInfo() {
     }
 
@@ -260,6 +311,12 @@ public class QueueInfo extends AbstractModel {
         if (source.QueueType != null) {
             this.QueueType = new Long(source.QueueType);
         }
+        if (source.HybridElasticStatus != null) {
+            this.HybridElasticStatus = new String(source.HybridElasticStatus);
+        }
+        if (source.MaxElasticCu != null) {
+            this.MaxElasticCu = new Long(source.MaxElasticCu);
+        }
     }
 
 
@@ -275,6 +332,8 @@ public class QueueInfo extends AbstractModel {
         this.setParamSimple(map, prefix + "Description", this.Description);
         this.setParamSimple(map, prefix + "IsDefault", this.IsDefault);
         this.setParamSimple(map, prefix + "QueueType", this.QueueType);
+        this.setParamSimple(map, prefix + "HybridElasticStatus", this.HybridElasticStatus);
+        this.setParamSimple(map, prefix + "MaxElasticCu", this.MaxElasticCu);
 
     }
 }

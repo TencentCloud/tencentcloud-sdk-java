@@ -66,7 +66,7 @@ public class ModifyModelRouterAttributesRequest extends AbstractModel {
     private Long Bandwidth;
 
     /**
-    * <p>模型输出模态</p><p>枚举值：</p><ul><li>chat： 文本</li><li>embedding： 向量</li><li>video： 视频</li><li>rerank： 重排序</li></ul>
+    * <p>模型输出模态</p><p>枚举值：</p><ul><li>chat： 文本</li><li>embedding： 向量</li><li>video： 视频</li><li>rerank： 重排序</li><li>realtime： 实时语音；选择此能力时需要提供 RealtimeConfig</li></ul>
     */
     @SerializedName("Capability")
     @Expose
@@ -127,6 +127,20 @@ public class ModifyModelRouterAttributesRequest extends AbstractModel {
     @SerializedName("Port")
     @Expose
     private Long Port;
+
+    /**
+    * <p>Realtime 路由配置。Capability=realtime 时需要提供，用于局部更新 realtime 能力配置。</p><p>入参限制：仅 Capability=realtime 时允许设置；不能与其他能力配置、ModelRouterName、RateLimitConfig、RouterSetting、Schema、Port、CertId、Bandwidth 或 RedirectConfig 同时修改。</p><p>未提供的子字段保留旧值；切换策略时清理旧策略参数，显式 0 生效。不接受 null。</p>
+    */
+    @SerializedName("RealtimeConfig")
+    @Expose
+    private RealtimeConfig RealtimeConfig;
+
+    /**
+    * <p>QoS配置</p>
+    */
+    @SerializedName("QoSConfig")
+    @Expose
+    private QoSConfig QoSConfig;
 
     /**
      * Get <p>模型路由ID</p> 
@@ -225,16 +239,16 @@ public class ModifyModelRouterAttributesRequest extends AbstractModel {
     }
 
     /**
-     * Get <p>模型输出模态</p><p>枚举值：</p><ul><li>chat： 文本</li><li>embedding： 向量</li><li>video： 视频</li><li>rerank： 重排序</li></ul> 
-     * @return Capability <p>模型输出模态</p><p>枚举值：</p><ul><li>chat： 文本</li><li>embedding： 向量</li><li>video： 视频</li><li>rerank： 重排序</li></ul>
+     * Get <p>模型输出模态</p><p>枚举值：</p><ul><li>chat： 文本</li><li>embedding： 向量</li><li>video： 视频</li><li>rerank： 重排序</li><li>realtime： 实时语音；选择此能力时需要提供 RealtimeConfig</li></ul> 
+     * @return Capability <p>模型输出模态</p><p>枚举值：</p><ul><li>chat： 文本</li><li>embedding： 向量</li><li>video： 视频</li><li>rerank： 重排序</li><li>realtime： 实时语音；选择此能力时需要提供 RealtimeConfig</li></ul>
      */
     public String getCapability() {
         return this.Capability;
     }
 
     /**
-     * Set <p>模型输出模态</p><p>枚举值：</p><ul><li>chat： 文本</li><li>embedding： 向量</li><li>video： 视频</li><li>rerank： 重排序</li></ul>
-     * @param Capability <p>模型输出模态</p><p>枚举值：</p><ul><li>chat： 文本</li><li>embedding： 向量</li><li>video： 视频</li><li>rerank： 重排序</li></ul>
+     * Set <p>模型输出模态</p><p>枚举值：</p><ul><li>chat： 文本</li><li>embedding： 向量</li><li>video： 视频</li><li>rerank： 重排序</li><li>realtime： 实时语音；选择此能力时需要提供 RealtimeConfig</li></ul>
+     * @param Capability <p>模型输出模态</p><p>枚举值：</p><ul><li>chat： 文本</li><li>embedding： 向量</li><li>video： 视频</li><li>rerank： 重排序</li><li>realtime： 实时语音；选择此能力时需要提供 RealtimeConfig</li></ul>
      */
     public void setCapability(String Capability) {
         this.Capability = Capability;
@@ -368,6 +382,38 @@ public class ModifyModelRouterAttributesRequest extends AbstractModel {
         this.Port = Port;
     }
 
+    /**
+     * Get <p>Realtime 路由配置。Capability=realtime 时需要提供，用于局部更新 realtime 能力配置。</p><p>入参限制：仅 Capability=realtime 时允许设置；不能与其他能力配置、ModelRouterName、RateLimitConfig、RouterSetting、Schema、Port、CertId、Bandwidth 或 RedirectConfig 同时修改。</p><p>未提供的子字段保留旧值；切换策略时清理旧策略参数，显式 0 生效。不接受 null。</p> 
+     * @return RealtimeConfig <p>Realtime 路由配置。Capability=realtime 时需要提供，用于局部更新 realtime 能力配置。</p><p>入参限制：仅 Capability=realtime 时允许设置；不能与其他能力配置、ModelRouterName、RateLimitConfig、RouterSetting、Schema、Port、CertId、Bandwidth 或 RedirectConfig 同时修改。</p><p>未提供的子字段保留旧值；切换策略时清理旧策略参数，显式 0 生效。不接受 null。</p>
+     */
+    public RealtimeConfig getRealtimeConfig() {
+        return this.RealtimeConfig;
+    }
+
+    /**
+     * Set <p>Realtime 路由配置。Capability=realtime 时需要提供，用于局部更新 realtime 能力配置。</p><p>入参限制：仅 Capability=realtime 时允许设置；不能与其他能力配置、ModelRouterName、RateLimitConfig、RouterSetting、Schema、Port、CertId、Bandwidth 或 RedirectConfig 同时修改。</p><p>未提供的子字段保留旧值；切换策略时清理旧策略参数，显式 0 生效。不接受 null。</p>
+     * @param RealtimeConfig <p>Realtime 路由配置。Capability=realtime 时需要提供，用于局部更新 realtime 能力配置。</p><p>入参限制：仅 Capability=realtime 时允许设置；不能与其他能力配置、ModelRouterName、RateLimitConfig、RouterSetting、Schema、Port、CertId、Bandwidth 或 RedirectConfig 同时修改。</p><p>未提供的子字段保留旧值；切换策略时清理旧策略参数，显式 0 生效。不接受 null。</p>
+     */
+    public void setRealtimeConfig(RealtimeConfig RealtimeConfig) {
+        this.RealtimeConfig = RealtimeConfig;
+    }
+
+    /**
+     * Get <p>QoS配置</p> 
+     * @return QoSConfig <p>QoS配置</p>
+     */
+    public QoSConfig getQoSConfig() {
+        return this.QoSConfig;
+    }
+
+    /**
+     * Set <p>QoS配置</p>
+     * @param QoSConfig <p>QoS配置</p>
+     */
+    public void setQoSConfig(QoSConfig QoSConfig) {
+        this.QoSConfig = QoSConfig;
+    }
+
     public ModifyModelRouterAttributesRequest() {
     }
 
@@ -421,6 +467,12 @@ public class ModifyModelRouterAttributesRequest extends AbstractModel {
         if (source.Port != null) {
             this.Port = new Long(source.Port);
         }
+        if (source.RealtimeConfig != null) {
+            this.RealtimeConfig = new RealtimeConfig(source.RealtimeConfig);
+        }
+        if (source.QoSConfig != null) {
+            this.QoSConfig = new QoSConfig(source.QoSConfig);
+        }
     }
 
 
@@ -443,6 +495,8 @@ public class ModifyModelRouterAttributesRequest extends AbstractModel {
         this.setParamObj(map, prefix + "RedirectConfig.", this.RedirectConfig);
         this.setParamSimple(map, prefix + "Schema", this.Schema);
         this.setParamSimple(map, prefix + "Port", this.Port);
+        this.setParamObj(map, prefix + "RealtimeConfig.", this.RealtimeConfig);
+        this.setParamObj(map, prefix + "QoSConfig.", this.QoSConfig);
 
     }
 }
