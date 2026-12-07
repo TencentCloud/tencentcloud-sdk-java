@@ -38,7 +38,7 @@ public class RiskDetailItem extends AbstractModel {
     private String UpdateTime;
 
     /**
-    * <p>风险状态</p>
+    * <p>风险状态</p><p>枚举值：</p><ul><li>0： 未修复</li><li>1： 已忽略</li><li>2： 已修复</li><li>3： 已标记处置</li><li>4： 无风险</li></ul>
     */
     @SerializedName("RiskStatus")
     @Expose
@@ -108,7 +108,7 @@ public class RiskDetailItem extends AbstractModel {
     private String RiskRuleId;
 
     /**
-    * <p>风险验证状态</p>
+    * <p>风险验证状态</p><p>枚举值：</p><ul><li>completed： 已完成</li><li>failed： 已失败</li><li>running： 验证中</li></ul>
     */
     @SerializedName("CheckStatus")
     @Expose
@@ -168,16 +168,16 @@ public class RiskDetailItem extends AbstractModel {
     }
 
     /**
-     * Get <p>风险状态</p> 
-     * @return RiskStatus <p>风险状态</p>
+     * Get <p>风险状态</p><p>枚举值：</p><ul><li>0： 未修复</li><li>1： 已忽略</li><li>2： 已修复</li><li>3： 已标记处置</li><li>4： 无风险</li></ul> 
+     * @return RiskStatus <p>风险状态</p><p>枚举值：</p><ul><li>0： 未修复</li><li>1： 已忽略</li><li>2： 已修复</li><li>3： 已标记处置</li><li>4： 无风险</li></ul>
      */
     public Long getRiskStatus() {
         return this.RiskStatus;
     }
 
     /**
-     * Set <p>风险状态</p>
-     * @param RiskStatus <p>风险状态</p>
+     * Set <p>风险状态</p><p>枚举值：</p><ul><li>0： 未修复</li><li>1： 已忽略</li><li>2： 已修复</li><li>3： 已标记处置</li><li>4： 无风险</li></ul>
+     * @param RiskStatus <p>风险状态</p><p>枚举值：</p><ul><li>0： 未修复</li><li>1： 已忽略</li><li>2： 已修复</li><li>3： 已标记处置</li><li>4： 无风险</li></ul>
      */
     public void setRiskStatus(Long RiskStatus) {
         this.RiskStatus = RiskStatus;
@@ -328,16 +328,16 @@ public class RiskDetailItem extends AbstractModel {
     }
 
     /**
-     * Get <p>风险验证状态</p> 
-     * @return CheckStatus <p>风险验证状态</p>
+     * Get <p>风险验证状态</p><p>枚举值：</p><ul><li>completed： 已完成</li><li>failed： 已失败</li><li>running： 验证中</li></ul> 
+     * @return CheckStatus <p>风险验证状态</p><p>枚举值：</p><ul><li>completed： 已完成</li><li>failed： 已失败</li><li>running： 验证中</li></ul>
      */
     public String getCheckStatus() {
         return this.CheckStatus;
     }
 
     /**
-     * Set <p>风险验证状态</p>
-     * @param CheckStatus <p>风险验证状态</p>
+     * Set <p>风险验证状态</p><p>枚举值：</p><ul><li>completed： 已完成</li><li>failed： 已失败</li><li>running： 验证中</li></ul>
+     * @param CheckStatus <p>风险验证状态</p><p>枚举值：</p><ul><li>completed： 已完成</li><li>failed： 已失败</li><li>running： 验证中</li></ul>
      */
     public void setCheckStatus(String CheckStatus) {
         this.CheckStatus = CheckStatus;

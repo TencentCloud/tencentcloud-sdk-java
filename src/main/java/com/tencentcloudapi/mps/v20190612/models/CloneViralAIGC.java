@@ -24,7 +24,7 @@ import java.util.HashMap;
 public class CloneViralAIGC extends AbstractModel {
 
     /**
-    * <p>视频时长</p><p>取值范围：[4, 30]</p><p>指定时取值范围随档位不同：flash 为 2-15, pro 为 4-30。</p>
+    * <p>视频时长</p><p>取值范围：[4, 30]</p><p>指定时取值范围随档位不同：flash 为 4-15, pro 为 4-30。</p>
     */
     @SerializedName("Duration")
     @Expose
@@ -59,16 +59,16 @@ public class CloneViralAIGC extends AbstractModel {
     private Boolean DepthWithAudio;
 
     /**
-     * Get <p>视频时长</p><p>取值范围：[4, 30]</p><p>指定时取值范围随档位不同：flash 为 2-15, pro 为 4-30。</p> 
-     * @return Duration <p>视频时长</p><p>取值范围：[4, 30]</p><p>指定时取值范围随档位不同：flash 为 2-15, pro 为 4-30。</p>
+     * Get <p>视频时长</p><p>取值范围：[4, 30]</p><p>指定时取值范围随档位不同：flash 为 4-15, pro 为 4-30。</p> 
+     * @return Duration <p>视频时长</p><p>取值范围：[4, 30]</p><p>指定时取值范围随档位不同：flash 为 4-15, pro 为 4-30。</p>
      */
     public Long getDuration() {
         return this.Duration;
     }
 
     /**
-     * Set <p>视频时长</p><p>取值范围：[4, 30]</p><p>指定时取值范围随档位不同：flash 为 2-15, pro 为 4-30。</p>
-     * @param Duration <p>视频时长</p><p>取值范围：[4, 30]</p><p>指定时取值范围随档位不同：flash 为 2-15, pro 为 4-30。</p>
+     * Set <p>视频时长</p><p>取值范围：[4, 30]</p><p>指定时取值范围随档位不同：flash 为 4-15, pro 为 4-30。</p>
+     * @param Duration <p>视频时长</p><p>取值范围：[4, 30]</p><p>指定时取值范围随档位不同：flash 为 4-15, pro 为 4-30。</p>
      */
     public void setDuration(Long Duration) {
         this.Duration = Duration;

@@ -31,14 +31,14 @@ public class DescribeExposeRisksRequest extends AbstractModel {
     private String [] MemberId;
 
     /**
-    * 边界资产ID
+    * <p>边界资产ID</p>
     */
     @SerializedName("ExposureID")
     @Expose
     private Long ExposureID;
 
     /**
-    * 过滤条件
+    * <p>过滤条件</p>
     */
     @SerializedName("Filters")
     @Expose
@@ -61,32 +61,32 @@ public class DescribeExposeRisksRequest extends AbstractModel {
     }
 
     /**
-     * Get 边界资产ID 
-     * @return ExposureID 边界资产ID
+     * Get <p>边界资产ID</p> 
+     * @return ExposureID <p>边界资产ID</p>
      */
     public Long getExposureID() {
         return this.ExposureID;
     }
 
     /**
-     * Set 边界资产ID
-     * @param ExposureID 边界资产ID
+     * Set <p>边界资产ID</p>
+     * @param ExposureID <p>边界资产ID</p>
      */
     public void setExposureID(Long ExposureID) {
         this.ExposureID = ExposureID;
     }
 
     /**
-     * Get 过滤条件 
-     * @return Filters 过滤条件
+     * Get <p>过滤条件</p> 
+     * @return Filters <p>过滤条件</p>
      */
     public Filters [] getFilters() {
         return this.Filters;
     }
 
     /**
-     * Set 过滤条件
-     * @param Filters 过滤条件
+     * Set <p>过滤条件</p>
+     * @param Filters <p>过滤条件</p>
      */
     public void setFilters(Filters [] Filters) {
         this.Filters = Filters;

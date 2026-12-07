@@ -24,23 +24,23 @@ import java.util.HashMap;
 public class DescribeReverseShellEventInfoRequest extends AbstractModel {
 
     /**
-    * 事件id
+    * <p>事件id</p>
     */
     @SerializedName("Id")
     @Expose
     private Long Id;
 
     /**
-     * Get 事件id 
-     * @return Id 事件id
+     * Get <p>事件id</p> 
+     * @return Id <p>事件id</p>
      */
     public Long getId() {
         return this.Id;
     }
 
     /**
-     * Set 事件id
-     * @param Id 事件id
+     * Set <p>事件id</p>
+     * @param Id <p>事件id</p>
      */
     public void setId(Long Id) {
         this.Id = Id;

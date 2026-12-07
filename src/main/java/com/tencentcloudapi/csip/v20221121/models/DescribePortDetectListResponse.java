@@ -24,14 +24,14 @@ import java.util.HashMap;
 public class DescribePortDetectListResponse extends AbstractModel {
 
     /**
-    * 端口探测数量
+    * <p>端口探测数量</p>
     */
     @SerializedName("TotalCount")
     @Expose
     private Long TotalCount;
 
     /**
-    * 端口探测列表
+    * <p>端口探测列表</p>
     */
     @SerializedName("PortDetectList")
     @Expose
@@ -45,32 +45,32 @@ public class DescribePortDetectListResponse extends AbstractModel {
     private String RequestId;
 
     /**
-     * Get 端口探测数量 
-     * @return TotalCount 端口探测数量
+     * Get <p>端口探测数量</p> 
+     * @return TotalCount <p>端口探测数量</p>
      */
     public Long getTotalCount() {
         return this.TotalCount;
     }
 
     /**
-     * Set 端口探测数量
-     * @param TotalCount 端口探测数量
+     * Set <p>端口探测数量</p>
+     * @param TotalCount <p>端口探测数量</p>
      */
     public void setTotalCount(Long TotalCount) {
         this.TotalCount = TotalCount;
     }
 
     /**
-     * Get 端口探测列表 
-     * @return PortDetectList 端口探测列表
+     * Get <p>端口探测列表</p> 
+     * @return PortDetectList <p>端口探测列表</p>
      */
     public PortDetectInfo [] getPortDetectList() {
         return this.PortDetectList;
     }
 
     /**
-     * Set 端口探测列表
-     * @param PortDetectList 端口探测列表
+     * Set <p>端口探测列表</p>
+     * @param PortDetectList <p>端口探测列表</p>
      */
     public void setPortDetectList(PortDetectInfo [] PortDetectList) {
         this.PortDetectList = PortDetectList;

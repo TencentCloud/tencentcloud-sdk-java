@@ -13,7 +13,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package com.tencentcloudapi.mps.v20190612.models;
+package com.tencentcloudapi.dts.v20211206.models;
 
 import com.tencentcloudapi.common.AbstractModel;
 import com.tencentcloudapi.common.SSEResponseModel;
@@ -21,14 +21,21 @@ import com.google.gson.annotations.SerializedName;
 import com.google.gson.annotations.Expose;
 import java.util.HashMap;
 
-public class SubmitHunyuan3DTaskResponse extends AbstractModel {
+public class DescribeMigrateAccountListResponse extends AbstractModel {
 
     /**
-    * <p>任务 ID</p>
+    * <p>账号数量</p>
     */
-    @SerializedName("TaskId")
+    @SerializedName("TotalCount")
     @Expose
-    private String TaskId;
+    private Long TotalCount;
+
+    /**
+    * <p>账号详情</p>
+    */
+    @SerializedName("Items")
+    @Expose
+    private SourceAccountItem [] Items;
 
     /**
     * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
@@ -38,19 +45,35 @@ public class SubmitHunyuan3DTaskResponse extends AbstractModel {
     private String RequestId;
 
     /**
-     * Get <p>任务 ID</p> 
-     * @return TaskId <p>任务 ID</p>
+     * Get <p>账号数量</p> 
+     * @return TotalCount <p>账号数量</p>
      */
-    public String getTaskId() {
-        return this.TaskId;
+    public Long getTotalCount() {
+        return this.TotalCount;
     }
 
     /**
-     * Set <p>任务 ID</p>
-     * @param TaskId <p>任务 ID</p>
+     * Set <p>账号数量</p>
+     * @param TotalCount <p>账号数量</p>
      */
-    public void setTaskId(String TaskId) {
-        this.TaskId = TaskId;
+    public void setTotalCount(Long TotalCount) {
+        this.TotalCount = TotalCount;
+    }
+
+    /**
+     * Get <p>账号详情</p> 
+     * @return Items <p>账号详情</p>
+     */
+    public SourceAccountItem [] getItems() {
+        return this.Items;
+    }
+
+    /**
+     * Set <p>账号详情</p>
+     * @param Items <p>账号详情</p>
+     */
+    public void setItems(SourceAccountItem [] Items) {
+        this.Items = Items;
     }
 
     /**
@@ -69,16 +92,22 @@ public class SubmitHunyuan3DTaskResponse extends AbstractModel {
         this.RequestId = RequestId;
     }
 
-    public SubmitHunyuan3DTaskResponse() {
+    public DescribeMigrateAccountListResponse() {
     }
 
     /**
      * NOTE: Any ambiguous key set via .set("AnyKey", "value") will be a shallow copy,
      *       and any explicit key, i.e Foo, set via .setFoo("value") will be a deep copy.
      */
-    public SubmitHunyuan3DTaskResponse(SubmitHunyuan3DTaskResponse source) {
-        if (source.TaskId != null) {
-            this.TaskId = new String(source.TaskId);
+    public DescribeMigrateAccountListResponse(DescribeMigrateAccountListResponse source) {
+        if (source.TotalCount != null) {
+            this.TotalCount = new Long(source.TotalCount);
+        }
+        if (source.Items != null) {
+            this.Items = new SourceAccountItem[source.Items.length];
+            for (int i = 0; i < source.Items.length; i++) {
+                this.Items[i] = new SourceAccountItem(source.Items[i]);
+            }
         }
         if (source.RequestId != null) {
             this.RequestId = new String(source.RequestId);
@@ -90,7 +119,8 @@ public class SubmitHunyuan3DTaskResponse extends AbstractModel {
      * Internal implementation, normal users should not use it.
      */
     public void toMap(HashMap<String, String> map, String prefix) {
-        this.setParamSimple(map, prefix + "TaskId", this.TaskId);
+        this.setParamSimple(map, prefix + "TotalCount", this.TotalCount);
+        this.setParamArrayObj(map, prefix + "Items.", this.Items);
         this.setParamSimple(map, prefix + "RequestId", this.RequestId);
 
     }

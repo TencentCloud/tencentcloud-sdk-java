@@ -38,7 +38,7 @@ public class SearchProResponse extends AbstractModel {
     private String [] Pages;
 
     /**
-    * <p>用户版本：lite/standard/flagship（极速/标准/旗舰）</p>
+    * <p>用户版本：general/flagship（通用/旗舰）</p>
     */
     @SerializedName("Version")
     @Expose
@@ -91,16 +91,16 @@ public class SearchProResponse extends AbstractModel {
     }
 
     /**
-     * Get <p>用户版本：lite/standard/flagship（极速/标准/旗舰）</p> 
-     * @return Version <p>用户版本：lite/standard/flagship（极速/标准/旗舰）</p>
+     * Get <p>用户版本：general/flagship（通用/旗舰）</p> 
+     * @return Version <p>用户版本：general/flagship（通用/旗舰）</p>
      */
     public String getVersion() {
         return this.Version;
     }
 
     /**
-     * Set <p>用户版本：lite/standard/flagship（极速/标准/旗舰）</p>
-     * @param Version <p>用户版本：lite/standard/flagship（极速/标准/旗舰）</p>
+     * Set <p>用户版本：general/flagship（通用/旗舰）</p>
+     * @param Version <p>用户版本：general/flagship（通用/旗舰）</p>
      */
     public void setVersion(String Version) {
         this.Version = Version;

@@ -52,7 +52,7 @@ public class CreateRecordRequest extends AbstractModel {
     private String Value;
 
     /**
-    * <p>域名 ID 。参数 DomainId 优先级比参数 Domain 高，如果传递参数 DomainId 将忽略参数 Domain 。</p>
+    * <p>域名 ID 。参数 DomainId 优先级比参数 Domain 高，如果传递参数 DomainId 将忽略参数 Domain 。</p><p>取值参考：<a href="https://cloud.tencent.com/document/api/1427/56173">DescribeDomain</a></p>
     */
     @SerializedName("DomainId")
     @Expose
@@ -66,7 +66,7 @@ public class CreateRecordRequest extends AbstractModel {
     private String SubDomain;
 
     /**
-    * <p>线路的 ID，可以通过接口DescribeRecordLineList查看当前域名允许的线路信息，英文字符串，比如：10=1。参数RecordLineId优先级高于RecordLine，如果同时传递二者，优先使用RecordLineId参数。</p>
+    * <p>线路的 ID，可以通过接口DescribeRecordLineList查看当前域名允许的线路信息，比如：10=1。参数RecordLineId优先级高于RecordLine，如果同时传递二者，优先使用RecordLineId参数。</p>
     */
     @SerializedName("RecordLineId")
     @Expose
@@ -80,7 +80,7 @@ public class CreateRecordRequest extends AbstractModel {
     private Long MX;
 
     /**
-    * <p>TTL，范围1-604800，不同套餐域名最小值不同。</p>
+    * <p>TTL，范围1-604800（单位：秒），不同套餐域名最小值不同。</p>
     */
     @SerializedName("TTL")
     @Expose
@@ -186,16 +186,16 @@ public class CreateRecordRequest extends AbstractModel {
     }
 
     /**
-     * Get <p>域名 ID 。参数 DomainId 优先级比参数 Domain 高，如果传递参数 DomainId 将忽略参数 Domain 。</p> 
-     * @return DomainId <p>域名 ID 。参数 DomainId 优先级比参数 Domain 高，如果传递参数 DomainId 将忽略参数 Domain 。</p>
+     * Get <p>域名 ID 。参数 DomainId 优先级比参数 Domain 高，如果传递参数 DomainId 将忽略参数 Domain 。</p><p>取值参考：<a href="https://cloud.tencent.com/document/api/1427/56173">DescribeDomain</a></p> 
+     * @return DomainId <p>域名 ID 。参数 DomainId 优先级比参数 Domain 高，如果传递参数 DomainId 将忽略参数 Domain 。</p><p>取值参考：<a href="https://cloud.tencent.com/document/api/1427/56173">DescribeDomain</a></p>
      */
     public Long getDomainId() {
         return this.DomainId;
     }
 
     /**
-     * Set <p>域名 ID 。参数 DomainId 优先级比参数 Domain 高，如果传递参数 DomainId 将忽略参数 Domain 。</p>
-     * @param DomainId <p>域名 ID 。参数 DomainId 优先级比参数 Domain 高，如果传递参数 DomainId 将忽略参数 Domain 。</p>
+     * Set <p>域名 ID 。参数 DomainId 优先级比参数 Domain 高，如果传递参数 DomainId 将忽略参数 Domain 。</p><p>取值参考：<a href="https://cloud.tencent.com/document/api/1427/56173">DescribeDomain</a></p>
+     * @param DomainId <p>域名 ID 。参数 DomainId 优先级比参数 Domain 高，如果传递参数 DomainId 将忽略参数 Domain 。</p><p>取值参考：<a href="https://cloud.tencent.com/document/api/1427/56173">DescribeDomain</a></p>
      */
     public void setDomainId(Long DomainId) {
         this.DomainId = DomainId;
@@ -218,16 +218,16 @@ public class CreateRecordRequest extends AbstractModel {
     }
 
     /**
-     * Get <p>线路的 ID，可以通过接口DescribeRecordLineList查看当前域名允许的线路信息，英文字符串，比如：10=1。参数RecordLineId优先级高于RecordLine，如果同时传递二者，优先使用RecordLineId参数。</p> 
-     * @return RecordLineId <p>线路的 ID，可以通过接口DescribeRecordLineList查看当前域名允许的线路信息，英文字符串，比如：10=1。参数RecordLineId优先级高于RecordLine，如果同时传递二者，优先使用RecordLineId参数。</p>
+     * Get <p>线路的 ID，可以通过接口DescribeRecordLineList查看当前域名允许的线路信息，比如：10=1。参数RecordLineId优先级高于RecordLine，如果同时传递二者，优先使用RecordLineId参数。</p> 
+     * @return RecordLineId <p>线路的 ID，可以通过接口DescribeRecordLineList查看当前域名允许的线路信息，比如：10=1。参数RecordLineId优先级高于RecordLine，如果同时传递二者，优先使用RecordLineId参数。</p>
      */
     public String getRecordLineId() {
         return this.RecordLineId;
     }
 
     /**
-     * Set <p>线路的 ID，可以通过接口DescribeRecordLineList查看当前域名允许的线路信息，英文字符串，比如：10=1。参数RecordLineId优先级高于RecordLine，如果同时传递二者，优先使用RecordLineId参数。</p>
-     * @param RecordLineId <p>线路的 ID，可以通过接口DescribeRecordLineList查看当前域名允许的线路信息，英文字符串，比如：10=1。参数RecordLineId优先级高于RecordLine，如果同时传递二者，优先使用RecordLineId参数。</p>
+     * Set <p>线路的 ID，可以通过接口DescribeRecordLineList查看当前域名允许的线路信息，比如：10=1。参数RecordLineId优先级高于RecordLine，如果同时传递二者，优先使用RecordLineId参数。</p>
+     * @param RecordLineId <p>线路的 ID，可以通过接口DescribeRecordLineList查看当前域名允许的线路信息，比如：10=1。参数RecordLineId优先级高于RecordLine，如果同时传递二者，优先使用RecordLineId参数。</p>
      */
     public void setRecordLineId(String RecordLineId) {
         this.RecordLineId = RecordLineId;
@@ -250,16 +250,16 @@ public class CreateRecordRequest extends AbstractModel {
     }
 
     /**
-     * Get <p>TTL，范围1-604800，不同套餐域名最小值不同。</p> 
-     * @return TTL <p>TTL，范围1-604800，不同套餐域名最小值不同。</p>
+     * Get <p>TTL，范围1-604800（单位：秒），不同套餐域名最小值不同。</p> 
+     * @return TTL <p>TTL，范围1-604800（单位：秒），不同套餐域名最小值不同。</p>
      */
     public Long getTTL() {
         return this.TTL;
     }
 
     /**
-     * Set <p>TTL，范围1-604800，不同套餐域名最小值不同。</p>
-     * @param TTL <p>TTL，范围1-604800，不同套餐域名最小值不同。</p>
+     * Set <p>TTL，范围1-604800（单位：秒），不同套餐域名最小值不同。</p>
+     * @param TTL <p>TTL，范围1-604800（单位：秒），不同套餐域名最小值不同。</p>
      */
     public void setTTL(Long TTL) {
         this.TTL = TTL;

@@ -24,26 +24,49 @@ import java.util.HashMap;
 public class DescribeRotationDetailRequest extends AbstractModel {
 
     /**
-    * 指定需要获取凭据轮转详细信息的凭据名称。
+    * <p>指定需要获取凭据轮转详细信息的凭据名称。</p>
     */
     @SerializedName("SecretName")
     @Expose
     private String SecretName;
 
     /**
-     * Get 指定需要获取凭据轮转详细信息的凭据名称。 
-     * @return SecretName 指定需要获取凭据轮转详细信息的凭据名称。
+    * <p>凭据所属腾讯云主账号 UIN。</p><p>参数格式：十进制主账号 UIN 字符串。</p><p>不传或传入当前账号 UIN 时，查询当前账号的凭据；查询其他账号的凭据时，需满足相应的账号关系、角色和权限要求。</p>
+    */
+    @SerializedName("OwnerUin")
+    @Expose
+    private String OwnerUin;
+
+    /**
+     * Get <p>指定需要获取凭据轮转详细信息的凭据名称。</p> 
+     * @return SecretName <p>指定需要获取凭据轮转详细信息的凭据名称。</p>
      */
     public String getSecretName() {
         return this.SecretName;
     }
 
     /**
-     * Set 指定需要获取凭据轮转详细信息的凭据名称。
-     * @param SecretName 指定需要获取凭据轮转详细信息的凭据名称。
+     * Set <p>指定需要获取凭据轮转详细信息的凭据名称。</p>
+     * @param SecretName <p>指定需要获取凭据轮转详细信息的凭据名称。</p>
      */
     public void setSecretName(String SecretName) {
         this.SecretName = SecretName;
+    }
+
+    /**
+     * Get <p>凭据所属腾讯云主账号 UIN。</p><p>参数格式：十进制主账号 UIN 字符串。</p><p>不传或传入当前账号 UIN 时，查询当前账号的凭据；查询其他账号的凭据时，需满足相应的账号关系、角色和权限要求。</p> 
+     * @return OwnerUin <p>凭据所属腾讯云主账号 UIN。</p><p>参数格式：十进制主账号 UIN 字符串。</p><p>不传或传入当前账号 UIN 时，查询当前账号的凭据；查询其他账号的凭据时，需满足相应的账号关系、角色和权限要求。</p>
+     */
+    public String getOwnerUin() {
+        return this.OwnerUin;
+    }
+
+    /**
+     * Set <p>凭据所属腾讯云主账号 UIN。</p><p>参数格式：十进制主账号 UIN 字符串。</p><p>不传或传入当前账号 UIN 时，查询当前账号的凭据；查询其他账号的凭据时，需满足相应的账号关系、角色和权限要求。</p>
+     * @param OwnerUin <p>凭据所属腾讯云主账号 UIN。</p><p>参数格式：十进制主账号 UIN 字符串。</p><p>不传或传入当前账号 UIN 时，查询当前账号的凭据；查询其他账号的凭据时，需满足相应的账号关系、角色和权限要求。</p>
+     */
+    public void setOwnerUin(String OwnerUin) {
+        this.OwnerUin = OwnerUin;
     }
 
     public DescribeRotationDetailRequest() {
@@ -57,6 +80,9 @@ public class DescribeRotationDetailRequest extends AbstractModel {
         if (source.SecretName != null) {
             this.SecretName = new String(source.SecretName);
         }
+        if (source.OwnerUin != null) {
+            this.OwnerUin = new String(source.OwnerUin);
+        }
     }
 
 
@@ -65,6 +91,7 @@ public class DescribeRotationDetailRequest extends AbstractModel {
      */
     public void toMap(HashMap<String, String> map, String prefix) {
         this.setParamSimple(map, prefix + "SecretName", this.SecretName);
+        this.setParamSimple(map, prefix + "OwnerUin", this.OwnerUin);
 
     }
 }

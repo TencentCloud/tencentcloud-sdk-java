@@ -101,6 +101,13 @@ public class ApplicationItem extends AbstractModel {
     private String [] ApmInstanceIds;
 
     /**
+    * <p>绑定的apm实例列表</p>
+    */
+    @SerializedName("ApmBindings")
+    @Expose
+    private TDEMApmBinding [] ApmBindings;
+
+    /**
      * Get <p>应用 ID</p> 
      * @return AppId <p>应用 ID</p>
      */
@@ -276,6 +283,22 @@ public class ApplicationItem extends AbstractModel {
         this.ApmInstanceIds = ApmInstanceIds;
     }
 
+    /**
+     * Get <p>绑定的apm实例列表</p> 
+     * @return ApmBindings <p>绑定的apm实例列表</p>
+     */
+    public TDEMApmBinding [] getApmBindings() {
+        return this.ApmBindings;
+    }
+
+    /**
+     * Set <p>绑定的apm实例列表</p>
+     * @param ApmBindings <p>绑定的apm实例列表</p>
+     */
+    public void setApmBindings(TDEMApmBinding [] ApmBindings) {
+        this.ApmBindings = ApmBindings;
+    }
+
     public ApplicationItem() {
     }
 
@@ -320,6 +343,12 @@ public class ApplicationItem extends AbstractModel {
                 this.ApmInstanceIds[i] = new String(source.ApmInstanceIds[i]);
             }
         }
+        if (source.ApmBindings != null) {
+            this.ApmBindings = new TDEMApmBinding[source.ApmBindings.length];
+            for (int i = 0; i < source.ApmBindings.length; i++) {
+                this.ApmBindings[i] = new TDEMApmBinding(source.ApmBindings[i]);
+            }
+        }
     }
 
 
@@ -338,6 +367,7 @@ public class ApplicationItem extends AbstractModel {
         this.setParamSimple(map, prefix + "Status", this.Status);
         this.setParamSimple(map, prefix + "CreatedAt", this.CreatedAt);
         this.setParamArraySimple(map, prefix + "ApmInstanceIds.", this.ApmInstanceIds);
+        this.setParamArrayObj(map, prefix + "ApmBindings.", this.ApmBindings);
 
     }
 }

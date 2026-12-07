@@ -24,14 +24,14 @@ import java.util.HashMap;
 public class DescribeExposuresResponse extends AbstractModel {
 
     /**
-    * 云边界分析资产数量
+    * <p>云边界分析资产数量</p>
     */
     @SerializedName("TotalCount")
     @Expose
     private Long TotalCount;
 
     /**
-    * 云边界分析资产列表
+    * <p>云边界分析资产列表</p>
     */
     @SerializedName("ExposeList")
     @Expose
@@ -45,32 +45,32 @@ public class DescribeExposuresResponse extends AbstractModel {
     private String RequestId;
 
     /**
-     * Get 云边界分析资产数量 
-     * @return TotalCount 云边界分析资产数量
+     * Get <p>云边界分析资产数量</p> 
+     * @return TotalCount <p>云边界分析资产数量</p>
      */
     public Long getTotalCount() {
         return this.TotalCount;
     }
 
     /**
-     * Set 云边界分析资产数量
-     * @param TotalCount 云边界分析资产数量
+     * Set <p>云边界分析资产数量</p>
+     * @param TotalCount <p>云边界分析资产数量</p>
      */
     public void setTotalCount(Long TotalCount) {
         this.TotalCount = TotalCount;
     }
 
     /**
-     * Get 云边界分析资产列表 
-     * @return ExposeList 云边界分析资产列表
+     * Get <p>云边界分析资产列表</p> 
+     * @return ExposeList <p>云边界分析资产列表</p>
      */
     public ExposesItem [] getExposeList() {
         return this.ExposeList;
     }
 
     /**
-     * Set 云边界分析资产列表
-     * @param ExposeList 云边界分析资产列表
+     * Set <p>云边界分析资产列表</p>
+     * @param ExposeList <p>云边界分析资产列表</p>
      */
     public void setExposeList(ExposesItem [] ExposeList) {
         this.ExposeList = ExposeList;

@@ -31,7 +31,7 @@ public class ScanTaskRecordItem extends AbstractModel {
     private String TaskID;
 
     /**
-    * <p>任务状态</p>
+    * <p>任务状态</p><p>枚举值：</p><ul><li>completed： 任务完成</li><li>failed： 任务失败</li><li>running： 任务运行中</li></ul>
     */
     @SerializedName("Status")
     @Expose
@@ -66,7 +66,7 @@ public class ScanTaskRecordItem extends AbstractModel {
     private String EndTime;
 
     /**
-    * <p>任务来源</p>
+    * <p>任务来源</p><p>枚举值：</p><ul><li>cspm_cron： 周期检测任务</li><li>cspm_manual： 手动检测任务</li><li>cspm_increment_asset： 增量资产检测任务</li></ul>
     */
     @SerializedName("TaskSource")
     @Expose
@@ -89,16 +89,16 @@ public class ScanTaskRecordItem extends AbstractModel {
     }
 
     /**
-     * Get <p>任务状态</p> 
-     * @return Status <p>任务状态</p>
+     * Get <p>任务状态</p><p>枚举值：</p><ul><li>completed： 任务完成</li><li>failed： 任务失败</li><li>running： 任务运行中</li></ul> 
+     * @return Status <p>任务状态</p><p>枚举值：</p><ul><li>completed： 任务完成</li><li>failed： 任务失败</li><li>running： 任务运行中</li></ul>
      */
     public String getStatus() {
         return this.Status;
     }
 
     /**
-     * Set <p>任务状态</p>
-     * @param Status <p>任务状态</p>
+     * Set <p>任务状态</p><p>枚举值：</p><ul><li>completed： 任务完成</li><li>failed： 任务失败</li><li>running： 任务运行中</li></ul>
+     * @param Status <p>任务状态</p><p>枚举值：</p><ul><li>completed： 任务完成</li><li>failed： 任务失败</li><li>running： 任务运行中</li></ul>
      */
     public void setStatus(String Status) {
         this.Status = Status;
@@ -169,16 +169,16 @@ public class ScanTaskRecordItem extends AbstractModel {
     }
 
     /**
-     * Get <p>任务来源</p> 
-     * @return TaskSource <p>任务来源</p>
+     * Get <p>任务来源</p><p>枚举值：</p><ul><li>cspm_cron： 周期检测任务</li><li>cspm_manual： 手动检测任务</li><li>cspm_increment_asset： 增量资产检测任务</li></ul> 
+     * @return TaskSource <p>任务来源</p><p>枚举值：</p><ul><li>cspm_cron： 周期检测任务</li><li>cspm_manual： 手动检测任务</li><li>cspm_increment_asset： 增量资产检测任务</li></ul>
      */
     public String getTaskSource() {
         return this.TaskSource;
     }
 
     /**
-     * Set <p>任务来源</p>
-     * @param TaskSource <p>任务来源</p>
+     * Set <p>任务来源</p><p>枚举值：</p><ul><li>cspm_cron： 周期检测任务</li><li>cspm_manual： 手动检测任务</li><li>cspm_increment_asset： 增量资产检测任务</li></ul>
+     * @param TaskSource <p>任务来源</p><p>枚举值：</p><ul><li>cspm_cron： 周期检测任务</li><li>cspm_manual： 手动检测任务</li><li>cspm_increment_asset： 增量资产检测任务</li></ul>
      */
     public void setTaskSource(String TaskSource) {
         this.TaskSource = TaskSource;

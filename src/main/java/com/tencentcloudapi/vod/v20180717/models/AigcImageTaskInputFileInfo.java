@@ -38,7 +38,7 @@ public class AigcImageTaskInputFileInfo extends AbstractModel {
     private String FileId;
 
     /**
-    * <p>可访问的文件 URL。当 Type 取值为 Url 时，本参数有效。<br>说明：</p><ol><li>推荐使用小于7M的图片；</li><li>图片格式的取值为：jpeg，jpg, png, webp。</li></ol>
+    * <p>可访问的文件 URL。当 Type 取值为 Url 时，本参数有效。说明：1. 推荐使用小于7MB的图片；2. 图片格式的取值为：jpeg，jpg, png, webp。</p>
     */
     @SerializedName("Url")
     @Expose
@@ -105,16 +105,16 @@ public class AigcImageTaskInputFileInfo extends AbstractModel {
     }
 
     /**
-     * Get <p>可访问的文件 URL。当 Type 取值为 Url 时，本参数有效。<br>说明：</p><ol><li>推荐使用小于7M的图片；</li><li>图片格式的取值为：jpeg，jpg, png, webp。</li></ol> 
-     * @return Url <p>可访问的文件 URL。当 Type 取值为 Url 时，本参数有效。<br>说明：</p><ol><li>推荐使用小于7M的图片；</li><li>图片格式的取值为：jpeg，jpg, png, webp。</li></ol>
+     * Get <p>可访问的文件 URL。当 Type 取值为 Url 时，本参数有效。说明：1. 推荐使用小于7MB的图片；2. 图片格式的取值为：jpeg，jpg, png, webp。</p> 
+     * @return Url <p>可访问的文件 URL。当 Type 取值为 Url 时，本参数有效。说明：1. 推荐使用小于7MB的图片；2. 图片格式的取值为：jpeg，jpg, png, webp。</p>
      */
     public String getUrl() {
         return this.Url;
     }
 
     /**
-     * Set <p>可访问的文件 URL。当 Type 取值为 Url 时，本参数有效。<br>说明：</p><ol><li>推荐使用小于7M的图片；</li><li>图片格式的取值为：jpeg，jpg, png, webp。</li></ol>
-     * @param Url <p>可访问的文件 URL。当 Type 取值为 Url 时，本参数有效。<br>说明：</p><ol><li>推荐使用小于7M的图片；</li><li>图片格式的取值为：jpeg，jpg, png, webp。</li></ol>
+     * Set <p>可访问的文件 URL。当 Type 取值为 Url 时，本参数有效。说明：1. 推荐使用小于7MB的图片；2. 图片格式的取值为：jpeg，jpg, png, webp。</p>
+     * @param Url <p>可访问的文件 URL。当 Type 取值为 Url 时，本参数有效。说明：1. 推荐使用小于7MB的图片；2. 图片格式的取值为：jpeg，jpg, png, webp。</p>
      */
     public void setUrl(String Url) {
         this.Url = Url;

@@ -129,6 +129,13 @@ public class PullUploadRequest extends AbstractModel {
     private String MediaStoragePath;
 
     /**
+    * <p>标签。</p>
+    */
+    @SerializedName("Tags")
+    @Expose
+    private String [] Tags;
+
+    /**
      * Get <p>要拉取的媒体 URL，暂不支持拉取 Dash 格式（可以支持 HLS）。<br>支持的扩展名详见<a href="https://cloud.tencent.com/document/product/266/9760#.E5.AA.92.E4.BD.93.E7.B1.BB.E5.9E.8B">媒体类型</a>。请确保媒体 URL 可以访问。</p> 
      * @return MediaUrl <p>要拉取的媒体 URL，暂不支持拉取 Dash 格式（可以支持 HLS）。<br>支持的扩展名详见<a href="https://cloud.tencent.com/document/product/266/9760#.E5.AA.92.E4.BD.93.E7.B1.BB.E5.9E.8B">媒体类型</a>。请确保媒体 URL 可以访问。</p>
      */
@@ -368,6 +375,22 @@ public class PullUploadRequest extends AbstractModel {
         this.MediaStoragePath = MediaStoragePath;
     }
 
+    /**
+     * Get <p>标签。</p> 
+     * @return Tags <p>标签。</p>
+     */
+    public String [] getTags() {
+        return this.Tags;
+    }
+
+    /**
+     * Set <p>标签。</p>
+     * @param Tags <p>标签。</p>
+     */
+    public void setTags(String [] Tags) {
+        this.Tags = Tags;
+    }
+
     public PullUploadRequest() {
     }
 
@@ -421,6 +444,12 @@ public class PullUploadRequest extends AbstractModel {
         if (source.MediaStoragePath != null) {
             this.MediaStoragePath = new String(source.MediaStoragePath);
         }
+        if (source.Tags != null) {
+            this.Tags = new String[source.Tags.length];
+            for (int i = 0; i < source.Tags.length; i++) {
+                this.Tags[i] = new String(source.Tags[i]);
+            }
+        }
     }
 
 
@@ -443,6 +472,7 @@ public class PullUploadRequest extends AbstractModel {
         this.setParamSimple(map, prefix + "ExtInfo", this.ExtInfo);
         this.setParamSimple(map, prefix + "SourceContext", this.SourceContext);
         this.setParamSimple(map, prefix + "MediaStoragePath", this.MediaStoragePath);
+        this.setParamArraySimple(map, prefix + "Tags.", this.Tags);
 
     }
 }

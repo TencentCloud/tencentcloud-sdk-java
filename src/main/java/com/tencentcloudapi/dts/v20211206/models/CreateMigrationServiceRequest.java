@@ -80,6 +80,20 @@ public class CreateMigrationServiceRequest extends AbstractModel {
     private TagItem [] Tags;
 
     /**
+    * <p>购买模式，默认为buyFirst。取值为configFirst时不产生费用，仅创建一个待支付的迁移任务并返回任务id，规格、标签等在确认购买时再指定。</p><p>枚举值：</p><ul><li>configFirst： 先配置后购买</li><li>buyFirst： 先购买后配置，默认值</li></ul>
+    */
+    @SerializedName("PurchaseMode")
+    @Expose
+    private String PurchaseMode;
+
+    /**
+    * <p>源端实例的已购分片数，取值范围为[1,128]。源端为TDSQL MySQL版且按分片计费时必填，其他情况无需传入</p>
+    */
+    @SerializedName("SrcShardCount")
+    @Expose
+    private Long SrcShardCount;
+
+    /**
      * Get <p>源实例数据库类型，如mysql,redis,percona,mongodb,postgresql,sqlserver,mariadb,cynosdbmysql(表示TDSQL-C MySQL数据库)tdsqlmysql,keewidb,tdstore</p><p>枚举值：</p><ul><li>mysql： MySQL数据库</li></ul> 
      * @return SrcDatabaseType <p>源实例数据库类型，如mysql,redis,percona,mongodb,postgresql,sqlserver,mariadb,cynosdbmysql(表示TDSQL-C MySQL数据库)tdsqlmysql,keewidb,tdstore</p><p>枚举值：</p><ul><li>mysql： MySQL数据库</li></ul>
      */
@@ -207,6 +221,38 @@ public class CreateMigrationServiceRequest extends AbstractModel {
         this.Tags = Tags;
     }
 
+    /**
+     * Get <p>购买模式，默认为buyFirst。取值为configFirst时不产生费用，仅创建一个待支付的迁移任务并返回任务id，规格、标签等在确认购买时再指定。</p><p>枚举值：</p><ul><li>configFirst： 先配置后购买</li><li>buyFirst： 先购买后配置，默认值</li></ul> 
+     * @return PurchaseMode <p>购买模式，默认为buyFirst。取值为configFirst时不产生费用，仅创建一个待支付的迁移任务并返回任务id，规格、标签等在确认购买时再指定。</p><p>枚举值：</p><ul><li>configFirst： 先配置后购买</li><li>buyFirst： 先购买后配置，默认值</li></ul>
+     */
+    public String getPurchaseMode() {
+        return this.PurchaseMode;
+    }
+
+    /**
+     * Set <p>购买模式，默认为buyFirst。取值为configFirst时不产生费用，仅创建一个待支付的迁移任务并返回任务id，规格、标签等在确认购买时再指定。</p><p>枚举值：</p><ul><li>configFirst： 先配置后购买</li><li>buyFirst： 先购买后配置，默认值</li></ul>
+     * @param PurchaseMode <p>购买模式，默认为buyFirst。取值为configFirst时不产生费用，仅创建一个待支付的迁移任务并返回任务id，规格、标签等在确认购买时再指定。</p><p>枚举值：</p><ul><li>configFirst： 先配置后购买</li><li>buyFirst： 先购买后配置，默认值</li></ul>
+     */
+    public void setPurchaseMode(String PurchaseMode) {
+        this.PurchaseMode = PurchaseMode;
+    }
+
+    /**
+     * Get <p>源端实例的已购分片数，取值范围为[1,128]。源端为TDSQL MySQL版且按分片计费时必填，其他情况无需传入</p> 
+     * @return SrcShardCount <p>源端实例的已购分片数，取值范围为[1,128]。源端为TDSQL MySQL版且按分片计费时必填，其他情况无需传入</p>
+     */
+    public Long getSrcShardCount() {
+        return this.SrcShardCount;
+    }
+
+    /**
+     * Set <p>源端实例的已购分片数，取值范围为[1,128]。源端为TDSQL MySQL版且按分片计费时必填，其他情况无需传入</p>
+     * @param SrcShardCount <p>源端实例的已购分片数，取值范围为[1,128]。源端为TDSQL MySQL版且按分片计费时必填，其他情况无需传入</p>
+     */
+    public void setSrcShardCount(Long SrcShardCount) {
+        this.SrcShardCount = SrcShardCount;
+    }
+
     public CreateMigrationServiceRequest() {
     }
 
@@ -242,6 +288,12 @@ public class CreateMigrationServiceRequest extends AbstractModel {
                 this.Tags[i] = new TagItem(source.Tags[i]);
             }
         }
+        if (source.PurchaseMode != null) {
+            this.PurchaseMode = new String(source.PurchaseMode);
+        }
+        if (source.SrcShardCount != null) {
+            this.SrcShardCount = new Long(source.SrcShardCount);
+        }
     }
 
 
@@ -257,6 +309,8 @@ public class CreateMigrationServiceRequest extends AbstractModel {
         this.setParamSimple(map, prefix + "Count", this.Count);
         this.setParamSimple(map, prefix + "JobName", this.JobName);
         this.setParamArrayObj(map, prefix + "Tags.", this.Tags);
+        this.setParamSimple(map, prefix + "PurchaseMode", this.PurchaseMode);
+        this.setParamSimple(map, prefix + "SrcShardCount", this.SrcShardCount);
 
     }
 }

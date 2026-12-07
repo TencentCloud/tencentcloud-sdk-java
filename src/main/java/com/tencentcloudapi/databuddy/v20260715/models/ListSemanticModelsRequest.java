@@ -38,11 +38,18 @@ public class ListSemanticModelsRequest extends AbstractModel {
     private String [] IdList;
 
     /**
-    * <p>关键词</p>
+    * <p>【已废弃，请改用 Keyword】为兼容存量调用方保留，与 Keyword 同时传时以 Keyword 为准</p><p>关键词</p>
     */
     @SerializedName("KeyWord")
     @Expose
     private String KeyWord;
+
+    /**
+    * <p>关键词</p><p>规范拼写，替代 KeyWord；与 KeyWord 同时传时以本字段为准</p>
+    */
+    @SerializedName("Keyword")
+    @Expose
+    private String Keyword;
 
     /**
     * <p>负责人列表</p>
@@ -136,6 +143,13 @@ public class ListSemanticModelsRequest extends AbstractModel {
     private Long [] DomainIdList;
 
     /**
+    * <p>多字段排序参数列表，数组顺序即排序优先级，同一个 Name 不得重复。Name 当前仅支持 UpdateTime-按更新时间排序；Direction 取值：Asc-升序，Desc-降序。与 OrderByUpdateTime 同时传入时以 OrderBys 为准</p>
+    */
+    @SerializedName("OrderBys")
+    @Expose
+    private OrderBy [] OrderBys;
+
+    /**
      * Get <p>工作空间ID</p> 
      * @return WorkspaceId <p>工作空间ID</p>
      */
@@ -168,19 +182,35 @@ public class ListSemanticModelsRequest extends AbstractModel {
     }
 
     /**
-     * Get <p>关键词</p> 
-     * @return KeyWord <p>关键词</p>
+     * Get <p>【已废弃，请改用 Keyword】为兼容存量调用方保留，与 Keyword 同时传时以 Keyword 为准</p><p>关键词</p> 
+     * @return KeyWord <p>【已废弃，请改用 Keyword】为兼容存量调用方保留，与 Keyword 同时传时以 Keyword 为准</p><p>关键词</p>
      */
     public String getKeyWord() {
         return this.KeyWord;
     }
 
     /**
-     * Set <p>关键词</p>
-     * @param KeyWord <p>关键词</p>
+     * Set <p>【已废弃，请改用 Keyword】为兼容存量调用方保留，与 Keyword 同时传时以 Keyword 为准</p><p>关键词</p>
+     * @param KeyWord <p>【已废弃，请改用 Keyword】为兼容存量调用方保留，与 Keyword 同时传时以 Keyword 为准</p><p>关键词</p>
      */
     public void setKeyWord(String KeyWord) {
         this.KeyWord = KeyWord;
+    }
+
+    /**
+     * Get <p>关键词</p><p>规范拼写，替代 KeyWord；与 KeyWord 同时传时以本字段为准</p> 
+     * @return Keyword <p>关键词</p><p>规范拼写，替代 KeyWord；与 KeyWord 同时传时以本字段为准</p>
+     */
+    public String getKeyword() {
+        return this.Keyword;
+    }
+
+    /**
+     * Set <p>关键词</p><p>规范拼写，替代 KeyWord；与 KeyWord 同时传时以本字段为准</p>
+     * @param Keyword <p>关键词</p><p>规范拼写，替代 KeyWord；与 KeyWord 同时传时以本字段为准</p>
+     */
+    public void setKeyword(String Keyword) {
+        this.Keyword = Keyword;
     }
 
     /**
@@ -391,6 +421,22 @@ public class ListSemanticModelsRequest extends AbstractModel {
         this.DomainIdList = DomainIdList;
     }
 
+    /**
+     * Get <p>多字段排序参数列表，数组顺序即排序优先级，同一个 Name 不得重复。Name 当前仅支持 UpdateTime-按更新时间排序；Direction 取值：Asc-升序，Desc-降序。与 OrderByUpdateTime 同时传入时以 OrderBys 为准</p> 
+     * @return OrderBys <p>多字段排序参数列表，数组顺序即排序优先级，同一个 Name 不得重复。Name 当前仅支持 UpdateTime-按更新时间排序；Direction 取值：Asc-升序，Desc-降序。与 OrderByUpdateTime 同时传入时以 OrderBys 为准</p>
+     */
+    public OrderBy [] getOrderBys() {
+        return this.OrderBys;
+    }
+
+    /**
+     * Set <p>多字段排序参数列表，数组顺序即排序优先级，同一个 Name 不得重复。Name 当前仅支持 UpdateTime-按更新时间排序；Direction 取值：Asc-升序，Desc-降序。与 OrderByUpdateTime 同时传入时以 OrderBys 为准</p>
+     * @param OrderBys <p>多字段排序参数列表，数组顺序即排序优先级，同一个 Name 不得重复。Name 当前仅支持 UpdateTime-按更新时间排序；Direction 取值：Asc-升序，Desc-降序。与 OrderByUpdateTime 同时传入时以 OrderBys 为准</p>
+     */
+    public void setOrderBys(OrderBy [] OrderBys) {
+        this.OrderBys = OrderBys;
+    }
+
     public ListSemanticModelsRequest() {
     }
 
@@ -410,6 +456,9 @@ public class ListSemanticModelsRequest extends AbstractModel {
         }
         if (source.KeyWord != null) {
             this.KeyWord = new String(source.KeyWord);
+        }
+        if (source.Keyword != null) {
+            this.Keyword = new String(source.Keyword);
         }
         if (source.OwnerList != null) {
             this.OwnerList = new String[source.OwnerList.length];
@@ -462,6 +511,12 @@ public class ListSemanticModelsRequest extends AbstractModel {
                 this.DomainIdList[i] = new Long(source.DomainIdList[i]);
             }
         }
+        if (source.OrderBys != null) {
+            this.OrderBys = new OrderBy[source.OrderBys.length];
+            for (int i = 0; i < source.OrderBys.length; i++) {
+                this.OrderBys[i] = new OrderBy(source.OrderBys[i]);
+            }
+        }
     }
 
 
@@ -472,6 +527,7 @@ public class ListSemanticModelsRequest extends AbstractModel {
         this.setParamSimple(map, prefix + "WorkspaceId", this.WorkspaceId);
         this.setParamArraySimple(map, prefix + "IdList.", this.IdList);
         this.setParamSimple(map, prefix + "KeyWord", this.KeyWord);
+        this.setParamSimple(map, prefix + "Keyword", this.Keyword);
         this.setParamArraySimple(map, prefix + "OwnerList.", this.OwnerList);
         this.setParamArraySimple(map, prefix + "UpdateUserList.", this.UpdateUserList);
         this.setParamSimple(map, prefix + "StartUpdateTime", this.StartUpdateTime);
@@ -485,6 +541,7 @@ public class ListSemanticModelsRequest extends AbstractModel {
         this.setParamSimple(map, prefix + "CatalogSource", this.CatalogSource);
         this.setParamSimple(map, prefix + "OrphanOnly", this.OrphanOnly);
         this.setParamArraySimple(map, prefix + "DomainIdList.", this.DomainIdList);
+        this.setParamArrayObj(map, prefix + "OrderBys.", this.OrderBys);
 
     }
 }

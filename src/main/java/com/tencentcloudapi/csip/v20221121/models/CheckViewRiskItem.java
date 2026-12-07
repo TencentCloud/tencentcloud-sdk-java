@@ -38,14 +38,14 @@ public class CheckViewRiskItem extends AbstractModel {
     private String RiskTitle;
 
     /**
-    * <p>检查类型</p>
+    * <p>检查类型</p><p>枚举值：</p><ul><li>network_security： 网络安全</li><li>data_security： 数据安全</li><li>account_security： 账号安全</li><li>basic_security： 基础安全</li><li>security_audit： 安全审计</li><li>config_security： 配置安全</li><li>auth_control： 鉴权管控</li><li>permission_control： 权限管控</li></ul>
     */
     @SerializedName("CheckType")
     @Expose
     private String CheckType;
 
     /**
-    * <p>风险等级</p>
+    * <p>风险等级</p><p>枚举值：</p><ul><li>critical： 严重</li><li>high： 高</li><li>medium： 中</li><li>low： 低</li></ul>
     */
     @SerializedName("Severity")
     @Expose
@@ -80,7 +80,7 @@ public class CheckViewRiskItem extends AbstractModel {
     private String Provider;
 
     /**
-    * <p>风险状态</p>
+    * <p>风险状态</p><p>枚举值：</p><ul><li>0： 未修复</li><li>1： 已忽略</li><li>2： 已修复</li><li>3： 已标记处置</li><li>4： 无风险</li></ul>
     */
     @SerializedName("RiskStatus")
     @Expose
@@ -115,7 +115,7 @@ public class CheckViewRiskItem extends AbstractModel {
     private String EventType;
 
     /**
-    * <p>处置分类</p>
+    * <p>处置分类</p><p>枚举值：</p><ul><li>emergency： 紧急风险治理</li><li>expose： 边界管控</li><li>asset_weakness： 云资产加固</li><li>safety_protection： 安全防护提升</li><li>optimize： 深度优化</li></ul>
     */
     @SerializedName("Classify")
     @Expose
@@ -168,32 +168,32 @@ public class CheckViewRiskItem extends AbstractModel {
     }
 
     /**
-     * Get <p>检查类型</p> 
-     * @return CheckType <p>检查类型</p>
+     * Get <p>检查类型</p><p>枚举值：</p><ul><li>network_security： 网络安全</li><li>data_security： 数据安全</li><li>account_security： 账号安全</li><li>basic_security： 基础安全</li><li>security_audit： 安全审计</li><li>config_security： 配置安全</li><li>auth_control： 鉴权管控</li><li>permission_control： 权限管控</li></ul> 
+     * @return CheckType <p>检查类型</p><p>枚举值：</p><ul><li>network_security： 网络安全</li><li>data_security： 数据安全</li><li>account_security： 账号安全</li><li>basic_security： 基础安全</li><li>security_audit： 安全审计</li><li>config_security： 配置安全</li><li>auth_control： 鉴权管控</li><li>permission_control： 权限管控</li></ul>
      */
     public String getCheckType() {
         return this.CheckType;
     }
 
     /**
-     * Set <p>检查类型</p>
-     * @param CheckType <p>检查类型</p>
+     * Set <p>检查类型</p><p>枚举值：</p><ul><li>network_security： 网络安全</li><li>data_security： 数据安全</li><li>account_security： 账号安全</li><li>basic_security： 基础安全</li><li>security_audit： 安全审计</li><li>config_security： 配置安全</li><li>auth_control： 鉴权管控</li><li>permission_control： 权限管控</li></ul>
+     * @param CheckType <p>检查类型</p><p>枚举值：</p><ul><li>network_security： 网络安全</li><li>data_security： 数据安全</li><li>account_security： 账号安全</li><li>basic_security： 基础安全</li><li>security_audit： 安全审计</li><li>config_security： 配置安全</li><li>auth_control： 鉴权管控</li><li>permission_control： 权限管控</li></ul>
      */
     public void setCheckType(String CheckType) {
         this.CheckType = CheckType;
     }
 
     /**
-     * Get <p>风险等级</p> 
-     * @return Severity <p>风险等级</p>
+     * Get <p>风险等级</p><p>枚举值：</p><ul><li>critical： 严重</li><li>high： 高</li><li>medium： 中</li><li>low： 低</li></ul> 
+     * @return Severity <p>风险等级</p><p>枚举值：</p><ul><li>critical： 严重</li><li>high： 高</li><li>medium： 中</li><li>low： 低</li></ul>
      */
     public String getSeverity() {
         return this.Severity;
     }
 
     /**
-     * Set <p>风险等级</p>
-     * @param Severity <p>风险等级</p>
+     * Set <p>风险等级</p><p>枚举值：</p><ul><li>critical： 严重</li><li>high： 高</li><li>medium： 中</li><li>low： 低</li></ul>
+     * @param Severity <p>风险等级</p><p>枚举值：</p><ul><li>critical： 严重</li><li>high： 高</li><li>medium： 中</li><li>low： 低</li></ul>
      */
     public void setSeverity(String Severity) {
         this.Severity = Severity;
@@ -264,16 +264,16 @@ public class CheckViewRiskItem extends AbstractModel {
     }
 
     /**
-     * Get <p>风险状态</p> 
-     * @return RiskStatus <p>风险状态</p>
+     * Get <p>风险状态</p><p>枚举值：</p><ul><li>0： 未修复</li><li>1： 已忽略</li><li>2： 已修复</li><li>3： 已标记处置</li><li>4： 无风险</li></ul> 
+     * @return RiskStatus <p>风险状态</p><p>枚举值：</p><ul><li>0： 未修复</li><li>1： 已忽略</li><li>2： 已修复</li><li>3： 已标记处置</li><li>4： 无风险</li></ul>
      */
     public Long getRiskStatus() {
         return this.RiskStatus;
     }
 
     /**
-     * Set <p>风险状态</p>
-     * @param RiskStatus <p>风险状态</p>
+     * Set <p>风险状态</p><p>枚举值：</p><ul><li>0： 未修复</li><li>1： 已忽略</li><li>2： 已修复</li><li>3： 已标记处置</li><li>4： 无风险</li></ul>
+     * @param RiskStatus <p>风险状态</p><p>枚举值：</p><ul><li>0： 未修复</li><li>1： 已忽略</li><li>2： 已修复</li><li>3： 已标记处置</li><li>4： 无风险</li></ul>
      */
     public void setRiskStatus(Long RiskStatus) {
         this.RiskStatus = RiskStatus;
@@ -344,16 +344,16 @@ public class CheckViewRiskItem extends AbstractModel {
     }
 
     /**
-     * Get <p>处置分类</p> 
-     * @return Classify <p>处置分类</p>
+     * Get <p>处置分类</p><p>枚举值：</p><ul><li>emergency： 紧急风险治理</li><li>expose： 边界管控</li><li>asset_weakness： 云资产加固</li><li>safety_protection： 安全防护提升</li><li>optimize： 深度优化</li></ul> 
+     * @return Classify <p>处置分类</p><p>枚举值：</p><ul><li>emergency： 紧急风险治理</li><li>expose： 边界管控</li><li>asset_weakness： 云资产加固</li><li>safety_protection： 安全防护提升</li><li>optimize： 深度优化</li></ul>
      */
     public String getClassify() {
         return this.Classify;
     }
 
     /**
-     * Set <p>处置分类</p>
-     * @param Classify <p>处置分类</p>
+     * Set <p>处置分类</p><p>枚举值：</p><ul><li>emergency： 紧急风险治理</li><li>expose： 边界管控</li><li>asset_weakness： 云资产加固</li><li>safety_protection： 安全防护提升</li><li>optimize： 深度优化</li></ul>
+     * @param Classify <p>处置分类</p><p>枚举值：</p><ul><li>emergency： 紧急风险治理</li><li>expose： 边界管控</li><li>asset_weakness： 云资产加固</li><li>safety_protection： 安全防护提升</li><li>optimize： 深度优化</li></ul>
      */
     public void setClassify(String Classify) {
         this.Classify = Classify;

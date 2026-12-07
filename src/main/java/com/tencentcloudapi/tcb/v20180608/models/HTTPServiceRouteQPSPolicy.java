@@ -24,46 +24,46 @@ import java.util.HashMap;
 public class HTTPServiceRouteQPSPolicy extends AbstractModel {
 
     /**
-    * QPS值，每秒请求次数
+    * <p>总QPS限制，0 或者-1 表示不限制</p><p>取值范围：[100, 100000]</p><p>默认值：0</p>
     */
     @SerializedName("QPSTotal")
     @Expose
     private Long QPSTotal;
 
     /**
-    * 客户端限频配置
+    * <p>客户端限频配置</p>
     */
     @SerializedName("QPSPerClient")
     @Expose
     private HTTPServiceQPSPerClient QPSPerClient;
 
     /**
-     * Get QPS值，每秒请求次数 
-     * @return QPSTotal QPS值，每秒请求次数
+     * Get <p>总QPS限制，0 或者-1 表示不限制</p><p>取值范围：[100, 100000]</p><p>默认值：0</p> 
+     * @return QPSTotal <p>总QPS限制，0 或者-1 表示不限制</p><p>取值范围：[100, 100000]</p><p>默认值：0</p>
      */
     public Long getQPSTotal() {
         return this.QPSTotal;
     }
 
     /**
-     * Set QPS值，每秒请求次数
-     * @param QPSTotal QPS值，每秒请求次数
+     * Set <p>总QPS限制，0 或者-1 表示不限制</p><p>取值范围：[100, 100000]</p><p>默认值：0</p>
+     * @param QPSTotal <p>总QPS限制，0 或者-1 表示不限制</p><p>取值范围：[100, 100000]</p><p>默认值：0</p>
      */
     public void setQPSTotal(Long QPSTotal) {
         this.QPSTotal = QPSTotal;
     }
 
     /**
-     * Get 客户端限频配置 
-     * @return QPSPerClient 客户端限频配置
+     * Get <p>客户端限频配置</p> 
+     * @return QPSPerClient <p>客户端限频配置</p>
      */
     public HTTPServiceQPSPerClient getQPSPerClient() {
         return this.QPSPerClient;
     }
 
     /**
-     * Set 客户端限频配置
-     * @param QPSPerClient 客户端限频配置
+     * Set <p>客户端限频配置</p>
+     * @param QPSPerClient <p>客户端限频配置</p>
      */
     public void setQPSPerClient(HTTPServiceQPSPerClient QPSPerClient) {
         this.QPSPerClient = QPSPerClient;

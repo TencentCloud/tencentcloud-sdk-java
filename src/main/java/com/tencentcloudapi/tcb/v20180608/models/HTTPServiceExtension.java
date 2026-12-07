@@ -38,6 +38,13 @@ public class HTTPServiceExtension extends AbstractModel {
     private HTTPServiceCacheSet Cache;
 
     /**
+    * <p>安全防控配置，支持 RefererControl 防盗链、IPControl IP 黑白名单、UAControl UA 过滤三个模块</p>
+    */
+    @SerializedName("Security")
+    @Expose
+    private HTTPServiceSecuritySet Security;
+
+    /**
      * Get <p>添加请求头列表</p> 
      * @return HeadersHandler <p>添加请求头列表</p>
      */
@@ -69,6 +76,22 @@ public class HTTPServiceExtension extends AbstractModel {
         this.Cache = Cache;
     }
 
+    /**
+     * Get <p>安全防控配置，支持 RefererControl 防盗链、IPControl IP 黑白名单、UAControl UA 过滤三个模块</p> 
+     * @return Security <p>安全防控配置，支持 RefererControl 防盗链、IPControl IP 黑白名单、UAControl UA 过滤三个模块</p>
+     */
+    public HTTPServiceSecuritySet getSecurity() {
+        return this.Security;
+    }
+
+    /**
+     * Set <p>安全防控配置，支持 RefererControl 防盗链、IPControl IP 黑白名单、UAControl UA 过滤三个模块</p>
+     * @param Security <p>安全防控配置，支持 RefererControl 防盗链、IPControl IP 黑白名单、UAControl UA 过滤三个模块</p>
+     */
+    public void setSecurity(HTTPServiceSecuritySet Security) {
+        this.Security = Security;
+    }
+
     public HTTPServiceExtension() {
     }
 
@@ -83,6 +106,9 @@ public class HTTPServiceExtension extends AbstractModel {
         if (source.Cache != null) {
             this.Cache = new HTTPServiceCacheSet(source.Cache);
         }
+        if (source.Security != null) {
+            this.Security = new HTTPServiceSecuritySet(source.Security);
+        }
     }
 
 
@@ -92,6 +118,7 @@ public class HTTPServiceExtension extends AbstractModel {
     public void toMap(HashMap<String, String> map, String prefix) {
         this.setParamObj(map, prefix + "HeadersHandler.", this.HeadersHandler);
         this.setParamObj(map, prefix + "Cache.", this.Cache);
+        this.setParamObj(map, prefix + "Security.", this.Security);
 
     }
 }

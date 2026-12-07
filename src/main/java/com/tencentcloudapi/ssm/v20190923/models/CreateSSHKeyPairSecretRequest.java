@@ -80,6 +80,13 @@ public class CreateSSHKeyPairSecretRequest extends AbstractModel {
     private Long EncryptType;
 
     /**
+    * <p>创建凭据的目标腾讯云主账号 UIN。</p><p>参数格式：十进制主账号 UIN 字符串。</p><p>不传或传入当前账号 UIN 时，在当前账号下创建；为其他账号创建时，需满足相应的账号关系、角色和权限要求。</p>
+    */
+    @SerializedName("OwnerUin")
+    @Expose
+    private String OwnerUin;
+
+    /**
      * Get <p>凭据名称，同一region内不可重复，最长128字节，使用字母、数字或者 - _ 的组合，第一个字符必须为字母或者数字。</p> 
      * @return SecretName <p>凭据名称，同一region内不可重复，最长128字节，使用字母、数字或者 - _ 的组合，第一个字符必须为字母或者数字。</p>
      */
@@ -207,6 +214,22 @@ public class CreateSSHKeyPairSecretRequest extends AbstractModel {
         this.EncryptType = EncryptType;
     }
 
+    /**
+     * Get <p>创建凭据的目标腾讯云主账号 UIN。</p><p>参数格式：十进制主账号 UIN 字符串。</p><p>不传或传入当前账号 UIN 时，在当前账号下创建；为其他账号创建时，需满足相应的账号关系、角色和权限要求。</p> 
+     * @return OwnerUin <p>创建凭据的目标腾讯云主账号 UIN。</p><p>参数格式：十进制主账号 UIN 字符串。</p><p>不传或传入当前账号 UIN 时，在当前账号下创建；为其他账号创建时，需满足相应的账号关系、角色和权限要求。</p>
+     */
+    public String getOwnerUin() {
+        return this.OwnerUin;
+    }
+
+    /**
+     * Set <p>创建凭据的目标腾讯云主账号 UIN。</p><p>参数格式：十进制主账号 UIN 字符串。</p><p>不传或传入当前账号 UIN 时，在当前账号下创建；为其他账号创建时，需满足相应的账号关系、角色和权限要求。</p>
+     * @param OwnerUin <p>创建凭据的目标腾讯云主账号 UIN。</p><p>参数格式：十进制主账号 UIN 字符串。</p><p>不传或传入当前账号 UIN 时，在当前账号下创建；为其他账号创建时，需满足相应的账号关系、角色和权限要求。</p>
+     */
+    public void setOwnerUin(String OwnerUin) {
+        this.OwnerUin = OwnerUin;
+    }
+
     public CreateSSHKeyPairSecretRequest() {
     }
 
@@ -242,6 +265,9 @@ public class CreateSSHKeyPairSecretRequest extends AbstractModel {
         if (source.EncryptType != null) {
             this.EncryptType = new Long(source.EncryptType);
         }
+        if (source.OwnerUin != null) {
+            this.OwnerUin = new String(source.OwnerUin);
+        }
     }
 
 
@@ -257,6 +283,7 @@ public class CreateSSHKeyPairSecretRequest extends AbstractModel {
         this.setParamSimple(map, prefix + "SSHKeyName", this.SSHKeyName);
         this.setParamSimple(map, prefix + "KmsHsmClusterId", this.KmsHsmClusterId);
         this.setParamSimple(map, prefix + "EncryptType", this.EncryptType);
+        this.setParamSimple(map, prefix + "OwnerUin", this.OwnerUin);
 
     }
 }

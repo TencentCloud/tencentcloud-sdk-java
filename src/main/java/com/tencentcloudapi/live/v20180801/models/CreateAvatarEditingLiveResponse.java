@@ -45,6 +45,13 @@ public class CreateAvatarEditingLiveResponse extends AbstractModel {
     private String ChannelId;
 
     /**
+    * <p>转推任务ID</p>
+    */
+    @SerializedName("RelayTaskId")
+    @Expose
+    private String RelayTaskId;
+
+    /**
     * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
     */
     @SerializedName("RequestId")
@@ -100,6 +107,22 @@ public class CreateAvatarEditingLiveResponse extends AbstractModel {
     }
 
     /**
+     * Get <p>转推任务ID</p> 
+     * @return RelayTaskId <p>转推任务ID</p>
+     */
+    public String getRelayTaskId() {
+        return this.RelayTaskId;
+    }
+
+    /**
+     * Set <p>转推任务ID</p>
+     * @param RelayTaskId <p>转推任务ID</p>
+     */
+    public void setRelayTaskId(String RelayTaskId) {
+        this.RelayTaskId = RelayTaskId;
+    }
+
+    /**
      * Get 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。 
      * @return RequestId 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
      */
@@ -132,6 +155,9 @@ public class CreateAvatarEditingLiveResponse extends AbstractModel {
         if (source.ChannelId != null) {
             this.ChannelId = new String(source.ChannelId);
         }
+        if (source.RelayTaskId != null) {
+            this.RelayTaskId = new String(source.RelayTaskId);
+        }
         if (source.RequestId != null) {
             this.RequestId = new String(source.RequestId);
         }
@@ -145,6 +171,7 @@ public class CreateAvatarEditingLiveResponse extends AbstractModel {
         this.setParamSimple(map, prefix + "LiveId", this.LiveId);
         this.setParamSimple(map, prefix + "Status", this.Status);
         this.setParamSimple(map, prefix + "ChannelId", this.ChannelId);
+        this.setParamSimple(map, prefix + "RelayTaskId", this.RelayTaskId);
         this.setParamSimple(map, prefix + "RequestId", this.RequestId);
 
     }

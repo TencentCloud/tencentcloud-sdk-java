@@ -87,7 +87,7 @@ public class ModifyRecordRequest extends AbstractModel {
     private Long MX;
 
     /**
-    * <p>TTL，范围1-604800，不同等级域名最小值不同。</p>
+    * <p>TTL，范围1-604800（单位：秒），不同等级域名最小值不同。</p>
     */
     @SerializedName("TTL")
     @Expose
@@ -266,16 +266,16 @@ public class ModifyRecordRequest extends AbstractModel {
     }
 
     /**
-     * Get <p>TTL，范围1-604800，不同等级域名最小值不同。</p> 
-     * @return TTL <p>TTL，范围1-604800，不同等级域名最小值不同。</p>
+     * Get <p>TTL，范围1-604800（单位：秒），不同等级域名最小值不同。</p> 
+     * @return TTL <p>TTL，范围1-604800（单位：秒），不同等级域名最小值不同。</p>
      */
     public Long getTTL() {
         return this.TTL;
     }
 
     /**
-     * Set <p>TTL，范围1-604800，不同等级域名最小值不同。</p>
-     * @param TTL <p>TTL，范围1-604800，不同等级域名最小值不同。</p>
+     * Set <p>TTL，范围1-604800（单位：秒），不同等级域名最小值不同。</p>
+     * @param TTL <p>TTL，范围1-604800（单位：秒），不同等级域名最小值不同。</p>
      */
     public void setTTL(Long TTL) {
         this.TTL = TTL;

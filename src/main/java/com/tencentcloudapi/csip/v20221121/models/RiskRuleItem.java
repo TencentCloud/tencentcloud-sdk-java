@@ -24,184 +24,184 @@ import java.util.HashMap;
 public class RiskRuleItem extends AbstractModel {
 
     /**
-    * 风险检查项ID
+    * <p>风险检查项ID</p>
     */
     @SerializedName("ItemId")
     @Expose
     private String ItemId;
 
     /**
-    * 云厂商名称
+    * <p>云厂商名称</p>
     */
     @SerializedName("Provider")
     @Expose
     private String Provider;
 
     /**
-    * 实例类型
+    * <p>实例类型</p>
     */
     @SerializedName("InstanceType")
     @Expose
     private String InstanceType;
 
     /**
-    * 实例类型名称
+    * <p>实例类型名称</p>
     */
     @SerializedName("InstanceName")
     @Expose
     private String InstanceName;
 
     /**
-    * 风险名称
+    * <p>风险名称</p>
     */
     @SerializedName("RiskTitle")
     @Expose
     private String RiskTitle;
 
     /**
-    * 检查类型
+    * <p>检查类型</p><p>枚举值：</p><ul><li>network_security： 网络安全</li><li>data_security： 数据安全</li><li>account_security： 账号安全</li><li>basic_security： 基础安全</li><li>security_audit： 安全审计</li><li>config_security： 配置安全</li><li>auth_control： 鉴权管控</li><li>permission_control： 鉴权管控</li></ul>
     */
     @SerializedName("CheckType")
     @Expose
     private String CheckType;
 
     /**
-    * 风险等级
+    * <p>风险等级</p><p>枚举值：</p><ul><li>critical： 严重</li><li>high： 高</li><li>medium： 中</li><li>low： 低</li></ul>
     */
     @SerializedName("Severity")
     @Expose
     private String Severity;
 
     /**
-    * 风险危害
+    * <p>风险危害</p>
     */
     @SerializedName("RiskInfluence")
     @Expose
     private String RiskInfluence;
 
     /**
-     * Get 风险检查项ID 
-     * @return ItemId 风险检查项ID
+     * Get <p>风险检查项ID</p> 
+     * @return ItemId <p>风险检查项ID</p>
      */
     public String getItemId() {
         return this.ItemId;
     }
 
     /**
-     * Set 风险检查项ID
-     * @param ItemId 风险检查项ID
+     * Set <p>风险检查项ID</p>
+     * @param ItemId <p>风险检查项ID</p>
      */
     public void setItemId(String ItemId) {
         this.ItemId = ItemId;
     }
 
     /**
-     * Get 云厂商名称 
-     * @return Provider 云厂商名称
+     * Get <p>云厂商名称</p> 
+     * @return Provider <p>云厂商名称</p>
      */
     public String getProvider() {
         return this.Provider;
     }
 
     /**
-     * Set 云厂商名称
-     * @param Provider 云厂商名称
+     * Set <p>云厂商名称</p>
+     * @param Provider <p>云厂商名称</p>
      */
     public void setProvider(String Provider) {
         this.Provider = Provider;
     }
 
     /**
-     * Get 实例类型 
-     * @return InstanceType 实例类型
+     * Get <p>实例类型</p> 
+     * @return InstanceType <p>实例类型</p>
      */
     public String getInstanceType() {
         return this.InstanceType;
     }
 
     /**
-     * Set 实例类型
-     * @param InstanceType 实例类型
+     * Set <p>实例类型</p>
+     * @param InstanceType <p>实例类型</p>
      */
     public void setInstanceType(String InstanceType) {
         this.InstanceType = InstanceType;
     }
 
     /**
-     * Get 实例类型名称 
-     * @return InstanceName 实例类型名称
+     * Get <p>实例类型名称</p> 
+     * @return InstanceName <p>实例类型名称</p>
      */
     public String getInstanceName() {
         return this.InstanceName;
     }
 
     /**
-     * Set 实例类型名称
-     * @param InstanceName 实例类型名称
+     * Set <p>实例类型名称</p>
+     * @param InstanceName <p>实例类型名称</p>
      */
     public void setInstanceName(String InstanceName) {
         this.InstanceName = InstanceName;
     }
 
     /**
-     * Get 风险名称 
-     * @return RiskTitle 风险名称
+     * Get <p>风险名称</p> 
+     * @return RiskTitle <p>风险名称</p>
      */
     public String getRiskTitle() {
         return this.RiskTitle;
     }
 
     /**
-     * Set 风险名称
-     * @param RiskTitle 风险名称
+     * Set <p>风险名称</p>
+     * @param RiskTitle <p>风险名称</p>
      */
     public void setRiskTitle(String RiskTitle) {
         this.RiskTitle = RiskTitle;
     }
 
     /**
-     * Get 检查类型 
-     * @return CheckType 检查类型
+     * Get <p>检查类型</p><p>枚举值：</p><ul><li>network_security： 网络安全</li><li>data_security： 数据安全</li><li>account_security： 账号安全</li><li>basic_security： 基础安全</li><li>security_audit： 安全审计</li><li>config_security： 配置安全</li><li>auth_control： 鉴权管控</li><li>permission_control： 鉴权管控</li></ul> 
+     * @return CheckType <p>检查类型</p><p>枚举值：</p><ul><li>network_security： 网络安全</li><li>data_security： 数据安全</li><li>account_security： 账号安全</li><li>basic_security： 基础安全</li><li>security_audit： 安全审计</li><li>config_security： 配置安全</li><li>auth_control： 鉴权管控</li><li>permission_control： 鉴权管控</li></ul>
      */
     public String getCheckType() {
         return this.CheckType;
     }
 
     /**
-     * Set 检查类型
-     * @param CheckType 检查类型
+     * Set <p>检查类型</p><p>枚举值：</p><ul><li>network_security： 网络安全</li><li>data_security： 数据安全</li><li>account_security： 账号安全</li><li>basic_security： 基础安全</li><li>security_audit： 安全审计</li><li>config_security： 配置安全</li><li>auth_control： 鉴权管控</li><li>permission_control： 鉴权管控</li></ul>
+     * @param CheckType <p>检查类型</p><p>枚举值：</p><ul><li>network_security： 网络安全</li><li>data_security： 数据安全</li><li>account_security： 账号安全</li><li>basic_security： 基础安全</li><li>security_audit： 安全审计</li><li>config_security： 配置安全</li><li>auth_control： 鉴权管控</li><li>permission_control： 鉴权管控</li></ul>
      */
     public void setCheckType(String CheckType) {
         this.CheckType = CheckType;
     }
 
     /**
-     * Get 风险等级 
-     * @return Severity 风险等级
+     * Get <p>风险等级</p><p>枚举值：</p><ul><li>critical： 严重</li><li>high： 高</li><li>medium： 中</li><li>low： 低</li></ul> 
+     * @return Severity <p>风险等级</p><p>枚举值：</p><ul><li>critical： 严重</li><li>high： 高</li><li>medium： 中</li><li>low： 低</li></ul>
      */
     public String getSeverity() {
         return this.Severity;
     }
 
     /**
-     * Set 风险等级
-     * @param Severity 风险等级
+     * Set <p>风险等级</p><p>枚举值：</p><ul><li>critical： 严重</li><li>high： 高</li><li>medium： 中</li><li>low： 低</li></ul>
+     * @param Severity <p>风险等级</p><p>枚举值：</p><ul><li>critical： 严重</li><li>high： 高</li><li>medium： 中</li><li>low： 低</li></ul>
      */
     public void setSeverity(String Severity) {
         this.Severity = Severity;
     }
 
     /**
-     * Get 风险危害 
-     * @return RiskInfluence 风险危害
+     * Get <p>风险危害</p> 
+     * @return RiskInfluence <p>风险危害</p>
      */
     public String getRiskInfluence() {
         return this.RiskInfluence;
     }
 
     /**
-     * Set 风险危害
-     * @param RiskInfluence 风险危害
+     * Set <p>风险危害</p>
+     * @param RiskInfluence <p>风险危害</p>
      */
     public void setRiskInfluence(String RiskInfluence) {
         this.RiskInfluence = RiskInfluence;

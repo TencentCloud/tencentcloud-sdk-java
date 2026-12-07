@@ -24,7 +24,7 @@ import java.util.HashMap;
 public class CreateSyncJobResponse extends AbstractModel {
 
     /**
-    * 同步任务ids
+    * <p>同步任务ids</p>
     */
     @SerializedName("JobIds")
     @Expose
@@ -38,16 +38,16 @@ public class CreateSyncJobResponse extends AbstractModel {
     private String RequestId;
 
     /**
-     * Get 同步任务ids 
-     * @return JobIds 同步任务ids
+     * Get <p>同步任务ids</p> 
+     * @return JobIds <p>同步任务ids</p>
      */
     public String [] getJobIds() {
         return this.JobIds;
     }
 
     /**
-     * Set 同步任务ids
-     * @param JobIds 同步任务ids
+     * Set <p>同步任务ids</p>
+     * @param JobIds <p>同步任务ids</p>
      */
     public void setJobIds(String [] JobIds) {
         this.JobIds = JobIds;

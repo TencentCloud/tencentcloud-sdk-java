@@ -24,7 +24,7 @@ import java.util.HashMap;
 public class ConfigureSyncJobRequest extends AbstractModel {
 
     /**
-    * <p>同步实例id（即标识一个同步作业），形如sync-werwfs23，可通过<a href="https://cloud.tencent.com/document/product/571/82103">DescribeSyncJobs</a>接口获取。</p>
+    * <p>同步实例id（即标识一个同步作业），形如sync-werwfs23，可通过<a href="https://cloud.tencent.com/document/product/571/82103">DescribeSyncJobs</a>接口获取。双向同步任务须传主任务id。</p>
     */
     @SerializedName("JobId")
     @Expose
@@ -52,7 +52,7 @@ public class ConfigureSyncJobRequest extends AbstractModel {
     private Objects Objects;
 
     /**
-    * <p>同步任务名称</p>
+    * <p>同步任务名称，长度限制为[1,128]</p>
     */
     @SerializedName("JobName")
     @Expose
@@ -136,6 +136,13 @@ public class ConfigureSyncJobRequest extends AbstractModel {
     private Options Options;
 
     /**
+    * <p>反向链路的同步选项，仅SyncTopology为twoWay时有效。其中仅ConflictHandleType、ConflictHandleOption对反向链路生效，InitType需不传或传None(仅增量)，其余字段传入无效、由后端按正向配置自动生成。其他入参均作用于正向链路。</p>
+    */
+    @SerializedName("ReverseOptions")
+    @Expose
+    private Options ReverseOptions;
+
+    /**
     * <p>自动重试的时间段、可设置5至720分钟、0表示不重试</p>
     */
     @SerializedName("AutoRetryTimeRangeMinutes")
@@ -143,16 +150,23 @@ public class ConfigureSyncJobRequest extends AbstractModel {
     private Long AutoRetryTimeRangeMinutes;
 
     /**
-     * Get <p>同步实例id（即标识一个同步作业），形如sync-werwfs23，可通过<a href="https://cloud.tencent.com/document/product/571/82103">DescribeSyncJobs</a>接口获取。</p> 
-     * @return JobId <p>同步实例id（即标识一个同步作业），形如sync-werwfs23，可通过<a href="https://cloud.tencent.com/document/product/571/82103">DescribeSyncJobs</a>接口获取。</p>
+    * <p>同步拓扑，须与任务创建时的拓扑一致，否则报错。不传视为oneWay。</p><p>枚举值：</p><ul><li>oneWay： 单向同步，默认值</li><li>twoWay： 双向同步</li></ul>
+    */
+    @SerializedName("SyncTopology")
+    @Expose
+    private String SyncTopology;
+
+    /**
+     * Get <p>同步实例id（即标识一个同步作业），形如sync-werwfs23，可通过<a href="https://cloud.tencent.com/document/product/571/82103">DescribeSyncJobs</a>接口获取。双向同步任务须传主任务id。</p> 
+     * @return JobId <p>同步实例id（即标识一个同步作业），形如sync-werwfs23，可通过<a href="https://cloud.tencent.com/document/product/571/82103">DescribeSyncJobs</a>接口获取。双向同步任务须传主任务id。</p>
      */
     public String getJobId() {
         return this.JobId;
     }
 
     /**
-     * Set <p>同步实例id（即标识一个同步作业），形如sync-werwfs23，可通过<a href="https://cloud.tencent.com/document/product/571/82103">DescribeSyncJobs</a>接口获取。</p>
-     * @param JobId <p>同步实例id（即标识一个同步作业），形如sync-werwfs23，可通过<a href="https://cloud.tencent.com/document/product/571/82103">DescribeSyncJobs</a>接口获取。</p>
+     * Set <p>同步实例id（即标识一个同步作业），形如sync-werwfs23，可通过<a href="https://cloud.tencent.com/document/product/571/82103">DescribeSyncJobs</a>接口获取。双向同步任务须传主任务id。</p>
+     * @param JobId <p>同步实例id（即标识一个同步作业），形如sync-werwfs23，可通过<a href="https://cloud.tencent.com/document/product/571/82103">DescribeSyncJobs</a>接口获取。双向同步任务须传主任务id。</p>
      */
     public void setJobId(String JobId) {
         this.JobId = JobId;
@@ -207,16 +221,16 @@ public class ConfigureSyncJobRequest extends AbstractModel {
     }
 
     /**
-     * Get <p>同步任务名称</p> 
-     * @return JobName <p>同步任务名称</p>
+     * Get <p>同步任务名称，长度限制为[1,128]</p> 
+     * @return JobName <p>同步任务名称，长度限制为[1,128]</p>
      */
     public String getJobName() {
         return this.JobName;
     }
 
     /**
-     * Set <p>同步任务名称</p>
-     * @param JobName <p>同步任务名称</p>
+     * Set <p>同步任务名称，长度限制为[1,128]</p>
+     * @param JobName <p>同步任务名称，长度限制为[1,128]</p>
      */
     public void setJobName(String JobName) {
         this.JobName = JobName;
@@ -399,6 +413,22 @@ public class ConfigureSyncJobRequest extends AbstractModel {
     }
 
     /**
+     * Get <p>反向链路的同步选项，仅SyncTopology为twoWay时有效。其中仅ConflictHandleType、ConflictHandleOption对反向链路生效，InitType需不传或传None(仅增量)，其余字段传入无效、由后端按正向配置自动生成。其他入参均作用于正向链路。</p> 
+     * @return ReverseOptions <p>反向链路的同步选项，仅SyncTopology为twoWay时有效。其中仅ConflictHandleType、ConflictHandleOption对反向链路生效，InitType需不传或传None(仅增量)，其余字段传入无效、由后端按正向配置自动生成。其他入参均作用于正向链路。</p>
+     */
+    public Options getReverseOptions() {
+        return this.ReverseOptions;
+    }
+
+    /**
+     * Set <p>反向链路的同步选项，仅SyncTopology为twoWay时有效。其中仅ConflictHandleType、ConflictHandleOption对反向链路生效，InitType需不传或传None(仅增量)，其余字段传入无效、由后端按正向配置自动生成。其他入参均作用于正向链路。</p>
+     * @param ReverseOptions <p>反向链路的同步选项，仅SyncTopology为twoWay时有效。其中仅ConflictHandleType、ConflictHandleOption对反向链路生效，InitType需不传或传None(仅增量)，其余字段传入无效、由后端按正向配置自动生成。其他入参均作用于正向链路。</p>
+     */
+    public void setReverseOptions(Options ReverseOptions) {
+        this.ReverseOptions = ReverseOptions;
+    }
+
+    /**
      * Get <p>自动重试的时间段、可设置5至720分钟、0表示不重试</p> 
      * @return AutoRetryTimeRangeMinutes <p>自动重试的时间段、可设置5至720分钟、0表示不重试</p>
      */
@@ -412,6 +442,22 @@ public class ConfigureSyncJobRequest extends AbstractModel {
      */
     public void setAutoRetryTimeRangeMinutes(Long AutoRetryTimeRangeMinutes) {
         this.AutoRetryTimeRangeMinutes = AutoRetryTimeRangeMinutes;
+    }
+
+    /**
+     * Get <p>同步拓扑，须与任务创建时的拓扑一致，否则报错。不传视为oneWay。</p><p>枚举值：</p><ul><li>oneWay： 单向同步，默认值</li><li>twoWay： 双向同步</li></ul> 
+     * @return SyncTopology <p>同步拓扑，须与任务创建时的拓扑一致，否则报错。不传视为oneWay。</p><p>枚举值：</p><ul><li>oneWay： 单向同步，默认值</li><li>twoWay： 双向同步</li></ul>
+     */
+    public String getSyncTopology() {
+        return this.SyncTopology;
+    }
+
+    /**
+     * Set <p>同步拓扑，须与任务创建时的拓扑一致，否则报错。不传视为oneWay。</p><p>枚举值：</p><ul><li>oneWay： 单向同步，默认值</li><li>twoWay： 双向同步</li></ul>
+     * @param SyncTopology <p>同步拓扑，须与任务创建时的拓扑一致，否则报错。不传视为oneWay。</p><p>枚举值：</p><ul><li>oneWay： 单向同步，默认值</li><li>twoWay： 双向同步</li></ul>
+     */
+    public void setSyncTopology(String SyncTopology) {
+        this.SyncTopology = SyncTopology;
     }
 
     public ConfigureSyncJobRequest() {
@@ -470,8 +516,14 @@ public class ConfigureSyncJobRequest extends AbstractModel {
         if (source.Options != null) {
             this.Options = new Options(source.Options);
         }
+        if (source.ReverseOptions != null) {
+            this.ReverseOptions = new Options(source.ReverseOptions);
+        }
         if (source.AutoRetryTimeRangeMinutes != null) {
             this.AutoRetryTimeRangeMinutes = new Long(source.AutoRetryTimeRangeMinutes);
+        }
+        if (source.SyncTopology != null) {
+            this.SyncTopology = new String(source.SyncTopology);
         }
     }
 
@@ -496,7 +548,9 @@ public class ConfigureSyncJobRequest extends AbstractModel {
         this.setParamObj(map, prefix + "DstInfos.", this.DstInfos);
         this.setParamSimple(map, prefix + "DstNodeType", this.DstNodeType);
         this.setParamObj(map, prefix + "Options.", this.Options);
+        this.setParamObj(map, prefix + "ReverseOptions.", this.ReverseOptions);
         this.setParamSimple(map, prefix + "AutoRetryTimeRangeMinutes", this.AutoRetryTimeRangeMinutes);
+        this.setParamSimple(map, prefix + "SyncTopology", this.SyncTopology);
 
     }
 }

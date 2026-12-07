@@ -24,46 +24,46 @@ import java.util.HashMap;
 public class CreateDomainBatchRequest extends AbstractModel {
 
     /**
-    * 域名数组
+    * <p>域名数组</p>
     */
     @SerializedName("DomainList")
     @Expose
     private String [] DomainList;
 
     /**
-    * 每个域名添加 @ 和 www 的 A 记录值，记录值为IP，如果不传此参数或者传空，将只添加域名，不添加记录。
+    * <p>每个域名添加 @ 和 www 的 A 记录值，记录值为IP，如果不传此参数或者传空，将只添加域名，不添加记录。</p>
     */
     @SerializedName("RecordValue")
     @Expose
     private String RecordValue;
 
     /**
-     * Get 域名数组 
-     * @return DomainList 域名数组
+     * Get <p>域名数组</p> 
+     * @return DomainList <p>域名数组</p>
      */
     public String [] getDomainList() {
         return this.DomainList;
     }
 
     /**
-     * Set 域名数组
-     * @param DomainList 域名数组
+     * Set <p>域名数组</p>
+     * @param DomainList <p>域名数组</p>
      */
     public void setDomainList(String [] DomainList) {
         this.DomainList = DomainList;
     }
 
     /**
-     * Get 每个域名添加 @ 和 www 的 A 记录值，记录值为IP，如果不传此参数或者传空，将只添加域名，不添加记录。 
-     * @return RecordValue 每个域名添加 @ 和 www 的 A 记录值，记录值为IP，如果不传此参数或者传空，将只添加域名，不添加记录。
+     * Get <p>每个域名添加 @ 和 www 的 A 记录值，记录值为IP，如果不传此参数或者传空，将只添加域名，不添加记录。</p> 
+     * @return RecordValue <p>每个域名添加 @ 和 www 的 A 记录值，记录值为IP，如果不传此参数或者传空，将只添加域名，不添加记录。</p>
      */
     public String getRecordValue() {
         return this.RecordValue;
     }
 
     /**
-     * Set 每个域名添加 @ 和 www 的 A 记录值，记录值为IP，如果不传此参数或者传空，将只添加域名，不添加记录。
-     * @param RecordValue 每个域名添加 @ 和 www 的 A 记录值，记录值为IP，如果不传此参数或者传空，将只添加域名，不添加记录。
+     * Set <p>每个域名添加 @ 和 www 的 A 记录值，记录值为IP，如果不传此参数或者传空，将只添加域名，不添加记录。</p>
+     * @param RecordValue <p>每个域名添加 @ 和 www 的 A 记录值，记录值为IP，如果不传此参数或者传空，将只添加域名，不添加记录。</p>
      */
     public void setRecordValue(String RecordValue) {
         this.RecordValue = RecordValue;

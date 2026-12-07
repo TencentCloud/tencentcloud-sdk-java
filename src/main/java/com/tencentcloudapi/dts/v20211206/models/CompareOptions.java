@@ -24,35 +24,35 @@ import java.util.HashMap;
 public class CompareOptions extends AbstractModel {
 
     /**
-    * 对比方式：dataCheck(完整数据对比)、sampleDataCheck(抽样数据对比)、rowsCount(行数对比), 默认为dataCheck
+    * <p>对比方式：dataCheck(完整数据对比)、sampleDataCheck(抽样数据对比)、rowsCount(行数对比), 默认为dataCheck</p>
     */
     @SerializedName("Method")
     @Expose
     private String Method;
 
     /**
-    * 抽样比例;范围0,100。默认为100
+    * <p>抽样比例;范围0,100。默认为100</p>
     */
     @SerializedName("SampleRate")
     @Expose
     private Long SampleRate;
 
     /**
-    * 线程数，取值1-8，默认为1
+    * <p>线程数，取值1-8，默认为1</p>
     */
     @SerializedName("ThreadCount")
     @Expose
     private Long ThreadCount;
 
     /**
-    * 对比类型：builtin（内置校验）、independent（独立校验）。默认为builtin，mongodb及redis链路不支持独立校验。
+    * <p>对比类型：builtin（内置校验）、independent（独立校验）。默认为builtin，mongodb及redis链路不支持独立校验。</p>
     */
     @SerializedName("Type")
     @Expose
     private String Type;
 
     /**
-    * 校验类型，枚举值：structureCheck-结构校验(目前仅postgresql支持)、full-全量校验、increment-增量校验(如果勾选了增量校验，Method只能选dataCheck)、advanceObject-数据库信息校验(目前仅mongodb支持) 
+    * <p>校验类型，枚举值：structureCheck-结构校验(目前仅postgresql支持)、full-全量校验、increment-增量校验(如果勾选了增量校验，Method只能选dataCheck)、advanceObject-数据库信息校验(目前仅mongodb支持)</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("CompareMode")
@@ -60,87 +60,87 @@ public class CompareOptions extends AbstractModel {
     private String [] CompareMode;
 
     /**
-    * 复检次数
+    * <p>复检次数</p>
     */
     @SerializedName("ReCheckTime")
     @Expose
     private Long ReCheckTime;
 
     /**
-    * 复检时间间隔，单位为分钟，取值 1-60
+    * <p>复检时间间隔，单位为分钟，取值 1-60</p>
     */
     @SerializedName("ReCheckInterval")
     @Expose
     private Long ReCheckInterval;
 
     /**
-     * Get 对比方式：dataCheck(完整数据对比)、sampleDataCheck(抽样数据对比)、rowsCount(行数对比), 默认为dataCheck 
-     * @return Method 对比方式：dataCheck(完整数据对比)、sampleDataCheck(抽样数据对比)、rowsCount(行数对比), 默认为dataCheck
+     * Get <p>对比方式：dataCheck(完整数据对比)、sampleDataCheck(抽样数据对比)、rowsCount(行数对比), 默认为dataCheck</p> 
+     * @return Method <p>对比方式：dataCheck(完整数据对比)、sampleDataCheck(抽样数据对比)、rowsCount(行数对比), 默认为dataCheck</p>
      */
     public String getMethod() {
         return this.Method;
     }
 
     /**
-     * Set 对比方式：dataCheck(完整数据对比)、sampleDataCheck(抽样数据对比)、rowsCount(行数对比), 默认为dataCheck
-     * @param Method 对比方式：dataCheck(完整数据对比)、sampleDataCheck(抽样数据对比)、rowsCount(行数对比), 默认为dataCheck
+     * Set <p>对比方式：dataCheck(完整数据对比)、sampleDataCheck(抽样数据对比)、rowsCount(行数对比), 默认为dataCheck</p>
+     * @param Method <p>对比方式：dataCheck(完整数据对比)、sampleDataCheck(抽样数据对比)、rowsCount(行数对比), 默认为dataCheck</p>
      */
     public void setMethod(String Method) {
         this.Method = Method;
     }
 
     /**
-     * Get 抽样比例;范围0,100。默认为100 
-     * @return SampleRate 抽样比例;范围0,100。默认为100
+     * Get <p>抽样比例;范围0,100。默认为100</p> 
+     * @return SampleRate <p>抽样比例;范围0,100。默认为100</p>
      */
     public Long getSampleRate() {
         return this.SampleRate;
     }
 
     /**
-     * Set 抽样比例;范围0,100。默认为100
-     * @param SampleRate 抽样比例;范围0,100。默认为100
+     * Set <p>抽样比例;范围0,100。默认为100</p>
+     * @param SampleRate <p>抽样比例;范围0,100。默认为100</p>
      */
     public void setSampleRate(Long SampleRate) {
         this.SampleRate = SampleRate;
     }
 
     /**
-     * Get 线程数，取值1-8，默认为1 
-     * @return ThreadCount 线程数，取值1-8，默认为1
+     * Get <p>线程数，取值1-8，默认为1</p> 
+     * @return ThreadCount <p>线程数，取值1-8，默认为1</p>
      */
     public Long getThreadCount() {
         return this.ThreadCount;
     }
 
     /**
-     * Set 线程数，取值1-8，默认为1
-     * @param ThreadCount 线程数，取值1-8，默认为1
+     * Set <p>线程数，取值1-8，默认为1</p>
+     * @param ThreadCount <p>线程数，取值1-8，默认为1</p>
      */
     public void setThreadCount(Long ThreadCount) {
         this.ThreadCount = ThreadCount;
     }
 
     /**
-     * Get 对比类型：builtin（内置校验）、independent（独立校验）。默认为builtin，mongodb及redis链路不支持独立校验。 
-     * @return Type 对比类型：builtin（内置校验）、independent（独立校验）。默认为builtin，mongodb及redis链路不支持独立校验。
+     * Get <p>对比类型：builtin（内置校验）、independent（独立校验）。默认为builtin，mongodb及redis链路不支持独立校验。</p> 
+     * @return Type <p>对比类型：builtin（内置校验）、independent（独立校验）。默认为builtin，mongodb及redis链路不支持独立校验。</p>
      */
     public String getType() {
         return this.Type;
     }
 
     /**
-     * Set 对比类型：builtin（内置校验）、independent（独立校验）。默认为builtin，mongodb及redis链路不支持独立校验。
-     * @param Type 对比类型：builtin（内置校验）、independent（独立校验）。默认为builtin，mongodb及redis链路不支持独立校验。
+     * Set <p>对比类型：builtin（内置校验）、independent（独立校验）。默认为builtin，mongodb及redis链路不支持独立校验。</p>
+     * @param Type <p>对比类型：builtin（内置校验）、independent（独立校验）。默认为builtin，mongodb及redis链路不支持独立校验。</p>
      */
     public void setType(String Type) {
         this.Type = Type;
     }
 
     /**
-     * Get 校验类型，枚举值：structureCheck-结构校验(目前仅postgresql支持)、full-全量校验、increment-增量校验(如果勾选了增量校验，Method只能选dataCheck)、advanceObject-数据库信息校验(目前仅mongodb支持) 
+     * Get <p>校验类型，枚举值：structureCheck-结构校验(目前仅postgresql支持)、full-全量校验、increment-增量校验(如果勾选了增量校验，Method只能选dataCheck)、advanceObject-数据库信息校验(目前仅mongodb支持)</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return CompareMode 校验类型，枚举值：structureCheck-结构校验(目前仅postgresql支持)、full-全量校验、increment-增量校验(如果勾选了增量校验，Method只能选dataCheck)、advanceObject-数据库信息校验(目前仅mongodb支持) 
+     * @return CompareMode <p>校验类型，枚举值：structureCheck-结构校验(目前仅postgresql支持)、full-全量校验、increment-增量校验(如果勾选了增量校验，Method只能选dataCheck)、advanceObject-数据库信息校验(目前仅mongodb支持)</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public String [] getCompareMode() {
@@ -148,9 +148,9 @@ public class CompareOptions extends AbstractModel {
     }
 
     /**
-     * Set 校验类型，枚举值：structureCheck-结构校验(目前仅postgresql支持)、full-全量校验、increment-增量校验(如果勾选了增量校验，Method只能选dataCheck)、advanceObject-数据库信息校验(目前仅mongodb支持) 
+     * Set <p>校验类型，枚举值：structureCheck-结构校验(目前仅postgresql支持)、full-全量校验、increment-增量校验(如果勾选了增量校验，Method只能选dataCheck)、advanceObject-数据库信息校验(目前仅mongodb支持)</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param CompareMode 校验类型，枚举值：structureCheck-结构校验(目前仅postgresql支持)、full-全量校验、increment-增量校验(如果勾选了增量校验，Method只能选dataCheck)、advanceObject-数据库信息校验(目前仅mongodb支持) 
+     * @param CompareMode <p>校验类型，枚举值：structureCheck-结构校验(目前仅postgresql支持)、full-全量校验、increment-增量校验(如果勾选了增量校验，Method只能选dataCheck)、advanceObject-数据库信息校验(目前仅mongodb支持)</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setCompareMode(String [] CompareMode) {
@@ -158,32 +158,32 @@ public class CompareOptions extends AbstractModel {
     }
 
     /**
-     * Get 复检次数 
-     * @return ReCheckTime 复检次数
+     * Get <p>复检次数</p> 
+     * @return ReCheckTime <p>复检次数</p>
      */
     public Long getReCheckTime() {
         return this.ReCheckTime;
     }
 
     /**
-     * Set 复检次数
-     * @param ReCheckTime 复检次数
+     * Set <p>复检次数</p>
+     * @param ReCheckTime <p>复检次数</p>
      */
     public void setReCheckTime(Long ReCheckTime) {
         this.ReCheckTime = ReCheckTime;
     }
 
     /**
-     * Get 复检时间间隔，单位为分钟，取值 1-60 
-     * @return ReCheckInterval 复检时间间隔，单位为分钟，取值 1-60
+     * Get <p>复检时间间隔，单位为分钟，取值 1-60</p> 
+     * @return ReCheckInterval <p>复检时间间隔，单位为分钟，取值 1-60</p>
      */
     public Long getReCheckInterval() {
         return this.ReCheckInterval;
     }
 
     /**
-     * Set 复检时间间隔，单位为分钟，取值 1-60
-     * @param ReCheckInterval 复检时间间隔，单位为分钟，取值 1-60
+     * Set <p>复检时间间隔，单位为分钟，取值 1-60</p>
+     * @param ReCheckInterval <p>复检时间间隔，单位为分钟，取值 1-60</p>
      */
     public void setReCheckInterval(Long ReCheckInterval) {
         this.ReCheckInterval = ReCheckInterval;

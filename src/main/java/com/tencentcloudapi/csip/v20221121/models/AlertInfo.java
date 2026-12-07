@@ -237,6 +237,13 @@ CSIP:云安全中心
     private String LogSearch;
 
     /**
+    * 告警名称英文（临时支持中国站英文版）
+    */
+    @SerializedName("NameEn")
+    @Expose
+    private String NameEn;
+
+    /**
      * Get 告警ID 
      * @return ID 告警ID
      */
@@ -740,6 +747,22 @@ CSIP:云安全中心
         this.LogSearch = LogSearch;
     }
 
+    /**
+     * Get 告警名称英文（临时支持中国站英文版） 
+     * @return NameEn 告警名称英文（临时支持中国站英文版）
+     */
+    public String getNameEn() {
+        return this.NameEn;
+    }
+
+    /**
+     * Set 告警名称英文（临时支持中国站英文版）
+     * @param NameEn 告警名称英文（临时支持中国站英文版）
+     */
+    public void setNameEn(String NameEn) {
+        this.NameEn = NameEn;
+    }
+
     public AlertInfo() {
     }
 
@@ -835,6 +858,9 @@ CSIP:云安全中心
         if (source.LogSearch != null) {
             this.LogSearch = new String(source.LogSearch);
         }
+        if (source.NameEn != null) {
+            this.NameEn = new String(source.NameEn);
+        }
     }
 
 
@@ -871,6 +897,7 @@ CSIP:云安全中心
         this.setParamSimple(map, prefix + "RiskTreatment", this.RiskTreatment);
         this.setParamSimple(map, prefix + "LogType", this.LogType);
         this.setParamSimple(map, prefix + "LogSearch", this.LogSearch);
+        this.setParamSimple(map, prefix + "NameEn", this.NameEn);
 
     }
 }

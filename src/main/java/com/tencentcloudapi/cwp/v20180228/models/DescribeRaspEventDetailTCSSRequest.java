@@ -24,23 +24,23 @@ import java.util.HashMap;
 public class DescribeRaspEventDetailTCSSRequest extends AbstractModel {
 
     /**
-    * 漏洞事件id
+    * <p>漏洞事件id</p>
     */
     @SerializedName("Id")
     @Expose
     private Long Id;
 
     /**
-     * Get 漏洞事件id 
-     * @return Id 漏洞事件id
+     * Get <p>漏洞事件id</p> 
+     * @return Id <p>漏洞事件id</p>
      */
     public Long getId() {
         return this.Id;
     }
 
     /**
-     * Set 漏洞事件id
-     * @param Id 漏洞事件id
+     * Set <p>漏洞事件id</p>
+     * @param Id <p>漏洞事件id</p>
      */
     public void setId(Long Id) {
         this.Id = Id;

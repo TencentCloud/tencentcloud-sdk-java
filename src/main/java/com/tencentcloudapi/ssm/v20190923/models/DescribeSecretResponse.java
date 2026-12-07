@@ -178,11 +178,18 @@ public class DescribeSecretResponse extends AbstractModel {
     private SecretAccountInfo [] AccountInfoList;
 
     /**
-    * 
+    * <p>下次轮转日期。</p><p>参数格式：YYYY-MM-DD</p><p>开启轮转且可计算下次轮转日期时返回。</p>
     */
     @SerializedName("NextRotationTime")
     @Expose
     private String NextRotationTime;
+
+    /**
+    * <p>凭据所属账号信息。</p><p>账号名称无法获取时可能为空。</p>
+    */
+    @SerializedName("Owner")
+    @Expose
+    private SecretAccount Owner;
 
     /**
     * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
@@ -544,19 +551,35 @@ public class DescribeSecretResponse extends AbstractModel {
     }
 
     /**
-     * Get  
-     * @return NextRotationTime 
+     * Get <p>下次轮转日期。</p><p>参数格式：YYYY-MM-DD</p><p>开启轮转且可计算下次轮转日期时返回。</p> 
+     * @return NextRotationTime <p>下次轮转日期。</p><p>参数格式：YYYY-MM-DD</p><p>开启轮转且可计算下次轮转日期时返回。</p>
      */
     public String getNextRotationTime() {
         return this.NextRotationTime;
     }
 
     /**
-     * Set 
-     * @param NextRotationTime 
+     * Set <p>下次轮转日期。</p><p>参数格式：YYYY-MM-DD</p><p>开启轮转且可计算下次轮转日期时返回。</p>
+     * @param NextRotationTime <p>下次轮转日期。</p><p>参数格式：YYYY-MM-DD</p><p>开启轮转且可计算下次轮转日期时返回。</p>
      */
     public void setNextRotationTime(String NextRotationTime) {
         this.NextRotationTime = NextRotationTime;
+    }
+
+    /**
+     * Get <p>凭据所属账号信息。</p><p>账号名称无法获取时可能为空。</p> 
+     * @return Owner <p>凭据所属账号信息。</p><p>账号名称无法获取时可能为空。</p>
+     */
+    public SecretAccount getOwner() {
+        return this.Owner;
+    }
+
+    /**
+     * Set <p>凭据所属账号信息。</p><p>账号名称无法获取时可能为空。</p>
+     * @param Owner <p>凭据所属账号信息。</p><p>账号名称无法获取时可能为空。</p>
+     */
+    public void setOwner(SecretAccount Owner) {
+        this.Owner = Owner;
     }
 
     /**
@@ -658,6 +681,9 @@ public class DescribeSecretResponse extends AbstractModel {
         if (source.NextRotationTime != null) {
             this.NextRotationTime = new String(source.NextRotationTime);
         }
+        if (source.Owner != null) {
+            this.Owner = new SecretAccount(source.Owner);
+        }
         if (source.RequestId != null) {
             this.RequestId = new String(source.RequestId);
         }
@@ -691,6 +717,7 @@ public class DescribeSecretResponse extends AbstractModel {
         this.setParamSimple(map, prefix + "TargetUinString", this.TargetUinString);
         this.setParamArrayObj(map, prefix + "AccountInfoList.", this.AccountInfoList);
         this.setParamSimple(map, prefix + "NextRotationTime", this.NextRotationTime);
+        this.setParamObj(map, prefix + "Owner.", this.Owner);
         this.setParamSimple(map, prefix + "RequestId", this.RequestId);
 
     }

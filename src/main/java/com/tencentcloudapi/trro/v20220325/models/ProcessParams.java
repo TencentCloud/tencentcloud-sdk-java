@@ -38,6 +38,13 @@ public class ProcessParams extends AbstractModel {
     private String Edition;
 
     /**
+    * <p>产出类型清单，取值由标注模式定义</p>
+    */
+    @SerializedName("OutputList")
+    @Expose
+    private String [] OutputList;
+
+    /**
     * <p>通用扩展参数，json格式字符串</p>
     */
     @SerializedName("ExtraParams")
@@ -77,6 +84,22 @@ public class ProcessParams extends AbstractModel {
     }
 
     /**
+     * Get <p>产出类型清单，取值由标注模式定义</p> 
+     * @return OutputList <p>产出类型清单，取值由标注模式定义</p>
+     */
+    public String [] getOutputList() {
+        return this.OutputList;
+    }
+
+    /**
+     * Set <p>产出类型清单，取值由标注模式定义</p>
+     * @param OutputList <p>产出类型清单，取值由标注模式定义</p>
+     */
+    public void setOutputList(String [] OutputList) {
+        this.OutputList = OutputList;
+    }
+
+    /**
      * Get <p>通用扩展参数，json格式字符串</p> 
      * @return ExtraParams <p>通用扩展参数，json格式字符串</p>
      */
@@ -106,6 +129,12 @@ public class ProcessParams extends AbstractModel {
         if (source.Edition != null) {
             this.Edition = new String(source.Edition);
         }
+        if (source.OutputList != null) {
+            this.OutputList = new String[source.OutputList.length];
+            for (int i = 0; i < source.OutputList.length; i++) {
+                this.OutputList[i] = new String(source.OutputList[i]);
+            }
+        }
         if (source.ExtraParams != null) {
             this.ExtraParams = new String(source.ExtraParams);
         }
@@ -118,6 +147,7 @@ public class ProcessParams extends AbstractModel {
     public void toMap(HashMap<String, String> map, String prefix) {
         this.setParamSimple(map, prefix + "Mode", this.Mode);
         this.setParamSimple(map, prefix + "Edition", this.Edition);
+        this.setParamArraySimple(map, prefix + "OutputList.", this.OutputList);
         this.setParamSimple(map, prefix + "ExtraParams", this.ExtraParams);
 
     }

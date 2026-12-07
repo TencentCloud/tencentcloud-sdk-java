@@ -45,6 +45,13 @@ public class CreateAvatarEditingLiveRequest extends AbstractModel {
     private String EditingType;
 
     /**
+    * <p>转推给cdn的url地址</p>
+    */
+    @SerializedName("PublishCdnUrl")
+    @Expose
+    private String PublishCdnUrl;
+
+    /**
      * Get <p>通道ID，这里是待编辑的直播流的源ID</p> 
      * @return ChannelId <p>通道ID，这里是待编辑的直播流的源ID</p>
      */
@@ -92,6 +99,22 @@ public class CreateAvatarEditingLiveRequest extends AbstractModel {
         this.EditingType = EditingType;
     }
 
+    /**
+     * Get <p>转推给cdn的url地址</p> 
+     * @return PublishCdnUrl <p>转推给cdn的url地址</p>
+     */
+    public String getPublishCdnUrl() {
+        return this.PublishCdnUrl;
+    }
+
+    /**
+     * Set <p>转推给cdn的url地址</p>
+     * @param PublishCdnUrl <p>转推给cdn的url地址</p>
+     */
+    public void setPublishCdnUrl(String PublishCdnUrl) {
+        this.PublishCdnUrl = PublishCdnUrl;
+    }
+
     public CreateAvatarEditingLiveRequest() {
     }
 
@@ -109,6 +132,9 @@ public class CreateAvatarEditingLiveRequest extends AbstractModel {
         if (source.EditingType != null) {
             this.EditingType = new String(source.EditingType);
         }
+        if (source.PublishCdnUrl != null) {
+            this.PublishCdnUrl = new String(source.PublishCdnUrl);
+        }
     }
 
 
@@ -119,6 +145,7 @@ public class CreateAvatarEditingLiveRequest extends AbstractModel {
         this.setParamSimple(map, prefix + "ChannelId", this.ChannelId);
         this.setParamSimple(map, prefix + "ImageUrl", this.ImageUrl);
         this.setParamSimple(map, prefix + "EditingType", this.EditingType);
+        this.setParamSimple(map, prefix + "PublishCdnUrl", this.PublishCdnUrl);
 
     }
 }

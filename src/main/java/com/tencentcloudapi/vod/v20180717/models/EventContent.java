@@ -324,6 +324,13 @@ public class EventContent extends AbstractModel {
     private AigcHunyuan3DTask AigcHunyuan3DCompleteEvent;
 
     /**
+    * <p>爆款复刻任务信息，仅当 EventType 为CloneViralComplete，该字段有值。</p>
+    */
+    @SerializedName("CloneViralCompleteEvent")
+    @Expose
+    private CloneViralTask CloneViralCompleteEvent;
+
+    /**
      * Get <p>事件句柄，调用方必须调用 ConfirmEvents 来确认消息已经收到，确认有效时间 30 秒。失效后，事件可重新被获取。</p> 
      * @return EventHandle <p>事件句柄，调用方必须调用 ConfirmEvents 来确认消息已经收到，确认有效时间 30 秒。失效后，事件可重新被获取。</p>
      */
@@ -1055,6 +1062,22 @@ public class EventContent extends AbstractModel {
         this.AigcHunyuan3DCompleteEvent = AigcHunyuan3DCompleteEvent;
     }
 
+    /**
+     * Get <p>爆款复刻任务信息，仅当 EventType 为CloneViralComplete，该字段有值。</p> 
+     * @return CloneViralCompleteEvent <p>爆款复刻任务信息，仅当 EventType 为CloneViralComplete，该字段有值。</p>
+     */
+    public CloneViralTask getCloneViralCompleteEvent() {
+        return this.CloneViralCompleteEvent;
+    }
+
+    /**
+     * Set <p>爆款复刻任务信息，仅当 EventType 为CloneViralComplete，该字段有值。</p>
+     * @param CloneViralCompleteEvent <p>爆款复刻任务信息，仅当 EventType 为CloneViralComplete，该字段有值。</p>
+     */
+    public void setCloneViralCompleteEvent(CloneViralTask CloneViralCompleteEvent) {
+        this.CloneViralCompleteEvent = CloneViralCompleteEvent;
+    }
+
     public EventContent() {
     }
 
@@ -1180,6 +1203,9 @@ public class EventContent extends AbstractModel {
         if (source.AigcHunyuan3DCompleteEvent != null) {
             this.AigcHunyuan3DCompleteEvent = new AigcHunyuan3DTask(source.AigcHunyuan3DCompleteEvent);
         }
+        if (source.CloneViralCompleteEvent != null) {
+            this.CloneViralCompleteEvent = new CloneViralTask(source.CloneViralCompleteEvent);
+        }
     }
 
 
@@ -1226,6 +1252,7 @@ public class EventContent extends AbstractModel {
         this.setParamObj(map, prefix + "CreateAigcCustomVoiceCompleteEvent.", this.CreateAigcCustomVoiceCompleteEvent);
         this.setParamObj(map, prefix + "DescribeAigcFaceInfoAsyncCompleteEvent.", this.DescribeAigcFaceInfoAsyncCompleteEvent);
         this.setParamObj(map, prefix + "AigcHunyuan3DCompleteEvent.", this.AigcHunyuan3DCompleteEvent);
+        this.setParamObj(map, prefix + "CloneViralCompleteEvent.", this.CloneViralCompleteEvent);
 
     }
 }

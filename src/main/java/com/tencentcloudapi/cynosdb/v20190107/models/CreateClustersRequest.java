@@ -339,6 +339,13 @@ public class CreateClustersRequest extends AbstractModel {
     private Long AutoArchiveDelayHours;
 
     /**
+    * <p>存储架构类型。 </p><p>枚举值：</p><ul><li>1.0： 1.0版本，默认值</li><li>2.0： 2.0版本</li></ul>
+    */
+    @SerializedName("StorageVersion")
+    @Expose
+    private String StorageVersion;
+
+    /**
     * <p>集群级别，可空。例如 P0, P1。（可忽略该字段）</p>
     */
     @SerializedName("ClusterLevel")
@@ -1094,6 +1101,22 @@ public class CreateClustersRequest extends AbstractModel {
     }
 
     /**
+     * Get <p>存储架构类型。 </p><p>枚举值：</p><ul><li>1.0： 1.0版本，默认值</li><li>2.0： 2.0版本</li></ul> 
+     * @return StorageVersion <p>存储架构类型。 </p><p>枚举值：</p><ul><li>1.0： 1.0版本，默认值</li><li>2.0： 2.0版本</li></ul>
+     */
+    public String getStorageVersion() {
+        return this.StorageVersion;
+    }
+
+    /**
+     * Set <p>存储架构类型。 </p><p>枚举值：</p><ul><li>1.0： 1.0版本，默认值</li><li>2.0： 2.0版本</li></ul>
+     * @param StorageVersion <p>存储架构类型。 </p><p>枚举值：</p><ul><li>1.0： 1.0版本，默认值</li><li>2.0： 2.0版本</li></ul>
+     */
+    public void setStorageVersion(String StorageVersion) {
+        this.StorageVersion = StorageVersion;
+    }
+
+    /**
      * Get <p>集群级别，可空。例如 P0, P1。（可忽略该字段）</p> 
      * @return ClusterLevel <p>集群级别，可空。例如 P0, P1。（可忽略该字段）</p>
      */
@@ -1331,6 +1354,9 @@ public class CreateClustersRequest extends AbstractModel {
         if (source.AutoArchiveDelayHours != null) {
             this.AutoArchiveDelayHours = new Long(source.AutoArchiveDelayHours);
         }
+        if (source.StorageVersion != null) {
+            this.StorageVersion = new String(source.StorageVersion);
+        }
         if (source.ClusterLevel != null) {
             this.ClusterLevel = new String(source.ClusterLevel);
         }
@@ -1401,6 +1427,7 @@ public class CreateClustersRequest extends AbstractModel {
         this.setParamObj(map, prefix + "ProxyConfig.", this.ProxyConfig);
         this.setParamSimple(map, prefix + "AutoArchive", this.AutoArchive);
         this.setParamSimple(map, prefix + "AutoArchiveDelayHours", this.AutoArchiveDelayHours);
+        this.setParamSimple(map, prefix + "StorageVersion", this.StorageVersion);
         this.setParamSimple(map, prefix + "ClusterLevel", this.ClusterLevel);
         this.setParamSimple(map, prefix + "CynosVersion", this.CynosVersion);
         this.setParamSimple(map, prefix + "SyncWay", this.SyncWay);

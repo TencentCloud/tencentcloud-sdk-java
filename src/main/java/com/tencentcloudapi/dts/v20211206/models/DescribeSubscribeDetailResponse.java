@@ -59,7 +59,7 @@ public class DescribeSubscribeDetailResponse extends AbstractModel {
     private String InstanceStatus;
 
     /**
-    * <p>订阅任务计费状态，可能值为：正常normal, 隔离中isolating, 已隔离isolated, 下线中offlining, 按量转包年包月中 post2PrePayIng</p>
+    * <p>订阅任务计费状态，可能值为：正常normal, 隔离中isolating, 已隔离isolated, 下线中offlining, 按量转包年包月中 post2PrePayIng, 待支付 pendingPayment</p>
     */
     @SerializedName("Status")
     @Expose
@@ -249,6 +249,62 @@ public class DescribeSubscribeDetailResponse extends AbstractModel {
     private String InstanceClass;
 
     /**
+    * <p>源端实例的实际分片数，仅源端为TDSQL MySQL版且分片数大于1时返回</p>
+注意：此字段可能返回 null，表示取不到有效值。
+    */
+    @SerializedName("SrcShardCount")
+    @Expose
+    private Long SrcShardCount;
+
+    /**
+    * <p>当前生效的计费分片数，返回条件同SrcShardCount</p>
+注意：此字段可能返回 null，表示取不到有效值。
+    */
+    @SerializedName("BilledShardCount")
+    @Expose
+    private Long BilledShardCount;
+
+    /**
+    * <p>下一计费周期生效的分片数，仅与当前生效值不同时返回</p>
+注意：此字段可能返回 null，表示取不到有效值。
+    */
+    @SerializedName("NextBilledShardCount")
+    @Expose
+    private Long NextBilledShardCount;
+
+    /**
+    * <p>下一计费周期分片数的生效时间。当 <code>DateTimeISOFormat=true</code> 时返回 RFC 3339 格式，否则返回 <code>yyyy-mm-dd hh:mm:ss</code>（北京时间）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+    */
+    @SerializedName("NextBilledShardTime")
+    @Expose
+    private String NextBilledShardTime;
+
+    /**
+    * <p>购买模式，仅待支付任务有意义。</p><p>枚举值：</p><ul><li>configFirst： 先配置后购买</li><li>buyFirst： 先购买后配置</li></ul>
+注意：此字段可能返回 null，表示取不到有效值。
+    */
+    @SerializedName("PurchaseMode")
+    @Expose
+    private String PurchaseMode;
+
+    /**
+    * <p>待支付任务的自动释放时间，仅待支付任务返回。当 <code>DateTimeISOFormat=true</code> 时返回 RFC 3339 格式，否则返回 <code>yyyy-mm-dd hh:mm:ss</code>（北京时间）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+    */
+    @SerializedName("PendingPaymentExpireTime")
+    @Expose
+    private String PendingPaymentExpireTime;
+
+    /**
+    * <p>是否存在有效期内的未支付订单</p>
+注意：此字段可能返回 null，表示取不到有效值。
+    */
+    @SerializedName("HasUnpaidOrder")
+    @Expose
+    private Boolean HasUnpaidOrder;
+
+    /**
     * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
     */
     @SerializedName("RequestId")
@@ -336,16 +392,16 @@ public class DescribeSubscribeDetailResponse extends AbstractModel {
     }
 
     /**
-     * Get <p>订阅任务计费状态，可能值为：正常normal, 隔离中isolating, 已隔离isolated, 下线中offlining, 按量转包年包月中 post2PrePayIng</p> 
-     * @return Status <p>订阅任务计费状态，可能值为：正常normal, 隔离中isolating, 已隔离isolated, 下线中offlining, 按量转包年包月中 post2PrePayIng</p>
+     * Get <p>订阅任务计费状态，可能值为：正常normal, 隔离中isolating, 已隔离isolated, 下线中offlining, 按量转包年包月中 post2PrePayIng, 待支付 pendingPayment</p> 
+     * @return Status <p>订阅任务计费状态，可能值为：正常normal, 隔离中isolating, 已隔离isolated, 下线中offlining, 按量转包年包月中 post2PrePayIng, 待支付 pendingPayment</p>
      */
     public String getStatus() {
         return this.Status;
     }
 
     /**
-     * Set <p>订阅任务计费状态，可能值为：正常normal, 隔离中isolating, 已隔离isolated, 下线中offlining, 按量转包年包月中 post2PrePayIng</p>
-     * @param Status <p>订阅任务计费状态，可能值为：正常normal, 隔离中isolating, 已隔离isolated, 下线中offlining, 按量转包年包月中 post2PrePayIng</p>
+     * Set <p>订阅任务计费状态，可能值为：正常normal, 隔离中isolating, 已隔离isolated, 下线中offlining, 按量转包年包月中 post2PrePayIng, 待支付 pendingPayment</p>
+     * @param Status <p>订阅任务计费状态，可能值为：正常normal, 隔离中isolating, 已隔离isolated, 下线中offlining, 按量转包年包月中 post2PrePayIng, 待支付 pendingPayment</p>
      */
     public void setStatus(String Status) {
         this.Status = Status;
@@ -772,6 +828,146 @@ public class DescribeSubscribeDetailResponse extends AbstractModel {
     }
 
     /**
+     * Get <p>源端实例的实际分片数，仅源端为TDSQL MySQL版且分片数大于1时返回</p>
+注意：此字段可能返回 null，表示取不到有效值。 
+     * @return SrcShardCount <p>源端实例的实际分片数，仅源端为TDSQL MySQL版且分片数大于1时返回</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public Long getSrcShardCount() {
+        return this.SrcShardCount;
+    }
+
+    /**
+     * Set <p>源端实例的实际分片数，仅源端为TDSQL MySQL版且分片数大于1时返回</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     * @param SrcShardCount <p>源端实例的实际分片数，仅源端为TDSQL MySQL版且分片数大于1时返回</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public void setSrcShardCount(Long SrcShardCount) {
+        this.SrcShardCount = SrcShardCount;
+    }
+
+    /**
+     * Get <p>当前生效的计费分片数，返回条件同SrcShardCount</p>
+注意：此字段可能返回 null，表示取不到有效值。 
+     * @return BilledShardCount <p>当前生效的计费分片数，返回条件同SrcShardCount</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public Long getBilledShardCount() {
+        return this.BilledShardCount;
+    }
+
+    /**
+     * Set <p>当前生效的计费分片数，返回条件同SrcShardCount</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     * @param BilledShardCount <p>当前生效的计费分片数，返回条件同SrcShardCount</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public void setBilledShardCount(Long BilledShardCount) {
+        this.BilledShardCount = BilledShardCount;
+    }
+
+    /**
+     * Get <p>下一计费周期生效的分片数，仅与当前生效值不同时返回</p>
+注意：此字段可能返回 null，表示取不到有效值。 
+     * @return NextBilledShardCount <p>下一计费周期生效的分片数，仅与当前生效值不同时返回</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public Long getNextBilledShardCount() {
+        return this.NextBilledShardCount;
+    }
+
+    /**
+     * Set <p>下一计费周期生效的分片数，仅与当前生效值不同时返回</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     * @param NextBilledShardCount <p>下一计费周期生效的分片数，仅与当前生效值不同时返回</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public void setNextBilledShardCount(Long NextBilledShardCount) {
+        this.NextBilledShardCount = NextBilledShardCount;
+    }
+
+    /**
+     * Get <p>下一计费周期分片数的生效时间。当 <code>DateTimeISOFormat=true</code> 时返回 RFC 3339 格式，否则返回 <code>yyyy-mm-dd hh:mm:ss</code>（北京时间）</p>
+注意：此字段可能返回 null，表示取不到有效值。 
+     * @return NextBilledShardTime <p>下一计费周期分片数的生效时间。当 <code>DateTimeISOFormat=true</code> 时返回 RFC 3339 格式，否则返回 <code>yyyy-mm-dd hh:mm:ss</code>（北京时间）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public String getNextBilledShardTime() {
+        return this.NextBilledShardTime;
+    }
+
+    /**
+     * Set <p>下一计费周期分片数的生效时间。当 <code>DateTimeISOFormat=true</code> 时返回 RFC 3339 格式，否则返回 <code>yyyy-mm-dd hh:mm:ss</code>（北京时间）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     * @param NextBilledShardTime <p>下一计费周期分片数的生效时间。当 <code>DateTimeISOFormat=true</code> 时返回 RFC 3339 格式，否则返回 <code>yyyy-mm-dd hh:mm:ss</code>（北京时间）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public void setNextBilledShardTime(String NextBilledShardTime) {
+        this.NextBilledShardTime = NextBilledShardTime;
+    }
+
+    /**
+     * Get <p>购买模式，仅待支付任务有意义。</p><p>枚举值：</p><ul><li>configFirst： 先配置后购买</li><li>buyFirst： 先购买后配置</li></ul>
+注意：此字段可能返回 null，表示取不到有效值。 
+     * @return PurchaseMode <p>购买模式，仅待支付任务有意义。</p><p>枚举值：</p><ul><li>configFirst： 先配置后购买</li><li>buyFirst： 先购买后配置</li></ul>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public String getPurchaseMode() {
+        return this.PurchaseMode;
+    }
+
+    /**
+     * Set <p>购买模式，仅待支付任务有意义。</p><p>枚举值：</p><ul><li>configFirst： 先配置后购买</li><li>buyFirst： 先购买后配置</li></ul>
+注意：此字段可能返回 null，表示取不到有效值。
+     * @param PurchaseMode <p>购买模式，仅待支付任务有意义。</p><p>枚举值：</p><ul><li>configFirst： 先配置后购买</li><li>buyFirst： 先购买后配置</li></ul>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public void setPurchaseMode(String PurchaseMode) {
+        this.PurchaseMode = PurchaseMode;
+    }
+
+    /**
+     * Get <p>待支付任务的自动释放时间，仅待支付任务返回。当 <code>DateTimeISOFormat=true</code> 时返回 RFC 3339 格式，否则返回 <code>yyyy-mm-dd hh:mm:ss</code>（北京时间）</p>
+注意：此字段可能返回 null，表示取不到有效值。 
+     * @return PendingPaymentExpireTime <p>待支付任务的自动释放时间，仅待支付任务返回。当 <code>DateTimeISOFormat=true</code> 时返回 RFC 3339 格式，否则返回 <code>yyyy-mm-dd hh:mm:ss</code>（北京时间）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public String getPendingPaymentExpireTime() {
+        return this.PendingPaymentExpireTime;
+    }
+
+    /**
+     * Set <p>待支付任务的自动释放时间，仅待支付任务返回。当 <code>DateTimeISOFormat=true</code> 时返回 RFC 3339 格式，否则返回 <code>yyyy-mm-dd hh:mm:ss</code>（北京时间）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     * @param PendingPaymentExpireTime <p>待支付任务的自动释放时间，仅待支付任务返回。当 <code>DateTimeISOFormat=true</code> 时返回 RFC 3339 格式，否则返回 <code>yyyy-mm-dd hh:mm:ss</code>（北京时间）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public void setPendingPaymentExpireTime(String PendingPaymentExpireTime) {
+        this.PendingPaymentExpireTime = PendingPaymentExpireTime;
+    }
+
+    /**
+     * Get <p>是否存在有效期内的未支付订单</p>
+注意：此字段可能返回 null，表示取不到有效值。 
+     * @return HasUnpaidOrder <p>是否存在有效期内的未支付订单</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public Boolean getHasUnpaidOrder() {
+        return this.HasUnpaidOrder;
+    }
+
+    /**
+     * Set <p>是否存在有效期内的未支付订单</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     * @param HasUnpaidOrder <p>是否存在有效期内的未支付订单</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public void setHasUnpaidOrder(Boolean HasUnpaidOrder) {
+        this.HasUnpaidOrder = HasUnpaidOrder;
+    }
+
+    /**
      * Get 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。 
      * @return RequestId 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
      */
@@ -909,6 +1105,27 @@ public class DescribeSubscribeDetailResponse extends AbstractModel {
         if (source.InstanceClass != null) {
             this.InstanceClass = new String(source.InstanceClass);
         }
+        if (source.SrcShardCount != null) {
+            this.SrcShardCount = new Long(source.SrcShardCount);
+        }
+        if (source.BilledShardCount != null) {
+            this.BilledShardCount = new Long(source.BilledShardCount);
+        }
+        if (source.NextBilledShardCount != null) {
+            this.NextBilledShardCount = new Long(source.NextBilledShardCount);
+        }
+        if (source.NextBilledShardTime != null) {
+            this.NextBilledShardTime = new String(source.NextBilledShardTime);
+        }
+        if (source.PurchaseMode != null) {
+            this.PurchaseMode = new String(source.PurchaseMode);
+        }
+        if (source.PendingPaymentExpireTime != null) {
+            this.PendingPaymentExpireTime = new String(source.PendingPaymentExpireTime);
+        }
+        if (source.HasUnpaidOrder != null) {
+            this.HasUnpaidOrder = new Boolean(source.HasUnpaidOrder);
+        }
         if (source.RequestId != null) {
             this.RequestId = new String(source.RequestId);
         }
@@ -951,6 +1168,13 @@ public class DescribeSubscribeDetailResponse extends AbstractModel {
         this.setParamSimple(map, prefix + "ConsumerVpcId", this.ConsumerVpcId);
         this.setParamSimple(map, prefix + "ConsumerSubnetId", this.ConsumerSubnetId);
         this.setParamSimple(map, prefix + "InstanceClass", this.InstanceClass);
+        this.setParamSimple(map, prefix + "SrcShardCount", this.SrcShardCount);
+        this.setParamSimple(map, prefix + "BilledShardCount", this.BilledShardCount);
+        this.setParamSimple(map, prefix + "NextBilledShardCount", this.NextBilledShardCount);
+        this.setParamSimple(map, prefix + "NextBilledShardTime", this.NextBilledShardTime);
+        this.setParamSimple(map, prefix + "PurchaseMode", this.PurchaseMode);
+        this.setParamSimple(map, prefix + "PendingPaymentExpireTime", this.PendingPaymentExpireTime);
+        this.setParamSimple(map, prefix + "HasUnpaidOrder", this.HasUnpaidOrder);
         this.setParamSimple(map, prefix + "RequestId", this.RequestId);
 
     }

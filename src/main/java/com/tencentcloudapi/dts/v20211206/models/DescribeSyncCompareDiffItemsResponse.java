@@ -39,6 +39,20 @@ public class DescribeSyncCompareDiffItemsResponse extends AbstractModel {
     private DiffChunkItem [] Items;
 
     /**
+    * <p>完整不一致详情下载URL，仅前端下载使用。</p>
+    */
+    @SerializedName("DownloadUrl")
+    @Expose
+    private String DownloadUrl;
+
+    /**
+    * <p>完整不一致行数</p>
+    */
+    @SerializedName("FullCount")
+    @Expose
+    private Long FullCount;
+
+    /**
     * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
     */
     @SerializedName("RequestId")
@@ -82,6 +96,38 @@ public class DescribeSyncCompareDiffItemsResponse extends AbstractModel {
     }
 
     /**
+     * Get <p>完整不一致详情下载URL，仅前端下载使用。</p> 
+     * @return DownloadUrl <p>完整不一致详情下载URL，仅前端下载使用。</p>
+     */
+    public String getDownloadUrl() {
+        return this.DownloadUrl;
+    }
+
+    /**
+     * Set <p>完整不一致详情下载URL，仅前端下载使用。</p>
+     * @param DownloadUrl <p>完整不一致详情下载URL，仅前端下载使用。</p>
+     */
+    public void setDownloadUrl(String DownloadUrl) {
+        this.DownloadUrl = DownloadUrl;
+    }
+
+    /**
+     * Get <p>完整不一致行数</p> 
+     * @return FullCount <p>完整不一致行数</p>
+     */
+    public Long getFullCount() {
+        return this.FullCount;
+    }
+
+    /**
+     * Set <p>完整不一致行数</p>
+     * @param FullCount <p>完整不一致行数</p>
+     */
+    public void setFullCount(Long FullCount) {
+        this.FullCount = FullCount;
+    }
+
+    /**
      * Get 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。 
      * @return RequestId 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
      */
@@ -114,6 +160,12 @@ public class DescribeSyncCompareDiffItemsResponse extends AbstractModel {
                 this.Items[i] = new DiffChunkItem(source.Items[i]);
             }
         }
+        if (source.DownloadUrl != null) {
+            this.DownloadUrl = new String(source.DownloadUrl);
+        }
+        if (source.FullCount != null) {
+            this.FullCount = new Long(source.FullCount);
+        }
         if (source.RequestId != null) {
             this.RequestId = new String(source.RequestId);
         }
@@ -126,6 +178,8 @@ public class DescribeSyncCompareDiffItemsResponse extends AbstractModel {
     public void toMap(HashMap<String, String> map, String prefix) {
         this.setParamSimple(map, prefix + "TotalCount", this.TotalCount);
         this.setParamArrayObj(map, prefix + "Items.", this.Items);
+        this.setParamSimple(map, prefix + "DownloadUrl", this.DownloadUrl);
+        this.setParamSimple(map, prefix + "FullCount", this.FullCount);
         this.setParamSimple(map, prefix + "RequestId", this.RequestId);
 
     }

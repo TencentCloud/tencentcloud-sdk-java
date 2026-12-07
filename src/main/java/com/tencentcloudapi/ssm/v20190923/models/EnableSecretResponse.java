@@ -24,7 +24,7 @@ import java.util.HashMap;
 public class EnableSecretResponse extends AbstractModel {
 
     /**
-    * 启用的凭据名称。
+    * <p>启用的凭据名称。</p>
     */
     @SerializedName("SecretName")
     @Expose
@@ -38,16 +38,16 @@ public class EnableSecretResponse extends AbstractModel {
     private String RequestId;
 
     /**
-     * Get 启用的凭据名称。 
-     * @return SecretName 启用的凭据名称。
+     * Get <p>启用的凭据名称。</p> 
+     * @return SecretName <p>启用的凭据名称。</p>
      */
     public String getSecretName() {
         return this.SecretName;
     }
 
     /**
-     * Set 启用的凭据名称。
-     * @param SecretName 启用的凭据名称。
+     * Set <p>启用的凭据名称。</p>
+     * @param SecretName <p>启用的凭据名称。</p>
      */
     public void setSecretName(String SecretName) {
         this.SecretName = SecretName;

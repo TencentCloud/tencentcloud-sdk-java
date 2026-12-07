@@ -24,118 +24,141 @@ import java.util.HashMap;
 public class ReplicationRule extends AbstractModel {
 
     /**
-    * 同步规则名称
+    * <p>同步规则名称</p>
     */
     @SerializedName("Name")
     @Expose
     private String Name;
 
     /**
-    * 目标命名空间
+    * <p>目标命名空间</p>
     */
     @SerializedName("DestNamespace")
     @Expose
     private String DestNamespace;
 
     /**
-    * 是否覆盖
+    * <p>是否覆盖</p>
     */
     @SerializedName("Override")
     @Expose
     private Boolean Override;
 
     /**
-    * 同步过滤条件
+    * <p>同步过滤条件</p>
     */
     @SerializedName("Filters")
     @Expose
     private ReplicationFilter [] Filters;
 
     /**
-    * 是否同步删除事件
+    * <p>是否同步删除事件</p>
     */
     @SerializedName("Deletion")
     @Expose
     private Boolean Deletion;
 
     /**
-     * Get 同步规则名称 
-     * @return Name 同步规则名称
+    * <p>是否开启配置</p>
+    */
+    @SerializedName("Enabled")
+    @Expose
+    private Boolean Enabled;
+
+    /**
+     * Get <p>同步规则名称</p> 
+     * @return Name <p>同步规则名称</p>
      */
     public String getName() {
         return this.Name;
     }
 
     /**
-     * Set 同步规则名称
-     * @param Name 同步规则名称
+     * Set <p>同步规则名称</p>
+     * @param Name <p>同步规则名称</p>
      */
     public void setName(String Name) {
         this.Name = Name;
     }
 
     /**
-     * Get 目标命名空间 
-     * @return DestNamespace 目标命名空间
+     * Get <p>目标命名空间</p> 
+     * @return DestNamespace <p>目标命名空间</p>
      */
     public String getDestNamespace() {
         return this.DestNamespace;
     }
 
     /**
-     * Set 目标命名空间
-     * @param DestNamespace 目标命名空间
+     * Set <p>目标命名空间</p>
+     * @param DestNamespace <p>目标命名空间</p>
      */
     public void setDestNamespace(String DestNamespace) {
         this.DestNamespace = DestNamespace;
     }
 
     /**
-     * Get 是否覆盖 
-     * @return Override 是否覆盖
+     * Get <p>是否覆盖</p> 
+     * @return Override <p>是否覆盖</p>
      */
     public Boolean getOverride() {
         return this.Override;
     }
 
     /**
-     * Set 是否覆盖
-     * @param Override 是否覆盖
+     * Set <p>是否覆盖</p>
+     * @param Override <p>是否覆盖</p>
      */
     public void setOverride(Boolean Override) {
         this.Override = Override;
     }
 
     /**
-     * Get 同步过滤条件 
-     * @return Filters 同步过滤条件
+     * Get <p>同步过滤条件</p> 
+     * @return Filters <p>同步过滤条件</p>
      */
     public ReplicationFilter [] getFilters() {
         return this.Filters;
     }
 
     /**
-     * Set 同步过滤条件
-     * @param Filters 同步过滤条件
+     * Set <p>同步过滤条件</p>
+     * @param Filters <p>同步过滤条件</p>
      */
     public void setFilters(ReplicationFilter [] Filters) {
         this.Filters = Filters;
     }
 
     /**
-     * Get 是否同步删除事件 
-     * @return Deletion 是否同步删除事件
+     * Get <p>是否同步删除事件</p> 
+     * @return Deletion <p>是否同步删除事件</p>
      */
     public Boolean getDeletion() {
         return this.Deletion;
     }
 
     /**
-     * Set 是否同步删除事件
-     * @param Deletion 是否同步删除事件
+     * Set <p>是否同步删除事件</p>
+     * @param Deletion <p>是否同步删除事件</p>
      */
     public void setDeletion(Boolean Deletion) {
         this.Deletion = Deletion;
+    }
+
+    /**
+     * Get <p>是否开启配置</p> 
+     * @return Enabled <p>是否开启配置</p>
+     */
+    public Boolean getEnabled() {
+        return this.Enabled;
+    }
+
+    /**
+     * Set <p>是否开启配置</p>
+     * @param Enabled <p>是否开启配置</p>
+     */
+    public void setEnabled(Boolean Enabled) {
+        this.Enabled = Enabled;
     }
 
     public ReplicationRule() {
@@ -164,6 +187,9 @@ public class ReplicationRule extends AbstractModel {
         if (source.Deletion != null) {
             this.Deletion = new Boolean(source.Deletion);
         }
+        if (source.Enabled != null) {
+            this.Enabled = new Boolean(source.Enabled);
+        }
     }
 
 
@@ -176,6 +202,7 @@ public class ReplicationRule extends AbstractModel {
         this.setParamSimple(map, prefix + "Override", this.Override);
         this.setParamArrayObj(map, prefix + "Filters.", this.Filters);
         this.setParamSimple(map, prefix + "Deletion", this.Deletion);
+        this.setParamSimple(map, prefix + "Enabled", this.Enabled);
 
     }
 }

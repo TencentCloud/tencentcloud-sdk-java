@@ -24,245 +24,230 @@ import java.util.HashMap;
 public class DescribeDomainAndRecordListRequest extends AbstractModel {
 
     /**
-    * 搜索所有域名。AllDomain、GroupIdList、DomainList、DomainIdList 参数传任一个即可。优先级为：AllDomain > GroupIdList  > DomainList > DomainIdList。
+    * <p>搜索所有域名。AllDomain、GroupIdList、DomainList、DomainIdList 参数传任一个即可。优先级为：AllDomain &gt; GroupIdList  &gt; DomainList &gt; DomainIdList。</p>
     */
     @SerializedName("AllDomain")
     @Expose
     private String AllDomain;
 
     /**
-    * 要搜索的域名列表。
+    * <p>要搜索的域名列表。</p>
     */
     @SerializedName("DomainList")
     @Expose
     private String [] DomainList;
 
     /**
-    * 要搜索的域名 ID 列表。
+    * <p>要搜索的域名 ID 列表。</p><p>取值参考：<a href="https://cloud.tencent.com/document/api/1427/56173">DescribeDomain</a></p>
     */
     @SerializedName("DomainIdList")
     @Expose
     private Long [] DomainIdList;
 
     /**
-    * 要搜索的域名分组 ID 列表。
+    * <p>要搜索的域名分组 ID 列表。</p><p>取值参考：<a href="https://cloud.tencent.com/document/api/1427/80523">DescribeDomainGroupList</a></p>
     */
     @SerializedName("GroupIdList")
     @Expose
     private Long [] GroupIdList;
 
     /**
-    * 记录类型筛选
+    * <p>记录类型筛选</p>
     */
     @SerializedName("RecordType")
     @Expose
     private String RecordType;
 
     /**
-    * 子域名筛选
+    * <p>子域名筛选</p>
     */
     @SerializedName("SubKeyword")
     @Expose
     private String SubKeyword;
 
     /**
-    * 记录值筛选
+    * <p>记录值筛选</p>
     */
     @SerializedName("ValueKeyword")
     @Expose
     private String ValueKeyword;
 
     /**
-    * 线路筛选
+    * <p>线路筛选</p>
     */
     @SerializedName("Area")
     @Expose
     private String Area;
 
     /**
-    * 备注筛选
+    * <p>备注筛选</p>
     */
     @SerializedName("Remark")
     @Expose
     private String Remark;
 
     /**
-    * 记录状态筛选
-1：正常
-0：暂停
-
+    * <p>记录状态筛选<br>1：正常<br>0：暂停</p>
     */
     @SerializedName("Enabled")
     @Expose
     private String Enabled;
 
     /**
-     * Get 搜索所有域名。AllDomain、GroupIdList、DomainList、DomainIdList 参数传任一个即可。优先级为：AllDomain > GroupIdList  > DomainList > DomainIdList。 
-     * @return AllDomain 搜索所有域名。AllDomain、GroupIdList、DomainList、DomainIdList 参数传任一个即可。优先级为：AllDomain > GroupIdList  > DomainList > DomainIdList。
+     * Get <p>搜索所有域名。AllDomain、GroupIdList、DomainList、DomainIdList 参数传任一个即可。优先级为：AllDomain &gt; GroupIdList  &gt; DomainList &gt; DomainIdList。</p> 
+     * @return AllDomain <p>搜索所有域名。AllDomain、GroupIdList、DomainList、DomainIdList 参数传任一个即可。优先级为：AllDomain &gt; GroupIdList  &gt; DomainList &gt; DomainIdList。</p>
      */
     public String getAllDomain() {
         return this.AllDomain;
     }
 
     /**
-     * Set 搜索所有域名。AllDomain、GroupIdList、DomainList、DomainIdList 参数传任一个即可。优先级为：AllDomain > GroupIdList  > DomainList > DomainIdList。
-     * @param AllDomain 搜索所有域名。AllDomain、GroupIdList、DomainList、DomainIdList 参数传任一个即可。优先级为：AllDomain > GroupIdList  > DomainList > DomainIdList。
+     * Set <p>搜索所有域名。AllDomain、GroupIdList、DomainList、DomainIdList 参数传任一个即可。优先级为：AllDomain &gt; GroupIdList  &gt; DomainList &gt; DomainIdList。</p>
+     * @param AllDomain <p>搜索所有域名。AllDomain、GroupIdList、DomainList、DomainIdList 参数传任一个即可。优先级为：AllDomain &gt; GroupIdList  &gt; DomainList &gt; DomainIdList。</p>
      */
     public void setAllDomain(String AllDomain) {
         this.AllDomain = AllDomain;
     }
 
     /**
-     * Get 要搜索的域名列表。 
-     * @return DomainList 要搜索的域名列表。
+     * Get <p>要搜索的域名列表。</p> 
+     * @return DomainList <p>要搜索的域名列表。</p>
      */
     public String [] getDomainList() {
         return this.DomainList;
     }
 
     /**
-     * Set 要搜索的域名列表。
-     * @param DomainList 要搜索的域名列表。
+     * Set <p>要搜索的域名列表。</p>
+     * @param DomainList <p>要搜索的域名列表。</p>
      */
     public void setDomainList(String [] DomainList) {
         this.DomainList = DomainList;
     }
 
     /**
-     * Get 要搜索的域名 ID 列表。 
-     * @return DomainIdList 要搜索的域名 ID 列表。
+     * Get <p>要搜索的域名 ID 列表。</p><p>取值参考：<a href="https://cloud.tencent.com/document/api/1427/56173">DescribeDomain</a></p> 
+     * @return DomainIdList <p>要搜索的域名 ID 列表。</p><p>取值参考：<a href="https://cloud.tencent.com/document/api/1427/56173">DescribeDomain</a></p>
      */
     public Long [] getDomainIdList() {
         return this.DomainIdList;
     }
 
     /**
-     * Set 要搜索的域名 ID 列表。
-     * @param DomainIdList 要搜索的域名 ID 列表。
+     * Set <p>要搜索的域名 ID 列表。</p><p>取值参考：<a href="https://cloud.tencent.com/document/api/1427/56173">DescribeDomain</a></p>
+     * @param DomainIdList <p>要搜索的域名 ID 列表。</p><p>取值参考：<a href="https://cloud.tencent.com/document/api/1427/56173">DescribeDomain</a></p>
      */
     public void setDomainIdList(Long [] DomainIdList) {
         this.DomainIdList = DomainIdList;
     }
 
     /**
-     * Get 要搜索的域名分组 ID 列表。 
-     * @return GroupIdList 要搜索的域名分组 ID 列表。
+     * Get <p>要搜索的域名分组 ID 列表。</p><p>取值参考：<a href="https://cloud.tencent.com/document/api/1427/80523">DescribeDomainGroupList</a></p> 
+     * @return GroupIdList <p>要搜索的域名分组 ID 列表。</p><p>取值参考：<a href="https://cloud.tencent.com/document/api/1427/80523">DescribeDomainGroupList</a></p>
      */
     public Long [] getGroupIdList() {
         return this.GroupIdList;
     }
 
     /**
-     * Set 要搜索的域名分组 ID 列表。
-     * @param GroupIdList 要搜索的域名分组 ID 列表。
+     * Set <p>要搜索的域名分组 ID 列表。</p><p>取值参考：<a href="https://cloud.tencent.com/document/api/1427/80523">DescribeDomainGroupList</a></p>
+     * @param GroupIdList <p>要搜索的域名分组 ID 列表。</p><p>取值参考：<a href="https://cloud.tencent.com/document/api/1427/80523">DescribeDomainGroupList</a></p>
      */
     public void setGroupIdList(Long [] GroupIdList) {
         this.GroupIdList = GroupIdList;
     }
 
     /**
-     * Get 记录类型筛选 
-     * @return RecordType 记录类型筛选
+     * Get <p>记录类型筛选</p> 
+     * @return RecordType <p>记录类型筛选</p>
      */
     public String getRecordType() {
         return this.RecordType;
     }
 
     /**
-     * Set 记录类型筛选
-     * @param RecordType 记录类型筛选
+     * Set <p>记录类型筛选</p>
+     * @param RecordType <p>记录类型筛选</p>
      */
     public void setRecordType(String RecordType) {
         this.RecordType = RecordType;
     }
 
     /**
-     * Get 子域名筛选 
-     * @return SubKeyword 子域名筛选
+     * Get <p>子域名筛选</p> 
+     * @return SubKeyword <p>子域名筛选</p>
      */
     public String getSubKeyword() {
         return this.SubKeyword;
     }
 
     /**
-     * Set 子域名筛选
-     * @param SubKeyword 子域名筛选
+     * Set <p>子域名筛选</p>
+     * @param SubKeyword <p>子域名筛选</p>
      */
     public void setSubKeyword(String SubKeyword) {
         this.SubKeyword = SubKeyword;
     }
 
     /**
-     * Get 记录值筛选 
-     * @return ValueKeyword 记录值筛选
+     * Get <p>记录值筛选</p> 
+     * @return ValueKeyword <p>记录值筛选</p>
      */
     public String getValueKeyword() {
         return this.ValueKeyword;
     }
 
     /**
-     * Set 记录值筛选
-     * @param ValueKeyword 记录值筛选
+     * Set <p>记录值筛选</p>
+     * @param ValueKeyword <p>记录值筛选</p>
      */
     public void setValueKeyword(String ValueKeyword) {
         this.ValueKeyword = ValueKeyword;
     }
 
     /**
-     * Get 线路筛选 
-     * @return Area 线路筛选
+     * Get <p>线路筛选</p> 
+     * @return Area <p>线路筛选</p>
      */
     public String getArea() {
         return this.Area;
     }
 
     /**
-     * Set 线路筛选
-     * @param Area 线路筛选
+     * Set <p>线路筛选</p>
+     * @param Area <p>线路筛选</p>
      */
     public void setArea(String Area) {
         this.Area = Area;
     }
 
     /**
-     * Get 备注筛选 
-     * @return Remark 备注筛选
+     * Get <p>备注筛选</p> 
+     * @return Remark <p>备注筛选</p>
      */
     public String getRemark() {
         return this.Remark;
     }
 
     /**
-     * Set 备注筛选
-     * @param Remark 备注筛选
+     * Set <p>备注筛选</p>
+     * @param Remark <p>备注筛选</p>
      */
     public void setRemark(String Remark) {
         this.Remark = Remark;
     }
 
     /**
-     * Get 记录状态筛选
-1：正常
-0：暂停
- 
-     * @return Enabled 记录状态筛选
-1：正常
-0：暂停
-
+     * Get <p>记录状态筛选<br>1：正常<br>0：暂停</p> 
+     * @return Enabled <p>记录状态筛选<br>1：正常<br>0：暂停</p>
      */
     public String getEnabled() {
         return this.Enabled;
     }
 
     /**
-     * Set 记录状态筛选
-1：正常
-0：暂停
-
-     * @param Enabled 记录状态筛选
-1：正常
-0：暂停
-
+     * Set <p>记录状态筛选<br>1：正常<br>0：暂停</p>
+     * @param Enabled <p>记录状态筛选<br>1：正常<br>0：暂停</p>
      */
     public void setEnabled(String Enabled) {
         this.Enabled = Enabled;

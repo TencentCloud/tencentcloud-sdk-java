@@ -59,6 +59,13 @@ public class ModifyTDEMApplicationRequest extends AbstractModel {
     private String [] ApmInstanceIds;
 
     /**
+    * <p>apm实例绑定，传空数组则认为解绑</p>
+    */
+    @SerializedName("ApmBindings")
+    @Expose
+    private TDEMApmBinding [] ApmBindings;
+
+    /**
      * Get <p>应用 ID（必填）</p> 
      * @return AppId <p>应用 ID（必填）</p>
      */
@@ -138,6 +145,22 @@ public class ModifyTDEMApplicationRequest extends AbstractModel {
         this.ApmInstanceIds = ApmInstanceIds;
     }
 
+    /**
+     * Get <p>apm实例绑定，传空数组则认为解绑</p> 
+     * @return ApmBindings <p>apm实例绑定，传空数组则认为解绑</p>
+     */
+    public TDEMApmBinding [] getApmBindings() {
+        return this.ApmBindings;
+    }
+
+    /**
+     * Set <p>apm实例绑定，传空数组则认为解绑</p>
+     * @param ApmBindings <p>apm实例绑定，传空数组则认为解绑</p>
+     */
+    public void setApmBindings(TDEMApmBinding [] ApmBindings) {
+        this.ApmBindings = ApmBindings;
+    }
+
     public ModifyTDEMApplicationRequest() {
     }
 
@@ -164,6 +187,12 @@ public class ModifyTDEMApplicationRequest extends AbstractModel {
                 this.ApmInstanceIds[i] = new String(source.ApmInstanceIds[i]);
             }
         }
+        if (source.ApmBindings != null) {
+            this.ApmBindings = new TDEMApmBinding[source.ApmBindings.length];
+            for (int i = 0; i < source.ApmBindings.length; i++) {
+                this.ApmBindings[i] = new TDEMApmBinding(source.ApmBindings[i]);
+            }
+        }
     }
 
 
@@ -176,6 +205,7 @@ public class ModifyTDEMApplicationRequest extends AbstractModel {
         this.setParamSimple(map, prefix + "Desc", this.Desc);
         this.setParamSimple(map, prefix + "ExcludeIgnoredErrors", this.ExcludeIgnoredErrors);
         this.setParamArraySimple(map, prefix + "ApmInstanceIds.", this.ApmInstanceIds);
+        this.setParamArrayObj(map, prefix + "ApmBindings.", this.ApmBindings);
 
     }
 }

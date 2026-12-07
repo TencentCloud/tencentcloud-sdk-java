@@ -24,21 +24,21 @@ import java.util.HashMap;
 public class DescribeRiskRulesResponse extends AbstractModel {
 
     /**
-    * 风险规则数量
+    * <p>风险规则数量</p>
     */
     @SerializedName("TotalCount")
     @Expose
     private Long TotalCount;
 
     /**
-    * 风险规则列表
+    * <p>风险规则列表</p>
     */
     @SerializedName("RiskRuleList")
     @Expose
     private RiskRuleItem [] RiskRuleList;
 
     /**
-    * 实例类型选项
+    * <p>实例类型选项</p>
     */
     @SerializedName("InstanceTypeList")
     @Expose
@@ -52,48 +52,48 @@ public class DescribeRiskRulesResponse extends AbstractModel {
     private String RequestId;
 
     /**
-     * Get 风险规则数量 
-     * @return TotalCount 风险规则数量
+     * Get <p>风险规则数量</p> 
+     * @return TotalCount <p>风险规则数量</p>
      */
     public Long getTotalCount() {
         return this.TotalCount;
     }
 
     /**
-     * Set 风险规则数量
-     * @param TotalCount 风险规则数量
+     * Set <p>风险规则数量</p>
+     * @param TotalCount <p>风险规则数量</p>
      */
     public void setTotalCount(Long TotalCount) {
         this.TotalCount = TotalCount;
     }
 
     /**
-     * Get 风险规则列表 
-     * @return RiskRuleList 风险规则列表
+     * Get <p>风险规则列表</p> 
+     * @return RiskRuleList <p>风险规则列表</p>
      */
     public RiskRuleItem [] getRiskRuleList() {
         return this.RiskRuleList;
     }
 
     /**
-     * Set 风险规则列表
-     * @param RiskRuleList 风险规则列表
+     * Set <p>风险规则列表</p>
+     * @param RiskRuleList <p>风险规则列表</p>
      */
     public void setRiskRuleList(RiskRuleItem [] RiskRuleList) {
         this.RiskRuleList = RiskRuleList;
     }
 
     /**
-     * Get 实例类型选项 
-     * @return InstanceTypeList 实例类型选项
+     * Get <p>实例类型选项</p> 
+     * @return InstanceTypeList <p>实例类型选项</p>
      */
     public AttributeOptionSet [] getInstanceTypeList() {
         return this.InstanceTypeList;
     }
 
     /**
-     * Set 实例类型选项
-     * @param InstanceTypeList 实例类型选项
+     * Set <p>实例类型选项</p>
+     * @param InstanceTypeList <p>实例类型选项</p>
      */
     public void setInstanceTypeList(AttributeOptionSet [] InstanceTypeList) {
         this.InstanceTypeList = InstanceTypeList;

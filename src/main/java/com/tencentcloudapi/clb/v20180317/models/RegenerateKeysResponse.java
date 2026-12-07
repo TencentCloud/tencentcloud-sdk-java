@@ -38,6 +38,13 @@ public class RegenerateKeysResponse extends AbstractModel {
     private RegeneratedKey [] RegeneratedKeys;
 
     /**
+    * <p>跳过的Key</p>
+    */
+    @SerializedName("SkippedKeyIds")
+    @Expose
+    private String [] SkippedKeyIds;
+
+    /**
     * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
     */
     @SerializedName("RequestId")
@@ -77,6 +84,22 @@ public class RegenerateKeysResponse extends AbstractModel {
     }
 
     /**
+     * Get <p>跳过的Key</p> 
+     * @return SkippedKeyIds <p>跳过的Key</p>
+     */
+    public String [] getSkippedKeyIds() {
+        return this.SkippedKeyIds;
+    }
+
+    /**
+     * Set <p>跳过的Key</p>
+     * @param SkippedKeyIds <p>跳过的Key</p>
+     */
+    public void setSkippedKeyIds(String [] SkippedKeyIds) {
+        this.SkippedKeyIds = SkippedKeyIds;
+    }
+
+    /**
      * Get 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。 
      * @return RequestId 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
      */
@@ -112,6 +135,12 @@ public class RegenerateKeysResponse extends AbstractModel {
                 this.RegeneratedKeys[i] = new RegeneratedKey(source.RegeneratedKeys[i]);
             }
         }
+        if (source.SkippedKeyIds != null) {
+            this.SkippedKeyIds = new String[source.SkippedKeyIds.length];
+            for (int i = 0; i < source.SkippedKeyIds.length; i++) {
+                this.SkippedKeyIds[i] = new String(source.SkippedKeyIds[i]);
+            }
+        }
         if (source.RequestId != null) {
             this.RequestId = new String(source.RequestId);
         }
@@ -124,6 +153,7 @@ public class RegenerateKeysResponse extends AbstractModel {
     public void toMap(HashMap<String, String> map, String prefix) {
         this.setParamArraySimple(map, prefix + "FailedKeyIds.", this.FailedKeyIds);
         this.setParamArrayObj(map, prefix + "RegeneratedKeys.", this.RegeneratedKeys);
+        this.setParamArraySimple(map, prefix + "SkippedKeyIds.", this.SkippedKeyIds);
         this.setParamSimple(map, prefix + "RequestId", this.RequestId);
 
     }

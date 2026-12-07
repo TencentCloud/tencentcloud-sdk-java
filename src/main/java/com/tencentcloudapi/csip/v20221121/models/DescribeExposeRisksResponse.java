@@ -24,7 +24,7 @@ import java.util.HashMap;
 public class DescribeExposeRisksResponse extends AbstractModel {
 
     /**
-    * 边界待处理风险列表
+    * <p>边界待处理风险列表</p>
     */
     @SerializedName("ExposeRiskList")
     @Expose
@@ -38,16 +38,16 @@ public class DescribeExposeRisksResponse extends AbstractModel {
     private String RequestId;
 
     /**
-     * Get 边界待处理风险列表 
-     * @return ExposeRiskList 边界待处理风险列表
+     * Get <p>边界待处理风险列表</p> 
+     * @return ExposeRiskList <p>边界待处理风险列表</p>
      */
     public ExposeRiskItem [] getExposeRiskList() {
         return this.ExposeRiskList;
     }
 
     /**
-     * Set 边界待处理风险列表
-     * @param ExposeRiskList 边界待处理风险列表
+     * Set <p>边界待处理风险列表</p>
+     * @param ExposeRiskList <p>边界待处理风险列表</p>
      */
     public void setExposeRiskList(ExposeRiskItem [] ExposeRiskList) {
         this.ExposeRiskList = ExposeRiskList;

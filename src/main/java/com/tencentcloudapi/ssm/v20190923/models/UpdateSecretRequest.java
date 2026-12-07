@@ -59,6 +59,13 @@ public class UpdateSecretRequest extends AbstractModel {
     private String VersionStage;
 
     /**
+    * <p>凭据所属腾讯云主账号 UIN。</p><p>参数格式：十进制主账号 UIN 字符串。</p><p>不传或传入当前账号 UIN 时，操作当前账号的凭据；操作其他账号的凭据时，需满足相应的账号关系、角色和权限要求。</p>
+    */
+    @SerializedName("OwnerUin")
+    @Expose
+    private String OwnerUin;
+
+    /**
      * Get <p>指定需要更新凭据内容的名称。</p> 
      * @return SecretName <p>指定需要更新凭据内容的名称。</p>
      */
@@ -138,6 +145,22 @@ public class UpdateSecretRequest extends AbstractModel {
         this.VersionStage = VersionStage;
     }
 
+    /**
+     * Get <p>凭据所属腾讯云主账号 UIN。</p><p>参数格式：十进制主账号 UIN 字符串。</p><p>不传或传入当前账号 UIN 时，操作当前账号的凭据；操作其他账号的凭据时，需满足相应的账号关系、角色和权限要求。</p> 
+     * @return OwnerUin <p>凭据所属腾讯云主账号 UIN。</p><p>参数格式：十进制主账号 UIN 字符串。</p><p>不传或传入当前账号 UIN 时，操作当前账号的凭据；操作其他账号的凭据时，需满足相应的账号关系、角色和权限要求。</p>
+     */
+    public String getOwnerUin() {
+        return this.OwnerUin;
+    }
+
+    /**
+     * Set <p>凭据所属腾讯云主账号 UIN。</p><p>参数格式：十进制主账号 UIN 字符串。</p><p>不传或传入当前账号 UIN 时，操作当前账号的凭据；操作其他账号的凭据时，需满足相应的账号关系、角色和权限要求。</p>
+     * @param OwnerUin <p>凭据所属腾讯云主账号 UIN。</p><p>参数格式：十进制主账号 UIN 字符串。</p><p>不传或传入当前账号 UIN 时，操作当前账号的凭据；操作其他账号的凭据时，需满足相应的账号关系、角色和权限要求。</p>
+     */
+    public void setOwnerUin(String OwnerUin) {
+        this.OwnerUin = OwnerUin;
+    }
+
     public UpdateSecretRequest() {
     }
 
@@ -161,6 +184,9 @@ public class UpdateSecretRequest extends AbstractModel {
         if (source.VersionStage != null) {
             this.VersionStage = new String(source.VersionStage);
         }
+        if (source.OwnerUin != null) {
+            this.OwnerUin = new String(source.OwnerUin);
+        }
     }
 
 
@@ -173,6 +199,7 @@ public class UpdateSecretRequest extends AbstractModel {
         this.setParamSimple(map, prefix + "SecretBinary", this.SecretBinary);
         this.setParamSimple(map, prefix + "SecretString", this.SecretString);
         this.setParamSimple(map, prefix + "VersionStage", this.VersionStage);
+        this.setParamSimple(map, prefix + "OwnerUin", this.OwnerUin);
 
     }
 }

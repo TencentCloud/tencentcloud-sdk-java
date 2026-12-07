@@ -122,6 +122,13 @@ public class CustomRiskRuleItem extends AbstractModel {
     private Long EnableDefault;
 
     /**
+    * <p>规则是否支持自定义</p><p>枚举值：</p><ul><li>0： 不支持</li><li>1： 支持</li></ul>
+    */
+    @SerializedName("SupportParams")
+    @Expose
+    private Long SupportParams;
+
+    /**
      * Get <p>风险规则ID</p> 
      * @return RuleID <p>风险规则ID</p>
      */
@@ -345,6 +352,22 @@ public class CustomRiskRuleItem extends AbstractModel {
         this.EnableDefault = EnableDefault;
     }
 
+    /**
+     * Get <p>规则是否支持自定义</p><p>枚举值：</p><ul><li>0： 不支持</li><li>1： 支持</li></ul> 
+     * @return SupportParams <p>规则是否支持自定义</p><p>枚举值：</p><ul><li>0： 不支持</li><li>1： 支持</li></ul>
+     */
+    public Long getSupportParams() {
+        return this.SupportParams;
+    }
+
+    /**
+     * Set <p>规则是否支持自定义</p><p>枚举值：</p><ul><li>0： 不支持</li><li>1： 支持</li></ul>
+     * @param SupportParams <p>规则是否支持自定义</p><p>枚举值：</p><ul><li>0： 不支持</li><li>1： 支持</li></ul>
+     */
+    public void setSupportParams(Long SupportParams) {
+        this.SupportParams = SupportParams;
+    }
+
     public CustomRiskRuleItem() {
     }
 
@@ -398,6 +421,9 @@ public class CustomRiskRuleItem extends AbstractModel {
         if (source.EnableDefault != null) {
             this.EnableDefault = new Long(source.EnableDefault);
         }
+        if (source.SupportParams != null) {
+            this.SupportParams = new Long(source.SupportParams);
+        }
     }
 
 
@@ -419,6 +445,7 @@ public class CustomRiskRuleItem extends AbstractModel {
         this.setParamArrayObj(map, prefix + "StandardTerms.", this.StandardTerms);
         this.setParamSimple(map, prefix + "AssetTypeIconURL", this.AssetTypeIconURL);
         this.setParamSimple(map, prefix + "EnableDefault", this.EnableDefault);
+        this.setParamSimple(map, prefix + "SupportParams", this.SupportParams);
 
     }
 }

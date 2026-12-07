@@ -24,19 +24,14 @@ import java.util.HashMap;
 public class DescribeSkillScanResultResponse extends AbstractModel {
 
     /**
-    * 检测状态
-枚举值：
-SUCCESS：检测完成，有结果
-SCANNING：检测进行中
-NOT_FOUND：无检测记录
-FAILED：检测失败
+    * <p>检测状态<br>枚举值：<br>SUCCESS：检测完成，有结果<br>SCANNING：检测进行中<br>NOT_FOUND：无检测记录<br>FAILED：检测失败</p>
     */
     @SerializedName("Status")
     @Expose
     private String Status;
 
     /**
-    * 检测结果详情。Status=SUCCESS 时大部分字段有值；Status=SCANNING 时仅包含 ContentHash 和 CreatedAt；Status=FAILED 时仅包含 ContentHash、FailedAt 和 Message；Status=NOT_FOUND 时仅包含 ContentHash
+    * <p>检测结果详情。Status=SUCCESS 时大部分字段有值；Status=SCANNING 时仅包含 ContentHash 和 CreatedAt；Status=FAILED 时仅包含 ContentHash、FailedAt 和 Message；Status=NOT_FOUND 时仅包含 ContentHash</p>
     */
     @SerializedName("Data")
     @Expose
@@ -50,52 +45,32 @@ FAILED：检测失败
     private String RequestId;
 
     /**
-     * Get 检测状态
-枚举值：
-SUCCESS：检测完成，有结果
-SCANNING：检测进行中
-NOT_FOUND：无检测记录
-FAILED：检测失败 
-     * @return Status 检测状态
-枚举值：
-SUCCESS：检测完成，有结果
-SCANNING：检测进行中
-NOT_FOUND：无检测记录
-FAILED：检测失败
+     * Get <p>检测状态<br>枚举值：<br>SUCCESS：检测完成，有结果<br>SCANNING：检测进行中<br>NOT_FOUND：无检测记录<br>FAILED：检测失败</p> 
+     * @return Status <p>检测状态<br>枚举值：<br>SUCCESS：检测完成，有结果<br>SCANNING：检测进行中<br>NOT_FOUND：无检测记录<br>FAILED：检测失败</p>
      */
     public String getStatus() {
         return this.Status;
     }
 
     /**
-     * Set 检测状态
-枚举值：
-SUCCESS：检测完成，有结果
-SCANNING：检测进行中
-NOT_FOUND：无检测记录
-FAILED：检测失败
-     * @param Status 检测状态
-枚举值：
-SUCCESS：检测完成，有结果
-SCANNING：检测进行中
-NOT_FOUND：无检测记录
-FAILED：检测失败
+     * Set <p>检测状态<br>枚举值：<br>SUCCESS：检测完成，有结果<br>SCANNING：检测进行中<br>NOT_FOUND：无检测记录<br>FAILED：检测失败</p>
+     * @param Status <p>检测状态<br>枚举值：<br>SUCCESS：检测完成，有结果<br>SCANNING：检测进行中<br>NOT_FOUND：无检测记录<br>FAILED：检测失败</p>
      */
     public void setStatus(String Status) {
         this.Status = Status;
     }
 
     /**
-     * Get 检测结果详情。Status=SUCCESS 时大部分字段有值；Status=SCANNING 时仅包含 ContentHash 和 CreatedAt；Status=FAILED 时仅包含 ContentHash、FailedAt 和 Message；Status=NOT_FOUND 时仅包含 ContentHash 
-     * @return Data 检测结果详情。Status=SUCCESS 时大部分字段有值；Status=SCANNING 时仅包含 ContentHash 和 CreatedAt；Status=FAILED 时仅包含 ContentHash、FailedAt 和 Message；Status=NOT_FOUND 时仅包含 ContentHash
+     * Get <p>检测结果详情。Status=SUCCESS 时大部分字段有值；Status=SCANNING 时仅包含 ContentHash 和 CreatedAt；Status=FAILED 时仅包含 ContentHash、FailedAt 和 Message；Status=NOT_FOUND 时仅包含 ContentHash</p> 
+     * @return Data <p>检测结果详情。Status=SUCCESS 时大部分字段有值；Status=SCANNING 时仅包含 ContentHash 和 CreatedAt；Status=FAILED 时仅包含 ContentHash、FailedAt 和 Message；Status=NOT_FOUND 时仅包含 ContentHash</p>
      */
     public SkillScanItem getData() {
         return this.Data;
     }
 
     /**
-     * Set 检测结果详情。Status=SUCCESS 时大部分字段有值；Status=SCANNING 时仅包含 ContentHash 和 CreatedAt；Status=FAILED 时仅包含 ContentHash、FailedAt 和 Message；Status=NOT_FOUND 时仅包含 ContentHash
-     * @param Data 检测结果详情。Status=SUCCESS 时大部分字段有值；Status=SCANNING 时仅包含 ContentHash 和 CreatedAt；Status=FAILED 时仅包含 ContentHash、FailedAt 和 Message；Status=NOT_FOUND 时仅包含 ContentHash
+     * Set <p>检测结果详情。Status=SUCCESS 时大部分字段有值；Status=SCANNING 时仅包含 ContentHash 和 CreatedAt；Status=FAILED 时仅包含 ContentHash、FailedAt 和 Message；Status=NOT_FOUND 时仅包含 ContentHash</p>
+     * @param Data <p>检测结果详情。Status=SUCCESS 时大部分字段有值；Status=SCANNING 时仅包含 ContentHash 和 CreatedAt；Status=FAILED 时仅包含 ContentHash、FailedAt 和 Message；Status=NOT_FOUND 时仅包含 ContentHash</p>
      */
     public void setData(SkillScanItem Data) {
         this.Data = Data;

@@ -59,14 +59,14 @@ public class SyncJobInfo extends AbstractModel {
     private String ExpectRunTime;
 
     /**
-    * <p>支持的所有操作</p>
+    * <p>支持的所有操作，待支付任务可返回PayEvent（去支付）</p>
     */
     @SerializedName("AllActions")
     @Expose
     private String [] AllActions;
 
     /**
-    * <p>当前状态能进行的操作</p>
+    * <p>当前状态能进行的操作，待支付任务可返回PayEvent（去支付）</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("Actions")
@@ -200,7 +200,7 @@ public class SyncJobInfo extends AbstractModel {
     private String StartTime;
 
     /**
-    * <p>任务状态，UnInitialized(未初始化)、Initialized(已初始化)、Checking(校验中)、CheckPass(校验通过)、CheckNotPass(校验不通过)、ReadyRunning(准备运行)、Running(运行中)、Pausing(暂停中)、Paused(已暂停)、Stopping(停止中)、Stopped(已结束)、ResumableErr(任务错误)、Resuming(恢复中)、Failed(失败)、Released(已释放)、Resetting(重置中)、Unknown(未知)</p>
+    * <p>任务状态，UnInitialized(未初始化)、Initialized(已初始化)、Checking(校验中)、CheckPass(校验通过)、CheckNotPass(校验不通过)、ReadyRunning(准备运行)、Running(运行中)、Pausing(暂停中)、Paused(已暂停)、Stopping(停止中)、Stopped(已结束)、ResumableErr(任务错误)、Resuming(恢复中)、Failed(失败)、Released(已释放)、Resetting(重置中)、SwappingDirection(调反中)、Unknown(未知)</p>
     */
     @SerializedName("Status")
     @Expose
@@ -228,7 +228,7 @@ public class SyncJobInfo extends AbstractModel {
     private SyncDetailInfo Detail;
 
     /**
-    * <p>用于计费的状态，可能取值有：Normal(正常状态)、Resizing(变配中)、Renewing(续费中)、Isolating(隔离中)、Isolated(已隔离)、Offlining(下线中)、Offlined(已下线)、NotBilled(未计费)、Recovering(解隔离)、PostPay2Prepaying(按量计费转包年包月中)、PrePay2Postpaying(包年包月转按量计费中)</p>
+    * <p>用于计费的状态，可能取值有：Normal(正常状态)、Resizing(变配中)、Renewing(续费中)、Isolating(隔离中)、Isolated(已隔离)、Offlining(下线中)、Offlined(已下线)、NotBilled(未计费)、Recovering(解隔离)、PostPay2Prepaying(按量计费转包年包月中)、PrePay2Postpaying(包年包月转按量计费中)、PendingPayment(待支付)</p>
     */
     @SerializedName("TradeStatus")
     @Expose
@@ -275,6 +275,90 @@ public class SyncJobInfo extends AbstractModel {
     @SerializedName("DumperResumeCtrl")
     @Expose
     private String DumperResumeCtrl;
+
+    /**
+    * <p>同步拓扑。单向同步任务不返回该字段。</p><p>枚举值：</p><ul><li>oneWay： 单向同步</li><li>twoWay： 双向同步</li></ul>
+    */
+    @SerializedName("SyncTopology")
+    @Expose
+    private String SyncTopology;
+
+    /**
+    * <p>任务组id，组内正向、反向链路共用同一个值。单向同步任务不返回该字段</p>
+    */
+    @SerializedName("GroupId")
+    @Expose
+    private String GroupId;
+
+    /**
+    * <p>任务组内各链路的信息，仅双向同步任务的组记录返回该字段</p>
+    */
+    @SerializedName("GroupMembers")
+    @Expose
+    private SyncJobInfo [] GroupMembers;
+
+    /**
+    * <p>链路在任务组内的角色，仅GroupMembers内的成员记录返回该字段。</p><p>枚举值：</p><ul><li>forward： 正向链路</li><li>reverse： 反向链路</li></ul>
+    */
+    @SerializedName("GroupMemberType")
+    @Expose
+    private String GroupMemberType;
+
+    /**
+    * <p>源端实例的实际分片数，仅源端为TDSQL MySQL版且分片数大于1时返回</p>
+注意：此字段可能返回 null，表示取不到有效值。
+    */
+    @SerializedName("SrcShardCount")
+    @Expose
+    private Long SrcShardCount;
+
+    /**
+    * <p>当前生效的计费分片数，返回条件同SrcShardCount</p>
+注意：此字段可能返回 null，表示取不到有效值。
+    */
+    @SerializedName("BilledShardCount")
+    @Expose
+    private Long BilledShardCount;
+
+    /**
+    * <p>下一计费周期生效的分片数，仅与当前生效值不同时返回</p>
+注意：此字段可能返回 null，表示取不到有效值。
+    */
+    @SerializedName("NextBilledShardCount")
+    @Expose
+    private Long NextBilledShardCount;
+
+    /**
+    * <p>下一计费周期分片数的生效时间。当 <code>DateTimeISOFormat=true</code> 时返回 RFC 3339 格式，否则返回 <code>yyyy-mm-dd hh:mm:ss</code>（北京时间）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+    */
+    @SerializedName("NextBilledShardTime")
+    @Expose
+    private String NextBilledShardTime;
+
+    /**
+    * <p>购买模式，仅待支付任务有意义。</p><p>枚举值：</p><ul><li>configFirst： 先配置后购买</li><li>buyFirst： 先购买后配置</li></ul>
+注意：此字段可能返回 null，表示取不到有效值。
+    */
+    @SerializedName("PurchaseMode")
+    @Expose
+    private String PurchaseMode;
+
+    /**
+    * <p>待支付任务的自动释放时间，仅待支付任务返回。当 <code>DateTimeISOFormat=true</code> 时返回 RFC 3339 格式，否则返回 <code>yyyy-mm-dd hh:mm:ss</code>（北京时间）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+    */
+    @SerializedName("PendingPaymentExpireTime")
+    @Expose
+    private String PendingPaymentExpireTime;
+
+    /**
+    * <p>是否存在有效期内的未支付订单</p>
+注意：此字段可能返回 null，表示取不到有效值。
+    */
+    @SerializedName("HasUnpaidOrder")
+    @Expose
+    private Boolean HasUnpaidOrder;
 
     /**
      * Get <p>同步任务id，如：sync-btso140</p> 
@@ -357,25 +441,25 @@ public class SyncJobInfo extends AbstractModel {
     }
 
     /**
-     * Get <p>支持的所有操作</p> 
-     * @return AllActions <p>支持的所有操作</p>
+     * Get <p>支持的所有操作，待支付任务可返回PayEvent（去支付）</p> 
+     * @return AllActions <p>支持的所有操作，待支付任务可返回PayEvent（去支付）</p>
      */
     public String [] getAllActions() {
         return this.AllActions;
     }
 
     /**
-     * Set <p>支持的所有操作</p>
-     * @param AllActions <p>支持的所有操作</p>
+     * Set <p>支持的所有操作，待支付任务可返回PayEvent（去支付）</p>
+     * @param AllActions <p>支持的所有操作，待支付任务可返回PayEvent（去支付）</p>
      */
     public void setAllActions(String [] AllActions) {
         this.AllActions = AllActions;
     }
 
     /**
-     * Get <p>当前状态能进行的操作</p>
+     * Get <p>当前状态能进行的操作，待支付任务可返回PayEvent（去支付）</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return Actions <p>当前状态能进行的操作</p>
+     * @return Actions <p>当前状态能进行的操作，待支付任务可返回PayEvent（去支付）</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public String [] getActions() {
@@ -383,9 +467,9 @@ public class SyncJobInfo extends AbstractModel {
     }
 
     /**
-     * Set <p>当前状态能进行的操作</p>
+     * Set <p>当前状态能进行的操作，待支付任务可返回PayEvent（去支付）</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param Actions <p>当前状态能进行的操作</p>
+     * @param Actions <p>当前状态能进行的操作，待支付任务可返回PayEvent（去支付）</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setActions(String [] Actions) {
@@ -681,16 +765,16 @@ public class SyncJobInfo extends AbstractModel {
     }
 
     /**
-     * Get <p>任务状态，UnInitialized(未初始化)、Initialized(已初始化)、Checking(校验中)、CheckPass(校验通过)、CheckNotPass(校验不通过)、ReadyRunning(准备运行)、Running(运行中)、Pausing(暂停中)、Paused(已暂停)、Stopping(停止中)、Stopped(已结束)、ResumableErr(任务错误)、Resuming(恢复中)、Failed(失败)、Released(已释放)、Resetting(重置中)、Unknown(未知)</p> 
-     * @return Status <p>任务状态，UnInitialized(未初始化)、Initialized(已初始化)、Checking(校验中)、CheckPass(校验通过)、CheckNotPass(校验不通过)、ReadyRunning(准备运行)、Running(运行中)、Pausing(暂停中)、Paused(已暂停)、Stopping(停止中)、Stopped(已结束)、ResumableErr(任务错误)、Resuming(恢复中)、Failed(失败)、Released(已释放)、Resetting(重置中)、Unknown(未知)</p>
+     * Get <p>任务状态，UnInitialized(未初始化)、Initialized(已初始化)、Checking(校验中)、CheckPass(校验通过)、CheckNotPass(校验不通过)、ReadyRunning(准备运行)、Running(运行中)、Pausing(暂停中)、Paused(已暂停)、Stopping(停止中)、Stopped(已结束)、ResumableErr(任务错误)、Resuming(恢复中)、Failed(失败)、Released(已释放)、Resetting(重置中)、SwappingDirection(调反中)、Unknown(未知)</p> 
+     * @return Status <p>任务状态，UnInitialized(未初始化)、Initialized(已初始化)、Checking(校验中)、CheckPass(校验通过)、CheckNotPass(校验不通过)、ReadyRunning(准备运行)、Running(运行中)、Pausing(暂停中)、Paused(已暂停)、Stopping(停止中)、Stopped(已结束)、ResumableErr(任务错误)、Resuming(恢复中)、Failed(失败)、Released(已释放)、Resetting(重置中)、SwappingDirection(调反中)、Unknown(未知)</p>
      */
     public String getStatus() {
         return this.Status;
     }
 
     /**
-     * Set <p>任务状态，UnInitialized(未初始化)、Initialized(已初始化)、Checking(校验中)、CheckPass(校验通过)、CheckNotPass(校验不通过)、ReadyRunning(准备运行)、Running(运行中)、Pausing(暂停中)、Paused(已暂停)、Stopping(停止中)、Stopped(已结束)、ResumableErr(任务错误)、Resuming(恢复中)、Failed(失败)、Released(已释放)、Resetting(重置中)、Unknown(未知)</p>
-     * @param Status <p>任务状态，UnInitialized(未初始化)、Initialized(已初始化)、Checking(校验中)、CheckPass(校验通过)、CheckNotPass(校验不通过)、ReadyRunning(准备运行)、Running(运行中)、Pausing(暂停中)、Paused(已暂停)、Stopping(停止中)、Stopped(已结束)、ResumableErr(任务错误)、Resuming(恢复中)、Failed(失败)、Released(已释放)、Resetting(重置中)、Unknown(未知)</p>
+     * Set <p>任务状态，UnInitialized(未初始化)、Initialized(已初始化)、Checking(校验中)、CheckPass(校验通过)、CheckNotPass(校验不通过)、ReadyRunning(准备运行)、Running(运行中)、Pausing(暂停中)、Paused(已暂停)、Stopping(停止中)、Stopped(已结束)、ResumableErr(任务错误)、Resuming(恢复中)、Failed(失败)、Released(已释放)、Resetting(重置中)、SwappingDirection(调反中)、Unknown(未知)</p>
+     * @param Status <p>任务状态，UnInitialized(未初始化)、Initialized(已初始化)、Checking(校验中)、CheckPass(校验通过)、CheckNotPass(校验不通过)、ReadyRunning(准备运行)、Running(运行中)、Pausing(暂停中)、Paused(已暂停)、Stopping(停止中)、Stopped(已结束)、ResumableErr(任务错误)、Resuming(恢复中)、Failed(失败)、Released(已释放)、Resetting(重置中)、SwappingDirection(调反中)、Unknown(未知)</p>
      */
     public void setStatus(String Status) {
         this.Status = Status;
@@ -745,16 +829,16 @@ public class SyncJobInfo extends AbstractModel {
     }
 
     /**
-     * Get <p>用于计费的状态，可能取值有：Normal(正常状态)、Resizing(变配中)、Renewing(续费中)、Isolating(隔离中)、Isolated(已隔离)、Offlining(下线中)、Offlined(已下线)、NotBilled(未计费)、Recovering(解隔离)、PostPay2Prepaying(按量计费转包年包月中)、PrePay2Postpaying(包年包月转按量计费中)</p> 
-     * @return TradeStatus <p>用于计费的状态，可能取值有：Normal(正常状态)、Resizing(变配中)、Renewing(续费中)、Isolating(隔离中)、Isolated(已隔离)、Offlining(下线中)、Offlined(已下线)、NotBilled(未计费)、Recovering(解隔离)、PostPay2Prepaying(按量计费转包年包月中)、PrePay2Postpaying(包年包月转按量计费中)</p>
+     * Get <p>用于计费的状态，可能取值有：Normal(正常状态)、Resizing(变配中)、Renewing(续费中)、Isolating(隔离中)、Isolated(已隔离)、Offlining(下线中)、Offlined(已下线)、NotBilled(未计费)、Recovering(解隔离)、PostPay2Prepaying(按量计费转包年包月中)、PrePay2Postpaying(包年包月转按量计费中)、PendingPayment(待支付)</p> 
+     * @return TradeStatus <p>用于计费的状态，可能取值有：Normal(正常状态)、Resizing(变配中)、Renewing(续费中)、Isolating(隔离中)、Isolated(已隔离)、Offlining(下线中)、Offlined(已下线)、NotBilled(未计费)、Recovering(解隔离)、PostPay2Prepaying(按量计费转包年包月中)、PrePay2Postpaying(包年包月转按量计费中)、PendingPayment(待支付)</p>
      */
     public String getTradeStatus() {
         return this.TradeStatus;
     }
 
     /**
-     * Set <p>用于计费的状态，可能取值有：Normal(正常状态)、Resizing(变配中)、Renewing(续费中)、Isolating(隔离中)、Isolated(已隔离)、Offlining(下线中)、Offlined(已下线)、NotBilled(未计费)、Recovering(解隔离)、PostPay2Prepaying(按量计费转包年包月中)、PrePay2Postpaying(包年包月转按量计费中)</p>
-     * @param TradeStatus <p>用于计费的状态，可能取值有：Normal(正常状态)、Resizing(变配中)、Renewing(续费中)、Isolating(隔离中)、Isolated(已隔离)、Offlining(下线中)、Offlined(已下线)、NotBilled(未计费)、Recovering(解隔离)、PostPay2Prepaying(按量计费转包年包月中)、PrePay2Postpaying(包年包月转按量计费中)</p>
+     * Set <p>用于计费的状态，可能取值有：Normal(正常状态)、Resizing(变配中)、Renewing(续费中)、Isolating(隔离中)、Isolated(已隔离)、Offlining(下线中)、Offlined(已下线)、NotBilled(未计费)、Recovering(解隔离)、PostPay2Prepaying(按量计费转包年包月中)、PrePay2Postpaying(包年包月转按量计费中)、PendingPayment(待支付)</p>
+     * @param TradeStatus <p>用于计费的状态，可能取值有：Normal(正常状态)、Resizing(变配中)、Renewing(续费中)、Isolating(隔离中)、Isolated(已隔离)、Offlining(下线中)、Offlined(已下线)、NotBilled(未计费)、Recovering(解隔离)、PostPay2Prepaying(按量计费转包年包月中)、PrePay2Postpaying(包年包月转按量计费中)、PendingPayment(待支付)</p>
      */
     public void setTradeStatus(String TradeStatus) {
         this.TradeStatus = TradeStatus;
@@ -854,6 +938,210 @@ public class SyncJobInfo extends AbstractModel {
      */
     public void setDumperResumeCtrl(String DumperResumeCtrl) {
         this.DumperResumeCtrl = DumperResumeCtrl;
+    }
+
+    /**
+     * Get <p>同步拓扑。单向同步任务不返回该字段。</p><p>枚举值：</p><ul><li>oneWay： 单向同步</li><li>twoWay： 双向同步</li></ul> 
+     * @return SyncTopology <p>同步拓扑。单向同步任务不返回该字段。</p><p>枚举值：</p><ul><li>oneWay： 单向同步</li><li>twoWay： 双向同步</li></ul>
+     */
+    public String getSyncTopology() {
+        return this.SyncTopology;
+    }
+
+    /**
+     * Set <p>同步拓扑。单向同步任务不返回该字段。</p><p>枚举值：</p><ul><li>oneWay： 单向同步</li><li>twoWay： 双向同步</li></ul>
+     * @param SyncTopology <p>同步拓扑。单向同步任务不返回该字段。</p><p>枚举值：</p><ul><li>oneWay： 单向同步</li><li>twoWay： 双向同步</li></ul>
+     */
+    public void setSyncTopology(String SyncTopology) {
+        this.SyncTopology = SyncTopology;
+    }
+
+    /**
+     * Get <p>任务组id，组内正向、反向链路共用同一个值。单向同步任务不返回该字段</p> 
+     * @return GroupId <p>任务组id，组内正向、反向链路共用同一个值。单向同步任务不返回该字段</p>
+     */
+    public String getGroupId() {
+        return this.GroupId;
+    }
+
+    /**
+     * Set <p>任务组id，组内正向、反向链路共用同一个值。单向同步任务不返回该字段</p>
+     * @param GroupId <p>任务组id，组内正向、反向链路共用同一个值。单向同步任务不返回该字段</p>
+     */
+    public void setGroupId(String GroupId) {
+        this.GroupId = GroupId;
+    }
+
+    /**
+     * Get <p>任务组内各链路的信息，仅双向同步任务的组记录返回该字段</p> 
+     * @return GroupMembers <p>任务组内各链路的信息，仅双向同步任务的组记录返回该字段</p>
+     */
+    public SyncJobInfo [] getGroupMembers() {
+        return this.GroupMembers;
+    }
+
+    /**
+     * Set <p>任务组内各链路的信息，仅双向同步任务的组记录返回该字段</p>
+     * @param GroupMembers <p>任务组内各链路的信息，仅双向同步任务的组记录返回该字段</p>
+     */
+    public void setGroupMembers(SyncJobInfo [] GroupMembers) {
+        this.GroupMembers = GroupMembers;
+    }
+
+    /**
+     * Get <p>链路在任务组内的角色，仅GroupMembers内的成员记录返回该字段。</p><p>枚举值：</p><ul><li>forward： 正向链路</li><li>reverse： 反向链路</li></ul> 
+     * @return GroupMemberType <p>链路在任务组内的角色，仅GroupMembers内的成员记录返回该字段。</p><p>枚举值：</p><ul><li>forward： 正向链路</li><li>reverse： 反向链路</li></ul>
+     */
+    public String getGroupMemberType() {
+        return this.GroupMemberType;
+    }
+
+    /**
+     * Set <p>链路在任务组内的角色，仅GroupMembers内的成员记录返回该字段。</p><p>枚举值：</p><ul><li>forward： 正向链路</li><li>reverse： 反向链路</li></ul>
+     * @param GroupMemberType <p>链路在任务组内的角色，仅GroupMembers内的成员记录返回该字段。</p><p>枚举值：</p><ul><li>forward： 正向链路</li><li>reverse： 反向链路</li></ul>
+     */
+    public void setGroupMemberType(String GroupMemberType) {
+        this.GroupMemberType = GroupMemberType;
+    }
+
+    /**
+     * Get <p>源端实例的实际分片数，仅源端为TDSQL MySQL版且分片数大于1时返回</p>
+注意：此字段可能返回 null，表示取不到有效值。 
+     * @return SrcShardCount <p>源端实例的实际分片数，仅源端为TDSQL MySQL版且分片数大于1时返回</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public Long getSrcShardCount() {
+        return this.SrcShardCount;
+    }
+
+    /**
+     * Set <p>源端实例的实际分片数，仅源端为TDSQL MySQL版且分片数大于1时返回</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     * @param SrcShardCount <p>源端实例的实际分片数，仅源端为TDSQL MySQL版且分片数大于1时返回</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public void setSrcShardCount(Long SrcShardCount) {
+        this.SrcShardCount = SrcShardCount;
+    }
+
+    /**
+     * Get <p>当前生效的计费分片数，返回条件同SrcShardCount</p>
+注意：此字段可能返回 null，表示取不到有效值。 
+     * @return BilledShardCount <p>当前生效的计费分片数，返回条件同SrcShardCount</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public Long getBilledShardCount() {
+        return this.BilledShardCount;
+    }
+
+    /**
+     * Set <p>当前生效的计费分片数，返回条件同SrcShardCount</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     * @param BilledShardCount <p>当前生效的计费分片数，返回条件同SrcShardCount</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public void setBilledShardCount(Long BilledShardCount) {
+        this.BilledShardCount = BilledShardCount;
+    }
+
+    /**
+     * Get <p>下一计费周期生效的分片数，仅与当前生效值不同时返回</p>
+注意：此字段可能返回 null，表示取不到有效值。 
+     * @return NextBilledShardCount <p>下一计费周期生效的分片数，仅与当前生效值不同时返回</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public Long getNextBilledShardCount() {
+        return this.NextBilledShardCount;
+    }
+
+    /**
+     * Set <p>下一计费周期生效的分片数，仅与当前生效值不同时返回</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     * @param NextBilledShardCount <p>下一计费周期生效的分片数，仅与当前生效值不同时返回</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public void setNextBilledShardCount(Long NextBilledShardCount) {
+        this.NextBilledShardCount = NextBilledShardCount;
+    }
+
+    /**
+     * Get <p>下一计费周期分片数的生效时间。当 <code>DateTimeISOFormat=true</code> 时返回 RFC 3339 格式，否则返回 <code>yyyy-mm-dd hh:mm:ss</code>（北京时间）</p>
+注意：此字段可能返回 null，表示取不到有效值。 
+     * @return NextBilledShardTime <p>下一计费周期分片数的生效时间。当 <code>DateTimeISOFormat=true</code> 时返回 RFC 3339 格式，否则返回 <code>yyyy-mm-dd hh:mm:ss</code>（北京时间）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public String getNextBilledShardTime() {
+        return this.NextBilledShardTime;
+    }
+
+    /**
+     * Set <p>下一计费周期分片数的生效时间。当 <code>DateTimeISOFormat=true</code> 时返回 RFC 3339 格式，否则返回 <code>yyyy-mm-dd hh:mm:ss</code>（北京时间）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     * @param NextBilledShardTime <p>下一计费周期分片数的生效时间。当 <code>DateTimeISOFormat=true</code> 时返回 RFC 3339 格式，否则返回 <code>yyyy-mm-dd hh:mm:ss</code>（北京时间）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public void setNextBilledShardTime(String NextBilledShardTime) {
+        this.NextBilledShardTime = NextBilledShardTime;
+    }
+
+    /**
+     * Get <p>购买模式，仅待支付任务有意义。</p><p>枚举值：</p><ul><li>configFirst： 先配置后购买</li><li>buyFirst： 先购买后配置</li></ul>
+注意：此字段可能返回 null，表示取不到有效值。 
+     * @return PurchaseMode <p>购买模式，仅待支付任务有意义。</p><p>枚举值：</p><ul><li>configFirst： 先配置后购买</li><li>buyFirst： 先购买后配置</li></ul>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public String getPurchaseMode() {
+        return this.PurchaseMode;
+    }
+
+    /**
+     * Set <p>购买模式，仅待支付任务有意义。</p><p>枚举值：</p><ul><li>configFirst： 先配置后购买</li><li>buyFirst： 先购买后配置</li></ul>
+注意：此字段可能返回 null，表示取不到有效值。
+     * @param PurchaseMode <p>购买模式，仅待支付任务有意义。</p><p>枚举值：</p><ul><li>configFirst： 先配置后购买</li><li>buyFirst： 先购买后配置</li></ul>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public void setPurchaseMode(String PurchaseMode) {
+        this.PurchaseMode = PurchaseMode;
+    }
+
+    /**
+     * Get <p>待支付任务的自动释放时间，仅待支付任务返回。当 <code>DateTimeISOFormat=true</code> 时返回 RFC 3339 格式，否则返回 <code>yyyy-mm-dd hh:mm:ss</code>（北京时间）</p>
+注意：此字段可能返回 null，表示取不到有效值。 
+     * @return PendingPaymentExpireTime <p>待支付任务的自动释放时间，仅待支付任务返回。当 <code>DateTimeISOFormat=true</code> 时返回 RFC 3339 格式，否则返回 <code>yyyy-mm-dd hh:mm:ss</code>（北京时间）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public String getPendingPaymentExpireTime() {
+        return this.PendingPaymentExpireTime;
+    }
+
+    /**
+     * Set <p>待支付任务的自动释放时间，仅待支付任务返回。当 <code>DateTimeISOFormat=true</code> 时返回 RFC 3339 格式，否则返回 <code>yyyy-mm-dd hh:mm:ss</code>（北京时间）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     * @param PendingPaymentExpireTime <p>待支付任务的自动释放时间，仅待支付任务返回。当 <code>DateTimeISOFormat=true</code> 时返回 RFC 3339 格式，否则返回 <code>yyyy-mm-dd hh:mm:ss</code>（北京时间）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public void setPendingPaymentExpireTime(String PendingPaymentExpireTime) {
+        this.PendingPaymentExpireTime = PendingPaymentExpireTime;
+    }
+
+    /**
+     * Get <p>是否存在有效期内的未支付订单</p>
+注意：此字段可能返回 null，表示取不到有效值。 
+     * @return HasUnpaidOrder <p>是否存在有效期内的未支付订单</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public Boolean getHasUnpaidOrder() {
+        return this.HasUnpaidOrder;
+    }
+
+    /**
+     * Set <p>是否存在有效期内的未支付订单</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     * @param HasUnpaidOrder <p>是否存在有效期内的未支付订单</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public void setHasUnpaidOrder(Boolean HasUnpaidOrder) {
+        this.HasUnpaidOrder = HasUnpaidOrder;
     }
 
     public SyncJobInfo() {
@@ -981,6 +1269,42 @@ public class SyncJobInfo extends AbstractModel {
         if (source.DumperResumeCtrl != null) {
             this.DumperResumeCtrl = new String(source.DumperResumeCtrl);
         }
+        if (source.SyncTopology != null) {
+            this.SyncTopology = new String(source.SyncTopology);
+        }
+        if (source.GroupId != null) {
+            this.GroupId = new String(source.GroupId);
+        }
+        if (source.GroupMembers != null) {
+            this.GroupMembers = new SyncJobInfo[source.GroupMembers.length];
+            for (int i = 0; i < source.GroupMembers.length; i++) {
+                this.GroupMembers[i] = new SyncJobInfo(source.GroupMembers[i]);
+            }
+        }
+        if (source.GroupMemberType != null) {
+            this.GroupMemberType = new String(source.GroupMemberType);
+        }
+        if (source.SrcShardCount != null) {
+            this.SrcShardCount = new Long(source.SrcShardCount);
+        }
+        if (source.BilledShardCount != null) {
+            this.BilledShardCount = new Long(source.BilledShardCount);
+        }
+        if (source.NextBilledShardCount != null) {
+            this.NextBilledShardCount = new Long(source.NextBilledShardCount);
+        }
+        if (source.NextBilledShardTime != null) {
+            this.NextBilledShardTime = new String(source.NextBilledShardTime);
+        }
+        if (source.PurchaseMode != null) {
+            this.PurchaseMode = new String(source.PurchaseMode);
+        }
+        if (source.PendingPaymentExpireTime != null) {
+            this.PendingPaymentExpireTime = new String(source.PendingPaymentExpireTime);
+        }
+        if (source.HasUnpaidOrder != null) {
+            this.HasUnpaidOrder = new Boolean(source.HasUnpaidOrder);
+        }
     }
 
 
@@ -1024,6 +1348,17 @@ public class SyncJobInfo extends AbstractModel {
         this.setParamSimple(map, prefix + "OptObjStatus", this.OptObjStatus);
         this.setParamSimple(map, prefix + "AutoRetryTimeRangeMinutes", this.AutoRetryTimeRangeMinutes);
         this.setParamSimple(map, prefix + "DumperResumeCtrl", this.DumperResumeCtrl);
+        this.setParamSimple(map, prefix + "SyncTopology", this.SyncTopology);
+        this.setParamSimple(map, prefix + "GroupId", this.GroupId);
+        this.setParamArrayObj(map, prefix + "GroupMembers.", this.GroupMembers);
+        this.setParamSimple(map, prefix + "GroupMemberType", this.GroupMemberType);
+        this.setParamSimple(map, prefix + "SrcShardCount", this.SrcShardCount);
+        this.setParamSimple(map, prefix + "BilledShardCount", this.BilledShardCount);
+        this.setParamSimple(map, prefix + "NextBilledShardCount", this.NextBilledShardCount);
+        this.setParamSimple(map, prefix + "NextBilledShardTime", this.NextBilledShardTime);
+        this.setParamSimple(map, prefix + "PurchaseMode", this.PurchaseMode);
+        this.setParamSimple(map, prefix + "PendingPaymentExpireTime", this.PendingPaymentExpireTime);
+        this.setParamSimple(map, prefix + "HasUnpaidOrder", this.HasUnpaidOrder);
 
     }
 }

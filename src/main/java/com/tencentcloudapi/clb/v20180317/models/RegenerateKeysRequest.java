@@ -38,6 +38,13 @@ public class RegenerateKeysRequest extends AbstractModel {
     private String [] KeyIds;
 
     /**
+    * <p>旧Key到期时间</p><p>取值范围：[0, 720]</p><p>单位：小时</p>
+    */
+    @SerializedName("OldKeyRetentionPeriod")
+    @Expose
+    private Long OldKeyRetentionPeriod;
+
+    /**
      * Get <p>模型路由实例ID</p> 
      * @return ModelRouterId <p>模型路由实例ID</p>
      */
@@ -69,6 +76,22 @@ public class RegenerateKeysRequest extends AbstractModel {
         this.KeyIds = KeyIds;
     }
 
+    /**
+     * Get <p>旧Key到期时间</p><p>取值范围：[0, 720]</p><p>单位：小时</p> 
+     * @return OldKeyRetentionPeriod <p>旧Key到期时间</p><p>取值范围：[0, 720]</p><p>单位：小时</p>
+     */
+    public Long getOldKeyRetentionPeriod() {
+        return this.OldKeyRetentionPeriod;
+    }
+
+    /**
+     * Set <p>旧Key到期时间</p><p>取值范围：[0, 720]</p><p>单位：小时</p>
+     * @param OldKeyRetentionPeriod <p>旧Key到期时间</p><p>取值范围：[0, 720]</p><p>单位：小时</p>
+     */
+    public void setOldKeyRetentionPeriod(Long OldKeyRetentionPeriod) {
+        this.OldKeyRetentionPeriod = OldKeyRetentionPeriod;
+    }
+
     public RegenerateKeysRequest() {
     }
 
@@ -86,6 +109,9 @@ public class RegenerateKeysRequest extends AbstractModel {
                 this.KeyIds[i] = new String(source.KeyIds[i]);
             }
         }
+        if (source.OldKeyRetentionPeriod != null) {
+            this.OldKeyRetentionPeriod = new Long(source.OldKeyRetentionPeriod);
+        }
     }
 
 
@@ -95,6 +121,7 @@ public class RegenerateKeysRequest extends AbstractModel {
     public void toMap(HashMap<String, String> map, String prefix) {
         this.setParamSimple(map, prefix + "ModelRouterId", this.ModelRouterId);
         this.setParamArraySimple(map, prefix + "KeyIds.", this.KeyIds);
+        this.setParamSimple(map, prefix + "OldKeyRetentionPeriod", this.OldKeyRetentionPeriod);
 
     }
 }

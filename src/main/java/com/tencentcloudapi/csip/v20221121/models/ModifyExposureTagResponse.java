@@ -24,7 +24,7 @@ import java.util.HashMap;
 public class ModifyExposureTagResponse extends AbstractModel {
 
     /**
-    * 更新标签操作返回信息
+    * <p>更新标签操作返回信息</p><p>枚举值：</p><ul><li>Success： 操作成功</li><li>Failed： 操作失败</li></ul>
     */
     @SerializedName("Message")
     @Expose
@@ -38,16 +38,16 @@ public class ModifyExposureTagResponse extends AbstractModel {
     private String RequestId;
 
     /**
-     * Get 更新标签操作返回信息 
-     * @return Message 更新标签操作返回信息
+     * Get <p>更新标签操作返回信息</p><p>枚举值：</p><ul><li>Success： 操作成功</li><li>Failed： 操作失败</li></ul> 
+     * @return Message <p>更新标签操作返回信息</p><p>枚举值：</p><ul><li>Success： 操作成功</li><li>Failed： 操作失败</li></ul>
      */
     public String getMessage() {
         return this.Message;
     }
 
     /**
-     * Set 更新标签操作返回信息
-     * @param Message 更新标签操作返回信息
+     * Set <p>更新标签操作返回信息</p><p>枚举值：</p><ul><li>Success： 操作成功</li><li>Failed： 操作失败</li></ul>
+     * @param Message <p>更新标签操作返回信息</p><p>枚举值：</p><ul><li>Success： 操作成功</li><li>Failed： 操作失败</li></ul>
      */
     public void setMessage(String Message) {
         this.Message = Message;

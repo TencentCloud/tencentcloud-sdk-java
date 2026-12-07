@@ -185,6 +185,13 @@ public class SecretMetadata extends AbstractModel {
     private String TargetUinString;
 
     /**
+    * 
+    */
+    @SerializedName("Owner")
+    @Expose
+    private SecretAccount Owner;
+
+    /**
      * Get <p>凭据名称</p> 
      * @return SecretName <p>凭据名称</p>
      */
@@ -552,6 +559,22 @@ public class SecretMetadata extends AbstractModel {
         this.TargetUinString = TargetUinString;
     }
 
+    /**
+     * Get  
+     * @return Owner 
+     */
+    public SecretAccount getOwner() {
+        return this.Owner;
+    }
+
+    /**
+     * Set 
+     * @param Owner 
+     */
+    public void setOwner(SecretAccount Owner) {
+        this.Owner = Owner;
+    }
+
     public SecretMetadata() {
     }
 
@@ -632,6 +655,9 @@ public class SecretMetadata extends AbstractModel {
         if (source.TargetUinString != null) {
             this.TargetUinString = new String(source.TargetUinString);
         }
+        if (source.Owner != null) {
+            this.Owner = new SecretAccount(source.Owner);
+        }
     }
 
 
@@ -662,6 +688,7 @@ public class SecretMetadata extends AbstractModel {
         this.setParamSimple(map, prefix + "EncryptSwitching", this.EncryptSwitching);
         this.setParamSimple(map, prefix + "CreateUinString", this.CreateUinString);
         this.setParamSimple(map, prefix + "TargetUinString", this.TargetUinString);
+        this.setParamObj(map, prefix + "Owner.", this.Owner);
 
     }
 }

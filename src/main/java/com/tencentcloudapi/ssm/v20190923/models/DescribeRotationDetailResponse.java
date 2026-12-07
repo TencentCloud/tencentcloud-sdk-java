@@ -24,28 +24,28 @@ import java.util.HashMap;
 public class DescribeRotationDetailResponse extends AbstractModel {
 
     /**
-    * 否允许轮转，true表示开启轮转，false表示禁止轮转。
+    * <p>否允许轮转，true表示开启轮转，false表示禁止轮转。</p>
     */
     @SerializedName("EnableRotation")
     @Expose
     private Boolean EnableRotation;
 
     /**
-    * 轮转的频率，以天为单位，默认为1天。
+    * <p>凭据配置的轮转周期。云产品凭据和访问密钥凭据以天为单位。</p>
     */
     @SerializedName("Frequency")
     @Expose
     private Long Frequency;
 
     /**
-    * 最近一次轮转的时间，显式可见的时间字符串，格式 2006-01-02 15:04:05。
+    * <p>最近一次轮转的时间，显式可见的时间字符串，格式 2006-01-02 15:04:05。</p>
     */
     @SerializedName("LatestRotateTime")
     @Expose
     private String LatestRotateTime;
 
     /**
-    * 下一次开始轮转的时间，显式可见的时间字符串，格式 2006-01-02 15:04:05。
+    * <p>下一次开始轮转的时间，显式可见的时间字符串，格式 2006-01-02 15:04:05。</p>
     */
     @SerializedName("NextRotateBeginTime")
     @Expose
@@ -59,64 +59,64 @@ public class DescribeRotationDetailResponse extends AbstractModel {
     private String RequestId;
 
     /**
-     * Get 否允许轮转，true表示开启轮转，false表示禁止轮转。 
-     * @return EnableRotation 否允许轮转，true表示开启轮转，false表示禁止轮转。
+     * Get <p>否允许轮转，true表示开启轮转，false表示禁止轮转。</p> 
+     * @return EnableRotation <p>否允许轮转，true表示开启轮转，false表示禁止轮转。</p>
      */
     public Boolean getEnableRotation() {
         return this.EnableRotation;
     }
 
     /**
-     * Set 否允许轮转，true表示开启轮转，false表示禁止轮转。
-     * @param EnableRotation 否允许轮转，true表示开启轮转，false表示禁止轮转。
+     * Set <p>否允许轮转，true表示开启轮转，false表示禁止轮转。</p>
+     * @param EnableRotation <p>否允许轮转，true表示开启轮转，false表示禁止轮转。</p>
      */
     public void setEnableRotation(Boolean EnableRotation) {
         this.EnableRotation = EnableRotation;
     }
 
     /**
-     * Get 轮转的频率，以天为单位，默认为1天。 
-     * @return Frequency 轮转的频率，以天为单位，默认为1天。
+     * Get <p>凭据配置的轮转周期。云产品凭据和访问密钥凭据以天为单位。</p> 
+     * @return Frequency <p>凭据配置的轮转周期。云产品凭据和访问密钥凭据以天为单位。</p>
      */
     public Long getFrequency() {
         return this.Frequency;
     }
 
     /**
-     * Set 轮转的频率，以天为单位，默认为1天。
-     * @param Frequency 轮转的频率，以天为单位，默认为1天。
+     * Set <p>凭据配置的轮转周期。云产品凭据和访问密钥凭据以天为单位。</p>
+     * @param Frequency <p>凭据配置的轮转周期。云产品凭据和访问密钥凭据以天为单位。</p>
      */
     public void setFrequency(Long Frequency) {
         this.Frequency = Frequency;
     }
 
     /**
-     * Get 最近一次轮转的时间，显式可见的时间字符串，格式 2006-01-02 15:04:05。 
-     * @return LatestRotateTime 最近一次轮转的时间，显式可见的时间字符串，格式 2006-01-02 15:04:05。
+     * Get <p>最近一次轮转的时间，显式可见的时间字符串，格式 2006-01-02 15:04:05。</p> 
+     * @return LatestRotateTime <p>最近一次轮转的时间，显式可见的时间字符串，格式 2006-01-02 15:04:05。</p>
      */
     public String getLatestRotateTime() {
         return this.LatestRotateTime;
     }
 
     /**
-     * Set 最近一次轮转的时间，显式可见的时间字符串，格式 2006-01-02 15:04:05。
-     * @param LatestRotateTime 最近一次轮转的时间，显式可见的时间字符串，格式 2006-01-02 15:04:05。
+     * Set <p>最近一次轮转的时间，显式可见的时间字符串，格式 2006-01-02 15:04:05。</p>
+     * @param LatestRotateTime <p>最近一次轮转的时间，显式可见的时间字符串，格式 2006-01-02 15:04:05。</p>
      */
     public void setLatestRotateTime(String LatestRotateTime) {
         this.LatestRotateTime = LatestRotateTime;
     }
 
     /**
-     * Get 下一次开始轮转的时间，显式可见的时间字符串，格式 2006-01-02 15:04:05。 
-     * @return NextRotateBeginTime 下一次开始轮转的时间，显式可见的时间字符串，格式 2006-01-02 15:04:05。
+     * Get <p>下一次开始轮转的时间，显式可见的时间字符串，格式 2006-01-02 15:04:05。</p> 
+     * @return NextRotateBeginTime <p>下一次开始轮转的时间，显式可见的时间字符串，格式 2006-01-02 15:04:05。</p>
      */
     public String getNextRotateBeginTime() {
         return this.NextRotateBeginTime;
     }
 
     /**
-     * Set 下一次开始轮转的时间，显式可见的时间字符串，格式 2006-01-02 15:04:05。
-     * @param NextRotateBeginTime 下一次开始轮转的时间，显式可见的时间字符串，格式 2006-01-02 15:04:05。
+     * Set <p>下一次开始轮转的时间，显式可见的时间字符串，格式 2006-01-02 15:04:05。</p>
+     * @param NextRotateBeginTime <p>下一次开始轮转的时间，显式可见的时间字符串，格式 2006-01-02 15:04:05。</p>
      */
     public void setNextRotateBeginTime(String NextRotateBeginTime) {
         this.NextRotateBeginTime = NextRotateBeginTime;

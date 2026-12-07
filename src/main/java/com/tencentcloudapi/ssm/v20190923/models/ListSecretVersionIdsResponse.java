@@ -24,14 +24,14 @@ import java.util.HashMap;
 public class ListSecretVersionIdsResponse extends AbstractModel {
 
     /**
-    * 凭据名称。
+    * <p>凭据名称。</p>
     */
     @SerializedName("SecretName")
     @Expose
     private String SecretName;
 
     /**
-    * VersionId列表。
+    * <p>凭据版本信息列表，包含版本号、创建时间及支持类型的版本标签。</p><p>自定义、云产品及 Redis/MongoDB 凭据的每个版本返回 VersionStages，用于查看 Stage_Current 的绑定。仅返回 Stage_Current。</p>
     */
     @SerializedName("Versions")
     @Expose
@@ -45,32 +45,32 @@ public class ListSecretVersionIdsResponse extends AbstractModel {
     private String RequestId;
 
     /**
-     * Get 凭据名称。 
-     * @return SecretName 凭据名称。
+     * Get <p>凭据名称。</p> 
+     * @return SecretName <p>凭据名称。</p>
      */
     public String getSecretName() {
         return this.SecretName;
     }
 
     /**
-     * Set 凭据名称。
-     * @param SecretName 凭据名称。
+     * Set <p>凭据名称。</p>
+     * @param SecretName <p>凭据名称。</p>
      */
     public void setSecretName(String SecretName) {
         this.SecretName = SecretName;
     }
 
     /**
-     * Get VersionId列表。 
-     * @return Versions VersionId列表。
+     * Get <p>凭据版本信息列表，包含版本号、创建时间及支持类型的版本标签。</p><p>自定义、云产品及 Redis/MongoDB 凭据的每个版本返回 VersionStages，用于查看 Stage_Current 的绑定。仅返回 Stage_Current。</p> 
+     * @return Versions <p>凭据版本信息列表，包含版本号、创建时间及支持类型的版本标签。</p><p>自定义、云产品及 Redis/MongoDB 凭据的每个版本返回 VersionStages，用于查看 Stage_Current 的绑定。仅返回 Stage_Current。</p>
      */
     public VersionInfo [] getVersions() {
         return this.Versions;
     }
 
     /**
-     * Set VersionId列表。
-     * @param Versions VersionId列表。
+     * Set <p>凭据版本信息列表，包含版本号、创建时间及支持类型的版本标签。</p><p>自定义、云产品及 Redis/MongoDB 凭据的每个版本返回 VersionStages，用于查看 Stage_Current 的绑定。仅返回 Stage_Current。</p>
+     * @param Versions <p>凭据版本信息列表，包含版本号、创建时间及支持类型的版本标签。</p><p>自定义、云产品及 Redis/MongoDB 凭据的每个版本返回 VersionStages，用于查看 Stage_Current 的绑定。仅返回 Stage_Current。</p>
      */
     public void setVersions(VersionInfo [] Versions) {
         this.Versions = Versions;

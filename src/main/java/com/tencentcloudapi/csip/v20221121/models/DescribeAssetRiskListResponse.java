@@ -24,28 +24,28 @@ import java.util.HashMap;
 public class DescribeAssetRiskListResponse extends AbstractModel {
 
     /**
-    * 资产视角下风险数量
+    * <p>资产视角下风险数量</p>
     */
     @SerializedName("TotalCount")
     @Expose
     private Long TotalCount;
 
     /**
-    * 资产视角下风险列表
+    * <p>资产视角下风险列表</p>
     */
     @SerializedName("AssetRiskList")
     @Expose
     private AssetRiskItem [] AssetRiskList;
 
     /**
-    * 等保规范名称集合
+    * <p>等保规范名称集合</p>
     */
     @SerializedName("StandardNameList")
     @Expose
     private StandardItem [] StandardNameList;
 
     /**
-    * 资产类型集合
+    * <p>资产类型集合</p>
     */
     @SerializedName("AssetTypeList")
     @Expose
@@ -59,64 +59,64 @@ public class DescribeAssetRiskListResponse extends AbstractModel {
     private String RequestId;
 
     /**
-     * Get 资产视角下风险数量 
-     * @return TotalCount 资产视角下风险数量
+     * Get <p>资产视角下风险数量</p> 
+     * @return TotalCount <p>资产视角下风险数量</p>
      */
     public Long getTotalCount() {
         return this.TotalCount;
     }
 
     /**
-     * Set 资产视角下风险数量
-     * @param TotalCount 资产视角下风险数量
+     * Set <p>资产视角下风险数量</p>
+     * @param TotalCount <p>资产视角下风险数量</p>
      */
     public void setTotalCount(Long TotalCount) {
         this.TotalCount = TotalCount;
     }
 
     /**
-     * Get 资产视角下风险列表 
-     * @return AssetRiskList 资产视角下风险列表
+     * Get <p>资产视角下风险列表</p> 
+     * @return AssetRiskList <p>资产视角下风险列表</p>
      */
     public AssetRiskItem [] getAssetRiskList() {
         return this.AssetRiskList;
     }
 
     /**
-     * Set 资产视角下风险列表
-     * @param AssetRiskList 资产视角下风险列表
+     * Set <p>资产视角下风险列表</p>
+     * @param AssetRiskList <p>资产视角下风险列表</p>
      */
     public void setAssetRiskList(AssetRiskItem [] AssetRiskList) {
         this.AssetRiskList = AssetRiskList;
     }
 
     /**
-     * Get 等保规范名称集合 
-     * @return StandardNameList 等保规范名称集合
+     * Get <p>等保规范名称集合</p> 
+     * @return StandardNameList <p>等保规范名称集合</p>
      */
     public StandardItem [] getStandardNameList() {
         return this.StandardNameList;
     }
 
     /**
-     * Set 等保规范名称集合
-     * @param StandardNameList 等保规范名称集合
+     * Set <p>等保规范名称集合</p>
+     * @param StandardNameList <p>等保规范名称集合</p>
      */
     public void setStandardNameList(StandardItem [] StandardNameList) {
         this.StandardNameList = StandardNameList;
     }
 
     /**
-     * Get 资产类型集合 
-     * @return AssetTypeList 资产类型集合
+     * Get <p>资产类型集合</p> 
+     * @return AssetTypeList <p>资产类型集合</p>
      */
     public AttributeOptionSet [] getAssetTypeList() {
         return this.AssetTypeList;
     }
 
     /**
-     * Set 资产类型集合
-     * @param AssetTypeList 资产类型集合
+     * Set <p>资产类型集合</p>
+     * @param AssetTypeList <p>资产类型集合</p>
      */
     public void setAssetTypeList(AttributeOptionSet [] AssetTypeList) {
         this.AssetTypeList = AssetTypeList;

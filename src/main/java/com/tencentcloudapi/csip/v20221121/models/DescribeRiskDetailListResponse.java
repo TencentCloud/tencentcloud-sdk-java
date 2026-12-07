@@ -24,14 +24,14 @@ import java.util.HashMap;
 public class DescribeRiskDetailListResponse extends AbstractModel {
 
     /**
-    * 资产视角下风险详情数量
+    * <p>资产视角下风险详情数量</p>
     */
     @SerializedName("TotalCount")
     @Expose
     private Long TotalCount;
 
     /**
-    * 资产视角下风险详情列表
+    * <p>资产视角下风险详情列表</p>
     */
     @SerializedName("AssetRiskDetailList")
     @Expose
@@ -45,32 +45,32 @@ public class DescribeRiskDetailListResponse extends AbstractModel {
     private String RequestId;
 
     /**
-     * Get 资产视角下风险详情数量 
-     * @return TotalCount 资产视角下风险详情数量
+     * Get <p>资产视角下风险详情数量</p> 
+     * @return TotalCount <p>资产视角下风险详情数量</p>
      */
     public Long getTotalCount() {
         return this.TotalCount;
     }
 
     /**
-     * Set 资产视角下风险详情数量
-     * @param TotalCount 资产视角下风险详情数量
+     * Set <p>资产视角下风险详情数量</p>
+     * @param TotalCount <p>资产视角下风险详情数量</p>
      */
     public void setTotalCount(Long TotalCount) {
         this.TotalCount = TotalCount;
     }
 
     /**
-     * Get 资产视角下风险详情列表 
-     * @return AssetRiskDetailList 资产视角下风险详情列表
+     * Get <p>资产视角下风险详情列表</p> 
+     * @return AssetRiskDetailList <p>资产视角下风险详情列表</p>
      */
     public RiskDetailItem [] getAssetRiskDetailList() {
         return this.AssetRiskDetailList;
     }
 
     /**
-     * Set 资产视角下风险详情列表
-     * @param AssetRiskDetailList 资产视角下风险详情列表
+     * Set <p>资产视角下风险详情列表</p>
+     * @param AssetRiskDetailList <p>资产视角下风险详情列表</p>
      */
     public void setAssetRiskDetailList(RiskDetailItem [] AssetRiskDetailList) {
         this.AssetRiskDetailList = AssetRiskDetailList;

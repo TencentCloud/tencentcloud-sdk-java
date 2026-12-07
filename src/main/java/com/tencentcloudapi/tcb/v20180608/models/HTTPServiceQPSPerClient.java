@@ -31,7 +31,7 @@ public class HTTPServiceQPSPerClient extends AbstractModel {
     private String LimitBy;
 
     /**
-    * <p>限制QPS值，每秒请求次数</p>
+    * <p>客户端限频值，0或者-1不限制</p><p>取值范围：[0, 30]</p>
     */
     @SerializedName("LimitValue")
     @Expose
@@ -54,16 +54,16 @@ public class HTTPServiceQPSPerClient extends AbstractModel {
     }
 
     /**
-     * Get <p>限制QPS值，每秒请求次数</p> 
-     * @return LimitValue <p>限制QPS值，每秒请求次数</p>
+     * Get <p>客户端限频值，0或者-1不限制</p><p>取值范围：[0, 30]</p> 
+     * @return LimitValue <p>客户端限频值，0或者-1不限制</p><p>取值范围：[0, 30]</p>
      */
     public Long getLimitValue() {
         return this.LimitValue;
     }
 
     /**
-     * Set <p>限制QPS值，每秒请求次数</p>
-     * @param LimitValue <p>限制QPS值，每秒请求次数</p>
+     * Set <p>客户端限频值，0或者-1不限制</p><p>取值范围：[0, 30]</p>
+     * @param LimitValue <p>客户端限频值，0或者-1不限制</p><p>取值范围：[0, 30]</p>
      */
     public void setLimitValue(Long LimitValue) {
         this.LimitValue = LimitValue;

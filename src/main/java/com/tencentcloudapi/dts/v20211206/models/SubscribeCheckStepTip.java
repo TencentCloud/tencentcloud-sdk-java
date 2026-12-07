@@ -24,46 +24,102 @@ import java.util.HashMap;
 public class SubscribeCheckStepTip extends AbstractModel {
 
     /**
-    * 错误或告警的详细信息
+    * <p>错误码</p>
+注意：此字段可能返回 null，表示取不到有效值。
+    */
+    @SerializedName("Code")
+    @Expose
+    private String Code;
+
+    /**
+    * <p>错误或告警的详细信息</p>
     */
     @SerializedName("Message")
     @Expose
     private String Message;
 
     /**
-    * 帮助文档
+    * <p>解决方式</p>
+注意：此字段可能返回 null，表示取不到有效值。
+    */
+    @SerializedName("Solution")
+    @Expose
+    private String Solution;
+
+    /**
+    * <p>帮助文档</p>
     */
     @SerializedName("HelpDoc")
     @Expose
     private String HelpDoc;
 
     /**
-     * Get 错误或告警的详细信息 
-     * @return Message 错误或告警的详细信息
+     * Get <p>错误码</p>
+注意：此字段可能返回 null，表示取不到有效值。 
+     * @return Code <p>错误码</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public String getCode() {
+        return this.Code;
+    }
+
+    /**
+     * Set <p>错误码</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     * @param Code <p>错误码</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public void setCode(String Code) {
+        this.Code = Code;
+    }
+
+    /**
+     * Get <p>错误或告警的详细信息</p> 
+     * @return Message <p>错误或告警的详细信息</p>
      */
     public String getMessage() {
         return this.Message;
     }
 
     /**
-     * Set 错误或告警的详细信息
-     * @param Message 错误或告警的详细信息
+     * Set <p>错误或告警的详细信息</p>
+     * @param Message <p>错误或告警的详细信息</p>
      */
     public void setMessage(String Message) {
         this.Message = Message;
     }
 
     /**
-     * Get 帮助文档 
-     * @return HelpDoc 帮助文档
+     * Get <p>解决方式</p>
+注意：此字段可能返回 null，表示取不到有效值。 
+     * @return Solution <p>解决方式</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public String getSolution() {
+        return this.Solution;
+    }
+
+    /**
+     * Set <p>解决方式</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     * @param Solution <p>解决方式</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public void setSolution(String Solution) {
+        this.Solution = Solution;
+    }
+
+    /**
+     * Get <p>帮助文档</p> 
+     * @return HelpDoc <p>帮助文档</p>
      */
     public String getHelpDoc() {
         return this.HelpDoc;
     }
 
     /**
-     * Set 帮助文档
-     * @param HelpDoc 帮助文档
+     * Set <p>帮助文档</p>
+     * @param HelpDoc <p>帮助文档</p>
      */
     public void setHelpDoc(String HelpDoc) {
         this.HelpDoc = HelpDoc;
@@ -77,8 +133,14 @@ public class SubscribeCheckStepTip extends AbstractModel {
      *       and any explicit key, i.e Foo, set via .setFoo("value") will be a deep copy.
      */
     public SubscribeCheckStepTip(SubscribeCheckStepTip source) {
+        if (source.Code != null) {
+            this.Code = new String(source.Code);
+        }
         if (source.Message != null) {
             this.Message = new String(source.Message);
+        }
+        if (source.Solution != null) {
+            this.Solution = new String(source.Solution);
         }
         if (source.HelpDoc != null) {
             this.HelpDoc = new String(source.HelpDoc);
@@ -90,7 +152,9 @@ public class SubscribeCheckStepTip extends AbstractModel {
      * Internal implementation, normal users should not use it.
      */
     public void toMap(HashMap<String, String> map, String prefix) {
+        this.setParamSimple(map, prefix + "Code", this.Code);
         this.setParamSimple(map, prefix + "Message", this.Message);
+        this.setParamSimple(map, prefix + "Solution", this.Solution);
         this.setParamSimple(map, prefix + "HelpDoc", this.HelpDoc);
 
     }

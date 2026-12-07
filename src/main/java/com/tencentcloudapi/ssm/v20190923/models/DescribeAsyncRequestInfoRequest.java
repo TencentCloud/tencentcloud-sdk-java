@@ -24,26 +24,49 @@ import java.util.HashMap;
 public class DescribeAsyncRequestInfoRequest extends AbstractModel {
 
     /**
-    * 异步任务ID号
+    * <p>异步任务ID号</p>
     */
     @SerializedName("FlowID")
     @Expose
     private Long FlowID;
 
     /**
-     * Get 异步任务ID号 
-     * @return FlowID 异步任务ID号
+    * <p>异步任务所属凭据的腾讯云主账号 UIN。</p><p>参数格式：规范的十进制主账号 UIN 字符串。</p><p>不传或传入当前账号 UIN 时，查询当前账号的任务；查询其他账号的任务时，需指定任务所属账号，并满足集团账号关系、管理角色及权限校验。</p>
+    */
+    @SerializedName("OwnerUin")
+    @Expose
+    private String OwnerUin;
+
+    /**
+     * Get <p>异步任务ID号</p> 
+     * @return FlowID <p>异步任务ID号</p>
      */
     public Long getFlowID() {
         return this.FlowID;
     }
 
     /**
-     * Set 异步任务ID号
-     * @param FlowID 异步任务ID号
+     * Set <p>异步任务ID号</p>
+     * @param FlowID <p>异步任务ID号</p>
      */
     public void setFlowID(Long FlowID) {
         this.FlowID = FlowID;
+    }
+
+    /**
+     * Get <p>异步任务所属凭据的腾讯云主账号 UIN。</p><p>参数格式：规范的十进制主账号 UIN 字符串。</p><p>不传或传入当前账号 UIN 时，查询当前账号的任务；查询其他账号的任务时，需指定任务所属账号，并满足集团账号关系、管理角色及权限校验。</p> 
+     * @return OwnerUin <p>异步任务所属凭据的腾讯云主账号 UIN。</p><p>参数格式：规范的十进制主账号 UIN 字符串。</p><p>不传或传入当前账号 UIN 时，查询当前账号的任务；查询其他账号的任务时，需指定任务所属账号，并满足集团账号关系、管理角色及权限校验。</p>
+     */
+    public String getOwnerUin() {
+        return this.OwnerUin;
+    }
+
+    /**
+     * Set <p>异步任务所属凭据的腾讯云主账号 UIN。</p><p>参数格式：规范的十进制主账号 UIN 字符串。</p><p>不传或传入当前账号 UIN 时，查询当前账号的任务；查询其他账号的任务时，需指定任务所属账号，并满足集团账号关系、管理角色及权限校验。</p>
+     * @param OwnerUin <p>异步任务所属凭据的腾讯云主账号 UIN。</p><p>参数格式：规范的十进制主账号 UIN 字符串。</p><p>不传或传入当前账号 UIN 时，查询当前账号的任务；查询其他账号的任务时，需指定任务所属账号，并满足集团账号关系、管理角色及权限校验。</p>
+     */
+    public void setOwnerUin(String OwnerUin) {
+        this.OwnerUin = OwnerUin;
     }
 
     public DescribeAsyncRequestInfoRequest() {
@@ -57,6 +80,9 @@ public class DescribeAsyncRequestInfoRequest extends AbstractModel {
         if (source.FlowID != null) {
             this.FlowID = new Long(source.FlowID);
         }
+        if (source.OwnerUin != null) {
+            this.OwnerUin = new String(source.OwnerUin);
+        }
     }
 
 
@@ -65,6 +91,7 @@ public class DescribeAsyncRequestInfoRequest extends AbstractModel {
      */
     public void toMap(HashMap<String, String> map, String prefix) {
         this.setParamSimple(map, prefix + "FlowID", this.FlowID);
+        this.setParamSimple(map, prefix + "OwnerUin", this.OwnerUin);
 
     }
 }

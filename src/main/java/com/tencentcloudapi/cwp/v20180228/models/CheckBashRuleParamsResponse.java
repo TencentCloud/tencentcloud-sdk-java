@@ -24,14 +24,14 @@ import java.util.HashMap;
 public class CheckBashRuleParamsResponse extends AbstractModel {
 
     /**
-    * 0=校验通过  1=规则名称校验不通过 2=正则表达式校验不通过
+    * <p>0=校验通过  1=规则名称校验不通过 2=正则表达式校验不通过</p>
     */
     @SerializedName("ErrCode")
     @Expose
     private Long ErrCode;
 
     /**
-    * 校验信息
+    * <p>校验信息</p>
     */
     @SerializedName("ErrMsg")
     @Expose
@@ -45,32 +45,32 @@ public class CheckBashRuleParamsResponse extends AbstractModel {
     private String RequestId;
 
     /**
-     * Get 0=校验通过  1=规则名称校验不通过 2=正则表达式校验不通过 
-     * @return ErrCode 0=校验通过  1=规则名称校验不通过 2=正则表达式校验不通过
+     * Get <p>0=校验通过  1=规则名称校验不通过 2=正则表达式校验不通过</p> 
+     * @return ErrCode <p>0=校验通过  1=规则名称校验不通过 2=正则表达式校验不通过</p>
      */
     public Long getErrCode() {
         return this.ErrCode;
     }
 
     /**
-     * Set 0=校验通过  1=规则名称校验不通过 2=正则表达式校验不通过
-     * @param ErrCode 0=校验通过  1=规则名称校验不通过 2=正则表达式校验不通过
+     * Set <p>0=校验通过  1=规则名称校验不通过 2=正则表达式校验不通过</p>
+     * @param ErrCode <p>0=校验通过  1=规则名称校验不通过 2=正则表达式校验不通过</p>
      */
     public void setErrCode(Long ErrCode) {
         this.ErrCode = ErrCode;
     }
 
     /**
-     * Get 校验信息 
-     * @return ErrMsg 校验信息
+     * Get <p>校验信息</p> 
+     * @return ErrMsg <p>校验信息</p>
      */
     public String getErrMsg() {
         return this.ErrMsg;
     }
 
     /**
-     * Set 校验信息
-     * @param ErrMsg 校验信息
+     * Set <p>校验信息</p>
+     * @param ErrMsg <p>校验信息</p>
      */
     public void setErrMsg(String ErrMsg) {
         this.ErrMsg = ErrMsg;

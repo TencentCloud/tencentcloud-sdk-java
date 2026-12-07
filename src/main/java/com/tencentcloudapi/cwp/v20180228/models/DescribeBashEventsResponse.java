@@ -24,14 +24,14 @@ import java.util.HashMap;
 public class DescribeBashEventsResponse extends AbstractModel {
 
     /**
-    * 总条数
+    * <p>总条数</p>
     */
     @SerializedName("TotalCount")
     @Expose
     private Long TotalCount;
 
     /**
-    * 高危命令事件列表
+    * <p>高危命令事件列表</p>
     */
     @SerializedName("List")
     @Expose
@@ -45,32 +45,32 @@ public class DescribeBashEventsResponse extends AbstractModel {
     private String RequestId;
 
     /**
-     * Get 总条数 
-     * @return TotalCount 总条数
+     * Get <p>总条数</p> 
+     * @return TotalCount <p>总条数</p>
      */
     public Long getTotalCount() {
         return this.TotalCount;
     }
 
     /**
-     * Set 总条数
-     * @param TotalCount 总条数
+     * Set <p>总条数</p>
+     * @param TotalCount <p>总条数</p>
      */
     public void setTotalCount(Long TotalCount) {
         this.TotalCount = TotalCount;
     }
 
     /**
-     * Get 高危命令事件列表 
-     * @return List 高危命令事件列表
+     * Get <p>高危命令事件列表</p> 
+     * @return List <p>高危命令事件列表</p>
      */
     public BashEvent [] getList() {
         return this.List;
     }
 
     /**
-     * Set 高危命令事件列表
-     * @param List 高危命令事件列表
+     * Set <p>高危命令事件列表</p>
+     * @param List <p>高危命令事件列表</p>
      */
     public void setList(BashEvent [] List) {
         this.List = List;

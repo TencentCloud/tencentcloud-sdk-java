@@ -24,14 +24,14 @@ import java.util.HashMap;
 public class ModifyExposureTagRequest extends AbstractModel {
 
     /**
-    * 云边界分析ID集合
+    * <p>云边界分析ID集合</p>
     */
     @SerializedName("ExposureIDs")
     @Expose
     private Long [] ExposureIDs;
 
     /**
-    * 标签
+    * <p>标签</p>
     */
     @SerializedName("Tag")
     @Expose
@@ -45,39 +45,39 @@ public class ModifyExposureTagRequest extends AbstractModel {
     private String [] MemberId;
 
     /**
-    * 备注
+    * <p>备注</p>
     */
     @SerializedName("Comment")
     @Expose
     private String Comment;
 
     /**
-     * Get 云边界分析ID集合 
-     * @return ExposureIDs 云边界分析ID集合
+     * Get <p>云边界分析ID集合</p> 
+     * @return ExposureIDs <p>云边界分析ID集合</p>
      */
     public Long [] getExposureIDs() {
         return this.ExposureIDs;
     }
 
     /**
-     * Set 云边界分析ID集合
-     * @param ExposureIDs 云边界分析ID集合
+     * Set <p>云边界分析ID集合</p>
+     * @param ExposureIDs <p>云边界分析ID集合</p>
      */
     public void setExposureIDs(Long [] ExposureIDs) {
         this.ExposureIDs = ExposureIDs;
     }
 
     /**
-     * Get 标签 
-     * @return Tag 标签
+     * Get <p>标签</p> 
+     * @return Tag <p>标签</p>
      */
     public String getTag() {
         return this.Tag;
     }
 
     /**
-     * Set 标签
-     * @param Tag 标签
+     * Set <p>标签</p>
+     * @param Tag <p>标签</p>
      */
     public void setTag(String Tag) {
         this.Tag = Tag;
@@ -100,16 +100,16 @@ public class ModifyExposureTagRequest extends AbstractModel {
     }
 
     /**
-     * Get 备注 
-     * @return Comment 备注
+     * Get <p>备注</p> 
+     * @return Comment <p>备注</p>
      */
     public String getComment() {
         return this.Comment;
     }
 
     /**
-     * Set 备注
-     * @param Comment 备注
+     * Set <p>备注</p>
+     * @param Comment <p>备注</p>
      */
     public void setComment(String Comment) {
         this.Comment = Comment;

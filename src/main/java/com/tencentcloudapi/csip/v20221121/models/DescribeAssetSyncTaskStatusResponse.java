@@ -24,7 +24,7 @@ import java.util.HashMap;
 public class DescribeAssetSyncTaskStatusResponse extends AbstractModel {
 
     /**
-    * 资产同步任务状态
+    * <p>资产同步任务状态</p><p>枚举值：</p><ul><li>completed： 任务完成</li><li>failed： 任务失败</li><li>running： 任务进行中</li></ul>
     */
     @SerializedName("TaskStatus")
     @Expose
@@ -38,16 +38,16 @@ public class DescribeAssetSyncTaskStatusResponse extends AbstractModel {
     private String RequestId;
 
     /**
-     * Get 资产同步任务状态 
-     * @return TaskStatus 资产同步任务状态
+     * Get <p>资产同步任务状态</p><p>枚举值：</p><ul><li>completed： 任务完成</li><li>failed： 任务失败</li><li>running： 任务进行中</li></ul> 
+     * @return TaskStatus <p>资产同步任务状态</p><p>枚举值：</p><ul><li>completed： 任务完成</li><li>failed： 任务失败</li><li>running： 任务进行中</li></ul>
      */
     public String getTaskStatus() {
         return this.TaskStatus;
     }
 
     /**
-     * Set 资产同步任务状态
-     * @param TaskStatus 资产同步任务状态
+     * Set <p>资产同步任务状态</p><p>枚举值：</p><ul><li>completed： 任务完成</li><li>failed： 任务失败</li><li>running： 任务进行中</li></ul>
+     * @param TaskStatus <p>资产同步任务状态</p><p>枚举值：</p><ul><li>completed： 任务完成</li><li>failed： 任务失败</li><li>running： 任务进行中</li></ul>
      */
     public void setTaskStatus(String TaskStatus) {
         this.TaskStatus = TaskStatus;

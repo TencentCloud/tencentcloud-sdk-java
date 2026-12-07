@@ -95,6 +95,13 @@ public class MigrateOption extends AbstractModel {
     private SkipDdlOnError SkipDdlOnError;
 
     /**
+    * <p>账号列表</p>
+    */
+    @SerializedName("AccountList")
+    @Expose
+    private AccountOption [] AccountList;
+
+    /**
      * Get <p>迁移对象选项，需要告知迁移服务迁移哪些库表对象</p> 
      * @return DatabaseTable <p>迁移对象选项，需要告知迁移服务迁移哪些库表对象</p>
      */
@@ -258,6 +265,22 @@ public class MigrateOption extends AbstractModel {
         this.SkipDdlOnError = SkipDdlOnError;
     }
 
+    /**
+     * Get <p>账号列表</p> 
+     * @return AccountList <p>账号列表</p>
+     */
+    public AccountOption [] getAccountList() {
+        return this.AccountList;
+    }
+
+    /**
+     * Set <p>账号列表</p>
+     * @param AccountList <p>账号列表</p>
+     */
+    public void setAccountList(AccountOption [] AccountList) {
+        this.AccountList = AccountList;
+    }
+
     public MigrateOption() {
     }
 
@@ -299,6 +322,12 @@ public class MigrateOption extends AbstractModel {
         if (source.SkipDdlOnError != null) {
             this.SkipDdlOnError = new SkipDdlOnError(source.SkipDdlOnError);
         }
+        if (source.AccountList != null) {
+            this.AccountList = new AccountOption[source.AccountList.length];
+            for (int i = 0; i < source.AccountList.length; i++) {
+                this.AccountList[i] = new AccountOption(source.AccountList[i]);
+            }
+        }
     }
 
 
@@ -316,6 +345,7 @@ public class MigrateOption extends AbstractModel {
         this.setParamSimple(map, prefix + "MigrateWay", this.MigrateWay);
         this.setParamObj(map, prefix + "RateLimit.", this.RateLimit);
         this.setParamObj(map, prefix + "SkipDdlOnError.", this.SkipDdlOnError);
+        this.setParamArrayObj(map, prefix + "AccountList.", this.AccountList);
 
     }
 }

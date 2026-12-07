@@ -13,7 +13,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package com.tencentcloudapi.mps.v20190612.models;
+package com.tencentcloudapi.cvm.v20170312.models;
 
 import com.tencentcloudapi.common.AbstractModel;
 import com.tencentcloudapi.common.SSEResponseModel;
@@ -21,39 +21,39 @@ import com.google.gson.annotations.SerializedName;
 import com.google.gson.annotations.Expose;
 import java.util.HashMap;
 
-public class QueryHunyuan3DTaskRequest extends AbstractModel {
+public class DescribeChcImportTaskRequest extends AbstractModel {
 
     /**
-    * <p>任务ID</p>
+    * <p>ImportChcHosts 接口返回的 TaskId</p>
     */
     @SerializedName("TaskId")
     @Expose
     private String TaskId;
 
     /**
-     * Get <p>任务ID</p> 
-     * @return TaskId <p>任务ID</p>
+     * Get <p>ImportChcHosts 接口返回的 TaskId</p> 
+     * @return TaskId <p>ImportChcHosts 接口返回的 TaskId</p>
      */
     public String getTaskId() {
         return this.TaskId;
     }
 
     /**
-     * Set <p>任务ID</p>
-     * @param TaskId <p>任务ID</p>
+     * Set <p>ImportChcHosts 接口返回的 TaskId</p>
+     * @param TaskId <p>ImportChcHosts 接口返回的 TaskId</p>
      */
     public void setTaskId(String TaskId) {
         this.TaskId = TaskId;
     }
 
-    public QueryHunyuan3DTaskRequest() {
+    public DescribeChcImportTaskRequest() {
     }
 
     /**
      * NOTE: Any ambiguous key set via .set("AnyKey", "value") will be a shallow copy,
      *       and any explicit key, i.e Foo, set via .setFoo("value") will be a deep copy.
      */
-    public QueryHunyuan3DTaskRequest(QueryHunyuan3DTaskRequest source) {
+    public DescribeChcImportTaskRequest(DescribeChcImportTaskRequest source) {
         if (source.TaskId != null) {
             this.TaskId = new String(source.TaskId);
         }

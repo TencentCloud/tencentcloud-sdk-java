@@ -24,160 +24,115 @@ import java.util.HashMap;
 public class DescribeBashEventsRequest extends AbstractModel {
 
     /**
-    * 返回数量，默认为10，最大值为100。
+    * <p>返回数量，默认为10，最大值为100。</p>
     */
     @SerializedName("Limit")
     @Expose
     private Long Limit;
 
     /**
-    * 过滤条件。
-<li>HostName - String - 是否必填：否 - 主机名</li>
-<li>Hostip - String - 是否必填：否 - 主机内网IP</li>
-<li>RuleCategory - Int - 是否必填：否 - 策略类型,全部或者单选(0:系统 1:用户)</li>
-<li>RuleName - String - 是否必填：否 - 策略名称</li>
-<li>RuleLevel - Int - 是否必填：否 - 威胁等级,可以多选</li>
-<li>Status - Int - 是否必填：否 - 处理状态,可多选(0:待处理 1:已处理 2:已加白  3:已忽略 4:已删除 5:已拦截)</li>
-<li>DetectBy - Int - 是否必填：否 - 数据来源,可多选(0:bash日志 1:实时监控)</li>
-<li>StartTime - String - 是否必填：否 - 开始时间</li>
-<li>EndTime - String - 是否必填：否 - 结束时间</li>
+    * <p>过滤条件。</p><li>HostName - String - 是否必填：否 - 主机名</li><li>Hostip - String - 是否必填：否 - 主机内网IP</li><li>RuleCategory - Int - 是否必填：否 - 策略类型,全部或者单选(0:系统 1:用户)</li><li>RuleName - String - 是否必填：否 - 策略名称</li><li>RuleLevel - Int - 是否必填：否 - 威胁等级,可以多选</li><li>Status - Int - 是否必填：否 - 处理状态,可多选(0:待处理 1:已处理 2:已加白  3:已忽略 4:已删除 5:已拦截)</li><li>DetectBy - Int - 是否必填：否 - 数据来源,可多选(0:bash日志 1:实时监控)</li><li>StartTime - String - 是否必填：否 - 开始时间</li><li>EndTime - String - 是否必填：否 - 结束时间</li>
     */
     @SerializedName("Filters")
     @Expose
     private Filter [] Filters;
 
     /**
-    * 偏移量，默认为0。
+    * <p>偏移量，默认为0。</p>
     */
     @SerializedName("Offset")
     @Expose
     private Long Offset;
 
     /**
-    * 排序方式：根据请求次数排序：asc-升序/desc-降序
+    * <p>排序方式：根据请求次数排序：asc-升序/desc-降序</p>
     */
     @SerializedName("Order")
     @Expose
     private String Order;
 
     /**
-    * 排序字段：CreateTime-发生时间。ModifyTime-处理时间
+    * <p>排序字段：CreateTime-发生时间。ModifyTime-处理时间</p>
     */
     @SerializedName("By")
     @Expose
     private String By;
 
     /**
-     * Get 返回数量，默认为10，最大值为100。 
-     * @return Limit 返回数量，默认为10，最大值为100。
+     * Get <p>返回数量，默认为10，最大值为100。</p> 
+     * @return Limit <p>返回数量，默认为10，最大值为100。</p>
      */
     public Long getLimit() {
         return this.Limit;
     }
 
     /**
-     * Set 返回数量，默认为10，最大值为100。
-     * @param Limit 返回数量，默认为10，最大值为100。
+     * Set <p>返回数量，默认为10，最大值为100。</p>
+     * @param Limit <p>返回数量，默认为10，最大值为100。</p>
      */
     public void setLimit(Long Limit) {
         this.Limit = Limit;
     }
 
     /**
-     * Get 过滤条件。
-<li>HostName - String - 是否必填：否 - 主机名</li>
-<li>Hostip - String - 是否必填：否 - 主机内网IP</li>
-<li>RuleCategory - Int - 是否必填：否 - 策略类型,全部或者单选(0:系统 1:用户)</li>
-<li>RuleName - String - 是否必填：否 - 策略名称</li>
-<li>RuleLevel - Int - 是否必填：否 - 威胁等级,可以多选</li>
-<li>Status - Int - 是否必填：否 - 处理状态,可多选(0:待处理 1:已处理 2:已加白  3:已忽略 4:已删除 5:已拦截)</li>
-<li>DetectBy - Int - 是否必填：否 - 数据来源,可多选(0:bash日志 1:实时监控)</li>
-<li>StartTime - String - 是否必填：否 - 开始时间</li>
-<li>EndTime - String - 是否必填：否 - 结束时间</li> 
-     * @return Filters 过滤条件。
-<li>HostName - String - 是否必填：否 - 主机名</li>
-<li>Hostip - String - 是否必填：否 - 主机内网IP</li>
-<li>RuleCategory - Int - 是否必填：否 - 策略类型,全部或者单选(0:系统 1:用户)</li>
-<li>RuleName - String - 是否必填：否 - 策略名称</li>
-<li>RuleLevel - Int - 是否必填：否 - 威胁等级,可以多选</li>
-<li>Status - Int - 是否必填：否 - 处理状态,可多选(0:待处理 1:已处理 2:已加白  3:已忽略 4:已删除 5:已拦截)</li>
-<li>DetectBy - Int - 是否必填：否 - 数据来源,可多选(0:bash日志 1:实时监控)</li>
-<li>StartTime - String - 是否必填：否 - 开始时间</li>
-<li>EndTime - String - 是否必填：否 - 结束时间</li>
+     * Get <p>过滤条件。</p><li>HostName - String - 是否必填：否 - 主机名</li><li>Hostip - String - 是否必填：否 - 主机内网IP</li><li>RuleCategory - Int - 是否必填：否 - 策略类型,全部或者单选(0:系统 1:用户)</li><li>RuleName - String - 是否必填：否 - 策略名称</li><li>RuleLevel - Int - 是否必填：否 - 威胁等级,可以多选</li><li>Status - Int - 是否必填：否 - 处理状态,可多选(0:待处理 1:已处理 2:已加白  3:已忽略 4:已删除 5:已拦截)</li><li>DetectBy - Int - 是否必填：否 - 数据来源,可多选(0:bash日志 1:实时监控)</li><li>StartTime - String - 是否必填：否 - 开始时间</li><li>EndTime - String - 是否必填：否 - 结束时间</li> 
+     * @return Filters <p>过滤条件。</p><li>HostName - String - 是否必填：否 - 主机名</li><li>Hostip - String - 是否必填：否 - 主机内网IP</li><li>RuleCategory - Int - 是否必填：否 - 策略类型,全部或者单选(0:系统 1:用户)</li><li>RuleName - String - 是否必填：否 - 策略名称</li><li>RuleLevel - Int - 是否必填：否 - 威胁等级,可以多选</li><li>Status - Int - 是否必填：否 - 处理状态,可多选(0:待处理 1:已处理 2:已加白  3:已忽略 4:已删除 5:已拦截)</li><li>DetectBy - Int - 是否必填：否 - 数据来源,可多选(0:bash日志 1:实时监控)</li><li>StartTime - String - 是否必填：否 - 开始时间</li><li>EndTime - String - 是否必填：否 - 结束时间</li>
      */
     public Filter [] getFilters() {
         return this.Filters;
     }
 
     /**
-     * Set 过滤条件。
-<li>HostName - String - 是否必填：否 - 主机名</li>
-<li>Hostip - String - 是否必填：否 - 主机内网IP</li>
-<li>RuleCategory - Int - 是否必填：否 - 策略类型,全部或者单选(0:系统 1:用户)</li>
-<li>RuleName - String - 是否必填：否 - 策略名称</li>
-<li>RuleLevel - Int - 是否必填：否 - 威胁等级,可以多选</li>
-<li>Status - Int - 是否必填：否 - 处理状态,可多选(0:待处理 1:已处理 2:已加白  3:已忽略 4:已删除 5:已拦截)</li>
-<li>DetectBy - Int - 是否必填：否 - 数据来源,可多选(0:bash日志 1:实时监控)</li>
-<li>StartTime - String - 是否必填：否 - 开始时间</li>
-<li>EndTime - String - 是否必填：否 - 结束时间</li>
-     * @param Filters 过滤条件。
-<li>HostName - String - 是否必填：否 - 主机名</li>
-<li>Hostip - String - 是否必填：否 - 主机内网IP</li>
-<li>RuleCategory - Int - 是否必填：否 - 策略类型,全部或者单选(0:系统 1:用户)</li>
-<li>RuleName - String - 是否必填：否 - 策略名称</li>
-<li>RuleLevel - Int - 是否必填：否 - 威胁等级,可以多选</li>
-<li>Status - Int - 是否必填：否 - 处理状态,可多选(0:待处理 1:已处理 2:已加白  3:已忽略 4:已删除 5:已拦截)</li>
-<li>DetectBy - Int - 是否必填：否 - 数据来源,可多选(0:bash日志 1:实时监控)</li>
-<li>StartTime - String - 是否必填：否 - 开始时间</li>
-<li>EndTime - String - 是否必填：否 - 结束时间</li>
+     * Set <p>过滤条件。</p><li>HostName - String - 是否必填：否 - 主机名</li><li>Hostip - String - 是否必填：否 - 主机内网IP</li><li>RuleCategory - Int - 是否必填：否 - 策略类型,全部或者单选(0:系统 1:用户)</li><li>RuleName - String - 是否必填：否 - 策略名称</li><li>RuleLevel - Int - 是否必填：否 - 威胁等级,可以多选</li><li>Status - Int - 是否必填：否 - 处理状态,可多选(0:待处理 1:已处理 2:已加白  3:已忽略 4:已删除 5:已拦截)</li><li>DetectBy - Int - 是否必填：否 - 数据来源,可多选(0:bash日志 1:实时监控)</li><li>StartTime - String - 是否必填：否 - 开始时间</li><li>EndTime - String - 是否必填：否 - 结束时间</li>
+     * @param Filters <p>过滤条件。</p><li>HostName - String - 是否必填：否 - 主机名</li><li>Hostip - String - 是否必填：否 - 主机内网IP</li><li>RuleCategory - Int - 是否必填：否 - 策略类型,全部或者单选(0:系统 1:用户)</li><li>RuleName - String - 是否必填：否 - 策略名称</li><li>RuleLevel - Int - 是否必填：否 - 威胁等级,可以多选</li><li>Status - Int - 是否必填：否 - 处理状态,可多选(0:待处理 1:已处理 2:已加白  3:已忽略 4:已删除 5:已拦截)</li><li>DetectBy - Int - 是否必填：否 - 数据来源,可多选(0:bash日志 1:实时监控)</li><li>StartTime - String - 是否必填：否 - 开始时间</li><li>EndTime - String - 是否必填：否 - 结束时间</li>
      */
     public void setFilters(Filter [] Filters) {
         this.Filters = Filters;
     }
 
     /**
-     * Get 偏移量，默认为0。 
-     * @return Offset 偏移量，默认为0。
+     * Get <p>偏移量，默认为0。</p> 
+     * @return Offset <p>偏移量，默认为0。</p>
      */
     public Long getOffset() {
         return this.Offset;
     }
 
     /**
-     * Set 偏移量，默认为0。
-     * @param Offset 偏移量，默认为0。
+     * Set <p>偏移量，默认为0。</p>
+     * @param Offset <p>偏移量，默认为0。</p>
      */
     public void setOffset(Long Offset) {
         this.Offset = Offset;
     }
 
     /**
-     * Get 排序方式：根据请求次数排序：asc-升序/desc-降序 
-     * @return Order 排序方式：根据请求次数排序：asc-升序/desc-降序
+     * Get <p>排序方式：根据请求次数排序：asc-升序/desc-降序</p> 
+     * @return Order <p>排序方式：根据请求次数排序：asc-升序/desc-降序</p>
      */
     public String getOrder() {
         return this.Order;
     }
 
     /**
-     * Set 排序方式：根据请求次数排序：asc-升序/desc-降序
-     * @param Order 排序方式：根据请求次数排序：asc-升序/desc-降序
+     * Set <p>排序方式：根据请求次数排序：asc-升序/desc-降序</p>
+     * @param Order <p>排序方式：根据请求次数排序：asc-升序/desc-降序</p>
      */
     public void setOrder(String Order) {
         this.Order = Order;
     }
 
     /**
-     * Get 排序字段：CreateTime-发生时间。ModifyTime-处理时间 
-     * @return By 排序字段：CreateTime-发生时间。ModifyTime-处理时间
+     * Get <p>排序字段：CreateTime-发生时间。ModifyTime-处理时间</p> 
+     * @return By <p>排序字段：CreateTime-发生时间。ModifyTime-处理时间</p>
      */
     public String getBy() {
         return this.By;
     }
 
     /**
-     * Set 排序字段：CreateTime-发生时间。ModifyTime-处理时间
-     * @param By 排序字段：CreateTime-发生时间。ModifyTime-处理时间
+     * Set <p>排序字段：CreateTime-发生时间。ModifyTime-处理时间</p>
+     * @param By <p>排序字段：CreateTime-发生时间。ModifyTime-处理时间</p>
      */
     public void setBy(String By) {
         this.By = By;

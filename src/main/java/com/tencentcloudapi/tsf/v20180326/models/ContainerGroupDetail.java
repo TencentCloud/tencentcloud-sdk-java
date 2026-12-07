@@ -438,7 +438,9 @@ public class ContainerGroupDetail extends AbstractModel {
 注意：此字段可能返回 null，表示取不到有效值。 
      * @return Reponame 镜像名，如/tsf/nginx
 注意：此字段可能返回 null，表示取不到有效值。
+     * @deprecated
      */
+    @Deprecated
     public String getReponame() {
         return this.Reponame;
     }
@@ -448,7 +450,9 @@ public class ContainerGroupDetail extends AbstractModel {
 注意：此字段可能返回 null，表示取不到有效值。
      * @param Reponame 镜像名，如/tsf/nginx
 注意：此字段可能返回 null，表示取不到有效值。
+     * @deprecated
      */
+    @Deprecated
     public void setReponame(String Reponame) {
         this.Reponame = Reponame;
     }

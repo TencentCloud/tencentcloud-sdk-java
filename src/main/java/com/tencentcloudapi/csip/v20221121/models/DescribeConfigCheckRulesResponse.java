@@ -24,42 +24,42 @@ import java.util.HashMap;
 public class DescribeConfigCheckRulesResponse extends AbstractModel {
 
     /**
-    * 风险规则数量
+    * <p>风险规则数量</p>
     */
     @SerializedName("TotalCount")
     @Expose
     private Long TotalCount;
 
     /**
-    * 风险规则列表
+    * <p>风险规则列表</p>
     */
     @SerializedName("RuleList")
     @Expose
     private RiskRuleInfo [] RuleList;
 
     /**
-    * 云厂商类型选项
+    * <p>云厂商类型选项</p>
     */
     @SerializedName("ProviderList")
     @Expose
     private AttributeOptionSet [] ProviderList;
 
     /**
-    * 风险等级类型选项
+    * <p>风险等级类型选项</p>
     */
     @SerializedName("RiskLevelList")
     @Expose
     private AttributeOptionSet [] RiskLevelList;
 
     /**
-    * 处置分类选项
+    * <p>处置分类选项</p>
     */
     @SerializedName("DispositionTypeList")
     @Expose
     private AttributeOptionSet [] DispositionTypeList;
 
     /**
-    * 检查类型选项
+    * <p>检查类型选项</p>
     */
     @SerializedName("CheckTypeList")
     @Expose
@@ -73,96 +73,96 @@ public class DescribeConfigCheckRulesResponse extends AbstractModel {
     private String RequestId;
 
     /**
-     * Get 风险规则数量 
-     * @return TotalCount 风险规则数量
+     * Get <p>风险规则数量</p> 
+     * @return TotalCount <p>风险规则数量</p>
      */
     public Long getTotalCount() {
         return this.TotalCount;
     }
 
     /**
-     * Set 风险规则数量
-     * @param TotalCount 风险规则数量
+     * Set <p>风险规则数量</p>
+     * @param TotalCount <p>风险规则数量</p>
      */
     public void setTotalCount(Long TotalCount) {
         this.TotalCount = TotalCount;
     }
 
     /**
-     * Get 风险规则列表 
-     * @return RuleList 风险规则列表
+     * Get <p>风险规则列表</p> 
+     * @return RuleList <p>风险规则列表</p>
      */
     public RiskRuleInfo [] getRuleList() {
         return this.RuleList;
     }
 
     /**
-     * Set 风险规则列表
-     * @param RuleList 风险规则列表
+     * Set <p>风险规则列表</p>
+     * @param RuleList <p>风险规则列表</p>
      */
     public void setRuleList(RiskRuleInfo [] RuleList) {
         this.RuleList = RuleList;
     }
 
     /**
-     * Get 云厂商类型选项 
-     * @return ProviderList 云厂商类型选项
+     * Get <p>云厂商类型选项</p> 
+     * @return ProviderList <p>云厂商类型选项</p>
      */
     public AttributeOptionSet [] getProviderList() {
         return this.ProviderList;
     }
 
     /**
-     * Set 云厂商类型选项
-     * @param ProviderList 云厂商类型选项
+     * Set <p>云厂商类型选项</p>
+     * @param ProviderList <p>云厂商类型选项</p>
      */
     public void setProviderList(AttributeOptionSet [] ProviderList) {
         this.ProviderList = ProviderList;
     }
 
     /**
-     * Get 风险等级类型选项 
-     * @return RiskLevelList 风险等级类型选项
+     * Get <p>风险等级类型选项</p> 
+     * @return RiskLevelList <p>风险等级类型选项</p>
      */
     public AttributeOptionSet [] getRiskLevelList() {
         return this.RiskLevelList;
     }
 
     /**
-     * Set 风险等级类型选项
-     * @param RiskLevelList 风险等级类型选项
+     * Set <p>风险等级类型选项</p>
+     * @param RiskLevelList <p>风险等级类型选项</p>
      */
     public void setRiskLevelList(AttributeOptionSet [] RiskLevelList) {
         this.RiskLevelList = RiskLevelList;
     }
 
     /**
-     * Get 处置分类选项 
-     * @return DispositionTypeList 处置分类选项
+     * Get <p>处置分类选项</p> 
+     * @return DispositionTypeList <p>处置分类选项</p>
      */
     public AttributeOptionSet [] getDispositionTypeList() {
         return this.DispositionTypeList;
     }
 
     /**
-     * Set 处置分类选项
-     * @param DispositionTypeList 处置分类选项
+     * Set <p>处置分类选项</p>
+     * @param DispositionTypeList <p>处置分类选项</p>
      */
     public void setDispositionTypeList(AttributeOptionSet [] DispositionTypeList) {
         this.DispositionTypeList = DispositionTypeList;
     }
 
     /**
-     * Get 检查类型选项 
-     * @return CheckTypeList 检查类型选项
+     * Get <p>检查类型选项</p> 
+     * @return CheckTypeList <p>检查类型选项</p>
      */
     public AttributeOptionSet [] getCheckTypeList() {
         return this.CheckTypeList;
     }
 
     /**
-     * Set 检查类型选项
-     * @param CheckTypeList 检查类型选项
+     * Set <p>检查类型选项</p>
+     * @param CheckTypeList <p>检查类型选项</p>
      */
     public void setCheckTypeList(AttributeOptionSet [] CheckTypeList) {
         this.CheckTypeList = CheckTypeList;

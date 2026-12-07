@@ -24,7 +24,7 @@ import java.util.HashMap;
 public class ModifyRiskScanCronConfigResponse extends AbstractModel {
 
     /**
-    * <p>操作返回</p>
+    * <p>操作返回</p><p>枚举值：</p><ul><li>Success： 操作成功</li><li>Failed： 操作失败</li></ul>
     */
     @SerializedName("Message")
     @Expose
@@ -38,16 +38,16 @@ public class ModifyRiskScanCronConfigResponse extends AbstractModel {
     private String RequestId;
 
     /**
-     * Get <p>操作返回</p> 
-     * @return Message <p>操作返回</p>
+     * Get <p>操作返回</p><p>枚举值：</p><ul><li>Success： 操作成功</li><li>Failed： 操作失败</li></ul> 
+     * @return Message <p>操作返回</p><p>枚举值：</p><ul><li>Success： 操作成功</li><li>Failed： 操作失败</li></ul>
      */
     public String getMessage() {
         return this.Message;
     }
 
     /**
-     * Set <p>操作返回</p>
-     * @param Message <p>操作返回</p>
+     * Set <p>操作返回</p><p>枚举值：</p><ul><li>Success： 操作成功</li><li>Failed： 操作失败</li></ul>
+     * @param Message <p>操作返回</p><p>枚举值：</p><ul><li>Success： 操作成功</li><li>Failed： 操作失败</li></ul>
      */
     public void setMessage(String Message) {
         this.Message = Message;

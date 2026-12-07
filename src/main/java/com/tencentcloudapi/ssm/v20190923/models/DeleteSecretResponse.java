@@ -31,14 +31,14 @@ public class DeleteSecretResponse extends AbstractModel {
     private String SecretName;
 
     /**
-    * <p>凭据删除的日期，unix时间戳。</p>
+    * <p>删除时间的 Unix 时间戳。</p><p>单位：秒</p><p>计划删除时为计划删除时间；同步立即删除时为请求处理时间；异步删除时为任务接收时间，SSM 删除任务状态可通过 FlowID 查询。</p>
     */
     @SerializedName("DeleteTime")
     @Expose
     private Long DeleteTime;
 
     /**
-    * <p>异步删除任务 ID</p>
+    * <p>异步删除任务 ID</p><p>异步删除任务提交后返回，可用于调用 DescribeAsyncRequestInfo 查询 SSM 删除任务状态；同步删除和计划删除不返回此字段。云账号清理另行异步执行，SSM 任务成功不代表云账号已删除。</p>
     */
     @SerializedName("FlowID")
     @Expose
@@ -68,32 +68,32 @@ public class DeleteSecretResponse extends AbstractModel {
     }
 
     /**
-     * Get <p>凭据删除的日期，unix时间戳。</p> 
-     * @return DeleteTime <p>凭据删除的日期，unix时间戳。</p>
+     * Get <p>删除时间的 Unix 时间戳。</p><p>单位：秒</p><p>计划删除时为计划删除时间；同步立即删除时为请求处理时间；异步删除时为任务接收时间，SSM 删除任务状态可通过 FlowID 查询。</p> 
+     * @return DeleteTime <p>删除时间的 Unix 时间戳。</p><p>单位：秒</p><p>计划删除时为计划删除时间；同步立即删除时为请求处理时间；异步删除时为任务接收时间，SSM 删除任务状态可通过 FlowID 查询。</p>
      */
     public Long getDeleteTime() {
         return this.DeleteTime;
     }
 
     /**
-     * Set <p>凭据删除的日期，unix时间戳。</p>
-     * @param DeleteTime <p>凭据删除的日期，unix时间戳。</p>
+     * Set <p>删除时间的 Unix 时间戳。</p><p>单位：秒</p><p>计划删除时为计划删除时间；同步立即删除时为请求处理时间；异步删除时为任务接收时间，SSM 删除任务状态可通过 FlowID 查询。</p>
+     * @param DeleteTime <p>删除时间的 Unix 时间戳。</p><p>单位：秒</p><p>计划删除时为计划删除时间；同步立即删除时为请求处理时间；异步删除时为任务接收时间，SSM 删除任务状态可通过 FlowID 查询。</p>
      */
     public void setDeleteTime(Long DeleteTime) {
         this.DeleteTime = DeleteTime;
     }
 
     /**
-     * Get <p>异步删除任务 ID</p> 
-     * @return FlowID <p>异步删除任务 ID</p>
+     * Get <p>异步删除任务 ID</p><p>异步删除任务提交后返回，可用于调用 DescribeAsyncRequestInfo 查询 SSM 删除任务状态；同步删除和计划删除不返回此字段。云账号清理另行异步执行，SSM 任务成功不代表云账号已删除。</p> 
+     * @return FlowID <p>异步删除任务 ID</p><p>异步删除任务提交后返回，可用于调用 DescribeAsyncRequestInfo 查询 SSM 删除任务状态；同步删除和计划删除不返回此字段。云账号清理另行异步执行，SSM 任务成功不代表云账号已删除。</p>
      */
     public Long getFlowID() {
         return this.FlowID;
     }
 
     /**
-     * Set <p>异步删除任务 ID</p>
-     * @param FlowID <p>异步删除任务 ID</p>
+     * Set <p>异步删除任务 ID</p><p>异步删除任务提交后返回，可用于调用 DescribeAsyncRequestInfo 查询 SSM 删除任务状态；同步删除和计划删除不返回此字段。云账号清理另行异步执行，SSM 任务成功不代表云账号已删除。</p>
+     * @param FlowID <p>异步删除任务 ID</p><p>异步删除任务提交后返回，可用于调用 DescribeAsyncRequestInfo 查询 SSM 删除任务状态；同步删除和计划删除不返回此字段。云账号清理另行异步执行，SSM 任务成功不代表云账号已删除。</p>
      */
     public void setFlowID(Long FlowID) {
         this.FlowID = FlowID;

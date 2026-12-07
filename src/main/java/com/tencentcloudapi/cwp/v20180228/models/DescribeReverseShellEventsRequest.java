@@ -24,170 +24,115 @@ import java.util.HashMap;
 public class DescribeReverseShellEventsRequest extends AbstractModel {
 
     /**
-    * 返回数量，最大值为100。
+    * <p>返回数量，最大值为100。</p>
     */
     @SerializedName("Limit")
     @Expose
     private Long Limit;
 
     /**
-    * 偏移量，默认为0。
+    * <p>偏移量，默认为0。</p>
     */
     @SerializedName("Offset")
     @Expose
     private Long Offset;
 
     /**
-    * 过滤条件。
-<li>ProcName - String - 是否必填：否 - 进程名(模糊匹配进程名或父进程名)</li>
-<li>MachineName - String - 是否必填：否 - 主机名称(模糊匹配)</li>
-<li>InstanceID - String - 是否必填：否 - 实例ID(模糊匹配)</li>
-<li>IP - String - 是否必填：否 - 主机IP(内网IP或公网IP,模糊匹配)</li>
-<li>Quuid - String - 是否必填：否 - 主机QUUID(支持多个)</li>
-<li>Uuid - String - 是否必填：否 - 主机UUID</li>
-<li>Status - String - 是否必填：否 - 处理状态(0:待处理 2:已加入白名单 3:已处理 4:已忽略)</li>
-<li>DetectBy - String - 是否必填：否 - 检测方式(0:行为分析 1:命令特征检测)</li>
-<li>ID - String - 是否必填：否 - 事件ID(支持多个)</li>
-<li>CreateBeginTime - String - 是否必填：否 - 发生开始时间</li>
-<li>CreateEndTime - String - 是否必填：否 - 发生结束时间</li>
+    * <p>过滤条件。</p><li>ProcName - String - 是否必填：否 - 进程名(模糊匹配进程名或父进程名)</li><li>MachineName - String - 是否必填：否 - 主机名称(模糊匹配)</li><li>InstanceID - String - 是否必填：否 - 实例ID(模糊匹配)</li><li>IP - String - 是否必填：否 - 主机IP(内网IP或公网IP,模糊匹配)</li><li>Quuid - String - 是否必填：否 - 主机QUUID(支持多个)</li><li>Uuid - String - 是否必填：否 - 主机UUID</li><li>Status - String - 是否必填：否 - 处理状态(0:待处理 2:已加入白名单 3:已处理 4:已忽略)</li><li>DetectBy - String - 是否必填：否 - 检测方式(0:行为分析 1:命令特征检测)</li><li>ID - String - 是否必填：否 - 事件ID(支持多个)</li><li>CreateBeginTime - String - 是否必填：否 - 发生开始时间</li><li>CreateEndTime - String - 是否必填：否 - 发生结束时间</li>
     */
     @SerializedName("Filters")
     @Expose
     private Filter [] Filters;
 
     /**
-    * 排序方式：根据请求次数排序：asc-升序/desc-降序
+    * <p>排序方式：根据请求次数排序：asc-升序/desc-降序</p>
     */
     @SerializedName("Order")
     @Expose
     private String Order;
 
     /**
-    * 排序字段：CreateTime-发生时间
+    * <p>排序字段：CreateTime-发生时间</p>
     */
     @SerializedName("By")
     @Expose
     private String By;
 
     /**
-     * Get 返回数量，最大值为100。 
-     * @return Limit 返回数量，最大值为100。
+     * Get <p>返回数量，最大值为100。</p> 
+     * @return Limit <p>返回数量，最大值为100。</p>
      */
     public Long getLimit() {
         return this.Limit;
     }
 
     /**
-     * Set 返回数量，最大值为100。
-     * @param Limit 返回数量，最大值为100。
+     * Set <p>返回数量，最大值为100。</p>
+     * @param Limit <p>返回数量，最大值为100。</p>
      */
     public void setLimit(Long Limit) {
         this.Limit = Limit;
     }
 
     /**
-     * Get 偏移量，默认为0。 
-     * @return Offset 偏移量，默认为0。
+     * Get <p>偏移量，默认为0。</p> 
+     * @return Offset <p>偏移量，默认为0。</p>
      */
     public Long getOffset() {
         return this.Offset;
     }
 
     /**
-     * Set 偏移量，默认为0。
-     * @param Offset 偏移量，默认为0。
+     * Set <p>偏移量，默认为0。</p>
+     * @param Offset <p>偏移量，默认为0。</p>
      */
     public void setOffset(Long Offset) {
         this.Offset = Offset;
     }
 
     /**
-     * Get 过滤条件。
-<li>ProcName - String - 是否必填：否 - 进程名(模糊匹配进程名或父进程名)</li>
-<li>MachineName - String - 是否必填：否 - 主机名称(模糊匹配)</li>
-<li>InstanceID - String - 是否必填：否 - 实例ID(模糊匹配)</li>
-<li>IP - String - 是否必填：否 - 主机IP(内网IP或公网IP,模糊匹配)</li>
-<li>Quuid - String - 是否必填：否 - 主机QUUID(支持多个)</li>
-<li>Uuid - String - 是否必填：否 - 主机UUID</li>
-<li>Status - String - 是否必填：否 - 处理状态(0:待处理 2:已加入白名单 3:已处理 4:已忽略)</li>
-<li>DetectBy - String - 是否必填：否 - 检测方式(0:行为分析 1:命令特征检测)</li>
-<li>ID - String - 是否必填：否 - 事件ID(支持多个)</li>
-<li>CreateBeginTime - String - 是否必填：否 - 发生开始时间</li>
-<li>CreateEndTime - String - 是否必填：否 - 发生结束时间</li> 
-     * @return Filters 过滤条件。
-<li>ProcName - String - 是否必填：否 - 进程名(模糊匹配进程名或父进程名)</li>
-<li>MachineName - String - 是否必填：否 - 主机名称(模糊匹配)</li>
-<li>InstanceID - String - 是否必填：否 - 实例ID(模糊匹配)</li>
-<li>IP - String - 是否必填：否 - 主机IP(内网IP或公网IP,模糊匹配)</li>
-<li>Quuid - String - 是否必填：否 - 主机QUUID(支持多个)</li>
-<li>Uuid - String - 是否必填：否 - 主机UUID</li>
-<li>Status - String - 是否必填：否 - 处理状态(0:待处理 2:已加入白名单 3:已处理 4:已忽略)</li>
-<li>DetectBy - String - 是否必填：否 - 检测方式(0:行为分析 1:命令特征检测)</li>
-<li>ID - String - 是否必填：否 - 事件ID(支持多个)</li>
-<li>CreateBeginTime - String - 是否必填：否 - 发生开始时间</li>
-<li>CreateEndTime - String - 是否必填：否 - 发生结束时间</li>
+     * Get <p>过滤条件。</p><li>ProcName - String - 是否必填：否 - 进程名(模糊匹配进程名或父进程名)</li><li>MachineName - String - 是否必填：否 - 主机名称(模糊匹配)</li><li>InstanceID - String - 是否必填：否 - 实例ID(模糊匹配)</li><li>IP - String - 是否必填：否 - 主机IP(内网IP或公网IP,模糊匹配)</li><li>Quuid - String - 是否必填：否 - 主机QUUID(支持多个)</li><li>Uuid - String - 是否必填：否 - 主机UUID</li><li>Status - String - 是否必填：否 - 处理状态(0:待处理 2:已加入白名单 3:已处理 4:已忽略)</li><li>DetectBy - String - 是否必填：否 - 检测方式(0:行为分析 1:命令特征检测)</li><li>ID - String - 是否必填：否 - 事件ID(支持多个)</li><li>CreateBeginTime - String - 是否必填：否 - 发生开始时间</li><li>CreateEndTime - String - 是否必填：否 - 发生结束时间</li> 
+     * @return Filters <p>过滤条件。</p><li>ProcName - String - 是否必填：否 - 进程名(模糊匹配进程名或父进程名)</li><li>MachineName - String - 是否必填：否 - 主机名称(模糊匹配)</li><li>InstanceID - String - 是否必填：否 - 实例ID(模糊匹配)</li><li>IP - String - 是否必填：否 - 主机IP(内网IP或公网IP,模糊匹配)</li><li>Quuid - String - 是否必填：否 - 主机QUUID(支持多个)</li><li>Uuid - String - 是否必填：否 - 主机UUID</li><li>Status - String - 是否必填：否 - 处理状态(0:待处理 2:已加入白名单 3:已处理 4:已忽略)</li><li>DetectBy - String - 是否必填：否 - 检测方式(0:行为分析 1:命令特征检测)</li><li>ID - String - 是否必填：否 - 事件ID(支持多个)</li><li>CreateBeginTime - String - 是否必填：否 - 发生开始时间</li><li>CreateEndTime - String - 是否必填：否 - 发生结束时间</li>
      */
     public Filter [] getFilters() {
         return this.Filters;
     }
 
     /**
-     * Set 过滤条件。
-<li>ProcName - String - 是否必填：否 - 进程名(模糊匹配进程名或父进程名)</li>
-<li>MachineName - String - 是否必填：否 - 主机名称(模糊匹配)</li>
-<li>InstanceID - String - 是否必填：否 - 实例ID(模糊匹配)</li>
-<li>IP - String - 是否必填：否 - 主机IP(内网IP或公网IP,模糊匹配)</li>
-<li>Quuid - String - 是否必填：否 - 主机QUUID(支持多个)</li>
-<li>Uuid - String - 是否必填：否 - 主机UUID</li>
-<li>Status - String - 是否必填：否 - 处理状态(0:待处理 2:已加入白名单 3:已处理 4:已忽略)</li>
-<li>DetectBy - String - 是否必填：否 - 检测方式(0:行为分析 1:命令特征检测)</li>
-<li>ID - String - 是否必填：否 - 事件ID(支持多个)</li>
-<li>CreateBeginTime - String - 是否必填：否 - 发生开始时间</li>
-<li>CreateEndTime - String - 是否必填：否 - 发生结束时间</li>
-     * @param Filters 过滤条件。
-<li>ProcName - String - 是否必填：否 - 进程名(模糊匹配进程名或父进程名)</li>
-<li>MachineName - String - 是否必填：否 - 主机名称(模糊匹配)</li>
-<li>InstanceID - String - 是否必填：否 - 实例ID(模糊匹配)</li>
-<li>IP - String - 是否必填：否 - 主机IP(内网IP或公网IP,模糊匹配)</li>
-<li>Quuid - String - 是否必填：否 - 主机QUUID(支持多个)</li>
-<li>Uuid - String - 是否必填：否 - 主机UUID</li>
-<li>Status - String - 是否必填：否 - 处理状态(0:待处理 2:已加入白名单 3:已处理 4:已忽略)</li>
-<li>DetectBy - String - 是否必填：否 - 检测方式(0:行为分析 1:命令特征检测)</li>
-<li>ID - String - 是否必填：否 - 事件ID(支持多个)</li>
-<li>CreateBeginTime - String - 是否必填：否 - 发生开始时间</li>
-<li>CreateEndTime - String - 是否必填：否 - 发生结束时间</li>
+     * Set <p>过滤条件。</p><li>ProcName - String - 是否必填：否 - 进程名(模糊匹配进程名或父进程名)</li><li>MachineName - String - 是否必填：否 - 主机名称(模糊匹配)</li><li>InstanceID - String - 是否必填：否 - 实例ID(模糊匹配)</li><li>IP - String - 是否必填：否 - 主机IP(内网IP或公网IP,模糊匹配)</li><li>Quuid - String - 是否必填：否 - 主机QUUID(支持多个)</li><li>Uuid - String - 是否必填：否 - 主机UUID</li><li>Status - String - 是否必填：否 - 处理状态(0:待处理 2:已加入白名单 3:已处理 4:已忽略)</li><li>DetectBy - String - 是否必填：否 - 检测方式(0:行为分析 1:命令特征检测)</li><li>ID - String - 是否必填：否 - 事件ID(支持多个)</li><li>CreateBeginTime - String - 是否必填：否 - 发生开始时间</li><li>CreateEndTime - String - 是否必填：否 - 发生结束时间</li>
+     * @param Filters <p>过滤条件。</p><li>ProcName - String - 是否必填：否 - 进程名(模糊匹配进程名或父进程名)</li><li>MachineName - String - 是否必填：否 - 主机名称(模糊匹配)</li><li>InstanceID - String - 是否必填：否 - 实例ID(模糊匹配)</li><li>IP - String - 是否必填：否 - 主机IP(内网IP或公网IP,模糊匹配)</li><li>Quuid - String - 是否必填：否 - 主机QUUID(支持多个)</li><li>Uuid - String - 是否必填：否 - 主机UUID</li><li>Status - String - 是否必填：否 - 处理状态(0:待处理 2:已加入白名单 3:已处理 4:已忽略)</li><li>DetectBy - String - 是否必填：否 - 检测方式(0:行为分析 1:命令特征检测)</li><li>ID - String - 是否必填：否 - 事件ID(支持多个)</li><li>CreateBeginTime - String - 是否必填：否 - 发生开始时间</li><li>CreateEndTime - String - 是否必填：否 - 发生结束时间</li>
      */
     public void setFilters(Filter [] Filters) {
         this.Filters = Filters;
     }
 
     /**
-     * Get 排序方式：根据请求次数排序：asc-升序/desc-降序 
-     * @return Order 排序方式：根据请求次数排序：asc-升序/desc-降序
+     * Get <p>排序方式：根据请求次数排序：asc-升序/desc-降序</p> 
+     * @return Order <p>排序方式：根据请求次数排序：asc-升序/desc-降序</p>
      */
     public String getOrder() {
         return this.Order;
     }
 
     /**
-     * Set 排序方式：根据请求次数排序：asc-升序/desc-降序
-     * @param Order 排序方式：根据请求次数排序：asc-升序/desc-降序
+     * Set <p>排序方式：根据请求次数排序：asc-升序/desc-降序</p>
+     * @param Order <p>排序方式：根据请求次数排序：asc-升序/desc-降序</p>
      */
     public void setOrder(String Order) {
         this.Order = Order;
     }
 
     /**
-     * Get 排序字段：CreateTime-发生时间 
-     * @return By 排序字段：CreateTime-发生时间
+     * Get <p>排序字段：CreateTime-发生时间</p> 
+     * @return By <p>排序字段：CreateTime-发生时间</p>
      */
     public String getBy() {
         return this.By;
     }
 
     /**
-     * Set 排序字段：CreateTime-发生时间
-     * @param By 排序字段：CreateTime-发生时间
+     * Set <p>排序字段：CreateTime-发生时间</p>
+     * @param By <p>排序字段：CreateTime-发生时间</p>
      */
     public void setBy(String By) {
         this.By = By;

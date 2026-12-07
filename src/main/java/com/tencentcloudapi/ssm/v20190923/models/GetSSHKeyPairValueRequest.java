@@ -24,49 +24,72 @@ import java.util.HashMap;
 public class GetSSHKeyPairValueRequest extends AbstractModel {
 
     /**
-    * 凭据名称，此凭据只能为SSH密钥对凭据类型。
+    * <p>凭据名称，此凭据只能为SSH密钥对凭据类型。</p><p>读取本人凭据时，SecretName 与 SSHKeyId 至少填写一项；读取其他账号分享的凭据时，必须填写 SecretName。两者同时填写时须对应同一凭据。</p>
     */
     @SerializedName("SecretName")
     @Expose
     private String SecretName;
 
     /**
-    * 密钥对ID，是云服务器中密钥对的唯一标识。
+    * <p>密钥对ID，是云服务器中密钥对的唯一标识。</p>
     */
     @SerializedName("SSHKeyId")
     @Expose
     private String SSHKeyId;
 
     /**
-     * Get 凭据名称，此凭据只能为SSH密钥对凭据类型。 
-     * @return SecretName 凭据名称，此凭据只能为SSH密钥对凭据类型。
+    * <p>凭据所属账号的 AppId。</p><p>默认值：0</p><p>读取其他账号分享的凭据时，填写分享方的 AppId，并同时传入 SecretName；需满足分享授权及相关账号关系要求。不传、传 0 或传入当前账号 AppId 时，读取当前账号的凭据。</p>
+    */
+    @SerializedName("SecretOwnerAppId")
+    @Expose
+    private Long SecretOwnerAppId;
+
+    /**
+     * Get <p>凭据名称，此凭据只能为SSH密钥对凭据类型。</p><p>读取本人凭据时，SecretName 与 SSHKeyId 至少填写一项；读取其他账号分享的凭据时，必须填写 SecretName。两者同时填写时须对应同一凭据。</p> 
+     * @return SecretName <p>凭据名称，此凭据只能为SSH密钥对凭据类型。</p><p>读取本人凭据时，SecretName 与 SSHKeyId 至少填写一项；读取其他账号分享的凭据时，必须填写 SecretName。两者同时填写时须对应同一凭据。</p>
      */
     public String getSecretName() {
         return this.SecretName;
     }
 
     /**
-     * Set 凭据名称，此凭据只能为SSH密钥对凭据类型。
-     * @param SecretName 凭据名称，此凭据只能为SSH密钥对凭据类型。
+     * Set <p>凭据名称，此凭据只能为SSH密钥对凭据类型。</p><p>读取本人凭据时，SecretName 与 SSHKeyId 至少填写一项；读取其他账号分享的凭据时，必须填写 SecretName。两者同时填写时须对应同一凭据。</p>
+     * @param SecretName <p>凭据名称，此凭据只能为SSH密钥对凭据类型。</p><p>读取本人凭据时，SecretName 与 SSHKeyId 至少填写一项；读取其他账号分享的凭据时，必须填写 SecretName。两者同时填写时须对应同一凭据。</p>
      */
     public void setSecretName(String SecretName) {
         this.SecretName = SecretName;
     }
 
     /**
-     * Get 密钥对ID，是云服务器中密钥对的唯一标识。 
-     * @return SSHKeyId 密钥对ID，是云服务器中密钥对的唯一标识。
+     * Get <p>密钥对ID，是云服务器中密钥对的唯一标识。</p> 
+     * @return SSHKeyId <p>密钥对ID，是云服务器中密钥对的唯一标识。</p>
      */
     public String getSSHKeyId() {
         return this.SSHKeyId;
     }
 
     /**
-     * Set 密钥对ID，是云服务器中密钥对的唯一标识。
-     * @param SSHKeyId 密钥对ID，是云服务器中密钥对的唯一标识。
+     * Set <p>密钥对ID，是云服务器中密钥对的唯一标识。</p>
+     * @param SSHKeyId <p>密钥对ID，是云服务器中密钥对的唯一标识。</p>
      */
     public void setSSHKeyId(String SSHKeyId) {
         this.SSHKeyId = SSHKeyId;
+    }
+
+    /**
+     * Get <p>凭据所属账号的 AppId。</p><p>默认值：0</p><p>读取其他账号分享的凭据时，填写分享方的 AppId，并同时传入 SecretName；需满足分享授权及相关账号关系要求。不传、传 0 或传入当前账号 AppId 时，读取当前账号的凭据。</p> 
+     * @return SecretOwnerAppId <p>凭据所属账号的 AppId。</p><p>默认值：0</p><p>读取其他账号分享的凭据时，填写分享方的 AppId，并同时传入 SecretName；需满足分享授权及相关账号关系要求。不传、传 0 或传入当前账号 AppId 时，读取当前账号的凭据。</p>
+     */
+    public Long getSecretOwnerAppId() {
+        return this.SecretOwnerAppId;
+    }
+
+    /**
+     * Set <p>凭据所属账号的 AppId。</p><p>默认值：0</p><p>读取其他账号分享的凭据时，填写分享方的 AppId，并同时传入 SecretName；需满足分享授权及相关账号关系要求。不传、传 0 或传入当前账号 AppId 时，读取当前账号的凭据。</p>
+     * @param SecretOwnerAppId <p>凭据所属账号的 AppId。</p><p>默认值：0</p><p>读取其他账号分享的凭据时，填写分享方的 AppId，并同时传入 SecretName；需满足分享授权及相关账号关系要求。不传、传 0 或传入当前账号 AppId 时，读取当前账号的凭据。</p>
+     */
+    public void setSecretOwnerAppId(Long SecretOwnerAppId) {
+        this.SecretOwnerAppId = SecretOwnerAppId;
     }
 
     public GetSSHKeyPairValueRequest() {
@@ -83,6 +106,9 @@ public class GetSSHKeyPairValueRequest extends AbstractModel {
         if (source.SSHKeyId != null) {
             this.SSHKeyId = new String(source.SSHKeyId);
         }
+        if (source.SecretOwnerAppId != null) {
+            this.SecretOwnerAppId = new Long(source.SecretOwnerAppId);
+        }
     }
 
 
@@ -92,6 +118,7 @@ public class GetSSHKeyPairValueRequest extends AbstractModel {
     public void toMap(HashMap<String, String> map, String prefix) {
         this.setParamSimple(map, prefix + "SecretName", this.SecretName);
         this.setParamSimple(map, prefix + "SSHKeyId", this.SSHKeyId);
+        this.setParamSimple(map, prefix + "SecretOwnerAppId", this.SecretOwnerAppId);
 
     }
 }

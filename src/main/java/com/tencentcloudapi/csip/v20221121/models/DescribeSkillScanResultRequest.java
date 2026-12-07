@@ -24,94 +24,69 @@ import java.util.HashMap;
 public class DescribeSkillScanResultRequest extends AbstractModel {
 
     /**
-    * ZIP 文件的 SHA256 Hash
-参数格式：sha256:<64位hex>
+    * <p>ZIP 文件的 SHA256 Hash<br>参数格式：sha256:&lt;64位hex&gt;</p>
     */
     @SerializedName("ContentHash")
     @Expose
     private String ContentHash;
 
     /**
-    * 指定引擎版本号
-取值参考：由 CreateSkillScan 接口返回
+    * <p>指定引擎版本号<br>取值参考：由 CreateSkillScan 接口返回</p>
     */
     @SerializedName("EngineVersion")
     @Expose
     private Long EngineVersion;
 
     /**
-    * 报告签名地址有效期
-单位：小时
-默认值：8760（1年）
-补充说明：对返回的 ReportURL 生效
+    * <p>报告签名地址有效期<br>单位：小时<br>默认值：8760（1年）<br>补充说明：对返回的 ReportURL 生效</p>
     */
     @SerializedName("ReportURLExpireHours")
     @Expose
     private Long ReportURLExpireHours;
 
     /**
-     * Get ZIP 文件的 SHA256 Hash
-参数格式：sha256:<64位hex> 
-     * @return ContentHash ZIP 文件的 SHA256 Hash
-参数格式：sha256:<64位hex>
+     * Get <p>ZIP 文件的 SHA256 Hash<br>参数格式：sha256:&lt;64位hex&gt;</p> 
+     * @return ContentHash <p>ZIP 文件的 SHA256 Hash<br>参数格式：sha256:&lt;64位hex&gt;</p>
      */
     public String getContentHash() {
         return this.ContentHash;
     }
 
     /**
-     * Set ZIP 文件的 SHA256 Hash
-参数格式：sha256:<64位hex>
-     * @param ContentHash ZIP 文件的 SHA256 Hash
-参数格式：sha256:<64位hex>
+     * Set <p>ZIP 文件的 SHA256 Hash<br>参数格式：sha256:&lt;64位hex&gt;</p>
+     * @param ContentHash <p>ZIP 文件的 SHA256 Hash<br>参数格式：sha256:&lt;64位hex&gt;</p>
      */
     public void setContentHash(String ContentHash) {
         this.ContentHash = ContentHash;
     }
 
     /**
-     * Get 指定引擎版本号
-取值参考：由 CreateSkillScan 接口返回 
-     * @return EngineVersion 指定引擎版本号
-取值参考：由 CreateSkillScan 接口返回
+     * Get <p>指定引擎版本号<br>取值参考：由 CreateSkillScan 接口返回</p> 
+     * @return EngineVersion <p>指定引擎版本号<br>取值参考：由 CreateSkillScan 接口返回</p>
      */
     public Long getEngineVersion() {
         return this.EngineVersion;
     }
 
     /**
-     * Set 指定引擎版本号
-取值参考：由 CreateSkillScan 接口返回
-     * @param EngineVersion 指定引擎版本号
-取值参考：由 CreateSkillScan 接口返回
+     * Set <p>指定引擎版本号<br>取值参考：由 CreateSkillScan 接口返回</p>
+     * @param EngineVersion <p>指定引擎版本号<br>取值参考：由 CreateSkillScan 接口返回</p>
      */
     public void setEngineVersion(Long EngineVersion) {
         this.EngineVersion = EngineVersion;
     }
 
     /**
-     * Get 报告签名地址有效期
-单位：小时
-默认值：8760（1年）
-补充说明：对返回的 ReportURL 生效 
-     * @return ReportURLExpireHours 报告签名地址有效期
-单位：小时
-默认值：8760（1年）
-补充说明：对返回的 ReportURL 生效
+     * Get <p>报告签名地址有效期<br>单位：小时<br>默认值：8760（1年）<br>补充说明：对返回的 ReportURL 生效</p> 
+     * @return ReportURLExpireHours <p>报告签名地址有效期<br>单位：小时<br>默认值：8760（1年）<br>补充说明：对返回的 ReportURL 生效</p>
      */
     public Long getReportURLExpireHours() {
         return this.ReportURLExpireHours;
     }
 
     /**
-     * Set 报告签名地址有效期
-单位：小时
-默认值：8760（1年）
-补充说明：对返回的 ReportURL 生效
-     * @param ReportURLExpireHours 报告签名地址有效期
-单位：小时
-默认值：8760（1年）
-补充说明：对返回的 ReportURL 生效
+     * Set <p>报告签名地址有效期<br>单位：小时<br>默认值：8760（1年）<br>补充说明：对返回的 ReportURL 生效</p>
+     * @param ReportURLExpireHours <p>报告签名地址有效期<br>单位：小时<br>默认值：8760（1年）<br>补充说明：对返回的 ReportURL 生效</p>
      */
     public void setReportURLExpireHours(Long ReportURLExpireHours) {
         this.ReportURLExpireHours = ReportURLExpireHours;

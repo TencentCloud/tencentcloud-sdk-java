@@ -45,7 +45,7 @@ public class DescribeDomainAnalyticsRequest extends AbstractModel {
     private String EndDate;
 
     /**
-    * <p>DATE:按天维度统计 HOUR:按小时维度统计</p>
+    * <p>解析量数据格式</p><p>枚举值：</p><ul><li>DATE： 按天维度统计</li><li>HOUR： 按小时维度统计</li></ul><p>新增规范参数，同时传递DNSFormat和DnsFormat参数时，后端优先使用DNSFormat参数</p>
     */
     @SerializedName("DnsFormat")
     @Expose
@@ -114,8 +114,8 @@ public class DescribeDomainAnalyticsRequest extends AbstractModel {
     }
 
     /**
-     * Get <p>DATE:按天维度统计 HOUR:按小时维度统计</p> 
-     * @return DnsFormat <p>DATE:按天维度统计 HOUR:按小时维度统计</p>
+     * Get <p>解析量数据格式</p><p>枚举值：</p><ul><li>DATE： 按天维度统计</li><li>HOUR： 按小时维度统计</li></ul><p>新增规范参数，同时传递DNSFormat和DnsFormat参数时，后端优先使用DNSFormat参数</p> 
+     * @return DnsFormat <p>解析量数据格式</p><p>枚举值：</p><ul><li>DATE： 按天维度统计</li><li>HOUR： 按小时维度统计</li></ul><p>新增规范参数，同时传递DNSFormat和DnsFormat参数时，后端优先使用DNSFormat参数</p>
      * @deprecated
      */
     @Deprecated
@@ -124,8 +124,8 @@ public class DescribeDomainAnalyticsRequest extends AbstractModel {
     }
 
     /**
-     * Set <p>DATE:按天维度统计 HOUR:按小时维度统计</p>
-     * @param DnsFormat <p>DATE:按天维度统计 HOUR:按小时维度统计</p>
+     * Set <p>解析量数据格式</p><p>枚举值：</p><ul><li>DATE： 按天维度统计</li><li>HOUR： 按小时维度统计</li></ul><p>新增规范参数，同时传递DNSFormat和DnsFormat参数时，后端优先使用DNSFormat参数</p>
+     * @param DnsFormat <p>解析量数据格式</p><p>枚举值：</p><ul><li>DATE： 按天维度统计</li><li>HOUR： 按小时维度统计</li></ul><p>新增规范参数，同时传递DNSFormat和DnsFormat参数时，后端优先使用DNSFormat参数</p>
      * @deprecated
      */
     @Deprecated

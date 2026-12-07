@@ -24,302 +24,371 @@ import java.util.HashMap;
 public class CreateSyncJobRequest extends AbstractModel {
 
     /**
-    * 付款类型, 如：PrePay(表示包年包月)、PostPay(表示按时按量)
-    */
-    @SerializedName("PayMode")
-    @Expose
-    private String PayMode;
-
-    /**
-    * 源端数据库类型,如mysql,mariadb,percona,postgresql,cynosdbmysql(表示TDSQL-C MySQL),tdpg(TDSQL PostgreSQL版),tdsqlmysql,tdstore(表示TDSQL TDStore版)等。
+    * <p>源端数据库类型,如mysql,mariadb,percona,postgresql,cynosdbmysql(表示TDSQL-C MySQL),tdpg(TDSQL PostgreSQL版),tdsqlmysql,tdstore(表示TDSQL TDStore版),redis等。</p><p>枚举值：</p><ul><li>mysql： mysql类型数据库</li></ul>
     */
     @SerializedName("SrcDatabaseType")
     @Expose
     private String SrcDatabaseType;
 
     /**
-    * 源端数据库所在地域,如ap-guangzhou
+    * <p>源端数据库所在地域,如ap-guangzhou</p>
     */
     @SerializedName("SrcRegion")
     @Expose
     private String SrcRegion;
 
     /**
-    * 目标端数据库类型,如mysql,mariadb,percona,cynosdbmysql(表示TDSQL-C MySQL),tdpg(TDSQL PostgreSQL版),tdsqlmysql,kafka,tdstore(表示TDSQL TDStore版)等。
+    * <p>目标端数据库类型,如mysql,mariadb,percona,cynosdbmysql(表示TDSQL-C MySQL),tdpg(TDSQL PostgreSQL版),tdsqlmysql,kafka,tdstore(表示TDSQL TDStore版),redis等。</p><p>枚举值：</p><ul><li>mysql： mysql类型数据库</li></ul>
     */
     @SerializedName("DstDatabaseType")
     @Expose
     private String DstDatabaseType;
 
     /**
-    * 目标端数据库所在地域,如ap-guangzhou
+    * <p>目标端数据库所在地域,如ap-guangzhou</p>
     */
     @SerializedName("DstRegion")
     @Expose
     private String DstRegion;
 
     /**
-    * 同步任务规格，Standard:标准版，目前仅支持Standard规格。
+    * <p>付款类型, 如：PrePay(表示包年包月)、PostPay(表示按时按量)</p>
+    */
+    @SerializedName("PayMode")
+    @Expose
+    private String PayMode;
+
+    /**
+    * <p>同步任务规格，Standard:标准版，目前仅支持Standard规格。</p>
     */
     @SerializedName("Specification")
     @Expose
     private String Specification;
 
     /**
-    * 购买时长（单位：月），当PayMode值为PrePay则此项配置有意义，默认为1月，取值范围为[1,100]
+    * <p>购买时长（单位：月），当PayMode值为PrePay则此项配置有意义，默认为1月，取值范围为[1,100]</p>
     */
     @SerializedName("TimeSpan")
     @Expose
     private Long TimeSpan;
 
     /**
-    * 标签信息
+    * <p>标签信息</p>
     */
     @SerializedName("Tags")
     @Expose
     private TagItem [] Tags;
 
     /**
-    * 一次购买的同步任务数量，取值范围为[1, 10]，默认为1
+    * <p>一次购买的同步任务数量，取值范围为[1, 10]，默认为1</p>
     */
     @SerializedName("Count")
     @Expose
     private Long Count;
 
     /**
-    * 自动续费标识，当PayMode值为PrePay则此项配置有意义，取值为：1（表示自动续费）、0（不自动续费，默认为此值）
+    * <p>自动续费标识，当PayMode值为PrePay则此项配置有意义，取值为：1（表示自动续费）、0（不自动续费，默认为此值）</p>
     */
     @SerializedName("AutoRenew")
     @Expose
     private Long AutoRenew;
 
     /**
-    * 同步链路规格，如micro,small,medium,large，默认为medium
+    * <p>同步链路规格，如micro,small,medium,large，默认为medium</p>
     */
     @SerializedName("InstanceClass")
     @Expose
     private String InstanceClass;
 
     /**
-    * 同步任务名称
+    * <p>同步任务名称，长度限制为[1,128]</p>
     */
     @SerializedName("JobName")
     @Expose
     private String JobName;
 
     /**
-    * 创建类似任务的现有任务Id
+    * <p>同步拓扑，取值为twoWay时Count须为2，创建正向、反向两条链路，JobIds返回2个id，配置任务时传主任务id。仅支持mysql、cynosdbmysql两两组合的同地域链路。</p><p>枚举值：</p><ul><li>oneWay： 单向同步，默认值</li><li>twoWay： 双向同步</li></ul>
+    */
+    @SerializedName("SyncTopology")
+    @Expose
+    private String SyncTopology;
+
+    /**
+    * <p>创建类似任务的现有任务Id</p>
     */
     @SerializedName("ExistedJobId")
     @Expose
     private String ExistedJobId;
 
     /**
-     * Get 付款类型, 如：PrePay(表示包年包月)、PostPay(表示按时按量) 
-     * @return PayMode 付款类型, 如：PrePay(表示包年包月)、PostPay(表示按时按量)
-     */
-    public String getPayMode() {
-        return this.PayMode;
-    }
+    * <p>购买模式，默认为buyFirst。取值为configFirst时不产生费用，仅创建一个待支付的同步任务并返回任务id，规格、付费模式、时长、标签等在确认购买时再指定。</p><p>枚举值：</p><ul><li>configFirst： 先配置后购买</li><li>buyFirst： 先购买后配置，默认值</li></ul>
+    */
+    @SerializedName("PurchaseMode")
+    @Expose
+    private String PurchaseMode;
 
     /**
-     * Set 付款类型, 如：PrePay(表示包年包月)、PostPay(表示按时按量)
-     * @param PayMode 付款类型, 如：PrePay(表示包年包月)、PostPay(表示按时按量)
-     */
-    public void setPayMode(String PayMode) {
-        this.PayMode = PayMode;
-    }
+    * <p>源端实例的已购分片数，取值范围为[1,128]。源端为TDSQL MySQL版且按分片计费时必填，其他情况无需传入</p>
+    */
+    @SerializedName("SrcShardCount")
+    @Expose
+    private Long SrcShardCount;
 
     /**
-     * Get 源端数据库类型,如mysql,mariadb,percona,postgresql,cynosdbmysql(表示TDSQL-C MySQL),tdpg(TDSQL PostgreSQL版),tdsqlmysql,tdstore(表示TDSQL TDStore版)等。 
-     * @return SrcDatabaseType 源端数据库类型,如mysql,mariadb,percona,postgresql,cynosdbmysql(表示TDSQL-C MySQL),tdpg(TDSQL PostgreSQL版),tdsqlmysql,tdstore(表示TDSQL TDStore版)等。
+     * Get <p>源端数据库类型,如mysql,mariadb,percona,postgresql,cynosdbmysql(表示TDSQL-C MySQL),tdpg(TDSQL PostgreSQL版),tdsqlmysql,tdstore(表示TDSQL TDStore版),redis等。</p><p>枚举值：</p><ul><li>mysql： mysql类型数据库</li></ul> 
+     * @return SrcDatabaseType <p>源端数据库类型,如mysql,mariadb,percona,postgresql,cynosdbmysql(表示TDSQL-C MySQL),tdpg(TDSQL PostgreSQL版),tdsqlmysql,tdstore(表示TDSQL TDStore版),redis等。</p><p>枚举值：</p><ul><li>mysql： mysql类型数据库</li></ul>
      */
     public String getSrcDatabaseType() {
         return this.SrcDatabaseType;
     }
 
     /**
-     * Set 源端数据库类型,如mysql,mariadb,percona,postgresql,cynosdbmysql(表示TDSQL-C MySQL),tdpg(TDSQL PostgreSQL版),tdsqlmysql,tdstore(表示TDSQL TDStore版)等。
-     * @param SrcDatabaseType 源端数据库类型,如mysql,mariadb,percona,postgresql,cynosdbmysql(表示TDSQL-C MySQL),tdpg(TDSQL PostgreSQL版),tdsqlmysql,tdstore(表示TDSQL TDStore版)等。
+     * Set <p>源端数据库类型,如mysql,mariadb,percona,postgresql,cynosdbmysql(表示TDSQL-C MySQL),tdpg(TDSQL PostgreSQL版),tdsqlmysql,tdstore(表示TDSQL TDStore版),redis等。</p><p>枚举值：</p><ul><li>mysql： mysql类型数据库</li></ul>
+     * @param SrcDatabaseType <p>源端数据库类型,如mysql,mariadb,percona,postgresql,cynosdbmysql(表示TDSQL-C MySQL),tdpg(TDSQL PostgreSQL版),tdsqlmysql,tdstore(表示TDSQL TDStore版),redis等。</p><p>枚举值：</p><ul><li>mysql： mysql类型数据库</li></ul>
      */
     public void setSrcDatabaseType(String SrcDatabaseType) {
         this.SrcDatabaseType = SrcDatabaseType;
     }
 
     /**
-     * Get 源端数据库所在地域,如ap-guangzhou 
-     * @return SrcRegion 源端数据库所在地域,如ap-guangzhou
+     * Get <p>源端数据库所在地域,如ap-guangzhou</p> 
+     * @return SrcRegion <p>源端数据库所在地域,如ap-guangzhou</p>
      */
     public String getSrcRegion() {
         return this.SrcRegion;
     }
 
     /**
-     * Set 源端数据库所在地域,如ap-guangzhou
-     * @param SrcRegion 源端数据库所在地域,如ap-guangzhou
+     * Set <p>源端数据库所在地域,如ap-guangzhou</p>
+     * @param SrcRegion <p>源端数据库所在地域,如ap-guangzhou</p>
      */
     public void setSrcRegion(String SrcRegion) {
         this.SrcRegion = SrcRegion;
     }
 
     /**
-     * Get 目标端数据库类型,如mysql,mariadb,percona,cynosdbmysql(表示TDSQL-C MySQL),tdpg(TDSQL PostgreSQL版),tdsqlmysql,kafka,tdstore(表示TDSQL TDStore版)等。 
-     * @return DstDatabaseType 目标端数据库类型,如mysql,mariadb,percona,cynosdbmysql(表示TDSQL-C MySQL),tdpg(TDSQL PostgreSQL版),tdsqlmysql,kafka,tdstore(表示TDSQL TDStore版)等。
+     * Get <p>目标端数据库类型,如mysql,mariadb,percona,cynosdbmysql(表示TDSQL-C MySQL),tdpg(TDSQL PostgreSQL版),tdsqlmysql,kafka,tdstore(表示TDSQL TDStore版),redis等。</p><p>枚举值：</p><ul><li>mysql： mysql类型数据库</li></ul> 
+     * @return DstDatabaseType <p>目标端数据库类型,如mysql,mariadb,percona,cynosdbmysql(表示TDSQL-C MySQL),tdpg(TDSQL PostgreSQL版),tdsqlmysql,kafka,tdstore(表示TDSQL TDStore版),redis等。</p><p>枚举值：</p><ul><li>mysql： mysql类型数据库</li></ul>
      */
     public String getDstDatabaseType() {
         return this.DstDatabaseType;
     }
 
     /**
-     * Set 目标端数据库类型,如mysql,mariadb,percona,cynosdbmysql(表示TDSQL-C MySQL),tdpg(TDSQL PostgreSQL版),tdsqlmysql,kafka,tdstore(表示TDSQL TDStore版)等。
-     * @param DstDatabaseType 目标端数据库类型,如mysql,mariadb,percona,cynosdbmysql(表示TDSQL-C MySQL),tdpg(TDSQL PostgreSQL版),tdsqlmysql,kafka,tdstore(表示TDSQL TDStore版)等。
+     * Set <p>目标端数据库类型,如mysql,mariadb,percona,cynosdbmysql(表示TDSQL-C MySQL),tdpg(TDSQL PostgreSQL版),tdsqlmysql,kafka,tdstore(表示TDSQL TDStore版),redis等。</p><p>枚举值：</p><ul><li>mysql： mysql类型数据库</li></ul>
+     * @param DstDatabaseType <p>目标端数据库类型,如mysql,mariadb,percona,cynosdbmysql(表示TDSQL-C MySQL),tdpg(TDSQL PostgreSQL版),tdsqlmysql,kafka,tdstore(表示TDSQL TDStore版),redis等。</p><p>枚举值：</p><ul><li>mysql： mysql类型数据库</li></ul>
      */
     public void setDstDatabaseType(String DstDatabaseType) {
         this.DstDatabaseType = DstDatabaseType;
     }
 
     /**
-     * Get 目标端数据库所在地域,如ap-guangzhou 
-     * @return DstRegion 目标端数据库所在地域,如ap-guangzhou
+     * Get <p>目标端数据库所在地域,如ap-guangzhou</p> 
+     * @return DstRegion <p>目标端数据库所在地域,如ap-guangzhou</p>
      */
     public String getDstRegion() {
         return this.DstRegion;
     }
 
     /**
-     * Set 目标端数据库所在地域,如ap-guangzhou
-     * @param DstRegion 目标端数据库所在地域,如ap-guangzhou
+     * Set <p>目标端数据库所在地域,如ap-guangzhou</p>
+     * @param DstRegion <p>目标端数据库所在地域,如ap-guangzhou</p>
      */
     public void setDstRegion(String DstRegion) {
         this.DstRegion = DstRegion;
     }
 
     /**
-     * Get 同步任务规格，Standard:标准版，目前仅支持Standard规格。 
-     * @return Specification 同步任务规格，Standard:标准版，目前仅支持Standard规格。
+     * Get <p>付款类型, 如：PrePay(表示包年包月)、PostPay(表示按时按量)</p> 
+     * @return PayMode <p>付款类型, 如：PrePay(表示包年包月)、PostPay(表示按时按量)</p>
+     */
+    public String getPayMode() {
+        return this.PayMode;
+    }
+
+    /**
+     * Set <p>付款类型, 如：PrePay(表示包年包月)、PostPay(表示按时按量)</p>
+     * @param PayMode <p>付款类型, 如：PrePay(表示包年包月)、PostPay(表示按时按量)</p>
+     */
+    public void setPayMode(String PayMode) {
+        this.PayMode = PayMode;
+    }
+
+    /**
+     * Get <p>同步任务规格，Standard:标准版，目前仅支持Standard规格。</p> 
+     * @return Specification <p>同步任务规格，Standard:标准版，目前仅支持Standard规格。</p>
      */
     public String getSpecification() {
         return this.Specification;
     }
 
     /**
-     * Set 同步任务规格，Standard:标准版，目前仅支持Standard规格。
-     * @param Specification 同步任务规格，Standard:标准版，目前仅支持Standard规格。
+     * Set <p>同步任务规格，Standard:标准版，目前仅支持Standard规格。</p>
+     * @param Specification <p>同步任务规格，Standard:标准版，目前仅支持Standard规格。</p>
      */
     public void setSpecification(String Specification) {
         this.Specification = Specification;
     }
 
     /**
-     * Get 购买时长（单位：月），当PayMode值为PrePay则此项配置有意义，默认为1月，取值范围为[1,100] 
-     * @return TimeSpan 购买时长（单位：月），当PayMode值为PrePay则此项配置有意义，默认为1月，取值范围为[1,100]
+     * Get <p>购买时长（单位：月），当PayMode值为PrePay则此项配置有意义，默认为1月，取值范围为[1,100]</p> 
+     * @return TimeSpan <p>购买时长（单位：月），当PayMode值为PrePay则此项配置有意义，默认为1月，取值范围为[1,100]</p>
      */
     public Long getTimeSpan() {
         return this.TimeSpan;
     }
 
     /**
-     * Set 购买时长（单位：月），当PayMode值为PrePay则此项配置有意义，默认为1月，取值范围为[1,100]
-     * @param TimeSpan 购买时长（单位：月），当PayMode值为PrePay则此项配置有意义，默认为1月，取值范围为[1,100]
+     * Set <p>购买时长（单位：月），当PayMode值为PrePay则此项配置有意义，默认为1月，取值范围为[1,100]</p>
+     * @param TimeSpan <p>购买时长（单位：月），当PayMode值为PrePay则此项配置有意义，默认为1月，取值范围为[1,100]</p>
      */
     public void setTimeSpan(Long TimeSpan) {
         this.TimeSpan = TimeSpan;
     }
 
     /**
-     * Get 标签信息 
-     * @return Tags 标签信息
+     * Get <p>标签信息</p> 
+     * @return Tags <p>标签信息</p>
      */
     public TagItem [] getTags() {
         return this.Tags;
     }
 
     /**
-     * Set 标签信息
-     * @param Tags 标签信息
+     * Set <p>标签信息</p>
+     * @param Tags <p>标签信息</p>
      */
     public void setTags(TagItem [] Tags) {
         this.Tags = Tags;
     }
 
     /**
-     * Get 一次购买的同步任务数量，取值范围为[1, 10]，默认为1 
-     * @return Count 一次购买的同步任务数量，取值范围为[1, 10]，默认为1
+     * Get <p>一次购买的同步任务数量，取值范围为[1, 10]，默认为1</p> 
+     * @return Count <p>一次购买的同步任务数量，取值范围为[1, 10]，默认为1</p>
      */
     public Long getCount() {
         return this.Count;
     }
 
     /**
-     * Set 一次购买的同步任务数量，取值范围为[1, 10]，默认为1
-     * @param Count 一次购买的同步任务数量，取值范围为[1, 10]，默认为1
+     * Set <p>一次购买的同步任务数量，取值范围为[1, 10]，默认为1</p>
+     * @param Count <p>一次购买的同步任务数量，取值范围为[1, 10]，默认为1</p>
      */
     public void setCount(Long Count) {
         this.Count = Count;
     }
 
     /**
-     * Get 自动续费标识，当PayMode值为PrePay则此项配置有意义，取值为：1（表示自动续费）、0（不自动续费，默认为此值） 
-     * @return AutoRenew 自动续费标识，当PayMode值为PrePay则此项配置有意义，取值为：1（表示自动续费）、0（不自动续费，默认为此值）
+     * Get <p>自动续费标识，当PayMode值为PrePay则此项配置有意义，取值为：1（表示自动续费）、0（不自动续费，默认为此值）</p> 
+     * @return AutoRenew <p>自动续费标识，当PayMode值为PrePay则此项配置有意义，取值为：1（表示自动续费）、0（不自动续费，默认为此值）</p>
      */
     public Long getAutoRenew() {
         return this.AutoRenew;
     }
 
     /**
-     * Set 自动续费标识，当PayMode值为PrePay则此项配置有意义，取值为：1（表示自动续费）、0（不自动续费，默认为此值）
-     * @param AutoRenew 自动续费标识，当PayMode值为PrePay则此项配置有意义，取值为：1（表示自动续费）、0（不自动续费，默认为此值）
+     * Set <p>自动续费标识，当PayMode值为PrePay则此项配置有意义，取值为：1（表示自动续费）、0（不自动续费，默认为此值）</p>
+     * @param AutoRenew <p>自动续费标识，当PayMode值为PrePay则此项配置有意义，取值为：1（表示自动续费）、0（不自动续费，默认为此值）</p>
      */
     public void setAutoRenew(Long AutoRenew) {
         this.AutoRenew = AutoRenew;
     }
 
     /**
-     * Get 同步链路规格，如micro,small,medium,large，默认为medium 
-     * @return InstanceClass 同步链路规格，如micro,small,medium,large，默认为medium
+     * Get <p>同步链路规格，如micro,small,medium,large，默认为medium</p> 
+     * @return InstanceClass <p>同步链路规格，如micro,small,medium,large，默认为medium</p>
      */
     public String getInstanceClass() {
         return this.InstanceClass;
     }
 
     /**
-     * Set 同步链路规格，如micro,small,medium,large，默认为medium
-     * @param InstanceClass 同步链路规格，如micro,small,medium,large，默认为medium
+     * Set <p>同步链路规格，如micro,small,medium,large，默认为medium</p>
+     * @param InstanceClass <p>同步链路规格，如micro,small,medium,large，默认为medium</p>
      */
     public void setInstanceClass(String InstanceClass) {
         this.InstanceClass = InstanceClass;
     }
 
     /**
-     * Get 同步任务名称 
-     * @return JobName 同步任务名称
+     * Get <p>同步任务名称，长度限制为[1,128]</p> 
+     * @return JobName <p>同步任务名称，长度限制为[1,128]</p>
      */
     public String getJobName() {
         return this.JobName;
     }
 
     /**
-     * Set 同步任务名称
-     * @param JobName 同步任务名称
+     * Set <p>同步任务名称，长度限制为[1,128]</p>
+     * @param JobName <p>同步任务名称，长度限制为[1,128]</p>
      */
     public void setJobName(String JobName) {
         this.JobName = JobName;
     }
 
     /**
-     * Get 创建类似任务的现有任务Id 
-     * @return ExistedJobId 创建类似任务的现有任务Id
+     * Get <p>同步拓扑，取值为twoWay时Count须为2，创建正向、反向两条链路，JobIds返回2个id，配置任务时传主任务id。仅支持mysql、cynosdbmysql两两组合的同地域链路。</p><p>枚举值：</p><ul><li>oneWay： 单向同步，默认值</li><li>twoWay： 双向同步</li></ul> 
+     * @return SyncTopology <p>同步拓扑，取值为twoWay时Count须为2，创建正向、反向两条链路，JobIds返回2个id，配置任务时传主任务id。仅支持mysql、cynosdbmysql两两组合的同地域链路。</p><p>枚举值：</p><ul><li>oneWay： 单向同步，默认值</li><li>twoWay： 双向同步</li></ul>
+     */
+    public String getSyncTopology() {
+        return this.SyncTopology;
+    }
+
+    /**
+     * Set <p>同步拓扑，取值为twoWay时Count须为2，创建正向、反向两条链路，JobIds返回2个id，配置任务时传主任务id。仅支持mysql、cynosdbmysql两两组合的同地域链路。</p><p>枚举值：</p><ul><li>oneWay： 单向同步，默认值</li><li>twoWay： 双向同步</li></ul>
+     * @param SyncTopology <p>同步拓扑，取值为twoWay时Count须为2，创建正向、反向两条链路，JobIds返回2个id，配置任务时传主任务id。仅支持mysql、cynosdbmysql两两组合的同地域链路。</p><p>枚举值：</p><ul><li>oneWay： 单向同步，默认值</li><li>twoWay： 双向同步</li></ul>
+     */
+    public void setSyncTopology(String SyncTopology) {
+        this.SyncTopology = SyncTopology;
+    }
+
+    /**
+     * Get <p>创建类似任务的现有任务Id</p> 
+     * @return ExistedJobId <p>创建类似任务的现有任务Id</p>
      */
     public String getExistedJobId() {
         return this.ExistedJobId;
     }
 
     /**
-     * Set 创建类似任务的现有任务Id
-     * @param ExistedJobId 创建类似任务的现有任务Id
+     * Set <p>创建类似任务的现有任务Id</p>
+     * @param ExistedJobId <p>创建类似任务的现有任务Id</p>
      */
     public void setExistedJobId(String ExistedJobId) {
         this.ExistedJobId = ExistedJobId;
+    }
+
+    /**
+     * Get <p>购买模式，默认为buyFirst。取值为configFirst时不产生费用，仅创建一个待支付的同步任务并返回任务id，规格、付费模式、时长、标签等在确认购买时再指定。</p><p>枚举值：</p><ul><li>configFirst： 先配置后购买</li><li>buyFirst： 先购买后配置，默认值</li></ul> 
+     * @return PurchaseMode <p>购买模式，默认为buyFirst。取值为configFirst时不产生费用，仅创建一个待支付的同步任务并返回任务id，规格、付费模式、时长、标签等在确认购买时再指定。</p><p>枚举值：</p><ul><li>configFirst： 先配置后购买</li><li>buyFirst： 先购买后配置，默认值</li></ul>
+     */
+    public String getPurchaseMode() {
+        return this.PurchaseMode;
+    }
+
+    /**
+     * Set <p>购买模式，默认为buyFirst。取值为configFirst时不产生费用，仅创建一个待支付的同步任务并返回任务id，规格、付费模式、时长、标签等在确认购买时再指定。</p><p>枚举值：</p><ul><li>configFirst： 先配置后购买</li><li>buyFirst： 先购买后配置，默认值</li></ul>
+     * @param PurchaseMode <p>购买模式，默认为buyFirst。取值为configFirst时不产生费用，仅创建一个待支付的同步任务并返回任务id，规格、付费模式、时长、标签等在确认购买时再指定。</p><p>枚举值：</p><ul><li>configFirst： 先配置后购买</li><li>buyFirst： 先购买后配置，默认值</li></ul>
+     */
+    public void setPurchaseMode(String PurchaseMode) {
+        this.PurchaseMode = PurchaseMode;
+    }
+
+    /**
+     * Get <p>源端实例的已购分片数，取值范围为[1,128]。源端为TDSQL MySQL版且按分片计费时必填，其他情况无需传入</p> 
+     * @return SrcShardCount <p>源端实例的已购分片数，取值范围为[1,128]。源端为TDSQL MySQL版且按分片计费时必填，其他情况无需传入</p>
+     */
+    public Long getSrcShardCount() {
+        return this.SrcShardCount;
+    }
+
+    /**
+     * Set <p>源端实例的已购分片数，取值范围为[1,128]。源端为TDSQL MySQL版且按分片计费时必填，其他情况无需传入</p>
+     * @param SrcShardCount <p>源端实例的已购分片数，取值范围为[1,128]。源端为TDSQL MySQL版且按分片计费时必填，其他情况无需传入</p>
+     */
+    public void setSrcShardCount(Long SrcShardCount) {
+        this.SrcShardCount = SrcShardCount;
     }
 
     public CreateSyncJobRequest() {
@@ -330,9 +399,6 @@ public class CreateSyncJobRequest extends AbstractModel {
      *       and any explicit key, i.e Foo, set via .setFoo("value") will be a deep copy.
      */
     public CreateSyncJobRequest(CreateSyncJobRequest source) {
-        if (source.PayMode != null) {
-            this.PayMode = new String(source.PayMode);
-        }
         if (source.SrcDatabaseType != null) {
             this.SrcDatabaseType = new String(source.SrcDatabaseType);
         }
@@ -344,6 +410,9 @@ public class CreateSyncJobRequest extends AbstractModel {
         }
         if (source.DstRegion != null) {
             this.DstRegion = new String(source.DstRegion);
+        }
+        if (source.PayMode != null) {
+            this.PayMode = new String(source.PayMode);
         }
         if (source.Specification != null) {
             this.Specification = new String(source.Specification);
@@ -369,8 +438,17 @@ public class CreateSyncJobRequest extends AbstractModel {
         if (source.JobName != null) {
             this.JobName = new String(source.JobName);
         }
+        if (source.SyncTopology != null) {
+            this.SyncTopology = new String(source.SyncTopology);
+        }
         if (source.ExistedJobId != null) {
             this.ExistedJobId = new String(source.ExistedJobId);
+        }
+        if (source.PurchaseMode != null) {
+            this.PurchaseMode = new String(source.PurchaseMode);
+        }
+        if (source.SrcShardCount != null) {
+            this.SrcShardCount = new Long(source.SrcShardCount);
         }
     }
 
@@ -379,11 +457,11 @@ public class CreateSyncJobRequest extends AbstractModel {
      * Internal implementation, normal users should not use it.
      */
     public void toMap(HashMap<String, String> map, String prefix) {
-        this.setParamSimple(map, prefix + "PayMode", this.PayMode);
         this.setParamSimple(map, prefix + "SrcDatabaseType", this.SrcDatabaseType);
         this.setParamSimple(map, prefix + "SrcRegion", this.SrcRegion);
         this.setParamSimple(map, prefix + "DstDatabaseType", this.DstDatabaseType);
         this.setParamSimple(map, prefix + "DstRegion", this.DstRegion);
+        this.setParamSimple(map, prefix + "PayMode", this.PayMode);
         this.setParamSimple(map, prefix + "Specification", this.Specification);
         this.setParamSimple(map, prefix + "TimeSpan", this.TimeSpan);
         this.setParamArrayObj(map, prefix + "Tags.", this.Tags);
@@ -391,7 +469,10 @@ public class CreateSyncJobRequest extends AbstractModel {
         this.setParamSimple(map, prefix + "AutoRenew", this.AutoRenew);
         this.setParamSimple(map, prefix + "InstanceClass", this.InstanceClass);
         this.setParamSimple(map, prefix + "JobName", this.JobName);
+        this.setParamSimple(map, prefix + "SyncTopology", this.SyncTopology);
         this.setParamSimple(map, prefix + "ExistedJobId", this.ExistedJobId);
+        this.setParamSimple(map, prefix + "PurchaseMode", this.PurchaseMode);
+        this.setParamSimple(map, prefix + "SrcShardCount", this.SrcShardCount);
 
     }
 }

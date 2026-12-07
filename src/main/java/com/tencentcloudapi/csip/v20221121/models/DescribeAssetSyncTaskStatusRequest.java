@@ -24,7 +24,7 @@ import java.util.HashMap;
 public class DescribeAssetSyncTaskStatusRequest extends AbstractModel {
 
     /**
-    * ["csip-xsjdjss"]
+    * <p>[&quot;csip-xsjdjss&quot;]</p>
     */
     @SerializedName("TaskIDs")
     @Expose
@@ -38,16 +38,16 @@ public class DescribeAssetSyncTaskStatusRequest extends AbstractModel {
     private String [] MemberId;
 
     /**
-     * Get ["csip-xsjdjss"] 
-     * @return TaskIDs ["csip-xsjdjss"]
+     * Get <p>[&quot;csip-xsjdjss&quot;]</p> 
+     * @return TaskIDs <p>[&quot;csip-xsjdjss&quot;]</p>
      */
     public String [] getTaskIDs() {
         return this.TaskIDs;
     }
 
     /**
-     * Set ["csip-xsjdjss"]
-     * @param TaskIDs ["csip-xsjdjss"]
+     * Set <p>[&quot;csip-xsjdjss&quot;]</p>
+     * @param TaskIDs <p>[&quot;csip-xsjdjss&quot;]</p>
      */
     public void setTaskIDs(String [] TaskIDs) {
         this.TaskIDs = TaskIDs;

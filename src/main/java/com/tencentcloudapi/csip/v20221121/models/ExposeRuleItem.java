@@ -24,92 +24,92 @@ import java.util.HashMap;
 public class ExposeRuleItem extends AbstractModel {
 
     /**
-    * 规则类型
+    * <p>规则类型</p><p>枚举值：</p><ul><li>backendhost_high_baseline_risk： 边界后端主机存在弱口令或未授权访问</li><li>all_port_open： 全端口对公网开放</li><li>use_high_risk_port： 使用了高危的端口号</li><li>port_range_open： 按端口范围对公网开放</li><li>waf_access_no_acl： 已接入Waf,未配置回源ACL</li><li>use_unstandard_port： 使用了非标的端口号</li><li>unknown_asset： 发现影子资产</li><li>unaccess_asset： 资产当前无法访问</li></ul>
     */
     @SerializedName("RuleType")
     @Expose
     private String RuleType;
 
     /**
-    * 风险等级
+    * <p>风险等级</p><p>枚举值：</p><ul><li>emergency： 紧急</li><li>high： 高</li><li>medium： 中</li><li>low： 低</li></ul>
     */
     @SerializedName("Severity")
     @Expose
     private String Severity;
 
     /**
-    * 规则名称
+    * <p>规则名称</p>
     */
     @SerializedName("Title")
     @Expose
     private String Title;
 
     /**
-    * 修复建议
+    * <p>修复建议</p>
     */
     @SerializedName("FixAdvice")
     @Expose
     private String FixAdvice;
 
     /**
-     * Get 规则类型 
-     * @return RuleType 规则类型
+     * Get <p>规则类型</p><p>枚举值：</p><ul><li>backendhost_high_baseline_risk： 边界后端主机存在弱口令或未授权访问</li><li>all_port_open： 全端口对公网开放</li><li>use_high_risk_port： 使用了高危的端口号</li><li>port_range_open： 按端口范围对公网开放</li><li>waf_access_no_acl： 已接入Waf,未配置回源ACL</li><li>use_unstandard_port： 使用了非标的端口号</li><li>unknown_asset： 发现影子资产</li><li>unaccess_asset： 资产当前无法访问</li></ul> 
+     * @return RuleType <p>规则类型</p><p>枚举值：</p><ul><li>backendhost_high_baseline_risk： 边界后端主机存在弱口令或未授权访问</li><li>all_port_open： 全端口对公网开放</li><li>use_high_risk_port： 使用了高危的端口号</li><li>port_range_open： 按端口范围对公网开放</li><li>waf_access_no_acl： 已接入Waf,未配置回源ACL</li><li>use_unstandard_port： 使用了非标的端口号</li><li>unknown_asset： 发现影子资产</li><li>unaccess_asset： 资产当前无法访问</li></ul>
      */
     public String getRuleType() {
         return this.RuleType;
     }
 
     /**
-     * Set 规则类型
-     * @param RuleType 规则类型
+     * Set <p>规则类型</p><p>枚举值：</p><ul><li>backendhost_high_baseline_risk： 边界后端主机存在弱口令或未授权访问</li><li>all_port_open： 全端口对公网开放</li><li>use_high_risk_port： 使用了高危的端口号</li><li>port_range_open： 按端口范围对公网开放</li><li>waf_access_no_acl： 已接入Waf,未配置回源ACL</li><li>use_unstandard_port： 使用了非标的端口号</li><li>unknown_asset： 发现影子资产</li><li>unaccess_asset： 资产当前无法访问</li></ul>
+     * @param RuleType <p>规则类型</p><p>枚举值：</p><ul><li>backendhost_high_baseline_risk： 边界后端主机存在弱口令或未授权访问</li><li>all_port_open： 全端口对公网开放</li><li>use_high_risk_port： 使用了高危的端口号</li><li>port_range_open： 按端口范围对公网开放</li><li>waf_access_no_acl： 已接入Waf,未配置回源ACL</li><li>use_unstandard_port： 使用了非标的端口号</li><li>unknown_asset： 发现影子资产</li><li>unaccess_asset： 资产当前无法访问</li></ul>
      */
     public void setRuleType(String RuleType) {
         this.RuleType = RuleType;
     }
 
     /**
-     * Get 风险等级 
-     * @return Severity 风险等级
+     * Get <p>风险等级</p><p>枚举值：</p><ul><li>emergency： 紧急</li><li>high： 高</li><li>medium： 中</li><li>low： 低</li></ul> 
+     * @return Severity <p>风险等级</p><p>枚举值：</p><ul><li>emergency： 紧急</li><li>high： 高</li><li>medium： 中</li><li>low： 低</li></ul>
      */
     public String getSeverity() {
         return this.Severity;
     }
 
     /**
-     * Set 风险等级
-     * @param Severity 风险等级
+     * Set <p>风险等级</p><p>枚举值：</p><ul><li>emergency： 紧急</li><li>high： 高</li><li>medium： 中</li><li>low： 低</li></ul>
+     * @param Severity <p>风险等级</p><p>枚举值：</p><ul><li>emergency： 紧急</li><li>high： 高</li><li>medium： 中</li><li>low： 低</li></ul>
      */
     public void setSeverity(String Severity) {
         this.Severity = Severity;
     }
 
     /**
-     * Get 规则名称 
-     * @return Title 规则名称
+     * Get <p>规则名称</p> 
+     * @return Title <p>规则名称</p>
      */
     public String getTitle() {
         return this.Title;
     }
 
     /**
-     * Set 规则名称
-     * @param Title 规则名称
+     * Set <p>规则名称</p>
+     * @param Title <p>规则名称</p>
      */
     public void setTitle(String Title) {
         this.Title = Title;
     }
 
     /**
-     * Get 修复建议 
-     * @return FixAdvice 修复建议
+     * Get <p>修复建议</p> 
+     * @return FixAdvice <p>修复建议</p>
      */
     public String getFixAdvice() {
         return this.FixAdvice;
     }
 
     /**
-     * Set 修复建议
-     * @param FixAdvice 修复建议
+     * Set <p>修复建议</p>
+     * @param FixAdvice <p>修复建议</p>
      */
     public void setFixAdvice(String FixAdvice) {
         this.FixAdvice = FixAdvice;

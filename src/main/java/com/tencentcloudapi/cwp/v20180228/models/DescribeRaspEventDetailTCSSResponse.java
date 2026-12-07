@@ -24,7 +24,7 @@ import java.util.HashMap;
 public class DescribeRaspEventDetailTCSSResponse extends AbstractModel {
 
     /**
-    * 应用防护事件详情
+    * <p>应用防护事件详情</p>
     */
     @SerializedName("Data")
     @Expose
@@ -38,16 +38,16 @@ public class DescribeRaspEventDetailTCSSResponse extends AbstractModel {
     private String RequestId;
 
     /**
-     * Get 应用防护事件详情 
-     * @return Data 应用防护事件详情
+     * Get <p>应用防护事件详情</p> 
+     * @return Data <p>应用防护事件详情</p>
      */
     public RaspEventDetail getData() {
         return this.Data;
     }
 
     /**
-     * Set 应用防护事件详情
-     * @param Data 应用防护事件详情
+     * Set <p>应用防护事件详情</p>
+     * @param Data <p>应用防护事件详情</p>
      */
     public void setData(RaspEventDetail Data) {
         this.Data = Data;

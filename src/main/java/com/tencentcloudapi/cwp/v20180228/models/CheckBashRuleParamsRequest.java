@@ -24,115 +24,115 @@ import java.util.HashMap;
 public class CheckBashRuleParamsRequest extends AbstractModel {
 
     /**
-    * 校验内容 Name或Rule ，两个都要校验时逗号分割
+    * <p>校验内容 Name或Rule ，两个都要校验时逗号分割</p>
     */
     @SerializedName("CheckField")
     @Expose
     private String CheckField;
 
     /**
-    * 在事件列表中新增白名时需要提交事件ID
+    * <p>在事件列表中新增白名时需要提交事件ID</p>
     */
     @SerializedName("EventId")
     @Expose
     private Long EventId;
 
     /**
-    * 填入的规则名称
+    * <p>填入的规则名称</p>
     */
     @SerializedName("Name")
     @Expose
     private String Name;
 
     /**
-    * 用户填入的正则表达式："正则表达式" 需与 "提交EventId对应的命令内容" 相匹配
+    * <p>用户填入的正则表达式：&quot;正则表达式&quot; 需与 &quot;提交EventId对应的命令内容&quot; 相匹配</p>
     */
     @SerializedName("Rule")
     @Expose
     private String Rule;
 
     /**
-    * 编辑时传的规则id
+    * <p>编辑时传的规则id</p>
     */
     @SerializedName("Id")
     @Expose
     private Long Id;
 
     /**
-     * Get 校验内容 Name或Rule ，两个都要校验时逗号分割 
-     * @return CheckField 校验内容 Name或Rule ，两个都要校验时逗号分割
+     * Get <p>校验内容 Name或Rule ，两个都要校验时逗号分割</p> 
+     * @return CheckField <p>校验内容 Name或Rule ，两个都要校验时逗号分割</p>
      */
     public String getCheckField() {
         return this.CheckField;
     }
 
     /**
-     * Set 校验内容 Name或Rule ，两个都要校验时逗号分割
-     * @param CheckField 校验内容 Name或Rule ，两个都要校验时逗号分割
+     * Set <p>校验内容 Name或Rule ，两个都要校验时逗号分割</p>
+     * @param CheckField <p>校验内容 Name或Rule ，两个都要校验时逗号分割</p>
      */
     public void setCheckField(String CheckField) {
         this.CheckField = CheckField;
     }
 
     /**
-     * Get 在事件列表中新增白名时需要提交事件ID 
-     * @return EventId 在事件列表中新增白名时需要提交事件ID
+     * Get <p>在事件列表中新增白名时需要提交事件ID</p> 
+     * @return EventId <p>在事件列表中新增白名时需要提交事件ID</p>
      */
     public Long getEventId() {
         return this.EventId;
     }
 
     /**
-     * Set 在事件列表中新增白名时需要提交事件ID
-     * @param EventId 在事件列表中新增白名时需要提交事件ID
+     * Set <p>在事件列表中新增白名时需要提交事件ID</p>
+     * @param EventId <p>在事件列表中新增白名时需要提交事件ID</p>
      */
     public void setEventId(Long EventId) {
         this.EventId = EventId;
     }
 
     /**
-     * Get 填入的规则名称 
-     * @return Name 填入的规则名称
+     * Get <p>填入的规则名称</p> 
+     * @return Name <p>填入的规则名称</p>
      */
     public String getName() {
         return this.Name;
     }
 
     /**
-     * Set 填入的规则名称
-     * @param Name 填入的规则名称
+     * Set <p>填入的规则名称</p>
+     * @param Name <p>填入的规则名称</p>
      */
     public void setName(String Name) {
         this.Name = Name;
     }
 
     /**
-     * Get 用户填入的正则表达式："正则表达式" 需与 "提交EventId对应的命令内容" 相匹配 
-     * @return Rule 用户填入的正则表达式："正则表达式" 需与 "提交EventId对应的命令内容" 相匹配
+     * Get <p>用户填入的正则表达式：&quot;正则表达式&quot; 需与 &quot;提交EventId对应的命令内容&quot; 相匹配</p> 
+     * @return Rule <p>用户填入的正则表达式：&quot;正则表达式&quot; 需与 &quot;提交EventId对应的命令内容&quot; 相匹配</p>
      */
     public String getRule() {
         return this.Rule;
     }
 
     /**
-     * Set 用户填入的正则表达式："正则表达式" 需与 "提交EventId对应的命令内容" 相匹配
-     * @param Rule 用户填入的正则表达式："正则表达式" 需与 "提交EventId对应的命令内容" 相匹配
+     * Set <p>用户填入的正则表达式：&quot;正则表达式&quot; 需与 &quot;提交EventId对应的命令内容&quot; 相匹配</p>
+     * @param Rule <p>用户填入的正则表达式：&quot;正则表达式&quot; 需与 &quot;提交EventId对应的命令内容&quot; 相匹配</p>
      */
     public void setRule(String Rule) {
         this.Rule = Rule;
     }
 
     /**
-     * Get 编辑时传的规则id 
-     * @return Id 编辑时传的规则id
+     * Get <p>编辑时传的规则id</p> 
+     * @return Id <p>编辑时传的规则id</p>
      */
     public Long getId() {
         return this.Id;
     }
 
     /**
-     * Set 编辑时传的规则id
-     * @param Id 编辑时传的规则id
+     * Set <p>编辑时传的规则id</p>
+     * @param Id <p>编辑时传的规则id</p>
      */
     public void setId(Long Id) {
         this.Id = Id;

@@ -180,6 +180,17 @@ public class ClsClient extends AbstractClient{
     }
 
     /**
+     *本接口用于创建API Key
+     * @param req CreateApiKeyRequest
+     * @return CreateApiKeyResponse
+     * @throws TencentCloudSDKException
+     */
+    public CreateApiKeyResponse CreateApiKey(CreateApiKeyRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "CreateApiKey", CreateApiKeyResponse.class);
+    }
+
+    /**
      *新建CLS投递任务
      * @param req CreateCLSDeliverTaskRequest
      * @return CreateCLSDeliverTaskResponse
@@ -645,6 +656,17 @@ public class ClsClient extends AbstractClient{
     public DeleteAlarmShieldResponse DeleteAlarmShield(DeleteAlarmShieldRequest req) throws TencentCloudSDKException{
         req.setSkipSign(false);
         return this.internalRequest(req, "DeleteAlarmShield", DeleteAlarmShieldResponse.class);
+    }
+
+    /**
+     *本接口用于删除API Key
+     * @param req DeleteApiKeyRequest
+     * @return DeleteApiKeyResponse
+     * @throws TencentCloudSDKException
+     */
+    public DeleteApiKeyResponse DeleteApiKey(DeleteApiKeyRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DeleteApiKey", DeleteApiKeyResponse.class);
     }
 
     /**
@@ -1140,6 +1162,28 @@ public class ClsClient extends AbstractClient{
     public DescribeAlertRecordHistoryResponse DescribeAlertRecordHistory(DescribeAlertRecordHistoryRequest req) throws TencentCloudSDKException{
         req.setSkipSign(false);
         return this.internalRequest(req, "DescribeAlertRecordHistory", DescribeAlertRecordHistoryResponse.class);
+    }
+
+    /**
+     *本接口用于查询API Key信息
+     * @param req DescribeApiKeyRequest
+     * @return DescribeApiKeyResponse
+     * @throws TencentCloudSDKException
+     */
+    public DescribeApiKeyResponse DescribeApiKey(DescribeApiKeyRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DescribeApiKey", DescribeApiKeyResponse.class);
+    }
+
+    /**
+     *本接口用于查询API Key信息列表
+     * @param req DescribeApiKeysRequest
+     * @return DescribeApiKeysResponse
+     * @throws TencentCloudSDKException
+     */
+    public DescribeApiKeysResponse DescribeApiKeys(DescribeApiKeysRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DescribeApiKeys", DescribeApiKeysResponse.class);
     }
 
     /**
@@ -1991,6 +2035,17 @@ API 中 Region 填写任意一个地域均可，建议使用广州(ap-guangzhou)
     public ModifyAlarmShieldResponse ModifyAlarmShield(ModifyAlarmShieldRequest req) throws TencentCloudSDKException{
         req.setSkipSign(false);
         return this.internalRequest(req, "ModifyAlarmShield", ModifyAlarmShieldResponse.class);
+    }
+
+    /**
+     *本接口用于修改API Key状态
+     * @param req ModifyApiKeyStatusRequest
+     * @return ModifyApiKeyStatusResponse
+     * @throws TencentCloudSDKException
+     */
+    public ModifyApiKeyStatusResponse ModifyApiKeyStatus(ModifyApiKeyStatusRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "ModifyApiKeyStatus", ModifyApiKeyStatusResponse.class);
     }
 
     /**

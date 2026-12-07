@@ -24,44 +24,42 @@ import java.util.HashMap;
 public class GetSSHKeyPairValueResponse extends AbstractModel {
 
     /**
-    * SSH密钥对ID。
+    * <p>SSH密钥对ID。</p>
     */
     @SerializedName("SSHKeyID")
     @Expose
     private String SSHKeyID;
 
     /**
-    * 公钥明文，使用base64编码。
+    * <p>公钥明文，使用base64编码。</p>
     */
     @SerializedName("PublicKey")
     @Expose
     private String PublicKey;
 
     /**
-    * 私钥明文，使用base64编码
+    * <p>私钥明文，使用base64编码</p>
     */
     @SerializedName("PrivateKey")
     @Expose
     private String PrivateKey;
 
     /**
-    * 此密钥对所属的项目ID。
+    * <p>此密钥对所属的项目ID。</p>
     */
     @SerializedName("ProjectID")
     @Expose
     private Long ProjectID;
 
     /**
-    * SSH密钥对的描述信息。
-用户可以在CVM侧控制台对密钥对的描述信息进行修改。
+    * <p>SSH密钥对的描述信息。<br>用户可以在CVM侧控制台对密钥对的描述信息进行修改。</p>
     */
     @SerializedName("SSHKeyDescription")
     @Expose
     private String SSHKeyDescription;
 
     /**
-    * SSH密钥对的名称。
-用户可以在CVM侧控制台对密钥对的名称进行修改。
+    * <p>SSH密钥对的名称。<br>用户可以在CVM侧控制台对密钥对的名称进行修改。</p>
     */
     @SerializedName("SSHKeyName")
     @Expose
@@ -75,104 +73,96 @@ public class GetSSHKeyPairValueResponse extends AbstractModel {
     private String RequestId;
 
     /**
-     * Get SSH密钥对ID。 
-     * @return SSHKeyID SSH密钥对ID。
+     * Get <p>SSH密钥对ID。</p> 
+     * @return SSHKeyID <p>SSH密钥对ID。</p>
      */
     public String getSSHKeyID() {
         return this.SSHKeyID;
     }
 
     /**
-     * Set SSH密钥对ID。
-     * @param SSHKeyID SSH密钥对ID。
+     * Set <p>SSH密钥对ID。</p>
+     * @param SSHKeyID <p>SSH密钥对ID。</p>
      */
     public void setSSHKeyID(String SSHKeyID) {
         this.SSHKeyID = SSHKeyID;
     }
 
     /**
-     * Get 公钥明文，使用base64编码。 
-     * @return PublicKey 公钥明文，使用base64编码。
+     * Get <p>公钥明文，使用base64编码。</p> 
+     * @return PublicKey <p>公钥明文，使用base64编码。</p>
      */
     public String getPublicKey() {
         return this.PublicKey;
     }
 
     /**
-     * Set 公钥明文，使用base64编码。
-     * @param PublicKey 公钥明文，使用base64编码。
+     * Set <p>公钥明文，使用base64编码。</p>
+     * @param PublicKey <p>公钥明文，使用base64编码。</p>
      */
     public void setPublicKey(String PublicKey) {
         this.PublicKey = PublicKey;
     }
 
     /**
-     * Get 私钥明文，使用base64编码 
-     * @return PrivateKey 私钥明文，使用base64编码
+     * Get <p>私钥明文，使用base64编码</p> 
+     * @return PrivateKey <p>私钥明文，使用base64编码</p>
      */
     public String getPrivateKey() {
         return this.PrivateKey;
     }
 
     /**
-     * Set 私钥明文，使用base64编码
-     * @param PrivateKey 私钥明文，使用base64编码
+     * Set <p>私钥明文，使用base64编码</p>
+     * @param PrivateKey <p>私钥明文，使用base64编码</p>
      */
     public void setPrivateKey(String PrivateKey) {
         this.PrivateKey = PrivateKey;
     }
 
     /**
-     * Get 此密钥对所属的项目ID。 
-     * @return ProjectID 此密钥对所属的项目ID。
+     * Get <p>此密钥对所属的项目ID。</p> 
+     * @return ProjectID <p>此密钥对所属的项目ID。</p>
      */
     public Long getProjectID() {
         return this.ProjectID;
     }
 
     /**
-     * Set 此密钥对所属的项目ID。
-     * @param ProjectID 此密钥对所属的项目ID。
+     * Set <p>此密钥对所属的项目ID。</p>
+     * @param ProjectID <p>此密钥对所属的项目ID。</p>
      */
     public void setProjectID(Long ProjectID) {
         this.ProjectID = ProjectID;
     }
 
     /**
-     * Get SSH密钥对的描述信息。
-用户可以在CVM侧控制台对密钥对的描述信息进行修改。 
-     * @return SSHKeyDescription SSH密钥对的描述信息。
-用户可以在CVM侧控制台对密钥对的描述信息进行修改。
+     * Get <p>SSH密钥对的描述信息。<br>用户可以在CVM侧控制台对密钥对的描述信息进行修改。</p> 
+     * @return SSHKeyDescription <p>SSH密钥对的描述信息。<br>用户可以在CVM侧控制台对密钥对的描述信息进行修改。</p>
      */
     public String getSSHKeyDescription() {
         return this.SSHKeyDescription;
     }
 
     /**
-     * Set SSH密钥对的描述信息。
-用户可以在CVM侧控制台对密钥对的描述信息进行修改。
-     * @param SSHKeyDescription SSH密钥对的描述信息。
-用户可以在CVM侧控制台对密钥对的描述信息进行修改。
+     * Set <p>SSH密钥对的描述信息。<br>用户可以在CVM侧控制台对密钥对的描述信息进行修改。</p>
+     * @param SSHKeyDescription <p>SSH密钥对的描述信息。<br>用户可以在CVM侧控制台对密钥对的描述信息进行修改。</p>
      */
     public void setSSHKeyDescription(String SSHKeyDescription) {
         this.SSHKeyDescription = SSHKeyDescription;
     }
 
     /**
-     * Get SSH密钥对的名称。
-用户可以在CVM侧控制台对密钥对的名称进行修改。 
-     * @return SSHKeyName SSH密钥对的名称。
-用户可以在CVM侧控制台对密钥对的名称进行修改。
+     * Get <p>SSH密钥对的名称。<br>用户可以在CVM侧控制台对密钥对的名称进行修改。</p> 
+     * @return SSHKeyName <p>SSH密钥对的名称。<br>用户可以在CVM侧控制台对密钥对的名称进行修改。</p>
      */
     public String getSSHKeyName() {
         return this.SSHKeyName;
     }
 
     /**
-     * Set SSH密钥对的名称。
-用户可以在CVM侧控制台对密钥对的名称进行修改。
-     * @param SSHKeyName SSH密钥对的名称。
-用户可以在CVM侧控制台对密钥对的名称进行修改。
+     * Set <p>SSH密钥对的名称。<br>用户可以在CVM侧控制台对密钥对的名称进行修改。</p>
+     * @param SSHKeyName <p>SSH密钥对的名称。<br>用户可以在CVM侧控制台对密钥对的名称进行修改。</p>
      */
     public void setSSHKeyName(String SSHKeyName) {
         this.SSHKeyName = SSHKeyName;

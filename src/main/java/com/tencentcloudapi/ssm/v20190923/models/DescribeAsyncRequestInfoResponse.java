@@ -24,14 +24,14 @@ import java.util.HashMap;
 public class DescribeAsyncRequestInfoResponse extends AbstractModel {
 
     /**
-    * 0:处理中，1:处理成功，2:处理失败
+    * <p>0:处理中，1:处理成功，2:处理失败</p>
     */
     @SerializedName("TaskStatus")
     @Expose
     private Long TaskStatus;
 
     /**
-    * 任务描述信息。
+    * <p>任务描述信息。</p>
     */
     @SerializedName("Description")
     @Expose
@@ -45,32 +45,32 @@ public class DescribeAsyncRequestInfoResponse extends AbstractModel {
     private String RequestId;
 
     /**
-     * Get 0:处理中，1:处理成功，2:处理失败 
-     * @return TaskStatus 0:处理中，1:处理成功，2:处理失败
+     * Get <p>0:处理中，1:处理成功，2:处理失败</p> 
+     * @return TaskStatus <p>0:处理中，1:处理成功，2:处理失败</p>
      */
     public Long getTaskStatus() {
         return this.TaskStatus;
     }
 
     /**
-     * Set 0:处理中，1:处理成功，2:处理失败
-     * @param TaskStatus 0:处理中，1:处理成功，2:处理失败
+     * Set <p>0:处理中，1:处理成功，2:处理失败</p>
+     * @param TaskStatus <p>0:处理中，1:处理成功，2:处理失败</p>
      */
     public void setTaskStatus(Long TaskStatus) {
         this.TaskStatus = TaskStatus;
     }
 
     /**
-     * Get 任务描述信息。 
-     * @return Description 任务描述信息。
+     * Get <p>任务描述信息。</p> 
+     * @return Description <p>任务描述信息。</p>
      */
     public String getDescription() {
         return this.Description;
     }
 
     /**
-     * Set 任务描述信息。
-     * @param Description 任务描述信息。
+     * Set <p>任务描述信息。</p>
+     * @param Description <p>任务描述信息。</p>
      */
     public void setDescription(String Description) {
         this.Description = Description;

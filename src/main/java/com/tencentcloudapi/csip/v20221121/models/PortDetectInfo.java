@@ -24,115 +24,115 @@ import java.util.HashMap;
 public class PortDetectInfo extends AbstractModel {
 
     /**
-    * 主机地址(ip或者域名)
+    * <p>主机地址(ip或者域名)</p>
     */
     @SerializedName("Host")
     @Expose
     private String Host;
 
     /**
-    * 端口
+    * <p>端口</p>
     */
     @SerializedName("Port")
     @Expose
     private Long Port;
 
     /**
-    * 协议
+    * <p>协议</p>
     */
     @SerializedName("Protocol")
     @Expose
     private String Protocol;
 
     /**
-    * 状态
+    * <p>状态</p><p>枚举值：</p><ul><li>open： 开放</li><li>acl： 限制访问</li><li>close： 无法访问</li></ul>
     */
     @SerializedName("Status")
     @Expose
     private String Status;
 
     /**
-    * 最近发现时间
+    * <p>最近发现时间</p>
     */
     @SerializedName("UpdateTime")
     @Expose
     private String UpdateTime;
 
     /**
-     * Get 主机地址(ip或者域名) 
-     * @return Host 主机地址(ip或者域名)
+     * Get <p>主机地址(ip或者域名)</p> 
+     * @return Host <p>主机地址(ip或者域名)</p>
      */
     public String getHost() {
         return this.Host;
     }
 
     /**
-     * Set 主机地址(ip或者域名)
-     * @param Host 主机地址(ip或者域名)
+     * Set <p>主机地址(ip或者域名)</p>
+     * @param Host <p>主机地址(ip或者域名)</p>
      */
     public void setHost(String Host) {
         this.Host = Host;
     }
 
     /**
-     * Get 端口 
-     * @return Port 端口
+     * Get <p>端口</p> 
+     * @return Port <p>端口</p>
      */
     public Long getPort() {
         return this.Port;
     }
 
     /**
-     * Set 端口
-     * @param Port 端口
+     * Set <p>端口</p>
+     * @param Port <p>端口</p>
      */
     public void setPort(Long Port) {
         this.Port = Port;
     }
 
     /**
-     * Get 协议 
-     * @return Protocol 协议
+     * Get <p>协议</p> 
+     * @return Protocol <p>协议</p>
      */
     public String getProtocol() {
         return this.Protocol;
     }
 
     /**
-     * Set 协议
-     * @param Protocol 协议
+     * Set <p>协议</p>
+     * @param Protocol <p>协议</p>
      */
     public void setProtocol(String Protocol) {
         this.Protocol = Protocol;
     }
 
     /**
-     * Get 状态 
-     * @return Status 状态
+     * Get <p>状态</p><p>枚举值：</p><ul><li>open： 开放</li><li>acl： 限制访问</li><li>close： 无法访问</li></ul> 
+     * @return Status <p>状态</p><p>枚举值：</p><ul><li>open： 开放</li><li>acl： 限制访问</li><li>close： 无法访问</li></ul>
      */
     public String getStatus() {
         return this.Status;
     }
 
     /**
-     * Set 状态
-     * @param Status 状态
+     * Set <p>状态</p><p>枚举值：</p><ul><li>open： 开放</li><li>acl： 限制访问</li><li>close： 无法访问</li></ul>
+     * @param Status <p>状态</p><p>枚举值：</p><ul><li>open： 开放</li><li>acl： 限制访问</li><li>close： 无法访问</li></ul>
      */
     public void setStatus(String Status) {
         this.Status = Status;
     }
 
     /**
-     * Get 最近发现时间 
-     * @return UpdateTime 最近发现时间
+     * Get <p>最近发现时间</p> 
+     * @return UpdateTime <p>最近发现时间</p>
      */
     public String getUpdateTime() {
         return this.UpdateTime;
     }
 
     /**
-     * Set 最近发现时间
-     * @param UpdateTime 最近发现时间
+     * Set <p>最近发现时间</p>
+     * @param UpdateTime <p>最近发现时间</p>
      */
     public void setUpdateTime(String UpdateTime) {
         this.UpdateTime = UpdateTime;

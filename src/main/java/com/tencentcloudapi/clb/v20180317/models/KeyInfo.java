@@ -96,7 +96,7 @@ public class KeyInfo extends AbstractModel {
     private RateLimitConfigForKey RateLimitConfig;
 
     /**
-    * <p>Key状态</p><p>枚举值：</p><ul><li>Active： 正常</li></ul>
+    * <p>Key状态</p><p>枚举值：</p><ul><li>Active： 正常</li><li>Disabled： 禁用</li></ul>
     */
     @SerializedName("Status")
     @Expose
@@ -122,6 +122,41 @@ public class KeyInfo extends AbstractModel {
     @SerializedName("UserGroupName")
     @Expose
     private String UserGroupName;
+
+    /**
+    * <p>Key信息</p>
+    */
+    @SerializedName("Credentials")
+    @Expose
+    private Credential [] Credentials;
+
+    /**
+    * <p>是否为导入的Key，导入的Key不支持轮换</p>
+    */
+    @SerializedName("IsExternal")
+    @Expose
+    private Boolean IsExternal;
+
+    /**
+    * <p>上次轮换时间</p>
+    */
+    @SerializedName("LastRotationTime")
+    @Expose
+    private String LastRotationTime;
+
+    /**
+    * <p>上次轮换结果</p>
+    */
+    @SerializedName("LastRotationResult")
+    @Expose
+    private String LastRotationResult;
+
+    /**
+    * <p>下次轮换时间</p>
+    */
+    @SerializedName("NextRotationTime")
+    @Expose
+    private String NextRotationTime;
 
     /**
      * Get <p>是否禁用Key</p> 
@@ -292,16 +327,16 @@ public class KeyInfo extends AbstractModel {
     }
 
     /**
-     * Get <p>Key状态</p><p>枚举值：</p><ul><li>Active： 正常</li></ul> 
-     * @return Status <p>Key状态</p><p>枚举值：</p><ul><li>Active： 正常</li></ul>
+     * Get <p>Key状态</p><p>枚举值：</p><ul><li>Active： 正常</li><li>Disabled： 禁用</li></ul> 
+     * @return Status <p>Key状态</p><p>枚举值：</p><ul><li>Active： 正常</li><li>Disabled： 禁用</li></ul>
      */
     public String getStatus() {
         return this.Status;
     }
 
     /**
-     * Set <p>Key状态</p><p>枚举值：</p><ul><li>Active： 正常</li></ul>
-     * @param Status <p>Key状态</p><p>枚举值：</p><ul><li>Active： 正常</li></ul>
+     * Set <p>Key状态</p><p>枚举值：</p><ul><li>Active： 正常</li><li>Disabled： 禁用</li></ul>
+     * @param Status <p>Key状态</p><p>枚举值：</p><ul><li>Active： 正常</li><li>Disabled： 禁用</li></ul>
      */
     public void setStatus(String Status) {
         this.Status = Status;
@@ -353,6 +388,86 @@ public class KeyInfo extends AbstractModel {
      */
     public void setUserGroupName(String UserGroupName) {
         this.UserGroupName = UserGroupName;
+    }
+
+    /**
+     * Get <p>Key信息</p> 
+     * @return Credentials <p>Key信息</p>
+     */
+    public Credential [] getCredentials() {
+        return this.Credentials;
+    }
+
+    /**
+     * Set <p>Key信息</p>
+     * @param Credentials <p>Key信息</p>
+     */
+    public void setCredentials(Credential [] Credentials) {
+        this.Credentials = Credentials;
+    }
+
+    /**
+     * Get <p>是否为导入的Key，导入的Key不支持轮换</p> 
+     * @return IsExternal <p>是否为导入的Key，导入的Key不支持轮换</p>
+     */
+    public Boolean getIsExternal() {
+        return this.IsExternal;
+    }
+
+    /**
+     * Set <p>是否为导入的Key，导入的Key不支持轮换</p>
+     * @param IsExternal <p>是否为导入的Key，导入的Key不支持轮换</p>
+     */
+    public void setIsExternal(Boolean IsExternal) {
+        this.IsExternal = IsExternal;
+    }
+
+    /**
+     * Get <p>上次轮换时间</p> 
+     * @return LastRotationTime <p>上次轮换时间</p>
+     */
+    public String getLastRotationTime() {
+        return this.LastRotationTime;
+    }
+
+    /**
+     * Set <p>上次轮换时间</p>
+     * @param LastRotationTime <p>上次轮换时间</p>
+     */
+    public void setLastRotationTime(String LastRotationTime) {
+        this.LastRotationTime = LastRotationTime;
+    }
+
+    /**
+     * Get <p>上次轮换结果</p> 
+     * @return LastRotationResult <p>上次轮换结果</p>
+     */
+    public String getLastRotationResult() {
+        return this.LastRotationResult;
+    }
+
+    /**
+     * Set <p>上次轮换结果</p>
+     * @param LastRotationResult <p>上次轮换结果</p>
+     */
+    public void setLastRotationResult(String LastRotationResult) {
+        this.LastRotationResult = LastRotationResult;
+    }
+
+    /**
+     * Get <p>下次轮换时间</p> 
+     * @return NextRotationTime <p>下次轮换时间</p>
+     */
+    public String getNextRotationTime() {
+        return this.NextRotationTime;
+    }
+
+    /**
+     * Set <p>下次轮换时间</p>
+     * @param NextRotationTime <p>下次轮换时间</p>
+     */
+    public void setNextRotationTime(String NextRotationTime) {
+        this.NextRotationTime = NextRotationTime;
     }
 
     public KeyInfo() {
@@ -411,6 +526,24 @@ public class KeyInfo extends AbstractModel {
         if (source.UserGroupName != null) {
             this.UserGroupName = new String(source.UserGroupName);
         }
+        if (source.Credentials != null) {
+            this.Credentials = new Credential[source.Credentials.length];
+            for (int i = 0; i < source.Credentials.length; i++) {
+                this.Credentials[i] = new Credential(source.Credentials[i]);
+            }
+        }
+        if (source.IsExternal != null) {
+            this.IsExternal = new Boolean(source.IsExternal);
+        }
+        if (source.LastRotationTime != null) {
+            this.LastRotationTime = new String(source.LastRotationTime);
+        }
+        if (source.LastRotationResult != null) {
+            this.LastRotationResult = new String(source.LastRotationResult);
+        }
+        if (source.NextRotationTime != null) {
+            this.NextRotationTime = new String(source.NextRotationTime);
+        }
     }
 
 
@@ -432,6 +565,11 @@ public class KeyInfo extends AbstractModel {
         this.setParamArrayObj(map, prefix + "Tags.", this.Tags);
         this.setParamSimple(map, prefix + "UserGroupId", this.UserGroupId);
         this.setParamSimple(map, prefix + "UserGroupName", this.UserGroupName);
+        this.setParamArrayObj(map, prefix + "Credentials.", this.Credentials);
+        this.setParamSimple(map, prefix + "IsExternal", this.IsExternal);
+        this.setParamSimple(map, prefix + "LastRotationTime", this.LastRotationTime);
+        this.setParamSimple(map, prefix + "LastRotationResult", this.LastRotationResult);
+        this.setParamSimple(map, prefix + "NextRotationTime", this.NextRotationTime);
 
     }
 }

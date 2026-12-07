@@ -52,6 +52,13 @@ public class DescribeAnnotationJobsRequest extends AbstractModel {
     private String InputPath;
 
     /**
+    * <p>任务 ID 列表</p>
+    */
+    @SerializedName("JobIds")
+    @Expose
+    private String [] JobIds;
+
+    /**
      * Get <p>分页偏移，默认 0</p> 
      * @return Offset <p>分页偏移，默认 0</p>
      */
@@ -115,6 +122,22 @@ public class DescribeAnnotationJobsRequest extends AbstractModel {
         this.InputPath = InputPath;
     }
 
+    /**
+     * Get <p>任务 ID 列表</p> 
+     * @return JobIds <p>任务 ID 列表</p>
+     */
+    public String [] getJobIds() {
+        return this.JobIds;
+    }
+
+    /**
+     * Set <p>任务 ID 列表</p>
+     * @param JobIds <p>任务 ID 列表</p>
+     */
+    public void setJobIds(String [] JobIds) {
+        this.JobIds = JobIds;
+    }
+
     public DescribeAnnotationJobsRequest() {
     }
 
@@ -135,6 +158,12 @@ public class DescribeAnnotationJobsRequest extends AbstractModel {
         if (source.InputPath != null) {
             this.InputPath = new String(source.InputPath);
         }
+        if (source.JobIds != null) {
+            this.JobIds = new String[source.JobIds.length];
+            for (int i = 0; i < source.JobIds.length; i++) {
+                this.JobIds[i] = new String(source.JobIds[i]);
+            }
+        }
     }
 
 
@@ -146,6 +175,7 @@ public class DescribeAnnotationJobsRequest extends AbstractModel {
         this.setParamSimple(map, prefix + "Limit", this.Limit);
         this.setParamSimple(map, prefix + "Status", this.Status);
         this.setParamSimple(map, prefix + "InputPath", this.InputPath);
+        this.setParamArraySimple(map, prefix + "JobIds.", this.JobIds);
 
     }
 }

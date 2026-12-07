@@ -128,7 +128,7 @@ public class MpsClient extends AbstractClient{
     }
 
     /**
-     *同步接口，使用该接口从参考音频克隆一个音色
+     *同步接口，使用该接口从参考音频克隆音色。克隆/设计音色数量上限默认100
      * @param req CloneVoiceRequest
      * @return CloneVoiceResponse
      * @throws TencentCloudSDKException
@@ -180,6 +180,17 @@ public class MpsClient extends AbstractClient{
     public CreateAgentRecordTaskResponse CreateAgentRecordTask(CreateAgentRecordTaskRequest req) throws TencentCloudSDKException{
         req.setSkipSign(false);
         return this.internalRequest(req, "CreateAgentRecordTask", CreateAgentRecordTaskResponse.class);
+    }
+
+    /**
+     *调用该接口，用于创建Agent白模任务。任务和产物只保留 14 天，如需长期保留请及时下载保存。
+     * @param req CreateAgentWhiteModelTaskRequest
+     * @return CreateAgentWhiteModelTaskResponse
+     * @throws TencentCloudSDKException
+     */
+    public CreateAgentWhiteModelTaskResponse CreateAgentWhiteModelTask(CreateAgentWhiteModelTaskRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "CreateAgentWhiteModelTask", CreateAgentWhiteModelTaskResponse.class);
     }
 
     /**
@@ -1103,6 +1114,17 @@ public class MpsClient extends AbstractClient{
     public DescribeAgentRecordTaskResponse DescribeAgentRecordTask(DescribeAgentRecordTaskRequest req) throws TencentCloudSDKException{
         req.setSkipSign(false);
         return this.internalRequest(req, "DescribeAgentRecordTask", DescribeAgentRecordTaskResponse.class);
+    }
+
+    /**
+     *调用该接口，用于查询Agent录制任务的进度以及获取生成结果。
+     * @param req DescribeAgentWhiteModelTaskRequest
+     * @return DescribeAgentWhiteModelTaskResponse
+     * @throws TencentCloudSDKException
+     */
+    public DescribeAgentWhiteModelTaskResponse DescribeAgentWhiteModelTask(DescribeAgentWhiteModelTaskRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DescribeAgentWhiteModelTask", DescribeAgentWhiteModelTaskResponse.class);
     }
 
     /**
@@ -2484,17 +2506,6 @@ public class MpsClient extends AbstractClient{
     }
 
     /**
-     *查询混元3D任务对应的结果
-     * @param req QueryHunyuan3DTaskRequest
-     * @return QueryHunyuan3DTaskResponse
-     * @throws TencentCloudSDKException
-     */
-    public QueryHunyuan3DTaskResponse QueryHunyuan3DTask(QueryHunyuan3DTaskRequest req) throws TencentCloudSDKException{
-        req.setSkipSign(false);
-        return this.internalRequest(req, "QueryHunyuan3DTask", QueryHunyuan3DTaskResponse.class);
-    }
-
-    /**
      *剧集项目查询
      * @param req QueryProjectRequest
      * @return QueryProjectResponse
@@ -2580,17 +2591,6 @@ public class MpsClient extends AbstractClient{
     public StopStreamPackageLinearAssemblyChannelResponse StopStreamPackageLinearAssemblyChannel(StopStreamPackageLinearAssemblyChannelRequest req) throws TencentCloudSDKException{
         req.setSkipSign(false);
         return this.internalRequest(req, "StopStreamPackageLinearAssemblyChannel", StopStreamPackageLinearAssemblyChannelResponse.class);
-    }
-
-    /**
-     *提交创建混元3D的任务
-     * @param req SubmitHunyuan3DTaskRequest
-     * @return SubmitHunyuan3DTaskResponse
-     * @throws TencentCloudSDKException
-     */
-    public SubmitHunyuan3DTaskResponse SubmitHunyuan3DTask(SubmitHunyuan3DTaskRequest req) throws TencentCloudSDKException{
-        req.setSkipSign(false);
-        return this.internalRequest(req, "SubmitHunyuan3DTask", SubmitHunyuan3DTaskResponse.class);
     }
 
     /**

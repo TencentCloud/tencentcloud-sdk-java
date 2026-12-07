@@ -297,6 +297,17 @@ public class DtsClient extends AbstractClient{
     }
 
     /**
+     *查询实例所有的账号以及权限
+     * @param req DescribeMigrateAccountListRequest
+     * @return DescribeMigrateAccountListResponse
+     * @throws TencentCloudSDKException
+     */
+    public DescribeMigrateAccountListResponse DescribeMigrateAccountList(DescribeMigrateAccountListRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DescribeMigrateAccountList", DescribeMigrateAccountListResponse.class);
+    }
+
+    /**
      *本接口用于查询支持迁移的云数据库实例
      * @param req DescribeMigrateDBInstancesRequest
      * @return DescribeMigrateDBInstancesResponse

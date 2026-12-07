@@ -38,7 +38,7 @@ public class DescribeRotationHistoryResponse extends AbstractModel {
     private Long TotalCount;
 
     /**
-    * <p>凭据对应账号相关信息</p>
+    * <p>凭据对应账号相关信息</p><p>云产品凭据可返回当前、上一及历史轮转版本对应的账号信息。个别版本的账号信息获取失败时可能被跳过；无账号信息时该字段可能不返回。该列表与 VersionIDs 的数量不一定相同。</p>
     */
     @SerializedName("AccountInfoList")
     @Expose
@@ -84,16 +84,16 @@ public class DescribeRotationHistoryResponse extends AbstractModel {
     }
 
     /**
-     * Get <p>凭据对应账号相关信息</p> 
-     * @return AccountInfoList <p>凭据对应账号相关信息</p>
+     * Get <p>凭据对应账号相关信息</p><p>云产品凭据可返回当前、上一及历史轮转版本对应的账号信息。个别版本的账号信息获取失败时可能被跳过；无账号信息时该字段可能不返回。该列表与 VersionIDs 的数量不一定相同。</p> 
+     * @return AccountInfoList <p>凭据对应账号相关信息</p><p>云产品凭据可返回当前、上一及历史轮转版本对应的账号信息。个别版本的账号信息获取失败时可能被跳过；无账号信息时该字段可能不返回。该列表与 VersionIDs 的数量不一定相同。</p>
      */
     public SecretAccountInfo [] getAccountInfoList() {
         return this.AccountInfoList;
     }
 
     /**
-     * Set <p>凭据对应账号相关信息</p>
-     * @param AccountInfoList <p>凭据对应账号相关信息</p>
+     * Set <p>凭据对应账号相关信息</p><p>云产品凭据可返回当前、上一及历史轮转版本对应的账号信息。个别版本的账号信息获取失败时可能被跳过；无账号信息时该字段可能不返回。该列表与 VersionIDs 的数量不一定相同。</p>
+     * @param AccountInfoList <p>凭据对应账号相关信息</p><p>云产品凭据可返回当前、上一及历史轮转版本对应的账号信息。个别版本的账号信息获取失败时可能被跳过；无账号信息时该字段可能不返回。该列表与 VersionIDs 的数量不一定相同。</p>
      */
     public void setAccountInfoList(SecretAccountInfo [] AccountInfoList) {
         this.AccountInfoList = AccountInfoList;

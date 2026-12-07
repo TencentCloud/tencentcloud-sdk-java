@@ -180,6 +180,13 @@ public class AlarmNotifyHistory extends AbstractModel {
     private String NotifyType;
 
     /**
+    * <p>1=存在或无法判定，0=按策略库查不到</p>
+    */
+    @SerializedName("PolicyExists")
+    @Expose
+    private Long PolicyExists;
+
+    /**
      * Get <p>通知的唯一ID</p> 
      * @return NotifyId <p>通知的唯一ID</p>
      */
@@ -539,6 +546,22 @@ public class AlarmNotifyHistory extends AbstractModel {
         this.NotifyType = NotifyType;
     }
 
+    /**
+     * Get <p>1=存在或无法判定，0=按策略库查不到</p> 
+     * @return PolicyExists <p>1=存在或无法判定，0=按策略库查不到</p>
+     */
+    public Long getPolicyExists() {
+        return this.PolicyExists;
+    }
+
+    /**
+     * Set <p>1=存在或无法判定，0=按策略库查不到</p>
+     * @param PolicyExists <p>1=存在或无法判定，0=按策略库查不到</p>
+     */
+    public void setPolicyExists(Long PolicyExists) {
+        this.PolicyExists = PolicyExists;
+    }
+
     public AlarmNotifyHistory() {
     }
 
@@ -628,6 +651,9 @@ public class AlarmNotifyHistory extends AbstractModel {
         if (source.NotifyType != null) {
             this.NotifyType = new String(source.NotifyType);
         }
+        if (source.PolicyExists != null) {
+            this.PolicyExists = new Long(source.PolicyExists);
+        }
     }
 
 
@@ -657,6 +683,7 @@ public class AlarmNotifyHistory extends AbstractModel {
         this.setParamSimple(map, prefix + "AlarmName", this.AlarmName);
         this.setParamSimple(map, prefix + "AlarmStatus", this.AlarmStatus);
         this.setParamSimple(map, prefix + "NotifyType", this.NotifyType);
+        this.setParamSimple(map, prefix + "PolicyExists", this.PolicyExists);
 
     }
 }

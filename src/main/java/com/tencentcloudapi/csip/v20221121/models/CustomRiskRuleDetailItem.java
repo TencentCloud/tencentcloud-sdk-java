@@ -24,46 +24,46 @@ import java.util.HashMap;
 public class CustomRiskRuleDetailItem extends AbstractModel {
 
     /**
-    * 规则开启状态
+    * <p>规则开启状态</p><p>枚举值：</p><ul><li>enable： 已开启</li><li>disable： 已关闭</li></ul>
     */
     @SerializedName("Status")
     @Expose
     private String Status;
 
     /**
-    * 租户ID
+    * <p>租户ID</p>
     */
     @SerializedName("AppID")
     @Expose
     private Long AppID;
 
     /**
-     * Get 规则开启状态 
-     * @return Status 规则开启状态
+     * Get <p>规则开启状态</p><p>枚举值：</p><ul><li>enable： 已开启</li><li>disable： 已关闭</li></ul> 
+     * @return Status <p>规则开启状态</p><p>枚举值：</p><ul><li>enable： 已开启</li><li>disable： 已关闭</li></ul>
      */
     public String getStatus() {
         return this.Status;
     }
 
     /**
-     * Set 规则开启状态
-     * @param Status 规则开启状态
+     * Set <p>规则开启状态</p><p>枚举值：</p><ul><li>enable： 已开启</li><li>disable： 已关闭</li></ul>
+     * @param Status <p>规则开启状态</p><p>枚举值：</p><ul><li>enable： 已开启</li><li>disable： 已关闭</li></ul>
      */
     public void setStatus(String Status) {
         this.Status = Status;
     }
 
     /**
-     * Get 租户ID 
-     * @return AppID 租户ID
+     * Get <p>租户ID</p> 
+     * @return AppID <p>租户ID</p>
      */
     public Long getAppID() {
         return this.AppID;
     }
 
     /**
-     * Set 租户ID
-     * @param AppID 租户ID
+     * Set <p>租户ID</p>
+     * @param AppID <p>租户ID</p>
      */
     public void setAppID(Long AppID) {
         this.AppID = AppID;

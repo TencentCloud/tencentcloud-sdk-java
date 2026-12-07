@@ -229,7 +229,10 @@ public enum HaiErrorCode {
      UNSUPPORTEDOPERATION_NOTSUPPORTTERMINATEPREPAIDANDPOSTPAID("UnsupportedOperation.NotSupportTerminatePrePaidAndPostPaid"),
      
      /* 后付费服务缩容不支持询价 */
-     UNSUPPORTEDOPERATION_NOTSUPPORTTOINQUIRYPRICE("UnsupportedOperation.NotSupportToInquiryPrice");
+     UNSUPPORTEDOPERATION_NOTSUPPORTTOINQUIRYPRICE("UnsupportedOperation.NotSupportToInquiryPrice"),
+     
+     /* UnsupportedOperation.PostpaidByHourNotSupportRenew */
+     UNSUPPORTEDOPERATION_POSTPAIDBYHOURNOTSUPPORTRENEW("UnsupportedOperation.PostpaidByHourNotSupportRenew");
      
     private String value;
     private HaiErrorCode (String value){

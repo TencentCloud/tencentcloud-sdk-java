@@ -24,49 +24,72 @@ import java.util.HashMap;
 public class UpdateDescriptionRequest extends AbstractModel {
 
     /**
-    * 指定需要更新描述信息的凭据名。
+    * <p>指定需要更新描述信息的凭据名。</p>
     */
     @SerializedName("SecretName")
     @Expose
     private String SecretName;
 
     /**
-    * 新的描述信息，最大长度2048个字节。
+    * <p>新的描述信息，最大长度2048个字节。</p>
     */
     @SerializedName("Description")
     @Expose
     private String Description;
 
     /**
-     * Get 指定需要更新描述信息的凭据名。 
-     * @return SecretName 指定需要更新描述信息的凭据名。
+    * <p>凭据所属腾讯云主账号 UIN。指定其他账号时，更新该账号下凭据的描述信息。</p><p>参数格式：规范的十进制主账号 UIN 字符串。</p><p>不传或传入当前账号 UIN 时，操作当前账号的凭据；指定其他账号时，需满足集团账号关系、管理角色及权限校验。</p>
+    */
+    @SerializedName("OwnerUin")
+    @Expose
+    private String OwnerUin;
+
+    /**
+     * Get <p>指定需要更新描述信息的凭据名。</p> 
+     * @return SecretName <p>指定需要更新描述信息的凭据名。</p>
      */
     public String getSecretName() {
         return this.SecretName;
     }
 
     /**
-     * Set 指定需要更新描述信息的凭据名。
-     * @param SecretName 指定需要更新描述信息的凭据名。
+     * Set <p>指定需要更新描述信息的凭据名。</p>
+     * @param SecretName <p>指定需要更新描述信息的凭据名。</p>
      */
     public void setSecretName(String SecretName) {
         this.SecretName = SecretName;
     }
 
     /**
-     * Get 新的描述信息，最大长度2048个字节。 
-     * @return Description 新的描述信息，最大长度2048个字节。
+     * Get <p>新的描述信息，最大长度2048个字节。</p> 
+     * @return Description <p>新的描述信息，最大长度2048个字节。</p>
      */
     public String getDescription() {
         return this.Description;
     }
 
     /**
-     * Set 新的描述信息，最大长度2048个字节。
-     * @param Description 新的描述信息，最大长度2048个字节。
+     * Set <p>新的描述信息，最大长度2048个字节。</p>
+     * @param Description <p>新的描述信息，最大长度2048个字节。</p>
      */
     public void setDescription(String Description) {
         this.Description = Description;
+    }
+
+    /**
+     * Get <p>凭据所属腾讯云主账号 UIN。指定其他账号时，更新该账号下凭据的描述信息。</p><p>参数格式：规范的十进制主账号 UIN 字符串。</p><p>不传或传入当前账号 UIN 时，操作当前账号的凭据；指定其他账号时，需满足集团账号关系、管理角色及权限校验。</p> 
+     * @return OwnerUin <p>凭据所属腾讯云主账号 UIN。指定其他账号时，更新该账号下凭据的描述信息。</p><p>参数格式：规范的十进制主账号 UIN 字符串。</p><p>不传或传入当前账号 UIN 时，操作当前账号的凭据；指定其他账号时，需满足集团账号关系、管理角色及权限校验。</p>
+     */
+    public String getOwnerUin() {
+        return this.OwnerUin;
+    }
+
+    /**
+     * Set <p>凭据所属腾讯云主账号 UIN。指定其他账号时，更新该账号下凭据的描述信息。</p><p>参数格式：规范的十进制主账号 UIN 字符串。</p><p>不传或传入当前账号 UIN 时，操作当前账号的凭据；指定其他账号时，需满足集团账号关系、管理角色及权限校验。</p>
+     * @param OwnerUin <p>凭据所属腾讯云主账号 UIN。指定其他账号时，更新该账号下凭据的描述信息。</p><p>参数格式：规范的十进制主账号 UIN 字符串。</p><p>不传或传入当前账号 UIN 时，操作当前账号的凭据；指定其他账号时，需满足集团账号关系、管理角色及权限校验。</p>
+     */
+    public void setOwnerUin(String OwnerUin) {
+        this.OwnerUin = OwnerUin;
     }
 
     public UpdateDescriptionRequest() {
@@ -83,6 +106,9 @@ public class UpdateDescriptionRequest extends AbstractModel {
         if (source.Description != null) {
             this.Description = new String(source.Description);
         }
+        if (source.OwnerUin != null) {
+            this.OwnerUin = new String(source.OwnerUin);
+        }
     }
 
 
@@ -92,6 +118,7 @@ public class UpdateDescriptionRequest extends AbstractModel {
     public void toMap(HashMap<String, String> map, String prefix) {
         this.setParamSimple(map, prefix + "SecretName", this.SecretName);
         this.setParamSimple(map, prefix + "Description", this.Description);
+        this.setParamSimple(map, prefix + "OwnerUin", this.OwnerUin);
 
     }
 }

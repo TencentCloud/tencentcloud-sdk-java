@@ -24,110 +24,118 @@ import java.util.HashMap;
 public class UpdateRotationStatusRequest extends AbstractModel {
 
     /**
-    * 云产品凭据名称。
+    * <p>云产品凭据名称。</p>
     */
     @SerializedName("SecretName")
     @Expose
     private String SecretName;
 
     /**
-    * 是否开启轮转。
-true -- 开启轮转；
-false -- 禁止轮转。
+    * <p>是否开启轮转。<br>true -- 开启轮转；<br>false -- 禁止轮转。</p>
     */
     @SerializedName("EnableRotation")
     @Expose
     private Boolean EnableRotation;
 
     /**
-    * 轮转周期，以天为单位，最小为30天，最大为365天。
+    * <p>轮转周期，以天为单位。开启轮转时需传入符合该凭据类型要求的周期。</p>
     */
     @SerializedName("Frequency")
     @Expose
     private Long Frequency;
 
     /**
-    * 用户设置的期望开始轮转时间，格式为：2006-01-02 15:04:05。
-当EnableRotation为true时，如果不填RotationBeginTime，则默认填充为当前时间。
+    * <p>用户设置的期望开始轮转时间。开启轮转时，不填则使用当前时间。</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p><p>入参限制：传入时须晚于当前时间。</p>
     */
     @SerializedName("RotationBeginTime")
     @Expose
     private String RotationBeginTime;
 
     /**
-     * Get 云产品凭据名称。 
-     * @return SecretName 云产品凭据名称。
+    * <p>凭据所属腾讯云主账号 UIN。</p><p>参数格式：十进制主账号 UIN 字符串。</p><p>不传或传入当前账号 UIN 时，操作当前账号的凭据；操作其他账号的凭据时，需满足相应的账号关系、角色和权限要求。</p>
+    */
+    @SerializedName("OwnerUin")
+    @Expose
+    private String OwnerUin;
+
+    /**
+     * Get <p>云产品凭据名称。</p> 
+     * @return SecretName <p>云产品凭据名称。</p>
      */
     public String getSecretName() {
         return this.SecretName;
     }
 
     /**
-     * Set 云产品凭据名称。
-     * @param SecretName 云产品凭据名称。
+     * Set <p>云产品凭据名称。</p>
+     * @param SecretName <p>云产品凭据名称。</p>
      */
     public void setSecretName(String SecretName) {
         this.SecretName = SecretName;
     }
 
     /**
-     * Get 是否开启轮转。
-true -- 开启轮转；
-false -- 禁止轮转。 
-     * @return EnableRotation 是否开启轮转。
-true -- 开启轮转；
-false -- 禁止轮转。
+     * Get <p>是否开启轮转。<br>true -- 开启轮转；<br>false -- 禁止轮转。</p> 
+     * @return EnableRotation <p>是否开启轮转。<br>true -- 开启轮转；<br>false -- 禁止轮转。</p>
      */
     public Boolean getEnableRotation() {
         return this.EnableRotation;
     }
 
     /**
-     * Set 是否开启轮转。
-true -- 开启轮转；
-false -- 禁止轮转。
-     * @param EnableRotation 是否开启轮转。
-true -- 开启轮转；
-false -- 禁止轮转。
+     * Set <p>是否开启轮转。<br>true -- 开启轮转；<br>false -- 禁止轮转。</p>
+     * @param EnableRotation <p>是否开启轮转。<br>true -- 开启轮转；<br>false -- 禁止轮转。</p>
      */
     public void setEnableRotation(Boolean EnableRotation) {
         this.EnableRotation = EnableRotation;
     }
 
     /**
-     * Get 轮转周期，以天为单位，最小为30天，最大为365天。 
-     * @return Frequency 轮转周期，以天为单位，最小为30天，最大为365天。
+     * Get <p>轮转周期，以天为单位。开启轮转时需传入符合该凭据类型要求的周期。</p> 
+     * @return Frequency <p>轮转周期，以天为单位。开启轮转时需传入符合该凭据类型要求的周期。</p>
      */
     public Long getFrequency() {
         return this.Frequency;
     }
 
     /**
-     * Set 轮转周期，以天为单位，最小为30天，最大为365天。
-     * @param Frequency 轮转周期，以天为单位，最小为30天，最大为365天。
+     * Set <p>轮转周期，以天为单位。开启轮转时需传入符合该凭据类型要求的周期。</p>
+     * @param Frequency <p>轮转周期，以天为单位。开启轮转时需传入符合该凭据类型要求的周期。</p>
      */
     public void setFrequency(Long Frequency) {
         this.Frequency = Frequency;
     }
 
     /**
-     * Get 用户设置的期望开始轮转时间，格式为：2006-01-02 15:04:05。
-当EnableRotation为true时，如果不填RotationBeginTime，则默认填充为当前时间。 
-     * @return RotationBeginTime 用户设置的期望开始轮转时间，格式为：2006-01-02 15:04:05。
-当EnableRotation为true时，如果不填RotationBeginTime，则默认填充为当前时间。
+     * Get <p>用户设置的期望开始轮转时间。开启轮转时，不填则使用当前时间。</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p><p>入参限制：传入时须晚于当前时间。</p> 
+     * @return RotationBeginTime <p>用户设置的期望开始轮转时间。开启轮转时，不填则使用当前时间。</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p><p>入参限制：传入时须晚于当前时间。</p>
      */
     public String getRotationBeginTime() {
         return this.RotationBeginTime;
     }
 
     /**
-     * Set 用户设置的期望开始轮转时间，格式为：2006-01-02 15:04:05。
-当EnableRotation为true时，如果不填RotationBeginTime，则默认填充为当前时间。
-     * @param RotationBeginTime 用户设置的期望开始轮转时间，格式为：2006-01-02 15:04:05。
-当EnableRotation为true时，如果不填RotationBeginTime，则默认填充为当前时间。
+     * Set <p>用户设置的期望开始轮转时间。开启轮转时，不填则使用当前时间。</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p><p>入参限制：传入时须晚于当前时间。</p>
+     * @param RotationBeginTime <p>用户设置的期望开始轮转时间。开启轮转时，不填则使用当前时间。</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p><p>入参限制：传入时须晚于当前时间。</p>
      */
     public void setRotationBeginTime(String RotationBeginTime) {
         this.RotationBeginTime = RotationBeginTime;
+    }
+
+    /**
+     * Get <p>凭据所属腾讯云主账号 UIN。</p><p>参数格式：十进制主账号 UIN 字符串。</p><p>不传或传入当前账号 UIN 时，操作当前账号的凭据；操作其他账号的凭据时，需满足相应的账号关系、角色和权限要求。</p> 
+     * @return OwnerUin <p>凭据所属腾讯云主账号 UIN。</p><p>参数格式：十进制主账号 UIN 字符串。</p><p>不传或传入当前账号 UIN 时，操作当前账号的凭据；操作其他账号的凭据时，需满足相应的账号关系、角色和权限要求。</p>
+     */
+    public String getOwnerUin() {
+        return this.OwnerUin;
+    }
+
+    /**
+     * Set <p>凭据所属腾讯云主账号 UIN。</p><p>参数格式：十进制主账号 UIN 字符串。</p><p>不传或传入当前账号 UIN 时，操作当前账号的凭据；操作其他账号的凭据时，需满足相应的账号关系、角色和权限要求。</p>
+     * @param OwnerUin <p>凭据所属腾讯云主账号 UIN。</p><p>参数格式：十进制主账号 UIN 字符串。</p><p>不传或传入当前账号 UIN 时，操作当前账号的凭据；操作其他账号的凭据时，需满足相应的账号关系、角色和权限要求。</p>
+     */
+    public void setOwnerUin(String OwnerUin) {
+        this.OwnerUin = OwnerUin;
     }
 
     public UpdateRotationStatusRequest() {
@@ -150,6 +158,9 @@ false -- 禁止轮转。
         if (source.RotationBeginTime != null) {
             this.RotationBeginTime = new String(source.RotationBeginTime);
         }
+        if (source.OwnerUin != null) {
+            this.OwnerUin = new String(source.OwnerUin);
+        }
     }
 
 
@@ -161,6 +172,7 @@ false -- 禁止轮转。
         this.setParamSimple(map, prefix + "EnableRotation", this.EnableRotation);
         this.setParamSimple(map, prefix + "Frequency", this.Frequency);
         this.setParamSimple(map, prefix + "RotationBeginTime", this.RotationBeginTime);
+        this.setParamSimple(map, prefix + "OwnerUin", this.OwnerUin);
 
     }
 }

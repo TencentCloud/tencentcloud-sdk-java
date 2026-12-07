@@ -38,7 +38,7 @@ public class RiskCronConfig extends AbstractModel {
     private String PlanContent;
 
     /**
-    * <p>周期扫描开启状态</p>
+    * <p>周期扫描开启状态</p><p>枚举值：</p><ul><li>0： 未开启</li><li>1： 已开启</li><li>2： 已关闭</li></ul>
     */
     @SerializedName("CronStatus")
     @Expose
@@ -98,16 +98,16 @@ public class RiskCronConfig extends AbstractModel {
     }
 
     /**
-     * Get <p>周期扫描开启状态</p> 
-     * @return CronStatus <p>周期扫描开启状态</p>
+     * Get <p>周期扫描开启状态</p><p>枚举值：</p><ul><li>0： 未开启</li><li>1： 已开启</li><li>2： 已关闭</li></ul> 
+     * @return CronStatus <p>周期扫描开启状态</p><p>枚举值：</p><ul><li>0： 未开启</li><li>1： 已开启</li><li>2： 已关闭</li></ul>
      */
     public Long getCronStatus() {
         return this.CronStatus;
     }
 
     /**
-     * Set <p>周期扫描开启状态</p>
-     * @param CronStatus <p>周期扫描开启状态</p>
+     * Set <p>周期扫描开启状态</p><p>枚举值：</p><ul><li>0： 未开启</li><li>1： 已开启</li><li>2： 已关闭</li></ul>
+     * @param CronStatus <p>周期扫描开启状态</p><p>枚举值：</p><ul><li>0： 未开启</li><li>1： 已开启</li><li>2： 已关闭</li></ul>
      */
     public void setCronStatus(Long CronStatus) {
         this.CronStatus = CronStatus;

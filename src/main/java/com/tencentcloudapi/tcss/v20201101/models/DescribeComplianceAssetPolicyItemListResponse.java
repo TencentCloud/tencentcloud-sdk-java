@@ -24,14 +24,14 @@ import java.util.HashMap;
 public class DescribeComplianceAssetPolicyItemListResponse extends AbstractModel {
 
     /**
-    * 返回检测项的总数。如果用户未启用基线检查，此处返回0。
+    * <p>返回检测项的总数。如果用户未启用基线检查，此处返回0。</p>
     */
     @SerializedName("TotalCount")
     @Expose
     private Long TotalCount;
 
     /**
-    * 返回某个资产下的检测项的列表。
+    * <p>返回某个资产下的检测项的列表。</p>
     */
     @SerializedName("AssetPolicyItemList")
     @Expose
@@ -45,32 +45,32 @@ public class DescribeComplianceAssetPolicyItemListResponse extends AbstractModel
     private String RequestId;
 
     /**
-     * Get 返回检测项的总数。如果用户未启用基线检查，此处返回0。 
-     * @return TotalCount 返回检测项的总数。如果用户未启用基线检查，此处返回0。
+     * Get <p>返回检测项的总数。如果用户未启用基线检查，此处返回0。</p> 
+     * @return TotalCount <p>返回检测项的总数。如果用户未启用基线检查，此处返回0。</p>
      */
     public Long getTotalCount() {
         return this.TotalCount;
     }
 
     /**
-     * Set 返回检测项的总数。如果用户未启用基线检查，此处返回0。
-     * @param TotalCount 返回检测项的总数。如果用户未启用基线检查，此处返回0。
+     * Set <p>返回检测项的总数。如果用户未启用基线检查，此处返回0。</p>
+     * @param TotalCount <p>返回检测项的总数。如果用户未启用基线检查，此处返回0。</p>
      */
     public void setTotalCount(Long TotalCount) {
         this.TotalCount = TotalCount;
     }
 
     /**
-     * Get 返回某个资产下的检测项的列表。 
-     * @return AssetPolicyItemList 返回某个资产下的检测项的列表。
+     * Get <p>返回某个资产下的检测项的列表。</p> 
+     * @return AssetPolicyItemList <p>返回某个资产下的检测项的列表。</p>
      */
     public ComplianceAssetPolicyItem [] getAssetPolicyItemList() {
         return this.AssetPolicyItemList;
     }
 
     /**
-     * Set 返回某个资产下的检测项的列表。
-     * @param AssetPolicyItemList 返回某个资产下的检测项的列表。
+     * Set <p>返回某个资产下的检测项的列表。</p>
+     * @param AssetPolicyItemList <p>返回某个资产下的检测项的列表。</p>
      */
     public void setAssetPolicyItemList(ComplianceAssetPolicyItem [] AssetPolicyItemList) {
         this.AssetPolicyItemList = AssetPolicyItemList;

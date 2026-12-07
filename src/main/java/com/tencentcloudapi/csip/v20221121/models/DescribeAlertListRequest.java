@@ -24,14 +24,14 @@ import java.util.HashMap;
 public class DescribeAlertListRequest extends AbstractModel {
 
     /**
-    * 标签搜索筛选
+    * <p>标签搜索筛选</p>
     */
     @SerializedName("Filter")
     @Expose
     private Filter Filter;
 
     /**
-    * 集团账号的成员id
+    * <p>集团账号的成员id</p>
     */
     @SerializedName("MemberId")
     @Expose
@@ -45,39 +45,39 @@ public class DescribeAlertListRequest extends AbstractModel {
     private String [] OperatedMemberId;
 
     /**
-    * 0:默认全部 1:资产ID 2:域名
+    * <p>0:默认全部 1:资产ID 2:域名</p>
     */
     @SerializedName("AssetType")
     @Expose
     private Long AssetType;
 
     /**
-     * Get 标签搜索筛选 
-     * @return Filter 标签搜索筛选
+     * Get <p>标签搜索筛选</p> 
+     * @return Filter <p>标签搜索筛选</p>
      */
     public Filter getFilter() {
         return this.Filter;
     }
 
     /**
-     * Set 标签搜索筛选
-     * @param Filter 标签搜索筛选
+     * Set <p>标签搜索筛选</p>
+     * @param Filter <p>标签搜索筛选</p>
      */
     public void setFilter(Filter Filter) {
         this.Filter = Filter;
     }
 
     /**
-     * Get 集团账号的成员id 
-     * @return MemberId 集团账号的成员id
+     * Get <p>集团账号的成员id</p> 
+     * @return MemberId <p>集团账号的成员id</p>
      */
     public String [] getMemberId() {
         return this.MemberId;
     }
 
     /**
-     * Set 集团账号的成员id
-     * @param MemberId 集团账号的成员id
+     * Set <p>集团账号的成员id</p>
+     * @param MemberId <p>集团账号的成员id</p>
      */
     public void setMemberId(String [] MemberId) {
         this.MemberId = MemberId;
@@ -100,16 +100,16 @@ public class DescribeAlertListRequest extends AbstractModel {
     }
 
     /**
-     * Get 0:默认全部 1:资产ID 2:域名 
-     * @return AssetType 0:默认全部 1:资产ID 2:域名
+     * Get <p>0:默认全部 1:资产ID 2:域名</p> 
+     * @return AssetType <p>0:默认全部 1:资产ID 2:域名</p>
      */
     public Long getAssetType() {
         return this.AssetType;
     }
 
     /**
-     * Set 0:默认全部 1:资产ID 2:域名
-     * @param AssetType 0:默认全部 1:资产ID 2:域名
+     * Set <p>0:默认全部 1:资产ID 2:域名</p>
+     * @param AssetType <p>0:默认全部 1:资产ID 2:域名</p>
      */
     public void setAssetType(Long AssetType) {
         this.AssetType = AssetType;

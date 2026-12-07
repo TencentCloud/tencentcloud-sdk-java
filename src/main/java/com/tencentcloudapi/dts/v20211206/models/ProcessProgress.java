@@ -24,138 +24,138 @@ import java.util.HashMap;
 public class ProcessProgress extends AbstractModel {
 
     /**
-    * 步骤的状态， 包括：notStarted(未开始)、running(运行中)、success(成功)、failed(失败)等
+    * <p>步骤的状态， 包括：notStarted(未开始)、running(运行中)、success(成功)、failed(失败)等</p>
     */
     @SerializedName("Status")
     @Expose
     private String Status;
 
     /**
-    * 进度信息
+    * <p>进度信息</p>
     */
     @SerializedName("Percent")
     @Expose
     private Long Percent;
 
     /**
-    * 总的步骤数
+    * <p>总的步骤数</p>
     */
     @SerializedName("StepAll")
     @Expose
     private Long StepAll;
 
     /**
-    * 当前进行的步骤
+    * <p>当前进行的步骤</p>
     */
     @SerializedName("StepNow")
     @Expose
     private Long StepNow;
 
     /**
-    * 当前步骤输出提示信息
+    * <p>当前步骤输出提示信息</p>
     */
     @SerializedName("Message")
     @Expose
     private String Message;
 
     /**
-    * 步骤信息
+    * <p>步骤信息</p>
     */
     @SerializedName("Steps")
     @Expose
     private StepDetailInfo [] Steps;
 
     /**
-     * Get 步骤的状态， 包括：notStarted(未开始)、running(运行中)、success(成功)、failed(失败)等 
-     * @return Status 步骤的状态， 包括：notStarted(未开始)、running(运行中)、success(成功)、failed(失败)等
+     * Get <p>步骤的状态， 包括：notStarted(未开始)、running(运行中)、success(成功)、failed(失败)等</p> 
+     * @return Status <p>步骤的状态， 包括：notStarted(未开始)、running(运行中)、success(成功)、failed(失败)等</p>
      */
     public String getStatus() {
         return this.Status;
     }
 
     /**
-     * Set 步骤的状态， 包括：notStarted(未开始)、running(运行中)、success(成功)、failed(失败)等
-     * @param Status 步骤的状态， 包括：notStarted(未开始)、running(运行中)、success(成功)、failed(失败)等
+     * Set <p>步骤的状态， 包括：notStarted(未开始)、running(运行中)、success(成功)、failed(失败)等</p>
+     * @param Status <p>步骤的状态， 包括：notStarted(未开始)、running(运行中)、success(成功)、failed(失败)等</p>
      */
     public void setStatus(String Status) {
         this.Status = Status;
     }
 
     /**
-     * Get 进度信息 
-     * @return Percent 进度信息
+     * Get <p>进度信息</p> 
+     * @return Percent <p>进度信息</p>
      */
     public Long getPercent() {
         return this.Percent;
     }
 
     /**
-     * Set 进度信息
-     * @param Percent 进度信息
+     * Set <p>进度信息</p>
+     * @param Percent <p>进度信息</p>
      */
     public void setPercent(Long Percent) {
         this.Percent = Percent;
     }
 
     /**
-     * Get 总的步骤数 
-     * @return StepAll 总的步骤数
+     * Get <p>总的步骤数</p> 
+     * @return StepAll <p>总的步骤数</p>
      */
     public Long getStepAll() {
         return this.StepAll;
     }
 
     /**
-     * Set 总的步骤数
-     * @param StepAll 总的步骤数
+     * Set <p>总的步骤数</p>
+     * @param StepAll <p>总的步骤数</p>
      */
     public void setStepAll(Long StepAll) {
         this.StepAll = StepAll;
     }
 
     /**
-     * Get 当前进行的步骤 
-     * @return StepNow 当前进行的步骤
+     * Get <p>当前进行的步骤</p> 
+     * @return StepNow <p>当前进行的步骤</p>
      */
     public Long getStepNow() {
         return this.StepNow;
     }
 
     /**
-     * Set 当前进行的步骤
-     * @param StepNow 当前进行的步骤
+     * Set <p>当前进行的步骤</p>
+     * @param StepNow <p>当前进行的步骤</p>
      */
     public void setStepNow(Long StepNow) {
         this.StepNow = StepNow;
     }
 
     /**
-     * Get 当前步骤输出提示信息 
-     * @return Message 当前步骤输出提示信息
+     * Get <p>当前步骤输出提示信息</p> 
+     * @return Message <p>当前步骤输出提示信息</p>
      */
     public String getMessage() {
         return this.Message;
     }
 
     /**
-     * Set 当前步骤输出提示信息
-     * @param Message 当前步骤输出提示信息
+     * Set <p>当前步骤输出提示信息</p>
+     * @param Message <p>当前步骤输出提示信息</p>
      */
     public void setMessage(String Message) {
         this.Message = Message;
     }
 
     /**
-     * Get 步骤信息 
-     * @return Steps 步骤信息
+     * Get <p>步骤信息</p> 
+     * @return Steps <p>步骤信息</p>
      */
     public StepDetailInfo [] getSteps() {
         return this.Steps;
     }
 
     /**
-     * Set 步骤信息
-     * @param Steps 步骤信息
+     * Set <p>步骤信息</p>
+     * @param Steps <p>步骤信息</p>
      */
     public void setSteps(StepDetailInfo [] Steps) {
         this.Steps = Steps;

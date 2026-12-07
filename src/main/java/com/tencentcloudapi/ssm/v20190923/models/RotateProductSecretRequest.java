@@ -24,26 +24,49 @@ import java.util.HashMap;
 public class RotateProductSecretRequest extends AbstractModel {
 
     /**
-    * 需要轮转的凭据名。
+    * <p>需要轮转的凭据名。</p>
     */
     @SerializedName("SecretName")
     @Expose
     private String SecretName;
 
     /**
-     * Get 需要轮转的凭据名。 
-     * @return SecretName 需要轮转的凭据名。
+    * <p>凭据所属腾讯云主账号 UIN。</p><p>参数格式：十进制主账号 UIN 字符串。</p><p>不传或传入当前账号 UIN 时，操作当前账号的凭据；操作其他账号的凭据时，需满足相应的账号关系、角色和权限要求。不支持跨账号轮转访问密钥凭据。</p>
+    */
+    @SerializedName("OwnerUin")
+    @Expose
+    private String OwnerUin;
+
+    /**
+     * Get <p>需要轮转的凭据名。</p> 
+     * @return SecretName <p>需要轮转的凭据名。</p>
      */
     public String getSecretName() {
         return this.SecretName;
     }
 
     /**
-     * Set 需要轮转的凭据名。
-     * @param SecretName 需要轮转的凭据名。
+     * Set <p>需要轮转的凭据名。</p>
+     * @param SecretName <p>需要轮转的凭据名。</p>
      */
     public void setSecretName(String SecretName) {
         this.SecretName = SecretName;
+    }
+
+    /**
+     * Get <p>凭据所属腾讯云主账号 UIN。</p><p>参数格式：十进制主账号 UIN 字符串。</p><p>不传或传入当前账号 UIN 时，操作当前账号的凭据；操作其他账号的凭据时，需满足相应的账号关系、角色和权限要求。不支持跨账号轮转访问密钥凭据。</p> 
+     * @return OwnerUin <p>凭据所属腾讯云主账号 UIN。</p><p>参数格式：十进制主账号 UIN 字符串。</p><p>不传或传入当前账号 UIN 时，操作当前账号的凭据；操作其他账号的凭据时，需满足相应的账号关系、角色和权限要求。不支持跨账号轮转访问密钥凭据。</p>
+     */
+    public String getOwnerUin() {
+        return this.OwnerUin;
+    }
+
+    /**
+     * Set <p>凭据所属腾讯云主账号 UIN。</p><p>参数格式：十进制主账号 UIN 字符串。</p><p>不传或传入当前账号 UIN 时，操作当前账号的凭据；操作其他账号的凭据时，需满足相应的账号关系、角色和权限要求。不支持跨账号轮转访问密钥凭据。</p>
+     * @param OwnerUin <p>凭据所属腾讯云主账号 UIN。</p><p>参数格式：十进制主账号 UIN 字符串。</p><p>不传或传入当前账号 UIN 时，操作当前账号的凭据；操作其他账号的凭据时，需满足相应的账号关系、角色和权限要求。不支持跨账号轮转访问密钥凭据。</p>
+     */
+    public void setOwnerUin(String OwnerUin) {
+        this.OwnerUin = OwnerUin;
     }
 
     public RotateProductSecretRequest() {
@@ -57,6 +80,9 @@ public class RotateProductSecretRequest extends AbstractModel {
         if (source.SecretName != null) {
             this.SecretName = new String(source.SecretName);
         }
+        if (source.OwnerUin != null) {
+            this.OwnerUin = new String(source.OwnerUin);
+        }
     }
 
 
@@ -65,6 +91,7 @@ public class RotateProductSecretRequest extends AbstractModel {
      */
     public void toMap(HashMap<String, String> map, String prefix) {
         this.setParamSimple(map, prefix + "SecretName", this.SecretName);
+        this.setParamSimple(map, prefix + "OwnerUin", this.OwnerUin);
 
     }
 }

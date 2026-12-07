@@ -24,7 +24,7 @@ import java.util.HashMap;
 public class DescribeReverseShellEventInfoResponse extends AbstractModel {
 
     /**
-    * 反弹shell详情信息
+    * <p>反弹shell详情信息</p>
     */
     @SerializedName("ReverseShellEventInfo")
     @Expose
@@ -38,16 +38,16 @@ public class DescribeReverseShellEventInfoResponse extends AbstractModel {
     private String RequestId;
 
     /**
-     * Get 反弹shell详情信息 
-     * @return ReverseShellEventInfo 反弹shell详情信息
+     * Get <p>反弹shell详情信息</p> 
+     * @return ReverseShellEventInfo <p>反弹shell详情信息</p>
      */
     public ReverseShellEventInfo getReverseShellEventInfo() {
         return this.ReverseShellEventInfo;
     }
 
     /**
-     * Set 反弹shell详情信息
-     * @param ReverseShellEventInfo 反弹shell详情信息
+     * Set <p>反弹shell详情信息</p>
+     * @param ReverseShellEventInfo <p>反弹shell详情信息</p>
      */
     public void setReverseShellEventInfo(ReverseShellEventInfo ReverseShellEventInfo) {
         this.ReverseShellEventInfo = ReverseShellEventInfo;

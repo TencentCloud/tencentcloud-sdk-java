@@ -248,6 +248,17 @@ public class HaiClient extends AbstractClient{
     }
 
     /**
+     *续费包年包月推理服务(PREPAID 专用)。POSTPAID 服务调用返回 PostpaidByHourNotSupportRenew。
+     * @param req RenewInferServiceRequest
+     * @return RenewInferServiceResponse
+     * @throws TencentCloudSDKException
+     */
+    public RenewInferServiceResponse RenewInferService(RenewInferServiceRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "RenewInferService", RenewInferServiceResponse.class);
+    }
+
+    /**
      *本接口 (ResetInstancesPassword) 用于重置实例的用户密码。
      * @param req ResetInstancesPasswordRequest
      * @return ResetInstancesPasswordResponse

@@ -31,6 +31,20 @@ public class DescribeCompareDiffItemsResponse extends AbstractModel {
     private Long TotalCount;
 
     /**
+    * <p>完整不一致行数</p>
+    */
+    @SerializedName("FullCount")
+    @Expose
+    private Long FullCount;
+
+    /**
+    * <p>完整不一致详情下载URL，仅前端下载使用。</p>
+    */
+    @SerializedName("DownloadUrl")
+    @Expose
+    private String DownloadUrl;
+
+    /**
     * <p>查询结果详情</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
@@ -59,6 +73,38 @@ public class DescribeCompareDiffItemsResponse extends AbstractModel {
      */
     public void setTotalCount(Long TotalCount) {
         this.TotalCount = TotalCount;
+    }
+
+    /**
+     * Get <p>完整不一致行数</p> 
+     * @return FullCount <p>完整不一致行数</p>
+     */
+    public Long getFullCount() {
+        return this.FullCount;
+    }
+
+    /**
+     * Set <p>完整不一致行数</p>
+     * @param FullCount <p>完整不一致行数</p>
+     */
+    public void setFullCount(Long FullCount) {
+        this.FullCount = FullCount;
+    }
+
+    /**
+     * Get <p>完整不一致详情下载URL，仅前端下载使用。</p> 
+     * @return DownloadUrl <p>完整不一致详情下载URL，仅前端下载使用。</p>
+     */
+    public String getDownloadUrl() {
+        return this.DownloadUrl;
+    }
+
+    /**
+     * Set <p>完整不一致详情下载URL，仅前端下载使用。</p>
+     * @param DownloadUrl <p>完整不一致详情下载URL，仅前端下载使用。</p>
+     */
+    public void setDownloadUrl(String DownloadUrl) {
+        this.DownloadUrl = DownloadUrl;
     }
 
     /**
@@ -108,6 +154,12 @@ public class DescribeCompareDiffItemsResponse extends AbstractModel {
         if (source.TotalCount != null) {
             this.TotalCount = new Long(source.TotalCount);
         }
+        if (source.FullCount != null) {
+            this.FullCount = new Long(source.FullCount);
+        }
+        if (source.DownloadUrl != null) {
+            this.DownloadUrl = new String(source.DownloadUrl);
+        }
         if (source.Items != null) {
             this.Items = new DiffChunkItem[source.Items.length];
             for (int i = 0; i < source.Items.length; i++) {
@@ -125,6 +177,8 @@ public class DescribeCompareDiffItemsResponse extends AbstractModel {
      */
     public void toMap(HashMap<String, String> map, String prefix) {
         this.setParamSimple(map, prefix + "TotalCount", this.TotalCount);
+        this.setParamSimple(map, prefix + "FullCount", this.FullCount);
+        this.setParamSimple(map, prefix + "DownloadUrl", this.DownloadUrl);
         this.setParamArrayObj(map, prefix + "Items.", this.Items);
         this.setParamSimple(map, prefix + "RequestId", this.RequestId);
 

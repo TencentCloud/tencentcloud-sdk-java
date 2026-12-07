@@ -66,14 +66,14 @@ public class ExposesItem extends AbstractModel {
     private String Port;
 
     /**
-    * <p>开放</p>
+    * <p>开放</p><p>枚举值：</p><ul><li>close： 无法访问</li><li>open： 完全开放</li><li>acl： 受限访问</li></ul>
     */
     @SerializedName("Status")
     @Expose
     private String Status;
 
     /**
-    * <p>风险类型</p>
+    * <p>风险类型</p><p>枚举值：</p><ul><li>high_risk_port： 高危端口</li><li>no_standard_port： 非标端口</li><li>no_waf_protection： 未接入WAF防护</li><li>other： 其他</li></ul>
     */
     @SerializedName("RiskType")
     @Expose
@@ -192,7 +192,7 @@ public class ExposesItem extends AbstractModel {
     private String DisplayRiskType;
 
     /**
-    * <p>扫描任务状态</p>
+    * <p>扫描任务状态</p><p>枚举值：</p><ul><li>running： 任务运行中</li><li>finish： 任务已完成</li><li>fail： 任务已失败</li><li>stop： 任务已停止</li><li>unknown： 未知</li></ul>
     */
     @SerializedName("ScanTaskStatus")
     @Expose
@@ -248,7 +248,7 @@ public class ExposesItem extends AbstractModel {
     private String PortDetectResult;
 
     /**
-    * <p>标签</p>
+    * <p>标签</p><p>枚举值：</p><ul><li>legit_business： 合理业务</li><li>to_governance： 需要治理</li><li>temporary_open： 临时开放</li></ul>
     */
     @SerializedName("Tag")
     @Expose
@@ -386,32 +386,32 @@ public class ExposesItem extends AbstractModel {
     }
 
     /**
-     * Get <p>开放</p> 
-     * @return Status <p>开放</p>
+     * Get <p>开放</p><p>枚举值：</p><ul><li>close： 无法访问</li><li>open： 完全开放</li><li>acl： 受限访问</li></ul> 
+     * @return Status <p>开放</p><p>枚举值：</p><ul><li>close： 无法访问</li><li>open： 完全开放</li><li>acl： 受限访问</li></ul>
      */
     public String getStatus() {
         return this.Status;
     }
 
     /**
-     * Set <p>开放</p>
-     * @param Status <p>开放</p>
+     * Set <p>开放</p><p>枚举值：</p><ul><li>close： 无法访问</li><li>open： 完全开放</li><li>acl： 受限访问</li></ul>
+     * @param Status <p>开放</p><p>枚举值：</p><ul><li>close： 无法访问</li><li>open： 完全开放</li><li>acl： 受限访问</li></ul>
      */
     public void setStatus(String Status) {
         this.Status = Status;
     }
 
     /**
-     * Get <p>风险类型</p> 
-     * @return RiskType <p>风险类型</p>
+     * Get <p>风险类型</p><p>枚举值：</p><ul><li>high_risk_port： 高危端口</li><li>no_standard_port： 非标端口</li><li>no_waf_protection： 未接入WAF防护</li><li>other： 其他</li></ul> 
+     * @return RiskType <p>风险类型</p><p>枚举值：</p><ul><li>high_risk_port： 高危端口</li><li>no_standard_port： 非标端口</li><li>no_waf_protection： 未接入WAF防护</li><li>other： 其他</li></ul>
      */
     public String getRiskType() {
         return this.RiskType;
     }
 
     /**
-     * Set <p>风险类型</p>
-     * @param RiskType <p>风险类型</p>
+     * Set <p>风险类型</p><p>枚举值：</p><ul><li>high_risk_port： 高危端口</li><li>no_standard_port： 非标端口</li><li>no_waf_protection： 未接入WAF防护</li><li>other： 其他</li></ul>
+     * @param RiskType <p>风险类型</p><p>枚举值：</p><ul><li>high_risk_port： 高危端口</li><li>no_standard_port： 非标端口</li><li>no_waf_protection： 未接入WAF防护</li><li>other： 其他</li></ul>
      */
     public void setRiskType(String RiskType) {
         this.RiskType = RiskType;
@@ -674,16 +674,16 @@ public class ExposesItem extends AbstractModel {
     }
 
     /**
-     * Get <p>扫描任务状态</p> 
-     * @return ScanTaskStatus <p>扫描任务状态</p>
+     * Get <p>扫描任务状态</p><p>枚举值：</p><ul><li>running： 任务运行中</li><li>finish： 任务已完成</li><li>fail： 任务已失败</li><li>stop： 任务已停止</li><li>unknown： 未知</li></ul> 
+     * @return ScanTaskStatus <p>扫描任务状态</p><p>枚举值：</p><ul><li>running： 任务运行中</li><li>finish： 任务已完成</li><li>fail： 任务已失败</li><li>stop： 任务已停止</li><li>unknown： 未知</li></ul>
      */
     public String getScanTaskStatus() {
         return this.ScanTaskStatus;
     }
 
     /**
-     * Set <p>扫描任务状态</p>
-     * @param ScanTaskStatus <p>扫描任务状态</p>
+     * Set <p>扫描任务状态</p><p>枚举值：</p><ul><li>running： 任务运行中</li><li>finish： 任务已完成</li><li>fail： 任务已失败</li><li>stop： 任务已停止</li><li>unknown： 未知</li></ul>
+     * @param ScanTaskStatus <p>扫描任务状态</p><p>枚举值：</p><ul><li>running： 任务运行中</li><li>finish： 任务已完成</li><li>fail： 任务已失败</li><li>stop： 任务已停止</li><li>unknown： 未知</li></ul>
      */
     public void setScanTaskStatus(String ScanTaskStatus) {
         this.ScanTaskStatus = ScanTaskStatus;
@@ -802,16 +802,16 @@ public class ExposesItem extends AbstractModel {
     }
 
     /**
-     * Get <p>标签</p> 
-     * @return Tag <p>标签</p>
+     * Get <p>标签</p><p>枚举值：</p><ul><li>legit_business： 合理业务</li><li>to_governance： 需要治理</li><li>temporary_open： 临时开放</li></ul> 
+     * @return Tag <p>标签</p><p>枚举值：</p><ul><li>legit_business： 合理业务</li><li>to_governance： 需要治理</li><li>temporary_open： 临时开放</li></ul>
      */
     public String getTag() {
         return this.Tag;
     }
 
     /**
-     * Set <p>标签</p>
-     * @param Tag <p>标签</p>
+     * Set <p>标签</p><p>枚举值：</p><ul><li>legit_business： 合理业务</li><li>to_governance： 需要治理</li><li>temporary_open： 临时开放</li></ul>
+     * @param Tag <p>标签</p><p>枚举值：</p><ul><li>legit_business： 合理业务</li><li>to_governance： 需要治理</li><li>temporary_open： 临时开放</li></ul>
      */
     public void setTag(String Tag) {
         this.Tag = Tag;

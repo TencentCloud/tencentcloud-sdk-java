@@ -396,6 +396,13 @@ public class DescribeTaskDetailResponse extends AbstractModel {
     private SearchMediaBySemanticsAsync SearchMediaBySemanticsAsync;
 
     /**
+    * <p>爆款复刻信息，仅当 TaskType 为 CloneViral 时，该字段有值。</p>
+    */
+    @SerializedName("CloneViralTask")
+    @Expose
+    private CloneViralTask CloneViralTask;
+
+    /**
     * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
     */
     @SerializedName("RequestId")
@@ -1291,6 +1298,22 @@ public class DescribeTaskDetailResponse extends AbstractModel {
     }
 
     /**
+     * Get <p>爆款复刻信息，仅当 TaskType 为 CloneViral 时，该字段有值。</p> 
+     * @return CloneViralTask <p>爆款复刻信息，仅当 TaskType 为 CloneViral 时，该字段有值。</p>
+     */
+    public CloneViralTask getCloneViralTask() {
+        return this.CloneViralTask;
+    }
+
+    /**
+     * Set <p>爆款复刻信息，仅当 TaskType 为 CloneViral 时，该字段有值。</p>
+     * @param CloneViralTask <p>爆款复刻信息，仅当 TaskType 为 CloneViral 时，该字段有值。</p>
+     */
+    public void setCloneViralTask(CloneViralTask CloneViralTask) {
+        this.CloneViralTask = CloneViralTask;
+    }
+
+    /**
      * Get 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。 
      * @return RequestId 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
      */
@@ -1464,6 +1487,9 @@ public class DescribeTaskDetailResponse extends AbstractModel {
         if (source.SearchMediaBySemanticsAsync != null) {
             this.SearchMediaBySemanticsAsync = new SearchMediaBySemanticsAsync(source.SearchMediaBySemanticsAsync);
         }
+        if (source.CloneViralTask != null) {
+            this.CloneViralTask = new CloneViralTask(source.CloneViralTask);
+        }
         if (source.RequestId != null) {
             this.RequestId = new String(source.RequestId);
         }
@@ -1524,6 +1550,7 @@ public class DescribeTaskDetailResponse extends AbstractModel {
         this.setParamObj(map, prefix + "VideoDepthEstimationTask.", this.VideoDepthEstimationTask);
         this.setParamObj(map, prefix + "DNATask.", this.DNATask);
         this.setParamObj(map, prefix + "SearchMediaBySemanticsAsync.", this.SearchMediaBySemanticsAsync);
+        this.setParamObj(map, prefix + "CloneViralTask.", this.CloneViralTask);
         this.setParamSimple(map, prefix + "RequestId", this.RequestId);
 
     }

@@ -24,46 +24,46 @@ import java.util.HashMap;
 public class CreateRecordBatchRequest extends AbstractModel {
 
     /**
-    * 域名ID，多个域名ID用英文逗号进行分割。可以通过接口DescribeDomainList查到所有的Domain以及DomainId
+    * <p>域名ID，多个域名ID用英文逗号进行分割。可以通过接口DescribeDomainList查到所有的Domain以及DomainId</p>
     */
     @SerializedName("DomainIdList")
     @Expose
     private String [] DomainIdList;
 
     /**
-    * 记录数组
+    * <p>记录数组</p>
     */
     @SerializedName("RecordList")
     @Expose
     private AddRecordBatch [] RecordList;
 
     /**
-     * Get 域名ID，多个域名ID用英文逗号进行分割。可以通过接口DescribeDomainList查到所有的Domain以及DomainId 
-     * @return DomainIdList 域名ID，多个域名ID用英文逗号进行分割。可以通过接口DescribeDomainList查到所有的Domain以及DomainId
+     * Get <p>域名ID，多个域名ID用英文逗号进行分割。可以通过接口DescribeDomainList查到所有的Domain以及DomainId</p> 
+     * @return DomainIdList <p>域名ID，多个域名ID用英文逗号进行分割。可以通过接口DescribeDomainList查到所有的Domain以及DomainId</p>
      */
     public String [] getDomainIdList() {
         return this.DomainIdList;
     }
 
     /**
-     * Set 域名ID，多个域名ID用英文逗号进行分割。可以通过接口DescribeDomainList查到所有的Domain以及DomainId
-     * @param DomainIdList 域名ID，多个域名ID用英文逗号进行分割。可以通过接口DescribeDomainList查到所有的Domain以及DomainId
+     * Set <p>域名ID，多个域名ID用英文逗号进行分割。可以通过接口DescribeDomainList查到所有的Domain以及DomainId</p>
+     * @param DomainIdList <p>域名ID，多个域名ID用英文逗号进行分割。可以通过接口DescribeDomainList查到所有的Domain以及DomainId</p>
      */
     public void setDomainIdList(String [] DomainIdList) {
         this.DomainIdList = DomainIdList;
     }
 
     /**
-     * Get 记录数组 
-     * @return RecordList 记录数组
+     * Get <p>记录数组</p> 
+     * @return RecordList <p>记录数组</p>
      */
     public AddRecordBatch [] getRecordList() {
         return this.RecordList;
     }
 
     /**
-     * Set 记录数组
-     * @param RecordList 记录数组
+     * Set <p>记录数组</p>
+     * @param RecordList <p>记录数组</p>
      */
     public void setRecordList(AddRecordBatch [] RecordList) {
         this.RecordList = RecordList;

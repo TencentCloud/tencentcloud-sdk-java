@@ -66,7 +66,7 @@ public class CreateSubscribeRequest extends AbstractModel {
     private TagItem [] Tags;
 
     /**
-    * <p>任务名，自定义</p>
+    * <p>任务名，自定义，长度限制为[1,128]</p>
     */
     @SerializedName("Name")
     @Expose
@@ -85,6 +85,20 @@ public class CreateSubscribeRequest extends AbstractModel {
     @SerializedName("InstanceClass")
     @Expose
     private String InstanceClass;
+
+    /**
+    * <p>购买模式，默认为buyFirst。取值为configFirst时不产生费用，仅创建一个待支付的订阅任务并返回任务id，付费模式、时长、标签等在确认购买时再指定，仅SubscribeVersion为kafkaPro时支持。</p><p>枚举值：</p><ul><li>configFirst： 先配置后购买</li><li>buyFirst： 先购买后配置，默认值</li></ul>
+    */
+    @SerializedName("PurchaseMode")
+    @Expose
+    private String PurchaseMode;
+
+    /**
+    * <p>源端实例的已购分片数，取值范围为[1,128]。源端为TDSQL MySQL版且按分片计费时必填，其他情况无需传入</p>
+    */
+    @SerializedName("SrcShardCount")
+    @Expose
+    private Long SrcShardCount;
 
     /**
      * Get <p>订阅的数据库类型，目前支持 cynosdbmysql(tdsql-c mysql版),mariadb,mongodb,mysql,percona,tdpg(tdsql postgresql版),tdsqlpercona(tdsql mysql版)</p> 
@@ -183,16 +197,16 @@ public class CreateSubscribeRequest extends AbstractModel {
     }
 
     /**
-     * Get <p>任务名，自定义</p> 
-     * @return Name <p>任务名，自定义</p>
+     * Get <p>任务名，自定义，长度限制为[1,128]</p> 
+     * @return Name <p>任务名，自定义，长度限制为[1,128]</p>
      */
     public String getName() {
         return this.Name;
     }
 
     /**
-     * Set <p>任务名，自定义</p>
-     * @param Name <p>任务名，自定义</p>
+     * Set <p>任务名，自定义，长度限制为[1,128]</p>
+     * @param Name <p>任务名，自定义，长度限制为[1,128]</p>
      */
     public void setName(String Name) {
         this.Name = Name;
@@ -228,6 +242,38 @@ public class CreateSubscribeRequest extends AbstractModel {
      */
     public void setInstanceClass(String InstanceClass) {
         this.InstanceClass = InstanceClass;
+    }
+
+    /**
+     * Get <p>购买模式，默认为buyFirst。取值为configFirst时不产生费用，仅创建一个待支付的订阅任务并返回任务id，付费模式、时长、标签等在确认购买时再指定，仅SubscribeVersion为kafkaPro时支持。</p><p>枚举值：</p><ul><li>configFirst： 先配置后购买</li><li>buyFirst： 先购买后配置，默认值</li></ul> 
+     * @return PurchaseMode <p>购买模式，默认为buyFirst。取值为configFirst时不产生费用，仅创建一个待支付的订阅任务并返回任务id，付费模式、时长、标签等在确认购买时再指定，仅SubscribeVersion为kafkaPro时支持。</p><p>枚举值：</p><ul><li>configFirst： 先配置后购买</li><li>buyFirst： 先购买后配置，默认值</li></ul>
+     */
+    public String getPurchaseMode() {
+        return this.PurchaseMode;
+    }
+
+    /**
+     * Set <p>购买模式，默认为buyFirst。取值为configFirst时不产生费用，仅创建一个待支付的订阅任务并返回任务id，付费模式、时长、标签等在确认购买时再指定，仅SubscribeVersion为kafkaPro时支持。</p><p>枚举值：</p><ul><li>configFirst： 先配置后购买</li><li>buyFirst： 先购买后配置，默认值</li></ul>
+     * @param PurchaseMode <p>购买模式，默认为buyFirst。取值为configFirst时不产生费用，仅创建一个待支付的订阅任务并返回任务id，付费模式、时长、标签等在确认购买时再指定，仅SubscribeVersion为kafkaPro时支持。</p><p>枚举值：</p><ul><li>configFirst： 先配置后购买</li><li>buyFirst： 先购买后配置，默认值</li></ul>
+     */
+    public void setPurchaseMode(String PurchaseMode) {
+        this.PurchaseMode = PurchaseMode;
+    }
+
+    /**
+     * Get <p>源端实例的已购分片数，取值范围为[1,128]。源端为TDSQL MySQL版且按分片计费时必填，其他情况无需传入</p> 
+     * @return SrcShardCount <p>源端实例的已购分片数，取值范围为[1,128]。源端为TDSQL MySQL版且按分片计费时必填，其他情况无需传入</p>
+     */
+    public Long getSrcShardCount() {
+        return this.SrcShardCount;
+    }
+
+    /**
+     * Set <p>源端实例的已购分片数，取值范围为[1,128]。源端为TDSQL MySQL版且按分片计费时必填，其他情况无需传入</p>
+     * @param SrcShardCount <p>源端实例的已购分片数，取值范围为[1,128]。源端为TDSQL MySQL版且按分片计费时必填，其他情况无需传入</p>
+     */
+    public void setSrcShardCount(Long SrcShardCount) {
+        this.SrcShardCount = SrcShardCount;
     }
 
     public CreateSubscribeRequest() {
@@ -268,6 +314,12 @@ public class CreateSubscribeRequest extends AbstractModel {
         if (source.InstanceClass != null) {
             this.InstanceClass = new String(source.InstanceClass);
         }
+        if (source.PurchaseMode != null) {
+            this.PurchaseMode = new String(source.PurchaseMode);
+        }
+        if (source.SrcShardCount != null) {
+            this.SrcShardCount = new Long(source.SrcShardCount);
+        }
     }
 
 
@@ -284,6 +336,8 @@ public class CreateSubscribeRequest extends AbstractModel {
         this.setParamSimple(map, prefix + "Name", this.Name);
         this.setParamSimple(map, prefix + "SubscribeVersion", this.SubscribeVersion);
         this.setParamSimple(map, prefix + "InstanceClass", this.InstanceClass);
+        this.setParamSimple(map, prefix + "PurchaseMode", this.PurchaseMode);
+        this.setParamSimple(map, prefix + "SrcShardCount", this.SrcShardCount);
 
     }
 }

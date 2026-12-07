@@ -24,35 +24,35 @@ import java.util.HashMap;
 public class DescribeAlertListResponse extends AbstractModel {
 
     /**
-    * 全量告警列表
+    * <p>全量告警列表</p>
     */
     @SerializedName("AlertList")
     @Expose
     private AlertInfo [] AlertList;
 
     /**
-    * 告警大类数量
+    * <p>告警大类数量</p>
     */
     @SerializedName("AlertTypeCount")
     @Expose
     private TagCount [] AlertTypeCount;
 
     /**
-    * 告警总数
+    * <p>告警总数</p>
     */
     @SerializedName("TotalCount")
     @Expose
     private Long TotalCount;
 
     /**
-    * 0：succeed 1：timeout
+    * <p>0：succeed 1：timeout</p>
     */
     @SerializedName("ReturnCode")
     @Expose
     private Long ReturnCode;
 
     /**
-    * 返回状态信息
+    * <p>返回状态信息</p>
     */
     @SerializedName("ReturnMsg")
     @Expose
@@ -66,80 +66,80 @@ public class DescribeAlertListResponse extends AbstractModel {
     private String RequestId;
 
     /**
-     * Get 全量告警列表 
-     * @return AlertList 全量告警列表
+     * Get <p>全量告警列表</p> 
+     * @return AlertList <p>全量告警列表</p>
      */
     public AlertInfo [] getAlertList() {
         return this.AlertList;
     }
 
     /**
-     * Set 全量告警列表
-     * @param AlertList 全量告警列表
+     * Set <p>全量告警列表</p>
+     * @param AlertList <p>全量告警列表</p>
      */
     public void setAlertList(AlertInfo [] AlertList) {
         this.AlertList = AlertList;
     }
 
     /**
-     * Get 告警大类数量 
-     * @return AlertTypeCount 告警大类数量
+     * Get <p>告警大类数量</p> 
+     * @return AlertTypeCount <p>告警大类数量</p>
      */
     public TagCount [] getAlertTypeCount() {
         return this.AlertTypeCount;
     }
 
     /**
-     * Set 告警大类数量
-     * @param AlertTypeCount 告警大类数量
+     * Set <p>告警大类数量</p>
+     * @param AlertTypeCount <p>告警大类数量</p>
      */
     public void setAlertTypeCount(TagCount [] AlertTypeCount) {
         this.AlertTypeCount = AlertTypeCount;
     }
 
     /**
-     * Get 告警总数 
-     * @return TotalCount 告警总数
+     * Get <p>告警总数</p> 
+     * @return TotalCount <p>告警总数</p>
      */
     public Long getTotalCount() {
         return this.TotalCount;
     }
 
     /**
-     * Set 告警总数
-     * @param TotalCount 告警总数
+     * Set <p>告警总数</p>
+     * @param TotalCount <p>告警总数</p>
      */
     public void setTotalCount(Long TotalCount) {
         this.TotalCount = TotalCount;
     }
 
     /**
-     * Get 0：succeed 1：timeout 
-     * @return ReturnCode 0：succeed 1：timeout
+     * Get <p>0：succeed 1：timeout</p> 
+     * @return ReturnCode <p>0：succeed 1：timeout</p>
      */
     public Long getReturnCode() {
         return this.ReturnCode;
     }
 
     /**
-     * Set 0：succeed 1：timeout
-     * @param ReturnCode 0：succeed 1：timeout
+     * Set <p>0：succeed 1：timeout</p>
+     * @param ReturnCode <p>0：succeed 1：timeout</p>
      */
     public void setReturnCode(Long ReturnCode) {
         this.ReturnCode = ReturnCode;
     }
 
     /**
-     * Get 返回状态信息 
-     * @return ReturnMsg 返回状态信息
+     * Get <p>返回状态信息</p> 
+     * @return ReturnMsg <p>返回状态信息</p>
      */
     public String getReturnMsg() {
         return this.ReturnMsg;
     }
 
     /**
-     * Set 返回状态信息
-     * @param ReturnMsg 返回状态信息
+     * Set <p>返回状态信息</p>
+     * @param ReturnMsg <p>返回状态信息</p>
      */
     public void setReturnMsg(String ReturnMsg) {
         this.ReturnMsg = ReturnMsg;

@@ -87,6 +87,13 @@ public class CompareDetailInfo extends AbstractModel {
     private CompareTableInfo IncDifference;
 
     /**
+    * <p>增量阶段同步中表的信息</p>
+    */
+    @SerializedName("InFlight")
+    @Expose
+    private CompareTableInfo InFlight;
+
+    /**
      * Get <p>数据不一致的表详情</p> 
      * @return Difference <p>数据不一致的表详情</p>
      */
@@ -230,6 +237,22 @@ public class CompareDetailInfo extends AbstractModel {
         this.IncDifference = IncDifference;
     }
 
+    /**
+     * Get <p>增量阶段同步中表的信息</p> 
+     * @return InFlight <p>增量阶段同步中表的信息</p>
+     */
+    public CompareTableInfo getInFlight() {
+        return this.InFlight;
+    }
+
+    /**
+     * Set <p>增量阶段同步中表的信息</p>
+     * @param InFlight <p>增量阶段同步中表的信息</p>
+     */
+    public void setInFlight(CompareTableInfo InFlight) {
+        this.InFlight = InFlight;
+    }
+
     public CompareDetailInfo() {
     }
 
@@ -265,6 +288,9 @@ public class CompareDetailInfo extends AbstractModel {
         if (source.IncDifference != null) {
             this.IncDifference = new CompareTableInfo(source.IncDifference);
         }
+        if (source.InFlight != null) {
+            this.InFlight = new CompareTableInfo(source.InFlight);
+        }
     }
 
 
@@ -281,6 +307,7 @@ public class CompareDetailInfo extends AbstractModel {
         this.setParamObj(map, prefix + "DifferenceOwner.", this.DifferenceOwner);
         this.setParamObj(map, prefix + "FullProgress.", this.FullProgress);
         this.setParamObj(map, prefix + "IncDifference.", this.IncDifference);
+        this.setParamObj(map, prefix + "InFlight.", this.InFlight);
 
     }
 }

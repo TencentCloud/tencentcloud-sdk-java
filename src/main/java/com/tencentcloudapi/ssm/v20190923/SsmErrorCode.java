@@ -12,6 +12,9 @@ public enum SsmErrorCode {
      /* KMS操作失败。 */
      FAILEDOPERATION_ACCESSKMSERROR("FailedOperation.AccessKmsError"),
      
+     /* 在成员账号内创建 SSM 服务角色失败，请稍后重试。 */
+     FAILEDOPERATION_CREATEMEMBERSERVICEROLEERROR("FailedOperation.CreateMemberServiceRoleError"),
+     
      /* 凭据被禁止轮转。 */
      FAILEDOPERATION_ROTATIONFORBIDDEN("FailedOperation.RotationForbidden"),
      
@@ -103,7 +106,13 @@ public enum SsmErrorCode {
      UNKNOWNPARAMETER("UnknownParameter"),
      
      /* 操作不支持。 */
-     UNSUPPORTEDOPERATION("UnsupportedOperation");
+     UNSUPPORTEDOPERATION("UnsupportedOperation"),
+     
+     /* 用户角色不支持的操作 */
+     UNSUPPORTEDOPERATION_NOTROLEOPERATION("UnsupportedOperation.NotRoleOperation"),
+     
+     /* 依赖服务暂不可用，请稍后重试。 */
+     UNSUPPORTEDOPERATION_SERVICETEMPORARYUNAVAILABLE("UnsupportedOperation.ServiceTemporaryUnavailable");
      
     private String value;
     private SsmErrorCode (String value){

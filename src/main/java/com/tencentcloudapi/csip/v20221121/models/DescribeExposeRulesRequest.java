@@ -24,23 +24,23 @@ import java.util.HashMap;
 public class DescribeExposeRulesRequest extends AbstractModel {
 
     /**
-    * 过滤项
+    * <p>过滤项</p>
     */
     @SerializedName("Filters")
     @Expose
     private Filters [] Filters;
 
     /**
-     * Get 过滤项 
-     * @return Filters 过滤项
+     * Get <p>过滤项</p> 
+     * @return Filters <p>过滤项</p>
      */
     public Filters [] getFilters() {
         return this.Filters;
     }
 
     /**
-     * Set 过滤项
-     * @param Filters 过滤项
+     * Set <p>过滤项</p>
+     * @param Filters <p>过滤项</p>
      */
     public void setFilters(Filters [] Filters) {
         this.Filters = Filters;

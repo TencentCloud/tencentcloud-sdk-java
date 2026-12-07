@@ -24,194 +24,184 @@ import java.util.HashMap;
 public class ModifyFileTamperRuleRequest extends AbstractModel {
 
     /**
-    * 规则名称
+    * <p>规则名称</p>
     */
     @SerializedName("Name")
     @Expose
     private String Name;
 
     /**
-    * 规则内容
+    * <p>规则内容</p>
     */
     @SerializedName("Rules")
     @Expose
     private FileTamperRule [] Rules;
 
     /**
-    * 是否全局规则(默认否) 0：否 ，1：是，全局是Uuids 可为空
+    * <p>是否全局规则(默认否) 0：否 ，1：是，全局是Uuids 可为空</p>
     */
     @SerializedName("IsGlobal")
     @Expose
     private Long IsGlobal;
 
     /**
-    * 启用状态 0: 启用 1: 已关闭
+    * <p>启用状态 0: 启用 1: 已关闭</p>
     */
     @SerializedName("Status")
     @Expose
     private Long Status;
 
     /**
-    * 规则id  不填或者0表示新增
+    * <p>规则id  不填或者0表示新增</p>
     */
     @SerializedName("Id")
     @Expose
     private Long Id;
 
     /**
-    * 影响的主机uuid集合
+    * <p>影响的主机uuid集合</p>
     */
     @SerializedName("Uuids")
     @Expose
     private String [] Uuids;
 
     /**
-    * 风险等级 0：无， 1: 高危， 2:中危， 3: 低危
+    * <p>风险等级 0：无， 1: 高危， 2:中危， 3: 低危</p>
     */
     @SerializedName("Level")
     @Expose
     private Long Level;
 
     /**
-    * 加白处理类型
-<li>cur 仅对当前加白</li>
-<li>all 所有符合条件加白</li>
+    * <p>加白处理类型</p><li>cur 仅对当前加白</li><li>all 所有符合条件加白</li>
     */
     @SerializedName("AddWhiteType")
     @Expose
     private String AddWhiteType;
 
     /**
-     * Get 规则名称 
-     * @return Name 规则名称
+     * Get <p>规则名称</p> 
+     * @return Name <p>规则名称</p>
      */
     public String getName() {
         return this.Name;
     }
 
     /**
-     * Set 规则名称
-     * @param Name 规则名称
+     * Set <p>规则名称</p>
+     * @param Name <p>规则名称</p>
      */
     public void setName(String Name) {
         this.Name = Name;
     }
 
     /**
-     * Get 规则内容 
-     * @return Rules 规则内容
+     * Get <p>规则内容</p> 
+     * @return Rules <p>规则内容</p>
      */
     public FileTamperRule [] getRules() {
         return this.Rules;
     }
 
     /**
-     * Set 规则内容
-     * @param Rules 规则内容
+     * Set <p>规则内容</p>
+     * @param Rules <p>规则内容</p>
      */
     public void setRules(FileTamperRule [] Rules) {
         this.Rules = Rules;
     }
 
     /**
-     * Get 是否全局规则(默认否) 0：否 ，1：是，全局是Uuids 可为空 
-     * @return IsGlobal 是否全局规则(默认否) 0：否 ，1：是，全局是Uuids 可为空
+     * Get <p>是否全局规则(默认否) 0：否 ，1：是，全局是Uuids 可为空</p> 
+     * @return IsGlobal <p>是否全局规则(默认否) 0：否 ，1：是，全局是Uuids 可为空</p>
      */
     public Long getIsGlobal() {
         return this.IsGlobal;
     }
 
     /**
-     * Set 是否全局规则(默认否) 0：否 ，1：是，全局是Uuids 可为空
-     * @param IsGlobal 是否全局规则(默认否) 0：否 ，1：是，全局是Uuids 可为空
+     * Set <p>是否全局规则(默认否) 0：否 ，1：是，全局是Uuids 可为空</p>
+     * @param IsGlobal <p>是否全局规则(默认否) 0：否 ，1：是，全局是Uuids 可为空</p>
      */
     public void setIsGlobal(Long IsGlobal) {
         this.IsGlobal = IsGlobal;
     }
 
     /**
-     * Get 启用状态 0: 启用 1: 已关闭 
-     * @return Status 启用状态 0: 启用 1: 已关闭
+     * Get <p>启用状态 0: 启用 1: 已关闭</p> 
+     * @return Status <p>启用状态 0: 启用 1: 已关闭</p>
      */
     public Long getStatus() {
         return this.Status;
     }
 
     /**
-     * Set 启用状态 0: 启用 1: 已关闭
-     * @param Status 启用状态 0: 启用 1: 已关闭
+     * Set <p>启用状态 0: 启用 1: 已关闭</p>
+     * @param Status <p>启用状态 0: 启用 1: 已关闭</p>
      */
     public void setStatus(Long Status) {
         this.Status = Status;
     }
 
     /**
-     * Get 规则id  不填或者0表示新增 
-     * @return Id 规则id  不填或者0表示新增
+     * Get <p>规则id  不填或者0表示新增</p> 
+     * @return Id <p>规则id  不填或者0表示新增</p>
      */
     public Long getId() {
         return this.Id;
     }
 
     /**
-     * Set 规则id  不填或者0表示新增
-     * @param Id 规则id  不填或者0表示新增
+     * Set <p>规则id  不填或者0表示新增</p>
+     * @param Id <p>规则id  不填或者0表示新增</p>
      */
     public void setId(Long Id) {
         this.Id = Id;
     }
 
     /**
-     * Get 影响的主机uuid集合 
-     * @return Uuids 影响的主机uuid集合
+     * Get <p>影响的主机uuid集合</p> 
+     * @return Uuids <p>影响的主机uuid集合</p>
      */
     public String [] getUuids() {
         return this.Uuids;
     }
 
     /**
-     * Set 影响的主机uuid集合
-     * @param Uuids 影响的主机uuid集合
+     * Set <p>影响的主机uuid集合</p>
+     * @param Uuids <p>影响的主机uuid集合</p>
      */
     public void setUuids(String [] Uuids) {
         this.Uuids = Uuids;
     }
 
     /**
-     * Get 风险等级 0：无， 1: 高危， 2:中危， 3: 低危 
-     * @return Level 风险等级 0：无， 1: 高危， 2:中危， 3: 低危
+     * Get <p>风险等级 0：无， 1: 高危， 2:中危， 3: 低危</p> 
+     * @return Level <p>风险等级 0：无， 1: 高危， 2:中危， 3: 低危</p>
      */
     public Long getLevel() {
         return this.Level;
     }
 
     /**
-     * Set 风险等级 0：无， 1: 高危， 2:中危， 3: 低危
-     * @param Level 风险等级 0：无， 1: 高危， 2:中危， 3: 低危
+     * Set <p>风险等级 0：无， 1: 高危， 2:中危， 3: 低危</p>
+     * @param Level <p>风险等级 0：无， 1: 高危， 2:中危， 3: 低危</p>
      */
     public void setLevel(Long Level) {
         this.Level = Level;
     }
 
     /**
-     * Get 加白处理类型
-<li>cur 仅对当前加白</li>
-<li>all 所有符合条件加白</li> 
-     * @return AddWhiteType 加白处理类型
-<li>cur 仅对当前加白</li>
-<li>all 所有符合条件加白</li>
+     * Get <p>加白处理类型</p><li>cur 仅对当前加白</li><li>all 所有符合条件加白</li> 
+     * @return AddWhiteType <p>加白处理类型</p><li>cur 仅对当前加白</li><li>all 所有符合条件加白</li>
      */
     public String getAddWhiteType() {
         return this.AddWhiteType;
     }
 
     /**
-     * Set 加白处理类型
-<li>cur 仅对当前加白</li>
-<li>all 所有符合条件加白</li>
-     * @param AddWhiteType 加白处理类型
-<li>cur 仅对当前加白</li>
-<li>all 所有符合条件加白</li>
+     * Set <p>加白处理类型</p><li>cur 仅对当前加白</li><li>all 所有符合条件加白</li>
+     * @param AddWhiteType <p>加白处理类型</p><li>cur 仅对当前加白</li><li>all 所有符合条件加白</li>
      */
     public void setAddWhiteType(String AddWhiteType) {
         this.AddWhiteType = AddWhiteType;

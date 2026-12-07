@@ -80,6 +80,14 @@ public class ListSemanticModelsRsp extends AbstractModel {
     private Long TotalPageNumber;
 
     /**
+    * 模型列表，与 Models 字段内容相同
+注意：此字段可能返回 null，表示取不到有效值。
+    */
+    @SerializedName("Items")
+    @Expose
+    private SemanticModelVO [] Items;
+
+    /**
      * Get 模型列表
 注意：此字段可能返回 null，表示取不到有效值。 
      * @return Models 模型列表
@@ -219,6 +227,26 @@ public class ListSemanticModelsRsp extends AbstractModel {
         this.TotalPageNumber = TotalPageNumber;
     }
 
+    /**
+     * Get 模型列表，与 Models 字段内容相同
+注意：此字段可能返回 null，表示取不到有效值。 
+     * @return Items 模型列表，与 Models 字段内容相同
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public SemanticModelVO [] getItems() {
+        return this.Items;
+    }
+
+    /**
+     * Set 模型列表，与 Models 字段内容相同
+注意：此字段可能返回 null，表示取不到有效值。
+     * @param Items 模型列表，与 Models 字段内容相同
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public void setItems(SemanticModelVO [] Items) {
+        this.Items = Items;
+    }
+
     public ListSemanticModelsRsp() {
     }
 
@@ -251,6 +279,12 @@ public class ListSemanticModelsRsp extends AbstractModel {
         if (source.TotalPageNumber != null) {
             this.TotalPageNumber = new Long(source.TotalPageNumber);
         }
+        if (source.Items != null) {
+            this.Items = new SemanticModelVO[source.Items.length];
+            for (int i = 0; i < source.Items.length; i++) {
+                this.Items[i] = new SemanticModelVO(source.Items[i]);
+            }
+        }
     }
 
 
@@ -265,6 +299,7 @@ public class ListSemanticModelsRsp extends AbstractModel {
         this.setParamSimple(map, prefix + "PublishTotalCount", this.PublishTotalCount);
         this.setParamSimple(map, prefix + "DisableTotalCount", this.DisableTotalCount);
         this.setParamSimple(map, prefix + "TotalPageNumber", this.TotalPageNumber);
+        this.setParamArrayObj(map, prefix + "Items.", this.Items);
 
     }
 }

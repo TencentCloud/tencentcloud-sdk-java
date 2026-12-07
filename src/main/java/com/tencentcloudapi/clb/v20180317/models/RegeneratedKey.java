@@ -38,6 +38,13 @@ public class RegeneratedKey extends AbstractModel {
     private String KeyId;
 
     /**
+    * <p>旧Key过期时间</p>
+    */
+    @SerializedName("OldKeyExpireTime")
+    @Expose
+    private String OldKeyExpireTime;
+
+    /**
      * Get <p>重新生成的明文Key</p> 
      * @return Key <p>重新生成的明文Key</p>
      */
@@ -69,6 +76,22 @@ public class RegeneratedKey extends AbstractModel {
         this.KeyId = KeyId;
     }
 
+    /**
+     * Get <p>旧Key过期时间</p> 
+     * @return OldKeyExpireTime <p>旧Key过期时间</p>
+     */
+    public String getOldKeyExpireTime() {
+        return this.OldKeyExpireTime;
+    }
+
+    /**
+     * Set <p>旧Key过期时间</p>
+     * @param OldKeyExpireTime <p>旧Key过期时间</p>
+     */
+    public void setOldKeyExpireTime(String OldKeyExpireTime) {
+        this.OldKeyExpireTime = OldKeyExpireTime;
+    }
+
     public RegeneratedKey() {
     }
 
@@ -83,6 +106,9 @@ public class RegeneratedKey extends AbstractModel {
         if (source.KeyId != null) {
             this.KeyId = new String(source.KeyId);
         }
+        if (source.OldKeyExpireTime != null) {
+            this.OldKeyExpireTime = new String(source.OldKeyExpireTime);
+        }
     }
 
 
@@ -92,6 +118,7 @@ public class RegeneratedKey extends AbstractModel {
     public void toMap(HashMap<String, String> map, String prefix) {
         this.setParamSimple(map, prefix + "Key", this.Key);
         this.setParamSimple(map, prefix + "KeyId", this.KeyId);
+        this.setParamSimple(map, prefix + "OldKeyExpireTime", this.OldKeyExpireTime);
 
     }
 }

@@ -24,14 +24,14 @@ import java.util.HashMap;
 public class CreateRecordBatchResponse extends AbstractModel {
 
     /**
-    * 批量添加域名信息
+    * <p>批量添加域名信息</p>
     */
     @SerializedName("DetailList")
     @Expose
     private CreateRecordBatchDetail [] DetailList;
 
     /**
-    * 批量任务的ID
+    * <p>批量任务的ID</p>
     */
     @SerializedName("JobId")
     @Expose
@@ -45,32 +45,32 @@ public class CreateRecordBatchResponse extends AbstractModel {
     private String RequestId;
 
     /**
-     * Get 批量添加域名信息 
-     * @return DetailList 批量添加域名信息
+     * Get <p>批量添加域名信息</p> 
+     * @return DetailList <p>批量添加域名信息</p>
      */
     public CreateRecordBatchDetail [] getDetailList() {
         return this.DetailList;
     }
 
     /**
-     * Set 批量添加域名信息
-     * @param DetailList 批量添加域名信息
+     * Set <p>批量添加域名信息</p>
+     * @param DetailList <p>批量添加域名信息</p>
      */
     public void setDetailList(CreateRecordBatchDetail [] DetailList) {
         this.DetailList = DetailList;
     }
 
     /**
-     * Get 批量任务的ID 
-     * @return JobId 批量任务的ID
+     * Get <p>批量任务的ID</p> 
+     * @return JobId <p>批量任务的ID</p>
      */
     public Long getJobId() {
         return this.JobId;
     }
 
     /**
-     * Set 批量任务的ID
-     * @param JobId 批量任务的ID
+     * Set <p>批量任务的ID</p>
+     * @param JobId <p>批量任务的ID</p>
      */
     public void setJobId(Long JobId) {
         this.JobId = JobId;

@@ -95,6 +95,13 @@ public class SyncDetailInfo extends AbstractModel {
     private ErrInfo ErrInfo;
 
     /**
+    * <p>不能发起调反操作的原因，仅双向同步任务的组记录在不可调反时返回</p>
+    */
+    @SerializedName("CauseOfSwapDisable")
+    @Expose
+    private String CauseOfSwapDisable;
+
+    /**
      * Get <p>总步骤数</p> 
      * @return StepAll <p>总步骤数</p>
      */
@@ -258,6 +265,22 @@ public class SyncDetailInfo extends AbstractModel {
         this.ErrInfo = ErrInfo;
     }
 
+    /**
+     * Get <p>不能发起调反操作的原因，仅双向同步任务的组记录在不可调反时返回</p> 
+     * @return CauseOfSwapDisable <p>不能发起调反操作的原因，仅双向同步任务的组记录在不可调反时返回</p>
+     */
+    public String getCauseOfSwapDisable() {
+        return this.CauseOfSwapDisable;
+    }
+
+    /**
+     * Set <p>不能发起调反操作的原因，仅双向同步任务的组记录在不可调反时返回</p>
+     * @param CauseOfSwapDisable <p>不能发起调反操作的原因，仅双向同步任务的组记录在不可调反时返回</p>
+     */
+    public void setCauseOfSwapDisable(String CauseOfSwapDisable) {
+        this.CauseOfSwapDisable = CauseOfSwapDisable;
+    }
+
     public SyncDetailInfo() {
     }
 
@@ -299,6 +322,9 @@ public class SyncDetailInfo extends AbstractModel {
         if (source.ErrInfo != null) {
             this.ErrInfo = new ErrInfo(source.ErrInfo);
         }
+        if (source.CauseOfSwapDisable != null) {
+            this.CauseOfSwapDisable = new String(source.CauseOfSwapDisable);
+        }
     }
 
 
@@ -316,6 +342,7 @@ public class SyncDetailInfo extends AbstractModel {
         this.setParamArrayObj(map, prefix + "StepInfos.", this.StepInfos);
         this.setParamSimple(map, prefix + "CauseOfCompareDisable", this.CauseOfCompareDisable);
         this.setParamObj(map, prefix + "ErrInfo.", this.ErrInfo);
+        this.setParamSimple(map, prefix + "CauseOfSwapDisable", this.CauseOfSwapDisable);
 
     }
 }

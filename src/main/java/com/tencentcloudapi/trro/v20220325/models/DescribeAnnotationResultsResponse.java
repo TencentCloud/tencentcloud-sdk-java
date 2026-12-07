@@ -52,7 +52,7 @@ public class DescribeAnnotationResultsResponse extends AbstractModel {
     private String ErrorMsg;
 
     /**
-    * <p>标注结果 JSON 原文，非成功状态为空</p>
+    * <p>标注结果文件访问清单，非成功状态为空</p>
     */
     @SerializedName("Result")
     @Expose
@@ -151,16 +151,16 @@ public class DescribeAnnotationResultsResponse extends AbstractModel {
     }
 
     /**
-     * Get <p>标注结果 JSON 原文，非成功状态为空</p> 
-     * @return Result <p>标注结果 JSON 原文，非成功状态为空</p>
+     * Get <p>标注结果文件访问清单，非成功状态为空</p> 
+     * @return Result <p>标注结果文件访问清单，非成功状态为空</p>
      */
     public String getResult() {
         return this.Result;
     }
 
     /**
-     * Set <p>标注结果 JSON 原文，非成功状态为空</p>
-     * @param Result <p>标注结果 JSON 原文，非成功状态为空</p>
+     * Set <p>标注结果文件访问清单，非成功状态为空</p>
+     * @param Result <p>标注结果文件访问清单，非成功状态为空</p>
      */
     public void setResult(String Result) {
         this.Result = Result;

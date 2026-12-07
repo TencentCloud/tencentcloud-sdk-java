@@ -31,7 +31,7 @@ public class ListSecretsRequest extends AbstractModel {
     private Long Offset;
 
     /**
-    * <p>单次查询返回的最大数量，0或不设置则使用默认值 20。</p>
+    * <p>单次查询返回的最大数量。不传或传 0 时使用默认值 10。</p><p>当 OwnerUinList 包含其他账号时，最大值为 100，超过 100 返回 InvalidParameterValue。</p>
     */
     @SerializedName("Limit")
     @Expose
@@ -94,6 +94,13 @@ public class ListSecretsRequest extends AbstractModel {
     private String InstanceID;
 
     /**
+    * <p>指定需要查询的凭据所属账号主账号 UIN 列表。不传或传空列表时，仅查询当前账号的凭据。传入其他账号时，仅查询列表中指定账号的凭据；如需同时查询当前账号，须在列表中显式包含当前账号 UIN。</p><p>入参限制：每项为有效的数字 UIN 字符串，列表最多 100 项，重复项也计入数量限制。查询其他账号须具备相应的多账号管理权限。</p>
+    */
+    @SerializedName("OwnerUinList")
+    @Expose
+    private String [] OwnerUinList;
+
+    /**
      * Get <p>查询列表的起始位置，以0开始，不设置默认为0。</p> 
      * @return Offset <p>查询列表的起始位置，以0开始，不设置默认为0。</p>
      */
@@ -110,16 +117,16 @@ public class ListSecretsRequest extends AbstractModel {
     }
 
     /**
-     * Get <p>单次查询返回的最大数量，0或不设置则使用默认值 20。</p> 
-     * @return Limit <p>单次查询返回的最大数量，0或不设置则使用默认值 20。</p>
+     * Get <p>单次查询返回的最大数量。不传或传 0 时使用默认值 10。</p><p>当 OwnerUinList 包含其他账号时，最大值为 100，超过 100 返回 InvalidParameterValue。</p> 
+     * @return Limit <p>单次查询返回的最大数量。不传或传 0 时使用默认值 10。</p><p>当 OwnerUinList 包含其他账号时，最大值为 100，超过 100 返回 InvalidParameterValue。</p>
      */
     public Long getLimit() {
         return this.Limit;
     }
 
     /**
-     * Set <p>单次查询返回的最大数量，0或不设置则使用默认值 20。</p>
-     * @param Limit <p>单次查询返回的最大数量，0或不设置则使用默认值 20。</p>
+     * Set <p>单次查询返回的最大数量。不传或传 0 时使用默认值 10。</p><p>当 OwnerUinList 包含其他账号时，最大值为 100，超过 100 返回 InvalidParameterValue。</p>
+     * @param Limit <p>单次查询返回的最大数量。不传或传 0 时使用默认值 10。</p><p>当 OwnerUinList 包含其他账号时，最大值为 100，超过 100 返回 InvalidParameterValue。</p>
      */
     public void setLimit(Long Limit) {
         this.Limit = Limit;
@@ -253,6 +260,22 @@ public class ListSecretsRequest extends AbstractModel {
         this.InstanceID = InstanceID;
     }
 
+    /**
+     * Get <p>指定需要查询的凭据所属账号主账号 UIN 列表。不传或传空列表时，仅查询当前账号的凭据。传入其他账号时，仅查询列表中指定账号的凭据；如需同时查询当前账号，须在列表中显式包含当前账号 UIN。</p><p>入参限制：每项为有效的数字 UIN 字符串，列表最多 100 项，重复项也计入数量限制。查询其他账号须具备相应的多账号管理权限。</p> 
+     * @return OwnerUinList <p>指定需要查询的凭据所属账号主账号 UIN 列表。不传或传空列表时，仅查询当前账号的凭据。传入其他账号时，仅查询列表中指定账号的凭据；如需同时查询当前账号，须在列表中显式包含当前账号 UIN。</p><p>入参限制：每项为有效的数字 UIN 字符串，列表最多 100 项，重复项也计入数量限制。查询其他账号须具备相应的多账号管理权限。</p>
+     */
+    public String [] getOwnerUinList() {
+        return this.OwnerUinList;
+    }
+
+    /**
+     * Set <p>指定需要查询的凭据所属账号主账号 UIN 列表。不传或传空列表时，仅查询当前账号的凭据。传入其他账号时，仅查询列表中指定账号的凭据；如需同时查询当前账号，须在列表中显式包含当前账号 UIN。</p><p>入参限制：每项为有效的数字 UIN 字符串，列表最多 100 项，重复项也计入数量限制。查询其他账号须具备相应的多账号管理权限。</p>
+     * @param OwnerUinList <p>指定需要查询的凭据所属账号主账号 UIN 列表。不传或传空列表时，仅查询当前账号的凭据。传入其他账号时，仅查询列表中指定账号的凭据；如需同时查询当前账号，须在列表中显式包含当前账号 UIN。</p><p>入参限制：每项为有效的数字 UIN 字符串，列表最多 100 项，重复项也计入数量限制。查询其他账号须具备相应的多账号管理权限。</p>
+     */
+    public void setOwnerUinList(String [] OwnerUinList) {
+        this.OwnerUinList = OwnerUinList;
+    }
+
     public ListSecretsRequest() {
     }
 
@@ -294,6 +317,12 @@ public class ListSecretsRequest extends AbstractModel {
         if (source.InstanceID != null) {
             this.InstanceID = new String(source.InstanceID);
         }
+        if (source.OwnerUinList != null) {
+            this.OwnerUinList = new String[source.OwnerUinList.length];
+            for (int i = 0; i < source.OwnerUinList.length; i++) {
+                this.OwnerUinList[i] = new String(source.OwnerUinList[i]);
+            }
+        }
     }
 
 
@@ -311,6 +340,7 @@ public class ListSecretsRequest extends AbstractModel {
         this.setParamSimple(map, prefix + "ProductName", this.ProductName);
         this.setParamSimple(map, prefix + "EncryptType", this.EncryptType);
         this.setParamSimple(map, prefix + "InstanceID", this.InstanceID);
+        this.setParamArraySimple(map, prefix + "OwnerUinList.", this.OwnerUinList);
 
     }
 }

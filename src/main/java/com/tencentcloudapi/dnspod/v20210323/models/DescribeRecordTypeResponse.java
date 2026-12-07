@@ -24,7 +24,7 @@ import java.util.HashMap;
 public class DescribeRecordTypeResponse extends AbstractModel {
 
     /**
-    * 记录类型列表
+    * <p>记录类型列表</p>
     */
     @SerializedName("TypeList")
     @Expose
@@ -38,16 +38,16 @@ public class DescribeRecordTypeResponse extends AbstractModel {
     private String RequestId;
 
     /**
-     * Get 记录类型列表 
-     * @return TypeList 记录类型列表
+     * Get <p>记录类型列表</p> 
+     * @return TypeList <p>记录类型列表</p>
      */
     public String [] getTypeList() {
         return this.TypeList;
     }
 
     /**
-     * Set 记录类型列表
-     * @param TypeList 记录类型列表
+     * Set <p>记录类型列表</p>
+     * @param TypeList <p>记录类型列表</p>
      */
     public void setTypeList(String [] TypeList) {
         this.TypeList = TypeList;

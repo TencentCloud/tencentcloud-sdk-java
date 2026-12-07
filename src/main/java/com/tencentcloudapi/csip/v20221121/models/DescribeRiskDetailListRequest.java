@@ -24,7 +24,7 @@ import java.util.HashMap;
 public class DescribeRiskDetailListRequest extends AbstractModel {
 
     /**
-    * 风险规则ID
+    * <p>风险规则ID</p>
     */
     @SerializedName("RiskRuleId")
     @Expose
@@ -38,58 +38,58 @@ public class DescribeRiskDetailListRequest extends AbstractModel {
     private String [] MemberId;
 
     /**
-    * 过滤内容
+    * <p>过滤内容</p>
     */
     @SerializedName("Filters")
     @Expose
     private Filters [] Filters;
 
     /**
-    * 分页大小
+    * <p>分页大小</p>
     */
     @SerializedName("Limit")
     @Expose
     private Long Limit;
 
     /**
-    * 偏移量
+    * <p>偏移量</p>
     */
     @SerializedName("Offset")
     @Expose
     private Long Offset;
 
     /**
-    * 排序类型
+    * <p>排序类型</p>
     */
     @SerializedName("Order")
     @Expose
     private String Order;
 
     /**
-    * 排序字段
+    * <p>排序字段</p>
     */
     @SerializedName("By")
     @Expose
     private String By;
 
     /**
-    * 实例ID
+    * <p>实例ID</p>
     */
     @SerializedName("InstanceId")
     @Expose
     private String InstanceId;
 
     /**
-     * Get 风险规则ID 
-     * @return RiskRuleId 风险规则ID
+     * Get <p>风险规则ID</p> 
+     * @return RiskRuleId <p>风险规则ID</p>
      */
     public String getRiskRuleId() {
         return this.RiskRuleId;
     }
 
     /**
-     * Set 风险规则ID
-     * @param RiskRuleId 风险规则ID
+     * Set <p>风险规则ID</p>
+     * @param RiskRuleId <p>风险规则ID</p>
      */
     public void setRiskRuleId(String RiskRuleId) {
         this.RiskRuleId = RiskRuleId;
@@ -112,96 +112,96 @@ public class DescribeRiskDetailListRequest extends AbstractModel {
     }
 
     /**
-     * Get 过滤内容 
-     * @return Filters 过滤内容
+     * Get <p>过滤内容</p> 
+     * @return Filters <p>过滤内容</p>
      */
     public Filters [] getFilters() {
         return this.Filters;
     }
 
     /**
-     * Set 过滤内容
-     * @param Filters 过滤内容
+     * Set <p>过滤内容</p>
+     * @param Filters <p>过滤内容</p>
      */
     public void setFilters(Filters [] Filters) {
         this.Filters = Filters;
     }
 
     /**
-     * Get 分页大小 
-     * @return Limit 分页大小
+     * Get <p>分页大小</p> 
+     * @return Limit <p>分页大小</p>
      */
     public Long getLimit() {
         return this.Limit;
     }
 
     /**
-     * Set 分页大小
-     * @param Limit 分页大小
+     * Set <p>分页大小</p>
+     * @param Limit <p>分页大小</p>
      */
     public void setLimit(Long Limit) {
         this.Limit = Limit;
     }
 
     /**
-     * Get 偏移量 
-     * @return Offset 偏移量
+     * Get <p>偏移量</p> 
+     * @return Offset <p>偏移量</p>
      */
     public Long getOffset() {
         return this.Offset;
     }
 
     /**
-     * Set 偏移量
-     * @param Offset 偏移量
+     * Set <p>偏移量</p>
+     * @param Offset <p>偏移量</p>
      */
     public void setOffset(Long Offset) {
         this.Offset = Offset;
     }
 
     /**
-     * Get 排序类型 
-     * @return Order 排序类型
+     * Get <p>排序类型</p> 
+     * @return Order <p>排序类型</p>
      */
     public String getOrder() {
         return this.Order;
     }
 
     /**
-     * Set 排序类型
-     * @param Order 排序类型
+     * Set <p>排序类型</p>
+     * @param Order <p>排序类型</p>
      */
     public void setOrder(String Order) {
         this.Order = Order;
     }
 
     /**
-     * Get 排序字段 
-     * @return By 排序字段
+     * Get <p>排序字段</p> 
+     * @return By <p>排序字段</p>
      */
     public String getBy() {
         return this.By;
     }
 
     /**
-     * Set 排序字段
-     * @param By 排序字段
+     * Set <p>排序字段</p>
+     * @param By <p>排序字段</p>
      */
     public void setBy(String By) {
         this.By = By;
     }
 
     /**
-     * Get 实例ID 
-     * @return InstanceId 实例ID
+     * Get <p>实例ID</p> 
+     * @return InstanceId <p>实例ID</p>
      */
     public String getInstanceId() {
         return this.InstanceId;
     }
 
     /**
-     * Set 实例ID
-     * @param InstanceId 实例ID
+     * Set <p>实例ID</p>
+     * @param InstanceId <p>实例ID</p>
      */
     public void setInstanceId(String InstanceId) {
         this.InstanceId = InstanceId;

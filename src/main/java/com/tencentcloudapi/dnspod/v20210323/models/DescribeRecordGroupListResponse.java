@@ -24,7 +24,7 @@ import java.util.HashMap;
 public class DescribeRecordGroupListResponse extends AbstractModel {
 
     /**
-    * 分组列表
+    * <p>分组列表</p>
     */
     @SerializedName("GroupList")
     @Expose
@@ -38,16 +38,16 @@ public class DescribeRecordGroupListResponse extends AbstractModel {
     private String RequestId;
 
     /**
-     * Get 分组列表 
-     * @return GroupList 分组列表
+     * Get <p>分组列表</p> 
+     * @return GroupList <p>分组列表</p>
      */
     public RecordGroupInfo [] getGroupList() {
         return this.GroupList;
     }
 
     /**
-     * Set 分组列表
-     * @param GroupList 分组列表
+     * Set <p>分组列表</p>
+     * @param GroupList <p>分组列表</p>
      */
     public void setGroupList(RecordGroupInfo [] GroupList) {
         this.GroupList = GroupList;

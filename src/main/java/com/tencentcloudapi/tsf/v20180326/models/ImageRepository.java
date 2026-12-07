@@ -166,7 +166,9 @@ public class ImageRepository extends AbstractModel {
     /**
      * Get 仓库名,含命名空间,如tsf/nginx 
      * @return Reponame 仓库名,含命名空间,如tsf/nginx
+     * @deprecated
      */
+    @Deprecated
     public String getReponame() {
         return this.Reponame;
     }
@@ -174,7 +176,9 @@ public class ImageRepository extends AbstractModel {
     /**
      * Set 仓库名,含命名空间,如tsf/nginx
      * @param Reponame 仓库名,含命名空间,如tsf/nginx
+     * @deprecated
      */
+    @Deprecated
     public void setReponame(String Reponame) {
         this.Reponame = Reponame;
     }
@@ -182,7 +186,9 @@ public class ImageRepository extends AbstractModel {
     /**
      * Get 仓库类型 
      * @return Repotype 仓库类型
+     * @deprecated
      */
+    @Deprecated
     public String getRepotype() {
         return this.Repotype;
     }
@@ -190,7 +196,9 @@ public class ImageRepository extends AbstractModel {
     /**
      * Set 仓库类型
      * @param Repotype 仓库类型
+     * @deprecated
      */
+    @Deprecated
     public void setRepotype(String Repotype) {
         this.Repotype = Repotype;
     }

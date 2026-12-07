@@ -24,7 +24,7 @@ import java.util.HashMap;
 public class DescribeDomainAndRecordListResponse extends AbstractModel {
 
     /**
-    * 域名列表
+    * <p>域名列表</p>
     */
     @SerializedName("DetailList")
     @Expose
@@ -38,16 +38,16 @@ public class DescribeDomainAndRecordListResponse extends AbstractModel {
     private String RequestId;
 
     /**
-     * Get 域名列表 
-     * @return DetailList 域名列表
+     * Get <p>域名列表</p> 
+     * @return DetailList <p>域名列表</p>
      */
     public BatchSearchDomainInfo [] getDetailList() {
         return this.DetailList;
     }
 
     /**
-     * Set 域名列表
-     * @param DetailList 域名列表
+     * Set <p>域名列表</p>
+     * @param DetailList <p>域名列表</p>
      */
     public void setDetailList(BatchSearchDomainInfo [] DetailList) {
         this.DetailList = DetailList;
