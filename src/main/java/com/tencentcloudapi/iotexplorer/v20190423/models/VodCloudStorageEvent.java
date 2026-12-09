@@ -66,6 +66,20 @@ public class VodCloudStorageEvent extends AbstractModel {
     private Boolean IsStaticEvent;
 
     /**
+    * <p>事件自定义参数</p>
+    */
+    @SerializedName("Data")
+    @Expose
+    private String Data;
+
+    /**
+    * <p>事件录像上传状态，Finished: 全部上传成功 Partial: 部分上传成功 Failed: 上传失败</p>
+    */
+    @SerializedName("UploadStatus")
+    @Expose
+    private String UploadStatus;
+
+    /**
      * Get <p>事件id</p> 
      * @return EventId <p>事件id</p>
      */
@@ -161,6 +175,38 @@ public class VodCloudStorageEvent extends AbstractModel {
         this.IsStaticEvent = IsStaticEvent;
     }
 
+    /**
+     * Get <p>事件自定义参数</p> 
+     * @return Data <p>事件自定义参数</p>
+     */
+    public String getData() {
+        return this.Data;
+    }
+
+    /**
+     * Set <p>事件自定义参数</p>
+     * @param Data <p>事件自定义参数</p>
+     */
+    public void setData(String Data) {
+        this.Data = Data;
+    }
+
+    /**
+     * Get <p>事件录像上传状态，Finished: 全部上传成功 Partial: 部分上传成功 Failed: 上传失败</p> 
+     * @return UploadStatus <p>事件录像上传状态，Finished: 全部上传成功 Partial: 部分上传成功 Failed: 上传失败</p>
+     */
+    public String getUploadStatus() {
+        return this.UploadStatus;
+    }
+
+    /**
+     * Set <p>事件录像上传状态，Finished: 全部上传成功 Partial: 部分上传成功 Failed: 上传失败</p>
+     * @param UploadStatus <p>事件录像上传状态，Finished: 全部上传成功 Partial: 部分上传成功 Failed: 上传失败</p>
+     */
+    public void setUploadStatus(String UploadStatus) {
+        this.UploadStatus = UploadStatus;
+    }
+
     public VodCloudStorageEvent() {
     }
 
@@ -190,6 +236,12 @@ public class VodCloudStorageEvent extends AbstractModel {
         if (source.IsStaticEvent != null) {
             this.IsStaticEvent = new Boolean(source.IsStaticEvent);
         }
+        if (source.Data != null) {
+            this.Data = new String(source.Data);
+        }
+        if (source.UploadStatus != null) {
+            this.UploadStatus = new String(source.UploadStatus);
+        }
     }
 
 
@@ -203,6 +255,8 @@ public class VodCloudStorageEvent extends AbstractModel {
         this.setParamSimple(map, prefix + "EventEndTime", this.EventEndTime);
         this.setParamArrayObj(map, prefix + "VideoList.", this.VideoList);
         this.setParamSimple(map, prefix + "IsStaticEvent", this.IsStaticEvent);
+        this.setParamSimple(map, prefix + "Data", this.Data);
+        this.setParamSimple(map, prefix + "UploadStatus", this.UploadStatus);
 
     }
 }

@@ -24,69 +24,69 @@ import java.util.HashMap;
 public class PutReservedConcurrencyConfigRequest extends AbstractModel {
 
     /**
-    * 需要设置最大独占配额的函数的名称
+    * <p>需要设置最大独占配额的函数的名称</p>
     */
     @SerializedName("FunctionName")
     @Expose
     private String FunctionName;
 
     /**
-    * 函数最大独占配额，注：函数的最大独占配额内存总和上限：用户总并发内存配额 - 12800
+    * <p>函数最大独占配额，取值为非负整数，单位为 MB。实际可配置额度受账号、命名空间的可用配额和函数当前并发配置限制。传入 0 表示尝试将最大独占配额设为 0。如需解除最大独占配额，请调用 DeleteReservedConcurrencyConfig。</p>
     */
     @SerializedName("ReservedConcurrencyMem")
     @Expose
     private Long ReservedConcurrencyMem;
 
     /**
-    * 函数所属命名空间，默认为default
+    * <p>函数所属命名空间，默认为default</p>
     */
     @SerializedName("Namespace")
     @Expose
     private String Namespace;
 
     /**
-     * Get 需要设置最大独占配额的函数的名称 
-     * @return FunctionName 需要设置最大独占配额的函数的名称
+     * Get <p>需要设置最大独占配额的函数的名称</p> 
+     * @return FunctionName <p>需要设置最大独占配额的函数的名称</p>
      */
     public String getFunctionName() {
         return this.FunctionName;
     }
 
     /**
-     * Set 需要设置最大独占配额的函数的名称
-     * @param FunctionName 需要设置最大独占配额的函数的名称
+     * Set <p>需要设置最大独占配额的函数的名称</p>
+     * @param FunctionName <p>需要设置最大独占配额的函数的名称</p>
      */
     public void setFunctionName(String FunctionName) {
         this.FunctionName = FunctionName;
     }
 
     /**
-     * Get 函数最大独占配额，注：函数的最大独占配额内存总和上限：用户总并发内存配额 - 12800 
-     * @return ReservedConcurrencyMem 函数最大独占配额，注：函数的最大独占配额内存总和上限：用户总并发内存配额 - 12800
+     * Get <p>函数最大独占配额，取值为非负整数，单位为 MB。实际可配置额度受账号、命名空间的可用配额和函数当前并发配置限制。传入 0 表示尝试将最大独占配额设为 0。如需解除最大独占配额，请调用 DeleteReservedConcurrencyConfig。</p> 
+     * @return ReservedConcurrencyMem <p>函数最大独占配额，取值为非负整数，单位为 MB。实际可配置额度受账号、命名空间的可用配额和函数当前并发配置限制。传入 0 表示尝试将最大独占配额设为 0。如需解除最大独占配额，请调用 DeleteReservedConcurrencyConfig。</p>
      */
     public Long getReservedConcurrencyMem() {
         return this.ReservedConcurrencyMem;
     }
 
     /**
-     * Set 函数最大独占配额，注：函数的最大独占配额内存总和上限：用户总并发内存配额 - 12800
-     * @param ReservedConcurrencyMem 函数最大独占配额，注：函数的最大独占配额内存总和上限：用户总并发内存配额 - 12800
+     * Set <p>函数最大独占配额，取值为非负整数，单位为 MB。实际可配置额度受账号、命名空间的可用配额和函数当前并发配置限制。传入 0 表示尝试将最大独占配额设为 0。如需解除最大独占配额，请调用 DeleteReservedConcurrencyConfig。</p>
+     * @param ReservedConcurrencyMem <p>函数最大独占配额，取值为非负整数，单位为 MB。实际可配置额度受账号、命名空间的可用配额和函数当前并发配置限制。传入 0 表示尝试将最大独占配额设为 0。如需解除最大独占配额，请调用 DeleteReservedConcurrencyConfig。</p>
      */
     public void setReservedConcurrencyMem(Long ReservedConcurrencyMem) {
         this.ReservedConcurrencyMem = ReservedConcurrencyMem;
     }
 
     /**
-     * Get 函数所属命名空间，默认为default 
-     * @return Namespace 函数所属命名空间，默认为default
+     * Get <p>函数所属命名空间，默认为default</p> 
+     * @return Namespace <p>函数所属命名空间，默认为default</p>
      */
     public String getNamespace() {
         return this.Namespace;
     }
 
     /**
-     * Set 函数所属命名空间，默认为default
-     * @param Namespace 函数所属命名空间，默认为default
+     * Set <p>函数所属命名空间，默认为default</p>
+     * @param Namespace <p>函数所属命名空间，默认为default</p>
      */
     public void setNamespace(String Namespace) {
         this.Namespace = Namespace;

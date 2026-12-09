@@ -31,21 +31,21 @@ public class AIGWSensitiveWordRoute extends AbstractModel {
     private Boolean Enabled;
 
     /**
-    * <p>命中敏感词后的候选模型服务 ID 列表。Enabled=true 时必填，成员不得为空或重复；数量受网关模型服务绑定配额限制。</p>
+    * <p>模型API ID列表</p>
     */
     @SerializedName("ModelServiceRefs")
     @Expose
     private String [] ModelServiceRefs;
 
     /**
-    * <p>与 ModelServiceRefs 一一对应的模型服务名称列表，仅由查询接口返回；不作为请求路由配置。</p>
+    * <p>查询接口会返回模型API的Name列表</p>
     */
     @SerializedName("ModelServiceNames")
     @Expose
     private String [] ModelServiceNames;
 
     /**
-    * <p>路由方法</p><p>枚举值：</p><ul><li>Weighted： 权重路由</li><li>ModelName： 按模型名称路由</li></ul>
+    * <p>路由方式</p><p>枚举值：</p><ul><li>Weighted： 权重路由</li><li>ModelName： 按模型名称路由</li></ul>
     */
     @SerializedName("SelectedTypes")
     @Expose
@@ -59,7 +59,7 @@ public class AIGWSensitiveWordRoute extends AbstractModel {
     private CloudNativeAPIGatewayLLMModelServiceRouteWeightedStrategy [] WeightedConfig;
 
     /**
-    * <p>按请求模型名称匹配目标模型服务的路由配置，在 SelectedTypes=[ModelName] 时使用。</p>
+    * <p>路由名称路由配置</p>
     */
     @SerializedName("ModelNameConfig")
     @Expose
@@ -89,48 +89,48 @@ public class AIGWSensitiveWordRoute extends AbstractModel {
     }
 
     /**
-     * Get <p>命中敏感词后的候选模型服务 ID 列表。Enabled=true 时必填，成员不得为空或重复；数量受网关模型服务绑定配额限制。</p> 
-     * @return ModelServiceRefs <p>命中敏感词后的候选模型服务 ID 列表。Enabled=true 时必填，成员不得为空或重复；数量受网关模型服务绑定配额限制。</p>
+     * Get <p>模型API ID列表</p> 
+     * @return ModelServiceRefs <p>模型API ID列表</p>
      */
     public String [] getModelServiceRefs() {
         return this.ModelServiceRefs;
     }
 
     /**
-     * Set <p>命中敏感词后的候选模型服务 ID 列表。Enabled=true 时必填，成员不得为空或重复；数量受网关模型服务绑定配额限制。</p>
-     * @param ModelServiceRefs <p>命中敏感词后的候选模型服务 ID 列表。Enabled=true 时必填，成员不得为空或重复；数量受网关模型服务绑定配额限制。</p>
+     * Set <p>模型API ID列表</p>
+     * @param ModelServiceRefs <p>模型API ID列表</p>
      */
     public void setModelServiceRefs(String [] ModelServiceRefs) {
         this.ModelServiceRefs = ModelServiceRefs;
     }
 
     /**
-     * Get <p>与 ModelServiceRefs 一一对应的模型服务名称列表，仅由查询接口返回；不作为请求路由配置。</p> 
-     * @return ModelServiceNames <p>与 ModelServiceRefs 一一对应的模型服务名称列表，仅由查询接口返回；不作为请求路由配置。</p>
+     * Get <p>查询接口会返回模型API的Name列表</p> 
+     * @return ModelServiceNames <p>查询接口会返回模型API的Name列表</p>
      */
     public String [] getModelServiceNames() {
         return this.ModelServiceNames;
     }
 
     /**
-     * Set <p>与 ModelServiceRefs 一一对应的模型服务名称列表，仅由查询接口返回；不作为请求路由配置。</p>
-     * @param ModelServiceNames <p>与 ModelServiceRefs 一一对应的模型服务名称列表，仅由查询接口返回；不作为请求路由配置。</p>
+     * Set <p>查询接口会返回模型API的Name列表</p>
+     * @param ModelServiceNames <p>查询接口会返回模型API的Name列表</p>
      */
     public void setModelServiceNames(String [] ModelServiceNames) {
         this.ModelServiceNames = ModelServiceNames;
     }
 
     /**
-     * Get <p>路由方法</p><p>枚举值：</p><ul><li>Weighted： 权重路由</li><li>ModelName： 按模型名称路由</li></ul> 
-     * @return SelectedTypes <p>路由方法</p><p>枚举值：</p><ul><li>Weighted： 权重路由</li><li>ModelName： 按模型名称路由</li></ul>
+     * Get <p>路由方式</p><p>枚举值：</p><ul><li>Weighted： 权重路由</li><li>ModelName： 按模型名称路由</li></ul> 
+     * @return SelectedTypes <p>路由方式</p><p>枚举值：</p><ul><li>Weighted： 权重路由</li><li>ModelName： 按模型名称路由</li></ul>
      */
     public String [] getSelectedTypes() {
         return this.SelectedTypes;
     }
 
     /**
-     * Set <p>路由方法</p><p>枚举值：</p><ul><li>Weighted： 权重路由</li><li>ModelName： 按模型名称路由</li></ul>
-     * @param SelectedTypes <p>路由方法</p><p>枚举值：</p><ul><li>Weighted： 权重路由</li><li>ModelName： 按模型名称路由</li></ul>
+     * Set <p>路由方式</p><p>枚举值：</p><ul><li>Weighted： 权重路由</li><li>ModelName： 按模型名称路由</li></ul>
+     * @param SelectedTypes <p>路由方式</p><p>枚举值：</p><ul><li>Weighted： 权重路由</li><li>ModelName： 按模型名称路由</li></ul>
      */
     public void setSelectedTypes(String [] SelectedTypes) {
         this.SelectedTypes = SelectedTypes;
@@ -153,16 +153,16 @@ public class AIGWSensitiveWordRoute extends AbstractModel {
     }
 
     /**
-     * Get <p>按请求模型名称匹配目标模型服务的路由配置，在 SelectedTypes=[ModelName] 时使用。</p> 
-     * @return ModelNameConfig <p>按请求模型名称匹配目标模型服务的路由配置，在 SelectedTypes=[ModelName] 时使用。</p>
+     * Get <p>路由名称路由配置</p> 
+     * @return ModelNameConfig <p>路由名称路由配置</p>
      */
     public CloudNativeAPIGatewayLLMModelServiceRouteModelNameStrategy [] getModelNameConfig() {
         return this.ModelNameConfig;
     }
 
     /**
-     * Set <p>按请求模型名称匹配目标模型服务的路由配置，在 SelectedTypes=[ModelName] 时使用。</p>
-     * @param ModelNameConfig <p>按请求模型名称匹配目标模型服务的路由配置，在 SelectedTypes=[ModelName] 时使用。</p>
+     * Set <p>路由名称路由配置</p>
+     * @param ModelNameConfig <p>路由名称路由配置</p>
      */
     public void setModelNameConfig(CloudNativeAPIGatewayLLMModelServiceRouteModelNameStrategy [] ModelNameConfig) {
         this.ModelNameConfig = ModelNameConfig;

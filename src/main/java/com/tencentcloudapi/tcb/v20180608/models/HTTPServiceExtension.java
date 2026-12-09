@@ -38,7 +38,7 @@ public class HTTPServiceExtension extends AbstractModel {
     private HTTPServiceCacheSet Cache;
 
     /**
-    * <p>安全防控配置，支持 RefererControl 防盗链、IPControl IP 黑白名单、UAControl UA 过滤三个模块</p>
+    * <p>安全防护配置。BASIC 支持 Referer、客户端 IP、UA 防护；PRECISE 支持 URL 路径、完整 URI、请求方法、Host、客户端 IP、Referer、UA 及自定义请求头条件</p>
     */
     @SerializedName("Security")
     @Expose
@@ -77,16 +77,16 @@ public class HTTPServiceExtension extends AbstractModel {
     }
 
     /**
-     * Get <p>安全防控配置，支持 RefererControl 防盗链、IPControl IP 黑白名单、UAControl UA 过滤三个模块</p> 
-     * @return Security <p>安全防控配置，支持 RefererControl 防盗链、IPControl IP 黑白名单、UAControl UA 过滤三个模块</p>
+     * Get <p>安全防护配置。BASIC 支持 Referer、客户端 IP、UA 防护；PRECISE 支持 URL 路径、完整 URI、请求方法、Host、客户端 IP、Referer、UA 及自定义请求头条件</p> 
+     * @return Security <p>安全防护配置。BASIC 支持 Referer、客户端 IP、UA 防护；PRECISE 支持 URL 路径、完整 URI、请求方法、Host、客户端 IP、Referer、UA 及自定义请求头条件</p>
      */
     public HTTPServiceSecuritySet getSecurity() {
         return this.Security;
     }
 
     /**
-     * Set <p>安全防控配置，支持 RefererControl 防盗链、IPControl IP 黑白名单、UAControl UA 过滤三个模块</p>
-     * @param Security <p>安全防控配置，支持 RefererControl 防盗链、IPControl IP 黑白名单、UAControl UA 过滤三个模块</p>
+     * Set <p>安全防护配置。BASIC 支持 Referer、客户端 IP、UA 防护；PRECISE 支持 URL 路径、完整 URI、请求方法、Host、客户端 IP、Referer、UA 及自定义请求头条件</p>
+     * @param Security <p>安全防护配置。BASIC 支持 Referer、客户端 IP、UA 防护；PRECISE 支持 URL 路径、完整 URI、请求方法、Host、客户端 IP、Referer、UA 及自定义请求头条件</p>
      */
     public void setSecurity(HTTPServiceSecuritySet Security) {
         this.Security = Security;

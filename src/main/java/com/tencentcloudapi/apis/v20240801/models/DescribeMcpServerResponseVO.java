@@ -248,7 +248,7 @@ public class DescribeMcpServerResponseVO extends AbstractModel {
     private String HttpHostType;
 
     /**
-    * <p>请求的超时时间</p>
+    * <p>请求的超时时间，单位：秒</p><p>单位：秒</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("Timeout")
@@ -948,9 +948,9 @@ public class DescribeMcpServerResponseVO extends AbstractModel {
     }
 
     /**
-     * Get <p>请求的超时时间</p>
+     * Get <p>请求的超时时间，单位：秒</p><p>单位：秒</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return Timeout <p>请求的超时时间</p>
+     * @return Timeout <p>请求的超时时间，单位：秒</p><p>单位：秒</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public Long getTimeout() {
@@ -958,9 +958,9 @@ public class DescribeMcpServerResponseVO extends AbstractModel {
     }
 
     /**
-     * Set <p>请求的超时时间</p>
+     * Set <p>请求的超时时间，单位：秒</p><p>单位：秒</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param Timeout <p>请求的超时时间</p>
+     * @param Timeout <p>请求的超时时间，单位：秒</p><p>单位：秒</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setTimeout(Long Timeout) {

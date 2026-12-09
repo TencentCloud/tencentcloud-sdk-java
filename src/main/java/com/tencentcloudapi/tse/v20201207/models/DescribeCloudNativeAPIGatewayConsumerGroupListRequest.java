@@ -31,14 +31,14 @@ public class DescribeCloudNativeAPIGatewayConsumerGroupListRequest extends Abstr
     private String GatewayId;
 
     /**
-    * <p>每页条数，范围 [1, 100]，默认 10。</p>
+    * <p>必填，每页条数范围 [1, 100]，作用于整个合并列表。</p>
     */
     @SerializedName("Limit")
     @Expose
     private Long Limit;
 
     /**
-    * <p>起始位置，从 0 开始。</p>
+    * <p>整个合并列表的起始位置，从 0 开始。</p>
     */
     @SerializedName("Offset")
     @Expose
@@ -61,32 +61,32 @@ public class DescribeCloudNativeAPIGatewayConsumerGroupListRequest extends Abstr
     }
 
     /**
-     * Get <p>每页条数，范围 [1, 100]，默认 10。</p> 
-     * @return Limit <p>每页条数，范围 [1, 100]，默认 10。</p>
+     * Get <p>必填，每页条数范围 [1, 100]，作用于整个合并列表。</p> 
+     * @return Limit <p>必填，每页条数范围 [1, 100]，作用于整个合并列表。</p>
      */
     public Long getLimit() {
         return this.Limit;
     }
 
     /**
-     * Set <p>每页条数，范围 [1, 100]，默认 10。</p>
-     * @param Limit <p>每页条数，范围 [1, 100]，默认 10。</p>
+     * Set <p>必填，每页条数范围 [1, 100]，作用于整个合并列表。</p>
+     * @param Limit <p>必填，每页条数范围 [1, 100]，作用于整个合并列表。</p>
      */
     public void setLimit(Long Limit) {
         this.Limit = Limit;
     }
 
     /**
-     * Get <p>起始位置，从 0 开始。</p> 
-     * @return Offset <p>起始位置，从 0 开始。</p>
+     * Get <p>整个合并列表的起始位置，从 0 开始。</p> 
+     * @return Offset <p>整个合并列表的起始位置，从 0 开始。</p>
      */
     public Long getOffset() {
         return this.Offset;
     }
 
     /**
-     * Set <p>起始位置，从 0 开始。</p>
-     * @param Offset <p>起始位置，从 0 开始。</p>
+     * Set <p>整个合并列表的起始位置，从 0 开始。</p>
+     * @param Offset <p>整个合并列表的起始位置，从 0 开始。</p>
      */
     public void setOffset(Long Offset) {
         this.Offset = Offset;

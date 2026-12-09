@@ -108,6 +108,13 @@ public class StartSandboxInstanceRequest extends AbstractModel {
     private String StartMode;
 
     /**
+    * <p>桌面电脑环境类沙箱配置</p>
+    */
+    @SerializedName("ComputerConfiguration")
+    @Expose
+    private ComputerConfiguration ComputerConfiguration;
+
+    /**
      * Get <p>沙箱工具 ID，与 ToolName 至少有一个要填</p> 
      * @return ToolId <p>沙箱工具 ID，与 ToolName 至少有一个要填</p>
      */
@@ -299,6 +306,22 @@ public class StartSandboxInstanceRequest extends AbstractModel {
         this.StartMode = StartMode;
     }
 
+    /**
+     * Get <p>桌面电脑环境类沙箱配置</p> 
+     * @return ComputerConfiguration <p>桌面电脑环境类沙箱配置</p>
+     */
+    public ComputerConfiguration getComputerConfiguration() {
+        return this.ComputerConfiguration;
+    }
+
+    /**
+     * Set <p>桌面电脑环境类沙箱配置</p>
+     * @param ComputerConfiguration <p>桌面电脑环境类沙箱配置</p>
+     */
+    public void setComputerConfiguration(ComputerConfiguration ComputerConfiguration) {
+        this.ComputerConfiguration = ComputerConfiguration;
+    }
+
     public StartSandboxInstanceRequest() {
     }
 
@@ -352,6 +375,9 @@ public class StartSandboxInstanceRequest extends AbstractModel {
         if (source.StartMode != null) {
             this.StartMode = new String(source.StartMode);
         }
+        if (source.ComputerConfiguration != null) {
+            this.ComputerConfiguration = new ComputerConfiguration(source.ComputerConfiguration);
+        }
     }
 
 
@@ -371,6 +397,7 @@ public class StartSandboxInstanceRequest extends AbstractModel {
         this.setParamArrayObj(map, prefix + "Metadata.", this.Metadata);
         this.setParamArrayObj(map, prefix + "StorageMounts.", this.StorageMounts);
         this.setParamSimple(map, prefix + "StartMode", this.StartMode);
+        this.setParamObj(map, prefix + "ComputerConfiguration.", this.ComputerConfiguration);
 
     }
 }

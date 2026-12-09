@@ -39,6 +39,17 @@ public class MakersClient extends AbstractClient{
     }
 
     /**
+     *把 READY 的库绑到同站点项目。下次部署按别名注入 {Alias}_URL、{Alias}_PUBLISHABLE_KEY、{Alias}_SECRET_KEY。别名缺省 MY_PG。
+     * @param req BindDatabaseRequest
+     * @return BindDatabaseResponse
+     * @throws TencentCloudSDKException
+     */
+    public BindDatabaseResponse BindDatabase(BindDatabaseRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "BindDatabase", BindDatabaseResponse.class);
+    }
+
+    /**
      *封禁或解封当前账号指定站点下的项目及域名。Status 支持 Ban或Normal。
      * @param req BlockProjectRequest
      * @return BlockProjectResponse
@@ -58,6 +69,17 @@ public class MakersClient extends AbstractClient{
     public CancelDeploymentResponse CancelDeployment(CancelDeploymentRequest req) throws TencentCloudSDKException{
         req.setSkipSign(false);
         return this.internalRequest(req, "CancelDeployment", CancelDeploymentResponse.class);
+    }
+
+    /**
+     *创建平台托管 PostgreSQL。同步完成，成功时 Status 为 READY。库地域用 DatabaseRegion，不能用公共参数 Region。可选在就绪后绑定到项目。
+     * @param req CreateDatabaseRequest
+     * @return CreateDatabaseResponse
+     * @throws TencentCloudSDKException
+     */
+    public CreateDatabaseResponse CreateDatabase(CreateDatabaseRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "CreateDatabase", CreateDatabaseResponse.class);
     }
 
     /**
@@ -105,6 +127,17 @@ public class MakersClient extends AbstractClient{
     }
 
     /**
+     *删除平台托管 PostgreSQL。已经是 DELETED 时直接成功。MIGRATING 时拒绝。
+     * @param req DeleteDatabaseRequest
+     * @return DeleteDatabaseResponse
+     * @throws TencentCloudSDKException
+     */
+    public DeleteDatabaseResponse DeleteDatabase(DeleteDatabaseRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DeleteDatabase", DeleteDatabaseResponse.class);
+    }
+
+    /**
      *删除项目。进行中的构建会阻止删除。
      * @param req DeleteProjectRequest
      * @return DeleteProjectResponse
@@ -149,6 +182,50 @@ public class MakersClient extends AbstractClient{
     }
 
     /**
+     *查询站点维度 Agent 调用、模型调用、错误率、平均耗时、Token 消耗 KPI 概览、时序图表及按项目分页明细。
+     * @param req DescribeAgentMetricsByZoneRequest
+     * @return DescribeAgentMetricsByZoneResponse
+     * @throws TencentCloudSDKException
+     */
+    public DescribeAgentMetricsByZoneResponse DescribeAgentMetricsByZone(DescribeAgentMetricsByZoneRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DescribeAgentMetricsByZone", DescribeAgentMetricsByZoneResponse.class);
+    }
+
+    /**
+     *查询站点或指定项目下 Blob 的读写请求次数、上下行流量时序以及存储容量快照曲线。
+     * @param req DescribeBlobStatsRequest
+     * @return DescribeBlobStatsResponse
+     * @throws TencentCloudSDKException
+     */
+    public DescribeBlobStatsResponse DescribeBlobStats(DescribeBlobStatsRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DescribeBlobStats", DescribeBlobStatsResponse.class);
+    }
+
+    /**
+     *查询云函数或 Agent 的调用次数、执行时长、内存占用、资源使用量、状态码分布、错误率与路径 Top 时序数据。
+     * @param req DescribeCloudFunctionMetricsRequest
+     * @return DescribeCloudFunctionMetricsResponse
+     * @throws TencentCloudSDKException
+     */
+    public DescribeCloudFunctionMetricsResponse DescribeCloudFunctionMetrics(DescribeCloudFunctionMetricsRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DescribeCloudFunctionMetrics", DescribeCloudFunctionMetricsResponse.class);
+    }
+
+    /**
+     *查询指定时间范围内站点下各项目的云函数或 Agent 请求总数，按请求数倒序返回最多 1000 个项目。
+     * @param req DescribeCloudFunctionProjectRequestCountRequest
+     * @return DescribeCloudFunctionProjectRequestCountResponse
+     * @throws TencentCloudSDKException
+     */
+    public DescribeCloudFunctionProjectRequestCountResponse DescribeCloudFunctionProjectRequestCount(DescribeCloudFunctionProjectRequestCountRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DescribeCloudFunctionProjectRequestCount", DescribeCloudFunctionProjectRequestCountResponse.class);
+    }
+
+    /**
      *获取上传制品用的 COS 桶、地域、目标路径和临时密钥。
      * @param req DescribeCosTempTokenRequest
      * @return DescribeCosTempTokenResponse
@@ -157,6 +234,61 @@ public class MakersClient extends AbstractClient{
     public DescribeCosTempTokenResponse DescribeCosTempToken(DescribeCosTempTokenRequest req) throws TencentCloudSDKException{
         req.setSkipSign(false);
         return this.internalRequest(req, "DescribeCosTempToken", DescribeCosTempTokenResponse.class);
+    }
+
+    /**
+     *列出某库已绑定的项目，按绑定时间降序。
+     * @param req DescribeDatabaseBindingsRequest
+     * @return DescribeDatabaseBindingsResponse
+     * @throws TencentCloudSDKException
+     */
+    public DescribeDatabaseBindingsResponse DescribeDatabaseBindings(DescribeDatabaseBindingsRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DescribeDatabaseBindings", DescribeDatabaseBindingsResponse.class);
+    }
+
+    /**
+     *查询单个平台托管 PostgreSQL。不存在或不属于当前账号时返回 InvalidParameter。
+     * @param req DescribeDatabaseDetailRequest
+     * @return DescribeDatabaseDetailResponse
+     * @throws TencentCloudSDKException
+     */
+    public DescribeDatabaseDetailResponse DescribeDatabaseDetail(DescribeDatabaseDetailRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DescribeDatabaseDetail", DescribeDatabaseDetailResponse.class);
+    }
+
+    /**
+     *列出 public 下的表和视图。库必须 READY。
+     * @param req DescribeDatabaseObjectsRequest
+     * @return DescribeDatabaseObjectsResponse
+     * @throws TencentCloudSDKException
+     */
+    public DescribeDatabaseObjectsResponse DescribeDatabaseObjects(DescribeDatabaseObjectsRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DescribeDatabaseObjects", DescribeDatabaseObjectsResponse.class);
+    }
+
+    /**
+     *查询账号库数配额。Used 按 AppId 统计未删除的库。Limit 由入参 Plan 决定，缺省 plan-free。
+     * @param req DescribeDatabaseQuotaRequest
+     * @return DescribeDatabaseQuotaResponse
+     * @throws TencentCloudSDKException
+     */
+    public DescribeDatabaseQuotaResponse DescribeDatabaseQuota(DescribeDatabaseQuotaRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DescribeDatabaseQuota", DescribeDatabaseQuotaResponse.class);
+    }
+
+    /**
+     *列出该 AppId 下未删除的库，按创建时间降序。不传 PageSize 时返回全部。
+     * @param req DescribeDatabasesRequest
+     * @return DescribeDatabasesResponse
+     * @throws TencentCloudSDKException
+     */
+    public DescribeDatabasesResponse DescribeDatabases(DescribeDatabasesRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DescribeDatabases", DescribeDatabasesResponse.class);
     }
 
     /**
@@ -193,6 +325,17 @@ public class MakersClient extends AbstractClient{
     }
 
     /**
+     *列出某项目已绑定的库，按绑定时间降序。已删除的库不出现。
+     * @param req DescribeProjectDatabasesRequest
+     * @return DescribeProjectDatabasesResponse
+     * @throws TencentCloudSDKException
+     */
+    public DescribeProjectDatabasesResponse DescribeProjectDatabases(DescribeProjectDatabasesRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DescribeProjectDatabases", DescribeProjectDatabasesResponse.class);
+    }
+
+    /**
      *查询项目环境变量。不传 Env 时返回全部作用域。
      * @param req DescribeProjectEnvsRequest
      * @return DescribeProjectEnvsResponse
@@ -215,6 +358,39 @@ public class MakersClient extends AbstractClient{
     }
 
     /**
+     *查询站点或项目下边缘函数的执行次数、CPU 耗时、挂钟耗时及分位时序数据。
+     * @param req DescribeTimingFunctionAnalysisDataRequest
+     * @return DescribeTimingFunctionAnalysisDataResponse
+     * @throws TencentCloudSDKException
+     */
+    public DescribeTimingFunctionAnalysisDataResponse DescribeTimingFunctionAnalysisData(DescribeTimingFunctionAnalysisDataRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DescribeTimingFunctionAnalysisData", DescribeTimingFunctionAnalysisDataResponse.class);
+    }
+
+    /**
+     *查询站点或项目下边缘函数总请求数、执行成功数与执行异常数三条时序曲线。
+     * @param req DescribeTimingFunctionRequestCountDataRequest
+     * @return DescribeTimingFunctionRequestCountDataResponse
+     * @throws TencentCloudSDKException
+     */
+    public DescribeTimingFunctionRequestCountDataResponse DescribeTimingFunctionRequestCountData(DescribeTimingFunctionRequestCountDataRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DescribeTimingFunctionRequestCountData", DescribeTimingFunctionRequestCountDataResponse.class);
+    }
+
+    /**
+     *查询站点或指定项目下 1XX、2XX、3XX、4XX、5XX 五类 L7 状态码请求数时序曲线。
+     * @param req DescribeTimingL7StatusCategoryDataRequest
+     * @return DescribeTimingL7StatusCategoryDataResponse
+     * @throws TencentCloudSDKException
+     */
+    public DescribeTimingL7StatusCategoryDataResponse DescribeTimingL7StatusCategoryData(DescribeTimingL7StatusCategoryDataRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DescribeTimingL7StatusCategoryData", DescribeTimingL7StatusCategoryDataResponse.class);
+    }
+
+    /**
      *查询项目在站点下的自定义域名和预设域名。
      * @param req DescribeZoneCustomDomainsRequest
      * @return DescribeZoneCustomDomainsResponse
@@ -223,6 +399,39 @@ public class MakersClient extends AbstractClient{
     public DescribeZoneCustomDomainsResponse DescribeZoneCustomDomains(DescribeZoneCustomDomainsRequest req) throws TencentCloudSDKException{
         req.setSkipSign(false);
         return this.internalRequest(req, "DescribeZoneCustomDomains", DescribeZoneCustomDomainsResponse.class);
+    }
+
+    /**
+     *查询 Makers 站点级 L7 访问时序数据（流量、请求数、带宽），后台自动合并泛域名与非泛域名用量。
+     * @param req DescribeZoneL7AnalysisDataRequest
+     * @return DescribeZoneL7AnalysisDataResponse
+     * @throws TencentCloudSDKException
+     */
+    public DescribeZoneL7AnalysisDataResponse DescribeZoneL7AnalysisData(DescribeZoneL7AnalysisDataRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DescribeZoneL7AnalysisData", DescribeZoneL7AnalysisDataResponse.class);
+    }
+
+    /**
+     *通过客户本身的 admin 账号来执行 PostgreSQL 数据库的管理操作。
+     * @param req ExecuteDatabaseStatementRequest
+     * @return ExecuteDatabaseStatementResponse
+     * @throws TencentCloudSDKException
+     */
+    public ExecuteDatabaseStatementResponse ExecuteDatabaseStatement(ExecuteDatabaseStatementRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "ExecuteDatabaseStatement", ExecuteDatabaseStatementResponse.class);
+    }
+
+    /**
+     *修改已有绑定的别名。别名不变时直接成功。没有这条绑定返回 ResourceNotFound。
+     * @param req ModifyDatabaseBindingRequest
+     * @return ModifyDatabaseBindingResponse
+     * @throws TencentCloudSDKException
+     */
+    public ModifyDatabaseBindingResponse ModifyDatabaseBinding(ModifyDatabaseBindingRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "ModifyDatabaseBinding", ModifyDatabaseBindingResponse.class);
     }
 
     /**
@@ -259,6 +468,17 @@ public class MakersClient extends AbstractClient{
     }
 
     /**
+     *下发 Data API 的 pk_、sk_ 和地址。库必须 READY。Scope 只接受 authenticator。不返回数据库密码。
+     * @param req RevealDatabaseCredentialRequest
+     * @return RevealDatabaseCredentialResponse
+     * @throws TencentCloudSDKException
+     */
+    public RevealDatabaseCredentialResponse RevealDatabaseCredential(RevealDatabaseCredentialRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "RevealDatabaseCredential", RevealDatabaseCredentialResponse.class);
+    }
+
+    /**
      *把生产环境切到指定的历史部署：预设域名和 Production 自定义域名指向它，并设为当前生产版本。只能切到 Env 为 Production 且 Status 为 Success 的部署，否则返回 ResourceNotFound。
      * @param req RevertDeploymentRequest
      * @return RevertDeploymentResponse
@@ -267,6 +487,28 @@ public class MakersClient extends AbstractClient{
     public RevertDeploymentResponse RevertDeployment(RevertDeploymentRequest req) throws TencentCloudSDKException{
         req.setSkipSign(false);
         return this.internalRequest(req, "RevertDeployment", RevertDeploymentResponse.class);
+    }
+
+    /**
+     *更新密钥信息 PUBLISHABLE_KEY ，SECRET_KEY，更新后旧密钥立即失效。项目需要重新部署才能更新到新的密钥，过程中访问会中断。
+     * @param req RotateDatabaseCredentialRequest
+     * @return RotateDatabaseCredentialResponse
+     * @throws TencentCloudSDKException
+     */
+    public RotateDatabaseCredentialResponse RotateDatabaseCredential(RotateDatabaseCredentialRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "RotateDatabaseCredential", RotateDatabaseCredentialResponse.class);
+    }
+
+    /**
+     *删除一条数据库和项目的绑定。不删库、不删项目。没有这条绑定返回 ResourceNotFound。
+     * @param req UnbindDatabaseRequest
+     * @return UnbindDatabaseResponse
+     * @throws TencentCloudSDKException
+     */
+    public UnbindDatabaseResponse UnbindDatabase(UnbindDatabaseRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "UnbindDatabase", UnbindDatabaseResponse.class);
     }
 
 }

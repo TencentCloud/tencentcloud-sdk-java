@@ -24,138 +24,138 @@ import java.util.HashMap;
 public class PublishLayerVersionRequest extends AbstractModel {
 
     /**
-    * 层名称，支持26个英文字母大小写、数字、连接符和下划线，第一个字符只能以字母开头，最后一个字符不能为连接符或者下划线，名称长度1-64
+    * <p>层名称，支持26个英文字母大小写、数字、连接符和下划线，第一个字符只能以字母开头，最后一个字符不能为连接符或者下划线，名称长度为 2–60 个字符</p>
     */
     @SerializedName("LayerName")
     @Expose
     private String LayerName;
 
     /**
-    * 层适用的运行时，可多选，可选的值对应函数的 Runtime 可选值。
+    * <p>层适用的运行时，可多选，可选的值对应函数的 Runtime 可选值。</p>
     */
     @SerializedName("CompatibleRuntimes")
     @Expose
     private String [] CompatibleRuntimes;
 
     /**
-    * 层的文件来源或文件内容
+    * <p>层的文件来源或文件内容</p>
     */
     @SerializedName("Content")
     @Expose
     private Code Content;
 
     /**
-    * 层的版本的描述
+    * <p>层的版本的描述</p>
     */
     @SerializedName("Description")
     @Expose
     private String Description;
 
     /**
-    * 层的软件许可证
+    * <p>层的软件许可证</p>
     */
     @SerializedName("LicenseInfo")
     @Expose
     private String LicenseInfo;
 
     /**
-    * 层Tag 参数，以键值对数组形式传入
+    * <p>层Tag 参数，以键值对数组形式传入</p>
     */
     @SerializedName("Tags")
     @Expose
     private Tag [] Tags;
 
     /**
-     * Get 层名称，支持26个英文字母大小写、数字、连接符和下划线，第一个字符只能以字母开头，最后一个字符不能为连接符或者下划线，名称长度1-64 
-     * @return LayerName 层名称，支持26个英文字母大小写、数字、连接符和下划线，第一个字符只能以字母开头，最后一个字符不能为连接符或者下划线，名称长度1-64
+     * Get <p>层名称，支持26个英文字母大小写、数字、连接符和下划线，第一个字符只能以字母开头，最后一个字符不能为连接符或者下划线，名称长度为 2–60 个字符</p> 
+     * @return LayerName <p>层名称，支持26个英文字母大小写、数字、连接符和下划线，第一个字符只能以字母开头，最后一个字符不能为连接符或者下划线，名称长度为 2–60 个字符</p>
      */
     public String getLayerName() {
         return this.LayerName;
     }
 
     /**
-     * Set 层名称，支持26个英文字母大小写、数字、连接符和下划线，第一个字符只能以字母开头，最后一个字符不能为连接符或者下划线，名称长度1-64
-     * @param LayerName 层名称，支持26个英文字母大小写、数字、连接符和下划线，第一个字符只能以字母开头，最后一个字符不能为连接符或者下划线，名称长度1-64
+     * Set <p>层名称，支持26个英文字母大小写、数字、连接符和下划线，第一个字符只能以字母开头，最后一个字符不能为连接符或者下划线，名称长度为 2–60 个字符</p>
+     * @param LayerName <p>层名称，支持26个英文字母大小写、数字、连接符和下划线，第一个字符只能以字母开头，最后一个字符不能为连接符或者下划线，名称长度为 2–60 个字符</p>
      */
     public void setLayerName(String LayerName) {
         this.LayerName = LayerName;
     }
 
     /**
-     * Get 层适用的运行时，可多选，可选的值对应函数的 Runtime 可选值。 
-     * @return CompatibleRuntimes 层适用的运行时，可多选，可选的值对应函数的 Runtime 可选值。
+     * Get <p>层适用的运行时，可多选，可选的值对应函数的 Runtime 可选值。</p> 
+     * @return CompatibleRuntimes <p>层适用的运行时，可多选，可选的值对应函数的 Runtime 可选值。</p>
      */
     public String [] getCompatibleRuntimes() {
         return this.CompatibleRuntimes;
     }
 
     /**
-     * Set 层适用的运行时，可多选，可选的值对应函数的 Runtime 可选值。
-     * @param CompatibleRuntimes 层适用的运行时，可多选，可选的值对应函数的 Runtime 可选值。
+     * Set <p>层适用的运行时，可多选，可选的值对应函数的 Runtime 可选值。</p>
+     * @param CompatibleRuntimes <p>层适用的运行时，可多选，可选的值对应函数的 Runtime 可选值。</p>
      */
     public void setCompatibleRuntimes(String [] CompatibleRuntimes) {
         this.CompatibleRuntimes = CompatibleRuntimes;
     }
 
     /**
-     * Get 层的文件来源或文件内容 
-     * @return Content 层的文件来源或文件内容
+     * Get <p>层的文件来源或文件内容</p> 
+     * @return Content <p>层的文件来源或文件内容</p>
      */
     public Code getContent() {
         return this.Content;
     }
 
     /**
-     * Set 层的文件来源或文件内容
-     * @param Content 层的文件来源或文件内容
+     * Set <p>层的文件来源或文件内容</p>
+     * @param Content <p>层的文件来源或文件内容</p>
      */
     public void setContent(Code Content) {
         this.Content = Content;
     }
 
     /**
-     * Get 层的版本的描述 
-     * @return Description 层的版本的描述
+     * Get <p>层的版本的描述</p> 
+     * @return Description <p>层的版本的描述</p>
      */
     public String getDescription() {
         return this.Description;
     }
 
     /**
-     * Set 层的版本的描述
-     * @param Description 层的版本的描述
+     * Set <p>层的版本的描述</p>
+     * @param Description <p>层的版本的描述</p>
      */
     public void setDescription(String Description) {
         this.Description = Description;
     }
 
     /**
-     * Get 层的软件许可证 
-     * @return LicenseInfo 层的软件许可证
+     * Get <p>层的软件许可证</p> 
+     * @return LicenseInfo <p>层的软件许可证</p>
      */
     public String getLicenseInfo() {
         return this.LicenseInfo;
     }
 
     /**
-     * Set 层的软件许可证
-     * @param LicenseInfo 层的软件许可证
+     * Set <p>层的软件许可证</p>
+     * @param LicenseInfo <p>层的软件许可证</p>
      */
     public void setLicenseInfo(String LicenseInfo) {
         this.LicenseInfo = LicenseInfo;
     }
 
     /**
-     * Get 层Tag 参数，以键值对数组形式传入 
-     * @return Tags 层Tag 参数，以键值对数组形式传入
+     * Get <p>层Tag 参数，以键值对数组形式传入</p> 
+     * @return Tags <p>层Tag 参数，以键值对数组形式传入</p>
      */
     public Tag [] getTags() {
         return this.Tags;
     }
 
     /**
-     * Set 层Tag 参数，以键值对数组形式传入
-     * @param Tags 层Tag 参数，以键值对数组形式传入
+     * Set <p>层Tag 参数，以键值对数组形式传入</p>
+     * @param Tags <p>层Tag 参数，以键值对数组形式传入</p>
      */
     public void setTags(Tag [] Tags) {
         this.Tags = Tags;

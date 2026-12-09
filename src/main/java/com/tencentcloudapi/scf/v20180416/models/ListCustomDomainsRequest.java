@@ -24,115 +24,115 @@ import java.util.HashMap;
 public class ListCustomDomainsRequest extends AbstractModel {
 
     /**
-    * 偏移量，默认0
+    * <p>数据偏移量，取值为非负整数，默认值为 0。</p>
     */
     @SerializedName("Offset")
     @Expose
     private Long Offset;
 
     /**
-    * 容量，默认20
+    * <p>返回数据长度，取值为非负整数，默认值为 20。传入 0 时返回空列表，Total 仍返回符合查询条件的总数。</p>
     */
     @SerializedName("Limit")
     @Expose
     private Long Limit;
 
     /**
-    * 取值范围：AddTime，ModTime， 默认AddTime
+    * <p>取值范围：AddTime，ModTime， 默认AddTime</p>
     */
     @SerializedName("OrderBy")
     @Expose
     private String OrderBy;
 
     /**
-    * 取值范围：DESC, ASC 默认DESC
+    * <p>取值范围：DESC, ASC 默认DESC</p>
     */
     @SerializedName("Order")
     @Expose
     private String Order;
 
     /**
-    * 过滤条件
+    * <p>过滤条件</p>
     */
     @SerializedName("Filters")
     @Expose
     private Filter [] Filters;
 
     /**
-     * Get 偏移量，默认0 
-     * @return Offset 偏移量，默认0
+     * Get <p>数据偏移量，取值为非负整数，默认值为 0。</p> 
+     * @return Offset <p>数据偏移量，取值为非负整数，默认值为 0。</p>
      */
     public Long getOffset() {
         return this.Offset;
     }
 
     /**
-     * Set 偏移量，默认0
-     * @param Offset 偏移量，默认0
+     * Set <p>数据偏移量，取值为非负整数，默认值为 0。</p>
+     * @param Offset <p>数据偏移量，取值为非负整数，默认值为 0。</p>
      */
     public void setOffset(Long Offset) {
         this.Offset = Offset;
     }
 
     /**
-     * Get 容量，默认20 
-     * @return Limit 容量，默认20
+     * Get <p>返回数据长度，取值为非负整数，默认值为 20。传入 0 时返回空列表，Total 仍返回符合查询条件的总数。</p> 
+     * @return Limit <p>返回数据长度，取值为非负整数，默认值为 20。传入 0 时返回空列表，Total 仍返回符合查询条件的总数。</p>
      */
     public Long getLimit() {
         return this.Limit;
     }
 
     /**
-     * Set 容量，默认20
-     * @param Limit 容量，默认20
+     * Set <p>返回数据长度，取值为非负整数，默认值为 20。传入 0 时返回空列表，Total 仍返回符合查询条件的总数。</p>
+     * @param Limit <p>返回数据长度，取值为非负整数，默认值为 20。传入 0 时返回空列表，Total 仍返回符合查询条件的总数。</p>
      */
     public void setLimit(Long Limit) {
         this.Limit = Limit;
     }
 
     /**
-     * Get 取值范围：AddTime，ModTime， 默认AddTime 
-     * @return OrderBy 取值范围：AddTime，ModTime， 默认AddTime
+     * Get <p>取值范围：AddTime，ModTime， 默认AddTime</p> 
+     * @return OrderBy <p>取值范围：AddTime，ModTime， 默认AddTime</p>
      */
     public String getOrderBy() {
         return this.OrderBy;
     }
 
     /**
-     * Set 取值范围：AddTime，ModTime， 默认AddTime
-     * @param OrderBy 取值范围：AddTime，ModTime， 默认AddTime
+     * Set <p>取值范围：AddTime，ModTime， 默认AddTime</p>
+     * @param OrderBy <p>取值范围：AddTime，ModTime， 默认AddTime</p>
      */
     public void setOrderBy(String OrderBy) {
         this.OrderBy = OrderBy;
     }
 
     /**
-     * Get 取值范围：DESC, ASC 默认DESC 
-     * @return Order 取值范围：DESC, ASC 默认DESC
+     * Get <p>取值范围：DESC, ASC 默认DESC</p> 
+     * @return Order <p>取值范围：DESC, ASC 默认DESC</p>
      */
     public String getOrder() {
         return this.Order;
     }
 
     /**
-     * Set 取值范围：DESC, ASC 默认DESC
-     * @param Order 取值范围：DESC, ASC 默认DESC
+     * Set <p>取值范围：DESC, ASC 默认DESC</p>
+     * @param Order <p>取值范围：DESC, ASC 默认DESC</p>
      */
     public void setOrder(String Order) {
         this.Order = Order;
     }
 
     /**
-     * Get 过滤条件 
-     * @return Filters 过滤条件
+     * Get <p>过滤条件</p> 
+     * @return Filters <p>过滤条件</p>
      */
     public Filter [] getFilters() {
         return this.Filters;
     }
 
     /**
-     * Set 过滤条件
-     * @param Filters 过滤条件
+     * Set <p>过滤条件</p>
+     * @param Filters <p>过滤条件</p>
      */
     public void setFilters(Filter [] Filters) {
         this.Filters = Filters;

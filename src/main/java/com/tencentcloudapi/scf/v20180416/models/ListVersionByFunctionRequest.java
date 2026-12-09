@@ -24,138 +24,138 @@ import java.util.HashMap;
 public class ListVersionByFunctionRequest extends AbstractModel {
 
     /**
-    * 函数名
+    * <p>函数名</p>
     */
     @SerializedName("FunctionName")
     @Expose
     private String FunctionName;
 
     /**
-    * 函数所在命名空间
+    * <p>函数所在命名空间</p>
     */
     @SerializedName("Namespace")
     @Expose
     private String Namespace;
 
     /**
-    * 数据偏移量，默认值为 0
+    * <p>数据偏移量，取值为非负整数，默认值为 0。</p>
     */
     @SerializedName("Offset")
     @Expose
     private Long Offset;
 
     /**
-    * 返回数据长度，默认值为 20
+    * <p>返回的版本数量，取值为非负整数。省略时按服务端默认条数分页，如需固定条数，请显式填写。传入 0 时返回全部可见版本，包含 $LATEST，并忽略 Offset。传入正数且 Offset 为 0 时，$LATEST 计入返回条数。</p>
     */
     @SerializedName("Limit")
     @Expose
     private Long Limit;
 
     /**
-    * 以升序还是降序的方式返回结果，可选值 ASC 和 DESC
+    * <p>以升序还是降序的方式返回结果，可选值 ASC 和 DESC</p>
     */
     @SerializedName("Order")
     @Expose
     private String Order;
 
     /**
-    * 根据哪个字段进行返回结果排序,支持以下字段：AddTime, ModTime
+    * <p>根据哪个字段进行返回结果排序,支持以下字段：AddTime, ModTime</p>
     */
     @SerializedName("OrderBy")
     @Expose
     private String OrderBy;
 
     /**
-     * Get 函数名 
-     * @return FunctionName 函数名
+     * Get <p>函数名</p> 
+     * @return FunctionName <p>函数名</p>
      */
     public String getFunctionName() {
         return this.FunctionName;
     }
 
     /**
-     * Set 函数名
-     * @param FunctionName 函数名
+     * Set <p>函数名</p>
+     * @param FunctionName <p>函数名</p>
      */
     public void setFunctionName(String FunctionName) {
         this.FunctionName = FunctionName;
     }
 
     /**
-     * Get 函数所在命名空间 
-     * @return Namespace 函数所在命名空间
+     * Get <p>函数所在命名空间</p> 
+     * @return Namespace <p>函数所在命名空间</p>
      */
     public String getNamespace() {
         return this.Namespace;
     }
 
     /**
-     * Set 函数所在命名空间
-     * @param Namespace 函数所在命名空间
+     * Set <p>函数所在命名空间</p>
+     * @param Namespace <p>函数所在命名空间</p>
      */
     public void setNamespace(String Namespace) {
         this.Namespace = Namespace;
     }
 
     /**
-     * Get 数据偏移量，默认值为 0 
-     * @return Offset 数据偏移量，默认值为 0
+     * Get <p>数据偏移量，取值为非负整数，默认值为 0。</p> 
+     * @return Offset <p>数据偏移量，取值为非负整数，默认值为 0。</p>
      */
     public Long getOffset() {
         return this.Offset;
     }
 
     /**
-     * Set 数据偏移量，默认值为 0
-     * @param Offset 数据偏移量，默认值为 0
+     * Set <p>数据偏移量，取值为非负整数，默认值为 0。</p>
+     * @param Offset <p>数据偏移量，取值为非负整数，默认值为 0。</p>
      */
     public void setOffset(Long Offset) {
         this.Offset = Offset;
     }
 
     /**
-     * Get 返回数据长度，默认值为 20 
-     * @return Limit 返回数据长度，默认值为 20
+     * Get <p>返回的版本数量，取值为非负整数。省略时按服务端默认条数分页，如需固定条数，请显式填写。传入 0 时返回全部可见版本，包含 $LATEST，并忽略 Offset。传入正数且 Offset 为 0 时，$LATEST 计入返回条数。</p> 
+     * @return Limit <p>返回的版本数量，取值为非负整数。省略时按服务端默认条数分页，如需固定条数，请显式填写。传入 0 时返回全部可见版本，包含 $LATEST，并忽略 Offset。传入正数且 Offset 为 0 时，$LATEST 计入返回条数。</p>
      */
     public Long getLimit() {
         return this.Limit;
     }
 
     /**
-     * Set 返回数据长度，默认值为 20
-     * @param Limit 返回数据长度，默认值为 20
+     * Set <p>返回的版本数量，取值为非负整数。省略时按服务端默认条数分页，如需固定条数，请显式填写。传入 0 时返回全部可见版本，包含 $LATEST，并忽略 Offset。传入正数且 Offset 为 0 时，$LATEST 计入返回条数。</p>
+     * @param Limit <p>返回的版本数量，取值为非负整数。省略时按服务端默认条数分页，如需固定条数，请显式填写。传入 0 时返回全部可见版本，包含 $LATEST，并忽略 Offset。传入正数且 Offset 为 0 时，$LATEST 计入返回条数。</p>
      */
     public void setLimit(Long Limit) {
         this.Limit = Limit;
     }
 
     /**
-     * Get 以升序还是降序的方式返回结果，可选值 ASC 和 DESC 
-     * @return Order 以升序还是降序的方式返回结果，可选值 ASC 和 DESC
+     * Get <p>以升序还是降序的方式返回结果，可选值 ASC 和 DESC</p> 
+     * @return Order <p>以升序还是降序的方式返回结果，可选值 ASC 和 DESC</p>
      */
     public String getOrder() {
         return this.Order;
     }
 
     /**
-     * Set 以升序还是降序的方式返回结果，可选值 ASC 和 DESC
-     * @param Order 以升序还是降序的方式返回结果，可选值 ASC 和 DESC
+     * Set <p>以升序还是降序的方式返回结果，可选值 ASC 和 DESC</p>
+     * @param Order <p>以升序还是降序的方式返回结果，可选值 ASC 和 DESC</p>
      */
     public void setOrder(String Order) {
         this.Order = Order;
     }
 
     /**
-     * Get 根据哪个字段进行返回结果排序,支持以下字段：AddTime, ModTime 
-     * @return OrderBy 根据哪个字段进行返回结果排序,支持以下字段：AddTime, ModTime
+     * Get <p>根据哪个字段进行返回结果排序,支持以下字段：AddTime, ModTime</p> 
+     * @return OrderBy <p>根据哪个字段进行返回结果排序,支持以下字段：AddTime, ModTime</p>
      */
     public String getOrderBy() {
         return this.OrderBy;
     }
 
     /**
-     * Set 根据哪个字段进行返回结果排序,支持以下字段：AddTime, ModTime
-     * @param OrderBy 根据哪个字段进行返回结果排序,支持以下字段：AddTime, ModTime
+     * Set <p>根据哪个字段进行返回结果排序,支持以下字段：AddTime, ModTime</p>
+     * @param OrderBy <p>根据哪个字段进行返回结果排序,支持以下字段：AddTime, ModTime</p>
      */
     public void setOrderBy(String OrderBy) {
         this.OrderBy = OrderBy;

@@ -24,25 +24,18 @@ import java.util.HashMap;
 public class AIGWLLMHealthCheckSetting extends AbstractModel {
 
     /**
-    * <p>检查间隔</p>
-    */
-    @SerializedName("HealthCheckIntervalSecond")
-    @Expose
-    private Long HealthCheckIntervalSecond;
-
-    /**
-    * <p>检查超时时间</p>
-    */
-    @SerializedName("HealthCheckTimeout")
-    @Expose
-    private Long HealthCheckTimeout;
-
-    /**
     * <p>检查失败阈值</p>
     */
     @SerializedName("HealthCheckFailThreshold")
     @Expose
     private Long HealthCheckFailThreshold;
+
+    /**
+    * <p>检查间隔</p>
+    */
+    @SerializedName("HealthCheckIntervalSecond")
+    @Expose
+    private Long HealthCheckIntervalSecond;
 
     /**
     * <p>检查恢复阈值</p>
@@ -52,43 +45,18 @@ public class AIGWLLMHealthCheckSetting extends AbstractModel {
     private Long HealthCheckRecoverThreshold;
 
     /**
+    * <p>检查超时时间</p>
+    */
+    @SerializedName("HealthCheckTimeout")
+    @Expose
+    private Long HealthCheckTimeout;
+
+    /**
     * <p>检查路径</p>
     */
     @SerializedName("HealthCheckPath")
     @Expose
     private String HealthCheckPath;
-
-    /**
-     * Get <p>检查间隔</p> 
-     * @return HealthCheckIntervalSecond <p>检查间隔</p>
-     */
-    public Long getHealthCheckIntervalSecond() {
-        return this.HealthCheckIntervalSecond;
-    }
-
-    /**
-     * Set <p>检查间隔</p>
-     * @param HealthCheckIntervalSecond <p>检查间隔</p>
-     */
-    public void setHealthCheckIntervalSecond(Long HealthCheckIntervalSecond) {
-        this.HealthCheckIntervalSecond = HealthCheckIntervalSecond;
-    }
-
-    /**
-     * Get <p>检查超时时间</p> 
-     * @return HealthCheckTimeout <p>检查超时时间</p>
-     */
-    public Long getHealthCheckTimeout() {
-        return this.HealthCheckTimeout;
-    }
-
-    /**
-     * Set <p>检查超时时间</p>
-     * @param HealthCheckTimeout <p>检查超时时间</p>
-     */
-    public void setHealthCheckTimeout(Long HealthCheckTimeout) {
-        this.HealthCheckTimeout = HealthCheckTimeout;
-    }
 
     /**
      * Get <p>检查失败阈值</p> 
@@ -107,6 +75,22 @@ public class AIGWLLMHealthCheckSetting extends AbstractModel {
     }
 
     /**
+     * Get <p>检查间隔</p> 
+     * @return HealthCheckIntervalSecond <p>检查间隔</p>
+     */
+    public Long getHealthCheckIntervalSecond() {
+        return this.HealthCheckIntervalSecond;
+    }
+
+    /**
+     * Set <p>检查间隔</p>
+     * @param HealthCheckIntervalSecond <p>检查间隔</p>
+     */
+    public void setHealthCheckIntervalSecond(Long HealthCheckIntervalSecond) {
+        this.HealthCheckIntervalSecond = HealthCheckIntervalSecond;
+    }
+
+    /**
      * Get <p>检查恢复阈值</p> 
      * @return HealthCheckRecoverThreshold <p>检查恢复阈值</p>
      */
@@ -120,6 +104,22 @@ public class AIGWLLMHealthCheckSetting extends AbstractModel {
      */
     public void setHealthCheckRecoverThreshold(Long HealthCheckRecoverThreshold) {
         this.HealthCheckRecoverThreshold = HealthCheckRecoverThreshold;
+    }
+
+    /**
+     * Get <p>检查超时时间</p> 
+     * @return HealthCheckTimeout <p>检查超时时间</p>
+     */
+    public Long getHealthCheckTimeout() {
+        return this.HealthCheckTimeout;
+    }
+
+    /**
+     * Set <p>检查超时时间</p>
+     * @param HealthCheckTimeout <p>检查超时时间</p>
+     */
+    public void setHealthCheckTimeout(Long HealthCheckTimeout) {
+        this.HealthCheckTimeout = HealthCheckTimeout;
     }
 
     /**
@@ -146,17 +146,17 @@ public class AIGWLLMHealthCheckSetting extends AbstractModel {
      *       and any explicit key, i.e Foo, set via .setFoo("value") will be a deep copy.
      */
     public AIGWLLMHealthCheckSetting(AIGWLLMHealthCheckSetting source) {
-        if (source.HealthCheckIntervalSecond != null) {
-            this.HealthCheckIntervalSecond = new Long(source.HealthCheckIntervalSecond);
-        }
-        if (source.HealthCheckTimeout != null) {
-            this.HealthCheckTimeout = new Long(source.HealthCheckTimeout);
-        }
         if (source.HealthCheckFailThreshold != null) {
             this.HealthCheckFailThreshold = new Long(source.HealthCheckFailThreshold);
         }
+        if (source.HealthCheckIntervalSecond != null) {
+            this.HealthCheckIntervalSecond = new Long(source.HealthCheckIntervalSecond);
+        }
         if (source.HealthCheckRecoverThreshold != null) {
             this.HealthCheckRecoverThreshold = new Long(source.HealthCheckRecoverThreshold);
+        }
+        if (source.HealthCheckTimeout != null) {
+            this.HealthCheckTimeout = new Long(source.HealthCheckTimeout);
         }
         if (source.HealthCheckPath != null) {
             this.HealthCheckPath = new String(source.HealthCheckPath);
@@ -168,10 +168,10 @@ public class AIGWLLMHealthCheckSetting extends AbstractModel {
      * Internal implementation, normal users should not use it.
      */
     public void toMap(HashMap<String, String> map, String prefix) {
-        this.setParamSimple(map, prefix + "HealthCheckIntervalSecond", this.HealthCheckIntervalSecond);
-        this.setParamSimple(map, prefix + "HealthCheckTimeout", this.HealthCheckTimeout);
         this.setParamSimple(map, prefix + "HealthCheckFailThreshold", this.HealthCheckFailThreshold);
+        this.setParamSimple(map, prefix + "HealthCheckIntervalSecond", this.HealthCheckIntervalSecond);
         this.setParamSimple(map, prefix + "HealthCheckRecoverThreshold", this.HealthCheckRecoverThreshold);
+        this.setParamSimple(map, prefix + "HealthCheckTimeout", this.HealthCheckTimeout);
         this.setParamSimple(map, prefix + "HealthCheckPath", this.HealthCheckPath);
 
     }

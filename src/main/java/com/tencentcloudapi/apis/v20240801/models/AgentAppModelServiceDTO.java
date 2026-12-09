@@ -24,59 +24,73 @@ import java.util.HashMap;
 public class AgentAppModelServiceDTO extends AbstractModel {
 
     /**
-    * 模型服务ID
+    * <p>模型服务ID</p>
     */
     @SerializedName("ID")
     @Expose
     private String ID;
 
     /**
-    * 是否开启流量控制
+    * <p>是否开启流量控制</p>
     */
     @SerializedName("InvokeLimitConfigStatus")
     @Expose
     private Boolean InvokeLimitConfigStatus;
 
     /**
-    * 流量控制
+    * <p>流量控制</p>
     */
     @SerializedName("InvokeLimitConfig")
     @Expose
     private InvokeLimitConfigDTO InvokeLimitConfig;
 
     /**
-    * 是否开启token控制
+    * <p>是否开启token控制</p>
     */
     @SerializedName("TokenLimitStatus")
     @Expose
     private Boolean TokenLimitStatus;
 
     /**
-    * token控制
+    * <p>token控制</p>
     */
     @SerializedName("TokenLimitConfig")
     @Expose
     private TokenLimitConfigDTO TokenLimitConfig;
 
     /**
-     * Get 模型服务ID 
-     * @return ID 模型服务ID
+    * <p>允许访问的模型列表</p>
+    */
+    @SerializedName("AllowedModels")
+    @Expose
+    private String [] AllowedModels;
+
+    /**
+    * <p>凭据ID</p>
+    */
+    @SerializedName("AgentCredentialID")
+    @Expose
+    private String AgentCredentialID;
+
+    /**
+     * Get <p>模型服务ID</p> 
+     * @return ID <p>模型服务ID</p>
      */
     public String getID() {
         return this.ID;
     }
 
     /**
-     * Set 模型服务ID
-     * @param ID 模型服务ID
+     * Set <p>模型服务ID</p>
+     * @param ID <p>模型服务ID</p>
      */
     public void setID(String ID) {
         this.ID = ID;
     }
 
     /**
-     * Get 是否开启流量控制 
-     * @return InvokeLimitConfigStatus 是否开启流量控制
+     * Get <p>是否开启流量控制</p> 
+     * @return InvokeLimitConfigStatus <p>是否开启流量控制</p>
      * @deprecated
      */
     @Deprecated
@@ -85,8 +99,8 @@ public class AgentAppModelServiceDTO extends AbstractModel {
     }
 
     /**
-     * Set 是否开启流量控制
-     * @param InvokeLimitConfigStatus 是否开启流量控制
+     * Set <p>是否开启流量控制</p>
+     * @param InvokeLimitConfigStatus <p>是否开启流量控制</p>
      * @deprecated
      */
     @Deprecated
@@ -95,8 +109,8 @@ public class AgentAppModelServiceDTO extends AbstractModel {
     }
 
     /**
-     * Get 流量控制 
-     * @return InvokeLimitConfig 流量控制
+     * Get <p>流量控制</p> 
+     * @return InvokeLimitConfig <p>流量控制</p>
      * @deprecated
      */
     @Deprecated
@@ -105,8 +119,8 @@ public class AgentAppModelServiceDTO extends AbstractModel {
     }
 
     /**
-     * Set 流量控制
-     * @param InvokeLimitConfig 流量控制
+     * Set <p>流量控制</p>
+     * @param InvokeLimitConfig <p>流量控制</p>
      * @deprecated
      */
     @Deprecated
@@ -115,8 +129,8 @@ public class AgentAppModelServiceDTO extends AbstractModel {
     }
 
     /**
-     * Get 是否开启token控制 
-     * @return TokenLimitStatus 是否开启token控制
+     * Get <p>是否开启token控制</p> 
+     * @return TokenLimitStatus <p>是否开启token控制</p>
      * @deprecated
      */
     @Deprecated
@@ -125,8 +139,8 @@ public class AgentAppModelServiceDTO extends AbstractModel {
     }
 
     /**
-     * Set 是否开启token控制
-     * @param TokenLimitStatus 是否开启token控制
+     * Set <p>是否开启token控制</p>
+     * @param TokenLimitStatus <p>是否开启token控制</p>
      * @deprecated
      */
     @Deprecated
@@ -135,8 +149,8 @@ public class AgentAppModelServiceDTO extends AbstractModel {
     }
 
     /**
-     * Get token控制 
-     * @return TokenLimitConfig token控制
+     * Get <p>token控制</p> 
+     * @return TokenLimitConfig <p>token控制</p>
      * @deprecated
      */
     @Deprecated
@@ -145,13 +159,45 @@ public class AgentAppModelServiceDTO extends AbstractModel {
     }
 
     /**
-     * Set token控制
-     * @param TokenLimitConfig token控制
+     * Set <p>token控制</p>
+     * @param TokenLimitConfig <p>token控制</p>
      * @deprecated
      */
     @Deprecated
     public void setTokenLimitConfig(TokenLimitConfigDTO TokenLimitConfig) {
         this.TokenLimitConfig = TokenLimitConfig;
+    }
+
+    /**
+     * Get <p>允许访问的模型列表</p> 
+     * @return AllowedModels <p>允许访问的模型列表</p>
+     */
+    public String [] getAllowedModels() {
+        return this.AllowedModels;
+    }
+
+    /**
+     * Set <p>允许访问的模型列表</p>
+     * @param AllowedModels <p>允许访问的模型列表</p>
+     */
+    public void setAllowedModels(String [] AllowedModels) {
+        this.AllowedModels = AllowedModels;
+    }
+
+    /**
+     * Get <p>凭据ID</p> 
+     * @return AgentCredentialID <p>凭据ID</p>
+     */
+    public String getAgentCredentialID() {
+        return this.AgentCredentialID;
+    }
+
+    /**
+     * Set <p>凭据ID</p>
+     * @param AgentCredentialID <p>凭据ID</p>
+     */
+    public void setAgentCredentialID(String AgentCredentialID) {
+        this.AgentCredentialID = AgentCredentialID;
     }
 
     public AgentAppModelServiceDTO() {
@@ -177,6 +223,15 @@ public class AgentAppModelServiceDTO extends AbstractModel {
         if (source.TokenLimitConfig != null) {
             this.TokenLimitConfig = new TokenLimitConfigDTO(source.TokenLimitConfig);
         }
+        if (source.AllowedModels != null) {
+            this.AllowedModels = new String[source.AllowedModels.length];
+            for (int i = 0; i < source.AllowedModels.length; i++) {
+                this.AllowedModels[i] = new String(source.AllowedModels[i]);
+            }
+        }
+        if (source.AgentCredentialID != null) {
+            this.AgentCredentialID = new String(source.AgentCredentialID);
+        }
     }
 
 
@@ -189,6 +244,8 @@ public class AgentAppModelServiceDTO extends AbstractModel {
         this.setParamObj(map, prefix + "InvokeLimitConfig.", this.InvokeLimitConfig);
         this.setParamSimple(map, prefix + "TokenLimitStatus", this.TokenLimitStatus);
         this.setParamObj(map, prefix + "TokenLimitConfig.", this.TokenLimitConfig);
+        this.setParamArraySimple(map, prefix + "AllowedModels.", this.AllowedModels);
+        this.setParamSimple(map, prefix + "AgentCredentialID", this.AgentCredentialID);
 
     }
 }

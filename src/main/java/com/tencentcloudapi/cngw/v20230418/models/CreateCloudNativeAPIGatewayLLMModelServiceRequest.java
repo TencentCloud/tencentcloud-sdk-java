@@ -38,7 +38,7 @@ public class CreateCloudNativeAPIGatewayLLMModelServiceRequest extends AbstractM
     private String Name;
 
     /**
-    * <p>服务类型。目前仅支持 LLMService。</p><p>枚举值：</p><ul><li>LLMService： 大语言模型服务</li></ul>
+    * <p>服务类型。目前仅支持 LLMService。枚举值：LLMService： 大语言模型服务</p>
     */
     @SerializedName("ServiceType")
     @Expose
@@ -122,35 +122,35 @@ public class CreateCloudNativeAPIGatewayLLMModelServiceRequest extends AbstractM
     private String UpstreamURL;
 
     /**
-    * <p>连接超时时间</p><p>取值范围：[1, 3600000]</p><p>单位：毫秒</p><p>默认值：10000</p>
+    * <p>连接超时时间取值范围：[1, 3600000]单位：毫秒默认值：10000</p>
     */
     @SerializedName("ConnectTimeout")
     @Expose
     private Long ConnectTimeout;
 
     /**
-    * <p>写入超时时间</p><p>取值范围：[1, 3600000]</p><p>单位：毫秒</p><p>默认值：60000</p>
+    * <p>写入超时时间取值范围：[1, 3600000]单位：毫秒默认值：60000</p>
     */
     @SerializedName("WriteTimeout")
     @Expose
     private Long WriteTimeout;
 
     /**
-    * <p>读取超时时间</p><p>取值范围：[1, 3600000]</p><p>单位：毫秒</p><p>默认值：60000</p>
+    * <p>读取超时时间取值范围：[1, 3600000]单位：毫秒默认值：60000</p>
     */
     @SerializedName("ReadTimeout")
     @Expose
     private Long ReadTimeout;
 
     /**
-    * <p>重试次数</p><p>取值范围：[0, 5]</p><p>单位：次</p><p>默认值：0</p>
+    * <p>重试次数取值范围：[0, 5]单位：次默认值：0</p>
     */
     @SerializedName("Retries")
     @Expose
     private Long Retries;
 
     /**
-    * <p>路径拼接模式</p><p>枚举值：</p><ul><li>FixedPath： 固定地址</li><li>AutoConcat： 自动拼接</li></ul>
+    * <p>路径拼接模式枚举值：FixedPath： 固定地址AutoConcat： 自动拼接</p>
     */
     @SerializedName("UpstreamUrlMode")
     @Expose
@@ -192,6 +192,13 @@ public class CreateCloudNativeAPIGatewayLLMModelServiceRequest extends AbstractM
     private String CustomProviderName;
 
     /**
+    * <p>模型自定义供应商 ID</p>
+    */
+    @SerializedName("CustomProviderId")
+    @Expose
+    private String CustomProviderId;
+
+    /**
     * <p>外部服务来源ID</p>
     */
     @SerializedName("ExternalInstanceId")
@@ -213,7 +220,7 @@ public class CreateCloudNativeAPIGatewayLLMModelServiceRequest extends AbstractM
     private Boolean KeyRotationEnabled;
 
     /**
-    * <p>密钥轮转周期</p><p>单位：天数</p>
+    * <p>密钥轮转周期单位：天数</p>
     */
     @SerializedName("KeyRotationPeriodDays")
     @Expose
@@ -301,16 +308,16 @@ public class CreateCloudNativeAPIGatewayLLMModelServiceRequest extends AbstractM
     }
 
     /**
-     * Get <p>服务类型。目前仅支持 LLMService。</p><p>枚举值：</p><ul><li>LLMService： 大语言模型服务</li></ul> 
-     * @return ServiceType <p>服务类型。目前仅支持 LLMService。</p><p>枚举值：</p><ul><li>LLMService： 大语言模型服务</li></ul>
+     * Get <p>服务类型。目前仅支持 LLMService。枚举值：LLMService： 大语言模型服务</p> 
+     * @return ServiceType <p>服务类型。目前仅支持 LLMService。枚举值：LLMService： 大语言模型服务</p>
      */
     public String getServiceType() {
         return this.ServiceType;
     }
 
     /**
-     * Set <p>服务类型。目前仅支持 LLMService。</p><p>枚举值：</p><ul><li>LLMService： 大语言模型服务</li></ul>
-     * @param ServiceType <p>服务类型。目前仅支持 LLMService。</p><p>枚举值：</p><ul><li>LLMService： 大语言模型服务</li></ul>
+     * Set <p>服务类型。目前仅支持 LLMService。枚举值：LLMService： 大语言模型服务</p>
+     * @param ServiceType <p>服务类型。目前仅支持 LLMService。枚举值：LLMService： 大语言模型服务</p>
      */
     public void setServiceType(String ServiceType) {
         this.ServiceType = ServiceType;
@@ -493,80 +500,80 @@ public class CreateCloudNativeAPIGatewayLLMModelServiceRequest extends AbstractM
     }
 
     /**
-     * Get <p>连接超时时间</p><p>取值范围：[1, 3600000]</p><p>单位：毫秒</p><p>默认值：10000</p> 
-     * @return ConnectTimeout <p>连接超时时间</p><p>取值范围：[1, 3600000]</p><p>单位：毫秒</p><p>默认值：10000</p>
+     * Get <p>连接超时时间取值范围：[1, 3600000]单位：毫秒默认值：10000</p> 
+     * @return ConnectTimeout <p>连接超时时间取值范围：[1, 3600000]单位：毫秒默认值：10000</p>
      */
     public Long getConnectTimeout() {
         return this.ConnectTimeout;
     }
 
     /**
-     * Set <p>连接超时时间</p><p>取值范围：[1, 3600000]</p><p>单位：毫秒</p><p>默认值：10000</p>
-     * @param ConnectTimeout <p>连接超时时间</p><p>取值范围：[1, 3600000]</p><p>单位：毫秒</p><p>默认值：10000</p>
+     * Set <p>连接超时时间取值范围：[1, 3600000]单位：毫秒默认值：10000</p>
+     * @param ConnectTimeout <p>连接超时时间取值范围：[1, 3600000]单位：毫秒默认值：10000</p>
      */
     public void setConnectTimeout(Long ConnectTimeout) {
         this.ConnectTimeout = ConnectTimeout;
     }
 
     /**
-     * Get <p>写入超时时间</p><p>取值范围：[1, 3600000]</p><p>单位：毫秒</p><p>默认值：60000</p> 
-     * @return WriteTimeout <p>写入超时时间</p><p>取值范围：[1, 3600000]</p><p>单位：毫秒</p><p>默认值：60000</p>
+     * Get <p>写入超时时间取值范围：[1, 3600000]单位：毫秒默认值：60000</p> 
+     * @return WriteTimeout <p>写入超时时间取值范围：[1, 3600000]单位：毫秒默认值：60000</p>
      */
     public Long getWriteTimeout() {
         return this.WriteTimeout;
     }
 
     /**
-     * Set <p>写入超时时间</p><p>取值范围：[1, 3600000]</p><p>单位：毫秒</p><p>默认值：60000</p>
-     * @param WriteTimeout <p>写入超时时间</p><p>取值范围：[1, 3600000]</p><p>单位：毫秒</p><p>默认值：60000</p>
+     * Set <p>写入超时时间取值范围：[1, 3600000]单位：毫秒默认值：60000</p>
+     * @param WriteTimeout <p>写入超时时间取值范围：[1, 3600000]单位：毫秒默认值：60000</p>
      */
     public void setWriteTimeout(Long WriteTimeout) {
         this.WriteTimeout = WriteTimeout;
     }
 
     /**
-     * Get <p>读取超时时间</p><p>取值范围：[1, 3600000]</p><p>单位：毫秒</p><p>默认值：60000</p> 
-     * @return ReadTimeout <p>读取超时时间</p><p>取值范围：[1, 3600000]</p><p>单位：毫秒</p><p>默认值：60000</p>
+     * Get <p>读取超时时间取值范围：[1, 3600000]单位：毫秒默认值：60000</p> 
+     * @return ReadTimeout <p>读取超时时间取值范围：[1, 3600000]单位：毫秒默认值：60000</p>
      */
     public Long getReadTimeout() {
         return this.ReadTimeout;
     }
 
     /**
-     * Set <p>读取超时时间</p><p>取值范围：[1, 3600000]</p><p>单位：毫秒</p><p>默认值：60000</p>
-     * @param ReadTimeout <p>读取超时时间</p><p>取值范围：[1, 3600000]</p><p>单位：毫秒</p><p>默认值：60000</p>
+     * Set <p>读取超时时间取值范围：[1, 3600000]单位：毫秒默认值：60000</p>
+     * @param ReadTimeout <p>读取超时时间取值范围：[1, 3600000]单位：毫秒默认值：60000</p>
      */
     public void setReadTimeout(Long ReadTimeout) {
         this.ReadTimeout = ReadTimeout;
     }
 
     /**
-     * Get <p>重试次数</p><p>取值范围：[0, 5]</p><p>单位：次</p><p>默认值：0</p> 
-     * @return Retries <p>重试次数</p><p>取值范围：[0, 5]</p><p>单位：次</p><p>默认值：0</p>
+     * Get <p>重试次数取值范围：[0, 5]单位：次默认值：0</p> 
+     * @return Retries <p>重试次数取值范围：[0, 5]单位：次默认值：0</p>
      */
     public Long getRetries() {
         return this.Retries;
     }
 
     /**
-     * Set <p>重试次数</p><p>取值范围：[0, 5]</p><p>单位：次</p><p>默认值：0</p>
-     * @param Retries <p>重试次数</p><p>取值范围：[0, 5]</p><p>单位：次</p><p>默认值：0</p>
+     * Set <p>重试次数取值范围：[0, 5]单位：次默认值：0</p>
+     * @param Retries <p>重试次数取值范围：[0, 5]单位：次默认值：0</p>
      */
     public void setRetries(Long Retries) {
         this.Retries = Retries;
     }
 
     /**
-     * Get <p>路径拼接模式</p><p>枚举值：</p><ul><li>FixedPath： 固定地址</li><li>AutoConcat： 自动拼接</li></ul> 
-     * @return UpstreamUrlMode <p>路径拼接模式</p><p>枚举值：</p><ul><li>FixedPath： 固定地址</li><li>AutoConcat： 自动拼接</li></ul>
+     * Get <p>路径拼接模式枚举值：FixedPath： 固定地址AutoConcat： 自动拼接</p> 
+     * @return UpstreamUrlMode <p>路径拼接模式枚举值：FixedPath： 固定地址AutoConcat： 自动拼接</p>
      */
     public String getUpstreamUrlMode() {
         return this.UpstreamUrlMode;
     }
 
     /**
-     * Set <p>路径拼接模式</p><p>枚举值：</p><ul><li>FixedPath： 固定地址</li><li>AutoConcat： 自动拼接</li></ul>
-     * @param UpstreamUrlMode <p>路径拼接模式</p><p>枚举值：</p><ul><li>FixedPath： 固定地址</li><li>AutoConcat： 自动拼接</li></ul>
+     * Set <p>路径拼接模式枚举值：FixedPath： 固定地址AutoConcat： 自动拼接</p>
+     * @param UpstreamUrlMode <p>路径拼接模式枚举值：FixedPath： 固定地址AutoConcat： 自动拼接</p>
      */
     public void setUpstreamUrlMode(String UpstreamUrlMode) {
         this.UpstreamUrlMode = UpstreamUrlMode;
@@ -653,6 +660,22 @@ public class CreateCloudNativeAPIGatewayLLMModelServiceRequest extends AbstractM
     }
 
     /**
+     * Get <p>模型自定义供应商 ID</p> 
+     * @return CustomProviderId <p>模型自定义供应商 ID</p>
+     */
+    public String getCustomProviderId() {
+        return this.CustomProviderId;
+    }
+
+    /**
+     * Set <p>模型自定义供应商 ID</p>
+     * @param CustomProviderId <p>模型自定义供应商 ID</p>
+     */
+    public void setCustomProviderId(String CustomProviderId) {
+        this.CustomProviderId = CustomProviderId;
+    }
+
+    /**
      * Get <p>外部服务来源ID</p> 
      * @return ExternalInstanceId <p>外部服务来源ID</p>
      */
@@ -701,16 +724,16 @@ public class CreateCloudNativeAPIGatewayLLMModelServiceRequest extends AbstractM
     }
 
     /**
-     * Get <p>密钥轮转周期</p><p>单位：天数</p> 
-     * @return KeyRotationPeriodDays <p>密钥轮转周期</p><p>单位：天数</p>
+     * Get <p>密钥轮转周期单位：天数</p> 
+     * @return KeyRotationPeriodDays <p>密钥轮转周期单位：天数</p>
      */
     public Long getKeyRotationPeriodDays() {
         return this.KeyRotationPeriodDays;
     }
 
     /**
-     * Set <p>密钥轮转周期</p><p>单位：天数</p>
-     * @param KeyRotationPeriodDays <p>密钥轮转周期</p><p>单位：天数</p>
+     * Set <p>密钥轮转周期单位：天数</p>
+     * @param KeyRotationPeriodDays <p>密钥轮转周期单位：天数</p>
      */
     public void setKeyRotationPeriodDays(Long KeyRotationPeriodDays) {
         this.KeyRotationPeriodDays = KeyRotationPeriodDays;
@@ -917,6 +940,9 @@ public class CreateCloudNativeAPIGatewayLLMModelServiceRequest extends AbstractM
         if (source.CustomProviderName != null) {
             this.CustomProviderName = new String(source.CustomProviderName);
         }
+        if (source.CustomProviderId != null) {
+            this.CustomProviderId = new String(source.CustomProviderId);
+        }
         if (source.ExternalInstanceId != null) {
             this.ExternalInstanceId = new String(source.ExternalInstanceId);
         }
@@ -984,6 +1010,7 @@ public class CreateCloudNativeAPIGatewayLLMModelServiceRequest extends AbstractM
         this.setParamArraySimple(map, prefix + "Tags.", this.Tags);
         this.setParamArrayObj(map, prefix + "ModelRewriteRules.", this.ModelRewriteRules);
         this.setParamSimple(map, prefix + "CustomProviderName", this.CustomProviderName);
+        this.setParamSimple(map, prefix + "CustomProviderId", this.CustomProviderId);
         this.setParamSimple(map, prefix + "ExternalInstanceId", this.ExternalInstanceId);
         this.setParamArrayObj(map, prefix + "ExtParams.", this.ExtParams);
         this.setParamSimple(map, prefix + "KeyRotationEnabled", this.KeyRotationEnabled);

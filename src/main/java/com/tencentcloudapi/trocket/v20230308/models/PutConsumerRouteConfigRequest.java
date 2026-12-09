@@ -45,7 +45,7 @@ public class PutConsumerRouteConfigRequest extends AbstractModel {
     private String Group;
 
     /**
-    * <p>路由规则</p>
+    * <p>路由规则</p><p>覆盖式写入</p>
     */
     @SerializedName("Rules")
     @Expose
@@ -100,16 +100,16 @@ public class PutConsumerRouteConfigRequest extends AbstractModel {
     }
 
     /**
-     * Get <p>路由规则</p> 
-     * @return Rules <p>路由规则</p>
+     * Get <p>路由规则</p><p>覆盖式写入</p> 
+     * @return Rules <p>路由规则</p><p>覆盖式写入</p>
      */
     public RouteRule [] getRules() {
         return this.Rules;
     }
 
     /**
-     * Set <p>路由规则</p>
-     * @param Rules <p>路由规则</p>
+     * Set <p>路由规则</p><p>覆盖式写入</p>
+     * @param Rules <p>路由规则</p><p>覆盖式写入</p>
      */
     public void setRules(RouteRule [] Rules) {
         this.Rules = Rules;

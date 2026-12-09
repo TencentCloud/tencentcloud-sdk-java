@@ -24,14 +24,14 @@ import java.util.HashMap;
 public class CreateResourceResponse extends AbstractModel {
 
     /**
-    * 资源ID
+    * <p>资源ID</p>
     */
     @SerializedName("ResourceId")
     @Expose
     private String ResourceId;
 
     /**
-    * 资源版本
+    * <p>资源版本</p>
     */
     @SerializedName("Version")
     @Expose
@@ -45,32 +45,32 @@ public class CreateResourceResponse extends AbstractModel {
     private String RequestId;
 
     /**
-     * Get 资源ID 
-     * @return ResourceId 资源ID
+     * Get <p>资源ID</p> 
+     * @return ResourceId <p>资源ID</p>
      */
     public String getResourceId() {
         return this.ResourceId;
     }
 
     /**
-     * Set 资源ID
-     * @param ResourceId 资源ID
+     * Set <p>资源ID</p>
+     * @param ResourceId <p>资源ID</p>
      */
     public void setResourceId(String ResourceId) {
         this.ResourceId = ResourceId;
     }
 
     /**
-     * Get 资源版本 
-     * @return Version 资源版本
+     * Get <p>资源版本</p> 
+     * @return Version <p>资源版本</p>
      */
     public Long getVersion() {
         return this.Version;
     }
 
     /**
-     * Set 资源版本
-     * @param Version 资源版本
+     * Set <p>资源版本</p>
+     * @param Version <p>资源版本</p>
      */
     public void setVersion(Long Version) {
         this.Version = Version;

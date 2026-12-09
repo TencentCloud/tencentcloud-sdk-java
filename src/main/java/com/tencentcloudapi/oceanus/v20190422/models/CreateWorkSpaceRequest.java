@@ -24,49 +24,72 @@ import java.util.HashMap;
 public class CreateWorkSpaceRequest extends AbstractModel {
 
     /**
-    * 工作空间名称
+    * <p>工作空间名称</p>
     */
     @SerializedName("WorkSpaceName")
     @Expose
     private String WorkSpaceName;
 
     /**
-    * 项目空间备注
+    * <p>项目空间备注</p>
     */
     @SerializedName("Description")
     @Expose
     private String Description;
 
     /**
-     * Get 工作空间名称 
-     * @return WorkSpaceName 工作空间名称
+    * <p>空间标签</p>
+    */
+    @SerializedName("Tags")
+    @Expose
+    private Tag [] Tags;
+
+    /**
+     * Get <p>工作空间名称</p> 
+     * @return WorkSpaceName <p>工作空间名称</p>
      */
     public String getWorkSpaceName() {
         return this.WorkSpaceName;
     }
 
     /**
-     * Set 工作空间名称
-     * @param WorkSpaceName 工作空间名称
+     * Set <p>工作空间名称</p>
+     * @param WorkSpaceName <p>工作空间名称</p>
      */
     public void setWorkSpaceName(String WorkSpaceName) {
         this.WorkSpaceName = WorkSpaceName;
     }
 
     /**
-     * Get 项目空间备注 
-     * @return Description 项目空间备注
+     * Get <p>项目空间备注</p> 
+     * @return Description <p>项目空间备注</p>
      */
     public String getDescription() {
         return this.Description;
     }
 
     /**
-     * Set 项目空间备注
-     * @param Description 项目空间备注
+     * Set <p>项目空间备注</p>
+     * @param Description <p>项目空间备注</p>
      */
     public void setDescription(String Description) {
         this.Description = Description;
+    }
+
+    /**
+     * Get <p>空间标签</p> 
+     * @return Tags <p>空间标签</p>
+     */
+    public Tag [] getTags() {
+        return this.Tags;
+    }
+
+    /**
+     * Set <p>空间标签</p>
+     * @param Tags <p>空间标签</p>
+     */
+    public void setTags(Tag [] Tags) {
+        this.Tags = Tags;
     }
 
     public CreateWorkSpaceRequest() {
@@ -83,6 +106,12 @@ public class CreateWorkSpaceRequest extends AbstractModel {
         if (source.Description != null) {
             this.Description = new String(source.Description);
         }
+        if (source.Tags != null) {
+            this.Tags = new Tag[source.Tags.length];
+            for (int i = 0; i < source.Tags.length; i++) {
+                this.Tags[i] = new Tag(source.Tags[i]);
+            }
+        }
     }
 
 
@@ -92,6 +121,7 @@ public class CreateWorkSpaceRequest extends AbstractModel {
     public void toMap(HashMap<String, String> map, String prefix) {
         this.setParamSimple(map, prefix + "WorkSpaceName", this.WorkSpaceName);
         this.setParamSimple(map, prefix + "Description", this.Description);
+        this.setParamArrayObj(map, prefix + "Tags.", this.Tags);
 
     }
 }

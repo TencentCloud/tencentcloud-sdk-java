@@ -24,115 +24,115 @@ import java.util.HashMap;
 public class CreateResourceConfigRequest extends AbstractModel {
 
     /**
-    * 资源ID
+    * <p>资源ID</p>
     */
     @SerializedName("ResourceId")
     @Expose
     private String ResourceId;
 
     /**
-    * 位置信息
+    * <p>位置信息</p>
     */
     @SerializedName("ResourceLoc")
     @Expose
     private ResourceLoc ResourceLoc;
 
     /**
-    * 资源描述信息
+    * <p>资源描述信息</p>
     */
     @SerializedName("Remark")
     @Expose
     private String Remark;
 
     /**
-    * 1： 资源版本达到上限，自动删除最早可删除的版本
+    * <p>1： 资源版本达到上限，自动删除最早可删除的版本</p>
     */
     @SerializedName("AutoDelete")
     @Expose
     private Long AutoDelete;
 
     /**
-    * 工作空间 SerialId
+    * <p>工作空间 SerialId</p>
     */
     @SerializedName("WorkSpaceId")
     @Expose
     private String WorkSpaceId;
 
     /**
-     * Get 资源ID 
-     * @return ResourceId 资源ID
+     * Get <p>资源ID</p> 
+     * @return ResourceId <p>资源ID</p>
      */
     public String getResourceId() {
         return this.ResourceId;
     }
 
     /**
-     * Set 资源ID
-     * @param ResourceId 资源ID
+     * Set <p>资源ID</p>
+     * @param ResourceId <p>资源ID</p>
      */
     public void setResourceId(String ResourceId) {
         this.ResourceId = ResourceId;
     }
 
     /**
-     * Get 位置信息 
-     * @return ResourceLoc 位置信息
+     * Get <p>位置信息</p> 
+     * @return ResourceLoc <p>位置信息</p>
      */
     public ResourceLoc getResourceLoc() {
         return this.ResourceLoc;
     }
 
     /**
-     * Set 位置信息
-     * @param ResourceLoc 位置信息
+     * Set <p>位置信息</p>
+     * @param ResourceLoc <p>位置信息</p>
      */
     public void setResourceLoc(ResourceLoc ResourceLoc) {
         this.ResourceLoc = ResourceLoc;
     }
 
     /**
-     * Get 资源描述信息 
-     * @return Remark 资源描述信息
+     * Get <p>资源描述信息</p> 
+     * @return Remark <p>资源描述信息</p>
      */
     public String getRemark() {
         return this.Remark;
     }
 
     /**
-     * Set 资源描述信息
-     * @param Remark 资源描述信息
+     * Set <p>资源描述信息</p>
+     * @param Remark <p>资源描述信息</p>
      */
     public void setRemark(String Remark) {
         this.Remark = Remark;
     }
 
     /**
-     * Get 1： 资源版本达到上限，自动删除最早可删除的版本 
-     * @return AutoDelete 1： 资源版本达到上限，自动删除最早可删除的版本
+     * Get <p>1： 资源版本达到上限，自动删除最早可删除的版本</p> 
+     * @return AutoDelete <p>1： 资源版本达到上限，自动删除最早可删除的版本</p>
      */
     public Long getAutoDelete() {
         return this.AutoDelete;
     }
 
     /**
-     * Set 1： 资源版本达到上限，自动删除最早可删除的版本
-     * @param AutoDelete 1： 资源版本达到上限，自动删除最早可删除的版本
+     * Set <p>1： 资源版本达到上限，自动删除最早可删除的版本</p>
+     * @param AutoDelete <p>1： 资源版本达到上限，自动删除最早可删除的版本</p>
      */
     public void setAutoDelete(Long AutoDelete) {
         this.AutoDelete = AutoDelete;
     }
 
     /**
-     * Get 工作空间 SerialId 
-     * @return WorkSpaceId 工作空间 SerialId
+     * Get <p>工作空间 SerialId</p> 
+     * @return WorkSpaceId <p>工作空间 SerialId</p>
      */
     public String getWorkSpaceId() {
         return this.WorkSpaceId;
     }
 
     /**
-     * Set 工作空间 SerialId
-     * @param WorkSpaceId 工作空间 SerialId
+     * Set <p>工作空间 SerialId</p>
+     * @param WorkSpaceId <p>工作空间 SerialId</p>
      */
     public void setWorkSpaceId(String WorkSpaceId) {
         this.WorkSpaceId = WorkSpaceId;

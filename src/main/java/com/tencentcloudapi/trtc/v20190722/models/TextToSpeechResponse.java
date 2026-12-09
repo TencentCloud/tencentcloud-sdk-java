@@ -45,6 +45,13 @@ public class TextToSpeechResponse extends AbstractModel {
     private Long TotalDurationMs;
 
     /**
+    * <p>&lt;p&gt;扩展信息&lt;p&gt;</p>
+    */
+    @SerializedName("ExtraInfo")
+    @Expose
+    private String ExtraInfo;
+
+    /**
     * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
     */
     @SerializedName("RequestId")
@@ -100,6 +107,22 @@ public class TextToSpeechResponse extends AbstractModel {
     }
 
     /**
+     * Get <p>&lt;p&gt;扩展信息&lt;p&gt;</p> 
+     * @return ExtraInfo <p>&lt;p&gt;扩展信息&lt;p&gt;</p>
+     */
+    public String getExtraInfo() {
+        return this.ExtraInfo;
+    }
+
+    /**
+     * Set <p>&lt;p&gt;扩展信息&lt;p&gt;</p>
+     * @param ExtraInfo <p>&lt;p&gt;扩展信息&lt;p&gt;</p>
+     */
+    public void setExtraInfo(String ExtraInfo) {
+        this.ExtraInfo = ExtraInfo;
+    }
+
+    /**
      * Get 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。 
      * @return RequestId 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
      */
@@ -135,6 +158,9 @@ public class TextToSpeechResponse extends AbstractModel {
         if (source.TotalDurationMs != null) {
             this.TotalDurationMs = new Long(source.TotalDurationMs);
         }
+        if (source.ExtraInfo != null) {
+            this.ExtraInfo = new String(source.ExtraInfo);
+        }
         if (source.RequestId != null) {
             this.RequestId = new String(source.RequestId);
         }
@@ -148,6 +174,7 @@ public class TextToSpeechResponse extends AbstractModel {
         this.setParamSimple(map, prefix + "Audio", this.Audio);
         this.setParamArrayObj(map, prefix + "Alignments.", this.Alignments);
         this.setParamSimple(map, prefix + "TotalDurationMs", this.TotalDurationMs);
+        this.setParamSimple(map, prefix + "ExtraInfo", this.ExtraInfo);
         this.setParamSimple(map, prefix + "RequestId", this.RequestId);
 
     }

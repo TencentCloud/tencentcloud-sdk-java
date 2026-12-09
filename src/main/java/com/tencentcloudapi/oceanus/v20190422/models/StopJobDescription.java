@@ -24,49 +24,72 @@ import java.util.HashMap;
 public class StopJobDescription extends AbstractModel {
 
     /**
-    * 作业Id
+    * <p>作业Id</p>
     */
     @SerializedName("JobId")
     @Expose
     private String JobId;
 
     /**
-    * 停止类型，1 停止 2 暂停
+    * <p>停止类型，1 停止 2 暂停</p>
     */
     @SerializedName("StopType")
     @Expose
     private Long StopType;
 
     /**
-     * Get 作业Id 
-     * @return JobId 作业Id
+    * <p>实例id</p>
+    */
+    @SerializedName("JobInstanceSerialId")
+    @Expose
+    private String JobInstanceSerialId;
+
+    /**
+     * Get <p>作业Id</p> 
+     * @return JobId <p>作业Id</p>
      */
     public String getJobId() {
         return this.JobId;
     }
 
     /**
-     * Set 作业Id
-     * @param JobId 作业Id
+     * Set <p>作业Id</p>
+     * @param JobId <p>作业Id</p>
      */
     public void setJobId(String JobId) {
         this.JobId = JobId;
     }
 
     /**
-     * Get 停止类型，1 停止 2 暂停 
-     * @return StopType 停止类型，1 停止 2 暂停
+     * Get <p>停止类型，1 停止 2 暂停</p> 
+     * @return StopType <p>停止类型，1 停止 2 暂停</p>
      */
     public Long getStopType() {
         return this.StopType;
     }
 
     /**
-     * Set 停止类型，1 停止 2 暂停
-     * @param StopType 停止类型，1 停止 2 暂停
+     * Set <p>停止类型，1 停止 2 暂停</p>
+     * @param StopType <p>停止类型，1 停止 2 暂停</p>
      */
     public void setStopType(Long StopType) {
         this.StopType = StopType;
+    }
+
+    /**
+     * Get <p>实例id</p> 
+     * @return JobInstanceSerialId <p>实例id</p>
+     */
+    public String getJobInstanceSerialId() {
+        return this.JobInstanceSerialId;
+    }
+
+    /**
+     * Set <p>实例id</p>
+     * @param JobInstanceSerialId <p>实例id</p>
+     */
+    public void setJobInstanceSerialId(String JobInstanceSerialId) {
+        this.JobInstanceSerialId = JobInstanceSerialId;
     }
 
     public StopJobDescription() {
@@ -83,6 +106,9 @@ public class StopJobDescription extends AbstractModel {
         if (source.StopType != null) {
             this.StopType = new Long(source.StopType);
         }
+        if (source.JobInstanceSerialId != null) {
+            this.JobInstanceSerialId = new String(source.JobInstanceSerialId);
+        }
     }
 
 
@@ -92,6 +118,7 @@ public class StopJobDescription extends AbstractModel {
     public void toMap(HashMap<String, String> map, String prefix) {
         this.setParamSimple(map, prefix + "JobId", this.JobId);
         this.setParamSimple(map, prefix + "StopType", this.StopType);
+        this.setParamSimple(map, prefix + "JobInstanceSerialId", this.JobInstanceSerialId);
 
     }
 }

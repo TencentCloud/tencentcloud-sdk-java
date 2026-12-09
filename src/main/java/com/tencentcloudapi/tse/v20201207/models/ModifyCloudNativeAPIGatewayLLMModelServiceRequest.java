@@ -248,6 +248,13 @@ public class ModifyCloudNativeAPIGatewayLLMModelServiceRequest extends AbstractM
     private AIGWSmartBalanceConfig SmartBalance;
 
     /**
+    * <p>模型自定义供应商 ID</p>
+    */
+    @SerializedName("CustomProviderId")
+    @Expose
+    private String CustomProviderId;
+
+    /**
      * Get <p>网关 id。</p> 
      * @return GatewayId <p>网关 id。</p>
      */
@@ -759,6 +766,22 @@ public class ModifyCloudNativeAPIGatewayLLMModelServiceRequest extends AbstractM
         this.SmartBalance = SmartBalance;
     }
 
+    /**
+     * Get <p>模型自定义供应商 ID</p> 
+     * @return CustomProviderId <p>模型自定义供应商 ID</p>
+     */
+    public String getCustomProviderId() {
+        return this.CustomProviderId;
+    }
+
+    /**
+     * Set <p>模型自定义供应商 ID</p>
+     * @param CustomProviderId <p>模型自定义供应商 ID</p>
+     */
+    public void setCustomProviderId(String CustomProviderId) {
+        this.CustomProviderId = CustomProviderId;
+    }
+
     public ModifyCloudNativeAPIGatewayLLMModelServiceRequest() {
     }
 
@@ -872,6 +895,9 @@ public class ModifyCloudNativeAPIGatewayLLMModelServiceRequest extends AbstractM
         if (source.SmartBalance != null) {
             this.SmartBalance = new AIGWSmartBalanceConfig(source.SmartBalance);
         }
+        if (source.CustomProviderId != null) {
+            this.CustomProviderId = new String(source.CustomProviderId);
+        }
     }
 
 
@@ -911,6 +937,7 @@ public class ModifyCloudNativeAPIGatewayLLMModelServiceRequest extends AbstractM
         this.setParamObj(map, prefix + "LoadBalanceConfig.", this.LoadBalanceConfig);
         this.setParamObj(map, prefix + "LengthLimitConfig.", this.LengthLimitConfig);
         this.setParamObj(map, prefix + "SmartBalance.", this.SmartBalance);
+        this.setParamSimple(map, prefix + "CustomProviderId", this.CustomProviderId);
 
     }
 }

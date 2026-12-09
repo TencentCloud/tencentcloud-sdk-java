@@ -45,6 +45,13 @@ public class CNAPIGwAIServiceSourceInfo extends AbstractModel {
     private String [] Addresses;
 
     /**
+    * <p>地域</p>
+    */
+    @SerializedName("Region")
+    @Expose
+    private String Region;
+
+    /**
      * Get <p>服务来源实例id</p> 
      * @return InstanceId <p>服务来源实例id</p>
      */
@@ -92,6 +99,22 @@ public class CNAPIGwAIServiceSourceInfo extends AbstractModel {
         this.Addresses = Addresses;
     }
 
+    /**
+     * Get <p>地域</p> 
+     * @return Region <p>地域</p>
+     */
+    public String getRegion() {
+        return this.Region;
+    }
+
+    /**
+     * Set <p>地域</p>
+     * @param Region <p>地域</p>
+     */
+    public void setRegion(String Region) {
+        this.Region = Region;
+    }
+
     public CNAPIGwAIServiceSourceInfo() {
     }
 
@@ -112,6 +135,9 @@ public class CNAPIGwAIServiceSourceInfo extends AbstractModel {
                 this.Addresses[i] = new String(source.Addresses[i]);
             }
         }
+        if (source.Region != null) {
+            this.Region = new String(source.Region);
+        }
     }
 
 
@@ -122,6 +148,7 @@ public class CNAPIGwAIServiceSourceInfo extends AbstractModel {
         this.setParamSimple(map, prefix + "InstanceId", this.InstanceId);
         this.setParamObj(map, prefix + "Auth.", this.Auth);
         this.setParamArraySimple(map, prefix + "Addresses.", this.Addresses);
+        this.setParamSimple(map, prefix + "Region", this.Region);
 
     }
 }

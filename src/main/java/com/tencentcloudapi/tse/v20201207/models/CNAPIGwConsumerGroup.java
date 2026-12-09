@@ -74,14 +74,14 @@ public class CNAPIGwConsumerGroup extends AbstractModel {
     private Long BindCount;
 
     /**
-    * <p>同步状态</p><p>枚举值：</p><ul><li>Fail： 失败</li></ul>
+    * <p>同步状态</p><p>枚举值：</p><ul><li>Fail： 失败</li><li>Succes： 成功</li></ul>
     */
     @SerializedName("SyncStatus")
     @Expose
     private String SyncStatus;
 
     /**
-    * <p>资源类型</p><p>枚举值：</p><ul><li>Public： 公有</li></ul>
+    * <p>资源类型</p><p>枚举值：</p><ul><li>Public： 公共</li><li>Private： 私有</li><li>SourceDeleted： 资源已删除</li></ul>
     */
     @SerializedName("SourceType")
     @Expose
@@ -93,6 +93,27 @@ public class CNAPIGwConsumerGroup extends AbstractModel {
     @SerializedName("SyncedVersion")
     @Expose
     private String SyncedVersion;
+
+    /**
+    * <p>只读保留的组织部门外部标识，仅 SoftDeleted 对象返回；用于后续删除检查，不在基础信息页面展示。</p>
+    */
+    @SerializedName("ExternalId")
+    @Expose
+    private String ExternalId;
+
+    /**
+    * <p>组的模型可用范围</p>
+    */
+    @SerializedName("ModelScope")
+    @Expose
+    private AIGWModelScope ModelScope;
+
+    /**
+    * <p>生效的模型 + 供应商明细</p>
+    */
+    @SerializedName("EffectiveAllowedModels")
+    @Expose
+    private AIGWAllowedModel [] EffectiveAllowedModels;
 
     /**
      * Get <p>分组id</p> 
@@ -211,32 +232,32 @@ public class CNAPIGwConsumerGroup extends AbstractModel {
     }
 
     /**
-     * Get <p>同步状态</p><p>枚举值：</p><ul><li>Fail： 失败</li></ul> 
-     * @return SyncStatus <p>同步状态</p><p>枚举值：</p><ul><li>Fail： 失败</li></ul>
+     * Get <p>同步状态</p><p>枚举值：</p><ul><li>Fail： 失败</li><li>Succes： 成功</li></ul> 
+     * @return SyncStatus <p>同步状态</p><p>枚举值：</p><ul><li>Fail： 失败</li><li>Succes： 成功</li></ul>
      */
     public String getSyncStatus() {
         return this.SyncStatus;
     }
 
     /**
-     * Set <p>同步状态</p><p>枚举值：</p><ul><li>Fail： 失败</li></ul>
-     * @param SyncStatus <p>同步状态</p><p>枚举值：</p><ul><li>Fail： 失败</li></ul>
+     * Set <p>同步状态</p><p>枚举值：</p><ul><li>Fail： 失败</li><li>Succes： 成功</li></ul>
+     * @param SyncStatus <p>同步状态</p><p>枚举值：</p><ul><li>Fail： 失败</li><li>Succes： 成功</li></ul>
      */
     public void setSyncStatus(String SyncStatus) {
         this.SyncStatus = SyncStatus;
     }
 
     /**
-     * Get <p>资源类型</p><p>枚举值：</p><ul><li>Public： 公有</li></ul> 
-     * @return SourceType <p>资源类型</p><p>枚举值：</p><ul><li>Public： 公有</li></ul>
+     * Get <p>资源类型</p><p>枚举值：</p><ul><li>Public： 公共</li><li>Private： 私有</li><li>SourceDeleted： 资源已删除</li></ul> 
+     * @return SourceType <p>资源类型</p><p>枚举值：</p><ul><li>Public： 公共</li><li>Private： 私有</li><li>SourceDeleted： 资源已删除</li></ul>
      */
     public String getSourceType() {
         return this.SourceType;
     }
 
     /**
-     * Set <p>资源类型</p><p>枚举值：</p><ul><li>Public： 公有</li></ul>
-     * @param SourceType <p>资源类型</p><p>枚举值：</p><ul><li>Public： 公有</li></ul>
+     * Set <p>资源类型</p><p>枚举值：</p><ul><li>Public： 公共</li><li>Private： 私有</li><li>SourceDeleted： 资源已删除</li></ul>
+     * @param SourceType <p>资源类型</p><p>枚举值：</p><ul><li>Public： 公共</li><li>Private： 私有</li><li>SourceDeleted： 资源已删除</li></ul>
      */
     public void setSourceType(String SourceType) {
         this.SourceType = SourceType;
@@ -256,6 +277,54 @@ public class CNAPIGwConsumerGroup extends AbstractModel {
      */
     public void setSyncedVersion(String SyncedVersion) {
         this.SyncedVersion = SyncedVersion;
+    }
+
+    /**
+     * Get <p>只读保留的组织部门外部标识，仅 SoftDeleted 对象返回；用于后续删除检查，不在基础信息页面展示。</p> 
+     * @return ExternalId <p>只读保留的组织部门外部标识，仅 SoftDeleted 对象返回；用于后续删除检查，不在基础信息页面展示。</p>
+     */
+    public String getExternalId() {
+        return this.ExternalId;
+    }
+
+    /**
+     * Set <p>只读保留的组织部门外部标识，仅 SoftDeleted 对象返回；用于后续删除检查，不在基础信息页面展示。</p>
+     * @param ExternalId <p>只读保留的组织部门外部标识，仅 SoftDeleted 对象返回；用于后续删除检查，不在基础信息页面展示。</p>
+     */
+    public void setExternalId(String ExternalId) {
+        this.ExternalId = ExternalId;
+    }
+
+    /**
+     * Get <p>组的模型可用范围</p> 
+     * @return ModelScope <p>组的模型可用范围</p>
+     */
+    public AIGWModelScope getModelScope() {
+        return this.ModelScope;
+    }
+
+    /**
+     * Set <p>组的模型可用范围</p>
+     * @param ModelScope <p>组的模型可用范围</p>
+     */
+    public void setModelScope(AIGWModelScope ModelScope) {
+        this.ModelScope = ModelScope;
+    }
+
+    /**
+     * Get <p>生效的模型 + 供应商明细</p> 
+     * @return EffectiveAllowedModels <p>生效的模型 + 供应商明细</p>
+     */
+    public AIGWAllowedModel [] getEffectiveAllowedModels() {
+        return this.EffectiveAllowedModels;
+    }
+
+    /**
+     * Set <p>生效的模型 + 供应商明细</p>
+     * @param EffectiveAllowedModels <p>生效的模型 + 供应商明细</p>
+     */
+    public void setEffectiveAllowedModels(AIGWAllowedModel [] EffectiveAllowedModels) {
+        this.EffectiveAllowedModels = EffectiveAllowedModels;
     }
 
     public CNAPIGwConsumerGroup() {
@@ -296,6 +365,18 @@ public class CNAPIGwConsumerGroup extends AbstractModel {
         if (source.SyncedVersion != null) {
             this.SyncedVersion = new String(source.SyncedVersion);
         }
+        if (source.ExternalId != null) {
+            this.ExternalId = new String(source.ExternalId);
+        }
+        if (source.ModelScope != null) {
+            this.ModelScope = new AIGWModelScope(source.ModelScope);
+        }
+        if (source.EffectiveAllowedModels != null) {
+            this.EffectiveAllowedModels = new AIGWAllowedModel[source.EffectiveAllowedModels.length];
+            for (int i = 0; i < source.EffectiveAllowedModels.length; i++) {
+                this.EffectiveAllowedModels[i] = new AIGWAllowedModel(source.EffectiveAllowedModels[i]);
+            }
+        }
     }
 
 
@@ -313,6 +394,9 @@ public class CNAPIGwConsumerGroup extends AbstractModel {
         this.setParamSimple(map, prefix + "SyncStatus", this.SyncStatus);
         this.setParamSimple(map, prefix + "SourceType", this.SourceType);
         this.setParamSimple(map, prefix + "SyncedVersion", this.SyncedVersion);
+        this.setParamSimple(map, prefix + "ExternalId", this.ExternalId);
+        this.setParamObj(map, prefix + "ModelScope.", this.ModelScope);
+        this.setParamArrayObj(map, prefix + "EffectiveAllowedModels.", this.EffectiveAllowedModels);
 
     }
 }

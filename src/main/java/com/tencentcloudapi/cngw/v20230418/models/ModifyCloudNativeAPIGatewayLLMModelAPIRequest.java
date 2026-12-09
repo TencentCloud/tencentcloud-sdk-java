@@ -59,14 +59,14 @@ public class ModifyCloudNativeAPIGatewayLLMModelAPIRequest extends AbstractModel
     private String Description;
 
     /**
-    * <p>关联的模型服务 ID 列表，长度 1-10。</p>
+    * <p>关联的模型服务 ID 列表，长度 1-10。修改模型服务路由时，须同时传入非空的 ListModelServiceId 和 ModelServiceRoute，两个字段也可同时省略。</p>
     */
     @SerializedName("ListModelServiceId")
     @Expose
     private String [] ListModelServiceId;
 
     /**
-    * <p>多模型服务路由策略。ListModelServiceId 多于 1 项时必填。</p>
+    * <p>多模型服务路由策略。AUTO 智能压缩通过 AutoRouteConfig.CompressionEnabled 控制；修改路由为整体替换，不传此开关视为关闭智能压缩。修改模型服务路由时，须同时传入 ModelServiceRoute 和非空的 ListModelServiceId，两个字段也可同时省略。</p>
     */
     @SerializedName("ModelServiceRoute")
     @Expose
@@ -122,7 +122,7 @@ public class ModifyCloudNativeAPIGatewayLLMModelAPIRequest extends AbstractModel
     private AIGWRerankMaxDocumentsConfig MaxDocumentsConfig;
 
     /**
-    * <p>敏感词路由配置</p>
+    * 敏感信息路由配置。PolicyIds 可选择已启用且生效范围覆盖本模型 API 的内容安全策略，最多 10 个，不得重复。
     */
     @SerializedName("SensitiveWordRoute")
     @Expose
@@ -223,32 +223,32 @@ public class ModifyCloudNativeAPIGatewayLLMModelAPIRequest extends AbstractModel
     }
 
     /**
-     * Get <p>关联的模型服务 ID 列表，长度 1-10。</p> 
-     * @return ListModelServiceId <p>关联的模型服务 ID 列表，长度 1-10。</p>
+     * Get <p>关联的模型服务 ID 列表，长度 1-10。修改模型服务路由时，须同时传入非空的 ListModelServiceId 和 ModelServiceRoute，两个字段也可同时省略。</p> 
+     * @return ListModelServiceId <p>关联的模型服务 ID 列表，长度 1-10。修改模型服务路由时，须同时传入非空的 ListModelServiceId 和 ModelServiceRoute，两个字段也可同时省略。</p>
      */
     public String [] getListModelServiceId() {
         return this.ListModelServiceId;
     }
 
     /**
-     * Set <p>关联的模型服务 ID 列表，长度 1-10。</p>
-     * @param ListModelServiceId <p>关联的模型服务 ID 列表，长度 1-10。</p>
+     * Set <p>关联的模型服务 ID 列表，长度 1-10。修改模型服务路由时，须同时传入非空的 ListModelServiceId 和 ModelServiceRoute，两个字段也可同时省略。</p>
+     * @param ListModelServiceId <p>关联的模型服务 ID 列表，长度 1-10。修改模型服务路由时，须同时传入非空的 ListModelServiceId 和 ModelServiceRoute，两个字段也可同时省略。</p>
      */
     public void setListModelServiceId(String [] ListModelServiceId) {
         this.ListModelServiceId = ListModelServiceId;
     }
 
     /**
-     * Get <p>多模型服务路由策略。ListModelServiceId 多于 1 项时必填。</p> 
-     * @return ModelServiceRoute <p>多模型服务路由策略。ListModelServiceId 多于 1 项时必填。</p>
+     * Get <p>多模型服务路由策略。AUTO 智能压缩通过 AutoRouteConfig.CompressionEnabled 控制；修改路由为整体替换，不传此开关视为关闭智能压缩。修改模型服务路由时，须同时传入 ModelServiceRoute 和非空的 ListModelServiceId，两个字段也可同时省略。</p> 
+     * @return ModelServiceRoute <p>多模型服务路由策略。AUTO 智能压缩通过 AutoRouteConfig.CompressionEnabled 控制；修改路由为整体替换，不传此开关视为关闭智能压缩。修改模型服务路由时，须同时传入 ModelServiceRoute 和非空的 ListModelServiceId，两个字段也可同时省略。</p>
      */
     public CloudNativeAPIGatewayLLMModelServiceRoute getModelServiceRoute() {
         return this.ModelServiceRoute;
     }
 
     /**
-     * Set <p>多模型服务路由策略。ListModelServiceId 多于 1 项时必填。</p>
-     * @param ModelServiceRoute <p>多模型服务路由策略。ListModelServiceId 多于 1 项时必填。</p>
+     * Set <p>多模型服务路由策略。AUTO 智能压缩通过 AutoRouteConfig.CompressionEnabled 控制；修改路由为整体替换，不传此开关视为关闭智能压缩。修改模型服务路由时，须同时传入 ModelServiceRoute 和非空的 ListModelServiceId，两个字段也可同时省略。</p>
+     * @param ModelServiceRoute <p>多模型服务路由策略。AUTO 智能压缩通过 AutoRouteConfig.CompressionEnabled 控制；修改路由为整体替换，不传此开关视为关闭智能压缩。修改模型服务路由时，须同时传入 ModelServiceRoute 和非空的 ListModelServiceId，两个字段也可同时省略。</p>
      */
     public void setModelServiceRoute(CloudNativeAPIGatewayLLMModelServiceRoute ModelServiceRoute) {
         this.ModelServiceRoute = ModelServiceRoute;
@@ -367,16 +367,16 @@ public class ModifyCloudNativeAPIGatewayLLMModelAPIRequest extends AbstractModel
     }
 
     /**
-     * Get <p>敏感词路由配置</p> 
-     * @return SensitiveWordRoute <p>敏感词路由配置</p>
+     * Get 敏感信息路由配置。PolicyIds 可选择已启用且生效范围覆盖本模型 API 的内容安全策略，最多 10 个，不得重复。 
+     * @return SensitiveWordRoute 敏感信息路由配置。PolicyIds 可选择已启用且生效范围覆盖本模型 API 的内容安全策略，最多 10 个，不得重复。
      */
     public AIGWSensitiveWordRoute getSensitiveWordRoute() {
         return this.SensitiveWordRoute;
     }
 
     /**
-     * Set <p>敏感词路由配置</p>
-     * @param SensitiveWordRoute <p>敏感词路由配置</p>
+     * Set 敏感信息路由配置。PolicyIds 可选择已启用且生效范围覆盖本模型 API 的内容安全策略，最多 10 个，不得重复。
+     * @param SensitiveWordRoute 敏感信息路由配置。PolicyIds 可选择已启用且生效范围覆盖本模型 API 的内容安全策略，最多 10 个，不得重复。
      */
     public void setSensitiveWordRoute(AIGWSensitiveWordRoute SensitiveWordRoute) {
         this.SensitiveWordRoute = SensitiveWordRoute;

@@ -108,6 +108,14 @@ public class DescribeTopicResponse extends AbstractModel {
     private Long AutoExpireTime;
 
     /**
+    * <p>主题的更新时间</p><p>单位：毫秒</p>
+注意：此字段可能返回 null，表示取不到有效值。
+    */
+    @SerializedName("UpdateTime")
+    @Expose
+    private Long UpdateTime;
+
+    /**
     * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
     */
     @SerializedName("RequestId")
@@ -307,6 +315,26 @@ public class DescribeTopicResponse extends AbstractModel {
     }
 
     /**
+     * Get <p>主题的更新时间</p><p>单位：毫秒</p>
+注意：此字段可能返回 null，表示取不到有效值。 
+     * @return UpdateTime <p>主题的更新时间</p><p>单位：毫秒</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public Long getUpdateTime() {
+        return this.UpdateTime;
+    }
+
+    /**
+     * Set <p>主题的更新时间</p><p>单位：毫秒</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     * @param UpdateTime <p>主题的更新时间</p><p>单位：毫秒</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public void setUpdateTime(Long UpdateTime) {
+        this.UpdateTime = UpdateTime;
+    }
+
+    /**
      * Get 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。 
      * @return RequestId 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
      */
@@ -369,6 +397,9 @@ public class DescribeTopicResponse extends AbstractModel {
         if (source.AutoExpireTime != null) {
             this.AutoExpireTime = new Long(source.AutoExpireTime);
         }
+        if (source.UpdateTime != null) {
+            this.UpdateTime = new Long(source.UpdateTime);
+        }
         if (source.RequestId != null) {
             this.RequestId = new String(source.RequestId);
         }
@@ -391,6 +422,7 @@ public class DescribeTopicResponse extends AbstractModel {
         this.setParamSimple(map, prefix + "MsgTTL", this.MsgTTL);
         this.setParamSimple(map, prefix + "AutoExpireDelete", this.AutoExpireDelete);
         this.setParamSimple(map, prefix + "AutoExpireTime", this.AutoExpireTime);
+        this.setParamSimple(map, prefix + "UpdateTime", this.UpdateTime);
         this.setParamSimple(map, prefix + "RequestId", this.RequestId);
 
     }

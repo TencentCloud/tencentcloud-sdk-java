@@ -87,6 +87,20 @@ public class CreateUserGroupRequest extends AbstractModel {
     private TagInfo [] Tags;
 
     /**
+    * <p>Key轮转设置</p>
+    */
+    @SerializedName("RotationConfig")
+    @Expose
+    private RotationConfig RotationConfig;
+
+    /**
+    * <p>用户组的业务优先级，用于QoS功能。</p><p>取值范围：[0, 2]</p><p>优先级数值越小，优先级越高。例如0即对应P0优先级。支持3档优先级配置。未配置时，将继承实例配置的默认业务优先级。</p>
+    */
+    @SerializedName("QoSPriority")
+    @Expose
+    private Long QoSPriority;
+
+    /**
      * Get <p>模型路由实例ID。用户组将创建在该实例下。</p> 
      * @return ModelRouterId <p>模型路由实例ID。用户组将创建在该实例下。</p>
      */
@@ -230,6 +244,38 @@ public class CreateUserGroupRequest extends AbstractModel {
         this.Tags = Tags;
     }
 
+    /**
+     * Get <p>Key轮转设置</p> 
+     * @return RotationConfig <p>Key轮转设置</p>
+     */
+    public RotationConfig getRotationConfig() {
+        return this.RotationConfig;
+    }
+
+    /**
+     * Set <p>Key轮转设置</p>
+     * @param RotationConfig <p>Key轮转设置</p>
+     */
+    public void setRotationConfig(RotationConfig RotationConfig) {
+        this.RotationConfig = RotationConfig;
+    }
+
+    /**
+     * Get <p>用户组的业务优先级，用于QoS功能。</p><p>取值范围：[0, 2]</p><p>优先级数值越小，优先级越高。例如0即对应P0优先级。支持3档优先级配置。未配置时，将继承实例配置的默认业务优先级。</p> 
+     * @return QoSPriority <p>用户组的业务优先级，用于QoS功能。</p><p>取值范围：[0, 2]</p><p>优先级数值越小，优先级越高。例如0即对应P0优先级。支持3档优先级配置。未配置时，将继承实例配置的默认业务优先级。</p>
+     */
+    public Long getQoSPriority() {
+        return this.QoSPriority;
+    }
+
+    /**
+     * Set <p>用户组的业务优先级，用于QoS功能。</p><p>取值范围：[0, 2]</p><p>优先级数值越小，优先级越高。例如0即对应P0优先级。支持3档优先级配置。未配置时，将继承实例配置的默认业务优先级。</p>
+     * @param QoSPriority <p>用户组的业务优先级，用于QoS功能。</p><p>取值范围：[0, 2]</p><p>优先级数值越小，优先级越高。例如0即对应P0优先级。支持3档优先级配置。未配置时，将继承实例配置的默认业务优先级。</p>
+     */
+    public void setQoSPriority(Long QoSPriority) {
+        this.QoSPriority = QoSPriority;
+    }
+
     public CreateUserGroupRequest() {
     }
 
@@ -277,6 +323,12 @@ public class CreateUserGroupRequest extends AbstractModel {
                 this.Tags[i] = new TagInfo(source.Tags[i]);
             }
         }
+        if (source.RotationConfig != null) {
+            this.RotationConfig = new RotationConfig(source.RotationConfig);
+        }
+        if (source.QoSPriority != null) {
+            this.QoSPriority = new Long(source.QoSPriority);
+        }
     }
 
 
@@ -293,6 +345,8 @@ public class CreateUserGroupRequest extends AbstractModel {
         this.setParamArraySimple(map, prefix + "KeyIds.", this.KeyIds);
         this.setParamArraySimple(map, prefix + "Models.", this.Models);
         this.setParamArrayObj(map, prefix + "Tags.", this.Tags);
+        this.setParamObj(map, prefix + "RotationConfig.", this.RotationConfig);
+        this.setParamSimple(map, prefix + "QoSPriority", this.QoSPriority);
 
     }
 }

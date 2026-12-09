@@ -102,6 +102,20 @@ public class CNAPIGwConsumerGroup extends AbstractModel {
     private String ExternalId;
 
     /**
+    * <p>组的模型可用范围</p>
+    */
+    @SerializedName("ModelScope")
+    @Expose
+    private AIGWModelScope ModelScope;
+
+    /**
+    * <p>生效的模型 + 供应商明细</p>
+    */
+    @SerializedName("EffectiveAllowedModels")
+    @Expose
+    private AIGWAllowedModel [] EffectiveAllowedModels;
+
+    /**
      * Get <p>分组id</p> 
      * @return ConsumerGroupId <p>分组id</p>
      */
@@ -281,6 +295,38 @@ public class CNAPIGwConsumerGroup extends AbstractModel {
         this.ExternalId = ExternalId;
     }
 
+    /**
+     * Get <p>组的模型可用范围</p> 
+     * @return ModelScope <p>组的模型可用范围</p>
+     */
+    public AIGWModelScope getModelScope() {
+        return this.ModelScope;
+    }
+
+    /**
+     * Set <p>组的模型可用范围</p>
+     * @param ModelScope <p>组的模型可用范围</p>
+     */
+    public void setModelScope(AIGWModelScope ModelScope) {
+        this.ModelScope = ModelScope;
+    }
+
+    /**
+     * Get <p>生效的模型 + 供应商明细</p> 
+     * @return EffectiveAllowedModels <p>生效的模型 + 供应商明细</p>
+     */
+    public AIGWAllowedModel [] getEffectiveAllowedModels() {
+        return this.EffectiveAllowedModels;
+    }
+
+    /**
+     * Set <p>生效的模型 + 供应商明细</p>
+     * @param EffectiveAllowedModels <p>生效的模型 + 供应商明细</p>
+     */
+    public void setEffectiveAllowedModels(AIGWAllowedModel [] EffectiveAllowedModels) {
+        this.EffectiveAllowedModels = EffectiveAllowedModels;
+    }
+
     public CNAPIGwConsumerGroup() {
     }
 
@@ -322,6 +368,15 @@ public class CNAPIGwConsumerGroup extends AbstractModel {
         if (source.ExternalId != null) {
             this.ExternalId = new String(source.ExternalId);
         }
+        if (source.ModelScope != null) {
+            this.ModelScope = new AIGWModelScope(source.ModelScope);
+        }
+        if (source.EffectiveAllowedModels != null) {
+            this.EffectiveAllowedModels = new AIGWAllowedModel[source.EffectiveAllowedModels.length];
+            for (int i = 0; i < source.EffectiveAllowedModels.length; i++) {
+                this.EffectiveAllowedModels[i] = new AIGWAllowedModel(source.EffectiveAllowedModels[i]);
+            }
+        }
     }
 
 
@@ -340,6 +395,8 @@ public class CNAPIGwConsumerGroup extends AbstractModel {
         this.setParamSimple(map, prefix + "SourceType", this.SourceType);
         this.setParamSimple(map, prefix + "SyncedVersion", this.SyncedVersion);
         this.setParamSimple(map, prefix + "ExternalId", this.ExternalId);
+        this.setParamObj(map, prefix + "ModelScope.", this.ModelScope);
+        this.setParamArrayObj(map, prefix + "EffectiveAllowedModels.", this.EffectiveAllowedModels);
 
     }
 }

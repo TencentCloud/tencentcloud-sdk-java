@@ -24,21 +24,21 @@ import java.util.HashMap;
 public class ListVersionByFunctionResponse extends AbstractModel {
 
     /**
-    * 函数版本。
+    * <p>函数版本。</p>
     */
     @SerializedName("FunctionVersion")
     @Expose
     private String [] FunctionVersion;
 
     /**
-    * 函数版本列表。
+    * <p>函数版本列表。</p>
     */
     @SerializedName("Versions")
     @Expose
     private FunctionVersion [] Versions;
 
     /**
-    * 函数版本总数。
+    * <p>函数版本总数。</p>
     */
     @SerializedName("TotalCount")
     @Expose
@@ -52,48 +52,48 @@ public class ListVersionByFunctionResponse extends AbstractModel {
     private String RequestId;
 
     /**
-     * Get 函数版本。 
-     * @return FunctionVersion 函数版本。
+     * Get <p>函数版本。</p> 
+     * @return FunctionVersion <p>函数版本。</p>
      */
     public String [] getFunctionVersion() {
         return this.FunctionVersion;
     }
 
     /**
-     * Set 函数版本。
-     * @param FunctionVersion 函数版本。
+     * Set <p>函数版本。</p>
+     * @param FunctionVersion <p>函数版本。</p>
      */
     public void setFunctionVersion(String [] FunctionVersion) {
         this.FunctionVersion = FunctionVersion;
     }
 
     /**
-     * Get 函数版本列表。 
-     * @return Versions 函数版本列表。
+     * Get <p>函数版本列表。</p> 
+     * @return Versions <p>函数版本列表。</p>
      */
     public FunctionVersion [] getVersions() {
         return this.Versions;
     }
 
     /**
-     * Set 函数版本列表。
-     * @param Versions 函数版本列表。
+     * Set <p>函数版本列表。</p>
+     * @param Versions <p>函数版本列表。</p>
      */
     public void setVersions(FunctionVersion [] Versions) {
         this.Versions = Versions;
     }
 
     /**
-     * Get 函数版本总数。 
-     * @return TotalCount 函数版本总数。
+     * Get <p>函数版本总数。</p> 
+     * @return TotalCount <p>函数版本总数。</p>
      */
     public Long getTotalCount() {
         return this.TotalCount;
     }
 
     /**
-     * Set 函数版本总数。
-     * @param TotalCount 函数版本总数。
+     * Set <p>函数版本总数。</p>
+     * @param TotalCount <p>函数版本总数。</p>
      */
     public void setTotalCount(Long TotalCount) {
         this.TotalCount = TotalCount;

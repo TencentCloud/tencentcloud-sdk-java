@@ -24,28 +24,28 @@ import java.util.HashMap;
 public class DataPoint extends AbstractModel {
 
     /**
-    * 实例对象维度组合
+    * <p>实例对象维度组合</p>
     */
     @SerializedName("Dimensions")
     @Expose
     private Dimension [] Dimensions;
 
     /**
-    * 时间戳数组，表示那些时间点有数据，缺失的时间戳，没有数据点，可以理解为掉点了
+    * <p>时间戳数组，表示那些时间点有数据，缺失的时间戳，没有数据点，可以理解为掉点了</p>
     */
     @SerializedName("Timestamps")
     @Expose
     private Long [] Timestamps;
 
     /**
-    * 监控值数组，该数组和Timestamps一一对应
+    * <p>监控值数组，该数组和Timestamps一一对应</p>
     */
     @SerializedName("Values")
     @Expose
     private Float [] Values;
 
     /**
-    * 监控值数组，该数组和Timestamps一一对应
+    * <p>监控值数组，该数组和Timestamps一一对应</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("MaxValues")
@@ -53,7 +53,7 @@ public class DataPoint extends AbstractModel {
     private Float [] MaxValues;
 
     /**
-    * 监控值数组，该数组和Timestamps一一对应
+    * <p>监控值数组，该数组和Timestamps一一对应</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("MinValues")
@@ -61,7 +61,7 @@ public class DataPoint extends AbstractModel {
     private Float [] MinValues;
 
     /**
-    * 监控值数组，该数组和Timestamps一一对应
+    * <p>监控值数组，该数组和Timestamps一一对应</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("AvgValues")
@@ -69,57 +69,89 @@ public class DataPoint extends AbstractModel {
     private Float [] AvgValues;
 
     /**
-     * Get 实例对象维度组合 
-     * @return Dimensions 实例对象维度组合
+    * <p>监控值数组，该数组和Timestamps一一对应</p>
+注意：此字段可能返回 null，表示取不到有效值。
+    */
+    @SerializedName("P50Values")
+    @Expose
+    private Float [] P50Values;
+
+    /**
+    * <p>监控值数组，该数组和Timestamps一一对应</p>
+注意：此字段可能返回 null，表示取不到有效值。
+    */
+    @SerializedName("P90Values")
+    @Expose
+    private Float [] P90Values;
+
+    /**
+    * <p>监控值数组，该数组和Timestamps一一对应</p>
+注意：此字段可能返回 null，表示取不到有效值。
+    */
+    @SerializedName("P95Values")
+    @Expose
+    private Float [] P95Values;
+
+    /**
+    * <p>监控值数组，该数组和Timestamps一一对应</p>
+注意：此字段可能返回 null，表示取不到有效值。
+    */
+    @SerializedName("P99Values")
+    @Expose
+    private Float [] P99Values;
+
+    /**
+     * Get <p>实例对象维度组合</p> 
+     * @return Dimensions <p>实例对象维度组合</p>
      */
     public Dimension [] getDimensions() {
         return this.Dimensions;
     }
 
     /**
-     * Set 实例对象维度组合
-     * @param Dimensions 实例对象维度组合
+     * Set <p>实例对象维度组合</p>
+     * @param Dimensions <p>实例对象维度组合</p>
      */
     public void setDimensions(Dimension [] Dimensions) {
         this.Dimensions = Dimensions;
     }
 
     /**
-     * Get 时间戳数组，表示那些时间点有数据，缺失的时间戳，没有数据点，可以理解为掉点了 
-     * @return Timestamps 时间戳数组，表示那些时间点有数据，缺失的时间戳，没有数据点，可以理解为掉点了
+     * Get <p>时间戳数组，表示那些时间点有数据，缺失的时间戳，没有数据点，可以理解为掉点了</p> 
+     * @return Timestamps <p>时间戳数组，表示那些时间点有数据，缺失的时间戳，没有数据点，可以理解为掉点了</p>
      */
     public Long [] getTimestamps() {
         return this.Timestamps;
     }
 
     /**
-     * Set 时间戳数组，表示那些时间点有数据，缺失的时间戳，没有数据点，可以理解为掉点了
-     * @param Timestamps 时间戳数组，表示那些时间点有数据，缺失的时间戳，没有数据点，可以理解为掉点了
+     * Set <p>时间戳数组，表示那些时间点有数据，缺失的时间戳，没有数据点，可以理解为掉点了</p>
+     * @param Timestamps <p>时间戳数组，表示那些时间点有数据，缺失的时间戳，没有数据点，可以理解为掉点了</p>
      */
     public void setTimestamps(Long [] Timestamps) {
         this.Timestamps = Timestamps;
     }
 
     /**
-     * Get 监控值数组，该数组和Timestamps一一对应 
-     * @return Values 监控值数组，该数组和Timestamps一一对应
+     * Get <p>监控值数组，该数组和Timestamps一一对应</p> 
+     * @return Values <p>监控值数组，该数组和Timestamps一一对应</p>
      */
     public Float [] getValues() {
         return this.Values;
     }
 
     /**
-     * Set 监控值数组，该数组和Timestamps一一对应
-     * @param Values 监控值数组，该数组和Timestamps一一对应
+     * Set <p>监控值数组，该数组和Timestamps一一对应</p>
+     * @param Values <p>监控值数组，该数组和Timestamps一一对应</p>
      */
     public void setValues(Float [] Values) {
         this.Values = Values;
     }
 
     /**
-     * Get 监控值数组，该数组和Timestamps一一对应
+     * Get <p>监控值数组，该数组和Timestamps一一对应</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return MaxValues 监控值数组，该数组和Timestamps一一对应
+     * @return MaxValues <p>监控值数组，该数组和Timestamps一一对应</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public Float [] getMaxValues() {
@@ -127,9 +159,9 @@ public class DataPoint extends AbstractModel {
     }
 
     /**
-     * Set 监控值数组，该数组和Timestamps一一对应
+     * Set <p>监控值数组，该数组和Timestamps一一对应</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param MaxValues 监控值数组，该数组和Timestamps一一对应
+     * @param MaxValues <p>监控值数组，该数组和Timestamps一一对应</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setMaxValues(Float [] MaxValues) {
@@ -137,9 +169,9 @@ public class DataPoint extends AbstractModel {
     }
 
     /**
-     * Get 监控值数组，该数组和Timestamps一一对应
+     * Get <p>监控值数组，该数组和Timestamps一一对应</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return MinValues 监控值数组，该数组和Timestamps一一对应
+     * @return MinValues <p>监控值数组，该数组和Timestamps一一对应</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public Float [] getMinValues() {
@@ -147,9 +179,9 @@ public class DataPoint extends AbstractModel {
     }
 
     /**
-     * Set 监控值数组，该数组和Timestamps一一对应
+     * Set <p>监控值数组，该数组和Timestamps一一对应</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param MinValues 监控值数组，该数组和Timestamps一一对应
+     * @param MinValues <p>监控值数组，该数组和Timestamps一一对应</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setMinValues(Float [] MinValues) {
@@ -157,9 +189,9 @@ public class DataPoint extends AbstractModel {
     }
 
     /**
-     * Get 监控值数组，该数组和Timestamps一一对应
+     * Get <p>监控值数组，该数组和Timestamps一一对应</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return AvgValues 监控值数组，该数组和Timestamps一一对应
+     * @return AvgValues <p>监控值数组，该数组和Timestamps一一对应</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public Float [] getAvgValues() {
@@ -167,13 +199,93 @@ public class DataPoint extends AbstractModel {
     }
 
     /**
-     * Set 监控值数组，该数组和Timestamps一一对应
+     * Set <p>监控值数组，该数组和Timestamps一一对应</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param AvgValues 监控值数组，该数组和Timestamps一一对应
+     * @param AvgValues <p>监控值数组，该数组和Timestamps一一对应</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setAvgValues(Float [] AvgValues) {
         this.AvgValues = AvgValues;
+    }
+
+    /**
+     * Get <p>监控值数组，该数组和Timestamps一一对应</p>
+注意：此字段可能返回 null，表示取不到有效值。 
+     * @return P50Values <p>监控值数组，该数组和Timestamps一一对应</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public Float [] getP50Values() {
+        return this.P50Values;
+    }
+
+    /**
+     * Set <p>监控值数组，该数组和Timestamps一一对应</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     * @param P50Values <p>监控值数组，该数组和Timestamps一一对应</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public void setP50Values(Float [] P50Values) {
+        this.P50Values = P50Values;
+    }
+
+    /**
+     * Get <p>监控值数组，该数组和Timestamps一一对应</p>
+注意：此字段可能返回 null，表示取不到有效值。 
+     * @return P90Values <p>监控值数组，该数组和Timestamps一一对应</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public Float [] getP90Values() {
+        return this.P90Values;
+    }
+
+    /**
+     * Set <p>监控值数组，该数组和Timestamps一一对应</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     * @param P90Values <p>监控值数组，该数组和Timestamps一一对应</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public void setP90Values(Float [] P90Values) {
+        this.P90Values = P90Values;
+    }
+
+    /**
+     * Get <p>监控值数组，该数组和Timestamps一一对应</p>
+注意：此字段可能返回 null，表示取不到有效值。 
+     * @return P95Values <p>监控值数组，该数组和Timestamps一一对应</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public Float [] getP95Values() {
+        return this.P95Values;
+    }
+
+    /**
+     * Set <p>监控值数组，该数组和Timestamps一一对应</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     * @param P95Values <p>监控值数组，该数组和Timestamps一一对应</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public void setP95Values(Float [] P95Values) {
+        this.P95Values = P95Values;
+    }
+
+    /**
+     * Get <p>监控值数组，该数组和Timestamps一一对应</p>
+注意：此字段可能返回 null，表示取不到有效值。 
+     * @return P99Values <p>监控值数组，该数组和Timestamps一一对应</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public Float [] getP99Values() {
+        return this.P99Values;
+    }
+
+    /**
+     * Set <p>监控值数组，该数组和Timestamps一一对应</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     * @param P99Values <p>监控值数组，该数组和Timestamps一一对应</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public void setP99Values(Float [] P99Values) {
+        this.P99Values = P99Values;
     }
 
     public DataPoint() {
@@ -220,6 +332,30 @@ public class DataPoint extends AbstractModel {
                 this.AvgValues[i] = new Float(source.AvgValues[i]);
             }
         }
+        if (source.P50Values != null) {
+            this.P50Values = new Float[source.P50Values.length];
+            for (int i = 0; i < source.P50Values.length; i++) {
+                this.P50Values[i] = new Float(source.P50Values[i]);
+            }
+        }
+        if (source.P90Values != null) {
+            this.P90Values = new Float[source.P90Values.length];
+            for (int i = 0; i < source.P90Values.length; i++) {
+                this.P90Values[i] = new Float(source.P90Values[i]);
+            }
+        }
+        if (source.P95Values != null) {
+            this.P95Values = new Float[source.P95Values.length];
+            for (int i = 0; i < source.P95Values.length; i++) {
+                this.P95Values[i] = new Float(source.P95Values[i]);
+            }
+        }
+        if (source.P99Values != null) {
+            this.P99Values = new Float[source.P99Values.length];
+            for (int i = 0; i < source.P99Values.length; i++) {
+                this.P99Values[i] = new Float(source.P99Values[i]);
+            }
+        }
     }
 
 
@@ -233,6 +369,10 @@ public class DataPoint extends AbstractModel {
         this.setParamArraySimple(map, prefix + "MaxValues.", this.MaxValues);
         this.setParamArraySimple(map, prefix + "MinValues.", this.MinValues);
         this.setParamArraySimple(map, prefix + "AvgValues.", this.AvgValues);
+        this.setParamArraySimple(map, prefix + "P50Values.", this.P50Values);
+        this.setParamArraySimple(map, prefix + "P90Values.", this.P90Values);
+        this.setParamArraySimple(map, prefix + "P95Values.", this.P95Values);
+        this.setParamArraySimple(map, prefix + "P99Values.", this.P99Values);
 
     }
 }

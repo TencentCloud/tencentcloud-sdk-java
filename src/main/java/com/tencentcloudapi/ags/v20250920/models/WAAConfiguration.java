@@ -31,6 +31,20 @@ public class WAAConfiguration extends AbstractModel {
     private String ImageId;
 
     /**
+    * <p>WAA 沙箱的桌面分辨率配置，单位为像素。</p>
+    */
+    @SerializedName("Resolution")
+    @Expose
+    private Resolution Resolution;
+
+    /**
+    * <p>WAA 沙箱实例的一次性初始化脚本，在实例交付前执行。</p>
+    */
+    @SerializedName("InitScript")
+    @Expose
+    private InitScript InitScript;
+
+    /**
      * Get <p>自定义waa镜像ID</p> 
      * @return ImageId <p>自定义waa镜像ID</p>
      */
@@ -46,6 +60,38 @@ public class WAAConfiguration extends AbstractModel {
         this.ImageId = ImageId;
     }
 
+    /**
+     * Get <p>WAA 沙箱的桌面分辨率配置，单位为像素。</p> 
+     * @return Resolution <p>WAA 沙箱的桌面分辨率配置，单位为像素。</p>
+     */
+    public Resolution getResolution() {
+        return this.Resolution;
+    }
+
+    /**
+     * Set <p>WAA 沙箱的桌面分辨率配置，单位为像素。</p>
+     * @param Resolution <p>WAA 沙箱的桌面分辨率配置，单位为像素。</p>
+     */
+    public void setResolution(Resolution Resolution) {
+        this.Resolution = Resolution;
+    }
+
+    /**
+     * Get <p>WAA 沙箱实例的一次性初始化脚本，在实例交付前执行。</p> 
+     * @return InitScript <p>WAA 沙箱实例的一次性初始化脚本，在实例交付前执行。</p>
+     */
+    public InitScript getInitScript() {
+        return this.InitScript;
+    }
+
+    /**
+     * Set <p>WAA 沙箱实例的一次性初始化脚本，在实例交付前执行。</p>
+     * @param InitScript <p>WAA 沙箱实例的一次性初始化脚本，在实例交付前执行。</p>
+     */
+    public void setInitScript(InitScript InitScript) {
+        this.InitScript = InitScript;
+    }
+
     public WAAConfiguration() {
     }
 
@@ -57,6 +103,12 @@ public class WAAConfiguration extends AbstractModel {
         if (source.ImageId != null) {
             this.ImageId = new String(source.ImageId);
         }
+        if (source.Resolution != null) {
+            this.Resolution = new Resolution(source.Resolution);
+        }
+        if (source.InitScript != null) {
+            this.InitScript = new InitScript(source.InitScript);
+        }
     }
 
 
@@ -65,6 +117,8 @@ public class WAAConfiguration extends AbstractModel {
      */
     public void toMap(HashMap<String, String> map, String prefix) {
         this.setParamSimple(map, prefix + "ImageId", this.ImageId);
+        this.setParamObj(map, prefix + "Resolution.", this.Resolution);
+        this.setParamObj(map, prefix + "InitScript.", this.InitScript);
 
     }
 }

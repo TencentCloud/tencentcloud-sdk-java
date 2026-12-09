@@ -40,6 +40,13 @@ public class AutoSecretKey extends AbstractModel {
     private String Description;
 
     /**
+    * <p>消费者私有 API Key 有效期配置，仅网关版本 &gt;= 3.9.9 支持。省略时默认 90 天、Asia/Shanghai（可受服务端策略限制）；旧版本省略仍为永久，显式传入则拒绝。不可为 null；不接受客户端过期时间戳。</p>
+    */
+    @SerializedName("Validity")
+    @Expose
+    private APIKeyValidity Validity;
+
+    /**
      * Get <p>密钥名称，2-60 字符。</p><p>字符集与「密钥管理-新建密钥」一致（中英文、数字、下划线、短横线），禁止 -share 后缀，同网关内不可重名。</p>
 注意：此字段可能返回 null，表示取不到有效值。 
      * @return Name <p>密钥名称，2-60 字符。</p><p>字符集与「密钥管理-新建密钥」一致（中英文、数字、下划线、短横线），禁止 -share 后缀，同网关内不可重名。</p>
@@ -79,6 +86,22 @@ public class AutoSecretKey extends AbstractModel {
         this.Description = Description;
     }
 
+    /**
+     * Get <p>消费者私有 API Key 有效期配置，仅网关版本 &gt;= 3.9.9 支持。省略时默认 90 天、Asia/Shanghai（可受服务端策略限制）；旧版本省略仍为永久，显式传入则拒绝。不可为 null；不接受客户端过期时间戳。</p> 
+     * @return Validity <p>消费者私有 API Key 有效期配置，仅网关版本 &gt;= 3.9.9 支持。省略时默认 90 天、Asia/Shanghai（可受服务端策略限制）；旧版本省略仍为永久，显式传入则拒绝。不可为 null；不接受客户端过期时间戳。</p>
+     */
+    public APIKeyValidity getValidity() {
+        return this.Validity;
+    }
+
+    /**
+     * Set <p>消费者私有 API Key 有效期配置，仅网关版本 &gt;= 3.9.9 支持。省略时默认 90 天、Asia/Shanghai（可受服务端策略限制）；旧版本省略仍为永久，显式传入则拒绝。不可为 null；不接受客户端过期时间戳。</p>
+     * @param Validity <p>消费者私有 API Key 有效期配置，仅网关版本 &gt;= 3.9.9 支持。省略时默认 90 天、Asia/Shanghai（可受服务端策略限制）；旧版本省略仍为永久，显式传入则拒绝。不可为 null；不接受客户端过期时间戳。</p>
+     */
+    public void setValidity(APIKeyValidity Validity) {
+        this.Validity = Validity;
+    }
+
     public AutoSecretKey() {
     }
 
@@ -93,6 +116,9 @@ public class AutoSecretKey extends AbstractModel {
         if (source.Description != null) {
             this.Description = new String(source.Description);
         }
+        if (source.Validity != null) {
+            this.Validity = new APIKeyValidity(source.Validity);
+        }
     }
 
 
@@ -102,6 +128,7 @@ public class AutoSecretKey extends AbstractModel {
     public void toMap(HashMap<String, String> map, String prefix) {
         this.setParamSimple(map, prefix + "Name", this.Name);
         this.setParamSimple(map, prefix + "Description", this.Description);
+        this.setParamObj(map, prefix + "Validity.", this.Validity);
 
     }
 }

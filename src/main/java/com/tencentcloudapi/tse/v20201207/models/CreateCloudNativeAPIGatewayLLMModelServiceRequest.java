@@ -38,7 +38,7 @@ public class CreateCloudNativeAPIGatewayLLMModelServiceRequest extends AbstractM
     private String Name;
 
     /**
-    * <p>服务类型。目前仅支持 LLMService。</p><p>枚举值：</p><ul><li>LLMService： 大语言模型服务</li></ul>
+    * <p>服务类型。目前仅支持 LLMService。枚举值：LLMService： 大语言模型服务</p>
     */
     @SerializedName("ServiceType")
     @Expose
@@ -122,35 +122,35 @@ public class CreateCloudNativeAPIGatewayLLMModelServiceRequest extends AbstractM
     private String UpstreamURL;
 
     /**
-    * <p>连接超时时间</p><p>取值范围：[1, 3600000]</p><p>单位：毫秒</p><p>默认值：10000</p>
+    * <p>连接超时时间取值范围：[1, 3600000]单位：毫秒默认值：10000</p>
     */
     @SerializedName("ConnectTimeout")
     @Expose
     private Long ConnectTimeout;
 
     /**
-    * <p>写入超时时间</p><p>取值范围：[1, 3600000]</p><p>单位：毫秒</p><p>默认值：60000</p>
+    * <p>写入超时时间取值范围：[1, 3600000]单位：毫秒默认值：60000</p>
     */
     @SerializedName("WriteTimeout")
     @Expose
     private Long WriteTimeout;
 
     /**
-    * <p>读取超时时间</p><p>取值范围：[1, 3600000]</p><p>单位：毫秒</p><p>默认值：60000</p>
+    * <p>读取超时时间取值范围：[1, 3600000]单位：毫秒默认值：60000</p>
     */
     @SerializedName("ReadTimeout")
     @Expose
     private Long ReadTimeout;
 
     /**
-    * <p>重试次数</p><p>取值范围：[0, 5]</p><p>单位：次</p><p>默认值：0</p>
+    * <p>重试次数取值范围：[0, 5]单位：次默认值：0</p>
     */
     @SerializedName("Retries")
     @Expose
     private Long Retries;
 
     /**
-    * <p>路径拼接模式</p><p>枚举值：</p><ul><li>FixedPath： 固定地址</li><li>AutoConcat： 自动拼接</li></ul>
+    * <p>路径拼接模式枚举值：FixedPath： 固定地址AutoConcat： 自动拼接</p>
     */
     @SerializedName("UpstreamUrlMode")
     @Expose
@@ -178,67 +178,25 @@ public class CreateCloudNativeAPIGatewayLLMModelServiceRequest extends AbstractM
     private String [] Tags;
 
     /**
-    * <p>模型改写规则</p>
+    * <p>参数改写规则</p>
     */
     @SerializedName("ModelRewriteRules")
     @Expose
     private AIGWModelRewriteRule [] ModelRewriteRules;
 
     /**
-    * <p>服务来源ID</p>
-    */
-    @SerializedName("SourceId")
-    @Expose
-    private String SourceId;
-
-    /**
-    * <p>服务来源命名空间</p>
-    */
-    @SerializedName("Namespace")
-    @Expose
-    private String Namespace;
-
-    /**
-    * <p>服务来源服务名</p>
-    */
-    @SerializedName("ServiceName")
-    @Expose
-    private String ServiceName;
-
-    /**
-    * <p>服务来源协议</p>
-    */
-    @SerializedName("Protocol")
-    @Expose
-    private String Protocol;
-
-    /**
-    * <p>扩展参数</p>
-    */
-    @SerializedName("ExtParams")
-    @Expose
-    private KeyValue [] ExtParams;
-
-    /**
-    * <p>自定义供应商名字</p>
+    * <p>模型自定义供应商名称</p>
     */
     @SerializedName("CustomProviderName")
     @Expose
     private String CustomProviderName;
 
     /**
-    * <p>是否开启密钥轮转</p>
+    * <p>模型自定义供应商 ID</p>
     */
-    @SerializedName("KeyRotationEnabled")
+    @SerializedName("CustomProviderId")
     @Expose
-    private Boolean KeyRotationEnabled;
-
-    /**
-    * <p>密钥轮转周期</p><p>单位：天数</p>
-    */
-    @SerializedName("KeyRotationPeriodDays")
-    @Expose
-    private Long KeyRotationPeriodDays;
+    private String CustomProviderId;
 
     /**
     * <p>外部服务来源ID</p>
@@ -248,6 +206,55 @@ public class CreateCloudNativeAPIGatewayLLMModelServiceRequest extends AbstractM
     private String ExternalInstanceId;
 
     /**
+    * <p>其他参数</p>
+    */
+    @SerializedName("ExtParams")
+    @Expose
+    private KeyValue [] ExtParams;
+
+    /**
+    * <p>密钥轮转开关</p>
+    */
+    @SerializedName("KeyRotationEnabled")
+    @Expose
+    private Boolean KeyRotationEnabled;
+
+    /**
+    * <p>密钥轮转周期单位：天数</p>
+    */
+    @SerializedName("KeyRotationPeriodDays")
+    @Expose
+    private Long KeyRotationPeriodDays;
+
+    /**
+    * <p>来源服务 ID。</p>
+    */
+    @SerializedName("SourceId")
+    @Expose
+    private String SourceId;
+
+    /**
+    * <p>命名空间。</p>
+    */
+    @SerializedName("Namespace")
+    @Expose
+    private String Namespace;
+
+    /**
+    * <p>服务名称。</p>
+    */
+    @SerializedName("ServiceName")
+    @Expose
+    private String ServiceName;
+
+    /**
+    * <p>协议类型，如 OpenAI、Custom。</p>
+    */
+    @SerializedName("Protocol")
+    @Expose
+    private String Protocol;
+
+    /**
     * <p>负载均衡配置</p>
     */
     @SerializedName("LoadBalanceConfig")
@@ -255,18 +262,18 @@ public class CreateCloudNativeAPIGatewayLLMModelServiceRequest extends AbstractM
     private AIGWLoadBalanceConfig LoadBalanceConfig;
 
     /**
-    * <p>内容长度限制配置</p>
-    */
-    @SerializedName("LengthLimitConfig")
-    @Expose
-    private AIGWLengthLimitConfig LengthLimitConfig;
-
-    /**
     * <p>智能负载均衡配置</p>
     */
     @SerializedName("SmartBalance")
     @Expose
     private AIGWSmartBalanceConfig SmartBalance;
+
+    /**
+    * <p>内容长度限制配置</p>
+    */
+    @SerializedName("LengthLimitConfig")
+    @Expose
+    private AIGWLengthLimitConfig LengthLimitConfig;
 
     /**
      * Get <p>网关 id。</p> 
@@ -301,16 +308,16 @@ public class CreateCloudNativeAPIGatewayLLMModelServiceRequest extends AbstractM
     }
 
     /**
-     * Get <p>服务类型。目前仅支持 LLMService。</p><p>枚举值：</p><ul><li>LLMService： 大语言模型服务</li></ul> 
-     * @return ServiceType <p>服务类型。目前仅支持 LLMService。</p><p>枚举值：</p><ul><li>LLMService： 大语言模型服务</li></ul>
+     * Get <p>服务类型。目前仅支持 LLMService。枚举值：LLMService： 大语言模型服务</p> 
+     * @return ServiceType <p>服务类型。目前仅支持 LLMService。枚举值：LLMService： 大语言模型服务</p>
      */
     public String getServiceType() {
         return this.ServiceType;
     }
 
     /**
-     * Set <p>服务类型。目前仅支持 LLMService。</p><p>枚举值：</p><ul><li>LLMService： 大语言模型服务</li></ul>
-     * @param ServiceType <p>服务类型。目前仅支持 LLMService。</p><p>枚举值：</p><ul><li>LLMService： 大语言模型服务</li></ul>
+     * Set <p>服务类型。目前仅支持 LLMService。枚举值：LLMService： 大语言模型服务</p>
+     * @param ServiceType <p>服务类型。目前仅支持 LLMService。枚举值：LLMService： 大语言模型服务</p>
      */
     public void setServiceType(String ServiceType) {
         this.ServiceType = ServiceType;
@@ -493,80 +500,80 @@ public class CreateCloudNativeAPIGatewayLLMModelServiceRequest extends AbstractM
     }
 
     /**
-     * Get <p>连接超时时间</p><p>取值范围：[1, 3600000]</p><p>单位：毫秒</p><p>默认值：10000</p> 
-     * @return ConnectTimeout <p>连接超时时间</p><p>取值范围：[1, 3600000]</p><p>单位：毫秒</p><p>默认值：10000</p>
+     * Get <p>连接超时时间取值范围：[1, 3600000]单位：毫秒默认值：10000</p> 
+     * @return ConnectTimeout <p>连接超时时间取值范围：[1, 3600000]单位：毫秒默认值：10000</p>
      */
     public Long getConnectTimeout() {
         return this.ConnectTimeout;
     }
 
     /**
-     * Set <p>连接超时时间</p><p>取值范围：[1, 3600000]</p><p>单位：毫秒</p><p>默认值：10000</p>
-     * @param ConnectTimeout <p>连接超时时间</p><p>取值范围：[1, 3600000]</p><p>单位：毫秒</p><p>默认值：10000</p>
+     * Set <p>连接超时时间取值范围：[1, 3600000]单位：毫秒默认值：10000</p>
+     * @param ConnectTimeout <p>连接超时时间取值范围：[1, 3600000]单位：毫秒默认值：10000</p>
      */
     public void setConnectTimeout(Long ConnectTimeout) {
         this.ConnectTimeout = ConnectTimeout;
     }
 
     /**
-     * Get <p>写入超时时间</p><p>取值范围：[1, 3600000]</p><p>单位：毫秒</p><p>默认值：60000</p> 
-     * @return WriteTimeout <p>写入超时时间</p><p>取值范围：[1, 3600000]</p><p>单位：毫秒</p><p>默认值：60000</p>
+     * Get <p>写入超时时间取值范围：[1, 3600000]单位：毫秒默认值：60000</p> 
+     * @return WriteTimeout <p>写入超时时间取值范围：[1, 3600000]单位：毫秒默认值：60000</p>
      */
     public Long getWriteTimeout() {
         return this.WriteTimeout;
     }
 
     /**
-     * Set <p>写入超时时间</p><p>取值范围：[1, 3600000]</p><p>单位：毫秒</p><p>默认值：60000</p>
-     * @param WriteTimeout <p>写入超时时间</p><p>取值范围：[1, 3600000]</p><p>单位：毫秒</p><p>默认值：60000</p>
+     * Set <p>写入超时时间取值范围：[1, 3600000]单位：毫秒默认值：60000</p>
+     * @param WriteTimeout <p>写入超时时间取值范围：[1, 3600000]单位：毫秒默认值：60000</p>
      */
     public void setWriteTimeout(Long WriteTimeout) {
         this.WriteTimeout = WriteTimeout;
     }
 
     /**
-     * Get <p>读取超时时间</p><p>取值范围：[1, 3600000]</p><p>单位：毫秒</p><p>默认值：60000</p> 
-     * @return ReadTimeout <p>读取超时时间</p><p>取值范围：[1, 3600000]</p><p>单位：毫秒</p><p>默认值：60000</p>
+     * Get <p>读取超时时间取值范围：[1, 3600000]单位：毫秒默认值：60000</p> 
+     * @return ReadTimeout <p>读取超时时间取值范围：[1, 3600000]单位：毫秒默认值：60000</p>
      */
     public Long getReadTimeout() {
         return this.ReadTimeout;
     }
 
     /**
-     * Set <p>读取超时时间</p><p>取值范围：[1, 3600000]</p><p>单位：毫秒</p><p>默认值：60000</p>
-     * @param ReadTimeout <p>读取超时时间</p><p>取值范围：[1, 3600000]</p><p>单位：毫秒</p><p>默认值：60000</p>
+     * Set <p>读取超时时间取值范围：[1, 3600000]单位：毫秒默认值：60000</p>
+     * @param ReadTimeout <p>读取超时时间取值范围：[1, 3600000]单位：毫秒默认值：60000</p>
      */
     public void setReadTimeout(Long ReadTimeout) {
         this.ReadTimeout = ReadTimeout;
     }
 
     /**
-     * Get <p>重试次数</p><p>取值范围：[0, 5]</p><p>单位：次</p><p>默认值：0</p> 
-     * @return Retries <p>重试次数</p><p>取值范围：[0, 5]</p><p>单位：次</p><p>默认值：0</p>
+     * Get <p>重试次数取值范围：[0, 5]单位：次默认值：0</p> 
+     * @return Retries <p>重试次数取值范围：[0, 5]单位：次默认值：0</p>
      */
     public Long getRetries() {
         return this.Retries;
     }
 
     /**
-     * Set <p>重试次数</p><p>取值范围：[0, 5]</p><p>单位：次</p><p>默认值：0</p>
-     * @param Retries <p>重试次数</p><p>取值范围：[0, 5]</p><p>单位：次</p><p>默认值：0</p>
+     * Set <p>重试次数取值范围：[0, 5]单位：次默认值：0</p>
+     * @param Retries <p>重试次数取值范围：[0, 5]单位：次默认值：0</p>
      */
     public void setRetries(Long Retries) {
         this.Retries = Retries;
     }
 
     /**
-     * Get <p>路径拼接模式</p><p>枚举值：</p><ul><li>FixedPath： 固定地址</li><li>AutoConcat： 自动拼接</li></ul> 
-     * @return UpstreamUrlMode <p>路径拼接模式</p><p>枚举值：</p><ul><li>FixedPath： 固定地址</li><li>AutoConcat： 自动拼接</li></ul>
+     * Get <p>路径拼接模式枚举值：FixedPath： 固定地址AutoConcat： 自动拼接</p> 
+     * @return UpstreamUrlMode <p>路径拼接模式枚举值：FixedPath： 固定地址AutoConcat： 自动拼接</p>
      */
     public String getUpstreamUrlMode() {
         return this.UpstreamUrlMode;
     }
 
     /**
-     * Set <p>路径拼接模式</p><p>枚举值：</p><ul><li>FixedPath： 固定地址</li><li>AutoConcat： 自动拼接</li></ul>
-     * @param UpstreamUrlMode <p>路径拼接模式</p><p>枚举值：</p><ul><li>FixedPath： 固定地址</li><li>AutoConcat： 自动拼接</li></ul>
+     * Set <p>路径拼接模式枚举值：FixedPath： 固定地址AutoConcat： 自动拼接</p>
+     * @param UpstreamUrlMode <p>路径拼接模式枚举值：FixedPath： 固定地址AutoConcat： 自动拼接</p>
      */
     public void setUpstreamUrlMode(String UpstreamUrlMode) {
         this.UpstreamUrlMode = UpstreamUrlMode;
@@ -621,147 +628,51 @@ public class CreateCloudNativeAPIGatewayLLMModelServiceRequest extends AbstractM
     }
 
     /**
-     * Get <p>模型改写规则</p> 
-     * @return ModelRewriteRules <p>模型改写规则</p>
+     * Get <p>参数改写规则</p> 
+     * @return ModelRewriteRules <p>参数改写规则</p>
      */
     public AIGWModelRewriteRule [] getModelRewriteRules() {
         return this.ModelRewriteRules;
     }
 
     /**
-     * Set <p>模型改写规则</p>
-     * @param ModelRewriteRules <p>模型改写规则</p>
+     * Set <p>参数改写规则</p>
+     * @param ModelRewriteRules <p>参数改写规则</p>
      */
     public void setModelRewriteRules(AIGWModelRewriteRule [] ModelRewriteRules) {
         this.ModelRewriteRules = ModelRewriteRules;
     }
 
     /**
-     * Get <p>服务来源ID</p> 
-     * @return SourceId <p>服务来源ID</p>
-     */
-    public String getSourceId() {
-        return this.SourceId;
-    }
-
-    /**
-     * Set <p>服务来源ID</p>
-     * @param SourceId <p>服务来源ID</p>
-     */
-    public void setSourceId(String SourceId) {
-        this.SourceId = SourceId;
-    }
-
-    /**
-     * Get <p>服务来源命名空间</p> 
-     * @return Namespace <p>服务来源命名空间</p>
-     */
-    public String getNamespace() {
-        return this.Namespace;
-    }
-
-    /**
-     * Set <p>服务来源命名空间</p>
-     * @param Namespace <p>服务来源命名空间</p>
-     */
-    public void setNamespace(String Namespace) {
-        this.Namespace = Namespace;
-    }
-
-    /**
-     * Get <p>服务来源服务名</p> 
-     * @return ServiceName <p>服务来源服务名</p>
-     */
-    public String getServiceName() {
-        return this.ServiceName;
-    }
-
-    /**
-     * Set <p>服务来源服务名</p>
-     * @param ServiceName <p>服务来源服务名</p>
-     */
-    public void setServiceName(String ServiceName) {
-        this.ServiceName = ServiceName;
-    }
-
-    /**
-     * Get <p>服务来源协议</p> 
-     * @return Protocol <p>服务来源协议</p>
-     */
-    public String getProtocol() {
-        return this.Protocol;
-    }
-
-    /**
-     * Set <p>服务来源协议</p>
-     * @param Protocol <p>服务来源协议</p>
-     */
-    public void setProtocol(String Protocol) {
-        this.Protocol = Protocol;
-    }
-
-    /**
-     * Get <p>扩展参数</p> 
-     * @return ExtParams <p>扩展参数</p>
-     */
-    public KeyValue [] getExtParams() {
-        return this.ExtParams;
-    }
-
-    /**
-     * Set <p>扩展参数</p>
-     * @param ExtParams <p>扩展参数</p>
-     */
-    public void setExtParams(KeyValue [] ExtParams) {
-        this.ExtParams = ExtParams;
-    }
-
-    /**
-     * Get <p>自定义供应商名字</p> 
-     * @return CustomProviderName <p>自定义供应商名字</p>
+     * Get <p>模型自定义供应商名称</p> 
+     * @return CustomProviderName <p>模型自定义供应商名称</p>
      */
     public String getCustomProviderName() {
         return this.CustomProviderName;
     }
 
     /**
-     * Set <p>自定义供应商名字</p>
-     * @param CustomProviderName <p>自定义供应商名字</p>
+     * Set <p>模型自定义供应商名称</p>
+     * @param CustomProviderName <p>模型自定义供应商名称</p>
      */
     public void setCustomProviderName(String CustomProviderName) {
         this.CustomProviderName = CustomProviderName;
     }
 
     /**
-     * Get <p>是否开启密钥轮转</p> 
-     * @return KeyRotationEnabled <p>是否开启密钥轮转</p>
+     * Get <p>模型自定义供应商 ID</p> 
+     * @return CustomProviderId <p>模型自定义供应商 ID</p>
      */
-    public Boolean getKeyRotationEnabled() {
-        return this.KeyRotationEnabled;
+    public String getCustomProviderId() {
+        return this.CustomProviderId;
     }
 
     /**
-     * Set <p>是否开启密钥轮转</p>
-     * @param KeyRotationEnabled <p>是否开启密钥轮转</p>
+     * Set <p>模型自定义供应商 ID</p>
+     * @param CustomProviderId <p>模型自定义供应商 ID</p>
      */
-    public void setKeyRotationEnabled(Boolean KeyRotationEnabled) {
-        this.KeyRotationEnabled = KeyRotationEnabled;
-    }
-
-    /**
-     * Get <p>密钥轮转周期</p><p>单位：天数</p> 
-     * @return KeyRotationPeriodDays <p>密钥轮转周期</p><p>单位：天数</p>
-     */
-    public Long getKeyRotationPeriodDays() {
-        return this.KeyRotationPeriodDays;
-    }
-
-    /**
-     * Set <p>密钥轮转周期</p><p>单位：天数</p>
-     * @param KeyRotationPeriodDays <p>密钥轮转周期</p><p>单位：天数</p>
-     */
-    public void setKeyRotationPeriodDays(Long KeyRotationPeriodDays) {
-        this.KeyRotationPeriodDays = KeyRotationPeriodDays;
+    public void setCustomProviderId(String CustomProviderId) {
+        this.CustomProviderId = CustomProviderId;
     }
 
     /**
@@ -781,6 +692,118 @@ public class CreateCloudNativeAPIGatewayLLMModelServiceRequest extends AbstractM
     }
 
     /**
+     * Get <p>其他参数</p> 
+     * @return ExtParams <p>其他参数</p>
+     */
+    public KeyValue [] getExtParams() {
+        return this.ExtParams;
+    }
+
+    /**
+     * Set <p>其他参数</p>
+     * @param ExtParams <p>其他参数</p>
+     */
+    public void setExtParams(KeyValue [] ExtParams) {
+        this.ExtParams = ExtParams;
+    }
+
+    /**
+     * Get <p>密钥轮转开关</p> 
+     * @return KeyRotationEnabled <p>密钥轮转开关</p>
+     */
+    public Boolean getKeyRotationEnabled() {
+        return this.KeyRotationEnabled;
+    }
+
+    /**
+     * Set <p>密钥轮转开关</p>
+     * @param KeyRotationEnabled <p>密钥轮转开关</p>
+     */
+    public void setKeyRotationEnabled(Boolean KeyRotationEnabled) {
+        this.KeyRotationEnabled = KeyRotationEnabled;
+    }
+
+    /**
+     * Get <p>密钥轮转周期单位：天数</p> 
+     * @return KeyRotationPeriodDays <p>密钥轮转周期单位：天数</p>
+     */
+    public Long getKeyRotationPeriodDays() {
+        return this.KeyRotationPeriodDays;
+    }
+
+    /**
+     * Set <p>密钥轮转周期单位：天数</p>
+     * @param KeyRotationPeriodDays <p>密钥轮转周期单位：天数</p>
+     */
+    public void setKeyRotationPeriodDays(Long KeyRotationPeriodDays) {
+        this.KeyRotationPeriodDays = KeyRotationPeriodDays;
+    }
+
+    /**
+     * Get <p>来源服务 ID。</p> 
+     * @return SourceId <p>来源服务 ID。</p>
+     */
+    public String getSourceId() {
+        return this.SourceId;
+    }
+
+    /**
+     * Set <p>来源服务 ID。</p>
+     * @param SourceId <p>来源服务 ID。</p>
+     */
+    public void setSourceId(String SourceId) {
+        this.SourceId = SourceId;
+    }
+
+    /**
+     * Get <p>命名空间。</p> 
+     * @return Namespace <p>命名空间。</p>
+     */
+    public String getNamespace() {
+        return this.Namespace;
+    }
+
+    /**
+     * Set <p>命名空间。</p>
+     * @param Namespace <p>命名空间。</p>
+     */
+    public void setNamespace(String Namespace) {
+        this.Namespace = Namespace;
+    }
+
+    /**
+     * Get <p>服务名称。</p> 
+     * @return ServiceName <p>服务名称。</p>
+     */
+    public String getServiceName() {
+        return this.ServiceName;
+    }
+
+    /**
+     * Set <p>服务名称。</p>
+     * @param ServiceName <p>服务名称。</p>
+     */
+    public void setServiceName(String ServiceName) {
+        this.ServiceName = ServiceName;
+    }
+
+    /**
+     * Get <p>协议类型，如 OpenAI、Custom。</p> 
+     * @return Protocol <p>协议类型，如 OpenAI、Custom。</p>
+     */
+    public String getProtocol() {
+        return this.Protocol;
+    }
+
+    /**
+     * Set <p>协议类型，如 OpenAI、Custom。</p>
+     * @param Protocol <p>协议类型，如 OpenAI、Custom。</p>
+     */
+    public void setProtocol(String Protocol) {
+        this.Protocol = Protocol;
+    }
+
+    /**
      * Get <p>负载均衡配置</p> 
      * @return LoadBalanceConfig <p>负载均衡配置</p>
      */
@@ -797,22 +820,6 @@ public class CreateCloudNativeAPIGatewayLLMModelServiceRequest extends AbstractM
     }
 
     /**
-     * Get <p>内容长度限制配置</p> 
-     * @return LengthLimitConfig <p>内容长度限制配置</p>
-     */
-    public AIGWLengthLimitConfig getLengthLimitConfig() {
-        return this.LengthLimitConfig;
-    }
-
-    /**
-     * Set <p>内容长度限制配置</p>
-     * @param LengthLimitConfig <p>内容长度限制配置</p>
-     */
-    public void setLengthLimitConfig(AIGWLengthLimitConfig LengthLimitConfig) {
-        this.LengthLimitConfig = LengthLimitConfig;
-    }
-
-    /**
      * Get <p>智能负载均衡配置</p> 
      * @return SmartBalance <p>智能负载均衡配置</p>
      */
@@ -826,6 +833,22 @@ public class CreateCloudNativeAPIGatewayLLMModelServiceRequest extends AbstractM
      */
     public void setSmartBalance(AIGWSmartBalanceConfig SmartBalance) {
         this.SmartBalance = SmartBalance;
+    }
+
+    /**
+     * Get <p>内容长度限制配置</p> 
+     * @return LengthLimitConfig <p>内容长度限制配置</p>
+     */
+    public AIGWLengthLimitConfig getLengthLimitConfig() {
+        return this.LengthLimitConfig;
+    }
+
+    /**
+     * Set <p>内容长度限制配置</p>
+     * @param LengthLimitConfig <p>内容长度限制配置</p>
+     */
+    public void setLengthLimitConfig(AIGWLengthLimitConfig LengthLimitConfig) {
+        this.LengthLimitConfig = LengthLimitConfig;
     }
 
     public CreateCloudNativeAPIGatewayLLMModelServiceRequest() {
@@ -914,6 +937,27 @@ public class CreateCloudNativeAPIGatewayLLMModelServiceRequest extends AbstractM
                 this.ModelRewriteRules[i] = new AIGWModelRewriteRule(source.ModelRewriteRules[i]);
             }
         }
+        if (source.CustomProviderName != null) {
+            this.CustomProviderName = new String(source.CustomProviderName);
+        }
+        if (source.CustomProviderId != null) {
+            this.CustomProviderId = new String(source.CustomProviderId);
+        }
+        if (source.ExternalInstanceId != null) {
+            this.ExternalInstanceId = new String(source.ExternalInstanceId);
+        }
+        if (source.ExtParams != null) {
+            this.ExtParams = new KeyValue[source.ExtParams.length];
+            for (int i = 0; i < source.ExtParams.length; i++) {
+                this.ExtParams[i] = new KeyValue(source.ExtParams[i]);
+            }
+        }
+        if (source.KeyRotationEnabled != null) {
+            this.KeyRotationEnabled = new Boolean(source.KeyRotationEnabled);
+        }
+        if (source.KeyRotationPeriodDays != null) {
+            this.KeyRotationPeriodDays = new Long(source.KeyRotationPeriodDays);
+        }
         if (source.SourceId != null) {
             this.SourceId = new String(source.SourceId);
         }
@@ -926,32 +970,14 @@ public class CreateCloudNativeAPIGatewayLLMModelServiceRequest extends AbstractM
         if (source.Protocol != null) {
             this.Protocol = new String(source.Protocol);
         }
-        if (source.ExtParams != null) {
-            this.ExtParams = new KeyValue[source.ExtParams.length];
-            for (int i = 0; i < source.ExtParams.length; i++) {
-                this.ExtParams[i] = new KeyValue(source.ExtParams[i]);
-            }
-        }
-        if (source.CustomProviderName != null) {
-            this.CustomProviderName = new String(source.CustomProviderName);
-        }
-        if (source.KeyRotationEnabled != null) {
-            this.KeyRotationEnabled = new Boolean(source.KeyRotationEnabled);
-        }
-        if (source.KeyRotationPeriodDays != null) {
-            this.KeyRotationPeriodDays = new Long(source.KeyRotationPeriodDays);
-        }
-        if (source.ExternalInstanceId != null) {
-            this.ExternalInstanceId = new String(source.ExternalInstanceId);
-        }
         if (source.LoadBalanceConfig != null) {
             this.LoadBalanceConfig = new AIGWLoadBalanceConfig(source.LoadBalanceConfig);
         }
-        if (source.LengthLimitConfig != null) {
-            this.LengthLimitConfig = new AIGWLengthLimitConfig(source.LengthLimitConfig);
-        }
         if (source.SmartBalance != null) {
             this.SmartBalance = new AIGWSmartBalanceConfig(source.SmartBalance);
+        }
+        if (source.LengthLimitConfig != null) {
+            this.LengthLimitConfig = new AIGWLengthLimitConfig(source.LengthLimitConfig);
         }
     }
 
@@ -983,18 +1009,19 @@ public class CreateCloudNativeAPIGatewayLLMModelServiceRequest extends AbstractM
         this.setParamObj(map, prefix + "QuotaLimit.", this.QuotaLimit);
         this.setParamArraySimple(map, prefix + "Tags.", this.Tags);
         this.setParamArrayObj(map, prefix + "ModelRewriteRules.", this.ModelRewriteRules);
+        this.setParamSimple(map, prefix + "CustomProviderName", this.CustomProviderName);
+        this.setParamSimple(map, prefix + "CustomProviderId", this.CustomProviderId);
+        this.setParamSimple(map, prefix + "ExternalInstanceId", this.ExternalInstanceId);
+        this.setParamArrayObj(map, prefix + "ExtParams.", this.ExtParams);
+        this.setParamSimple(map, prefix + "KeyRotationEnabled", this.KeyRotationEnabled);
+        this.setParamSimple(map, prefix + "KeyRotationPeriodDays", this.KeyRotationPeriodDays);
         this.setParamSimple(map, prefix + "SourceId", this.SourceId);
         this.setParamSimple(map, prefix + "Namespace", this.Namespace);
         this.setParamSimple(map, prefix + "ServiceName", this.ServiceName);
         this.setParamSimple(map, prefix + "Protocol", this.Protocol);
-        this.setParamArrayObj(map, prefix + "ExtParams.", this.ExtParams);
-        this.setParamSimple(map, prefix + "CustomProviderName", this.CustomProviderName);
-        this.setParamSimple(map, prefix + "KeyRotationEnabled", this.KeyRotationEnabled);
-        this.setParamSimple(map, prefix + "KeyRotationPeriodDays", this.KeyRotationPeriodDays);
-        this.setParamSimple(map, prefix + "ExternalInstanceId", this.ExternalInstanceId);
         this.setParamObj(map, prefix + "LoadBalanceConfig.", this.LoadBalanceConfig);
-        this.setParamObj(map, prefix + "LengthLimitConfig.", this.LengthLimitConfig);
         this.setParamObj(map, prefix + "SmartBalance.", this.SmartBalance);
+        this.setParamObj(map, prefix + "LengthLimitConfig.", this.LengthLimitConfig);
 
     }
 }

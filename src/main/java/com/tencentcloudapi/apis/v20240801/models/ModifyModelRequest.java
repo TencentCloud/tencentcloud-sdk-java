@@ -87,7 +87,7 @@ public class ModifyModelRequest extends AbstractModel {
     private String HttpProtocolVersion;
 
     /**
-    * <p>model ID</p>
+    * <p>模型提供方给出的模型标识</p>
     */
     @SerializedName("ModelID")
     @Expose
@@ -245,16 +245,16 @@ public class ModifyModelRequest extends AbstractModel {
     }
 
     /**
-     * Get <p>model ID</p> 
-     * @return ModelID <p>model ID</p>
+     * Get <p>模型提供方给出的模型标识</p> 
+     * @return ModelID <p>模型提供方给出的模型标识</p>
      */
     public String getModelID() {
         return this.ModelID;
     }
 
     /**
-     * Set <p>model ID</p>
-     * @param ModelID <p>model ID</p>
+     * Set <p>模型提供方给出的模型标识</p>
+     * @param ModelID <p>模型提供方给出的模型标识</p>
      */
     public void setModelID(String ModelID) {
         this.ModelID = ModelID;

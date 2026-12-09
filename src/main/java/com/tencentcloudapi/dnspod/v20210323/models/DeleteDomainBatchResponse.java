@@ -24,14 +24,14 @@ import java.util.HashMap;
 public class DeleteDomainBatchResponse extends AbstractModel {
 
     /**
-    * 任务 ID
+    * <p>任务 ID</p>
     */
     @SerializedName("JobId")
     @Expose
     private Long JobId;
 
     /**
-    * 任务详情数组
+    * <p>任务详情数组</p>
     */
     @SerializedName("DetailList")
     @Expose
@@ -45,32 +45,32 @@ public class DeleteDomainBatchResponse extends AbstractModel {
     private String RequestId;
 
     /**
-     * Get 任务 ID 
-     * @return JobId 任务 ID
+     * Get <p>任务 ID</p> 
+     * @return JobId <p>任务 ID</p>
      */
     public Long getJobId() {
         return this.JobId;
     }
 
     /**
-     * Set 任务 ID
-     * @param JobId 任务 ID
+     * Set <p>任务 ID</p>
+     * @param JobId <p>任务 ID</p>
      */
     public void setJobId(Long JobId) {
         this.JobId = JobId;
     }
 
     /**
-     * Get 任务详情数组 
-     * @return DetailList 任务详情数组
+     * Get <p>任务详情数组</p> 
+     * @return DetailList <p>任务详情数组</p>
      */
     public DeleteDomainBatchDetail [] getDetailList() {
         return this.DetailList;
     }
 
     /**
-     * Set 任务详情数组
-     * @param DetailList 任务详情数组
+     * Set <p>任务详情数组</p>
+     * @param DetailList <p>任务详情数组</p>
      */
     public void setDetailList(DeleteDomainBatchDetail [] DetailList) {
         this.DetailList = DetailList;

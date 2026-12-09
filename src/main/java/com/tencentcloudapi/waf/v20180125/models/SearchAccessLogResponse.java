@@ -24,45 +24,42 @@ import java.util.HashMap;
 public class SearchAccessLogResponse extends AbstractModel {
 
     /**
-    * 新接口此字段失效，默认返回空字符串
+    * <p>新接口此字段失效，默认返回空字符串</p>
     */
     @SerializedName("Context")
     @Expose
     private String Context;
 
     /**
-    * 日志查询结果是否全部返回，其中，“true”表示结果返回，“false”表示结果为返回
+    * <p>日志查询结果是否全部返回，其中，“true”表示结果返回，“false”表示结果为返回</p>
     */
     @SerializedName("ListOver")
     @Expose
     private Boolean ListOver;
 
     /**
-    * 返回的是否为分析结果，其中，“true”表示返回分析结果，“false”表示未返回分析结果
+    * <p>返回的是否为分析结果，其中，“true”表示返回分析结果，“false”表示未返回分析结果</p>
     */
     @SerializedName("Analysis")
     @Expose
     private Boolean Analysis;
 
     /**
-    * 如果Analysis为True，则返回分析结果的列名，否则为空
-注意：此字段可能返回 null，表示取不到有效值。
+    * <p>如果Analysis为True，则返回分析结果的列名，否则为空<br>注意：此字段可能返回 null，表示取不到有效值。</p>
     */
     @SerializedName("ColNames")
     @Expose
     private String [] ColNames;
 
     /**
-    * 日志查询结果；当Analysis为True时，可能返回为null
-注意：此字段可能返回 null，表示取不到有效值
+    * <p>日志查询结果；当Analysis为True时，可能返回为null<br>注意：此字段可能返回 null，表示取不到有效值</p>
     */
     @SerializedName("Results")
     @Expose
     private AccessLogInfo [] Results;
 
     /**
-    * 日志分析结果；当Analysis为False时，可能返回为null
-注意：此字段可能返回 null，表示取不到有效值
+    * <p>日志分析结果；当Analysis为False时，可能返回为null<br>注意：此字段可能返回 null，表示取不到有效值</p>
     */
     @SerializedName("AnalysisResults")
     @Expose
@@ -76,58 +73,56 @@ public class SearchAccessLogResponse extends AbstractModel {
     private String RequestId;
 
     /**
-     * Get 新接口此字段失效，默认返回空字符串 
-     * @return Context 新接口此字段失效，默认返回空字符串
+     * Get <p>新接口此字段失效，默认返回空字符串</p> 
+     * @return Context <p>新接口此字段失效，默认返回空字符串</p>
      */
     public String getContext() {
         return this.Context;
     }
 
     /**
-     * Set 新接口此字段失效，默认返回空字符串
-     * @param Context 新接口此字段失效，默认返回空字符串
+     * Set <p>新接口此字段失效，默认返回空字符串</p>
+     * @param Context <p>新接口此字段失效，默认返回空字符串</p>
      */
     public void setContext(String Context) {
         this.Context = Context;
     }
 
     /**
-     * Get 日志查询结果是否全部返回，其中，“true”表示结果返回，“false”表示结果为返回 
-     * @return ListOver 日志查询结果是否全部返回，其中，“true”表示结果返回，“false”表示结果为返回
+     * Get <p>日志查询结果是否全部返回，其中，“true”表示结果返回，“false”表示结果为返回</p> 
+     * @return ListOver <p>日志查询结果是否全部返回，其中，“true”表示结果返回，“false”表示结果为返回</p>
      */
     public Boolean getListOver() {
         return this.ListOver;
     }
 
     /**
-     * Set 日志查询结果是否全部返回，其中，“true”表示结果返回，“false”表示结果为返回
-     * @param ListOver 日志查询结果是否全部返回，其中，“true”表示结果返回，“false”表示结果为返回
+     * Set <p>日志查询结果是否全部返回，其中，“true”表示结果返回，“false”表示结果为返回</p>
+     * @param ListOver <p>日志查询结果是否全部返回，其中，“true”表示结果返回，“false”表示结果为返回</p>
      */
     public void setListOver(Boolean ListOver) {
         this.ListOver = ListOver;
     }
 
     /**
-     * Get 返回的是否为分析结果，其中，“true”表示返回分析结果，“false”表示未返回分析结果 
-     * @return Analysis 返回的是否为分析结果，其中，“true”表示返回分析结果，“false”表示未返回分析结果
+     * Get <p>返回的是否为分析结果，其中，“true”表示返回分析结果，“false”表示未返回分析结果</p> 
+     * @return Analysis <p>返回的是否为分析结果，其中，“true”表示返回分析结果，“false”表示未返回分析结果</p>
      */
     public Boolean getAnalysis() {
         return this.Analysis;
     }
 
     /**
-     * Set 返回的是否为分析结果，其中，“true”表示返回分析结果，“false”表示未返回分析结果
-     * @param Analysis 返回的是否为分析结果，其中，“true”表示返回分析结果，“false”表示未返回分析结果
+     * Set <p>返回的是否为分析结果，其中，“true”表示返回分析结果，“false”表示未返回分析结果</p>
+     * @param Analysis <p>返回的是否为分析结果，其中，“true”表示返回分析结果，“false”表示未返回分析结果</p>
      */
     public void setAnalysis(Boolean Analysis) {
         this.Analysis = Analysis;
     }
 
     /**
-     * Get 如果Analysis为True，则返回分析结果的列名，否则为空
-注意：此字段可能返回 null，表示取不到有效值。 
-     * @return ColNames 如果Analysis为True，则返回分析结果的列名，否则为空
-注意：此字段可能返回 null，表示取不到有效值。
+     * Get <p>如果Analysis为True，则返回分析结果的列名，否则为空<br>注意：此字段可能返回 null，表示取不到有效值。</p> 
+     * @return ColNames <p>如果Analysis为True，则返回分析结果的列名，否则为空<br>注意：此字段可能返回 null，表示取不到有效值。</p>
      * @deprecated
      */
     @Deprecated
@@ -136,10 +131,8 @@ public class SearchAccessLogResponse extends AbstractModel {
     }
 
     /**
-     * Set 如果Analysis为True，则返回分析结果的列名，否则为空
-注意：此字段可能返回 null，表示取不到有效值。
-     * @param ColNames 如果Analysis为True，则返回分析结果的列名，否则为空
-注意：此字段可能返回 null，表示取不到有效值。
+     * Set <p>如果Analysis为True，则返回分析结果的列名，否则为空<br>注意：此字段可能返回 null，表示取不到有效值。</p>
+     * @param ColNames <p>如果Analysis为True，则返回分析结果的列名，否则为空<br>注意：此字段可能返回 null，表示取不到有效值。</p>
      * @deprecated
      */
     @Deprecated
@@ -148,30 +141,24 @@ public class SearchAccessLogResponse extends AbstractModel {
     }
 
     /**
-     * Get 日志查询结果；当Analysis为True时，可能返回为null
-注意：此字段可能返回 null，表示取不到有效值 
-     * @return Results 日志查询结果；当Analysis为True时，可能返回为null
-注意：此字段可能返回 null，表示取不到有效值
+     * Get <p>日志查询结果；当Analysis为True时，可能返回为null<br>注意：此字段可能返回 null，表示取不到有效值</p> 
+     * @return Results <p>日志查询结果；当Analysis为True时，可能返回为null<br>注意：此字段可能返回 null，表示取不到有效值</p>
      */
     public AccessLogInfo [] getResults() {
         return this.Results;
     }
 
     /**
-     * Set 日志查询结果；当Analysis为True时，可能返回为null
-注意：此字段可能返回 null，表示取不到有效值
-     * @param Results 日志查询结果；当Analysis为True时，可能返回为null
-注意：此字段可能返回 null，表示取不到有效值
+     * Set <p>日志查询结果；当Analysis为True时，可能返回为null<br>注意：此字段可能返回 null，表示取不到有效值</p>
+     * @param Results <p>日志查询结果；当Analysis为True时，可能返回为null<br>注意：此字段可能返回 null，表示取不到有效值</p>
      */
     public void setResults(AccessLogInfo [] Results) {
         this.Results = Results;
     }
 
     /**
-     * Get 日志分析结果；当Analysis为False时，可能返回为null
-注意：此字段可能返回 null，表示取不到有效值 
-     * @return AnalysisResults 日志分析结果；当Analysis为False时，可能返回为null
-注意：此字段可能返回 null，表示取不到有效值
+     * Get <p>日志分析结果；当Analysis为False时，可能返回为null<br>注意：此字段可能返回 null，表示取不到有效值</p> 
+     * @return AnalysisResults <p>日志分析结果；当Analysis为False时，可能返回为null<br>注意：此字段可能返回 null，表示取不到有效值</p>
      * @deprecated
      */
     @Deprecated
@@ -180,10 +167,8 @@ public class SearchAccessLogResponse extends AbstractModel {
     }
 
     /**
-     * Set 日志分析结果；当Analysis为False时，可能返回为null
-注意：此字段可能返回 null，表示取不到有效值
-     * @param AnalysisResults 日志分析结果；当Analysis为False时，可能返回为null
-注意：此字段可能返回 null，表示取不到有效值
+     * Set <p>日志分析结果；当Analysis为False时，可能返回为null<br>注意：此字段可能返回 null，表示取不到有效值</p>
+     * @param AnalysisResults <p>日志分析结果；当Analysis为False时，可能返回为null<br>注意：此字段可能返回 null，表示取不到有效值</p>
      * @deprecated
      */
     @Deprecated

@@ -121,6 +121,22 @@ public class TopicItem extends AbstractModel {
     private Long AutoExpireTime;
 
     /**
+    * <p>主题创建时间</p><p>单位：毫秒</p>
+注意：此字段可能返回 null，表示取不到有效值。
+    */
+    @SerializedName("CreateTime")
+    @Expose
+    private Long CreateTime;
+
+    /**
+    * <p>主题更新时间</p><p>单位：毫秒</p>
+注意：此字段可能返回 null，表示取不到有效值。
+    */
+    @SerializedName("UpdateTime")
+    @Expose
+    private Long UpdateTime;
+
+    /**
      * Get <p>实例ID</p> 
      * @return InstanceId <p>实例ID</p>
      */
@@ -352,6 +368,46 @@ public class TopicItem extends AbstractModel {
         this.AutoExpireTime = AutoExpireTime;
     }
 
+    /**
+     * Get <p>主题创建时间</p><p>单位：毫秒</p>
+注意：此字段可能返回 null，表示取不到有效值。 
+     * @return CreateTime <p>主题创建时间</p><p>单位：毫秒</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public Long getCreateTime() {
+        return this.CreateTime;
+    }
+
+    /**
+     * Set <p>主题创建时间</p><p>单位：毫秒</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     * @param CreateTime <p>主题创建时间</p><p>单位：毫秒</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public void setCreateTime(Long CreateTime) {
+        this.CreateTime = CreateTime;
+    }
+
+    /**
+     * Get <p>主题更新时间</p><p>单位：毫秒</p>
+注意：此字段可能返回 null，表示取不到有效值。 
+     * @return UpdateTime <p>主题更新时间</p><p>单位：毫秒</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public Long getUpdateTime() {
+        return this.UpdateTime;
+    }
+
+    /**
+     * Set <p>主题更新时间</p><p>单位：毫秒</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     * @param UpdateTime <p>主题更新时间</p><p>单位：毫秒</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public void setUpdateTime(Long UpdateTime) {
+        this.UpdateTime = UpdateTime;
+    }
+
     public TopicItem() {
     }
 
@@ -402,6 +458,12 @@ public class TopicItem extends AbstractModel {
         if (source.AutoExpireTime != null) {
             this.AutoExpireTime = new Long(source.AutoExpireTime);
         }
+        if (source.CreateTime != null) {
+            this.CreateTime = new Long(source.CreateTime);
+        }
+        if (source.UpdateTime != null) {
+            this.UpdateTime = new Long(source.UpdateTime);
+        }
     }
 
 
@@ -422,6 +484,8 @@ public class TopicItem extends AbstractModel {
         this.setParamArrayObj(map, prefix + "TagList.", this.TagList);
         this.setParamSimple(map, prefix + "AutoExpireDelete", this.AutoExpireDelete);
         this.setParamSimple(map, prefix + "AutoExpireTime", this.AutoExpireTime);
+        this.setParamSimple(map, prefix + "CreateTime", this.CreateTime);
+        this.setParamSimple(map, prefix + "UpdateTime", this.UpdateTime);
 
     }
 }

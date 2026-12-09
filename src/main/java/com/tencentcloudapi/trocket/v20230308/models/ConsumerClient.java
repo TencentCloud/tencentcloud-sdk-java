@@ -24,35 +24,35 @@ import java.util.HashMap;
 public class ConsumerClient extends AbstractModel {
 
     /**
-    * 客户端ID
+    * <p>客户端ID</p>
     */
     @SerializedName("ClientId")
     @Expose
     private String ClientId;
 
     /**
-    * 客户端地址
+    * <p>客户端地址</p>
     */
     @SerializedName("ClientAddr")
     @Expose
     private String ClientAddr;
 
     /**
-    * 客户端SDK语言
+    * <p>客户端SDK语言</p>
     */
     @SerializedName("Language")
     @Expose
     private String Language;
 
     /**
-    * 客户端SDK版本
+    * <p>客户端SDK版本</p>
     */
     @SerializedName("Version")
     @Expose
     private String Version;
 
     /**
-    * 客户端消费堆积
+    * <p>客户端消费堆积</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("ConsumerLag")
@@ -60,11 +60,7 @@ public class ConsumerClient extends AbstractModel {
     private Long ConsumerLag;
 
     /**
-    * 消费者客户端类型，枚举值如下：
-
-- grpc：GRPC协议
-- remoting：Remoting协议
-- http：HTTP协议
+    * <p>消费者客户端类型，枚举值如下：</p><ul><li>grpc：GRPC协议</li><li>remoting：Remoting协议</li><li>http：HTTP协议</li></ul>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("ChannelProtocol")
@@ -72,73 +68,81 @@ public class ConsumerClient extends AbstractModel {
     private String ChannelProtocol;
 
     /**
-     * Get 客户端ID 
-     * @return ClientId 客户端ID
+    * <p>开启灰度消费特性后，此值为消费者实例的灰度标签</p><p>参数格式：gray-label</p>
+注意：此字段可能返回 null，表示取不到有效值。
+    */
+    @SerializedName("ConsumerLabel")
+    @Expose
+    private String ConsumerLabel;
+
+    /**
+     * Get <p>客户端ID</p> 
+     * @return ClientId <p>客户端ID</p>
      */
     public String getClientId() {
         return this.ClientId;
     }
 
     /**
-     * Set 客户端ID
-     * @param ClientId 客户端ID
+     * Set <p>客户端ID</p>
+     * @param ClientId <p>客户端ID</p>
      */
     public void setClientId(String ClientId) {
         this.ClientId = ClientId;
     }
 
     /**
-     * Get 客户端地址 
-     * @return ClientAddr 客户端地址
+     * Get <p>客户端地址</p> 
+     * @return ClientAddr <p>客户端地址</p>
      */
     public String getClientAddr() {
         return this.ClientAddr;
     }
 
     /**
-     * Set 客户端地址
-     * @param ClientAddr 客户端地址
+     * Set <p>客户端地址</p>
+     * @param ClientAddr <p>客户端地址</p>
      */
     public void setClientAddr(String ClientAddr) {
         this.ClientAddr = ClientAddr;
     }
 
     /**
-     * Get 客户端SDK语言 
-     * @return Language 客户端SDK语言
+     * Get <p>客户端SDK语言</p> 
+     * @return Language <p>客户端SDK语言</p>
      */
     public String getLanguage() {
         return this.Language;
     }
 
     /**
-     * Set 客户端SDK语言
-     * @param Language 客户端SDK语言
+     * Set <p>客户端SDK语言</p>
+     * @param Language <p>客户端SDK语言</p>
      */
     public void setLanguage(String Language) {
         this.Language = Language;
     }
 
     /**
-     * Get 客户端SDK版本 
-     * @return Version 客户端SDK版本
+     * Get <p>客户端SDK版本</p> 
+     * @return Version <p>客户端SDK版本</p>
      */
     public String getVersion() {
         return this.Version;
     }
 
     /**
-     * Set 客户端SDK版本
-     * @param Version 客户端SDK版本
+     * Set <p>客户端SDK版本</p>
+     * @param Version <p>客户端SDK版本</p>
      */
     public void setVersion(String Version) {
         this.Version = Version;
     }
 
     /**
-     * Get 客户端消费堆积
+     * Get <p>客户端消费堆积</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return ConsumerLag 客户端消费堆积
+     * @return ConsumerLag <p>客户端消费堆积</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public Long getConsumerLag() {
@@ -146,9 +150,9 @@ public class ConsumerClient extends AbstractModel {
     }
 
     /**
-     * Set 客户端消费堆积
+     * Set <p>客户端消费堆积</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param ConsumerLag 客户端消费堆积
+     * @param ConsumerLag <p>客户端消费堆积</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setConsumerLag(Long ConsumerLag) {
@@ -156,17 +160,9 @@ public class ConsumerClient extends AbstractModel {
     }
 
     /**
-     * Get 消费者客户端类型，枚举值如下：
-
-- grpc：GRPC协议
-- remoting：Remoting协议
-- http：HTTP协议
+     * Get <p>消费者客户端类型，枚举值如下：</p><ul><li>grpc：GRPC协议</li><li>remoting：Remoting协议</li><li>http：HTTP协议</li></ul>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return ChannelProtocol 消费者客户端类型，枚举值如下：
-
-- grpc：GRPC协议
-- remoting：Remoting协议
-- http：HTTP协议
+     * @return ChannelProtocol <p>消费者客户端类型，枚举值如下：</p><ul><li>grpc：GRPC协议</li><li>remoting：Remoting协议</li><li>http：HTTP协议</li></ul>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public String getChannelProtocol() {
@@ -174,21 +170,33 @@ public class ConsumerClient extends AbstractModel {
     }
 
     /**
-     * Set 消费者客户端类型，枚举值如下：
-
-- grpc：GRPC协议
-- remoting：Remoting协议
-- http：HTTP协议
+     * Set <p>消费者客户端类型，枚举值如下：</p><ul><li>grpc：GRPC协议</li><li>remoting：Remoting协议</li><li>http：HTTP协议</li></ul>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param ChannelProtocol 消费者客户端类型，枚举值如下：
-
-- grpc：GRPC协议
-- remoting：Remoting协议
-- http：HTTP协议
+     * @param ChannelProtocol <p>消费者客户端类型，枚举值如下：</p><ul><li>grpc：GRPC协议</li><li>remoting：Remoting协议</li><li>http：HTTP协议</li></ul>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setChannelProtocol(String ChannelProtocol) {
         this.ChannelProtocol = ChannelProtocol;
+    }
+
+    /**
+     * Get <p>开启灰度消费特性后，此值为消费者实例的灰度标签</p><p>参数格式：gray-label</p>
+注意：此字段可能返回 null，表示取不到有效值。 
+     * @return ConsumerLabel <p>开启灰度消费特性后，此值为消费者实例的灰度标签</p><p>参数格式：gray-label</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public String getConsumerLabel() {
+        return this.ConsumerLabel;
+    }
+
+    /**
+     * Set <p>开启灰度消费特性后，此值为消费者实例的灰度标签</p><p>参数格式：gray-label</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     * @param ConsumerLabel <p>开启灰度消费特性后，此值为消费者实例的灰度标签</p><p>参数格式：gray-label</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public void setConsumerLabel(String ConsumerLabel) {
+        this.ConsumerLabel = ConsumerLabel;
     }
 
     public ConsumerClient() {
@@ -217,6 +225,9 @@ public class ConsumerClient extends AbstractModel {
         if (source.ChannelProtocol != null) {
             this.ChannelProtocol = new String(source.ChannelProtocol);
         }
+        if (source.ConsumerLabel != null) {
+            this.ConsumerLabel = new String(source.ConsumerLabel);
+        }
     }
 
 
@@ -230,6 +241,7 @@ public class ConsumerClient extends AbstractModel {
         this.setParamSimple(map, prefix + "Version", this.Version);
         this.setParamSimple(map, prefix + "ConsumerLag", this.ConsumerLag);
         this.setParamSimple(map, prefix + "ChannelProtocol", this.ChannelProtocol);
+        this.setParamSimple(map, prefix + "ConsumerLabel", this.ConsumerLabel);
 
     }
 }

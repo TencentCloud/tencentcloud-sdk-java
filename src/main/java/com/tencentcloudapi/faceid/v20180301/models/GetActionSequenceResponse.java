@@ -24,8 +24,7 @@ import java.util.HashMap;
 public class GetActionSequenceResponse extends AbstractModel {
 
     /**
-    * 动作顺序，例如：2,1 or 1,2。
-- 1代表张嘴，2代表闭眼。
+    * <p>动作顺序，例如：2,1 or 1,2。- 1代表张嘴，2代表眨眼。</p>
     */
     @SerializedName("ActionSequence")
     @Expose
@@ -39,20 +38,16 @@ public class GetActionSequenceResponse extends AbstractModel {
     private String RequestId;
 
     /**
-     * Get 动作顺序，例如：2,1 or 1,2。
-- 1代表张嘴，2代表闭眼。 
-     * @return ActionSequence 动作顺序，例如：2,1 or 1,2。
-- 1代表张嘴，2代表闭眼。
+     * Get <p>动作顺序，例如：2,1 or 1,2。- 1代表张嘴，2代表眨眼。</p> 
+     * @return ActionSequence <p>动作顺序，例如：2,1 or 1,2。- 1代表张嘴，2代表眨眼。</p>
      */
     public String getActionSequence() {
         return this.ActionSequence;
     }
 
     /**
-     * Set 动作顺序，例如：2,1 or 1,2。
-- 1代表张嘴，2代表闭眼。
-     * @param ActionSequence 动作顺序，例如：2,1 or 1,2。
-- 1代表张嘴，2代表闭眼。
+     * Set <p>动作顺序，例如：2,1 or 1,2。- 1代表张嘴，2代表眨眼。</p>
+     * @param ActionSequence <p>动作顺序，例如：2,1 or 1,2。- 1代表张嘴，2代表眨眼。</p>
      */
     public void setActionSequence(String ActionSequence) {
         this.ActionSequence = ActionSequence;

@@ -52,6 +52,14 @@ public class AIGWAuthModelScopeItem extends AbstractModel {
     private String [] EffectiveModelNames;
 
     /**
+    * <p>最终生效的模型与供应商明细。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+    */
+    @SerializedName("EffectiveAllowedModels")
+    @Expose
+    private AIGWAllowedModel [] EffectiveAllowedModels;
+
+    /**
      * Get <p>授权主体 ID，如消费者组、消费者</p> 
      * @return PrincipalId <p>授权主体 ID，如消费者组、消费者</p>
      */
@@ -115,6 +123,26 @@ public class AIGWAuthModelScopeItem extends AbstractModel {
         this.EffectiveModelNames = EffectiveModelNames;
     }
 
+    /**
+     * Get <p>最终生效的模型与供应商明细。</p>
+注意：此字段可能返回 null，表示取不到有效值。 
+     * @return EffectiveAllowedModels <p>最终生效的模型与供应商明细。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public AIGWAllowedModel [] getEffectiveAllowedModels() {
+        return this.EffectiveAllowedModels;
+    }
+
+    /**
+     * Set <p>最终生效的模型与供应商明细。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     * @param EffectiveAllowedModels <p>最终生效的模型与供应商明细。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public void setEffectiveAllowedModels(AIGWAllowedModel [] EffectiveAllowedModels) {
+        this.EffectiveAllowedModels = EffectiveAllowedModels;
+    }
+
     public AIGWAuthModelScopeItem() {
     }
 
@@ -138,6 +166,12 @@ public class AIGWAuthModelScopeItem extends AbstractModel {
                 this.EffectiveModelNames[i] = new String(source.EffectiveModelNames[i]);
             }
         }
+        if (source.EffectiveAllowedModels != null) {
+            this.EffectiveAllowedModels = new AIGWAllowedModel[source.EffectiveAllowedModels.length];
+            for (int i = 0; i < source.EffectiveAllowedModels.length; i++) {
+                this.EffectiveAllowedModels[i] = new AIGWAllowedModel(source.EffectiveAllowedModels[i]);
+            }
+        }
     }
 
 
@@ -149,6 +183,7 @@ public class AIGWAuthModelScopeItem extends AbstractModel {
         this.setParamSimple(map, prefix + "PrincipalName", this.PrincipalName);
         this.setParamObj(map, prefix + "ModelScope.", this.ModelScope);
         this.setParamArraySimple(map, prefix + "EffectiveModelNames.", this.EffectiveModelNames);
+        this.setParamArrayObj(map, prefix + "EffectiveAllowedModels.", this.EffectiveAllowedModels);
 
     }
 }

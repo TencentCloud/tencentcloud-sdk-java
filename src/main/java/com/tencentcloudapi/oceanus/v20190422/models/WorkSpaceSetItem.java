@@ -24,105 +24,105 @@ import java.util.HashMap;
 public class WorkSpaceSetItem extends AbstractModel {
 
     /**
-    * 工作空间 SerialId
+    * <p>工作空间 SerialId</p>
     */
     @SerializedName("SerialId")
     @Expose
     private String SerialId;
 
     /**
-    * 用户 APPID
+    * <p>用户 APPID</p>
     */
     @SerializedName("AppId")
     @Expose
     private Long AppId;
 
     /**
-    * 主账号 UIN
+    * <p>主账号 UIN</p>
     */
     @SerializedName("OwnerUin")
     @Expose
     private String OwnerUin;
 
     /**
-    * 创建者 UIN
+    * <p>创建者 UIN</p>
     */
     @SerializedName("CreatorUin")
     @Expose
     private String CreatorUin;
 
     /**
-    * 工作空间名称
+    * <p>工作空间名称</p>
     */
     @SerializedName("WorkSpaceName")
     @Expose
     private String WorkSpaceName;
 
     /**
-    * 区域
+    * <p>区域</p>
     */
     @SerializedName("Region")
     @Expose
     private String Region;
 
     /**
-    * 创建时间
+    * <p>创建时间</p>
     */
     @SerializedName("CreateTime")
     @Expose
     private String CreateTime;
 
     /**
-    * 更新时间
+    * <p>更新时间</p>
     */
     @SerializedName("UpdateTime")
     @Expose
     private String UpdateTime;
 
     /**
-    * 1 未初始化 2 可用  -1 已删除
+    * <p>1 未初始化 2 可用  -1 已删除</p>
     */
     @SerializedName("Status")
     @Expose
     private Long Status;
 
     /**
-    * 工作空间描述
+    * <p>工作空间描述</p>
     */
     @SerializedName("Description")
     @Expose
     private String Description;
 
     /**
-    * 工作空间包含集群信息
+    * <p>工作空间包含集群信息</p>
     */
     @SerializedName("ClusterGroupSetItem")
     @Expose
     private ClusterGroupSetItem [] ClusterGroupSetItem;
 
     /**
-    * 工作空间角色的信息
+    * <p>工作空间角色的信息</p>
     */
     @SerializedName("RoleAuth")
     @Expose
     private RoleAuth [] RoleAuth;
 
     /**
-    * 工作空间成员数量
+    * <p>工作空间成员数量</p>
     */
     @SerializedName("RoleAuthCount")
     @Expose
     private Long RoleAuthCount;
 
     /**
-    * 工作空间 SerialId
+    * <p>工作空间 SerialId</p>
     */
     @SerializedName("WorkSpaceId")
     @Expose
     private String WorkSpaceId;
 
     /**
-    * 1
+    * <p>1</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("JobsCount")
@@ -130,233 +130,241 @@ public class WorkSpaceSetItem extends AbstractModel {
     private Long JobsCount;
 
     /**
-     * Get 工作空间 SerialId 
-     * @return SerialId 工作空间 SerialId
+    * <p>空间标签</p>
+注意：此字段可能返回 null，表示取不到有效值。
+    */
+    @SerializedName("Tags")
+    @Expose
+    private Tag [] Tags;
+
+    /**
+     * Get <p>工作空间 SerialId</p> 
+     * @return SerialId <p>工作空间 SerialId</p>
      */
     public String getSerialId() {
         return this.SerialId;
     }
 
     /**
-     * Set 工作空间 SerialId
-     * @param SerialId 工作空间 SerialId
+     * Set <p>工作空间 SerialId</p>
+     * @param SerialId <p>工作空间 SerialId</p>
      */
     public void setSerialId(String SerialId) {
         this.SerialId = SerialId;
     }
 
     /**
-     * Get 用户 APPID 
-     * @return AppId 用户 APPID
+     * Get <p>用户 APPID</p> 
+     * @return AppId <p>用户 APPID</p>
      */
     public Long getAppId() {
         return this.AppId;
     }
 
     /**
-     * Set 用户 APPID
-     * @param AppId 用户 APPID
+     * Set <p>用户 APPID</p>
+     * @param AppId <p>用户 APPID</p>
      */
     public void setAppId(Long AppId) {
         this.AppId = AppId;
     }
 
     /**
-     * Get 主账号 UIN 
-     * @return OwnerUin 主账号 UIN
+     * Get <p>主账号 UIN</p> 
+     * @return OwnerUin <p>主账号 UIN</p>
      */
     public String getOwnerUin() {
         return this.OwnerUin;
     }
 
     /**
-     * Set 主账号 UIN
-     * @param OwnerUin 主账号 UIN
+     * Set <p>主账号 UIN</p>
+     * @param OwnerUin <p>主账号 UIN</p>
      */
     public void setOwnerUin(String OwnerUin) {
         this.OwnerUin = OwnerUin;
     }
 
     /**
-     * Get 创建者 UIN 
-     * @return CreatorUin 创建者 UIN
+     * Get <p>创建者 UIN</p> 
+     * @return CreatorUin <p>创建者 UIN</p>
      */
     public String getCreatorUin() {
         return this.CreatorUin;
     }
 
     /**
-     * Set 创建者 UIN
-     * @param CreatorUin 创建者 UIN
+     * Set <p>创建者 UIN</p>
+     * @param CreatorUin <p>创建者 UIN</p>
      */
     public void setCreatorUin(String CreatorUin) {
         this.CreatorUin = CreatorUin;
     }
 
     /**
-     * Get 工作空间名称 
-     * @return WorkSpaceName 工作空间名称
+     * Get <p>工作空间名称</p> 
+     * @return WorkSpaceName <p>工作空间名称</p>
      */
     public String getWorkSpaceName() {
         return this.WorkSpaceName;
     }
 
     /**
-     * Set 工作空间名称
-     * @param WorkSpaceName 工作空间名称
+     * Set <p>工作空间名称</p>
+     * @param WorkSpaceName <p>工作空间名称</p>
      */
     public void setWorkSpaceName(String WorkSpaceName) {
         this.WorkSpaceName = WorkSpaceName;
     }
 
     /**
-     * Get 区域 
-     * @return Region 区域
+     * Get <p>区域</p> 
+     * @return Region <p>区域</p>
      */
     public String getRegion() {
         return this.Region;
     }
 
     /**
-     * Set 区域
-     * @param Region 区域
+     * Set <p>区域</p>
+     * @param Region <p>区域</p>
      */
     public void setRegion(String Region) {
         this.Region = Region;
     }
 
     /**
-     * Get 创建时间 
-     * @return CreateTime 创建时间
+     * Get <p>创建时间</p> 
+     * @return CreateTime <p>创建时间</p>
      */
     public String getCreateTime() {
         return this.CreateTime;
     }
 
     /**
-     * Set 创建时间
-     * @param CreateTime 创建时间
+     * Set <p>创建时间</p>
+     * @param CreateTime <p>创建时间</p>
      */
     public void setCreateTime(String CreateTime) {
         this.CreateTime = CreateTime;
     }
 
     /**
-     * Get 更新时间 
-     * @return UpdateTime 更新时间
+     * Get <p>更新时间</p> 
+     * @return UpdateTime <p>更新时间</p>
      */
     public String getUpdateTime() {
         return this.UpdateTime;
     }
 
     /**
-     * Set 更新时间
-     * @param UpdateTime 更新时间
+     * Set <p>更新时间</p>
+     * @param UpdateTime <p>更新时间</p>
      */
     public void setUpdateTime(String UpdateTime) {
         this.UpdateTime = UpdateTime;
     }
 
     /**
-     * Get 1 未初始化 2 可用  -1 已删除 
-     * @return Status 1 未初始化 2 可用  -1 已删除
+     * Get <p>1 未初始化 2 可用  -1 已删除</p> 
+     * @return Status <p>1 未初始化 2 可用  -1 已删除</p>
      */
     public Long getStatus() {
         return this.Status;
     }
 
     /**
-     * Set 1 未初始化 2 可用  -1 已删除
-     * @param Status 1 未初始化 2 可用  -1 已删除
+     * Set <p>1 未初始化 2 可用  -1 已删除</p>
+     * @param Status <p>1 未初始化 2 可用  -1 已删除</p>
      */
     public void setStatus(Long Status) {
         this.Status = Status;
     }
 
     /**
-     * Get 工作空间描述 
-     * @return Description 工作空间描述
+     * Get <p>工作空间描述</p> 
+     * @return Description <p>工作空间描述</p>
      */
     public String getDescription() {
         return this.Description;
     }
 
     /**
-     * Set 工作空间描述
-     * @param Description 工作空间描述
+     * Set <p>工作空间描述</p>
+     * @param Description <p>工作空间描述</p>
      */
     public void setDescription(String Description) {
         this.Description = Description;
     }
 
     /**
-     * Get 工作空间包含集群信息 
-     * @return ClusterGroupSetItem 工作空间包含集群信息
+     * Get <p>工作空间包含集群信息</p> 
+     * @return ClusterGroupSetItem <p>工作空间包含集群信息</p>
      */
     public ClusterGroupSetItem [] getClusterGroupSetItem() {
         return this.ClusterGroupSetItem;
     }
 
     /**
-     * Set 工作空间包含集群信息
-     * @param ClusterGroupSetItem 工作空间包含集群信息
+     * Set <p>工作空间包含集群信息</p>
+     * @param ClusterGroupSetItem <p>工作空间包含集群信息</p>
      */
     public void setClusterGroupSetItem(ClusterGroupSetItem [] ClusterGroupSetItem) {
         this.ClusterGroupSetItem = ClusterGroupSetItem;
     }
 
     /**
-     * Get 工作空间角色的信息 
-     * @return RoleAuth 工作空间角色的信息
+     * Get <p>工作空间角色的信息</p> 
+     * @return RoleAuth <p>工作空间角色的信息</p>
      */
     public RoleAuth [] getRoleAuth() {
         return this.RoleAuth;
     }
 
     /**
-     * Set 工作空间角色的信息
-     * @param RoleAuth 工作空间角色的信息
+     * Set <p>工作空间角色的信息</p>
+     * @param RoleAuth <p>工作空间角色的信息</p>
      */
     public void setRoleAuth(RoleAuth [] RoleAuth) {
         this.RoleAuth = RoleAuth;
     }
 
     /**
-     * Get 工作空间成员数量 
-     * @return RoleAuthCount 工作空间成员数量
+     * Get <p>工作空间成员数量</p> 
+     * @return RoleAuthCount <p>工作空间成员数量</p>
      */
     public Long getRoleAuthCount() {
         return this.RoleAuthCount;
     }
 
     /**
-     * Set 工作空间成员数量
-     * @param RoleAuthCount 工作空间成员数量
+     * Set <p>工作空间成员数量</p>
+     * @param RoleAuthCount <p>工作空间成员数量</p>
      */
     public void setRoleAuthCount(Long RoleAuthCount) {
         this.RoleAuthCount = RoleAuthCount;
     }
 
     /**
-     * Get 工作空间 SerialId 
-     * @return WorkSpaceId 工作空间 SerialId
+     * Get <p>工作空间 SerialId</p> 
+     * @return WorkSpaceId <p>工作空间 SerialId</p>
      */
     public String getWorkSpaceId() {
         return this.WorkSpaceId;
     }
 
     /**
-     * Set 工作空间 SerialId
-     * @param WorkSpaceId 工作空间 SerialId
+     * Set <p>工作空间 SerialId</p>
+     * @param WorkSpaceId <p>工作空间 SerialId</p>
      */
     public void setWorkSpaceId(String WorkSpaceId) {
         this.WorkSpaceId = WorkSpaceId;
     }
 
     /**
-     * Get 1
+     * Get <p>1</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return JobsCount 1
+     * @return JobsCount <p>1</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public Long getJobsCount() {
@@ -364,13 +372,33 @@ public class WorkSpaceSetItem extends AbstractModel {
     }
 
     /**
-     * Set 1
+     * Set <p>1</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param JobsCount 1
+     * @param JobsCount <p>1</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setJobsCount(Long JobsCount) {
         this.JobsCount = JobsCount;
+    }
+
+    /**
+     * Get <p>空间标签</p>
+注意：此字段可能返回 null，表示取不到有效值。 
+     * @return Tags <p>空间标签</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public Tag [] getTags() {
+        return this.Tags;
+    }
+
+    /**
+     * Set <p>空间标签</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     * @param Tags <p>空间标签</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public void setTags(Tag [] Tags) {
+        this.Tags = Tags;
     }
 
     public WorkSpaceSetItem() {
@@ -432,6 +460,12 @@ public class WorkSpaceSetItem extends AbstractModel {
         if (source.JobsCount != null) {
             this.JobsCount = new Long(source.JobsCount);
         }
+        if (source.Tags != null) {
+            this.Tags = new Tag[source.Tags.length];
+            for (int i = 0; i < source.Tags.length; i++) {
+                this.Tags[i] = new Tag(source.Tags[i]);
+            }
+        }
     }
 
 
@@ -454,6 +488,7 @@ public class WorkSpaceSetItem extends AbstractModel {
         this.setParamSimple(map, prefix + "RoleAuthCount", this.RoleAuthCount);
         this.setParamSimple(map, prefix + "WorkSpaceId", this.WorkSpaceId);
         this.setParamSimple(map, prefix + "JobsCount", this.JobsCount);
+        this.setParamArrayObj(map, prefix + "Tags.", this.Tags);
 
     }
 }

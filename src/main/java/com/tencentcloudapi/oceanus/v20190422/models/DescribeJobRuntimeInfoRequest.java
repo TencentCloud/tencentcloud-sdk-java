@@ -24,72 +24,95 @@ import java.util.HashMap;
 public class DescribeJobRuntimeInfoRequest extends AbstractModel {
 
     /**
-    * 作业ID
+    * <p>作业ID</p>
     */
     @SerializedName("JobId")
     @Expose
     private String JobId;
 
     /**
-    * 工作空间ID
+    * <p>工作空间ID</p>
     */
     @SerializedName("WorkSpaceId")
     @Expose
     private String WorkSpaceId;
 
     /**
-    * 作业运行信息 key
+    * <p>作业运行信息 key</p>
     */
     @SerializedName("IncludeInfo")
     @Expose
     private String [] IncludeInfo;
 
     /**
-     * Get 作业ID 
-     * @return JobId 作业ID
+    * <p>实例id</p>
+    */
+    @SerializedName("JobInstanceSerialId")
+    @Expose
+    private String JobInstanceSerialId;
+
+    /**
+     * Get <p>作业ID</p> 
+     * @return JobId <p>作业ID</p>
      */
     public String getJobId() {
         return this.JobId;
     }
 
     /**
-     * Set 作业ID
-     * @param JobId 作业ID
+     * Set <p>作业ID</p>
+     * @param JobId <p>作业ID</p>
      */
     public void setJobId(String JobId) {
         this.JobId = JobId;
     }
 
     /**
-     * Get 工作空间ID 
-     * @return WorkSpaceId 工作空间ID
+     * Get <p>工作空间ID</p> 
+     * @return WorkSpaceId <p>工作空间ID</p>
      */
     public String getWorkSpaceId() {
         return this.WorkSpaceId;
     }
 
     /**
-     * Set 工作空间ID
-     * @param WorkSpaceId 工作空间ID
+     * Set <p>工作空间ID</p>
+     * @param WorkSpaceId <p>工作空间ID</p>
      */
     public void setWorkSpaceId(String WorkSpaceId) {
         this.WorkSpaceId = WorkSpaceId;
     }
 
     /**
-     * Get 作业运行信息 key 
-     * @return IncludeInfo 作业运行信息 key
+     * Get <p>作业运行信息 key</p> 
+     * @return IncludeInfo <p>作业运行信息 key</p>
      */
     public String [] getIncludeInfo() {
         return this.IncludeInfo;
     }
 
     /**
-     * Set 作业运行信息 key
-     * @param IncludeInfo 作业运行信息 key
+     * Set <p>作业运行信息 key</p>
+     * @param IncludeInfo <p>作业运行信息 key</p>
      */
     public void setIncludeInfo(String [] IncludeInfo) {
         this.IncludeInfo = IncludeInfo;
+    }
+
+    /**
+     * Get <p>实例id</p> 
+     * @return JobInstanceSerialId <p>实例id</p>
+     */
+    public String getJobInstanceSerialId() {
+        return this.JobInstanceSerialId;
+    }
+
+    /**
+     * Set <p>实例id</p>
+     * @param JobInstanceSerialId <p>实例id</p>
+     */
+    public void setJobInstanceSerialId(String JobInstanceSerialId) {
+        this.JobInstanceSerialId = JobInstanceSerialId;
     }
 
     public DescribeJobRuntimeInfoRequest() {
@@ -112,6 +135,9 @@ public class DescribeJobRuntimeInfoRequest extends AbstractModel {
                 this.IncludeInfo[i] = new String(source.IncludeInfo[i]);
             }
         }
+        if (source.JobInstanceSerialId != null) {
+            this.JobInstanceSerialId = new String(source.JobInstanceSerialId);
+        }
     }
 
 
@@ -122,6 +148,7 @@ public class DescribeJobRuntimeInfoRequest extends AbstractModel {
         this.setParamSimple(map, prefix + "JobId", this.JobId);
         this.setParamSimple(map, prefix + "WorkSpaceId", this.WorkSpaceId);
         this.setParamArraySimple(map, prefix + "IncludeInfo.", this.IncludeInfo);
+        this.setParamSimple(map, prefix + "JobInstanceSerialId", this.JobInstanceSerialId);
 
     }
 }

@@ -24,7 +24,7 @@ import java.util.HashMap;
 public class CreateResourceConfigResponse extends AbstractModel {
 
     /**
-    * 资源版本ID
+    * <p>资源版本ID</p>
     */
     @SerializedName("Version")
     @Expose
@@ -38,16 +38,16 @@ public class CreateResourceConfigResponse extends AbstractModel {
     private String RequestId;
 
     /**
-     * Get 资源版本ID 
-     * @return Version 资源版本ID
+     * Get <p>资源版本ID</p> 
+     * @return Version <p>资源版本ID</p>
      */
     public Long getVersion() {
         return this.Version;
     }
 
     /**
-     * Set 资源版本ID
-     * @param Version 资源版本ID
+     * Set <p>资源版本ID</p>
+     * @param Version <p>资源版本ID</p>
      */
     public void setVersion(Long Version) {
         this.Version = Version;

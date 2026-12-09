@@ -80,7 +80,7 @@ public class BatchIpAccessControlItem extends AbstractModel {
     private String [] Hosts;
 
     /**
-    * 55101145
+    * 黑白名单规则 ID
     */
     @SerializedName("RuleId")
     @Expose
@@ -272,16 +272,16 @@ public class BatchIpAccessControlItem extends AbstractModel {
     }
 
     /**
-     * Get 55101145 
-     * @return RuleId 55101145
+     * Get 黑白名单规则 ID 
+     * @return RuleId 黑白名单规则 ID
      */
     public Long getRuleId() {
         return this.RuleId;
     }
 
     /**
-     * Set 55101145
-     * @param RuleId 55101145
+     * Set 黑白名单规则 ID
+     * @param RuleId 黑白名单规则 ID
      */
     public void setRuleId(Long RuleId) {
         this.RuleId = RuleId;

@@ -24,23 +24,23 @@ import java.util.HashMap;
 public class HTTPServiceSecuritySet extends AbstractModel {
 
     /**
-    * <p>安全规则列表</p><p>入参限制：基础最多 50 条，精确最多 5 条</p>
+    * <p>安全规则列表</p><p>入参限制：基础防护默认最多 100 条，精确匹配最多 5 条；精确匹配实际可用数量受环境套餐限制</p>
     */
     @SerializedName("Rules")
     @Expose
     private HTTPServiceSecurityRule [] Rules;
 
     /**
-     * Get <p>安全规则列表</p><p>入参限制：基础最多 50 条，精确最多 5 条</p> 
-     * @return Rules <p>安全规则列表</p><p>入参限制：基础最多 50 条，精确最多 5 条</p>
+     * Get <p>安全规则列表</p><p>入参限制：基础防护默认最多 100 条，精确匹配最多 5 条；精确匹配实际可用数量受环境套餐限制</p> 
+     * @return Rules <p>安全规则列表</p><p>入参限制：基础防护默认最多 100 条，精确匹配最多 5 条；精确匹配实际可用数量受环境套餐限制</p>
      */
     public HTTPServiceSecurityRule [] getRules() {
         return this.Rules;
     }
 
     /**
-     * Set <p>安全规则列表</p><p>入参限制：基础最多 50 条，精确最多 5 条</p>
-     * @param Rules <p>安全规则列表</p><p>入参限制：基础最多 50 条，精确最多 5 条</p>
+     * Set <p>安全规则列表</p><p>入参限制：基础防护默认最多 100 条，精确匹配最多 5 条；精确匹配实际可用数量受环境套餐限制</p>
+     * @param Rules <p>安全规则列表</p><p>入参限制：基础防护默认最多 100 条，精确匹配最多 5 条；精确匹配实际可用数量受环境套餐限制</p>
      */
     public void setRules(HTTPServiceSecurityRule [] Rules) {
         this.Rules = Rules;

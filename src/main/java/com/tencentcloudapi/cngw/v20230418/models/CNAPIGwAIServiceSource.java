@@ -80,6 +80,13 @@ public class CNAPIGwAIServiceSource extends AbstractModel {
     private String UpdateTime;
 
     /**
+    * <p>连接探测版本号</p>
+    */
+    @SerializedName("ProbeVersion")
+    @Expose
+    private String ProbeVersion;
+
+    /**
      * Get <p>服务来源</p> 
      * @return SourceName <p>服务来源</p>
      */
@@ -207,6 +214,22 @@ public class CNAPIGwAIServiceSource extends AbstractModel {
         this.UpdateTime = UpdateTime;
     }
 
+    /**
+     * Get <p>连接探测版本号</p> 
+     * @return ProbeVersion <p>连接探测版本号</p>
+     */
+    public String getProbeVersion() {
+        return this.ProbeVersion;
+    }
+
+    /**
+     * Set <p>连接探测版本号</p>
+     * @param ProbeVersion <p>连接探测版本号</p>
+     */
+    public void setProbeVersion(String ProbeVersion) {
+        this.ProbeVersion = ProbeVersion;
+    }
+
     public CNAPIGwAIServiceSource() {
     }
 
@@ -239,6 +262,9 @@ public class CNAPIGwAIServiceSource extends AbstractModel {
         if (source.UpdateTime != null) {
             this.UpdateTime = new String(source.UpdateTime);
         }
+        if (source.ProbeVersion != null) {
+            this.ProbeVersion = new String(source.ProbeVersion);
+        }
     }
 
 
@@ -254,6 +280,7 @@ public class CNAPIGwAIServiceSource extends AbstractModel {
         this.setParamSimple(map, prefix + "Description", this.Description);
         this.setParamSimple(map, prefix + "CreateTime", this.CreateTime);
         this.setParamSimple(map, prefix + "UpdateTime", this.UpdateTime);
+        this.setParamSimple(map, prefix + "ProbeVersion", this.ProbeVersion);
 
     }
 }

@@ -31,7 +31,7 @@ public class CreateMcpServerRequest extends AbstractModel {
     private String Mode;
 
     /**
-    * <p>版本号：2024-11-05 2025-03-26</p>
+    * <p>版本号：2024-11-05 2025-03-26 2025-06-18 2025-11-25 2026-07-28</p>
     */
     @SerializedName("McpVersion")
     @Expose
@@ -157,7 +157,7 @@ public class CreateMcpServerRequest extends AbstractModel {
     private String HttpHostType;
 
     /**
-    * <p>请求的超时时间</p>
+    * <p>请求的超时时间</p><p>单位：秒</p>
     */
     @SerializedName("Timeout")
     @Expose
@@ -236,16 +236,16 @@ public class CreateMcpServerRequest extends AbstractModel {
     }
 
     /**
-     * Get <p>版本号：2024-11-05 2025-03-26</p> 
-     * @return McpVersion <p>版本号：2024-11-05 2025-03-26</p>
+     * Get <p>版本号：2024-11-05 2025-03-26 2025-06-18 2025-11-25 2026-07-28</p> 
+     * @return McpVersion <p>版本号：2024-11-05 2025-03-26 2025-06-18 2025-11-25 2026-07-28</p>
      */
     public String getMcpVersion() {
         return this.McpVersion;
     }
 
     /**
-     * Set <p>版本号：2024-11-05 2025-03-26</p>
-     * @param McpVersion <p>版本号：2024-11-05 2025-03-26</p>
+     * Set <p>版本号：2024-11-05 2025-03-26 2025-06-18 2025-11-25 2026-07-28</p>
+     * @param McpVersion <p>版本号：2024-11-05 2025-03-26 2025-06-18 2025-11-25 2026-07-28</p>
      */
     public void setMcpVersion(String McpVersion) {
         this.McpVersion = McpVersion;
@@ -532,16 +532,16 @@ public class CreateMcpServerRequest extends AbstractModel {
     }
 
     /**
-     * Get <p>请求的超时时间</p> 
-     * @return Timeout <p>请求的超时时间</p>
+     * Get <p>请求的超时时间</p><p>单位：秒</p> 
+     * @return Timeout <p>请求的超时时间</p><p>单位：秒</p>
      */
     public Long getTimeout() {
         return this.Timeout;
     }
 
     /**
-     * Set <p>请求的超时时间</p>
-     * @param Timeout <p>请求的超时时间</p>
+     * Set <p>请求的超时时间</p><p>单位：秒</p>
+     * @param Timeout <p>请求的超时时间</p><p>单位：秒</p>
      */
     public void setTimeout(Long Timeout) {
         this.Timeout = Timeout;

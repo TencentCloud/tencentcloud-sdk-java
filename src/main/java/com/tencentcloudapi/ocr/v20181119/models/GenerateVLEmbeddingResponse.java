@@ -45,6 +45,13 @@ public class GenerateVLEmbeddingResponse extends AbstractModel {
     private Long TotalTokens;
 
     /**
+    * <p>输入 token 用量明细，按输入模态拆分，某模态无输入时对应字段为 0。</p>
+    */
+    @SerializedName("InputTokensDetails")
+    @Expose
+    private InputTokensDetailsObject InputTokensDetails;
+
+    /**
     * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
     */
     @SerializedName("RequestId")
@@ -100,6 +107,22 @@ public class GenerateVLEmbeddingResponse extends AbstractModel {
     }
 
     /**
+     * Get <p>输入 token 用量明细，按输入模态拆分，某模态无输入时对应字段为 0。</p> 
+     * @return InputTokensDetails <p>输入 token 用量明细，按输入模态拆分，某模态无输入时对应字段为 0。</p>
+     */
+    public InputTokensDetailsObject getInputTokensDetails() {
+        return this.InputTokensDetails;
+    }
+
+    /**
+     * Set <p>输入 token 用量明细，按输入模态拆分，某模态无输入时对应字段为 0。</p>
+     * @param InputTokensDetails <p>输入 token 用量明细，按输入模态拆分，某模态无输入时对应字段为 0。</p>
+     */
+    public void setInputTokensDetails(InputTokensDetailsObject InputTokensDetails) {
+        this.InputTokensDetails = InputTokensDetails;
+    }
+
+    /**
      * Get 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。 
      * @return RequestId 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
      */
@@ -135,6 +158,9 @@ public class GenerateVLEmbeddingResponse extends AbstractModel {
         if (source.TotalTokens != null) {
             this.TotalTokens = new Long(source.TotalTokens);
         }
+        if (source.InputTokensDetails != null) {
+            this.InputTokensDetails = new InputTokensDetailsObject(source.InputTokensDetails);
+        }
         if (source.RequestId != null) {
             this.RequestId = new String(source.RequestId);
         }
@@ -148,6 +174,7 @@ public class GenerateVLEmbeddingResponse extends AbstractModel {
         this.setParamArrayObj(map, prefix + "Data.", this.Data);
         this.setParamSimple(map, prefix + "InputTokens", this.InputTokens);
         this.setParamSimple(map, prefix + "TotalTokens", this.TotalTokens);
+        this.setParamObj(map, prefix + "InputTokensDetails.", this.InputTokensDetails);
         this.setParamSimple(map, prefix + "RequestId", this.RequestId);
 
     }

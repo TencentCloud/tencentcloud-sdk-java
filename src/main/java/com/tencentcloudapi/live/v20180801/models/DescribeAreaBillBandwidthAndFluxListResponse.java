@@ -24,7 +24,7 @@ import java.util.HashMap;
 public class DescribeAreaBillBandwidthAndFluxListResponse extends AbstractModel {
 
     /**
-    * 明细数据信息。
+    * <p>明细数据信息。</p>
     */
     @SerializedName("DataInfoList")
     @Expose
@@ -38,16 +38,16 @@ public class DescribeAreaBillBandwidthAndFluxListResponse extends AbstractModel 
     private String RequestId;
 
     /**
-     * Get 明细数据信息。 
-     * @return DataInfoList 明细数据信息。
+     * Get <p>明细数据信息。</p> 
+     * @return DataInfoList <p>明细数据信息。</p>
      */
     public BillAreaInfo [] getDataInfoList() {
         return this.DataInfoList;
     }
 
     /**
-     * Set 明细数据信息。
-     * @param DataInfoList 明细数据信息。
+     * Set <p>明细数据信息。</p>
+     * @param DataInfoList <p>明细数据信息。</p>
      */
     public void setDataInfoList(BillAreaInfo [] DataInfoList) {
         this.DataInfoList = DataInfoList;

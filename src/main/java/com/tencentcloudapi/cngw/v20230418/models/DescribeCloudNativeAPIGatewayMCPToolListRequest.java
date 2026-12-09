@@ -52,6 +52,13 @@ public class DescribeCloudNativeAPIGatewayMCPToolListRequest extends AbstractMod
     private Long Offset;
 
     /**
+    * <p>过滤Tool类型（不传为不过滤）</p><p>枚举值：</p><ul><li>DB： 数据库表映射</li><li>HTTP： 其余</li></ul>
+    */
+    @SerializedName("Type")
+    @Expose
+    private String Type;
+
+    /**
      * Get <p>实例 id</p> 
      * @return GatewayId <p>实例 id</p>
      */
@@ -115,6 +122,22 @@ public class DescribeCloudNativeAPIGatewayMCPToolListRequest extends AbstractMod
         this.Offset = Offset;
     }
 
+    /**
+     * Get <p>过滤Tool类型（不传为不过滤）</p><p>枚举值：</p><ul><li>DB： 数据库表映射</li><li>HTTP： 其余</li></ul> 
+     * @return Type <p>过滤Tool类型（不传为不过滤）</p><p>枚举值：</p><ul><li>DB： 数据库表映射</li><li>HTTP： 其余</li></ul>
+     */
+    public String getType() {
+        return this.Type;
+    }
+
+    /**
+     * Set <p>过滤Tool类型（不传为不过滤）</p><p>枚举值：</p><ul><li>DB： 数据库表映射</li><li>HTTP： 其余</li></ul>
+     * @param Type <p>过滤Tool类型（不传为不过滤）</p><p>枚举值：</p><ul><li>DB： 数据库表映射</li><li>HTTP： 其余</li></ul>
+     */
+    public void setType(String Type) {
+        this.Type = Type;
+    }
+
     public DescribeCloudNativeAPIGatewayMCPToolListRequest() {
     }
 
@@ -135,6 +158,9 @@ public class DescribeCloudNativeAPIGatewayMCPToolListRequest extends AbstractMod
         if (source.Offset != null) {
             this.Offset = new Long(source.Offset);
         }
+        if (source.Type != null) {
+            this.Type = new String(source.Type);
+        }
     }
 
 
@@ -146,6 +172,7 @@ public class DescribeCloudNativeAPIGatewayMCPToolListRequest extends AbstractMod
         this.setParamSimple(map, prefix + "ServerId", this.ServerId);
         this.setParamSimple(map, prefix + "Limit", this.Limit);
         this.setParamSimple(map, prefix + "Offset", this.Offset);
+        this.setParamSimple(map, prefix + "Type", this.Type);
 
     }
 }

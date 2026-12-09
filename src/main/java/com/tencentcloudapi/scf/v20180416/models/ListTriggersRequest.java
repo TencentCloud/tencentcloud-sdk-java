@@ -24,171 +24,161 @@ import java.util.HashMap;
 public class ListTriggersRequest extends AbstractModel {
 
     /**
-    * 函数名称
+    * <p>函数名称</p>
     */
     @SerializedName("FunctionName")
     @Expose
     private String FunctionName;
 
     /**
-    * 命名空间，默认是default
+    * <p>命名空间，默认是default</p>
     */
     @SerializedName("Namespace")
     @Expose
     private String Namespace;
 
     /**
-    * 数据偏移量，默认值为 0
+    * <p>数据偏移量，取值为非负整数，默认值为 0。</p>
     */
     @SerializedName("Offset")
     @Expose
     private Long Offset;
 
     /**
-    * 返回数据长度，默认值为 20
+    * <p>返回数据长度，取值为非负整数，默认值为 20。传入 0 时返回空列表，TotalCount 仍返回符合查询条件的总数。</p>
     */
     @SerializedName("Limit")
     @Expose
     private Long Limit;
 
     /**
-    * 根据哪个字段进行返回结果排序,支持以下字段：add_time，mod_time，默认mod_time
+    * <p>根据哪个字段进行返回结果排序,支持以下字段：add_time，mod_time，默认mod_time</p>
     */
     @SerializedName("OrderBy")
     @Expose
     private String OrderBy;
 
     /**
-    * 以升序还是降序的方式返回结果，可选值 ASC 和 DESC，默认DESC
+    * <p>以升序还是降序的方式返回结果，可选值 ASC 和 DESC，默认DESC</p>
     */
     @SerializedName("Order")
     @Expose
     private String Order;
 
     /**
-    * * Qualifier: 函数版本，别名
-* TriggerName: 函数触发器名称
-* Description: 函数触发器描述
+    * <ul><li>Qualifier: 函数版本，别名</li><li>TriggerName: 函数触发器名称</li><li>Description: 函数触发器描述</li></ul>
     */
     @SerializedName("Filters")
     @Expose
     private Filter [] Filters;
 
     /**
-     * Get 函数名称 
-     * @return FunctionName 函数名称
+     * Get <p>函数名称</p> 
+     * @return FunctionName <p>函数名称</p>
      */
     public String getFunctionName() {
         return this.FunctionName;
     }
 
     /**
-     * Set 函数名称
-     * @param FunctionName 函数名称
+     * Set <p>函数名称</p>
+     * @param FunctionName <p>函数名称</p>
      */
     public void setFunctionName(String FunctionName) {
         this.FunctionName = FunctionName;
     }
 
     /**
-     * Get 命名空间，默认是default 
-     * @return Namespace 命名空间，默认是default
+     * Get <p>命名空间，默认是default</p> 
+     * @return Namespace <p>命名空间，默认是default</p>
      */
     public String getNamespace() {
         return this.Namespace;
     }
 
     /**
-     * Set 命名空间，默认是default
-     * @param Namespace 命名空间，默认是default
+     * Set <p>命名空间，默认是default</p>
+     * @param Namespace <p>命名空间，默认是default</p>
      */
     public void setNamespace(String Namespace) {
         this.Namespace = Namespace;
     }
 
     /**
-     * Get 数据偏移量，默认值为 0 
-     * @return Offset 数据偏移量，默认值为 0
+     * Get <p>数据偏移量，取值为非负整数，默认值为 0。</p> 
+     * @return Offset <p>数据偏移量，取值为非负整数，默认值为 0。</p>
      */
     public Long getOffset() {
         return this.Offset;
     }
 
     /**
-     * Set 数据偏移量，默认值为 0
-     * @param Offset 数据偏移量，默认值为 0
+     * Set <p>数据偏移量，取值为非负整数，默认值为 0。</p>
+     * @param Offset <p>数据偏移量，取值为非负整数，默认值为 0。</p>
      */
     public void setOffset(Long Offset) {
         this.Offset = Offset;
     }
 
     /**
-     * Get 返回数据长度，默认值为 20 
-     * @return Limit 返回数据长度，默认值为 20
+     * Get <p>返回数据长度，取值为非负整数，默认值为 20。传入 0 时返回空列表，TotalCount 仍返回符合查询条件的总数。</p> 
+     * @return Limit <p>返回数据长度，取值为非负整数，默认值为 20。传入 0 时返回空列表，TotalCount 仍返回符合查询条件的总数。</p>
      */
     public Long getLimit() {
         return this.Limit;
     }
 
     /**
-     * Set 返回数据长度，默认值为 20
-     * @param Limit 返回数据长度，默认值为 20
+     * Set <p>返回数据长度，取值为非负整数，默认值为 20。传入 0 时返回空列表，TotalCount 仍返回符合查询条件的总数。</p>
+     * @param Limit <p>返回数据长度，取值为非负整数，默认值为 20。传入 0 时返回空列表，TotalCount 仍返回符合查询条件的总数。</p>
      */
     public void setLimit(Long Limit) {
         this.Limit = Limit;
     }
 
     /**
-     * Get 根据哪个字段进行返回结果排序,支持以下字段：add_time，mod_time，默认mod_time 
-     * @return OrderBy 根据哪个字段进行返回结果排序,支持以下字段：add_time，mod_time，默认mod_time
+     * Get <p>根据哪个字段进行返回结果排序,支持以下字段：add_time，mod_time，默认mod_time</p> 
+     * @return OrderBy <p>根据哪个字段进行返回结果排序,支持以下字段：add_time，mod_time，默认mod_time</p>
      */
     public String getOrderBy() {
         return this.OrderBy;
     }
 
     /**
-     * Set 根据哪个字段进行返回结果排序,支持以下字段：add_time，mod_time，默认mod_time
-     * @param OrderBy 根据哪个字段进行返回结果排序,支持以下字段：add_time，mod_time，默认mod_time
+     * Set <p>根据哪个字段进行返回结果排序,支持以下字段：add_time，mod_time，默认mod_time</p>
+     * @param OrderBy <p>根据哪个字段进行返回结果排序,支持以下字段：add_time，mod_time，默认mod_time</p>
      */
     public void setOrderBy(String OrderBy) {
         this.OrderBy = OrderBy;
     }
 
     /**
-     * Get 以升序还是降序的方式返回结果，可选值 ASC 和 DESC，默认DESC 
-     * @return Order 以升序还是降序的方式返回结果，可选值 ASC 和 DESC，默认DESC
+     * Get <p>以升序还是降序的方式返回结果，可选值 ASC 和 DESC，默认DESC</p> 
+     * @return Order <p>以升序还是降序的方式返回结果，可选值 ASC 和 DESC，默认DESC</p>
      */
     public String getOrder() {
         return this.Order;
     }
 
     /**
-     * Set 以升序还是降序的方式返回结果，可选值 ASC 和 DESC，默认DESC
-     * @param Order 以升序还是降序的方式返回结果，可选值 ASC 和 DESC，默认DESC
+     * Set <p>以升序还是降序的方式返回结果，可选值 ASC 和 DESC，默认DESC</p>
+     * @param Order <p>以升序还是降序的方式返回结果，可选值 ASC 和 DESC，默认DESC</p>
      */
     public void setOrder(String Order) {
         this.Order = Order;
     }
 
     /**
-     * Get * Qualifier: 函数版本，别名
-* TriggerName: 函数触发器名称
-* Description: 函数触发器描述 
-     * @return Filters * Qualifier: 函数版本，别名
-* TriggerName: 函数触发器名称
-* Description: 函数触发器描述
+     * Get <ul><li>Qualifier: 函数版本，别名</li><li>TriggerName: 函数触发器名称</li><li>Description: 函数触发器描述</li></ul> 
+     * @return Filters <ul><li>Qualifier: 函数版本，别名</li><li>TriggerName: 函数触发器名称</li><li>Description: 函数触发器描述</li></ul>
      */
     public Filter [] getFilters() {
         return this.Filters;
     }
 
     /**
-     * Set * Qualifier: 函数版本，别名
-* TriggerName: 函数触发器名称
-* Description: 函数触发器描述
-     * @param Filters * Qualifier: 函数版本，别名
-* TriggerName: 函数触发器名称
-* Description: 函数触发器描述
+     * Set <ul><li>Qualifier: 函数版本，别名</li><li>TriggerName: 函数触发器名称</li><li>Description: 函数触发器描述</li></ul>
+     * @param Filters <ul><li>Qualifier: 函数版本，别名</li><li>TriggerName: 函数触发器名称</li><li>Description: 函数触发器描述</li></ul>
      */
     public void setFilters(Filter [] Filters) {
         this.Filters = Filters;

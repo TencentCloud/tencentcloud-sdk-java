@@ -38,7 +38,7 @@ public class AddAreaBanAreasRequest extends AbstractModel {
     private String [] Areas;
 
     /**
-    * waf版本信息，spart-waf或者clb-waf，其他无效，请一定填写
+    * waf版本信息，sparta-waf或者clb-waf，其他无效，请一定填写
     */
     @SerializedName("Edition")
     @Expose
@@ -91,16 +91,16 @@ public class AddAreaBanAreasRequest extends AbstractModel {
     }
 
     /**
-     * Get waf版本信息，spart-waf或者clb-waf，其他无效，请一定填写 
-     * @return Edition waf版本信息，spart-waf或者clb-waf，其他无效，请一定填写
+     * Get waf版本信息，sparta-waf或者clb-waf，其他无效，请一定填写 
+     * @return Edition waf版本信息，sparta-waf或者clb-waf，其他无效，请一定填写
      */
     public String getEdition() {
         return this.Edition;
     }
 
     /**
-     * Set waf版本信息，spart-waf或者clb-waf，其他无效，请一定填写
-     * @param Edition waf版本信息，spart-waf或者clb-waf，其他无效，请一定填写
+     * Set waf版本信息，sparta-waf或者clb-waf，其他无效，请一定填写
+     * @param Edition waf版本信息，sparta-waf或者clb-waf，其他无效，请一定填写
      */
     public void setEdition(String Edition) {
         this.Edition = Edition;

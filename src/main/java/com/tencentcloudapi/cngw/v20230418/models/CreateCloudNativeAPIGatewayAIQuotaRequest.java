@@ -122,6 +122,34 @@ public class CreateCloudNativeAPIGatewayAIQuotaRequest extends AbstractModel {
     private Long ExceedPercentage;
 
     /**
+    * <p>月度结转开关，默认 false。仅 PeriodUnit=Month 且 ResourceType=Consumer 且 SubResourceType=ModelService 且 Scope=All 时允许传 true。</p>
+    */
+    @SerializedName("QuotaCarryOverEnabled")
+    @Expose
+    private Boolean QuotaCarryOverEnabled;
+
+    /**
+    * <p>月末结转额度上限，QuotaCarryOverEnabled=true 时必填，需 &gt;0 且 ≤ QuotaLimit；QuotaCarryOverEnabled=false 时忽略该字段</p>
+    */
+    @SerializedName("QuotaCarryOverLimit")
+    @Expose
+    private Long QuotaCarryOverLimit;
+
+    /**
+    * <p>仅 ResourceType=User 时必填。Each 为每个用户配置独立额度，Specified 为一个指定用户配置独立额度。相同子资源类型、配额类型和周期下，启用的指定用户规则优先。</p>
+    */
+    @SerializedName("UserScope")
+    @Expose
+    private String UserScope;
+
+    /**
+    * <p>UserScope=Specified 时必填一个用户 ID。UserScope=Each 时省略或传空串。去除首尾 ASCII 空白后长度为 1～128 字节，区分大小写，仅支持英文字母、数字和字符 _、-、.、@。</p>
+    */
+    @SerializedName("UserId")
+    @Expose
+    private String UserId;
+
+    /**
      * Get <p>网关实例 id</p> 
      * @return GatewayId <p>网关实例 id</p>
      */
@@ -345,6 +373,70 @@ public class CreateCloudNativeAPIGatewayAIQuotaRequest extends AbstractModel {
         this.ExceedPercentage = ExceedPercentage;
     }
 
+    /**
+     * Get <p>月度结转开关，默认 false。仅 PeriodUnit=Month 且 ResourceType=Consumer 且 SubResourceType=ModelService 且 Scope=All 时允许传 true。</p> 
+     * @return QuotaCarryOverEnabled <p>月度结转开关，默认 false。仅 PeriodUnit=Month 且 ResourceType=Consumer 且 SubResourceType=ModelService 且 Scope=All 时允许传 true。</p>
+     */
+    public Boolean getQuotaCarryOverEnabled() {
+        return this.QuotaCarryOverEnabled;
+    }
+
+    /**
+     * Set <p>月度结转开关，默认 false。仅 PeriodUnit=Month 且 ResourceType=Consumer 且 SubResourceType=ModelService 且 Scope=All 时允许传 true。</p>
+     * @param QuotaCarryOverEnabled <p>月度结转开关，默认 false。仅 PeriodUnit=Month 且 ResourceType=Consumer 且 SubResourceType=ModelService 且 Scope=All 时允许传 true。</p>
+     */
+    public void setQuotaCarryOverEnabled(Boolean QuotaCarryOverEnabled) {
+        this.QuotaCarryOverEnabled = QuotaCarryOverEnabled;
+    }
+
+    /**
+     * Get <p>月末结转额度上限，QuotaCarryOverEnabled=true 时必填，需 &gt;0 且 ≤ QuotaLimit；QuotaCarryOverEnabled=false 时忽略该字段</p> 
+     * @return QuotaCarryOverLimit <p>月末结转额度上限，QuotaCarryOverEnabled=true 时必填，需 &gt;0 且 ≤ QuotaLimit；QuotaCarryOverEnabled=false 时忽略该字段</p>
+     */
+    public Long getQuotaCarryOverLimit() {
+        return this.QuotaCarryOverLimit;
+    }
+
+    /**
+     * Set <p>月末结转额度上限，QuotaCarryOverEnabled=true 时必填，需 &gt;0 且 ≤ QuotaLimit；QuotaCarryOverEnabled=false 时忽略该字段</p>
+     * @param QuotaCarryOverLimit <p>月末结转额度上限，QuotaCarryOverEnabled=true 时必填，需 &gt;0 且 ≤ QuotaLimit；QuotaCarryOverEnabled=false 时忽略该字段</p>
+     */
+    public void setQuotaCarryOverLimit(Long QuotaCarryOverLimit) {
+        this.QuotaCarryOverLimit = QuotaCarryOverLimit;
+    }
+
+    /**
+     * Get <p>仅 ResourceType=User 时必填。Each 为每个用户配置独立额度，Specified 为一个指定用户配置独立额度。相同子资源类型、配额类型和周期下，启用的指定用户规则优先。</p> 
+     * @return UserScope <p>仅 ResourceType=User 时必填。Each 为每个用户配置独立额度，Specified 为一个指定用户配置独立额度。相同子资源类型、配额类型和周期下，启用的指定用户规则优先。</p>
+     */
+    public String getUserScope() {
+        return this.UserScope;
+    }
+
+    /**
+     * Set <p>仅 ResourceType=User 时必填。Each 为每个用户配置独立额度，Specified 为一个指定用户配置独立额度。相同子资源类型、配额类型和周期下，启用的指定用户规则优先。</p>
+     * @param UserScope <p>仅 ResourceType=User 时必填。Each 为每个用户配置独立额度，Specified 为一个指定用户配置独立额度。相同子资源类型、配额类型和周期下，启用的指定用户规则优先。</p>
+     */
+    public void setUserScope(String UserScope) {
+        this.UserScope = UserScope;
+    }
+
+    /**
+     * Get <p>UserScope=Specified 时必填一个用户 ID。UserScope=Each 时省略或传空串。去除首尾 ASCII 空白后长度为 1～128 字节，区分大小写，仅支持英文字母、数字和字符 _、-、.、@。</p> 
+     * @return UserId <p>UserScope=Specified 时必填一个用户 ID。UserScope=Each 时省略或传空串。去除首尾 ASCII 空白后长度为 1～128 字节，区分大小写，仅支持英文字母、数字和字符 _、-、.、@。</p>
+     */
+    public String getUserId() {
+        return this.UserId;
+    }
+
+    /**
+     * Set <p>UserScope=Specified 时必填一个用户 ID。UserScope=Each 时省略或传空串。去除首尾 ASCII 空白后长度为 1～128 字节，区分大小写，仅支持英文字母、数字和字符 _、-、.、@。</p>
+     * @param UserId <p>UserScope=Specified 时必填一个用户 ID。UserScope=Each 时省略或传空串。去除首尾 ASCII 空白后长度为 1～128 字节，区分大小写，仅支持英文字母、数字和字符 _、-、.、@。</p>
+     */
+    public void setUserId(String UserId) {
+        this.UserId = UserId;
+    }
+
     public CreateCloudNativeAPIGatewayAIQuotaRequest() {
     }
 
@@ -398,6 +490,18 @@ public class CreateCloudNativeAPIGatewayAIQuotaRequest extends AbstractModel {
         if (source.ExceedPercentage != null) {
             this.ExceedPercentage = new Long(source.ExceedPercentage);
         }
+        if (source.QuotaCarryOverEnabled != null) {
+            this.QuotaCarryOverEnabled = new Boolean(source.QuotaCarryOverEnabled);
+        }
+        if (source.QuotaCarryOverLimit != null) {
+            this.QuotaCarryOverLimit = new Long(source.QuotaCarryOverLimit);
+        }
+        if (source.UserScope != null) {
+            this.UserScope = new String(source.UserScope);
+        }
+        if (source.UserId != null) {
+            this.UserId = new String(source.UserId);
+        }
     }
 
 
@@ -419,6 +523,10 @@ public class CreateCloudNativeAPIGatewayAIQuotaRequest extends AbstractModel {
         this.setParamArrayObj(map, prefix + "SubResources.", this.SubResources);
         this.setParamSimple(map, prefix + "SetExceedPercentage", this.SetExceedPercentage);
         this.setParamSimple(map, prefix + "ExceedPercentage", this.ExceedPercentage);
+        this.setParamSimple(map, prefix + "QuotaCarryOverEnabled", this.QuotaCarryOverEnabled);
+        this.setParamSimple(map, prefix + "QuotaCarryOverLimit", this.QuotaCarryOverLimit);
+        this.setParamSimple(map, prefix + "UserScope", this.UserScope);
+        this.setParamSimple(map, prefix + "UserId", this.UserId);
 
     }
 }

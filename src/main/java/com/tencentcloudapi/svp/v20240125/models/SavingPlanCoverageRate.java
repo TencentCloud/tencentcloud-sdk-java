@@ -24,49 +24,95 @@ import java.util.HashMap;
 public class SavingPlanCoverageRate extends AbstractModel {
 
     /**
-    * 聚合时间维度，按天聚合格式为yyyy-MM-dd，按月聚合格式为yyyy-MM
+    * <p>聚合时间维度，按天聚合格式为yyyy-MM-dd，按月聚合格式为yyyy-MM</p>
     */
     @SerializedName("DatePoint")
     @Expose
     private String DatePoint;
 
     /**
-    * 覆盖率结果，取值[0, 100]
+    * <p>覆盖率结果，取值[0, 100]</p>
     */
     @SerializedName("Rate")
     @Expose
     private Float Rate;
 
     /**
-     * Get 聚合时间维度，按天聚合格式为yyyy-MM-dd，按月聚合格式为yyyy-MM 
-     * @return DatePoint 聚合时间维度，按天聚合格式为yyyy-MM-dd，按月聚合格式为yyyy-MM
+    * <p>节省计划覆盖金额（即节省计划支付金额）</p>
+    */
+    @SerializedName("SpCoveredAmount")
+    @Expose
+    private Float SpCoveredAmount;
+
+    /**
+    * <p>节省计划未覆盖金额（即优惠后总价）</p>
+    */
+    @SerializedName("SpUncoveredAmount")
+    @Expose
+    private Float SpUncoveredAmount;
+
+    /**
+     * Get <p>聚合时间维度，按天聚合格式为yyyy-MM-dd，按月聚合格式为yyyy-MM</p> 
+     * @return DatePoint <p>聚合时间维度，按天聚合格式为yyyy-MM-dd，按月聚合格式为yyyy-MM</p>
      */
     public String getDatePoint() {
         return this.DatePoint;
     }
 
     /**
-     * Set 聚合时间维度，按天聚合格式为yyyy-MM-dd，按月聚合格式为yyyy-MM
-     * @param DatePoint 聚合时间维度，按天聚合格式为yyyy-MM-dd，按月聚合格式为yyyy-MM
+     * Set <p>聚合时间维度，按天聚合格式为yyyy-MM-dd，按月聚合格式为yyyy-MM</p>
+     * @param DatePoint <p>聚合时间维度，按天聚合格式为yyyy-MM-dd，按月聚合格式为yyyy-MM</p>
      */
     public void setDatePoint(String DatePoint) {
         this.DatePoint = DatePoint;
     }
 
     /**
-     * Get 覆盖率结果，取值[0, 100] 
-     * @return Rate 覆盖率结果，取值[0, 100]
+     * Get <p>覆盖率结果，取值[0, 100]</p> 
+     * @return Rate <p>覆盖率结果，取值[0, 100]</p>
      */
     public Float getRate() {
         return this.Rate;
     }
 
     /**
-     * Set 覆盖率结果，取值[0, 100]
-     * @param Rate 覆盖率结果，取值[0, 100]
+     * Set <p>覆盖率结果，取值[0, 100]</p>
+     * @param Rate <p>覆盖率结果，取值[0, 100]</p>
      */
     public void setRate(Float Rate) {
         this.Rate = Rate;
+    }
+
+    /**
+     * Get <p>节省计划覆盖金额（即节省计划支付金额）</p> 
+     * @return SpCoveredAmount <p>节省计划覆盖金额（即节省计划支付金额）</p>
+     */
+    public Float getSpCoveredAmount() {
+        return this.SpCoveredAmount;
+    }
+
+    /**
+     * Set <p>节省计划覆盖金额（即节省计划支付金额）</p>
+     * @param SpCoveredAmount <p>节省计划覆盖金额（即节省计划支付金额）</p>
+     */
+    public void setSpCoveredAmount(Float SpCoveredAmount) {
+        this.SpCoveredAmount = SpCoveredAmount;
+    }
+
+    /**
+     * Get <p>节省计划未覆盖金额（即优惠后总价）</p> 
+     * @return SpUncoveredAmount <p>节省计划未覆盖金额（即优惠后总价）</p>
+     */
+    public Float getSpUncoveredAmount() {
+        return this.SpUncoveredAmount;
+    }
+
+    /**
+     * Set <p>节省计划未覆盖金额（即优惠后总价）</p>
+     * @param SpUncoveredAmount <p>节省计划未覆盖金额（即优惠后总价）</p>
+     */
+    public void setSpUncoveredAmount(Float SpUncoveredAmount) {
+        this.SpUncoveredAmount = SpUncoveredAmount;
     }
 
     public SavingPlanCoverageRate() {
@@ -83,6 +129,12 @@ public class SavingPlanCoverageRate extends AbstractModel {
         if (source.Rate != null) {
             this.Rate = new Float(source.Rate);
         }
+        if (source.SpCoveredAmount != null) {
+            this.SpCoveredAmount = new Float(source.SpCoveredAmount);
+        }
+        if (source.SpUncoveredAmount != null) {
+            this.SpUncoveredAmount = new Float(source.SpUncoveredAmount);
+        }
     }
 
 
@@ -92,6 +144,8 @@ public class SavingPlanCoverageRate extends AbstractModel {
     public void toMap(HashMap<String, String> map, String prefix) {
         this.setParamSimple(map, prefix + "DatePoint", this.DatePoint);
         this.setParamSimple(map, prefix + "Rate", this.Rate);
+        this.setParamSimple(map, prefix + "SpCoveredAmount", this.SpCoveredAmount);
+        this.setParamSimple(map, prefix + "SpUncoveredAmount", this.SpUncoveredAmount);
 
     }
 }

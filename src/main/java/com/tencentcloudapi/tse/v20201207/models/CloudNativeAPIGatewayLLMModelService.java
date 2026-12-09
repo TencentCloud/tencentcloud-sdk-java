@@ -199,7 +199,7 @@ public class CloudNativeAPIGatewayLLMModelService extends AbstractModel {
     private AIGWModelRewriteRule [] ModelRewriteRules;
 
     /**
-    * <p>服务来源ID</p>
+    * <p>服务来源</p>
     */
     @SerializedName("SourceId")
     @Expose
@@ -220,7 +220,7 @@ public class CloudNativeAPIGatewayLLMModelService extends AbstractModel {
     private String ServiceName;
 
     /**
-    * <p>协议</p>
+    * <p>命名空间</p>
     */
     @SerializedName("Protocol")
     @Expose
@@ -234,7 +234,7 @@ public class CloudNativeAPIGatewayLLMModelService extends AbstractModel {
     private KeyValue [] ExtParams;
 
     /**
-    * <p>自定义供应商名称</p>
+    * <p>模型自定义供应商名称</p>
     */
     @SerializedName("CustomProviderName")
     @Expose
@@ -248,7 +248,7 @@ public class CloudNativeAPIGatewayLLMModelService extends AbstractModel {
     private Boolean KeyRotationEnabled;
 
     /**
-    * <p>密钥轮转周期</p><p>单位：天数</p>
+    * <p>密钥轮转周期</p><p>单位：天</p>
     */
     @SerializedName("KeyRotationPeriodDays")
     @Expose
@@ -262,35 +262,35 @@ public class CloudNativeAPIGatewayLLMModelService extends AbstractModel {
     private String ExternalInstanceId;
 
     /**
-    * <p>负载均衡配置</p>
+    * <p>负载均衡配置。</p>
     */
     @SerializedName("LoadBalanceConfig")
     @Expose
     private AIGWLoadBalanceConfig LoadBalanceConfig;
 
     /**
-    * <p>模型服务是否发布到广场</p><p>枚举值：</p><ul><li>Published： 已发布</li><li>Unpublished： 未发布</li></ul>
-    */
-    @SerializedName("PublishStatus")
-    @Expose
-    private String PublishStatus;
-
-    /**
-    * <p>模型服务是否可以发布</p>
+    * <p>是否可以发布到广场</p>
     */
     @SerializedName("CanPublish")
     @Expose
     private Boolean CanPublish;
 
     /**
-    * <p>同步状态</p><p>枚举值：</p><ul><li>Fail： 失败</li><li>Success： 成功</li></ul>
+    * <p>发布状态</p><p>枚举值：</p><ul><li>Unpublished： 未发布</li><li>Published： 已发布</li></ul>
+    */
+    @SerializedName("PublishStatus")
+    @Expose
+    private String PublishStatus;
+
+    /**
+    * <p>同步状态</p><p>枚举值：</p><ul><li>Success： 成功</li><li>Fail： 失败</li></ul>
     */
     @SerializedName("SyncStatus")
     @Expose
     private String SyncStatus;
 
     /**
-    * <p>资源类型</p><p>枚举值：</p><ul><li>Public： 公共</li><li>Private： 私有</li><li>SourceDelete： 资源删除</li></ul>
+    * <p>资源类型</p><p>枚举值：</p><ul><li>Public： 公共</li><li>Private： 私有</li><li>SourceDeleted： 资源删除</li></ul>
     */
     @SerializedName("SourceType")
     @Expose
@@ -304,14 +304,14 @@ public class CloudNativeAPIGatewayLLMModelService extends AbstractModel {
     private String SyncedVersion;
 
     /**
-    * <p>健康状态</p><p>枚举值：</p><ul><li>Error： 异常</li></ul>
+    * <p>模型服务状态</p><p>枚举值：</p><ul><li>Online：  已上线</li><li>Offline： 已下线</li><li>Error： 健康检查异常</li></ul>
     */
     @SerializedName("Status")
     @Expose
     private String Status;
 
     /**
-    * <p>是否开启健康检查</p>
+    * <p>是否启用健康检查</p>
     */
     @SerializedName("EnableHealthCheck")
     @Expose
@@ -337,6 +337,13 @@ public class CloudNativeAPIGatewayLLMModelService extends AbstractModel {
     @SerializedName("SmartBalance")
     @Expose
     private AIGWSmartBalanceConfig SmartBalance;
+
+    /**
+    * <p>模型自定义供应商 ID</p>
+    */
+    @SerializedName("CustomProviderId")
+    @Expose
+    private String CustomProviderId;
 
     /**
      * Get <p>模型服务 ID。</p> 
@@ -739,16 +746,16 @@ public class CloudNativeAPIGatewayLLMModelService extends AbstractModel {
     }
 
     /**
-     * Get <p>服务来源ID</p> 
-     * @return SourceId <p>服务来源ID</p>
+     * Get <p>服务来源</p> 
+     * @return SourceId <p>服务来源</p>
      */
     public String getSourceId() {
         return this.SourceId;
     }
 
     /**
-     * Set <p>服务来源ID</p>
-     * @param SourceId <p>服务来源ID</p>
+     * Set <p>服务来源</p>
+     * @param SourceId <p>服务来源</p>
      */
     public void setSourceId(String SourceId) {
         this.SourceId = SourceId;
@@ -787,16 +794,16 @@ public class CloudNativeAPIGatewayLLMModelService extends AbstractModel {
     }
 
     /**
-     * Get <p>协议</p> 
-     * @return Protocol <p>协议</p>
+     * Get <p>命名空间</p> 
+     * @return Protocol <p>命名空间</p>
      */
     public String getProtocol() {
         return this.Protocol;
     }
 
     /**
-     * Set <p>协议</p>
-     * @param Protocol <p>协议</p>
+     * Set <p>命名空间</p>
+     * @param Protocol <p>命名空间</p>
      */
     public void setProtocol(String Protocol) {
         this.Protocol = Protocol;
@@ -819,16 +826,16 @@ public class CloudNativeAPIGatewayLLMModelService extends AbstractModel {
     }
 
     /**
-     * Get <p>自定义供应商名称</p> 
-     * @return CustomProviderName <p>自定义供应商名称</p>
+     * Get <p>模型自定义供应商名称</p> 
+     * @return CustomProviderName <p>模型自定义供应商名称</p>
      */
     public String getCustomProviderName() {
         return this.CustomProviderName;
     }
 
     /**
-     * Set <p>自定义供应商名称</p>
-     * @param CustomProviderName <p>自定义供应商名称</p>
+     * Set <p>模型自定义供应商名称</p>
+     * @param CustomProviderName <p>模型自定义供应商名称</p>
      */
     public void setCustomProviderName(String CustomProviderName) {
         this.CustomProviderName = CustomProviderName;
@@ -851,16 +858,16 @@ public class CloudNativeAPIGatewayLLMModelService extends AbstractModel {
     }
 
     /**
-     * Get <p>密钥轮转周期</p><p>单位：天数</p> 
-     * @return KeyRotationPeriodDays <p>密钥轮转周期</p><p>单位：天数</p>
+     * Get <p>密钥轮转周期</p><p>单位：天</p> 
+     * @return KeyRotationPeriodDays <p>密钥轮转周期</p><p>单位：天</p>
      */
     public Long getKeyRotationPeriodDays() {
         return this.KeyRotationPeriodDays;
     }
 
     /**
-     * Set <p>密钥轮转周期</p><p>单位：天数</p>
-     * @param KeyRotationPeriodDays <p>密钥轮转周期</p><p>单位：天数</p>
+     * Set <p>密钥轮转周期</p><p>单位：天</p>
+     * @param KeyRotationPeriodDays <p>密钥轮转周期</p><p>单位：天</p>
      */
     public void setKeyRotationPeriodDays(Long KeyRotationPeriodDays) {
         this.KeyRotationPeriodDays = KeyRotationPeriodDays;
@@ -883,80 +890,80 @@ public class CloudNativeAPIGatewayLLMModelService extends AbstractModel {
     }
 
     /**
-     * Get <p>负载均衡配置</p> 
-     * @return LoadBalanceConfig <p>负载均衡配置</p>
+     * Get <p>负载均衡配置。</p> 
+     * @return LoadBalanceConfig <p>负载均衡配置。</p>
      */
     public AIGWLoadBalanceConfig getLoadBalanceConfig() {
         return this.LoadBalanceConfig;
     }
 
     /**
-     * Set <p>负载均衡配置</p>
-     * @param LoadBalanceConfig <p>负载均衡配置</p>
+     * Set <p>负载均衡配置。</p>
+     * @param LoadBalanceConfig <p>负载均衡配置。</p>
      */
     public void setLoadBalanceConfig(AIGWLoadBalanceConfig LoadBalanceConfig) {
         this.LoadBalanceConfig = LoadBalanceConfig;
     }
 
     /**
-     * Get <p>模型服务是否发布到广场</p><p>枚举值：</p><ul><li>Published： 已发布</li><li>Unpublished： 未发布</li></ul> 
-     * @return PublishStatus <p>模型服务是否发布到广场</p><p>枚举值：</p><ul><li>Published： 已发布</li><li>Unpublished： 未发布</li></ul>
-     */
-    public String getPublishStatus() {
-        return this.PublishStatus;
-    }
-
-    /**
-     * Set <p>模型服务是否发布到广场</p><p>枚举值：</p><ul><li>Published： 已发布</li><li>Unpublished： 未发布</li></ul>
-     * @param PublishStatus <p>模型服务是否发布到广场</p><p>枚举值：</p><ul><li>Published： 已发布</li><li>Unpublished： 未发布</li></ul>
-     */
-    public void setPublishStatus(String PublishStatus) {
-        this.PublishStatus = PublishStatus;
-    }
-
-    /**
-     * Get <p>模型服务是否可以发布</p> 
-     * @return CanPublish <p>模型服务是否可以发布</p>
+     * Get <p>是否可以发布到广场</p> 
+     * @return CanPublish <p>是否可以发布到广场</p>
      */
     public Boolean getCanPublish() {
         return this.CanPublish;
     }
 
     /**
-     * Set <p>模型服务是否可以发布</p>
-     * @param CanPublish <p>模型服务是否可以发布</p>
+     * Set <p>是否可以发布到广场</p>
+     * @param CanPublish <p>是否可以发布到广场</p>
      */
     public void setCanPublish(Boolean CanPublish) {
         this.CanPublish = CanPublish;
     }
 
     /**
-     * Get <p>同步状态</p><p>枚举值：</p><ul><li>Fail： 失败</li><li>Success： 成功</li></ul> 
-     * @return SyncStatus <p>同步状态</p><p>枚举值：</p><ul><li>Fail： 失败</li><li>Success： 成功</li></ul>
+     * Get <p>发布状态</p><p>枚举值：</p><ul><li>Unpublished： 未发布</li><li>Published： 已发布</li></ul> 
+     * @return PublishStatus <p>发布状态</p><p>枚举值：</p><ul><li>Unpublished： 未发布</li><li>Published： 已发布</li></ul>
+     */
+    public String getPublishStatus() {
+        return this.PublishStatus;
+    }
+
+    /**
+     * Set <p>发布状态</p><p>枚举值：</p><ul><li>Unpublished： 未发布</li><li>Published： 已发布</li></ul>
+     * @param PublishStatus <p>发布状态</p><p>枚举值：</p><ul><li>Unpublished： 未发布</li><li>Published： 已发布</li></ul>
+     */
+    public void setPublishStatus(String PublishStatus) {
+        this.PublishStatus = PublishStatus;
+    }
+
+    /**
+     * Get <p>同步状态</p><p>枚举值：</p><ul><li>Success： 成功</li><li>Fail： 失败</li></ul> 
+     * @return SyncStatus <p>同步状态</p><p>枚举值：</p><ul><li>Success： 成功</li><li>Fail： 失败</li></ul>
      */
     public String getSyncStatus() {
         return this.SyncStatus;
     }
 
     /**
-     * Set <p>同步状态</p><p>枚举值：</p><ul><li>Fail： 失败</li><li>Success： 成功</li></ul>
-     * @param SyncStatus <p>同步状态</p><p>枚举值：</p><ul><li>Fail： 失败</li><li>Success： 成功</li></ul>
+     * Set <p>同步状态</p><p>枚举值：</p><ul><li>Success： 成功</li><li>Fail： 失败</li></ul>
+     * @param SyncStatus <p>同步状态</p><p>枚举值：</p><ul><li>Success： 成功</li><li>Fail： 失败</li></ul>
      */
     public void setSyncStatus(String SyncStatus) {
         this.SyncStatus = SyncStatus;
     }
 
     /**
-     * Get <p>资源类型</p><p>枚举值：</p><ul><li>Public： 公共</li><li>Private： 私有</li><li>SourceDelete： 资源删除</li></ul> 
-     * @return SourceType <p>资源类型</p><p>枚举值：</p><ul><li>Public： 公共</li><li>Private： 私有</li><li>SourceDelete： 资源删除</li></ul>
+     * Get <p>资源类型</p><p>枚举值：</p><ul><li>Public： 公共</li><li>Private： 私有</li><li>SourceDeleted： 资源删除</li></ul> 
+     * @return SourceType <p>资源类型</p><p>枚举值：</p><ul><li>Public： 公共</li><li>Private： 私有</li><li>SourceDeleted： 资源删除</li></ul>
      */
     public String getSourceType() {
         return this.SourceType;
     }
 
     /**
-     * Set <p>资源类型</p><p>枚举值：</p><ul><li>Public： 公共</li><li>Private： 私有</li><li>SourceDelete： 资源删除</li></ul>
-     * @param SourceType <p>资源类型</p><p>枚举值：</p><ul><li>Public： 公共</li><li>Private： 私有</li><li>SourceDelete： 资源删除</li></ul>
+     * Set <p>资源类型</p><p>枚举值：</p><ul><li>Public： 公共</li><li>Private： 私有</li><li>SourceDeleted： 资源删除</li></ul>
+     * @param SourceType <p>资源类型</p><p>枚举值：</p><ul><li>Public： 公共</li><li>Private： 私有</li><li>SourceDeleted： 资源删除</li></ul>
      */
     public void setSourceType(String SourceType) {
         this.SourceType = SourceType;
@@ -979,32 +986,32 @@ public class CloudNativeAPIGatewayLLMModelService extends AbstractModel {
     }
 
     /**
-     * Get <p>健康状态</p><p>枚举值：</p><ul><li>Error： 异常</li></ul> 
-     * @return Status <p>健康状态</p><p>枚举值：</p><ul><li>Error： 异常</li></ul>
+     * Get <p>模型服务状态</p><p>枚举值：</p><ul><li>Online：  已上线</li><li>Offline： 已下线</li><li>Error： 健康检查异常</li></ul> 
+     * @return Status <p>模型服务状态</p><p>枚举值：</p><ul><li>Online：  已上线</li><li>Offline： 已下线</li><li>Error： 健康检查异常</li></ul>
      */
     public String getStatus() {
         return this.Status;
     }
 
     /**
-     * Set <p>健康状态</p><p>枚举值：</p><ul><li>Error： 异常</li></ul>
-     * @param Status <p>健康状态</p><p>枚举值：</p><ul><li>Error： 异常</li></ul>
+     * Set <p>模型服务状态</p><p>枚举值：</p><ul><li>Online：  已上线</li><li>Offline： 已下线</li><li>Error： 健康检查异常</li></ul>
+     * @param Status <p>模型服务状态</p><p>枚举值：</p><ul><li>Online：  已上线</li><li>Offline： 已下线</li><li>Error： 健康检查异常</li></ul>
      */
     public void setStatus(String Status) {
         this.Status = Status;
     }
 
     /**
-     * Get <p>是否开启健康检查</p> 
-     * @return EnableHealthCheck <p>是否开启健康检查</p>
+     * Get <p>是否启用健康检查</p> 
+     * @return EnableHealthCheck <p>是否启用健康检查</p>
      */
     public Boolean getEnableHealthCheck() {
         return this.EnableHealthCheck;
     }
 
     /**
-     * Set <p>是否开启健康检查</p>
-     * @param EnableHealthCheck <p>是否开启健康检查</p>
+     * Set <p>是否启用健康检查</p>
+     * @param EnableHealthCheck <p>是否启用健康检查</p>
      */
     public void setEnableHealthCheck(Boolean EnableHealthCheck) {
         this.EnableHealthCheck = EnableHealthCheck;
@@ -1056,6 +1063,22 @@ public class CloudNativeAPIGatewayLLMModelService extends AbstractModel {
      */
     public void setSmartBalance(AIGWSmartBalanceConfig SmartBalance) {
         this.SmartBalance = SmartBalance;
+    }
+
+    /**
+     * Get <p>模型自定义供应商 ID</p> 
+     * @return CustomProviderId <p>模型自定义供应商 ID</p>
+     */
+    public String getCustomProviderId() {
+        return this.CustomProviderId;
+    }
+
+    /**
+     * Set <p>模型自定义供应商 ID</p>
+     * @param CustomProviderId <p>模型自定义供应商 ID</p>
+     */
+    public void setCustomProviderId(String CustomProviderId) {
+        this.CustomProviderId = CustomProviderId;
     }
 
     public CloudNativeAPIGatewayLLMModelService() {
@@ -1180,11 +1203,11 @@ public class CloudNativeAPIGatewayLLMModelService extends AbstractModel {
         if (source.LoadBalanceConfig != null) {
             this.LoadBalanceConfig = new AIGWLoadBalanceConfig(source.LoadBalanceConfig);
         }
-        if (source.PublishStatus != null) {
-            this.PublishStatus = new String(source.PublishStatus);
-        }
         if (source.CanPublish != null) {
             this.CanPublish = new Boolean(source.CanPublish);
+        }
+        if (source.PublishStatus != null) {
+            this.PublishStatus = new String(source.PublishStatus);
         }
         if (source.SyncStatus != null) {
             this.SyncStatus = new String(source.SyncStatus);
@@ -1209,6 +1232,9 @@ public class CloudNativeAPIGatewayLLMModelService extends AbstractModel {
         }
         if (source.SmartBalance != null) {
             this.SmartBalance = new AIGWSmartBalanceConfig(source.SmartBalance);
+        }
+        if (source.CustomProviderId != null) {
+            this.CustomProviderId = new String(source.CustomProviderId);
         }
     }
 
@@ -1252,8 +1278,8 @@ public class CloudNativeAPIGatewayLLMModelService extends AbstractModel {
         this.setParamSimple(map, prefix + "KeyRotationPeriodDays", this.KeyRotationPeriodDays);
         this.setParamSimple(map, prefix + "ExternalInstanceId", this.ExternalInstanceId);
         this.setParamObj(map, prefix + "LoadBalanceConfig.", this.LoadBalanceConfig);
-        this.setParamSimple(map, prefix + "PublishStatus", this.PublishStatus);
         this.setParamSimple(map, prefix + "CanPublish", this.CanPublish);
+        this.setParamSimple(map, prefix + "PublishStatus", this.PublishStatus);
         this.setParamSimple(map, prefix + "SyncStatus", this.SyncStatus);
         this.setParamSimple(map, prefix + "SourceType", this.SourceType);
         this.setParamSimple(map, prefix + "SyncedVersion", this.SyncedVersion);
@@ -1262,6 +1288,7 @@ public class CloudNativeAPIGatewayLLMModelService extends AbstractModel {
         this.setParamObj(map, prefix + "HealthCheck.", this.HealthCheck);
         this.setParamObj(map, prefix + "LengthLimitConfig.", this.LengthLimitConfig);
         this.setParamObj(map, prefix + "SmartBalance.", this.SmartBalance);
+        this.setParamSimple(map, prefix + "CustomProviderId", this.CustomProviderId);
 
     }
 }

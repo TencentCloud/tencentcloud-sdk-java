@@ -115,6 +115,20 @@ public class ModifyCloudNativeAPIGatewayAIQuotaRequest extends AbstractModel {
     private Long ExceedPercentage;
 
     /**
+    * <p>月度结转开关，默认 false。仅 PeriodUnit=Month 且 ResourceType=Consumer 且 SubResourceType=ModelService 且 Scope=All 时允许传 true。</p>
+    */
+    @SerializedName("QuotaCarryOverEnabled")
+    @Expose
+    private Boolean QuotaCarryOverEnabled;
+
+    /**
+    * <p>月度结转开关，默认 false。仅 PeriodUnit=Month 且 ResourceType=Consumer 且 SubResourceType=ModelService 且 Scope=All 时允许传 true。</p>
+    */
+    @SerializedName("QuotaCarryOverLimit")
+    @Expose
+    private Long QuotaCarryOverLimit;
+
+    /**
      * Get <p>网关实例Id</p> 
      * @return GatewayId <p>网关实例Id</p>
      */
@@ -322,6 +336,38 @@ public class ModifyCloudNativeAPIGatewayAIQuotaRequest extends AbstractModel {
         this.ExceedPercentage = ExceedPercentage;
     }
 
+    /**
+     * Get <p>月度结转开关，默认 false。仅 PeriodUnit=Month 且 ResourceType=Consumer 且 SubResourceType=ModelService 且 Scope=All 时允许传 true。</p> 
+     * @return QuotaCarryOverEnabled <p>月度结转开关，默认 false。仅 PeriodUnit=Month 且 ResourceType=Consumer 且 SubResourceType=ModelService 且 Scope=All 时允许传 true。</p>
+     */
+    public Boolean getQuotaCarryOverEnabled() {
+        return this.QuotaCarryOverEnabled;
+    }
+
+    /**
+     * Set <p>月度结转开关，默认 false。仅 PeriodUnit=Month 且 ResourceType=Consumer 且 SubResourceType=ModelService 且 Scope=All 时允许传 true。</p>
+     * @param QuotaCarryOverEnabled <p>月度结转开关，默认 false。仅 PeriodUnit=Month 且 ResourceType=Consumer 且 SubResourceType=ModelService 且 Scope=All 时允许传 true。</p>
+     */
+    public void setQuotaCarryOverEnabled(Boolean QuotaCarryOverEnabled) {
+        this.QuotaCarryOverEnabled = QuotaCarryOverEnabled;
+    }
+
+    /**
+     * Get <p>月度结转开关，默认 false。仅 PeriodUnit=Month 且 ResourceType=Consumer 且 SubResourceType=ModelService 且 Scope=All 时允许传 true。</p> 
+     * @return QuotaCarryOverLimit <p>月度结转开关，默认 false。仅 PeriodUnit=Month 且 ResourceType=Consumer 且 SubResourceType=ModelService 且 Scope=All 时允许传 true。</p>
+     */
+    public Long getQuotaCarryOverLimit() {
+        return this.QuotaCarryOverLimit;
+    }
+
+    /**
+     * Set <p>月度结转开关，默认 false。仅 PeriodUnit=Month 且 ResourceType=Consumer 且 SubResourceType=ModelService 且 Scope=All 时允许传 true。</p>
+     * @param QuotaCarryOverLimit <p>月度结转开关，默认 false。仅 PeriodUnit=Month 且 ResourceType=Consumer 且 SubResourceType=ModelService 且 Scope=All 时允许传 true。</p>
+     */
+    public void setQuotaCarryOverLimit(Long QuotaCarryOverLimit) {
+        this.QuotaCarryOverLimit = QuotaCarryOverLimit;
+    }
+
     public ModifyCloudNativeAPIGatewayAIQuotaRequest() {
     }
 
@@ -372,6 +418,12 @@ public class ModifyCloudNativeAPIGatewayAIQuotaRequest extends AbstractModel {
         if (source.ExceedPercentage != null) {
             this.ExceedPercentage = new Long(source.ExceedPercentage);
         }
+        if (source.QuotaCarryOverEnabled != null) {
+            this.QuotaCarryOverEnabled = new Boolean(source.QuotaCarryOverEnabled);
+        }
+        if (source.QuotaCarryOverLimit != null) {
+            this.QuotaCarryOverLimit = new Long(source.QuotaCarryOverLimit);
+        }
     }
 
 
@@ -392,6 +444,8 @@ public class ModifyCloudNativeAPIGatewayAIQuotaRequest extends AbstractModel {
         this.setParamArrayObj(map, prefix + "SubResources.", this.SubResources);
         this.setParamSimple(map, prefix + "SetExceedPercentage", this.SetExceedPercentage);
         this.setParamSimple(map, prefix + "ExceedPercentage", this.ExceedPercentage);
+        this.setParamSimple(map, prefix + "QuotaCarryOverEnabled", this.QuotaCarryOverEnabled);
+        this.setParamSimple(map, prefix + "QuotaCarryOverLimit", this.QuotaCarryOverLimit);
 
     }
 }

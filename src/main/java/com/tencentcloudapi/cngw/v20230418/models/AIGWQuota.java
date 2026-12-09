@@ -101,7 +101,7 @@ public class AIGWQuota extends AbstractModel {
     private String Source;
 
     /**
-    * <p>配额超限行为</p><p>枚举值：</p><ul><li>Reject： 拒绝消费者请求</li><li>AllowOverage： 允许超限</li></ul>
+    * <p>配额超限行为</p><p>枚举值：</p><ul><li>Reject： 拒绝请求</li><li>AllowOverage： 允许超支</li></ul>
     */
     @SerializedName("ExceedAction")
     @Expose
@@ -115,14 +115,14 @@ public class AIGWQuota extends AbstractModel {
     private String CacheHitStat;
 
     /**
-    * <p>超限百分比</p><p>默认值：0</p><p>Consumer 的超量百分比，指定模型服务配额默认为 0；ConsumerGroup 固定为 0。</p><p>举例：20，超出设置额度的20%，可用额度为（1+20%）*QuotaLimit。当SetExceedPercentage=true时，条件必选。</p>
+    * <p>超限比例</p><p>Consumer 的超量百分比，指定模型服务配额默认为0；ConsumerGroup 固定为 0。</p>
     */
     @SerializedName("ExceedPercentage")
     @Expose
     private Long ExceedPercentage;
 
     /**
-    * <p>是否设置超限百分比</p><p>仅 Consumer 的 AllowOverage 场景可用，指定模型服务的配额必须为 false；ConsumerGroup 必须为 false。</p><p>枚举值：</p><ul><li>true： 设置超限百分比</li><li>false： 不设置超限百分比，即不设上限</li></ul><p>默认值：false</p><p>当ExceedAction=AllowOverage时，条件必选。</p>
+    * <p>设置超限</p><p>是否设置超量百分比，仅 Consumer 的 AllowOverage 场景可用，指定模型服务的配额必须为false；ConsumerGroup 必须为 false。</p>
     */
     @SerializedName("SetExceedPercentage")
     @Expose
@@ -198,6 +198,55 @@ public class AIGWQuota extends AbstractModel {
     @SerializedName("SecretKeyCount")
     @Expose
     private Long SecretKeyCount;
+
+    /**
+    * <p>月度结转开关，默认 false。仅 PeriodUnit=Month 且 ResourceType=Consumer 且 SubResourceType=ModelService 且 Scope=All 时允许传 true。</p>
+    */
+    @SerializedName("QuotaCarryOverEnabled")
+    @Expose
+    private Boolean QuotaCarryOverEnabled;
+
+    /**
+    * <p>月末结转额度上限，QuotaCarryOverEnabled=true 时必填，需 &gt;0 且 ≤ QuotaLimit；QuotaCarryOverEnabled=false 时忽略该字段</p>
+    */
+    @SerializedName("QuotaCarryOverLimit")
+    @Expose
+    private Long QuotaCarryOverLimit;
+
+    /**
+    * <p>本期结转转入额度，未开启/本期无转入/维度不支持结转时为 0</p>
+    */
+    @SerializedName("QuotaCarryInAmount")
+    @Expose
+    private Long QuotaCarryInAmount;
+
+    /**
+    * <p>本期有效额度，= QuotaLimit + QuotaCarryInAmount（AllowOverage 场景叠加超支百分比）。未开启结转时 EffectiveLimit 退化为现状逻辑下的有效硬上限，不受影响</p>
+    */
+    @SerializedName("EffectiveLimit")
+    @Expose
+    private Long EffectiveLimit;
+
+    /**
+    * <p>用户配额的用量状态。Available 表示指定用户的用量可读，Unavailable 表示暂时无法读取，NotApplicable 表示每个用户模板没有单一用量。仅用户配额返回。</p>
+    */
+    @SerializedName("UsageStatus")
+    @Expose
+    private String UsageStatus;
+
+    /**
+    * <p>用户范围。Each 表示每个用户独立计量，Specified 表示指定用户。仅用户配额返回。</p>
+    */
+    @SerializedName("UserScope")
+    @Expose
+    private String UserScope;
+
+    /**
+    * <p>规范化后的用户 ID，区分大小写。仅指定用户配额返回。</p>
+    */
+    @SerializedName("UserId")
+    @Expose
+    private String UserId;
 
     /**
      * Get <p>Id</p> 
@@ -376,16 +425,16 @@ public class AIGWQuota extends AbstractModel {
     }
 
     /**
-     * Get <p>配额超限行为</p><p>枚举值：</p><ul><li>Reject： 拒绝消费者请求</li><li>AllowOverage： 允许超限</li></ul> 
-     * @return ExceedAction <p>配额超限行为</p><p>枚举值：</p><ul><li>Reject： 拒绝消费者请求</li><li>AllowOverage： 允许超限</li></ul>
+     * Get <p>配额超限行为</p><p>枚举值：</p><ul><li>Reject： 拒绝请求</li><li>AllowOverage： 允许超支</li></ul> 
+     * @return ExceedAction <p>配额超限行为</p><p>枚举值：</p><ul><li>Reject： 拒绝请求</li><li>AllowOverage： 允许超支</li></ul>
      */
     public String getExceedAction() {
         return this.ExceedAction;
     }
 
     /**
-     * Set <p>配额超限行为</p><p>枚举值：</p><ul><li>Reject： 拒绝消费者请求</li><li>AllowOverage： 允许超限</li></ul>
-     * @param ExceedAction <p>配额超限行为</p><p>枚举值：</p><ul><li>Reject： 拒绝消费者请求</li><li>AllowOverage： 允许超限</li></ul>
+     * Set <p>配额超限行为</p><p>枚举值：</p><ul><li>Reject： 拒绝请求</li><li>AllowOverage： 允许超支</li></ul>
+     * @param ExceedAction <p>配额超限行为</p><p>枚举值：</p><ul><li>Reject： 拒绝请求</li><li>AllowOverage： 允许超支</li></ul>
      */
     public void setExceedAction(String ExceedAction) {
         this.ExceedAction = ExceedAction;
@@ -408,32 +457,32 @@ public class AIGWQuota extends AbstractModel {
     }
 
     /**
-     * Get <p>超限百分比</p><p>默认值：0</p><p>Consumer 的超量百分比，指定模型服务配额默认为 0；ConsumerGroup 固定为 0。</p><p>举例：20，超出设置额度的20%，可用额度为（1+20%）*QuotaLimit。当SetExceedPercentage=true时，条件必选。</p> 
-     * @return ExceedPercentage <p>超限百分比</p><p>默认值：0</p><p>Consumer 的超量百分比，指定模型服务配额默认为 0；ConsumerGroup 固定为 0。</p><p>举例：20，超出设置额度的20%，可用额度为（1+20%）*QuotaLimit。当SetExceedPercentage=true时，条件必选。</p>
+     * Get <p>超限比例</p><p>Consumer 的超量百分比，指定模型服务配额默认为0；ConsumerGroup 固定为 0。</p> 
+     * @return ExceedPercentage <p>超限比例</p><p>Consumer 的超量百分比，指定模型服务配额默认为0；ConsumerGroup 固定为 0。</p>
      */
     public Long getExceedPercentage() {
         return this.ExceedPercentage;
     }
 
     /**
-     * Set <p>超限百分比</p><p>默认值：0</p><p>Consumer 的超量百分比，指定模型服务配额默认为 0；ConsumerGroup 固定为 0。</p><p>举例：20，超出设置额度的20%，可用额度为（1+20%）*QuotaLimit。当SetExceedPercentage=true时，条件必选。</p>
-     * @param ExceedPercentage <p>超限百分比</p><p>默认值：0</p><p>Consumer 的超量百分比，指定模型服务配额默认为 0；ConsumerGroup 固定为 0。</p><p>举例：20，超出设置额度的20%，可用额度为（1+20%）*QuotaLimit。当SetExceedPercentage=true时，条件必选。</p>
+     * Set <p>超限比例</p><p>Consumer 的超量百分比，指定模型服务配额默认为0；ConsumerGroup 固定为 0。</p>
+     * @param ExceedPercentage <p>超限比例</p><p>Consumer 的超量百分比，指定模型服务配额默认为0；ConsumerGroup 固定为 0。</p>
      */
     public void setExceedPercentage(Long ExceedPercentage) {
         this.ExceedPercentage = ExceedPercentage;
     }
 
     /**
-     * Get <p>是否设置超限百分比</p><p>仅 Consumer 的 AllowOverage 场景可用，指定模型服务的配额必须为 false；ConsumerGroup 必须为 false。</p><p>枚举值：</p><ul><li>true： 设置超限百分比</li><li>false： 不设置超限百分比，即不设上限</li></ul><p>默认值：false</p><p>当ExceedAction=AllowOverage时，条件必选。</p> 
-     * @return SetExceedPercentage <p>是否设置超限百分比</p><p>仅 Consumer 的 AllowOverage 场景可用，指定模型服务的配额必须为 false；ConsumerGroup 必须为 false。</p><p>枚举值：</p><ul><li>true： 设置超限百分比</li><li>false： 不设置超限百分比，即不设上限</li></ul><p>默认值：false</p><p>当ExceedAction=AllowOverage时，条件必选。</p>
+     * Get <p>设置超限</p><p>是否设置超量百分比，仅 Consumer 的 AllowOverage 场景可用，指定模型服务的配额必须为false；ConsumerGroup 必须为 false。</p> 
+     * @return SetExceedPercentage <p>设置超限</p><p>是否设置超量百分比，仅 Consumer 的 AllowOverage 场景可用，指定模型服务的配额必须为false；ConsumerGroup 必须为 false。</p>
      */
     public Boolean getSetExceedPercentage() {
         return this.SetExceedPercentage;
     }
 
     /**
-     * Set <p>是否设置超限百分比</p><p>仅 Consumer 的 AllowOverage 场景可用，指定模型服务的配额必须为 false；ConsumerGroup 必须为 false。</p><p>枚举值：</p><ul><li>true： 设置超限百分比</li><li>false： 不设置超限百分比，即不设上限</li></ul><p>默认值：false</p><p>当ExceedAction=AllowOverage时，条件必选。</p>
-     * @param SetExceedPercentage <p>是否设置超限百分比</p><p>仅 Consumer 的 AllowOverage 场景可用，指定模型服务的配额必须为 false；ConsumerGroup 必须为 false。</p><p>枚举值：</p><ul><li>true： 设置超限百分比</li><li>false： 不设置超限百分比，即不设上限</li></ul><p>默认值：false</p><p>当ExceedAction=AllowOverage时，条件必选。</p>
+     * Set <p>设置超限</p><p>是否设置超量百分比，仅 Consumer 的 AllowOverage 场景可用，指定模型服务的配额必须为false；ConsumerGroup 必须为 false。</p>
+     * @param SetExceedPercentage <p>设置超限</p><p>是否设置超量百分比，仅 Consumer 的 AllowOverage 场景可用，指定模型服务的配额必须为false；ConsumerGroup 必须为 false。</p>
      */
     public void setSetExceedPercentage(Boolean SetExceedPercentage) {
         this.SetExceedPercentage = SetExceedPercentage;
@@ -603,6 +652,118 @@ public class AIGWQuota extends AbstractModel {
         this.SecretKeyCount = SecretKeyCount;
     }
 
+    /**
+     * Get <p>月度结转开关，默认 false。仅 PeriodUnit=Month 且 ResourceType=Consumer 且 SubResourceType=ModelService 且 Scope=All 时允许传 true。</p> 
+     * @return QuotaCarryOverEnabled <p>月度结转开关，默认 false。仅 PeriodUnit=Month 且 ResourceType=Consumer 且 SubResourceType=ModelService 且 Scope=All 时允许传 true。</p>
+     */
+    public Boolean getQuotaCarryOverEnabled() {
+        return this.QuotaCarryOverEnabled;
+    }
+
+    /**
+     * Set <p>月度结转开关，默认 false。仅 PeriodUnit=Month 且 ResourceType=Consumer 且 SubResourceType=ModelService 且 Scope=All 时允许传 true。</p>
+     * @param QuotaCarryOverEnabled <p>月度结转开关，默认 false。仅 PeriodUnit=Month 且 ResourceType=Consumer 且 SubResourceType=ModelService 且 Scope=All 时允许传 true。</p>
+     */
+    public void setQuotaCarryOverEnabled(Boolean QuotaCarryOverEnabled) {
+        this.QuotaCarryOverEnabled = QuotaCarryOverEnabled;
+    }
+
+    /**
+     * Get <p>月末结转额度上限，QuotaCarryOverEnabled=true 时必填，需 &gt;0 且 ≤ QuotaLimit；QuotaCarryOverEnabled=false 时忽略该字段</p> 
+     * @return QuotaCarryOverLimit <p>月末结转额度上限，QuotaCarryOverEnabled=true 时必填，需 &gt;0 且 ≤ QuotaLimit；QuotaCarryOverEnabled=false 时忽略该字段</p>
+     */
+    public Long getQuotaCarryOverLimit() {
+        return this.QuotaCarryOverLimit;
+    }
+
+    /**
+     * Set <p>月末结转额度上限，QuotaCarryOverEnabled=true 时必填，需 &gt;0 且 ≤ QuotaLimit；QuotaCarryOverEnabled=false 时忽略该字段</p>
+     * @param QuotaCarryOverLimit <p>月末结转额度上限，QuotaCarryOverEnabled=true 时必填，需 &gt;0 且 ≤ QuotaLimit；QuotaCarryOverEnabled=false 时忽略该字段</p>
+     */
+    public void setQuotaCarryOverLimit(Long QuotaCarryOverLimit) {
+        this.QuotaCarryOverLimit = QuotaCarryOverLimit;
+    }
+
+    /**
+     * Get <p>本期结转转入额度，未开启/本期无转入/维度不支持结转时为 0</p> 
+     * @return QuotaCarryInAmount <p>本期结转转入额度，未开启/本期无转入/维度不支持结转时为 0</p>
+     */
+    public Long getQuotaCarryInAmount() {
+        return this.QuotaCarryInAmount;
+    }
+
+    /**
+     * Set <p>本期结转转入额度，未开启/本期无转入/维度不支持结转时为 0</p>
+     * @param QuotaCarryInAmount <p>本期结转转入额度，未开启/本期无转入/维度不支持结转时为 0</p>
+     */
+    public void setQuotaCarryInAmount(Long QuotaCarryInAmount) {
+        this.QuotaCarryInAmount = QuotaCarryInAmount;
+    }
+
+    /**
+     * Get <p>本期有效额度，= QuotaLimit + QuotaCarryInAmount（AllowOverage 场景叠加超支百分比）。未开启结转时 EffectiveLimit 退化为现状逻辑下的有效硬上限，不受影响</p> 
+     * @return EffectiveLimit <p>本期有效额度，= QuotaLimit + QuotaCarryInAmount（AllowOverage 场景叠加超支百分比）。未开启结转时 EffectiveLimit 退化为现状逻辑下的有效硬上限，不受影响</p>
+     */
+    public Long getEffectiveLimit() {
+        return this.EffectiveLimit;
+    }
+
+    /**
+     * Set <p>本期有效额度，= QuotaLimit + QuotaCarryInAmount（AllowOverage 场景叠加超支百分比）。未开启结转时 EffectiveLimit 退化为现状逻辑下的有效硬上限，不受影响</p>
+     * @param EffectiveLimit <p>本期有效额度，= QuotaLimit + QuotaCarryInAmount（AllowOverage 场景叠加超支百分比）。未开启结转时 EffectiveLimit 退化为现状逻辑下的有效硬上限，不受影响</p>
+     */
+    public void setEffectiveLimit(Long EffectiveLimit) {
+        this.EffectiveLimit = EffectiveLimit;
+    }
+
+    /**
+     * Get <p>用户配额的用量状态。Available 表示指定用户的用量可读，Unavailable 表示暂时无法读取，NotApplicable 表示每个用户模板没有单一用量。仅用户配额返回。</p> 
+     * @return UsageStatus <p>用户配额的用量状态。Available 表示指定用户的用量可读，Unavailable 表示暂时无法读取，NotApplicable 表示每个用户模板没有单一用量。仅用户配额返回。</p>
+     */
+    public String getUsageStatus() {
+        return this.UsageStatus;
+    }
+
+    /**
+     * Set <p>用户配额的用量状态。Available 表示指定用户的用量可读，Unavailable 表示暂时无法读取，NotApplicable 表示每个用户模板没有单一用量。仅用户配额返回。</p>
+     * @param UsageStatus <p>用户配额的用量状态。Available 表示指定用户的用量可读，Unavailable 表示暂时无法读取，NotApplicable 表示每个用户模板没有单一用量。仅用户配额返回。</p>
+     */
+    public void setUsageStatus(String UsageStatus) {
+        this.UsageStatus = UsageStatus;
+    }
+
+    /**
+     * Get <p>用户范围。Each 表示每个用户独立计量，Specified 表示指定用户。仅用户配额返回。</p> 
+     * @return UserScope <p>用户范围。Each 表示每个用户独立计量，Specified 表示指定用户。仅用户配额返回。</p>
+     */
+    public String getUserScope() {
+        return this.UserScope;
+    }
+
+    /**
+     * Set <p>用户范围。Each 表示每个用户独立计量，Specified 表示指定用户。仅用户配额返回。</p>
+     * @param UserScope <p>用户范围。Each 表示每个用户独立计量，Specified 表示指定用户。仅用户配额返回。</p>
+     */
+    public void setUserScope(String UserScope) {
+        this.UserScope = UserScope;
+    }
+
+    /**
+     * Get <p>规范化后的用户 ID，区分大小写。仅指定用户配额返回。</p> 
+     * @return UserId <p>规范化后的用户 ID，区分大小写。仅指定用户配额返回。</p>
+     */
+    public String getUserId() {
+        return this.UserId;
+    }
+
+    /**
+     * Set <p>规范化后的用户 ID，区分大小写。仅指定用户配额返回。</p>
+     * @param UserId <p>规范化后的用户 ID，区分大小写。仅指定用户配额返回。</p>
+     */
+    public void setUserId(String UserId) {
+        this.UserId = UserId;
+    }
+
     public AIGWQuota() {
     }
 
@@ -686,6 +847,27 @@ public class AIGWQuota extends AbstractModel {
         if (source.SecretKeyCount != null) {
             this.SecretKeyCount = new Long(source.SecretKeyCount);
         }
+        if (source.QuotaCarryOverEnabled != null) {
+            this.QuotaCarryOverEnabled = new Boolean(source.QuotaCarryOverEnabled);
+        }
+        if (source.QuotaCarryOverLimit != null) {
+            this.QuotaCarryOverLimit = new Long(source.QuotaCarryOverLimit);
+        }
+        if (source.QuotaCarryInAmount != null) {
+            this.QuotaCarryInAmount = new Long(source.QuotaCarryInAmount);
+        }
+        if (source.EffectiveLimit != null) {
+            this.EffectiveLimit = new Long(source.EffectiveLimit);
+        }
+        if (source.UsageStatus != null) {
+            this.UsageStatus = new String(source.UsageStatus);
+        }
+        if (source.UserScope != null) {
+            this.UserScope = new String(source.UserScope);
+        }
+        if (source.UserId != null) {
+            this.UserId = new String(source.UserId);
+        }
     }
 
 
@@ -718,6 +900,13 @@ public class AIGWQuota extends AbstractModel {
         this.setParamSimple(map, prefix + "UsageRate", this.UsageRate);
         this.setParamSimple(map, prefix + "AlarmLevel", this.AlarmLevel);
         this.setParamSimple(map, prefix + "SecretKeyCount", this.SecretKeyCount);
+        this.setParamSimple(map, prefix + "QuotaCarryOverEnabled", this.QuotaCarryOverEnabled);
+        this.setParamSimple(map, prefix + "QuotaCarryOverLimit", this.QuotaCarryOverLimit);
+        this.setParamSimple(map, prefix + "QuotaCarryInAmount", this.QuotaCarryInAmount);
+        this.setParamSimple(map, prefix + "EffectiveLimit", this.EffectiveLimit);
+        this.setParamSimple(map, prefix + "UsageStatus", this.UsageStatus);
+        this.setParamSimple(map, prefix + "UserScope", this.UserScope);
+        this.setParamSimple(map, prefix + "UserId", this.UserId);
 
     }
 }

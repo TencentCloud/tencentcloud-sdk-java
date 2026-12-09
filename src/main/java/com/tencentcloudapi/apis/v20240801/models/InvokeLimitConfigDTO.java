@@ -73,7 +73,7 @@ public class InvokeLimitConfigDTO extends AbstractModel {
     private Long SlidingWindowMaxNum;
 
     /**
-    * 滑动窗口长度
+    * <p>滑动窗口长度</p><p>单位：秒</p><p>滑动窗口长度，单位：秒</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("SlidingWindowSize")
@@ -89,7 +89,7 @@ public class InvokeLimitConfigDTO extends AbstractModel {
     private Long TimeWindow;
 
     /**
-    * 时间窗口长度
+    * <p>时间窗口长度</p><p>单位：秒</p><p>时间窗口长度，单位：秒</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("TimeWindowInterval")
@@ -97,7 +97,7 @@ public class InvokeLimitConfigDTO extends AbstractModel {
     private Long TimeWindowInterval;
 
     /**
-    * 请求的超时时间
+    * <p>请求的超时时间</p><p>单位：秒</p><p>请求的超时时间，单位：秒</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("Timeout")
@@ -229,9 +229,9 @@ public class InvokeLimitConfigDTO extends AbstractModel {
     }
 
     /**
-     * Get 滑动窗口长度
+     * Get <p>滑动窗口长度</p><p>单位：秒</p><p>滑动窗口长度，单位：秒</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return SlidingWindowSize 滑动窗口长度
+     * @return SlidingWindowSize <p>滑动窗口长度</p><p>单位：秒</p><p>滑动窗口长度，单位：秒</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public Long getSlidingWindowSize() {
@@ -239,9 +239,9 @@ public class InvokeLimitConfigDTO extends AbstractModel {
     }
 
     /**
-     * Set 滑动窗口长度
+     * Set <p>滑动窗口长度</p><p>单位：秒</p><p>滑动窗口长度，单位：秒</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param SlidingWindowSize 滑动窗口长度
+     * @param SlidingWindowSize <p>滑动窗口长度</p><p>单位：秒</p><p>滑动窗口长度，单位：秒</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setSlidingWindowSize(Long SlidingWindowSize) {
@@ -269,9 +269,9 @@ public class InvokeLimitConfigDTO extends AbstractModel {
     }
 
     /**
-     * Get 时间窗口长度
+     * Get <p>时间窗口长度</p><p>单位：秒</p><p>时间窗口长度，单位：秒</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return TimeWindowInterval 时间窗口长度
+     * @return TimeWindowInterval <p>时间窗口长度</p><p>单位：秒</p><p>时间窗口长度，单位：秒</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public Long getTimeWindowInterval() {
@@ -279,9 +279,9 @@ public class InvokeLimitConfigDTO extends AbstractModel {
     }
 
     /**
-     * Set 时间窗口长度
+     * Set <p>时间窗口长度</p><p>单位：秒</p><p>时间窗口长度，单位：秒</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param TimeWindowInterval 时间窗口长度
+     * @param TimeWindowInterval <p>时间窗口长度</p><p>单位：秒</p><p>时间窗口长度，单位：秒</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setTimeWindowInterval(Long TimeWindowInterval) {
@@ -289,9 +289,9 @@ public class InvokeLimitConfigDTO extends AbstractModel {
     }
 
     /**
-     * Get 请求的超时时间
+     * Get <p>请求的超时时间</p><p>单位：秒</p><p>请求的超时时间，单位：秒</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return Timeout 请求的超时时间
+     * @return Timeout <p>请求的超时时间</p><p>单位：秒</p><p>请求的超时时间，单位：秒</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public Long getTimeout() {
@@ -299,9 +299,9 @@ public class InvokeLimitConfigDTO extends AbstractModel {
     }
 
     /**
-     * Set 请求的超时时间
+     * Set <p>请求的超时时间</p><p>单位：秒</p><p>请求的超时时间，单位：秒</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param Timeout 请求的超时时间
+     * @param Timeout <p>请求的超时时间</p><p>单位：秒</p><p>请求的超时时间，单位：秒</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setTimeout(Long Timeout) {

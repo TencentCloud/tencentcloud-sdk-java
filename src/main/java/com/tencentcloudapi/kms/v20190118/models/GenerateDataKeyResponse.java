@@ -24,43 +24,42 @@ import java.util.HashMap;
 public class GenerateDataKeyResponse extends AbstractModel {
 
     /**
-    * CMK的全局唯一标识
+    * <p>CMK的全局唯一标识</p>
     */
     @SerializedName("KeyId")
     @Expose
     private String KeyId;
 
     /**
-    * 若调用时未提供 EncryptionPublicKey，该字段值为生成的数据密钥 DataKey 的 Base64 编码的明文，需进行 Base64 解码以获取 DataKey 明文。
-若调用时提供了 EncryptionPublicKey，则该字段值为使用 EncryptionPublicKey 公钥进行非对称加密后的 Base64 编码的密文。需在 Base64 解码后，使用用户上传的公钥对应的私钥进行进一步解密，以获取 DataKey 明文。
+    * <p>若调用时未提供 EncryptionPublicKey，该字段值为生成的数据密钥 DataKey 的 Base64 编码的明文，需进行 Base64 解码以获取 DataKey 明文。<br>若调用时提供了 EncryptionPublicKey，则该字段值为使用 EncryptionPublicKey 公钥进行非对称加密后的 Base64 编码的密文。需在 Base64 解码后，使用用户上传的公钥对应的私钥进行进一步解密，以获取 DataKey 明文。</p>
     */
     @SerializedName("Plaintext")
     @Expose
     private String Plaintext;
 
     /**
-    * 数据密钥DataKey加密后的密文，用户需要自行保存该密文，KMS不托管用户的数据密钥。可以通过Decrypt接口从CiphertextBlob中获取数据密钥DataKey明文
+    * <p>数据密钥DataKey加密后的密文，用户需要自行保存该密文，KMS不托管用户的数据密钥。可以通过Decrypt接口从CiphertextBlob中获取数据密钥DataKey明文</p>
     */
     @SerializedName("CiphertextBlob")
     @Expose
     private String CiphertextBlob;
 
     /**
-    * DataKey的全局唯一标识,当KMS托管数据密钥时返回。
+    * <p>DataKey的全局唯一标识,当KMS托管数据密钥时返回。</p>
     */
     @SerializedName("DataKeyId")
     @Expose
     private String DataKeyId;
 
     /**
-    * 标签操作的返回码. 0: 成功；1: 内部错误；2: 业务处理错误
+    * <p>标签操作的返回码. 0: 成功；1: 内部错误；2: 业务处理错误</p>
     */
     @SerializedName("TagCode")
     @Expose
     private Long TagCode;
 
     /**
-    * 标签操作的返回信息
+    * <p>标签操作的返回信息</p>
     */
     @SerializedName("TagMsg")
     @Expose
@@ -74,100 +73,96 @@ public class GenerateDataKeyResponse extends AbstractModel {
     private String RequestId;
 
     /**
-     * Get CMK的全局唯一标识 
-     * @return KeyId CMK的全局唯一标识
+     * Get <p>CMK的全局唯一标识</p> 
+     * @return KeyId <p>CMK的全局唯一标识</p>
      */
     public String getKeyId() {
         return this.KeyId;
     }
 
     /**
-     * Set CMK的全局唯一标识
-     * @param KeyId CMK的全局唯一标识
+     * Set <p>CMK的全局唯一标识</p>
+     * @param KeyId <p>CMK的全局唯一标识</p>
      */
     public void setKeyId(String KeyId) {
         this.KeyId = KeyId;
     }
 
     /**
-     * Get 若调用时未提供 EncryptionPublicKey，该字段值为生成的数据密钥 DataKey 的 Base64 编码的明文，需进行 Base64 解码以获取 DataKey 明文。
-若调用时提供了 EncryptionPublicKey，则该字段值为使用 EncryptionPublicKey 公钥进行非对称加密后的 Base64 编码的密文。需在 Base64 解码后，使用用户上传的公钥对应的私钥进行进一步解密，以获取 DataKey 明文。 
-     * @return Plaintext 若调用时未提供 EncryptionPublicKey，该字段值为生成的数据密钥 DataKey 的 Base64 编码的明文，需进行 Base64 解码以获取 DataKey 明文。
-若调用时提供了 EncryptionPublicKey，则该字段值为使用 EncryptionPublicKey 公钥进行非对称加密后的 Base64 编码的密文。需在 Base64 解码后，使用用户上传的公钥对应的私钥进行进一步解密，以获取 DataKey 明文。
+     * Get <p>若调用时未提供 EncryptionPublicKey，该字段值为生成的数据密钥 DataKey 的 Base64 编码的明文，需进行 Base64 解码以获取 DataKey 明文。<br>若调用时提供了 EncryptionPublicKey，则该字段值为使用 EncryptionPublicKey 公钥进行非对称加密后的 Base64 编码的密文。需在 Base64 解码后，使用用户上传的公钥对应的私钥进行进一步解密，以获取 DataKey 明文。</p> 
+     * @return Plaintext <p>若调用时未提供 EncryptionPublicKey，该字段值为生成的数据密钥 DataKey 的 Base64 编码的明文，需进行 Base64 解码以获取 DataKey 明文。<br>若调用时提供了 EncryptionPublicKey，则该字段值为使用 EncryptionPublicKey 公钥进行非对称加密后的 Base64 编码的密文。需在 Base64 解码后，使用用户上传的公钥对应的私钥进行进一步解密，以获取 DataKey 明文。</p>
      */
     public String getPlaintext() {
         return this.Plaintext;
     }
 
     /**
-     * Set 若调用时未提供 EncryptionPublicKey，该字段值为生成的数据密钥 DataKey 的 Base64 编码的明文，需进行 Base64 解码以获取 DataKey 明文。
-若调用时提供了 EncryptionPublicKey，则该字段值为使用 EncryptionPublicKey 公钥进行非对称加密后的 Base64 编码的密文。需在 Base64 解码后，使用用户上传的公钥对应的私钥进行进一步解密，以获取 DataKey 明文。
-     * @param Plaintext 若调用时未提供 EncryptionPublicKey，该字段值为生成的数据密钥 DataKey 的 Base64 编码的明文，需进行 Base64 解码以获取 DataKey 明文。
-若调用时提供了 EncryptionPublicKey，则该字段值为使用 EncryptionPublicKey 公钥进行非对称加密后的 Base64 编码的密文。需在 Base64 解码后，使用用户上传的公钥对应的私钥进行进一步解密，以获取 DataKey 明文。
+     * Set <p>若调用时未提供 EncryptionPublicKey，该字段值为生成的数据密钥 DataKey 的 Base64 编码的明文，需进行 Base64 解码以获取 DataKey 明文。<br>若调用时提供了 EncryptionPublicKey，则该字段值为使用 EncryptionPublicKey 公钥进行非对称加密后的 Base64 编码的密文。需在 Base64 解码后，使用用户上传的公钥对应的私钥进行进一步解密，以获取 DataKey 明文。</p>
+     * @param Plaintext <p>若调用时未提供 EncryptionPublicKey，该字段值为生成的数据密钥 DataKey 的 Base64 编码的明文，需进行 Base64 解码以获取 DataKey 明文。<br>若调用时提供了 EncryptionPublicKey，则该字段值为使用 EncryptionPublicKey 公钥进行非对称加密后的 Base64 编码的密文。需在 Base64 解码后，使用用户上传的公钥对应的私钥进行进一步解密，以获取 DataKey 明文。</p>
      */
     public void setPlaintext(String Plaintext) {
         this.Plaintext = Plaintext;
     }
 
     /**
-     * Get 数据密钥DataKey加密后的密文，用户需要自行保存该密文，KMS不托管用户的数据密钥。可以通过Decrypt接口从CiphertextBlob中获取数据密钥DataKey明文 
-     * @return CiphertextBlob 数据密钥DataKey加密后的密文，用户需要自行保存该密文，KMS不托管用户的数据密钥。可以通过Decrypt接口从CiphertextBlob中获取数据密钥DataKey明文
+     * Get <p>数据密钥DataKey加密后的密文，用户需要自行保存该密文，KMS不托管用户的数据密钥。可以通过Decrypt接口从CiphertextBlob中获取数据密钥DataKey明文</p> 
+     * @return CiphertextBlob <p>数据密钥DataKey加密后的密文，用户需要自行保存该密文，KMS不托管用户的数据密钥。可以通过Decrypt接口从CiphertextBlob中获取数据密钥DataKey明文</p>
      */
     public String getCiphertextBlob() {
         return this.CiphertextBlob;
     }
 
     /**
-     * Set 数据密钥DataKey加密后的密文，用户需要自行保存该密文，KMS不托管用户的数据密钥。可以通过Decrypt接口从CiphertextBlob中获取数据密钥DataKey明文
-     * @param CiphertextBlob 数据密钥DataKey加密后的密文，用户需要自行保存该密文，KMS不托管用户的数据密钥。可以通过Decrypt接口从CiphertextBlob中获取数据密钥DataKey明文
+     * Set <p>数据密钥DataKey加密后的密文，用户需要自行保存该密文，KMS不托管用户的数据密钥。可以通过Decrypt接口从CiphertextBlob中获取数据密钥DataKey明文</p>
+     * @param CiphertextBlob <p>数据密钥DataKey加密后的密文，用户需要自行保存该密文，KMS不托管用户的数据密钥。可以通过Decrypt接口从CiphertextBlob中获取数据密钥DataKey明文</p>
      */
     public void setCiphertextBlob(String CiphertextBlob) {
         this.CiphertextBlob = CiphertextBlob;
     }
 
     /**
-     * Get DataKey的全局唯一标识,当KMS托管数据密钥时返回。 
-     * @return DataKeyId DataKey的全局唯一标识,当KMS托管数据密钥时返回。
+     * Get <p>DataKey的全局唯一标识,当KMS托管数据密钥时返回。</p> 
+     * @return DataKeyId <p>DataKey的全局唯一标识,当KMS托管数据密钥时返回。</p>
      */
     public String getDataKeyId() {
         return this.DataKeyId;
     }
 
     /**
-     * Set DataKey的全局唯一标识,当KMS托管数据密钥时返回。
-     * @param DataKeyId DataKey的全局唯一标识,当KMS托管数据密钥时返回。
+     * Set <p>DataKey的全局唯一标识,当KMS托管数据密钥时返回。</p>
+     * @param DataKeyId <p>DataKey的全局唯一标识,当KMS托管数据密钥时返回。</p>
      */
     public void setDataKeyId(String DataKeyId) {
         this.DataKeyId = DataKeyId;
     }
 
     /**
-     * Get 标签操作的返回码. 0: 成功；1: 内部错误；2: 业务处理错误 
-     * @return TagCode 标签操作的返回码. 0: 成功；1: 内部错误；2: 业务处理错误
+     * Get <p>标签操作的返回码. 0: 成功；1: 内部错误；2: 业务处理错误</p> 
+     * @return TagCode <p>标签操作的返回码. 0: 成功；1: 内部错误；2: 业务处理错误</p>
      */
     public Long getTagCode() {
         return this.TagCode;
     }
 
     /**
-     * Set 标签操作的返回码. 0: 成功；1: 内部错误；2: 业务处理错误
-     * @param TagCode 标签操作的返回码. 0: 成功；1: 内部错误；2: 业务处理错误
+     * Set <p>标签操作的返回码. 0: 成功；1: 内部错误；2: 业务处理错误</p>
+     * @param TagCode <p>标签操作的返回码. 0: 成功；1: 内部错误；2: 业务处理错误</p>
      */
     public void setTagCode(Long TagCode) {
         this.TagCode = TagCode;
     }
 
     /**
-     * Get 标签操作的返回信息 
-     * @return TagMsg 标签操作的返回信息
+     * Get <p>标签操作的返回信息</p> 
+     * @return TagMsg <p>标签操作的返回信息</p>
      */
     public String getTagMsg() {
         return this.TagMsg;
     }
 
     /**
-     * Set 标签操作的返回信息
-     * @param TagMsg 标签操作的返回信息
+     * Set <p>标签操作的返回信息</p>
+     * @param TagMsg <p>标签操作的返回信息</p>
      */
     public void setTagMsg(String TagMsg) {
         this.TagMsg = TagMsg;

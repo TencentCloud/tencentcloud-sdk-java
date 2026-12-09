@@ -24,7 +24,7 @@ import java.util.HashMap;
 public class PublishLayerVersionResponse extends AbstractModel {
 
     /**
-    * 本次创建的层的版本号
+    * <p>本次创建的层的版本号</p>
     */
     @SerializedName("LayerVersion")
     @Expose
@@ -38,16 +38,16 @@ public class PublishLayerVersionResponse extends AbstractModel {
     private String RequestId;
 
     /**
-     * Get 本次创建的层的版本号 
-     * @return LayerVersion 本次创建的层的版本号
+     * Get <p>本次创建的层的版本号</p> 
+     * @return LayerVersion <p>本次创建的层的版本号</p>
      */
     public Long getLayerVersion() {
         return this.LayerVersion;
     }
 
     /**
-     * Set 本次创建的层的版本号
-     * @param LayerVersion 本次创建的层的版本号
+     * Set <p>本次创建的层的版本号</p>
+     * @param LayerVersion <p>本次创建的层的版本号</p>
      */
     public void setLayerVersion(Long LayerVersion) {
         this.LayerVersion = LayerVersion;

@@ -24,21 +24,21 @@ import java.util.HashMap;
 public class GetLayerVersionResponse extends AbstractModel {
 
     /**
-    * 适配的运行时
+    * <p>适配的运行时</p>
     */
     @SerializedName("CompatibleRuntimes")
     @Expose
     private String [] CompatibleRuntimes;
 
     /**
-    * 层中版本文件的SHA256编码
+    * <p>层中版本文件的SHA256编码</p>
     */
     @SerializedName("CodeSha256")
     @Expose
     private String CodeSha256;
 
     /**
-    * 层中版本文件的下载地址
+    * <p>层中版本文件的下载地址</p>
     */
     @SerializedName("Location")
     @Expose
@@ -66,14 +66,14 @@ public class GetLayerVersionResponse extends AbstractModel {
     private String LicenseInfo;
 
     /**
-    * 版本号
+    * <p>版本号</p>
     */
     @SerializedName("LayerVersion")
     @Expose
     private Long LayerVersion;
 
     /**
-    * 层名称
+    * <p>层名称</p>
     */
     @SerializedName("LayerName")
     @Expose
@@ -94,48 +94,48 @@ public class GetLayerVersionResponse extends AbstractModel {
     private String RequestId;
 
     /**
-     * Get 适配的运行时 
-     * @return CompatibleRuntimes 适配的运行时
+     * Get <p>适配的运行时</p> 
+     * @return CompatibleRuntimes <p>适配的运行时</p>
      */
     public String [] getCompatibleRuntimes() {
         return this.CompatibleRuntimes;
     }
 
     /**
-     * Set 适配的运行时
-     * @param CompatibleRuntimes 适配的运行时
+     * Set <p>适配的运行时</p>
+     * @param CompatibleRuntimes <p>适配的运行时</p>
      */
     public void setCompatibleRuntimes(String [] CompatibleRuntimes) {
         this.CompatibleRuntimes = CompatibleRuntimes;
     }
 
     /**
-     * Get 层中版本文件的SHA256编码 
-     * @return CodeSha256 层中版本文件的SHA256编码
+     * Get <p>层中版本文件的SHA256编码</p> 
+     * @return CodeSha256 <p>层中版本文件的SHA256编码</p>
      */
     public String getCodeSha256() {
         return this.CodeSha256;
     }
 
     /**
-     * Set 层中版本文件的SHA256编码
-     * @param CodeSha256 层中版本文件的SHA256编码
+     * Set <p>层中版本文件的SHA256编码</p>
+     * @param CodeSha256 <p>层中版本文件的SHA256编码</p>
      */
     public void setCodeSha256(String CodeSha256) {
         this.CodeSha256 = CodeSha256;
     }
 
     /**
-     * Get 层中版本文件的下载地址 
-     * @return Location 层中版本文件的下载地址
+     * Get <p>层中版本文件的下载地址</p> 
+     * @return Location <p>层中版本文件的下载地址</p>
      */
     public String getLocation() {
         return this.Location;
     }
 
     /**
-     * Set 层中版本文件的下载地址
-     * @param Location 层中版本文件的下载地址
+     * Set <p>层中版本文件的下载地址</p>
+     * @param Location <p>层中版本文件的下载地址</p>
      */
     public void setLocation(String Location) {
         this.Location = Location;
@@ -190,32 +190,32 @@ public class GetLayerVersionResponse extends AbstractModel {
     }
 
     /**
-     * Get 版本号 
-     * @return LayerVersion 版本号
+     * Get <p>版本号</p> 
+     * @return LayerVersion <p>版本号</p>
      */
     public Long getLayerVersion() {
         return this.LayerVersion;
     }
 
     /**
-     * Set 版本号
-     * @param LayerVersion 版本号
+     * Set <p>版本号</p>
+     * @param LayerVersion <p>版本号</p>
      */
     public void setLayerVersion(Long LayerVersion) {
         this.LayerVersion = LayerVersion;
     }
 
     /**
-     * Get 层名称 
-     * @return LayerName 层名称
+     * Get <p>层名称</p> 
+     * @return LayerName <p>层名称</p>
      */
     public String getLayerName() {
         return this.LayerName;
     }
 
     /**
-     * Set 层名称
-     * @param LayerName 层名称
+     * Set <p>层名称</p>
+     * @param LayerName <p>层名称</p>
      */
     public void setLayerName(String LayerName) {
         this.LayerName = LayerName;

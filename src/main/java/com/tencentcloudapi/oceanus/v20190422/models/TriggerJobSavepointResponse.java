@@ -24,14 +24,14 @@ import java.util.HashMap;
 public class TriggerJobSavepointResponse extends AbstractModel {
 
     /**
-    * 是否成功
+    * <p>是否成功</p>
     */
     @SerializedName("SavepointTrigger")
     @Expose
     private Boolean SavepointTrigger;
 
     /**
-    * 错误消息
+    * <p>错误消息</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("ErrorMsg")
@@ -39,7 +39,7 @@ public class TriggerJobSavepointResponse extends AbstractModel {
     private String ErrorMsg;
 
     /**
-    * 快照路径
+    * <p>快照路径</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("FinalSavepointPath")
@@ -47,7 +47,7 @@ public class TriggerJobSavepointResponse extends AbstractModel {
     private String FinalSavepointPath;
 
     /**
-    * 快照 ID
+    * <p>快照 ID</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("SavepointId")
@@ -62,25 +62,25 @@ public class TriggerJobSavepointResponse extends AbstractModel {
     private String RequestId;
 
     /**
-     * Get 是否成功 
-     * @return SavepointTrigger 是否成功
+     * Get <p>是否成功</p> 
+     * @return SavepointTrigger <p>是否成功</p>
      */
     public Boolean getSavepointTrigger() {
         return this.SavepointTrigger;
     }
 
     /**
-     * Set 是否成功
-     * @param SavepointTrigger 是否成功
+     * Set <p>是否成功</p>
+     * @param SavepointTrigger <p>是否成功</p>
      */
     public void setSavepointTrigger(Boolean SavepointTrigger) {
         this.SavepointTrigger = SavepointTrigger;
     }
 
     /**
-     * Get 错误消息
+     * Get <p>错误消息</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return ErrorMsg 错误消息
+     * @return ErrorMsg <p>错误消息</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public String getErrorMsg() {
@@ -88,9 +88,9 @@ public class TriggerJobSavepointResponse extends AbstractModel {
     }
 
     /**
-     * Set 错误消息
+     * Set <p>错误消息</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param ErrorMsg 错误消息
+     * @param ErrorMsg <p>错误消息</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setErrorMsg(String ErrorMsg) {
@@ -98,9 +98,9 @@ public class TriggerJobSavepointResponse extends AbstractModel {
     }
 
     /**
-     * Get 快照路径
+     * Get <p>快照路径</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return FinalSavepointPath 快照路径
+     * @return FinalSavepointPath <p>快照路径</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public String getFinalSavepointPath() {
@@ -108,9 +108,9 @@ public class TriggerJobSavepointResponse extends AbstractModel {
     }
 
     /**
-     * Set 快照路径
+     * Set <p>快照路径</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param FinalSavepointPath 快照路径
+     * @param FinalSavepointPath <p>快照路径</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setFinalSavepointPath(String FinalSavepointPath) {
@@ -118,9 +118,9 @@ public class TriggerJobSavepointResponse extends AbstractModel {
     }
 
     /**
-     * Get 快照 ID
+     * Get <p>快照 ID</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return SavepointId 快照 ID
+     * @return SavepointId <p>快照 ID</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public String getSavepointId() {
@@ -128,9 +128,9 @@ public class TriggerJobSavepointResponse extends AbstractModel {
     }
 
     /**
-     * Set 快照 ID
+     * Set <p>快照 ID</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param SavepointId 快照 ID
+     * @param SavepointId <p>快照 ID</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setSavepointId(String SavepointId) {

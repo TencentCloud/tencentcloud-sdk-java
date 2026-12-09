@@ -39,6 +39,9 @@ public enum RumErrorCode {
      /* 分页游标无效、失效，或与当前查询条件、权限、配置不匹配。 */
      FAILEDOPERATION_INVALIDCONTEXT("FailedOperation.InvalidContext"),
      
+     /* 查询超时 */
+     FAILEDOPERATION_QUERYTIMEOUT("FailedOperation.QueryTimeout"),
+     
      /* 内部错误。 */
      INTERNALERROR("InternalError"),
      

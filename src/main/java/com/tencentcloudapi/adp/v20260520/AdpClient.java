@@ -1008,7 +1008,7 @@ public class AdpClient extends AbstractClient{
     }
 
     /**
-     *查询 QA 详情
+     *查询问答详情
      * @param req DescribeQARequest
      * @return DescribeQAResponse
      * @throws TencentCloudSDKException
@@ -1019,7 +1019,7 @@ public class AdpClient extends AbstractClient{
     }
 
     /**
-     *查询 QA 列表
+     *查询问答列表
      * @param req DescribeQASummaryListRequest
      * @return DescribeQASummaryListResponse
      * @throws TencentCloudSDKException

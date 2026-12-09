@@ -143,6 +143,13 @@ public class ModifyModelRouterAttributesRequest extends AbstractModel {
     private QoSConfig QoSConfig;
 
     /**
+    * <p>修改推理总时限（秒），取值 30～900，不传表示不修改。修改是异步任务，任务成功后才生效。</p><p>取值范围：[30, 900]</p><p>默认值：300</p>
+    */
+    @SerializedName("InferenceTimeoutSeconds")
+    @Expose
+    private Long InferenceTimeoutSeconds;
+
+    /**
      * Get <p>模型路由ID</p> 
      * @return ModelRouterId <p>模型路由ID</p>
      */
@@ -414,6 +421,22 @@ public class ModifyModelRouterAttributesRequest extends AbstractModel {
         this.QoSConfig = QoSConfig;
     }
 
+    /**
+     * Get <p>修改推理总时限（秒），取值 30～900，不传表示不修改。修改是异步任务，任务成功后才生效。</p><p>取值范围：[30, 900]</p><p>默认值：300</p> 
+     * @return InferenceTimeoutSeconds <p>修改推理总时限（秒），取值 30～900，不传表示不修改。修改是异步任务，任务成功后才生效。</p><p>取值范围：[30, 900]</p><p>默认值：300</p>
+     */
+    public Long getInferenceTimeoutSeconds() {
+        return this.InferenceTimeoutSeconds;
+    }
+
+    /**
+     * Set <p>修改推理总时限（秒），取值 30～900，不传表示不修改。修改是异步任务，任务成功后才生效。</p><p>取值范围：[30, 900]</p><p>默认值：300</p>
+     * @param InferenceTimeoutSeconds <p>修改推理总时限（秒），取值 30～900，不传表示不修改。修改是异步任务，任务成功后才生效。</p><p>取值范围：[30, 900]</p><p>默认值：300</p>
+     */
+    public void setInferenceTimeoutSeconds(Long InferenceTimeoutSeconds) {
+        this.InferenceTimeoutSeconds = InferenceTimeoutSeconds;
+    }
+
     public ModifyModelRouterAttributesRequest() {
     }
 
@@ -473,6 +496,9 @@ public class ModifyModelRouterAttributesRequest extends AbstractModel {
         if (source.QoSConfig != null) {
             this.QoSConfig = new QoSConfig(source.QoSConfig);
         }
+        if (source.InferenceTimeoutSeconds != null) {
+            this.InferenceTimeoutSeconds = new Long(source.InferenceTimeoutSeconds);
+        }
     }
 
 
@@ -497,6 +523,7 @@ public class ModifyModelRouterAttributesRequest extends AbstractModel {
         this.setParamSimple(map, prefix + "Port", this.Port);
         this.setParamObj(map, prefix + "RealtimeConfig.", this.RealtimeConfig);
         this.setParamObj(map, prefix + "QoSConfig.", this.QoSConfig);
+        this.setParamSimple(map, prefix + "InferenceTimeoutSeconds", this.InferenceTimeoutSeconds);
 
     }
 }

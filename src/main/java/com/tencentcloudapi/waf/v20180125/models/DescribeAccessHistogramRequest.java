@@ -24,115 +24,115 @@ import java.util.HashMap;
 public class DescribeAccessHistogramRequest extends AbstractModel {
 
     /**
-    * 老版本查询的日志主题ID，新版本传空字符串即可
+    * <p>老版本查询的日志主题ID，新版本传空字符串即可</p><p>可通过查询日志主题列表接口 DescribeTopics 获取或在控制台查看</p>
     */
     @SerializedName("TopicId")
     @Expose
     private String TopicId;
 
     /**
-    * 要查询的日志的起始时间，Unix时间戳，单位ms
+    * <p>要查询的日志的起始时间，Unix时间戳，单位ms</p>
     */
     @SerializedName("From")
     @Expose
     private Long From;
 
     /**
-    * 要查询的日志的结束时间，Unix时间戳，单位ms
+    * <p>要查询的日志的结束时间，Unix时间戳，单位ms</p>
     */
     @SerializedName("To")
     @Expose
     private Long To;
 
     /**
-    * 查询语句，语句长度最大为4096
+    * <p>查询语句，语句长度最大为4096</p>
     */
     @SerializedName("Query")
     @Expose
     private String Query;
 
     /**
-    * 柱状图间隔时间差，单位ms
+    * <p>柱状图间隔时间差，单位ms</p>
     */
     @SerializedName("Interval")
     @Expose
     private Long Interval;
 
     /**
-     * Get 老版本查询的日志主题ID，新版本传空字符串即可 
-     * @return TopicId 老版本查询的日志主题ID，新版本传空字符串即可
+     * Get <p>老版本查询的日志主题ID，新版本传空字符串即可</p><p>可通过查询日志主题列表接口 DescribeTopics 获取或在控制台查看</p> 
+     * @return TopicId <p>老版本查询的日志主题ID，新版本传空字符串即可</p><p>可通过查询日志主题列表接口 DescribeTopics 获取或在控制台查看</p>
      */
     public String getTopicId() {
         return this.TopicId;
     }
 
     /**
-     * Set 老版本查询的日志主题ID，新版本传空字符串即可
-     * @param TopicId 老版本查询的日志主题ID，新版本传空字符串即可
+     * Set <p>老版本查询的日志主题ID，新版本传空字符串即可</p><p>可通过查询日志主题列表接口 DescribeTopics 获取或在控制台查看</p>
+     * @param TopicId <p>老版本查询的日志主题ID，新版本传空字符串即可</p><p>可通过查询日志主题列表接口 DescribeTopics 获取或在控制台查看</p>
      */
     public void setTopicId(String TopicId) {
         this.TopicId = TopicId;
     }
 
     /**
-     * Get 要查询的日志的起始时间，Unix时间戳，单位ms 
-     * @return From 要查询的日志的起始时间，Unix时间戳，单位ms
+     * Get <p>要查询的日志的起始时间，Unix时间戳，单位ms</p> 
+     * @return From <p>要查询的日志的起始时间，Unix时间戳，单位ms</p>
      */
     public Long getFrom() {
         return this.From;
     }
 
     /**
-     * Set 要查询的日志的起始时间，Unix时间戳，单位ms
-     * @param From 要查询的日志的起始时间，Unix时间戳，单位ms
+     * Set <p>要查询的日志的起始时间，Unix时间戳，单位ms</p>
+     * @param From <p>要查询的日志的起始时间，Unix时间戳，单位ms</p>
      */
     public void setFrom(Long From) {
         this.From = From;
     }
 
     /**
-     * Get 要查询的日志的结束时间，Unix时间戳，单位ms 
-     * @return To 要查询的日志的结束时间，Unix时间戳，单位ms
+     * Get <p>要查询的日志的结束时间，Unix时间戳，单位ms</p> 
+     * @return To <p>要查询的日志的结束时间，Unix时间戳，单位ms</p>
      */
     public Long getTo() {
         return this.To;
     }
 
     /**
-     * Set 要查询的日志的结束时间，Unix时间戳，单位ms
-     * @param To 要查询的日志的结束时间，Unix时间戳，单位ms
+     * Set <p>要查询的日志的结束时间，Unix时间戳，单位ms</p>
+     * @param To <p>要查询的日志的结束时间，Unix时间戳，单位ms</p>
      */
     public void setTo(Long To) {
         this.To = To;
     }
 
     /**
-     * Get 查询语句，语句长度最大为4096 
-     * @return Query 查询语句，语句长度最大为4096
+     * Get <p>查询语句，语句长度最大为4096</p> 
+     * @return Query <p>查询语句，语句长度最大为4096</p>
      */
     public String getQuery() {
         return this.Query;
     }
 
     /**
-     * Set 查询语句，语句长度最大为4096
-     * @param Query 查询语句，语句长度最大为4096
+     * Set <p>查询语句，语句长度最大为4096</p>
+     * @param Query <p>查询语句，语句长度最大为4096</p>
      */
     public void setQuery(String Query) {
         this.Query = Query;
     }
 
     /**
-     * Get 柱状图间隔时间差，单位ms 
-     * @return Interval 柱状图间隔时间差，单位ms
+     * Get <p>柱状图间隔时间差，单位ms</p> 
+     * @return Interval <p>柱状图间隔时间差，单位ms</p>
      */
     public Long getInterval() {
         return this.Interval;
     }
 
     /**
-     * Set 柱状图间隔时间差，单位ms
-     * @param Interval 柱状图间隔时间差，单位ms
+     * Set <p>柱状图间隔时间差，单位ms</p>
+     * @param Interval <p>柱状图间隔时间差，单位ms</p>
      */
     public void setInterval(Long Interval) {
         this.Interval = Interval;

@@ -24,14 +24,14 @@ import java.util.HashMap;
 public class ListCustomDomainsResponse extends AbstractModel {
 
     /**
-    * 总数
+    * <p>总数</p>
     */
     @SerializedName("Total")
     @Expose
     private Long Total;
 
     /**
-    * 域名列表信息
+    * <p>域名列表信息</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("Domains")
@@ -46,25 +46,25 @@ public class ListCustomDomainsResponse extends AbstractModel {
     private String RequestId;
 
     /**
-     * Get 总数 
-     * @return Total 总数
+     * Get <p>总数</p> 
+     * @return Total <p>总数</p>
      */
     public Long getTotal() {
         return this.Total;
     }
 
     /**
-     * Set 总数
-     * @param Total 总数
+     * Set <p>总数</p>
+     * @param Total <p>总数</p>
      */
     public void setTotal(Long Total) {
         this.Total = Total;
     }
 
     /**
-     * Get 域名列表信息
+     * Get <p>域名列表信息</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return Domains 域名列表信息
+     * @return Domains <p>域名列表信息</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public DomainInfo [] getDomains() {
@@ -72,9 +72,9 @@ public class ListCustomDomainsResponse extends AbstractModel {
     }
 
     /**
-     * Set 域名列表信息
+     * Set <p>域名列表信息</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param Domains 域名列表信息
+     * @param Domains <p>域名列表信息</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setDomains(DomainInfo [] Domains) {

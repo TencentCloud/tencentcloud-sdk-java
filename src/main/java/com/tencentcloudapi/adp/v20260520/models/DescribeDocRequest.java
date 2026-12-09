@@ -45,6 +45,13 @@ public class DescribeDocRequest extends AbstractModel {
     private FieldMask ReadMask;
 
     /**
+    * <p>空间ID</p>
+    */
+    @SerializedName("SpaceId")
+    @Expose
+    private String SpaceId;
+
+    /**
      * Get <p>文档 ID</p> 
      * @return DocId <p>文档 ID</p>
      */
@@ -92,6 +99,22 @@ public class DescribeDocRequest extends AbstractModel {
         this.ReadMask = ReadMask;
     }
 
+    /**
+     * Get <p>空间ID</p> 
+     * @return SpaceId <p>空间ID</p>
+     */
+    public String getSpaceId() {
+        return this.SpaceId;
+    }
+
+    /**
+     * Set <p>空间ID</p>
+     * @param SpaceId <p>空间ID</p>
+     */
+    public void setSpaceId(String SpaceId) {
+        this.SpaceId = SpaceId;
+    }
+
     public DescribeDocRequest() {
     }
 
@@ -109,6 +132,9 @@ public class DescribeDocRequest extends AbstractModel {
         if (source.ReadMask != null) {
             this.ReadMask = new FieldMask(source.ReadMask);
         }
+        if (source.SpaceId != null) {
+            this.SpaceId = new String(source.SpaceId);
+        }
     }
 
 
@@ -119,6 +145,7 @@ public class DescribeDocRequest extends AbstractModel {
         this.setParamSimple(map, prefix + "DocId", this.DocId);
         this.setParamSimple(map, prefix + "KbId", this.KbId);
         this.setParamObj(map, prefix + "ReadMask.", this.ReadMask);
+        this.setParamSimple(map, prefix + "SpaceId", this.SpaceId);
 
     }
 }

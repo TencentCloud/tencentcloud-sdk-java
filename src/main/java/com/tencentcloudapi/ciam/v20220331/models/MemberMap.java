@@ -24,7 +24,7 @@ import java.util.HashMap;
 public class MemberMap extends AbstractModel {
 
     /**
-    * 健
+    * <p>键</p>
     */
     @SerializedName("Name")
     @Expose
@@ -45,16 +45,16 @@ public class MemberMap extends AbstractModel {
     private String Type;
 
     /**
-     * Get 健 
-     * @return Name 健
+     * Get <p>键</p> 
+     * @return Name <p>键</p>
      */
     public String getName() {
         return this.Name;
     }
 
     /**
-     * Set 健
-     * @param Name 健
+     * Set <p>键</p>
+     * @param Name <p>键</p>
      */
     public void setName(String Name) {
         this.Name = Name;

@@ -24,7 +24,7 @@ import java.util.HashMap;
 public class CustomGuardrailBehaviorConfig extends AbstractModel {
 
     /**
-    * <p>审核方向：input 只审核业务请求，output 只审核业务响应，both 两者均审核；创建默认 input。送审包及审核日志使用 request/response 表示方向，不使用 input/output。</p>
+    * <p>检测方向支持 input、output 和 both。</p>
     */
     @SerializedName("Direction")
     @Expose
@@ -45,23 +45,23 @@ public class CustomGuardrailBehaviorConfig extends AbstractModel {
     private Long TimeoutMs;
 
     /**
-    * <p>审核失败时的策略：open 尝试失败放行（创建默认值，有内容未审核即放行风险）；closed 失败关闭。此项处理网络、超时、响应契约等异常，不改变正常 block 判定。open 不能绕过所有 Relay 安全/生命周期错误，也不保证已派发业务请求可安全重放。</p>
+    * <p>审核服务和审核中转出错时均按本策略处理，open 放行，closed 拦截。</p>
     */
     @SerializedName("FailureMode")
     @Expose
     private String FailureMode;
 
     /**
-     * Get <p>审核方向：input 只审核业务请求，output 只审核业务响应，both 两者均审核；创建默认 input。送审包及审核日志使用 request/response 表示方向，不使用 input/output。</p> 
-     * @return Direction <p>审核方向：input 只审核业务请求，output 只审核业务响应，both 两者均审核；创建默认 input。送审包及审核日志使用 request/response 表示方向，不使用 input/output。</p>
+     * Get <p>检测方向支持 input、output 和 both。</p> 
+     * @return Direction <p>检测方向支持 input、output 和 both。</p>
      */
     public String getDirection() {
         return this.Direction;
     }
 
     /**
-     * Set <p>审核方向：input 只审核业务请求，output 只审核业务响应，both 两者均审核；创建默认 input。送审包及审核日志使用 request/response 表示方向，不使用 input/output。</p>
-     * @param Direction <p>审核方向：input 只审核业务请求，output 只审核业务响应，both 两者均审核；创建默认 input。送审包及审核日志使用 request/response 表示方向，不使用 input/output。</p>
+     * Set <p>检测方向支持 input、output 和 both。</p>
+     * @param Direction <p>检测方向支持 input、output 和 both。</p>
      */
     public void setDirection(String Direction) {
         this.Direction = Direction;
@@ -100,16 +100,16 @@ public class CustomGuardrailBehaviorConfig extends AbstractModel {
     }
 
     /**
-     * Get <p>审核失败时的策略：open 尝试失败放行（创建默认值，有内容未审核即放行风险）；closed 失败关闭。此项处理网络、超时、响应契约等异常，不改变正常 block 判定。open 不能绕过所有 Relay 安全/生命周期错误，也不保证已派发业务请求可安全重放。</p> 
-     * @return FailureMode <p>审核失败时的策略：open 尝试失败放行（创建默认值，有内容未审核即放行风险）；closed 失败关闭。此项处理网络、超时、响应契约等异常，不改变正常 block 判定。open 不能绕过所有 Relay 安全/生命周期错误，也不保证已派发业务请求可安全重放。</p>
+     * Get <p>审核服务和审核中转出错时均按本策略处理，open 放行，closed 拦截。</p> 
+     * @return FailureMode <p>审核服务和审核中转出错时均按本策略处理，open 放行，closed 拦截。</p>
      */
     public String getFailureMode() {
         return this.FailureMode;
     }
 
     /**
-     * Set <p>审核失败时的策略：open 尝试失败放行（创建默认值，有内容未审核即放行风险）；closed 失败关闭。此项处理网络、超时、响应契约等异常，不改变正常 block 判定。open 不能绕过所有 Relay 安全/生命周期错误，也不保证已派发业务请求可安全重放。</p>
-     * @param FailureMode <p>审核失败时的策略：open 尝试失败放行（创建默认值，有内容未审核即放行风险）；closed 失败关闭。此项处理网络、超时、响应契约等异常，不改变正常 block 判定。open 不能绕过所有 Relay 安全/生命周期错误，也不保证已派发业务请求可安全重放。</p>
+     * Set <p>审核服务和审核中转出错时均按本策略处理，open 放行，closed 拦截。</p>
+     * @param FailureMode <p>审核服务和审核中转出错时均按本策略处理，open 放行，closed 拦截。</p>
      */
     public void setFailureMode(String FailureMode) {
         this.FailureMode = FailureMode;

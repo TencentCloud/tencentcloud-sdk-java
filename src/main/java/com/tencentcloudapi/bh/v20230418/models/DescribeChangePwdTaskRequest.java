@@ -24,95 +24,118 @@ import java.util.HashMap;
 public class DescribeChangePwdTaskRequest extends AbstractModel {
 
     /**
-    * 过滤数组。过滤数组。Name支持以下值: OperationId 任务ID TaskName 任务名
+    * <p>过滤数组。过滤数组。Name支持以下值: OperationId 任务ID TaskName 任务名</p>
     */
     @SerializedName("Filters")
     @Expose
     private Filter [] Filters;
 
     /**
-    * 所属部门ID
+    * <p>所属部门ID</p>
     */
     @SerializedName("DepartmentId")
     @Expose
     private String DepartmentId;
 
     /**
-    * 分页偏移量，默认0
+    * <p>分页偏移量，默认0</p>
     */
     @SerializedName("Offset")
     @Expose
     private Long Offset;
 
     /**
-    * 每页条目数量，默认20
+    * <p>每页条目数量，默认20</p>
     */
     @SerializedName("Limit")
     @Expose
     private Long Limit;
 
     /**
-     * Get 过滤数组。过滤数组。Name支持以下值: OperationId 任务ID TaskName 任务名 
-     * @return Filters 过滤数组。过滤数组。Name支持以下值: OperationId 任务ID TaskName 任务名
+    * <p>加密公钥</p><p>参数格式：SM2非压缩公钥</p><p>入参限制：130位HEX字符</p><p>传递此公钥时，会使用此公钥加密响应中的敏感信息，否则会使用默认加密策略加密。</p>
+    */
+    @SerializedName("ClientPublicKey")
+    @Expose
+    private String ClientPublicKey;
+
+    /**
+     * Get <p>过滤数组。过滤数组。Name支持以下值: OperationId 任务ID TaskName 任务名</p> 
+     * @return Filters <p>过滤数组。过滤数组。Name支持以下值: OperationId 任务ID TaskName 任务名</p>
      */
     public Filter [] getFilters() {
         return this.Filters;
     }
 
     /**
-     * Set 过滤数组。过滤数组。Name支持以下值: OperationId 任务ID TaskName 任务名
-     * @param Filters 过滤数组。过滤数组。Name支持以下值: OperationId 任务ID TaskName 任务名
+     * Set <p>过滤数组。过滤数组。Name支持以下值: OperationId 任务ID TaskName 任务名</p>
+     * @param Filters <p>过滤数组。过滤数组。Name支持以下值: OperationId 任务ID TaskName 任务名</p>
      */
     public void setFilters(Filter [] Filters) {
         this.Filters = Filters;
     }
 
     /**
-     * Get 所属部门ID 
-     * @return DepartmentId 所属部门ID
+     * Get <p>所属部门ID</p> 
+     * @return DepartmentId <p>所属部门ID</p>
      */
     public String getDepartmentId() {
         return this.DepartmentId;
     }
 
     /**
-     * Set 所属部门ID
-     * @param DepartmentId 所属部门ID
+     * Set <p>所属部门ID</p>
+     * @param DepartmentId <p>所属部门ID</p>
      */
     public void setDepartmentId(String DepartmentId) {
         this.DepartmentId = DepartmentId;
     }
 
     /**
-     * Get 分页偏移量，默认0 
-     * @return Offset 分页偏移量，默认0
+     * Get <p>分页偏移量，默认0</p> 
+     * @return Offset <p>分页偏移量，默认0</p>
      */
     public Long getOffset() {
         return this.Offset;
     }
 
     /**
-     * Set 分页偏移量，默认0
-     * @param Offset 分页偏移量，默认0
+     * Set <p>分页偏移量，默认0</p>
+     * @param Offset <p>分页偏移量，默认0</p>
      */
     public void setOffset(Long Offset) {
         this.Offset = Offset;
     }
 
     /**
-     * Get 每页条目数量，默认20 
-     * @return Limit 每页条目数量，默认20
+     * Get <p>每页条目数量，默认20</p> 
+     * @return Limit <p>每页条目数量，默认20</p>
      */
     public Long getLimit() {
         return this.Limit;
     }
 
     /**
-     * Set 每页条目数量，默认20
-     * @param Limit 每页条目数量，默认20
+     * Set <p>每页条目数量，默认20</p>
+     * @param Limit <p>每页条目数量，默认20</p>
      */
     public void setLimit(Long Limit) {
         this.Limit = Limit;
+    }
+
+    /**
+     * Get <p>加密公钥</p><p>参数格式：SM2非压缩公钥</p><p>入参限制：130位HEX字符</p><p>传递此公钥时，会使用此公钥加密响应中的敏感信息，否则会使用默认加密策略加密。</p> 
+     * @return ClientPublicKey <p>加密公钥</p><p>参数格式：SM2非压缩公钥</p><p>入参限制：130位HEX字符</p><p>传递此公钥时，会使用此公钥加密响应中的敏感信息，否则会使用默认加密策略加密。</p>
+     */
+    public String getClientPublicKey() {
+        return this.ClientPublicKey;
+    }
+
+    /**
+     * Set <p>加密公钥</p><p>参数格式：SM2非压缩公钥</p><p>入参限制：130位HEX字符</p><p>传递此公钥时，会使用此公钥加密响应中的敏感信息，否则会使用默认加密策略加密。</p>
+     * @param ClientPublicKey <p>加密公钥</p><p>参数格式：SM2非压缩公钥</p><p>入参限制：130位HEX字符</p><p>传递此公钥时，会使用此公钥加密响应中的敏感信息，否则会使用默认加密策略加密。</p>
+     */
+    public void setClientPublicKey(String ClientPublicKey) {
+        this.ClientPublicKey = ClientPublicKey;
     }
 
     public DescribeChangePwdTaskRequest() {
@@ -138,6 +161,9 @@ public class DescribeChangePwdTaskRequest extends AbstractModel {
         if (source.Limit != null) {
             this.Limit = new Long(source.Limit);
         }
+        if (source.ClientPublicKey != null) {
+            this.ClientPublicKey = new String(source.ClientPublicKey);
+        }
     }
 
 
@@ -149,6 +175,7 @@ public class DescribeChangePwdTaskRequest extends AbstractModel {
         this.setParamSimple(map, prefix + "DepartmentId", this.DepartmentId);
         this.setParamSimple(map, prefix + "Offset", this.Offset);
         this.setParamSimple(map, prefix + "Limit", this.Limit);
+        this.setParamSimple(map, prefix + "ClientPublicKey", this.ClientPublicKey);
 
     }
 }

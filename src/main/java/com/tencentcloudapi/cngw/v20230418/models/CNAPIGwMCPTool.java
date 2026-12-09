@@ -102,7 +102,7 @@ public class CNAPIGwMCPTool extends AbstractModel {
     private String UpdateTime;
 
     /**
-    * <p>tool状态</p><p>枚举值：</p><ul><li>Enable： 启用</li><li>Disable： 禁用</li></ul>
+    * <p>tool状态</p><p>枚举值：</p><ul><li>Enable： 启用</li><li>Disable： 禁用</li><li>Frozen： 冻结，配额不足冻结</li></ul>
     */
     @SerializedName("Status")
     @Expose
@@ -114,6 +114,20 @@ public class CNAPIGwMCPTool extends AbstractModel {
     @SerializedName("CurrentVersion")
     @Expose
     private String CurrentVersion;
+
+    /**
+    * <p>工具类型</p>
+    */
+    @SerializedName("Type")
+    @Expose
+    private String Type;
+
+    /**
+    * <p>数据库配置</p>
+    */
+    @SerializedName("DatabaseConfig")
+    @Expose
+    private AIGWMCPToolDBConfig DatabaseConfig;
 
     /**
      * Get <p>名字</p> 
@@ -296,16 +310,16 @@ public class CNAPIGwMCPTool extends AbstractModel {
     }
 
     /**
-     * Get <p>tool状态</p><p>枚举值：</p><ul><li>Enable： 启用</li><li>Disable： 禁用</li></ul> 
-     * @return Status <p>tool状态</p><p>枚举值：</p><ul><li>Enable： 启用</li><li>Disable： 禁用</li></ul>
+     * Get <p>tool状态</p><p>枚举值：</p><ul><li>Enable： 启用</li><li>Disable： 禁用</li><li>Frozen： 冻结，配额不足冻结</li></ul> 
+     * @return Status <p>tool状态</p><p>枚举值：</p><ul><li>Enable： 启用</li><li>Disable： 禁用</li><li>Frozen： 冻结，配额不足冻结</li></ul>
      */
     public String getStatus() {
         return this.Status;
     }
 
     /**
-     * Set <p>tool状态</p><p>枚举值：</p><ul><li>Enable： 启用</li><li>Disable： 禁用</li></ul>
-     * @param Status <p>tool状态</p><p>枚举值：</p><ul><li>Enable： 启用</li><li>Disable： 禁用</li></ul>
+     * Set <p>tool状态</p><p>枚举值：</p><ul><li>Enable： 启用</li><li>Disable： 禁用</li><li>Frozen： 冻结，配额不足冻结</li></ul>
+     * @param Status <p>tool状态</p><p>枚举值：</p><ul><li>Enable： 启用</li><li>Disable： 禁用</li><li>Frozen： 冻结，配额不足冻结</li></ul>
      */
     public void setStatus(String Status) {
         this.Status = Status;
@@ -325,6 +339,38 @@ public class CNAPIGwMCPTool extends AbstractModel {
      */
     public void setCurrentVersion(String CurrentVersion) {
         this.CurrentVersion = CurrentVersion;
+    }
+
+    /**
+     * Get <p>工具类型</p> 
+     * @return Type <p>工具类型</p>
+     */
+    public String getType() {
+        return this.Type;
+    }
+
+    /**
+     * Set <p>工具类型</p>
+     * @param Type <p>工具类型</p>
+     */
+    public void setType(String Type) {
+        this.Type = Type;
+    }
+
+    /**
+     * Get <p>数据库配置</p> 
+     * @return DatabaseConfig <p>数据库配置</p>
+     */
+    public AIGWMCPToolDBConfig getDatabaseConfig() {
+        return this.DatabaseConfig;
+    }
+
+    /**
+     * Set <p>数据库配置</p>
+     * @param DatabaseConfig <p>数据库配置</p>
+     */
+    public void setDatabaseConfig(AIGWMCPToolDBConfig DatabaseConfig) {
+        this.DatabaseConfig = DatabaseConfig;
     }
 
     public CNAPIGwMCPTool() {
@@ -377,6 +423,12 @@ public class CNAPIGwMCPTool extends AbstractModel {
         if (source.CurrentVersion != null) {
             this.CurrentVersion = new String(source.CurrentVersion);
         }
+        if (source.Type != null) {
+            this.Type = new String(source.Type);
+        }
+        if (source.DatabaseConfig != null) {
+            this.DatabaseConfig = new AIGWMCPToolDBConfig(source.DatabaseConfig);
+        }
     }
 
 
@@ -397,6 +449,8 @@ public class CNAPIGwMCPTool extends AbstractModel {
         this.setParamSimple(map, prefix + "UpdateTime", this.UpdateTime);
         this.setParamSimple(map, prefix + "Status", this.Status);
         this.setParamSimple(map, prefix + "CurrentVersion", this.CurrentVersion);
+        this.setParamSimple(map, prefix + "Type", this.Type);
+        this.setParamObj(map, prefix + "DatabaseConfig.", this.DatabaseConfig);
 
     }
 }

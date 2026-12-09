@@ -75,13 +75,6 @@ public class DescribeCaptchaResultResponse extends AbstractModel {
     private String DeviceRiskCategory;
 
     /**
-    * <p>验证码评分</p><p>取值0-100，分值越高，风险越大</p>
-    */
-    @SerializedName("Score")
-    @Expose
-    private Long Score;
-
-    /**
     * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
     */
     @SerializedName("RequestId")
@@ -209,22 +202,6 @@ public class DescribeCaptchaResultResponse extends AbstractModel {
     }
 
     /**
-     * Get <p>验证码评分</p><p>取值0-100，分值越高，风险越大</p> 
-     * @return Score <p>验证码评分</p><p>取值0-100，分值越高，风险越大</p>
-     */
-    public Long getScore() {
-        return this.Score;
-    }
-
-    /**
-     * Set <p>验证码评分</p><p>取值0-100，分值越高，风险越大</p>
-     * @param Score <p>验证码评分</p><p>取值0-100，分值越高，风险越大</p>
-     */
-    public void setScore(Long Score) {
-        this.Score = Score;
-    }
-
-    /**
      * Get 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。 
      * @return RequestId 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
      */
@@ -269,9 +246,6 @@ public class DescribeCaptchaResultResponse extends AbstractModel {
         if (source.DeviceRiskCategory != null) {
             this.DeviceRiskCategory = new String(source.DeviceRiskCategory);
         }
-        if (source.Score != null) {
-            this.Score = new Long(source.Score);
-        }
         if (source.RequestId != null) {
             this.RequestId = new String(source.RequestId);
         }
@@ -289,7 +263,6 @@ public class DescribeCaptchaResultResponse extends AbstractModel {
         this.setParamSimple(map, prefix + "EvilBitmap", this.EvilBitmap);
         this.setParamSimple(map, prefix + "SubmitCaptchaTime", this.SubmitCaptchaTime);
         this.setParamSimple(map, prefix + "DeviceRiskCategory", this.DeviceRiskCategory);
-        this.setParamSimple(map, prefix + "Score", this.Score);
         this.setParamSimple(map, prefix + "RequestId", this.RequestId);
 
     }

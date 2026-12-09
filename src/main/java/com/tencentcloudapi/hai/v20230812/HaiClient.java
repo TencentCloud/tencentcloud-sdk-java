@@ -226,6 +226,17 @@ public class HaiClient extends AbstractClient{
     }
 
     /**
+     *销毁包年包月推理服务-退款询价。POSTPAID服务不支持询价，返回UnsupportedOperation.NotSupportInquirePrice；PREPAID已隔离/欠费服务退款为0。
+     * @param req InquirePriceDeleteServiceRequest
+     * @return InquirePriceDeleteServiceResponse
+     * @throws TencentCloudSDKException
+     */
+    public InquirePriceDeleteServiceResponse InquirePriceDeleteService(InquirePriceDeleteServiceRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "InquirePriceDeleteService", InquirePriceDeleteServiceResponse.class);
+    }
+
+    /**
      *本接口 (InquirePriceRunInstances) 用于实例询价。
      * @param req InquirePriceRunInstancesRequest
      * @return InquirePriceRunInstancesResponse

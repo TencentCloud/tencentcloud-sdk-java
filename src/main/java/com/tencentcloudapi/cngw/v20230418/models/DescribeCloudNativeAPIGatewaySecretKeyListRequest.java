@@ -45,7 +45,7 @@ public class DescribeCloudNativeAPIGatewaySecretKeyListRequest extends AbstractM
     private Long Offset;
 
     /**
-    * <p>过滤条件。支持的 Name：Status / GenerateType / SecretType。</p>
+    * <p>过滤条件。支持 Status、GenerateType、SecretType、CredentialGenerateType、CreationSource，以及 ExpirationStatus。ExpirationStatus 取 Permanent、Valid、ExpiringSoon、Expired；Values 不能为空，不接受 NotApplicable，仅支持 ResourceType=Consumer 或省略。不同字段 AND，同字段多值 OR。</p>
     */
     @SerializedName("Filters")
     @Expose
@@ -135,16 +135,16 @@ public class DescribeCloudNativeAPIGatewaySecretKeyListRequest extends AbstractM
     }
 
     /**
-     * Get <p>过滤条件。支持的 Name：Status / GenerateType / SecretType。</p> 
-     * @return Filters <p>过滤条件。支持的 Name：Status / GenerateType / SecretType。</p>
+     * Get <p>过滤条件。支持 Status、GenerateType、SecretType、CredentialGenerateType、CreationSource，以及 ExpirationStatus。ExpirationStatus 取 Permanent、Valid、ExpiringSoon、Expired；Values 不能为空，不接受 NotApplicable，仅支持 ResourceType=Consumer 或省略。不同字段 AND，同字段多值 OR。</p> 
+     * @return Filters <p>过滤条件。支持 Status、GenerateType、SecretType、CredentialGenerateType、CreationSource，以及 ExpirationStatus。ExpirationStatus 取 Permanent、Valid、ExpiringSoon、Expired；Values 不能为空，不接受 NotApplicable，仅支持 ResourceType=Consumer 或省略。不同字段 AND，同字段多值 OR。</p>
      */
     public Filter [] getFilters() {
         return this.Filters;
     }
 
     /**
-     * Set <p>过滤条件。支持的 Name：Status / GenerateType / SecretType。</p>
-     * @param Filters <p>过滤条件。支持的 Name：Status / GenerateType / SecretType。</p>
+     * Set <p>过滤条件。支持 Status、GenerateType、SecretType、CredentialGenerateType、CreationSource，以及 ExpirationStatus。ExpirationStatus 取 Permanent、Valid、ExpiringSoon、Expired；Values 不能为空，不接受 NotApplicable，仅支持 ResourceType=Consumer 或省略。不同字段 AND，同字段多值 OR。</p>
+     * @param Filters <p>过滤条件。支持 Status、GenerateType、SecretType、CredentialGenerateType、CreationSource，以及 ExpirationStatus。ExpirationStatus 取 Permanent、Valid、ExpiringSoon、Expired；Values 不能为空，不接受 NotApplicable，仅支持 ResourceType=Consumer 或省略。不同字段 AND，同字段多值 OR。</p>
      */
     public void setFilters(Filter [] Filters) {
         this.Filters = Filters;

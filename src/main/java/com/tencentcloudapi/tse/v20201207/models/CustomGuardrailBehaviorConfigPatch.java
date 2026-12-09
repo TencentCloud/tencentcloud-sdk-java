@@ -24,7 +24,7 @@ import java.util.HashMap;
 public class CustomGuardrailBehaviorConfigPatch extends AbstractModel {
 
     /**
-    * <p>局部更新：省略本字段保留原值；显式填写须满足枚举及条件必填约束。必填，仅允许 input（仅输入）或 both（输入加输出），与控制台一致；不允许 output、空值或省略。送审包方向使用 request/response。</p>
+    * <p>检测方向支持 input、output 和 both。</p>
     */
     @SerializedName("Direction")
     @Expose
@@ -45,23 +45,23 @@ public class CustomGuardrailBehaviorConfigPatch extends AbstractModel {
     private Long TimeoutMs;
 
     /**
-    * <p>局部更新：省略本字段保留原值；显式填写须满足枚举及条件必填约束。必填，open 为异常时尝试放行（存在未审核内容放行风险），closed 为异常时拦截；不得省略或为空。不改变正常命中结论，open 不能绕过所有 Relay 安全或生命周期错误。</p>
+    * <p>审核服务和审核中转出错时均按本策略处理，open 放行，closed 拦截。</p>
     */
     @SerializedName("FailureMode")
     @Expose
     private String FailureMode;
 
     /**
-     * Get <p>局部更新：省略本字段保留原值；显式填写须满足枚举及条件必填约束。必填，仅允许 input（仅输入）或 both（输入加输出），与控制台一致；不允许 output、空值或省略。送审包方向使用 request/response。</p> 
-     * @return Direction <p>局部更新：省略本字段保留原值；显式填写须满足枚举及条件必填约束。必填，仅允许 input（仅输入）或 both（输入加输出），与控制台一致；不允许 output、空值或省略。送审包方向使用 request/response。</p>
+     * Get <p>检测方向支持 input、output 和 both。</p> 
+     * @return Direction <p>检测方向支持 input、output 和 both。</p>
      */
     public String getDirection() {
         return this.Direction;
     }
 
     /**
-     * Set <p>局部更新：省略本字段保留原值；显式填写须满足枚举及条件必填约束。必填，仅允许 input（仅输入）或 both（输入加输出），与控制台一致；不允许 output、空值或省略。送审包方向使用 request/response。</p>
-     * @param Direction <p>局部更新：省略本字段保留原值；显式填写须满足枚举及条件必填约束。必填，仅允许 input（仅输入）或 both（输入加输出），与控制台一致；不允许 output、空值或省略。送审包方向使用 request/response。</p>
+     * Set <p>检测方向支持 input、output 和 both。</p>
+     * @param Direction <p>检测方向支持 input、output 和 both。</p>
      */
     public void setDirection(String Direction) {
         this.Direction = Direction;
@@ -100,16 +100,16 @@ public class CustomGuardrailBehaviorConfigPatch extends AbstractModel {
     }
 
     /**
-     * Get <p>局部更新：省略本字段保留原值；显式填写须满足枚举及条件必填约束。必填，open 为异常时尝试放行（存在未审核内容放行风险），closed 为异常时拦截；不得省略或为空。不改变正常命中结论，open 不能绕过所有 Relay 安全或生命周期错误。</p> 
-     * @return FailureMode <p>局部更新：省略本字段保留原值；显式填写须满足枚举及条件必填约束。必填，open 为异常时尝试放行（存在未审核内容放行风险），closed 为异常时拦截；不得省略或为空。不改变正常命中结论，open 不能绕过所有 Relay 安全或生命周期错误。</p>
+     * Get <p>审核服务和审核中转出错时均按本策略处理，open 放行，closed 拦截。</p> 
+     * @return FailureMode <p>审核服务和审核中转出错时均按本策略处理，open 放行，closed 拦截。</p>
      */
     public String getFailureMode() {
         return this.FailureMode;
     }
 
     /**
-     * Set <p>局部更新：省略本字段保留原值；显式填写须满足枚举及条件必填约束。必填，open 为异常时尝试放行（存在未审核内容放行风险），closed 为异常时拦截；不得省略或为空。不改变正常命中结论，open 不能绕过所有 Relay 安全或生命周期错误。</p>
-     * @param FailureMode <p>局部更新：省略本字段保留原值；显式填写须满足枚举及条件必填约束。必填，open 为异常时尝试放行（存在未审核内容放行风险），closed 为异常时拦截；不得省略或为空。不改变正常命中结论，open 不能绕过所有 Relay 安全或生命周期错误。</p>
+     * Set <p>审核服务和审核中转出错时均按本策略处理，open 放行，closed 拦截。</p>
+     * @param FailureMode <p>审核服务和审核中转出错时均按本策略处理，open 放行，closed 拦截。</p>
      */
     public void setFailureMode(String FailureMode) {
         this.FailureMode = FailureMode;

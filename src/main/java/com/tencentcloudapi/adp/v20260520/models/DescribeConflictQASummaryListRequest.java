@@ -52,6 +52,13 @@ public class DescribeConflictQASummaryListRequest extends AbstractModel {
     private Long PageSize;
 
     /**
+    * <p>空间ID</p>
+    */
+    @SerializedName("SpaceId")
+    @Expose
+    private String SpaceId;
+
+    /**
      * Get <p>所属知识库 ID</p> 
      * @return KbId <p>所属知识库 ID</p>
      */
@@ -115,6 +122,22 @@ public class DescribeConflictQASummaryListRequest extends AbstractModel {
         this.PageSize = PageSize;
     }
 
+    /**
+     * Get <p>空间ID</p> 
+     * @return SpaceId <p>空间ID</p>
+     */
+    public String getSpaceId() {
+        return this.SpaceId;
+    }
+
+    /**
+     * Set <p>空间ID</p>
+     * @param SpaceId <p>空间ID</p>
+     */
+    public void setSpaceId(String SpaceId) {
+        this.SpaceId = SpaceId;
+    }
+
     public DescribeConflictQASummaryListRequest() {
     }
 
@@ -138,6 +161,9 @@ public class DescribeConflictQASummaryListRequest extends AbstractModel {
         if (source.PageSize != null) {
             this.PageSize = new Long(source.PageSize);
         }
+        if (source.SpaceId != null) {
+            this.SpaceId = new String(source.SpaceId);
+        }
     }
 
 
@@ -149,6 +175,7 @@ public class DescribeConflictQASummaryListRequest extends AbstractModel {
         this.setParamArrayObj(map, prefix + "FilterList.", this.FilterList);
         this.setParamSimple(map, prefix + "PageNumber", this.PageNumber);
         this.setParamSimple(map, prefix + "PageSize", this.PageSize);
+        this.setParamSimple(map, prefix + "SpaceId", this.SpaceId);
 
     }
 }

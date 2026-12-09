@@ -38,6 +38,13 @@ public class CNAPIGwCreateCommonResult extends AbstractModel {
     private Boolean Success;
 
     /**
+    * <p>数据库来源创建/修改时的连通性复测结果</p>
+    */
+    @SerializedName("Probe")
+    @Expose
+    private AIGWAISourceProbeInfo Probe;
+
+    /**
      * Get <p>对应的id 值</p> 
      * @return ID <p>对应的id 值</p>
      */
@@ -69,6 +76,22 @@ public class CNAPIGwCreateCommonResult extends AbstractModel {
         this.Success = Success;
     }
 
+    /**
+     * Get <p>数据库来源创建/修改时的连通性复测结果</p> 
+     * @return Probe <p>数据库来源创建/修改时的连通性复测结果</p>
+     */
+    public AIGWAISourceProbeInfo getProbe() {
+        return this.Probe;
+    }
+
+    /**
+     * Set <p>数据库来源创建/修改时的连通性复测结果</p>
+     * @param Probe <p>数据库来源创建/修改时的连通性复测结果</p>
+     */
+    public void setProbe(AIGWAISourceProbeInfo Probe) {
+        this.Probe = Probe;
+    }
+
     public CNAPIGwCreateCommonResult() {
     }
 
@@ -83,6 +106,9 @@ public class CNAPIGwCreateCommonResult extends AbstractModel {
         if (source.Success != null) {
             this.Success = new Boolean(source.Success);
         }
+        if (source.Probe != null) {
+            this.Probe = new AIGWAISourceProbeInfo(source.Probe);
+        }
     }
 
 
@@ -92,6 +118,7 @@ public class CNAPIGwCreateCommonResult extends AbstractModel {
     public void toMap(HashMap<String, String> map, String prefix) {
         this.setParamSimple(map, prefix + "ID", this.ID);
         this.setParamSimple(map, prefix + "Success", this.Success);
+        this.setParamObj(map, prefix + "Probe.", this.Probe);
 
     }
 }

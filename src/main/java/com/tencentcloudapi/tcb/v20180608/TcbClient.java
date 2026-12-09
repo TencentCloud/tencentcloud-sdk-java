@@ -158,6 +158,17 @@ public class TcbClient extends AbstractClient{
     }
 
     /**
+     *[身份认证v4](https://docs.cloudbase.net/authentication-v4/introduce)-创建认证用户
+     * @param req CreateAuthUserRequest
+     * @return CreateAuthUserResponse
+     * @throws TencentCloudSDKException
+     */
+    public CreateAuthUserResponse CreateAuthUser(CreateAuthUserRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "CreateAuthUser", CreateAuthUserResponse.class);
+    }
+
+    /**
      *创建云开发产品计费订单，用于以下几种场景：
 1. 购买云开发环境
 2. 续费云开发环境
@@ -185,6 +196,18 @@ public class TcbClient extends AbstractClient{
     public CreateCloudAppResponse CreateCloudApp(CreateCloudAppRequest req) throws TencentCloudSDKException{
         req.setSkipSign(false);
         return this.internalRequest(req, "CreateCloudApp", CreateCloudAppResponse.class);
+    }
+
+    /**
+     *[身份认证v4](https://docs.cloudbase.net/authentication-v4/introduce)-创建自定义OAuth2/OIDC Provider(需先打开CustomOauthEnabled)。
+注：微信小程序、微信公众号、微信开放平台、钉钉和飞书的身份源使用AuthV3版本的[添加第三方身份源](https://cloud.tencent.com/document/api/876/129357)接口来创建。
+     * @param req CreateCustomAuthProviderRequest
+     * @return CreateCustomAuthProviderResponse
+     * @throws TencentCloudSDKException
+     */
+    public CreateCustomAuthProviderResponse CreateCustomAuthProvider(CreateCustomAuthProviderRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "CreateCustomAuthProvider", CreateCustomAuthProviderResponse.class);
     }
 
     /**
@@ -386,6 +409,17 @@ public class TcbClient extends AbstractClient{
     }
 
     /**
+     *[身份认证v4](https://docs.cloudbase.net/authentication-v4/introduce)-删除认证用户，支持批量Id及软删除
+     * @param req DeleteAuthUserRequest
+     * @return DeleteAuthUserResponse
+     * @throws TencentCloudSDKException
+     */
+    public DeleteAuthUserResponse DeleteAuthUser(DeleteAuthUserRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DeleteAuthUser", DeleteAuthUserResponse.class);
+    }
+
+    /**
      *删除云应用服务
      * @param req DeleteCloudAppRequest
      * @return DeleteCloudAppResponse
@@ -405,6 +439,18 @@ public class TcbClient extends AbstractClient{
     public DeleteCloudAppVersionResponse DeleteCloudAppVersion(DeleteCloudAppVersionRequest req) throws TencentCloudSDKException{
         req.setSkipSign(false);
         return this.internalRequest(req, "DeleteCloudAppVersion", DeleteCloudAppVersionResponse.class);
+    }
+
+    /**
+     *[身份认证v4](https://docs.cloudbase.net/authentication-v4/introduce)-删除指定自定义OAuth Provider。
+注：微信小程序、微信公众号、微信开放平台、钉钉和飞书的身份源使用AuthV3版本的[删除第三方身份源](https://cloud.tencent.com/document/api/876/129356)接口来删除。
+     * @param req DeleteCustomAuthProviderRequest
+     * @return DeleteCustomAuthProviderResponse
+     * @throws TencentCloudSDKException
+     */
+    public DeleteCustomAuthProviderResponse DeleteCustomAuthProvider(DeleteCustomAuthProviderRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DeleteCustomAuthProvider", DeleteCustomAuthProviderResponse.class);
     }
 
     /**
@@ -508,6 +554,17 @@ public class TcbClient extends AbstractClient{
     }
 
     /**
+     *[身份认证v4](https://docs.cloudbase.net/authentication-v4/introduce)-查询当前环境Auth服务配置(敏感字段掩码)
+     * @param req DescribeAuthConfigRequest
+     * @return DescribeAuthConfigResponse
+     * @throws TencentCloudSDKException
+     */
+    public DescribeAuthConfigResponse DescribeAuthConfig(DescribeAuthConfigRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DescribeAuthConfig", DescribeAuthConfigResponse.class);
+    }
+
+    /**
      *本接口用于获取当前环境的安全域名列表。
 云开发会校验网页应用请求的来源域名，您需要将来源域名加入到WEB安全域名列表中。
 可以通过接口 [CreateAuthDomain](https://cloud.tencent.com/document/product/876/42764) 增加安全域名。
@@ -518,6 +575,28 @@ public class TcbClient extends AbstractClient{
     public DescribeAuthDomainsResponse DescribeAuthDomains(DescribeAuthDomainsRequest req) throws TencentCloudSDKException{
         req.setSkipSign(false);
         return this.internalRequest(req, "DescribeAuthDomains", DescribeAuthDomainsResponse.class);
+    }
+
+    /**
+     *[身份认证v4](https://docs.cloudbase.net/authentication-v4/introduce)-查询认证用户详情，返回包含Factors/Identities的完整用户对象
+     * @param req DescribeAuthUserRequest
+     * @return DescribeAuthUserResponse
+     * @throws TencentCloudSDKException
+     */
+    public DescribeAuthUserResponse DescribeAuthUser(DescribeAuthUserRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DescribeAuthUser", DescribeAuthUserResponse.class);
+    }
+
+    /**
+     *[身份认证v4](https://docs.cloudbase.net/authentication-v4/introduce)-用于查询某环境下的认证用户，常出现在用户管理列表场景
+     * @param req DescribeAuthUsersRequest
+     * @return DescribeAuthUsersResponse
+     * @throws TencentCloudSDKException
+     */
+    public DescribeAuthUsersResponse DescribeAuthUsers(DescribeAuthUsersRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DescribeAuthUsers", DescribeAuthUsersResponse.class);
     }
 
     /**
@@ -692,6 +771,29 @@ public class TcbClient extends AbstractClient{
     public DescribeCurveDataResponse DescribeCurveData(DescribeCurveDataRequest req) throws TencentCloudSDKException{
         req.setSkipSign(false);
         return this.internalRequest(req, "DescribeCurveData", DescribeCurveDataResponse.class);
+    }
+
+    /**
+     *[身份认证v4](https://docs.cloudbase.net/authentication-v4/introduce)-查询指定自定义OAuth Provider详情
+     * @param req DescribeCustomAuthProviderRequest
+     * @return DescribeCustomAuthProviderResponse
+     * @throws TencentCloudSDKException
+     */
+    public DescribeCustomAuthProviderResponse DescribeCustomAuthProvider(DescribeCustomAuthProviderRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DescribeCustomAuthProvider", DescribeCustomAuthProviderResponse.class);
+    }
+
+    /**
+     *[身份认证v4](https://docs.cloudbase.net/authentication-v4/introduce)-查询当前环境已配置的自定义OAuth Provider，可按Type过滤。
+注：微信小程序、微信公众号、微信开放平台、钉钉和飞书的身份源使用AuthV3版本的[获取第三方身份源列表](https://cloud.tencent.com/document/api/876/129353)接口查询。
+     * @param req DescribeCustomAuthProvidersRequest
+     * @return DescribeCustomAuthProvidersResponse
+     * @throws TencentCloudSDKException
+     */
+    public DescribeCustomAuthProvidersResponse DescribeCustomAuthProviders(DescribeCustomAuthProvidersRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DescribeCustomAuthProviders", DescribeCustomAuthProvidersResponse.class);
     }
 
     /**
@@ -1252,6 +1354,39 @@ public class TcbClient extends AbstractClient{
     }
 
     /**
+     *[身份认证v4](https://docs.cloudbase.net/authentication-v4/introduce)-增量修改当前环境Auth服务配置(PATCH语义，未传字段保持不变)
+     * @param req ModifyAuthConfigRequest
+     * @return ModifyAuthConfigResponse
+     * @throws TencentCloudSDKException
+     */
+    public ModifyAuthConfigResponse ModifyAuthConfig(ModifyAuthConfigRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "ModifyAuthConfig", ModifyAuthConfigResponse.class);
+    }
+
+    /**
+     *[身份认证v4](https://docs.cloudbase.net/authentication-v4/introduce)-把指定Auth邮件模板正文置空以恢复内置默认模板
+     * @param req ModifyAuthEmailTemplateRequest
+     * @return ModifyAuthEmailTemplateResponse
+     * @throws TencentCloudSDKException
+     */
+    public ModifyAuthEmailTemplateResponse ModifyAuthEmailTemplate(ModifyAuthEmailTemplateRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "ModifyAuthEmailTemplate", ModifyAuthEmailTemplateResponse.class);
+    }
+
+    /**
+     *[身份认证v4](https://docs.cloudbase.net/authentication-v4/introduce)-更新认证用户，支持增量PATCH语义、封禁/解封
+     * @param req ModifyAuthUserRequest
+     * @return ModifyAuthUserResponse
+     * @throws TencentCloudSDKException
+     */
+    public ModifyAuthUserResponse ModifyAuthUser(ModifyAuthUserRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "ModifyAuthUser", ModifyAuthUserResponse.class);
+    }
+
+    /**
      *修改客户端配置。采用增量更新策略，仅更新请求中传入的非空字段，未传入的字段保持原值不变。支持修改客户端基本信息（名称、图标、描述、主页地址）、安全域名、允许的 Scope 列表、Token 有效期、会话控制策略及启用状态等配置。
 Id、Secret、CreatedAt、Meta 等字段在该接口中不可修改，当客户端 ID 等于环境 ID 且客户端尚未创建时，将自动创建默认客户端配置。
      * @param req ModifyClientRequest
@@ -1272,6 +1407,18 @@ Id、Secret、CreatedAt、Meta 等字段在该接口中不可修改，当客户�
     public ModifyClsTopicResponse ModifyClsTopic(ModifyClsTopicRequest req) throws TencentCloudSDKException{
         req.setSkipSign(false);
         return this.internalRequest(req, "ModifyClsTopic", ModifyClsTopicResponse.class);
+    }
+
+    /**
+     *[身份认证v4](https://docs.cloudbase.net/authentication-v4/introduce)-增量修改自定义OAuth Provider(PATCH语义)。
+注：微信小程序、微信公众号、微信开放平台、钉钉和飞书的身份源可使用AuthV3版本的[修改第三方身份源](https://cloud.tencent.com/document/api/876/129350)接口来修改。
+     * @param req ModifyCustomAuthProviderRequest
+     * @return ModifyCustomAuthProviderResponse
+     * @throws TencentCloudSDKException
+     */
+    public ModifyCustomAuthProviderResponse ModifyCustomAuthProvider(ModifyCustomAuthProviderRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "ModifyCustomAuthProvider", ModifyCustomAuthProviderResponse.class);
     }
 
     /**

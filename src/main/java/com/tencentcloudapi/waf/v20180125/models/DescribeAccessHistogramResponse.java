@@ -24,21 +24,21 @@ import java.util.HashMap;
 public class DescribeAccessHistogramResponse extends AbstractModel {
 
     /**
-    * 柱状图间隔时间差，单位ms
+    * <p>柱状图间隔时间差，单位ms</p>
     */
     @SerializedName("Interval")
     @Expose
     private Long Interval;
 
     /**
-    * 满足条件的日志条数
+    * <p>满足条件的日志条数</p>
     */
     @SerializedName("TotalCount")
     @Expose
     private Long TotalCount;
 
     /**
-    * 注意：此字段可能返回 null，表示取不到有效值
+    * <p>注意：此字段可能返回 null，表示取不到有效值</p>
     */
     @SerializedName("HistogramInfos")
     @Expose
@@ -52,48 +52,48 @@ public class DescribeAccessHistogramResponse extends AbstractModel {
     private String RequestId;
 
     /**
-     * Get 柱状图间隔时间差，单位ms 
-     * @return Interval 柱状图间隔时间差，单位ms
+     * Get <p>柱状图间隔时间差，单位ms</p> 
+     * @return Interval <p>柱状图间隔时间差，单位ms</p>
      */
     public Long getInterval() {
         return this.Interval;
     }
 
     /**
-     * Set 柱状图间隔时间差，单位ms
-     * @param Interval 柱状图间隔时间差，单位ms
+     * Set <p>柱状图间隔时间差，单位ms</p>
+     * @param Interval <p>柱状图间隔时间差，单位ms</p>
      */
     public void setInterval(Long Interval) {
         this.Interval = Interval;
     }
 
     /**
-     * Get 满足条件的日志条数 
-     * @return TotalCount 满足条件的日志条数
+     * Get <p>满足条件的日志条数</p> 
+     * @return TotalCount <p>满足条件的日志条数</p>
      */
     public Long getTotalCount() {
         return this.TotalCount;
     }
 
     /**
-     * Set 满足条件的日志条数
-     * @param TotalCount 满足条件的日志条数
+     * Set <p>满足条件的日志条数</p>
+     * @param TotalCount <p>满足条件的日志条数</p>
      */
     public void setTotalCount(Long TotalCount) {
         this.TotalCount = TotalCount;
     }
 
     /**
-     * Get 注意：此字段可能返回 null，表示取不到有效值 
-     * @return HistogramInfos 注意：此字段可能返回 null，表示取不到有效值
+     * Get <p>注意：此字段可能返回 null，表示取不到有效值</p> 
+     * @return HistogramInfos <p>注意：此字段可能返回 null，表示取不到有效值</p>
      */
     public AccessHistogramItem [] getHistogramInfos() {
         return this.HistogramInfos;
     }
 
     /**
-     * Set 注意：此字段可能返回 null，表示取不到有效值
-     * @param HistogramInfos 注意：此字段可能返回 null，表示取不到有效值
+     * Set <p>注意：此字段可能返回 null，表示取不到有效值</p>
+     * @param HistogramInfos <p>注意：此字段可能返回 null，表示取不到有效值</p>
      */
     public void setHistogramInfos(AccessHistogramItem [] HistogramInfos) {
         this.HistogramInfos = HistogramInfos;

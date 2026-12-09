@@ -445,6 +445,79 @@ public class JobV1 extends AbstractModel {
     private Boolean IsAlarm;
 
     /**
+    * <p>Session名称</p>
+注意：此字段可能返回 null，表示取不到有效值。
+    */
+    @SerializedName("SessionName")
+    @Expose
+    private String SessionName;
+
+    /**
+    * <p>Session集群SerialId</p>
+注意：此字段可能返回 null，表示取不到有效值。
+    */
+    @SerializedName("SessionClusterSerialId")
+    @Expose
+    private String SessionClusterSerialId;
+
+    /**
+    * <p>运行模式</p><p>枚举值：</p><ul><li>0： 流</li><li>1： 批</li><li>2： 增量</li></ul>
+    */
+    @SerializedName("RunningMode")
+    @Expose
+    private Long RunningMode;
+
+    /**
+    * <p>最近运行状态数组</p>
+    */
+    @SerializedName("RecentStatuses")
+    @Expose
+    private Long [] RecentStatuses;
+
+    /**
+    * <p>作业实例数</p>
+    */
+    @SerializedName("JobInstanceCount")
+    @Expose
+    private Long JobInstanceCount;
+
+    /**
+    * <p>增量作业调度间隔(秒)</p>
+    */
+    @SerializedName("ScheduleInterval")
+    @Expose
+    private Long ScheduleInterval;
+
+    /**
+    * <p>增量作业下次触发时间</p>
+    */
+    @SerializedName("NextRunTime")
+    @Expose
+    private String NextRunTime;
+
+    /**
+    * <p>开启调度</p>
+    */
+    @SerializedName("ScheduleEnabled")
+    @Expose
+    private Long ScheduleEnabled;
+
+    /**
+    * <p>最近运行实例</p>
+    */
+    @SerializedName("RecentInstances")
+    @Expose
+    private RecentInstance [] RecentInstances;
+
+    /**
+    * <p>session集群状态</p><p>枚举值：</p><ul><li>3： 运行中</li><li>1： 停止</li><li>2： 开启中</li><li>4： 开启失败</li></ul>
+注意：此字段可能返回 null，表示取不到有效值。
+    */
+    @SerializedName("SessionClusterStatus")
+    @Expose
+    private Long SessionClusterStatus;
+
+    /**
      * Get <p>作业ID</p>
 注意：此字段可能返回 null，表示取不到有效值。 
      * @return JobId <p>作业ID</p>
@@ -1480,6 +1553,178 @@ public class JobV1 extends AbstractModel {
         this.IsAlarm = IsAlarm;
     }
 
+    /**
+     * Get <p>Session名称</p>
+注意：此字段可能返回 null，表示取不到有效值。 
+     * @return SessionName <p>Session名称</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public String getSessionName() {
+        return this.SessionName;
+    }
+
+    /**
+     * Set <p>Session名称</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     * @param SessionName <p>Session名称</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public void setSessionName(String SessionName) {
+        this.SessionName = SessionName;
+    }
+
+    /**
+     * Get <p>Session集群SerialId</p>
+注意：此字段可能返回 null，表示取不到有效值。 
+     * @return SessionClusterSerialId <p>Session集群SerialId</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public String getSessionClusterSerialId() {
+        return this.SessionClusterSerialId;
+    }
+
+    /**
+     * Set <p>Session集群SerialId</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     * @param SessionClusterSerialId <p>Session集群SerialId</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public void setSessionClusterSerialId(String SessionClusterSerialId) {
+        this.SessionClusterSerialId = SessionClusterSerialId;
+    }
+
+    /**
+     * Get <p>运行模式</p><p>枚举值：</p><ul><li>0： 流</li><li>1： 批</li><li>2： 增量</li></ul> 
+     * @return RunningMode <p>运行模式</p><p>枚举值：</p><ul><li>0： 流</li><li>1： 批</li><li>2： 增量</li></ul>
+     */
+    public Long getRunningMode() {
+        return this.RunningMode;
+    }
+
+    /**
+     * Set <p>运行模式</p><p>枚举值：</p><ul><li>0： 流</li><li>1： 批</li><li>2： 增量</li></ul>
+     * @param RunningMode <p>运行模式</p><p>枚举值：</p><ul><li>0： 流</li><li>1： 批</li><li>2： 增量</li></ul>
+     */
+    public void setRunningMode(Long RunningMode) {
+        this.RunningMode = RunningMode;
+    }
+
+    /**
+     * Get <p>最近运行状态数组</p> 
+     * @return RecentStatuses <p>最近运行状态数组</p>
+     */
+    public Long [] getRecentStatuses() {
+        return this.RecentStatuses;
+    }
+
+    /**
+     * Set <p>最近运行状态数组</p>
+     * @param RecentStatuses <p>最近运行状态数组</p>
+     */
+    public void setRecentStatuses(Long [] RecentStatuses) {
+        this.RecentStatuses = RecentStatuses;
+    }
+
+    /**
+     * Get <p>作业实例数</p> 
+     * @return JobInstanceCount <p>作业实例数</p>
+     */
+    public Long getJobInstanceCount() {
+        return this.JobInstanceCount;
+    }
+
+    /**
+     * Set <p>作业实例数</p>
+     * @param JobInstanceCount <p>作业实例数</p>
+     */
+    public void setJobInstanceCount(Long JobInstanceCount) {
+        this.JobInstanceCount = JobInstanceCount;
+    }
+
+    /**
+     * Get <p>增量作业调度间隔(秒)</p> 
+     * @return ScheduleInterval <p>增量作业调度间隔(秒)</p>
+     */
+    public Long getScheduleInterval() {
+        return this.ScheduleInterval;
+    }
+
+    /**
+     * Set <p>增量作业调度间隔(秒)</p>
+     * @param ScheduleInterval <p>增量作业调度间隔(秒)</p>
+     */
+    public void setScheduleInterval(Long ScheduleInterval) {
+        this.ScheduleInterval = ScheduleInterval;
+    }
+
+    /**
+     * Get <p>增量作业下次触发时间</p> 
+     * @return NextRunTime <p>增量作业下次触发时间</p>
+     */
+    public String getNextRunTime() {
+        return this.NextRunTime;
+    }
+
+    /**
+     * Set <p>增量作业下次触发时间</p>
+     * @param NextRunTime <p>增量作业下次触发时间</p>
+     */
+    public void setNextRunTime(String NextRunTime) {
+        this.NextRunTime = NextRunTime;
+    }
+
+    /**
+     * Get <p>开启调度</p> 
+     * @return ScheduleEnabled <p>开启调度</p>
+     */
+    public Long getScheduleEnabled() {
+        return this.ScheduleEnabled;
+    }
+
+    /**
+     * Set <p>开启调度</p>
+     * @param ScheduleEnabled <p>开启调度</p>
+     */
+    public void setScheduleEnabled(Long ScheduleEnabled) {
+        this.ScheduleEnabled = ScheduleEnabled;
+    }
+
+    /**
+     * Get <p>最近运行实例</p> 
+     * @return RecentInstances <p>最近运行实例</p>
+     */
+    public RecentInstance [] getRecentInstances() {
+        return this.RecentInstances;
+    }
+
+    /**
+     * Set <p>最近运行实例</p>
+     * @param RecentInstances <p>最近运行实例</p>
+     */
+    public void setRecentInstances(RecentInstance [] RecentInstances) {
+        this.RecentInstances = RecentInstances;
+    }
+
+    /**
+     * Get <p>session集群状态</p><p>枚举值：</p><ul><li>3： 运行中</li><li>1： 停止</li><li>2： 开启中</li><li>4： 开启失败</li></ul>
+注意：此字段可能返回 null，表示取不到有效值。 
+     * @return SessionClusterStatus <p>session集群状态</p><p>枚举值：</p><ul><li>3： 运行中</li><li>1： 停止</li><li>2： 开启中</li><li>4： 开启失败</li></ul>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public Long getSessionClusterStatus() {
+        return this.SessionClusterStatus;
+    }
+
+    /**
+     * Set <p>session集群状态</p><p>枚举值：</p><ul><li>3： 运行中</li><li>1： 停止</li><li>2： 开启中</li><li>4： 开启失败</li></ul>
+注意：此字段可能返回 null，表示取不到有效值。
+     * @param SessionClusterStatus <p>session集群状态</p><p>枚举值：</p><ul><li>3： 运行中</li><li>1： 停止</li><li>2： 开启中</li><li>4： 开启失败</li></ul>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public void setSessionClusterStatus(Long SessionClusterStatus) {
+        this.SessionClusterStatus = SessionClusterStatus;
+    }
+
     public JobV1() {
     }
 
@@ -1653,6 +1898,42 @@ public class JobV1 extends AbstractModel {
         if (source.IsAlarm != null) {
             this.IsAlarm = new Boolean(source.IsAlarm);
         }
+        if (source.SessionName != null) {
+            this.SessionName = new String(source.SessionName);
+        }
+        if (source.SessionClusterSerialId != null) {
+            this.SessionClusterSerialId = new String(source.SessionClusterSerialId);
+        }
+        if (source.RunningMode != null) {
+            this.RunningMode = new Long(source.RunningMode);
+        }
+        if (source.RecentStatuses != null) {
+            this.RecentStatuses = new Long[source.RecentStatuses.length];
+            for (int i = 0; i < source.RecentStatuses.length; i++) {
+                this.RecentStatuses[i] = new Long(source.RecentStatuses[i]);
+            }
+        }
+        if (source.JobInstanceCount != null) {
+            this.JobInstanceCount = new Long(source.JobInstanceCount);
+        }
+        if (source.ScheduleInterval != null) {
+            this.ScheduleInterval = new Long(source.ScheduleInterval);
+        }
+        if (source.NextRunTime != null) {
+            this.NextRunTime = new String(source.NextRunTime);
+        }
+        if (source.ScheduleEnabled != null) {
+            this.ScheduleEnabled = new Long(source.ScheduleEnabled);
+        }
+        if (source.RecentInstances != null) {
+            this.RecentInstances = new RecentInstance[source.RecentInstances.length];
+            for (int i = 0; i < source.RecentInstances.length; i++) {
+                this.RecentInstances[i] = new RecentInstance(source.RecentInstances[i]);
+            }
+        }
+        if (source.SessionClusterStatus != null) {
+            this.SessionClusterStatus = new Long(source.SessionClusterStatus);
+        }
     }
 
 
@@ -1714,6 +1995,16 @@ public class JobV1 extends AbstractModel {
         this.setParamSimple(map, prefix + "StartupPoint", this.StartupPoint);
         this.setParamSimple(map, prefix + "IsEvent", this.IsEvent);
         this.setParamSimple(map, prefix + "IsAlarm", this.IsAlarm);
+        this.setParamSimple(map, prefix + "SessionName", this.SessionName);
+        this.setParamSimple(map, prefix + "SessionClusterSerialId", this.SessionClusterSerialId);
+        this.setParamSimple(map, prefix + "RunningMode", this.RunningMode);
+        this.setParamArraySimple(map, prefix + "RecentStatuses.", this.RecentStatuses);
+        this.setParamSimple(map, prefix + "JobInstanceCount", this.JobInstanceCount);
+        this.setParamSimple(map, prefix + "ScheduleInterval", this.ScheduleInterval);
+        this.setParamSimple(map, prefix + "NextRunTime", this.NextRunTime);
+        this.setParamSimple(map, prefix + "ScheduleEnabled", this.ScheduleEnabled);
+        this.setParamArrayObj(map, prefix + "RecentInstances.", this.RecentInstances);
+        this.setParamSimple(map, prefix + "SessionClusterStatus", this.SessionClusterStatus);
 
     }
 }

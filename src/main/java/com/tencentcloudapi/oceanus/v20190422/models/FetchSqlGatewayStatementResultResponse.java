@@ -24,7 +24,7 @@ import java.util.HashMap;
 public class FetchSqlGatewayStatementResultResponse extends AbstractModel {
 
     /**
-    * 错误信息
+    * <p>错误信息</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("ErrorMessage")
@@ -32,7 +32,7 @@ public class FetchSqlGatewayStatementResultResponse extends AbstractModel {
     private String [] ErrorMessage;
 
     /**
-    * 返回类型
+    * <p>返回类型</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("ResultType")
@@ -40,7 +40,7 @@ public class FetchSqlGatewayStatementResultResponse extends AbstractModel {
     private String ResultType;
 
     /**
-    * 是否DQL结果
+    * <p>是否DQL结果</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("IsQueryResult")
@@ -48,7 +48,7 @@ public class FetchSqlGatewayStatementResultResponse extends AbstractModel {
     private Boolean IsQueryResult;
 
     /**
-    * 结果类型
+    * <p>结果类型</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("ResultKind")
@@ -56,7 +56,7 @@ public class FetchSqlGatewayStatementResultResponse extends AbstractModel {
     private String ResultKind;
 
     /**
-    * 结果
+    * <p>结果</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("Results")
@@ -64,12 +64,20 @@ public class FetchSqlGatewayStatementResultResponse extends AbstractModel {
     private StatementResult Results;
 
     /**
-    * 下一次请求的uri
+    * <p>下一次请求的uri</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("NextResultUri")
     @Expose
     private String NextResultUri;
+
+    /**
+    * <p>jobId</p>
+注意：此字段可能返回 null，表示取不到有效值。
+    */
+    @SerializedName("JobID")
+    @Expose
+    private String JobID;
 
     /**
     * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
@@ -79,9 +87,9 @@ public class FetchSqlGatewayStatementResultResponse extends AbstractModel {
     private String RequestId;
 
     /**
-     * Get 错误信息
+     * Get <p>错误信息</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return ErrorMessage 错误信息
+     * @return ErrorMessage <p>错误信息</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public String [] getErrorMessage() {
@@ -89,9 +97,9 @@ public class FetchSqlGatewayStatementResultResponse extends AbstractModel {
     }
 
     /**
-     * Set 错误信息
+     * Set <p>错误信息</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param ErrorMessage 错误信息
+     * @param ErrorMessage <p>错误信息</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setErrorMessage(String [] ErrorMessage) {
@@ -99,9 +107,9 @@ public class FetchSqlGatewayStatementResultResponse extends AbstractModel {
     }
 
     /**
-     * Get 返回类型
+     * Get <p>返回类型</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return ResultType 返回类型
+     * @return ResultType <p>返回类型</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public String getResultType() {
@@ -109,9 +117,9 @@ public class FetchSqlGatewayStatementResultResponse extends AbstractModel {
     }
 
     /**
-     * Set 返回类型
+     * Set <p>返回类型</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param ResultType 返回类型
+     * @param ResultType <p>返回类型</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setResultType(String ResultType) {
@@ -119,9 +127,9 @@ public class FetchSqlGatewayStatementResultResponse extends AbstractModel {
     }
 
     /**
-     * Get 是否DQL结果
+     * Get <p>是否DQL结果</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return IsQueryResult 是否DQL结果
+     * @return IsQueryResult <p>是否DQL结果</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public Boolean getIsQueryResult() {
@@ -129,9 +137,9 @@ public class FetchSqlGatewayStatementResultResponse extends AbstractModel {
     }
 
     /**
-     * Set 是否DQL结果
+     * Set <p>是否DQL结果</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param IsQueryResult 是否DQL结果
+     * @param IsQueryResult <p>是否DQL结果</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setIsQueryResult(Boolean IsQueryResult) {
@@ -139,9 +147,9 @@ public class FetchSqlGatewayStatementResultResponse extends AbstractModel {
     }
 
     /**
-     * Get 结果类型
+     * Get <p>结果类型</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return ResultKind 结果类型
+     * @return ResultKind <p>结果类型</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public String getResultKind() {
@@ -149,9 +157,9 @@ public class FetchSqlGatewayStatementResultResponse extends AbstractModel {
     }
 
     /**
-     * Set 结果类型
+     * Set <p>结果类型</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param ResultKind 结果类型
+     * @param ResultKind <p>结果类型</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setResultKind(String ResultKind) {
@@ -159,9 +167,9 @@ public class FetchSqlGatewayStatementResultResponse extends AbstractModel {
     }
 
     /**
-     * Get 结果
+     * Get <p>结果</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return Results 结果
+     * @return Results <p>结果</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public StatementResult getResults() {
@@ -169,9 +177,9 @@ public class FetchSqlGatewayStatementResultResponse extends AbstractModel {
     }
 
     /**
-     * Set 结果
+     * Set <p>结果</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param Results 结果
+     * @param Results <p>结果</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setResults(StatementResult Results) {
@@ -179,9 +187,9 @@ public class FetchSqlGatewayStatementResultResponse extends AbstractModel {
     }
 
     /**
-     * Get 下一次请求的uri
+     * Get <p>下一次请求的uri</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return NextResultUri 下一次请求的uri
+     * @return NextResultUri <p>下一次请求的uri</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public String getNextResultUri() {
@@ -189,13 +197,33 @@ public class FetchSqlGatewayStatementResultResponse extends AbstractModel {
     }
 
     /**
-     * Set 下一次请求的uri
+     * Set <p>下一次请求的uri</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param NextResultUri 下一次请求的uri
+     * @param NextResultUri <p>下一次请求的uri</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setNextResultUri(String NextResultUri) {
         this.NextResultUri = NextResultUri;
+    }
+
+    /**
+     * Get <p>jobId</p>
+注意：此字段可能返回 null，表示取不到有效值。 
+     * @return JobID <p>jobId</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public String getJobID() {
+        return this.JobID;
+    }
+
+    /**
+     * Set <p>jobId</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     * @param JobID <p>jobId</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public void setJobID(String JobID) {
+        this.JobID = JobID;
     }
 
     /**
@@ -243,6 +271,9 @@ public class FetchSqlGatewayStatementResultResponse extends AbstractModel {
         if (source.NextResultUri != null) {
             this.NextResultUri = new String(source.NextResultUri);
         }
+        if (source.JobID != null) {
+            this.JobID = new String(source.JobID);
+        }
         if (source.RequestId != null) {
             this.RequestId = new String(source.RequestId);
         }
@@ -259,6 +290,7 @@ public class FetchSqlGatewayStatementResultResponse extends AbstractModel {
         this.setParamSimple(map, prefix + "ResultKind", this.ResultKind);
         this.setParamObj(map, prefix + "Results.", this.Results);
         this.setParamSimple(map, prefix + "NextResultUri", this.NextResultUri);
+        this.setParamSimple(map, prefix + "JobID", this.JobID);
         this.setParamSimple(map, prefix + "RequestId", this.RequestId);
 
     }

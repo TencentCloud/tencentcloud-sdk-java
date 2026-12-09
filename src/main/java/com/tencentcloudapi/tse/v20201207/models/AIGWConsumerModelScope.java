@@ -38,6 +38,13 @@ public class AIGWConsumerModelScope extends AbstractModel {
     private String [] AllowList;
 
     /**
+    * <p>模型和供应商明细</p>
+    */
+    @SerializedName("AllowedModels")
+    @Expose
+    private AIGWAllowedModel [] AllowedModels;
+
+    /**
      * Get <p>消费者模型生效范围类型</p><p>枚举值：</p><ul><li>INHERIT： 继承所在消费者组的生效模型范围</li><li>ALLOWLIST： 自定义白名单，必须 ⊆ 所在组针对该资源的生效模型集合</li></ul> 
      * @return ScopeType <p>消费者模型生效范围类型</p><p>枚举值：</p><ul><li>INHERIT： 继承所在消费者组的生效模型范围</li><li>ALLOWLIST： 自定义白名单，必须 ⊆ 所在组针对该资源的生效模型集合</li></ul>
      */
@@ -69,6 +76,22 @@ public class AIGWConsumerModelScope extends AbstractModel {
         this.AllowList = AllowList;
     }
 
+    /**
+     * Get <p>模型和供应商明细</p> 
+     * @return AllowedModels <p>模型和供应商明细</p>
+     */
+    public AIGWAllowedModel [] getAllowedModels() {
+        return this.AllowedModels;
+    }
+
+    /**
+     * Set <p>模型和供应商明细</p>
+     * @param AllowedModels <p>模型和供应商明细</p>
+     */
+    public void setAllowedModels(AIGWAllowedModel [] AllowedModels) {
+        this.AllowedModels = AllowedModels;
+    }
+
     public AIGWConsumerModelScope() {
     }
 
@@ -86,6 +109,12 @@ public class AIGWConsumerModelScope extends AbstractModel {
                 this.AllowList[i] = new String(source.AllowList[i]);
             }
         }
+        if (source.AllowedModels != null) {
+            this.AllowedModels = new AIGWAllowedModel[source.AllowedModels.length];
+            for (int i = 0; i < source.AllowedModels.length; i++) {
+                this.AllowedModels[i] = new AIGWAllowedModel(source.AllowedModels[i]);
+            }
+        }
     }
 
 
@@ -95,6 +124,7 @@ public class AIGWConsumerModelScope extends AbstractModel {
     public void toMap(HashMap<String, String> map, String prefix) {
         this.setParamSimple(map, prefix + "ScopeType", this.ScopeType);
         this.setParamArraySimple(map, prefix + "AllowList.", this.AllowList);
+        this.setParamArrayObj(map, prefix + "AllowedModels.", this.AllowedModels);
 
     }
 }

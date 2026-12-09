@@ -31,7 +31,7 @@ public class CreateCloudNativeAPIGatewayAIServiceSourceRequest extends AbstractM
     private String GatewayId;
 
     /**
-    * <p>来源类型:</p><ul><li>MCPRegistry:  mcp 注册中心</li></ul>
+    * <p>来源类型</p><p>枚举值：</p><ul><li>MCPRegistry： mcp 注册中心</li><li>Database： 数据库</li></ul>
     */
     @SerializedName("SourceType")
     @Expose
@@ -82,16 +82,16 @@ public class CreateCloudNativeAPIGatewayAIServiceSourceRequest extends AbstractM
     }
 
     /**
-     * Get <p>来源类型:</p><ul><li>MCPRegistry:  mcp 注册中心</li></ul> 
-     * @return SourceType <p>来源类型:</p><ul><li>MCPRegistry:  mcp 注册中心</li></ul>
+     * Get <p>来源类型</p><p>枚举值：</p><ul><li>MCPRegistry： mcp 注册中心</li><li>Database： 数据库</li></ul> 
+     * @return SourceType <p>来源类型</p><p>枚举值：</p><ul><li>MCPRegistry： mcp 注册中心</li><li>Database： 数据库</li></ul>
      */
     public String getSourceType() {
         return this.SourceType;
     }
 
     /**
-     * Set <p>来源类型:</p><ul><li>MCPRegistry:  mcp 注册中心</li></ul>
-     * @param SourceType <p>来源类型:</p><ul><li>MCPRegistry:  mcp 注册中心</li></ul>
+     * Set <p>来源类型</p><p>枚举值：</p><ul><li>MCPRegistry： mcp 注册中心</li><li>Database： 数据库</li></ul>
+     * @param SourceType <p>来源类型</p><p>枚举值：</p><ul><li>MCPRegistry： mcp 注册中心</li><li>Database： 数据库</li></ul>
      */
     public void setSourceType(String SourceType) {
         this.SourceType = SourceType;

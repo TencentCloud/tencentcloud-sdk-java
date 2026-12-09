@@ -24,23 +24,23 @@ import java.util.HashMap;
 public class DeleteDomainBatchRequest extends AbstractModel {
 
     /**
-    * 域名数组
+    * <p>域名数组</p>
     */
     @SerializedName("DomainList")
     @Expose
     private String [] DomainList;
 
     /**
-     * Get 域名数组 
-     * @return DomainList 域名数组
+     * Get <p>域名数组</p> 
+     * @return DomainList <p>域名数组</p>
      */
     public String [] getDomainList() {
         return this.DomainList;
     }
 
     /**
-     * Set 域名数组
-     * @param DomainList 域名数组
+     * Set <p>域名数组</p>
+     * @param DomainList <p>域名数组</p>
      */
     public void setDomainList(String [] DomainList) {
         this.DomainList = DomainList;

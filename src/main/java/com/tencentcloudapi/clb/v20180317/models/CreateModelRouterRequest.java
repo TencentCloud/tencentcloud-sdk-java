@@ -185,6 +185,13 @@ public class CreateModelRouterRequest extends AbstractModel {
     private RealtimeConfig RealtimeConfig;
 
     /**
+    * <p>推理总时限，单位秒，取值 1～900，不传默认 300</p><p>取值范围：[30, 900]</p><p>默认值：300</p>
+    */
+    @SerializedName("InferenceTimeoutSeconds")
+    @Expose
+    private Long InferenceTimeoutSeconds;
+
+    /**
      * Get <p>模型路由类型</p><p>枚举值：</p><ul><li>Shared： 共享型</li><li>Enterprise： 企业级</li></ul> 
      * @return ModelRouterType <p>模型路由类型</p><p>枚举值：</p><ul><li>Shared： 共享型</li><li>Enterprise： 企业级</li></ul>
      */
@@ -552,6 +559,22 @@ public class CreateModelRouterRequest extends AbstractModel {
         this.RealtimeConfig = RealtimeConfig;
     }
 
+    /**
+     * Get <p>推理总时限，单位秒，取值 1～900，不传默认 300</p><p>取值范围：[30, 900]</p><p>默认值：300</p> 
+     * @return InferenceTimeoutSeconds <p>推理总时限，单位秒，取值 1～900，不传默认 300</p><p>取值范围：[30, 900]</p><p>默认值：300</p>
+     */
+    public Long getInferenceTimeoutSeconds() {
+        return this.InferenceTimeoutSeconds;
+    }
+
+    /**
+     * Set <p>推理总时限，单位秒，取值 1～900，不传默认 300</p><p>取值范围：[30, 900]</p><p>默认值：300</p>
+     * @param InferenceTimeoutSeconds <p>推理总时限，单位秒，取值 1～900，不传默认 300</p><p>取值范围：[30, 900]</p><p>默认值：300</p>
+     */
+    public void setInferenceTimeoutSeconds(Long InferenceTimeoutSeconds) {
+        this.InferenceTimeoutSeconds = InferenceTimeoutSeconds;
+    }
+
     public CreateModelRouterRequest() {
     }
 
@@ -632,6 +655,9 @@ public class CreateModelRouterRequest extends AbstractModel {
         if (source.RealtimeConfig != null) {
             this.RealtimeConfig = new RealtimeConfig(source.RealtimeConfig);
         }
+        if (source.InferenceTimeoutSeconds != null) {
+            this.InferenceTimeoutSeconds = new Long(source.InferenceTimeoutSeconds);
+        }
     }
 
 
@@ -662,6 +688,7 @@ public class CreateModelRouterRequest extends AbstractModel {
         this.setParamObj(map, prefix + "DecisionsConfig.", this.DecisionsConfig);
         this.setParamObj(map, prefix + "ImageConfig.", this.ImageConfig);
         this.setParamObj(map, prefix + "RealtimeConfig.", this.RealtimeConfig);
+        this.setParamSimple(map, prefix + "InferenceTimeoutSeconds", this.InferenceTimeoutSeconds);
 
     }
 }

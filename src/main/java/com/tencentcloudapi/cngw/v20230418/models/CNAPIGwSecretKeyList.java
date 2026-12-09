@@ -24,49 +24,72 @@ import java.util.HashMap;
 public class CNAPIGwSecretKeyList extends AbstractModel {
 
     /**
-    * 密钥列表
+    * <p>密钥列表</p>
     */
     @SerializedName("SecretKeys")
     @Expose
     private CNAPIGwSecretKey [] SecretKeys;
 
     /**
-    * 总数
+    * <p>总数</p>
     */
     @SerializedName("TotalCount")
     @Expose
     private Long TotalCount;
 
     /**
-     * Get 密钥列表 
-     * @return SecretKeys 密钥列表
+    * <p>当前可见且启用的、7 天内到期的消费者私有 API Key 数量；按基础筛选统计，不受分页及 ExpirationStatus 筛选影响。不适用时为 0。</p>
+    */
+    @SerializedName("ExpiringSoonCount")
+    @Expose
+    private Long ExpiringSoonCount;
+
+    /**
+     * Get <p>密钥列表</p> 
+     * @return SecretKeys <p>密钥列表</p>
      */
     public CNAPIGwSecretKey [] getSecretKeys() {
         return this.SecretKeys;
     }
 
     /**
-     * Set 密钥列表
-     * @param SecretKeys 密钥列表
+     * Set <p>密钥列表</p>
+     * @param SecretKeys <p>密钥列表</p>
      */
     public void setSecretKeys(CNAPIGwSecretKey [] SecretKeys) {
         this.SecretKeys = SecretKeys;
     }
 
     /**
-     * Get 总数 
-     * @return TotalCount 总数
+     * Get <p>总数</p> 
+     * @return TotalCount <p>总数</p>
      */
     public Long getTotalCount() {
         return this.TotalCount;
     }
 
     /**
-     * Set 总数
-     * @param TotalCount 总数
+     * Set <p>总数</p>
+     * @param TotalCount <p>总数</p>
      */
     public void setTotalCount(Long TotalCount) {
         this.TotalCount = TotalCount;
+    }
+
+    /**
+     * Get <p>当前可见且启用的、7 天内到期的消费者私有 API Key 数量；按基础筛选统计，不受分页及 ExpirationStatus 筛选影响。不适用时为 0。</p> 
+     * @return ExpiringSoonCount <p>当前可见且启用的、7 天内到期的消费者私有 API Key 数量；按基础筛选统计，不受分页及 ExpirationStatus 筛选影响。不适用时为 0。</p>
+     */
+    public Long getExpiringSoonCount() {
+        return this.ExpiringSoonCount;
+    }
+
+    /**
+     * Set <p>当前可见且启用的、7 天内到期的消费者私有 API Key 数量；按基础筛选统计，不受分页及 ExpirationStatus 筛选影响。不适用时为 0。</p>
+     * @param ExpiringSoonCount <p>当前可见且启用的、7 天内到期的消费者私有 API Key 数量；按基础筛选统计，不受分页及 ExpirationStatus 筛选影响。不适用时为 0。</p>
+     */
+    public void setExpiringSoonCount(Long ExpiringSoonCount) {
+        this.ExpiringSoonCount = ExpiringSoonCount;
     }
 
     public CNAPIGwSecretKeyList() {
@@ -86,6 +109,9 @@ public class CNAPIGwSecretKeyList extends AbstractModel {
         if (source.TotalCount != null) {
             this.TotalCount = new Long(source.TotalCount);
         }
+        if (source.ExpiringSoonCount != null) {
+            this.ExpiringSoonCount = new Long(source.ExpiringSoonCount);
+        }
     }
 
 
@@ -95,6 +121,7 @@ public class CNAPIGwSecretKeyList extends AbstractModel {
     public void toMap(HashMap<String, String> map, String prefix) {
         this.setParamArrayObj(map, prefix + "SecretKeys.", this.SecretKeys);
         this.setParamSimple(map, prefix + "TotalCount", this.TotalCount);
+        this.setParamSimple(map, prefix + "ExpiringSoonCount", this.ExpiringSoonCount);
 
     }
 }

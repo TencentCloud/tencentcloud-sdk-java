@@ -98,7 +98,7 @@ public class CNAPIGwSecretKey extends AbstractModel {
     private String Name;
 
     /**
-    * <p>OAuth2凭证配置</p>
+    * <p>OAuth凭证配置</p>
     */
     @SerializedName("OAuthCredentialConfig")
     @Expose
@@ -112,7 +112,7 @@ public class CNAPIGwSecretKey extends AbstractModel {
     private AIGWOIDCCredentialConfig OIDCCredentialConfig;
 
     /**
-    * <p>Agent 密钥类型</p>
+    * <p>secret key provider方</p><p>枚举值：</p><ul><li>Dify： Dify</li></ul>
     */
     @SerializedName("Provider")
     @Expose
@@ -154,21 +154,21 @@ public class CNAPIGwSecretKey extends AbstractModel {
     private String Status;
 
     /**
-    * <p>同步状态</p><p>枚举值：</p><ul><li>Fail： 失败</li><li>Success： 成功</li></ul>
+    * <p>同步状态</p>
     */
     @SerializedName("SyncStatus")
     @Expose
     private String SyncStatus;
 
     /**
-    * <p>资源类型</p><p>枚举值：</p><ul><li>Public： 公共</li><li>Private： 私有</li><li>SourceDeleted： 资源删除</li></ul>
+    * <p>来源类型</p>
     */
     @SerializedName("SourceType")
     @Expose
     private String SourceType;
 
     /**
-    * <p>同步版本</p>
+    * <p>已同步版本</p>
     */
     @SerializedName("SyncedVersion")
     @Expose
@@ -250,6 +250,76 @@ public class CNAPIGwSecretKey extends AbstractModel {
     @SerializedName("BatchId")
     @Expose
     private String BatchId;
+
+    /**
+    * <p>最后一个有效整数秒，UTC RFC3339；其后一秒起到期。永久或不适用时为空字符串。</p>
+    */
+    @SerializedName("ExpireTime")
+    @Expose
+    private String ExpireTime;
+
+    /**
+    * <p>到期日，按 ExpireTimeZone 返回 YYYY-MM-DD；永久或不适用时为空字符串。</p>
+    */
+    @SerializedName("ExpireDate")
+    @Expose
+    private String ExpireDate;
+
+    /**
+    * <p>到期时间的 IANA 时区，如 Asia/Shanghai；永久或不适用时为空字符串。</p>
+    */
+    @SerializedName("ExpireTimeZone")
+    @Expose
+    private String ExpireTimeZone;
+
+    /**
+    * <p>到期前提醒天数，降序排列；无提醒、永久或不适用时为空数组。</p>
+    */
+    @SerializedName("ReminderDays")
+    @Expose
+    private Long [] ReminderDays;
+
+    /**
+    * <p>有效期乐观锁版本，修改时作为 ExpectedExpireVersion 传回；不适用时为 0。</p>
+    */
+    @SerializedName("ExpireVersion")
+    @Expose
+    private Long ExpireVersion;
+
+    /**
+    * <p>有效期状态：NotApplicable、Permanent、Valid、ExpiringSoon、Expired；ExpiringSoon 表示剩余有效期不超过 7 天。</p>
+    */
+    @SerializedName("ExpirationStatus")
+    @Expose
+    private String ExpirationStatus;
+
+    /**
+    * <p>有效期配置同步状态：NotApplicable、Pending、CPApplied、Failed。CPApplied 表示控制面应用完成，不代表全部数据面已确认。</p>
+    */
+    @SerializedName("ExpirationSyncStatus")
+    @Expose
+    private String ExpirationSyncStatus;
+
+    /**
+    * <p>禁用原因：空字符串、Manual、Expired、Unknown。</p>
+    */
+    @SerializedName("DisableReason")
+    @Expose
+    private String DisableReason;
+
+    /**
+    * <p>恢复启用时间，UTC RFC3339；无记录或不适用时为空字符串。</p>
+    */
+    @SerializedName("RecoveryTime")
+    @Expose
+    private String RecoveryTime;
+
+    /**
+    * <p>是否允许通过专用查看接口读取 API Key 明文；综合密钥状态、到期状态与当前调用方权限判断。</p>
+    */
+    @SerializedName("CanRevealSecretValue")
+    @Expose
+    private Boolean CanRevealSecretValue;
 
     /**
      * Get <p>绑定数</p> 
@@ -428,16 +498,16 @@ public class CNAPIGwSecretKey extends AbstractModel {
     }
 
     /**
-     * Get <p>OAuth2凭证配置</p> 
-     * @return OAuthCredentialConfig <p>OAuth2凭证配置</p>
+     * Get <p>OAuth凭证配置</p> 
+     * @return OAuthCredentialConfig <p>OAuth凭证配置</p>
      */
     public AIGWOAuthCredentialConfig getOAuthCredentialConfig() {
         return this.OAuthCredentialConfig;
     }
 
     /**
-     * Set <p>OAuth2凭证配置</p>
-     * @param OAuthCredentialConfig <p>OAuth2凭证配置</p>
+     * Set <p>OAuth凭证配置</p>
+     * @param OAuthCredentialConfig <p>OAuth凭证配置</p>
      */
     public void setOAuthCredentialConfig(AIGWOAuthCredentialConfig OAuthCredentialConfig) {
         this.OAuthCredentialConfig = OAuthCredentialConfig;
@@ -460,16 +530,16 @@ public class CNAPIGwSecretKey extends AbstractModel {
     }
 
     /**
-     * Get <p>Agent 密钥类型</p> 
-     * @return Provider <p>Agent 密钥类型</p>
+     * Get <p>secret key provider方</p><p>枚举值：</p><ul><li>Dify： Dify</li></ul> 
+     * @return Provider <p>secret key provider方</p><p>枚举值：</p><ul><li>Dify： Dify</li></ul>
      */
     public String getProvider() {
         return this.Provider;
     }
 
     /**
-     * Set <p>Agent 密钥类型</p>
-     * @param Provider <p>Agent 密钥类型</p>
+     * Set <p>secret key provider方</p><p>枚举值：</p><ul><li>Dify： Dify</li></ul>
+     * @param Provider <p>secret key provider方</p><p>枚举值：</p><ul><li>Dify： Dify</li></ul>
      */
     public void setProvider(String Provider) {
         this.Provider = Provider;
@@ -556,48 +626,48 @@ public class CNAPIGwSecretKey extends AbstractModel {
     }
 
     /**
-     * Get <p>同步状态</p><p>枚举值：</p><ul><li>Fail： 失败</li><li>Success： 成功</li></ul> 
-     * @return SyncStatus <p>同步状态</p><p>枚举值：</p><ul><li>Fail： 失败</li><li>Success： 成功</li></ul>
+     * Get <p>同步状态</p> 
+     * @return SyncStatus <p>同步状态</p>
      */
     public String getSyncStatus() {
         return this.SyncStatus;
     }
 
     /**
-     * Set <p>同步状态</p><p>枚举值：</p><ul><li>Fail： 失败</li><li>Success： 成功</li></ul>
-     * @param SyncStatus <p>同步状态</p><p>枚举值：</p><ul><li>Fail： 失败</li><li>Success： 成功</li></ul>
+     * Set <p>同步状态</p>
+     * @param SyncStatus <p>同步状态</p>
      */
     public void setSyncStatus(String SyncStatus) {
         this.SyncStatus = SyncStatus;
     }
 
     /**
-     * Get <p>资源类型</p><p>枚举值：</p><ul><li>Public： 公共</li><li>Private： 私有</li><li>SourceDeleted： 资源删除</li></ul> 
-     * @return SourceType <p>资源类型</p><p>枚举值：</p><ul><li>Public： 公共</li><li>Private： 私有</li><li>SourceDeleted： 资源删除</li></ul>
+     * Get <p>来源类型</p> 
+     * @return SourceType <p>来源类型</p>
      */
     public String getSourceType() {
         return this.SourceType;
     }
 
     /**
-     * Set <p>资源类型</p><p>枚举值：</p><ul><li>Public： 公共</li><li>Private： 私有</li><li>SourceDeleted： 资源删除</li></ul>
-     * @param SourceType <p>资源类型</p><p>枚举值：</p><ul><li>Public： 公共</li><li>Private： 私有</li><li>SourceDeleted： 资源删除</li></ul>
+     * Set <p>来源类型</p>
+     * @param SourceType <p>来源类型</p>
      */
     public void setSourceType(String SourceType) {
         this.SourceType = SourceType;
     }
 
     /**
-     * Get <p>同步版本</p> 
-     * @return SyncedVersion <p>同步版本</p>
+     * Get <p>已同步版本</p> 
+     * @return SyncedVersion <p>已同步版本</p>
      */
     public String getSyncedVersion() {
         return this.SyncedVersion;
     }
 
     /**
-     * Set <p>同步版本</p>
-     * @param SyncedVersion <p>同步版本</p>
+     * Set <p>已同步版本</p>
+     * @param SyncedVersion <p>已同步版本</p>
      */
     public void setSyncedVersion(String SyncedVersion) {
         this.SyncedVersion = SyncedVersion;
@@ -779,6 +849,166 @@ public class CNAPIGwSecretKey extends AbstractModel {
         this.BatchId = BatchId;
     }
 
+    /**
+     * Get <p>最后一个有效整数秒，UTC RFC3339；其后一秒起到期。永久或不适用时为空字符串。</p> 
+     * @return ExpireTime <p>最后一个有效整数秒，UTC RFC3339；其后一秒起到期。永久或不适用时为空字符串。</p>
+     */
+    public String getExpireTime() {
+        return this.ExpireTime;
+    }
+
+    /**
+     * Set <p>最后一个有效整数秒，UTC RFC3339；其后一秒起到期。永久或不适用时为空字符串。</p>
+     * @param ExpireTime <p>最后一个有效整数秒，UTC RFC3339；其后一秒起到期。永久或不适用时为空字符串。</p>
+     */
+    public void setExpireTime(String ExpireTime) {
+        this.ExpireTime = ExpireTime;
+    }
+
+    /**
+     * Get <p>到期日，按 ExpireTimeZone 返回 YYYY-MM-DD；永久或不适用时为空字符串。</p> 
+     * @return ExpireDate <p>到期日，按 ExpireTimeZone 返回 YYYY-MM-DD；永久或不适用时为空字符串。</p>
+     */
+    public String getExpireDate() {
+        return this.ExpireDate;
+    }
+
+    /**
+     * Set <p>到期日，按 ExpireTimeZone 返回 YYYY-MM-DD；永久或不适用时为空字符串。</p>
+     * @param ExpireDate <p>到期日，按 ExpireTimeZone 返回 YYYY-MM-DD；永久或不适用时为空字符串。</p>
+     */
+    public void setExpireDate(String ExpireDate) {
+        this.ExpireDate = ExpireDate;
+    }
+
+    /**
+     * Get <p>到期时间的 IANA 时区，如 Asia/Shanghai；永久或不适用时为空字符串。</p> 
+     * @return ExpireTimeZone <p>到期时间的 IANA 时区，如 Asia/Shanghai；永久或不适用时为空字符串。</p>
+     */
+    public String getExpireTimeZone() {
+        return this.ExpireTimeZone;
+    }
+
+    /**
+     * Set <p>到期时间的 IANA 时区，如 Asia/Shanghai；永久或不适用时为空字符串。</p>
+     * @param ExpireTimeZone <p>到期时间的 IANA 时区，如 Asia/Shanghai；永久或不适用时为空字符串。</p>
+     */
+    public void setExpireTimeZone(String ExpireTimeZone) {
+        this.ExpireTimeZone = ExpireTimeZone;
+    }
+
+    /**
+     * Get <p>到期前提醒天数，降序排列；无提醒、永久或不适用时为空数组。</p> 
+     * @return ReminderDays <p>到期前提醒天数，降序排列；无提醒、永久或不适用时为空数组。</p>
+     */
+    public Long [] getReminderDays() {
+        return this.ReminderDays;
+    }
+
+    /**
+     * Set <p>到期前提醒天数，降序排列；无提醒、永久或不适用时为空数组。</p>
+     * @param ReminderDays <p>到期前提醒天数，降序排列；无提醒、永久或不适用时为空数组。</p>
+     */
+    public void setReminderDays(Long [] ReminderDays) {
+        this.ReminderDays = ReminderDays;
+    }
+
+    /**
+     * Get <p>有效期乐观锁版本，修改时作为 ExpectedExpireVersion 传回；不适用时为 0。</p> 
+     * @return ExpireVersion <p>有效期乐观锁版本，修改时作为 ExpectedExpireVersion 传回；不适用时为 0。</p>
+     */
+    public Long getExpireVersion() {
+        return this.ExpireVersion;
+    }
+
+    /**
+     * Set <p>有效期乐观锁版本，修改时作为 ExpectedExpireVersion 传回；不适用时为 0。</p>
+     * @param ExpireVersion <p>有效期乐观锁版本，修改时作为 ExpectedExpireVersion 传回；不适用时为 0。</p>
+     */
+    public void setExpireVersion(Long ExpireVersion) {
+        this.ExpireVersion = ExpireVersion;
+    }
+
+    /**
+     * Get <p>有效期状态：NotApplicable、Permanent、Valid、ExpiringSoon、Expired；ExpiringSoon 表示剩余有效期不超过 7 天。</p> 
+     * @return ExpirationStatus <p>有效期状态：NotApplicable、Permanent、Valid、ExpiringSoon、Expired；ExpiringSoon 表示剩余有效期不超过 7 天。</p>
+     */
+    public String getExpirationStatus() {
+        return this.ExpirationStatus;
+    }
+
+    /**
+     * Set <p>有效期状态：NotApplicable、Permanent、Valid、ExpiringSoon、Expired；ExpiringSoon 表示剩余有效期不超过 7 天。</p>
+     * @param ExpirationStatus <p>有效期状态：NotApplicable、Permanent、Valid、ExpiringSoon、Expired；ExpiringSoon 表示剩余有效期不超过 7 天。</p>
+     */
+    public void setExpirationStatus(String ExpirationStatus) {
+        this.ExpirationStatus = ExpirationStatus;
+    }
+
+    /**
+     * Get <p>有效期配置同步状态：NotApplicable、Pending、CPApplied、Failed。CPApplied 表示控制面应用完成，不代表全部数据面已确认。</p> 
+     * @return ExpirationSyncStatus <p>有效期配置同步状态：NotApplicable、Pending、CPApplied、Failed。CPApplied 表示控制面应用完成，不代表全部数据面已确认。</p>
+     */
+    public String getExpirationSyncStatus() {
+        return this.ExpirationSyncStatus;
+    }
+
+    /**
+     * Set <p>有效期配置同步状态：NotApplicable、Pending、CPApplied、Failed。CPApplied 表示控制面应用完成，不代表全部数据面已确认。</p>
+     * @param ExpirationSyncStatus <p>有效期配置同步状态：NotApplicable、Pending、CPApplied、Failed。CPApplied 表示控制面应用完成，不代表全部数据面已确认。</p>
+     */
+    public void setExpirationSyncStatus(String ExpirationSyncStatus) {
+        this.ExpirationSyncStatus = ExpirationSyncStatus;
+    }
+
+    /**
+     * Get <p>禁用原因：空字符串、Manual、Expired、Unknown。</p> 
+     * @return DisableReason <p>禁用原因：空字符串、Manual、Expired、Unknown。</p>
+     */
+    public String getDisableReason() {
+        return this.DisableReason;
+    }
+
+    /**
+     * Set <p>禁用原因：空字符串、Manual、Expired、Unknown。</p>
+     * @param DisableReason <p>禁用原因：空字符串、Manual、Expired、Unknown。</p>
+     */
+    public void setDisableReason(String DisableReason) {
+        this.DisableReason = DisableReason;
+    }
+
+    /**
+     * Get <p>恢复启用时间，UTC RFC3339；无记录或不适用时为空字符串。</p> 
+     * @return RecoveryTime <p>恢复启用时间，UTC RFC3339；无记录或不适用时为空字符串。</p>
+     */
+    public String getRecoveryTime() {
+        return this.RecoveryTime;
+    }
+
+    /**
+     * Set <p>恢复启用时间，UTC RFC3339；无记录或不适用时为空字符串。</p>
+     * @param RecoveryTime <p>恢复启用时间，UTC RFC3339；无记录或不适用时为空字符串。</p>
+     */
+    public void setRecoveryTime(String RecoveryTime) {
+        this.RecoveryTime = RecoveryTime;
+    }
+
+    /**
+     * Get <p>是否允许通过专用查看接口读取 API Key 明文；综合密钥状态、到期状态与当前调用方权限判断。</p> 
+     * @return CanRevealSecretValue <p>是否允许通过专用查看接口读取 API Key 明文；综合密钥状态、到期状态与当前调用方权限判断。</p>
+     */
+    public Boolean getCanRevealSecretValue() {
+        return this.CanRevealSecretValue;
+    }
+
+    /**
+     * Set <p>是否允许通过专用查看接口读取 API Key 明文；综合密钥状态、到期状态与当前调用方权限判断。</p>
+     * @param CanRevealSecretValue <p>是否允许通过专用查看接口读取 API Key 明文；综合密钥状态、到期状态与当前调用方权限判断。</p>
+     */
+    public void setCanRevealSecretValue(Boolean CanRevealSecretValue) {
+        this.CanRevealSecretValue = CanRevealSecretValue;
+    }
+
     public CNAPIGwSecretKey() {
     }
 
@@ -889,6 +1119,39 @@ public class CNAPIGwSecretKey extends AbstractModel {
         if (source.BatchId != null) {
             this.BatchId = new String(source.BatchId);
         }
+        if (source.ExpireTime != null) {
+            this.ExpireTime = new String(source.ExpireTime);
+        }
+        if (source.ExpireDate != null) {
+            this.ExpireDate = new String(source.ExpireDate);
+        }
+        if (source.ExpireTimeZone != null) {
+            this.ExpireTimeZone = new String(source.ExpireTimeZone);
+        }
+        if (source.ReminderDays != null) {
+            this.ReminderDays = new Long[source.ReminderDays.length];
+            for (int i = 0; i < source.ReminderDays.length; i++) {
+                this.ReminderDays[i] = new Long(source.ReminderDays[i]);
+            }
+        }
+        if (source.ExpireVersion != null) {
+            this.ExpireVersion = new Long(source.ExpireVersion);
+        }
+        if (source.ExpirationStatus != null) {
+            this.ExpirationStatus = new String(source.ExpirationStatus);
+        }
+        if (source.ExpirationSyncStatus != null) {
+            this.ExpirationSyncStatus = new String(source.ExpirationSyncStatus);
+        }
+        if (source.DisableReason != null) {
+            this.DisableReason = new String(source.DisableReason);
+        }
+        if (source.RecoveryTime != null) {
+            this.RecoveryTime = new String(source.RecoveryTime);
+        }
+        if (source.CanRevealSecretValue != null) {
+            this.CanRevealSecretValue = new Boolean(source.CanRevealSecretValue);
+        }
     }
 
 
@@ -928,6 +1191,16 @@ public class CNAPIGwSecretKey extends AbstractModel {
         this.setParamSimple(map, prefix + "CredentialGenerateType", this.CredentialGenerateType);
         this.setParamSimple(map, prefix + "CreationSource", this.CreationSource);
         this.setParamSimple(map, prefix + "BatchId", this.BatchId);
+        this.setParamSimple(map, prefix + "ExpireTime", this.ExpireTime);
+        this.setParamSimple(map, prefix + "ExpireDate", this.ExpireDate);
+        this.setParamSimple(map, prefix + "ExpireTimeZone", this.ExpireTimeZone);
+        this.setParamArraySimple(map, prefix + "ReminderDays.", this.ReminderDays);
+        this.setParamSimple(map, prefix + "ExpireVersion", this.ExpireVersion);
+        this.setParamSimple(map, prefix + "ExpirationStatus", this.ExpirationStatus);
+        this.setParamSimple(map, prefix + "ExpirationSyncStatus", this.ExpirationSyncStatus);
+        this.setParamSimple(map, prefix + "DisableReason", this.DisableReason);
+        this.setParamSimple(map, prefix + "RecoveryTime", this.RecoveryTime);
+        this.setParamSimple(map, prefix + "CanRevealSecretValue", this.CanRevealSecretValue);
 
     }
 }

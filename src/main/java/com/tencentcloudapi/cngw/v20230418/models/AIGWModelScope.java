@@ -45,6 +45,27 @@ public class AIGWModelScope extends AbstractModel {
     private String [] MagRefs;
 
     /**
+    * <p>允许访问的模型与供应商列表；设置后以该列表作为模型范围。</p>
+    */
+    @SerializedName("AllowedModels")
+    @Expose
+    private AIGWAllowedModel [] AllowedModels;
+
+    /**
+    * <p>ALL 或 MAG 范围的统一时间窗，与 ModelTimeWindows 互斥。</p>
+    */
+    @SerializedName("TimeWindow")
+    @Expose
+    private AIGWTimeWindowConfig TimeWindow;
+
+    /**
+    * <p>ALLOWLIST 范围内各模型与供应商组合的时间窗。</p>
+    */
+    @SerializedName("ModelTimeWindows")
+    @Expose
+    private AIGWModelTimeWindow [] ModelTimeWindows;
+
+    /**
      * Get <p>范围类型</p><p>枚举值：</p><ul><li>ALL： 允许全部访问</li><li>ALLOWLIST： 允许访问的模型列表</li><li>MAG： 模型访问组</li></ul> 
      * @return ScopeType <p>范围类型</p><p>枚举值：</p><ul><li>ALL： 允许全部访问</li><li>ALLOWLIST： 允许访问的模型列表</li><li>MAG： 模型访问组</li></ul>
      */
@@ -92,6 +113,54 @@ public class AIGWModelScope extends AbstractModel {
         this.MagRefs = MagRefs;
     }
 
+    /**
+     * Get <p>允许访问的模型与供应商列表；设置后以该列表作为模型范围。</p> 
+     * @return AllowedModels <p>允许访问的模型与供应商列表；设置后以该列表作为模型范围。</p>
+     */
+    public AIGWAllowedModel [] getAllowedModels() {
+        return this.AllowedModels;
+    }
+
+    /**
+     * Set <p>允许访问的模型与供应商列表；设置后以该列表作为模型范围。</p>
+     * @param AllowedModels <p>允许访问的模型与供应商列表；设置后以该列表作为模型范围。</p>
+     */
+    public void setAllowedModels(AIGWAllowedModel [] AllowedModels) {
+        this.AllowedModels = AllowedModels;
+    }
+
+    /**
+     * Get <p>ALL 或 MAG 范围的统一时间窗，与 ModelTimeWindows 互斥。</p> 
+     * @return TimeWindow <p>ALL 或 MAG 范围的统一时间窗，与 ModelTimeWindows 互斥。</p>
+     */
+    public AIGWTimeWindowConfig getTimeWindow() {
+        return this.TimeWindow;
+    }
+
+    /**
+     * Set <p>ALL 或 MAG 范围的统一时间窗，与 ModelTimeWindows 互斥。</p>
+     * @param TimeWindow <p>ALL 或 MAG 范围的统一时间窗，与 ModelTimeWindows 互斥。</p>
+     */
+    public void setTimeWindow(AIGWTimeWindowConfig TimeWindow) {
+        this.TimeWindow = TimeWindow;
+    }
+
+    /**
+     * Get <p>ALLOWLIST 范围内各模型与供应商组合的时间窗。</p> 
+     * @return ModelTimeWindows <p>ALLOWLIST 范围内各模型与供应商组合的时间窗。</p>
+     */
+    public AIGWModelTimeWindow [] getModelTimeWindows() {
+        return this.ModelTimeWindows;
+    }
+
+    /**
+     * Set <p>ALLOWLIST 范围内各模型与供应商组合的时间窗。</p>
+     * @param ModelTimeWindows <p>ALLOWLIST 范围内各模型与供应商组合的时间窗。</p>
+     */
+    public void setModelTimeWindows(AIGWModelTimeWindow [] ModelTimeWindows) {
+        this.ModelTimeWindows = ModelTimeWindows;
+    }
+
     public AIGWModelScope() {
     }
 
@@ -115,6 +184,21 @@ public class AIGWModelScope extends AbstractModel {
                 this.MagRefs[i] = new String(source.MagRefs[i]);
             }
         }
+        if (source.AllowedModels != null) {
+            this.AllowedModels = new AIGWAllowedModel[source.AllowedModels.length];
+            for (int i = 0; i < source.AllowedModels.length; i++) {
+                this.AllowedModels[i] = new AIGWAllowedModel(source.AllowedModels[i]);
+            }
+        }
+        if (source.TimeWindow != null) {
+            this.TimeWindow = new AIGWTimeWindowConfig(source.TimeWindow);
+        }
+        if (source.ModelTimeWindows != null) {
+            this.ModelTimeWindows = new AIGWModelTimeWindow[source.ModelTimeWindows.length];
+            for (int i = 0; i < source.ModelTimeWindows.length; i++) {
+                this.ModelTimeWindows[i] = new AIGWModelTimeWindow(source.ModelTimeWindows[i]);
+            }
+        }
     }
 
 
@@ -125,6 +209,9 @@ public class AIGWModelScope extends AbstractModel {
         this.setParamSimple(map, prefix + "ScopeType", this.ScopeType);
         this.setParamArraySimple(map, prefix + "AllowList.", this.AllowList);
         this.setParamArraySimple(map, prefix + "MagRefs.", this.MagRefs);
+        this.setParamArrayObj(map, prefix + "AllowedModels.", this.AllowedModels);
+        this.setParamObj(map, prefix + "TimeWindow.", this.TimeWindow);
+        this.setParamArrayObj(map, prefix + "ModelTimeWindows.", this.ModelTimeWindows);
 
     }
 }

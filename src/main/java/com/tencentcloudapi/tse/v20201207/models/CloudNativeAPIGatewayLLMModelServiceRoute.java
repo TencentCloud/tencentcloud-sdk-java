@@ -24,7 +24,7 @@ import java.util.HashMap;
 public class CloudNativeAPIGatewayLLMModelServiceRoute extends AbstractModel {
 
     /**
-    * <p>生效的路由算法类型：权重路由，模型名称路由、参数路由等Weighted/ModelName/Query (预留多个，暂时只能填写一个)</p>
+    * <p>生效的路由策略，数组中必须恰好填写一项。顶层支持 Weighted（权重）、ModelName（模型名称）、IntentRoute（意图识别）、LatencyPriority（延迟优先）、TokenLengthRoute（Token 长度）、CacheAwareRoute（缓存感知）和 Auto（智能路由）。TokenLengthRoute 的二级目标支持 ModelService（固定模型服务）、Weighted 和 LatencyPriority。选择 Auto 时须填写 AutoRouteConfig，网关版本须为 3.9.9 或更高并支持智能路由。开启 AUTO 智能压缩时，场景须为文本生成（Chat）。</p>
     */
     @SerializedName("SelectedTypes")
     @Expose
@@ -66,23 +66,45 @@ public class CloudNativeAPIGatewayLLMModelServiceRoute extends AbstractModel {
     private AIGWCacheAwareRouteConfig CacheAwareRouteConfig;
 
     /**
-    * <p>按请求 Token 长度选择模型服务的路由配置。</p>
+    * <p>token 长度路</p>
     */
     @SerializedName("TokenLengthRouteConfig")
     @Expose
     private AIGWTokenLengthRoute TokenLengthRouteConfig;
 
     /**
-     * Get <p>生效的路由算法类型：权重路由，模型名称路由、参数路由等Weighted/ModelName/Query (预留多个，暂时只能填写一个)</p> 
-     * @return SelectedTypes <p>生效的路由算法类型：权重路由，模型名称路由、参数路由等Weighted/ModelName/Query (预留多个，暂时只能填写一个)</p>
+    * <p>路由会话亲和配置</p>
+    */
+    @SerializedName("RouteSessionAffinityConfig")
+    @Expose
+    private AIGWRouteSessionAffinityConfig RouteSessionAffinityConfig;
+
+    /**
+    * <p>AUTO 智能路由配置。SelectedTypes 为 Auto 时必填。</p>
+    */
+    @SerializedName("AutoRouteConfig")
+    @Expose
+    private AIGWAutoRouteConfig AutoRouteConfig;
+
+    /**
+    * <p>模型名称匹配是否忽略大小写。开启后按 ModelName 路由时，请求模型名与 MatchModelName 规则比较不区分大小写。仅网关版本 &gt;= 3.9.9 支持，低版本返回该字段为 null。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+    */
+    @SerializedName("CaseInsensitive")
+    @Expose
+    private Boolean CaseInsensitive;
+
+    /**
+     * Get <p>生效的路由策略，数组中必须恰好填写一项。顶层支持 Weighted（权重）、ModelName（模型名称）、IntentRoute（意图识别）、LatencyPriority（延迟优先）、TokenLengthRoute（Token 长度）、CacheAwareRoute（缓存感知）和 Auto（智能路由）。TokenLengthRoute 的二级目标支持 ModelService（固定模型服务）、Weighted 和 LatencyPriority。选择 Auto 时须填写 AutoRouteConfig，网关版本须为 3.9.9 或更高并支持智能路由。开启 AUTO 智能压缩时，场景须为文本生成（Chat）。</p> 
+     * @return SelectedTypes <p>生效的路由策略，数组中必须恰好填写一项。顶层支持 Weighted（权重）、ModelName（模型名称）、IntentRoute（意图识别）、LatencyPriority（延迟优先）、TokenLengthRoute（Token 长度）、CacheAwareRoute（缓存感知）和 Auto（智能路由）。TokenLengthRoute 的二级目标支持 ModelService（固定模型服务）、Weighted 和 LatencyPriority。选择 Auto 时须填写 AutoRouteConfig，网关版本须为 3.9.9 或更高并支持智能路由。开启 AUTO 智能压缩时，场景须为文本生成（Chat）。</p>
      */
     public String [] getSelectedTypes() {
         return this.SelectedTypes;
     }
 
     /**
-     * Set <p>生效的路由算法类型：权重路由，模型名称路由、参数路由等Weighted/ModelName/Query (预留多个，暂时只能填写一个)</p>
-     * @param SelectedTypes <p>生效的路由算法类型：权重路由，模型名称路由、参数路由等Weighted/ModelName/Query (预留多个，暂时只能填写一个)</p>
+     * Set <p>生效的路由策略，数组中必须恰好填写一项。顶层支持 Weighted（权重）、ModelName（模型名称）、IntentRoute（意图识别）、LatencyPriority（延迟优先）、TokenLengthRoute（Token 长度）、CacheAwareRoute（缓存感知）和 Auto（智能路由）。TokenLengthRoute 的二级目标支持 ModelService（固定模型服务）、Weighted 和 LatencyPriority。选择 Auto 时须填写 AutoRouteConfig，网关版本须为 3.9.9 或更高并支持智能路由。开启 AUTO 智能压缩时，场景须为文本生成（Chat）。</p>
+     * @param SelectedTypes <p>生效的路由策略，数组中必须恰好填写一项。顶层支持 Weighted（权重）、ModelName（模型名称）、IntentRoute（意图识别）、LatencyPriority（延迟优先）、TokenLengthRoute（Token 长度）、CacheAwareRoute（缓存感知）和 Auto（智能路由）。TokenLengthRoute 的二级目标支持 ModelService（固定模型服务）、Weighted 和 LatencyPriority。选择 Auto 时须填写 AutoRouteConfig，网关版本须为 3.9.9 或更高并支持智能路由。开启 AUTO 智能压缩时，场景须为文本生成（Chat）。</p>
      */
     public void setSelectedTypes(String [] SelectedTypes) {
         this.SelectedTypes = SelectedTypes;
@@ -169,19 +191,71 @@ public class CloudNativeAPIGatewayLLMModelServiceRoute extends AbstractModel {
     }
 
     /**
-     * Get <p>按请求 Token 长度选择模型服务的路由配置。</p> 
-     * @return TokenLengthRouteConfig <p>按请求 Token 长度选择模型服务的路由配置。</p>
+     * Get <p>token 长度路</p> 
+     * @return TokenLengthRouteConfig <p>token 长度路</p>
      */
     public AIGWTokenLengthRoute getTokenLengthRouteConfig() {
         return this.TokenLengthRouteConfig;
     }
 
     /**
-     * Set <p>按请求 Token 长度选择模型服务的路由配置。</p>
-     * @param TokenLengthRouteConfig <p>按请求 Token 长度选择模型服务的路由配置。</p>
+     * Set <p>token 长度路</p>
+     * @param TokenLengthRouteConfig <p>token 长度路</p>
      */
     public void setTokenLengthRouteConfig(AIGWTokenLengthRoute TokenLengthRouteConfig) {
         this.TokenLengthRouteConfig = TokenLengthRouteConfig;
+    }
+
+    /**
+     * Get <p>路由会话亲和配置</p> 
+     * @return RouteSessionAffinityConfig <p>路由会话亲和配置</p>
+     */
+    public AIGWRouteSessionAffinityConfig getRouteSessionAffinityConfig() {
+        return this.RouteSessionAffinityConfig;
+    }
+
+    /**
+     * Set <p>路由会话亲和配置</p>
+     * @param RouteSessionAffinityConfig <p>路由会话亲和配置</p>
+     */
+    public void setRouteSessionAffinityConfig(AIGWRouteSessionAffinityConfig RouteSessionAffinityConfig) {
+        this.RouteSessionAffinityConfig = RouteSessionAffinityConfig;
+    }
+
+    /**
+     * Get <p>AUTO 智能路由配置。SelectedTypes 为 Auto 时必填。</p> 
+     * @return AutoRouteConfig <p>AUTO 智能路由配置。SelectedTypes 为 Auto 时必填。</p>
+     */
+    public AIGWAutoRouteConfig getAutoRouteConfig() {
+        return this.AutoRouteConfig;
+    }
+
+    /**
+     * Set <p>AUTO 智能路由配置。SelectedTypes 为 Auto 时必填。</p>
+     * @param AutoRouteConfig <p>AUTO 智能路由配置。SelectedTypes 为 Auto 时必填。</p>
+     */
+    public void setAutoRouteConfig(AIGWAutoRouteConfig AutoRouteConfig) {
+        this.AutoRouteConfig = AutoRouteConfig;
+    }
+
+    /**
+     * Get <p>模型名称匹配是否忽略大小写。开启后按 ModelName 路由时，请求模型名与 MatchModelName 规则比较不区分大小写。仅网关版本 &gt;= 3.9.9 支持，低版本返回该字段为 null。</p>
+注意：此字段可能返回 null，表示取不到有效值。 
+     * @return CaseInsensitive <p>模型名称匹配是否忽略大小写。开启后按 ModelName 路由时，请求模型名与 MatchModelName 规则比较不区分大小写。仅网关版本 &gt;= 3.9.9 支持，低版本返回该字段为 null。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public Boolean getCaseInsensitive() {
+        return this.CaseInsensitive;
+    }
+
+    /**
+     * Set <p>模型名称匹配是否忽略大小写。开启后按 ModelName 路由时，请求模型名与 MatchModelName 规则比较不区分大小写。仅网关版本 &gt;= 3.9.9 支持，低版本返回该字段为 null。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     * @param CaseInsensitive <p>模型名称匹配是否忽略大小写。开启后按 ModelName 路由时，请求模型名与 MatchModelName 规则比较不区分大小写。仅网关版本 &gt;= 3.9.9 支持，低版本返回该字段为 null。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public void setCaseInsensitive(Boolean CaseInsensitive) {
+        this.CaseInsensitive = CaseInsensitive;
     }
 
     public CloudNativeAPIGatewayLLMModelServiceRoute() {
@@ -222,6 +296,15 @@ public class CloudNativeAPIGatewayLLMModelServiceRoute extends AbstractModel {
         if (source.TokenLengthRouteConfig != null) {
             this.TokenLengthRouteConfig = new AIGWTokenLengthRoute(source.TokenLengthRouteConfig);
         }
+        if (source.RouteSessionAffinityConfig != null) {
+            this.RouteSessionAffinityConfig = new AIGWRouteSessionAffinityConfig(source.RouteSessionAffinityConfig);
+        }
+        if (source.AutoRouteConfig != null) {
+            this.AutoRouteConfig = new AIGWAutoRouteConfig(source.AutoRouteConfig);
+        }
+        if (source.CaseInsensitive != null) {
+            this.CaseInsensitive = new Boolean(source.CaseInsensitive);
+        }
     }
 
 
@@ -236,6 +319,9 @@ public class CloudNativeAPIGatewayLLMModelServiceRoute extends AbstractModel {
         this.setParamObj(map, prefix + "LatencyPriorityConfig.", this.LatencyPriorityConfig);
         this.setParamObj(map, prefix + "CacheAwareRouteConfig.", this.CacheAwareRouteConfig);
         this.setParamObj(map, prefix + "TokenLengthRouteConfig.", this.TokenLengthRouteConfig);
+        this.setParamObj(map, prefix + "RouteSessionAffinityConfig.", this.RouteSessionAffinityConfig);
+        this.setParamObj(map, prefix + "AutoRouteConfig.", this.AutoRouteConfig);
+        this.setParamSimple(map, prefix + "CaseInsensitive", this.CaseInsensitive);
 
     }
 }

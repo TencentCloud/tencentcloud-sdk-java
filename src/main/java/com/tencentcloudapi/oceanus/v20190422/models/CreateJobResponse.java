@@ -24,7 +24,7 @@ import java.util.HashMap;
 public class CreateJobResponse extends AbstractModel {
 
     /**
-    * 作业Id
+    * <p>作业Id</p>
     */
     @SerializedName("JobId")
     @Expose
@@ -38,16 +38,16 @@ public class CreateJobResponse extends AbstractModel {
     private String RequestId;
 
     /**
-     * Get 作业Id 
-     * @return JobId 作业Id
+     * Get <p>作业Id</p> 
+     * @return JobId <p>作业Id</p>
      */
     public String getJobId() {
         return this.JobId;
     }
 
     /**
-     * Set 作业Id
-     * @param JobId 作业Id
+     * Set <p>作业Id</p>
+     * @param JobId <p>作业Id</p>
      */
     public void setJobId(String JobId) {
         this.JobId = JobId;

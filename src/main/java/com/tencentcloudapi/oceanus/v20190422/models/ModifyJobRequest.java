@@ -24,164 +24,187 @@ import java.util.HashMap;
 public class ModifyJobRequest extends AbstractModel {
 
     /**
-    * 作业Id
+    * <p>作业Id</p>
     */
     @SerializedName("JobId")
     @Expose
     private String JobId;
 
     /**
-    * 作业名称，支持长度小于50的中文/英文/数字/”-”/”_”/”.”，不能重名
+    * <p>作业名称，支持长度小于50的中文/英文/数字/”-”/”_”/”.”，不能重名</p>
     */
     @SerializedName("Name")
     @Expose
     private String Name;
 
     /**
-    * 描述
+    * <p>描述</p>
     */
     @SerializedName("Remark")
     @Expose
     private String Remark;
 
     /**
-    * 拖拽文件需传入此参数
+    * <p>拖拽文件需传入此参数</p>
     */
     @SerializedName("TargetFolderId")
     @Expose
     private String TargetFolderId;
 
     /**
-    * 工作空间 SerialId
+    * <p>工作空间 SerialId</p>
     */
     @SerializedName("WorkSpaceId")
     @Expose
     private String WorkSpaceId;
 
     /**
-    * 作业描述
+    * <p>作业描述</p>
     */
     @SerializedName("Description")
     @Expose
     private String Description;
 
     /**
-    * 停止持续告警
+    * <p>停止持续告警</p>
     */
     @SerializedName("ContinueAlarm")
     @Expose
     private Long ContinueAlarm;
 
     /**
-     * Get 作业Id 
-     * @return JobId 作业Id
+    * <p>增量作业调度开关</p>
+    */
+    @SerializedName("ScheduleEnabled")
+    @Expose
+    private Long ScheduleEnabled;
+
+    /**
+     * Get <p>作业Id</p> 
+     * @return JobId <p>作业Id</p>
      */
     public String getJobId() {
         return this.JobId;
     }
 
     /**
-     * Set 作业Id
-     * @param JobId 作业Id
+     * Set <p>作业Id</p>
+     * @param JobId <p>作业Id</p>
      */
     public void setJobId(String JobId) {
         this.JobId = JobId;
     }
 
     /**
-     * Get 作业名称，支持长度小于50的中文/英文/数字/”-”/”_”/”.”，不能重名 
-     * @return Name 作业名称，支持长度小于50的中文/英文/数字/”-”/”_”/”.”，不能重名
+     * Get <p>作业名称，支持长度小于50的中文/英文/数字/”-”/”_”/”.”，不能重名</p> 
+     * @return Name <p>作业名称，支持长度小于50的中文/英文/数字/”-”/”_”/”.”，不能重名</p>
      */
     public String getName() {
         return this.Name;
     }
 
     /**
-     * Set 作业名称，支持长度小于50的中文/英文/数字/”-”/”_”/”.”，不能重名
-     * @param Name 作业名称，支持长度小于50的中文/英文/数字/”-”/”_”/”.”，不能重名
+     * Set <p>作业名称，支持长度小于50的中文/英文/数字/”-”/”_”/”.”，不能重名</p>
+     * @param Name <p>作业名称，支持长度小于50的中文/英文/数字/”-”/”_”/”.”，不能重名</p>
      */
     public void setName(String Name) {
         this.Name = Name;
     }
 
     /**
-     * Get 描述 
-     * @return Remark 描述
+     * Get <p>描述</p> 
+     * @return Remark <p>描述</p>
      */
     public String getRemark() {
         return this.Remark;
     }
 
     /**
-     * Set 描述
-     * @param Remark 描述
+     * Set <p>描述</p>
+     * @param Remark <p>描述</p>
      */
     public void setRemark(String Remark) {
         this.Remark = Remark;
     }
 
     /**
-     * Get 拖拽文件需传入此参数 
-     * @return TargetFolderId 拖拽文件需传入此参数
+     * Get <p>拖拽文件需传入此参数</p> 
+     * @return TargetFolderId <p>拖拽文件需传入此参数</p>
      */
     public String getTargetFolderId() {
         return this.TargetFolderId;
     }
 
     /**
-     * Set 拖拽文件需传入此参数
-     * @param TargetFolderId 拖拽文件需传入此参数
+     * Set <p>拖拽文件需传入此参数</p>
+     * @param TargetFolderId <p>拖拽文件需传入此参数</p>
      */
     public void setTargetFolderId(String TargetFolderId) {
         this.TargetFolderId = TargetFolderId;
     }
 
     /**
-     * Get 工作空间 SerialId 
-     * @return WorkSpaceId 工作空间 SerialId
+     * Get <p>工作空间 SerialId</p> 
+     * @return WorkSpaceId <p>工作空间 SerialId</p>
      */
     public String getWorkSpaceId() {
         return this.WorkSpaceId;
     }
 
     /**
-     * Set 工作空间 SerialId
-     * @param WorkSpaceId 工作空间 SerialId
+     * Set <p>工作空间 SerialId</p>
+     * @param WorkSpaceId <p>工作空间 SerialId</p>
      */
     public void setWorkSpaceId(String WorkSpaceId) {
         this.WorkSpaceId = WorkSpaceId;
     }
 
     /**
-     * Get 作业描述 
-     * @return Description 作业描述
+     * Get <p>作业描述</p> 
+     * @return Description <p>作业描述</p>
      */
     public String getDescription() {
         return this.Description;
     }
 
     /**
-     * Set 作业描述
-     * @param Description 作业描述
+     * Set <p>作业描述</p>
+     * @param Description <p>作业描述</p>
      */
     public void setDescription(String Description) {
         this.Description = Description;
     }
 
     /**
-     * Get 停止持续告警 
-     * @return ContinueAlarm 停止持续告警
+     * Get <p>停止持续告警</p> 
+     * @return ContinueAlarm <p>停止持续告警</p>
      */
     public Long getContinueAlarm() {
         return this.ContinueAlarm;
     }
 
     /**
-     * Set 停止持续告警
-     * @param ContinueAlarm 停止持续告警
+     * Set <p>停止持续告警</p>
+     * @param ContinueAlarm <p>停止持续告警</p>
      */
     public void setContinueAlarm(Long ContinueAlarm) {
         this.ContinueAlarm = ContinueAlarm;
+    }
+
+    /**
+     * Get <p>增量作业调度开关</p> 
+     * @return ScheduleEnabled <p>增量作业调度开关</p>
+     */
+    public Long getScheduleEnabled() {
+        return this.ScheduleEnabled;
+    }
+
+    /**
+     * Set <p>增量作业调度开关</p>
+     * @param ScheduleEnabled <p>增量作业调度开关</p>
+     */
+    public void setScheduleEnabled(Long ScheduleEnabled) {
+        this.ScheduleEnabled = ScheduleEnabled;
     }
 
     public ModifyJobRequest() {
@@ -213,6 +236,9 @@ public class ModifyJobRequest extends AbstractModel {
         if (source.ContinueAlarm != null) {
             this.ContinueAlarm = new Long(source.ContinueAlarm);
         }
+        if (source.ScheduleEnabled != null) {
+            this.ScheduleEnabled = new Long(source.ScheduleEnabled);
+        }
     }
 
 
@@ -227,6 +253,7 @@ public class ModifyJobRequest extends AbstractModel {
         this.setParamSimple(map, prefix + "WorkSpaceId", this.WorkSpaceId);
         this.setParamSimple(map, prefix + "Description", this.Description);
         this.setParamSimple(map, prefix + "ContinueAlarm", this.ContinueAlarm);
+        this.setParamSimple(map, prefix + "ScheduleEnabled", this.ScheduleEnabled);
 
     }
 }

@@ -52,6 +52,13 @@ public class AddCloudNativeAPIGatewayConsumerGroupAuthRequest extends AbstractMo
     private String [] ConsumerGroupIds;
 
     /**
+    * <p>AI网关模型可用范围</p>
+    */
+    @SerializedName("ModelScopes")
+    @Expose
+    private AIGWModelScope [] ModelScopes;
+
+    /**
      * Get <p>网关实例id</p> 
      * @return GatewayId <p>网关实例id</p>
      */
@@ -115,6 +122,22 @@ public class AddCloudNativeAPIGatewayConsumerGroupAuthRequest extends AbstractMo
         this.ConsumerGroupIds = ConsumerGroupIds;
     }
 
+    /**
+     * Get <p>AI网关模型可用范围</p> 
+     * @return ModelScopes <p>AI网关模型可用范围</p>
+     */
+    public AIGWModelScope [] getModelScopes() {
+        return this.ModelScopes;
+    }
+
+    /**
+     * Set <p>AI网关模型可用范围</p>
+     * @param ModelScopes <p>AI网关模型可用范围</p>
+     */
+    public void setModelScopes(AIGWModelScope [] ModelScopes) {
+        this.ModelScopes = ModelScopes;
+    }
+
     public AddCloudNativeAPIGatewayConsumerGroupAuthRequest() {
     }
 
@@ -138,6 +161,12 @@ public class AddCloudNativeAPIGatewayConsumerGroupAuthRequest extends AbstractMo
                 this.ConsumerGroupIds[i] = new String(source.ConsumerGroupIds[i]);
             }
         }
+        if (source.ModelScopes != null) {
+            this.ModelScopes = new AIGWModelScope[source.ModelScopes.length];
+            for (int i = 0; i < source.ModelScopes.length; i++) {
+                this.ModelScopes[i] = new AIGWModelScope(source.ModelScopes[i]);
+            }
+        }
     }
 
 
@@ -149,6 +178,7 @@ public class AddCloudNativeAPIGatewayConsumerGroupAuthRequest extends AbstractMo
         this.setParamSimple(map, prefix + "ResourceType", this.ResourceType);
         this.setParamSimple(map, prefix + "ResourceId", this.ResourceId);
         this.setParamArraySimple(map, prefix + "ConsumerGroupIds.", this.ConsumerGroupIds);
+        this.setParamArrayObj(map, prefix + "ModelScopes.", this.ModelScopes);
 
     }
 }

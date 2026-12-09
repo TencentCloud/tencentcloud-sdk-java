@@ -24,72 +24,95 @@ import java.util.HashMap;
 public class DescribeJobDetailRequest extends AbstractModel {
 
     /**
-    * flink rest api 路径
+    * <p>flink rest api 路径</p>
     */
     @SerializedName("Path")
     @Expose
     private String Path;
 
     /**
-    * 作业id
+    * <p>作业id</p>
     */
     @SerializedName("JobSerialId")
     @Expose
     private String JobSerialId;
 
     /**
-    * 请求rest api 方法
+    * <p>请求rest api 方法</p>
     */
     @SerializedName("Method")
     @Expose
     private String Method;
 
     /**
-     * Get flink rest api 路径 
-     * @return Path flink rest api 路径
+    * <p>作业实例id</p>
+    */
+    @SerializedName("JobInstanceSerialId")
+    @Expose
+    private String JobInstanceSerialId;
+
+    /**
+     * Get <p>flink rest api 路径</p> 
+     * @return Path <p>flink rest api 路径</p>
      */
     public String getPath() {
         return this.Path;
     }
 
     /**
-     * Set flink rest api 路径
-     * @param Path flink rest api 路径
+     * Set <p>flink rest api 路径</p>
+     * @param Path <p>flink rest api 路径</p>
      */
     public void setPath(String Path) {
         this.Path = Path;
     }
 
     /**
-     * Get 作业id 
-     * @return JobSerialId 作业id
+     * Get <p>作业id</p> 
+     * @return JobSerialId <p>作业id</p>
      */
     public String getJobSerialId() {
         return this.JobSerialId;
     }
 
     /**
-     * Set 作业id
-     * @param JobSerialId 作业id
+     * Set <p>作业id</p>
+     * @param JobSerialId <p>作业id</p>
      */
     public void setJobSerialId(String JobSerialId) {
         this.JobSerialId = JobSerialId;
     }
 
     /**
-     * Get 请求rest api 方法 
-     * @return Method 请求rest api 方法
+     * Get <p>请求rest api 方法</p> 
+     * @return Method <p>请求rest api 方法</p>
      */
     public String getMethod() {
         return this.Method;
     }
 
     /**
-     * Set 请求rest api 方法
-     * @param Method 请求rest api 方法
+     * Set <p>请求rest api 方法</p>
+     * @param Method <p>请求rest api 方法</p>
      */
     public void setMethod(String Method) {
         this.Method = Method;
+    }
+
+    /**
+     * Get <p>作业实例id</p> 
+     * @return JobInstanceSerialId <p>作业实例id</p>
+     */
+    public String getJobInstanceSerialId() {
+        return this.JobInstanceSerialId;
+    }
+
+    /**
+     * Set <p>作业实例id</p>
+     * @param JobInstanceSerialId <p>作业实例id</p>
+     */
+    public void setJobInstanceSerialId(String JobInstanceSerialId) {
+        this.JobInstanceSerialId = JobInstanceSerialId;
     }
 
     public DescribeJobDetailRequest() {
@@ -109,6 +132,9 @@ public class DescribeJobDetailRequest extends AbstractModel {
         if (source.Method != null) {
             this.Method = new String(source.Method);
         }
+        if (source.JobInstanceSerialId != null) {
+            this.JobInstanceSerialId = new String(source.JobInstanceSerialId);
+        }
     }
 
 
@@ -119,6 +145,7 @@ public class DescribeJobDetailRequest extends AbstractModel {
         this.setParamSimple(map, prefix + "Path", this.Path);
         this.setParamSimple(map, prefix + "JobSerialId", this.JobSerialId);
         this.setParamSimple(map, prefix + "Method", this.Method);
+        this.setParamSimple(map, prefix + "JobInstanceSerialId", this.JobInstanceSerialId);
 
     }
 }

@@ -24,14 +24,14 @@ import java.util.HashMap;
 public class DescribeRealtimeLogDeliveryTasksResponse extends AbstractModel {
 
     /**
-    * 符合查询条件的实时日志投递任务个数。
+    * <p>符合查询条件的实时日志投递任务个数。</p>
     */
     @SerializedName("TotalCount")
     @Expose
     private Long TotalCount;
 
     /**
-    * 符合查询条件的所有实时日志投递任务列表。
+    * <p>符合查询条件的所有实时日志投递任务列表。</p>
     */
     @SerializedName("RealtimeLogDeliveryTasks")
     @Expose
@@ -45,32 +45,32 @@ public class DescribeRealtimeLogDeliveryTasksResponse extends AbstractModel {
     private String RequestId;
 
     /**
-     * Get 符合查询条件的实时日志投递任务个数。 
-     * @return TotalCount 符合查询条件的实时日志投递任务个数。
+     * Get <p>符合查询条件的实时日志投递任务个数。</p> 
+     * @return TotalCount <p>符合查询条件的实时日志投递任务个数。</p>
      */
     public Long getTotalCount() {
         return this.TotalCount;
     }
 
     /**
-     * Set 符合查询条件的实时日志投递任务个数。
-     * @param TotalCount 符合查询条件的实时日志投递任务个数。
+     * Set <p>符合查询条件的实时日志投递任务个数。</p>
+     * @param TotalCount <p>符合查询条件的实时日志投递任务个数。</p>
      */
     public void setTotalCount(Long TotalCount) {
         this.TotalCount = TotalCount;
     }
 
     /**
-     * Get 符合查询条件的所有实时日志投递任务列表。 
-     * @return RealtimeLogDeliveryTasks 符合查询条件的所有实时日志投递任务列表。
+     * Get <p>符合查询条件的所有实时日志投递任务列表。</p> 
+     * @return RealtimeLogDeliveryTasks <p>符合查询条件的所有实时日志投递任务列表。</p>
      */
     public RealtimeLogDeliveryTask [] getRealtimeLogDeliveryTasks() {
         return this.RealtimeLogDeliveryTasks;
     }
 
     /**
-     * Set 符合查询条件的所有实时日志投递任务列表。
-     * @param RealtimeLogDeliveryTasks 符合查询条件的所有实时日志投递任务列表。
+     * Set <p>符合查询条件的所有实时日志投递任务列表。</p>
+     * @param RealtimeLogDeliveryTasks <p>符合查询条件的所有实时日志投递任务列表。</p>
      */
     public void setRealtimeLogDeliveryTasks(RealtimeLogDeliveryTask [] RealtimeLogDeliveryTasks) {
         this.RealtimeLogDeliveryTasks = RealtimeLogDeliveryTasks;

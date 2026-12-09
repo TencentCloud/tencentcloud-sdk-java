@@ -24,118 +24,164 @@ import java.util.HashMap;
 public class HasAuthOrganization extends AbstractModel {
 
     /**
-    * 授权企业openid，
+    * <p>授权企业openid，</p>
     */
     @SerializedName("OrganizationOpenId")
     @Expose
     private String OrganizationOpenId;
 
     /**
-    * 授权企业名称	
+    * <p>授权企业名称</p>
     */
     @SerializedName("OrganizationName")
     @Expose
     private String OrganizationName;
 
     /**
-    * 被授权企业openid，
+    * <p>被授权企业openid，</p>
     */
     @SerializedName("AuthorizedOrganizationOpenId")
     @Expose
     private String AuthorizedOrganizationOpenId;
 
     /**
-    * 被授权企业名称	
+    * <p>被授权企业名称</p>
     */
     @SerializedName("AuthorizedOrganizationName")
     @Expose
     private String AuthorizedOrganizationName;
 
     /**
-    * 授权时间，格式为时间戳，单位s	
+    * <p>授权时间，格式为时间戳，单位s</p>
     */
     @SerializedName("AuthorizeTime")
     @Expose
     private Long AuthorizeTime;
 
     /**
-     * Get 授权企业openid， 
-     * @return OrganizationOpenId 授权企业openid，
+    * <p>授权印章id（仅当授权方式为印章授权时有值）</p>
+    */
+    @SerializedName("SealIds")
+    @Expose
+    private String [] SealIds;
+
+    /**
+    * <p>授权印章类型（仅当授权方式为印章类型授权时有值）</p>
+    */
+    @SerializedName("SealTypes")
+    @Expose
+    private String [] SealTypes;
+
+    /**
+     * Get <p>授权企业openid，</p> 
+     * @return OrganizationOpenId <p>授权企业openid，</p>
      */
     public String getOrganizationOpenId() {
         return this.OrganizationOpenId;
     }
 
     /**
-     * Set 授权企业openid，
-     * @param OrganizationOpenId 授权企业openid，
+     * Set <p>授权企业openid，</p>
+     * @param OrganizationOpenId <p>授权企业openid，</p>
      */
     public void setOrganizationOpenId(String OrganizationOpenId) {
         this.OrganizationOpenId = OrganizationOpenId;
     }
 
     /**
-     * Get 授权企业名称	 
-     * @return OrganizationName 授权企业名称	
+     * Get <p>授权企业名称</p> 
+     * @return OrganizationName <p>授权企业名称</p>
      */
     public String getOrganizationName() {
         return this.OrganizationName;
     }
 
     /**
-     * Set 授权企业名称	
-     * @param OrganizationName 授权企业名称	
+     * Set <p>授权企业名称</p>
+     * @param OrganizationName <p>授权企业名称</p>
      */
     public void setOrganizationName(String OrganizationName) {
         this.OrganizationName = OrganizationName;
     }
 
     /**
-     * Get 被授权企业openid， 
-     * @return AuthorizedOrganizationOpenId 被授权企业openid，
+     * Get <p>被授权企业openid，</p> 
+     * @return AuthorizedOrganizationOpenId <p>被授权企业openid，</p>
      */
     public String getAuthorizedOrganizationOpenId() {
         return this.AuthorizedOrganizationOpenId;
     }
 
     /**
-     * Set 被授权企业openid，
-     * @param AuthorizedOrganizationOpenId 被授权企业openid，
+     * Set <p>被授权企业openid，</p>
+     * @param AuthorizedOrganizationOpenId <p>被授权企业openid，</p>
      */
     public void setAuthorizedOrganizationOpenId(String AuthorizedOrganizationOpenId) {
         this.AuthorizedOrganizationOpenId = AuthorizedOrganizationOpenId;
     }
 
     /**
-     * Get 被授权企业名称	 
-     * @return AuthorizedOrganizationName 被授权企业名称	
+     * Get <p>被授权企业名称</p> 
+     * @return AuthorizedOrganizationName <p>被授权企业名称</p>
      */
     public String getAuthorizedOrganizationName() {
         return this.AuthorizedOrganizationName;
     }
 
     /**
-     * Set 被授权企业名称	
-     * @param AuthorizedOrganizationName 被授权企业名称	
+     * Set <p>被授权企业名称</p>
+     * @param AuthorizedOrganizationName <p>被授权企业名称</p>
      */
     public void setAuthorizedOrganizationName(String AuthorizedOrganizationName) {
         this.AuthorizedOrganizationName = AuthorizedOrganizationName;
     }
 
     /**
-     * Get 授权时间，格式为时间戳，单位s	 
-     * @return AuthorizeTime 授权时间，格式为时间戳，单位s	
+     * Get <p>授权时间，格式为时间戳，单位s</p> 
+     * @return AuthorizeTime <p>授权时间，格式为时间戳，单位s</p>
      */
     public Long getAuthorizeTime() {
         return this.AuthorizeTime;
     }
 
     /**
-     * Set 授权时间，格式为时间戳，单位s	
-     * @param AuthorizeTime 授权时间，格式为时间戳，单位s	
+     * Set <p>授权时间，格式为时间戳，单位s</p>
+     * @param AuthorizeTime <p>授权时间，格式为时间戳，单位s</p>
      */
     public void setAuthorizeTime(Long AuthorizeTime) {
         this.AuthorizeTime = AuthorizeTime;
+    }
+
+    /**
+     * Get <p>授权印章id（仅当授权方式为印章授权时有值）</p> 
+     * @return SealIds <p>授权印章id（仅当授权方式为印章授权时有值）</p>
+     */
+    public String [] getSealIds() {
+        return this.SealIds;
+    }
+
+    /**
+     * Set <p>授权印章id（仅当授权方式为印章授权时有值）</p>
+     * @param SealIds <p>授权印章id（仅当授权方式为印章授权时有值）</p>
+     */
+    public void setSealIds(String [] SealIds) {
+        this.SealIds = SealIds;
+    }
+
+    /**
+     * Get <p>授权印章类型（仅当授权方式为印章类型授权时有值）</p> 
+     * @return SealTypes <p>授权印章类型（仅当授权方式为印章类型授权时有值）</p>
+     */
+    public String [] getSealTypes() {
+        return this.SealTypes;
+    }
+
+    /**
+     * Set <p>授权印章类型（仅当授权方式为印章类型授权时有值）</p>
+     * @param SealTypes <p>授权印章类型（仅当授权方式为印章类型授权时有值）</p>
+     */
+    public void setSealTypes(String [] SealTypes) {
+        this.SealTypes = SealTypes;
     }
 
     public HasAuthOrganization() {
@@ -161,6 +207,18 @@ public class HasAuthOrganization extends AbstractModel {
         if (source.AuthorizeTime != null) {
             this.AuthorizeTime = new Long(source.AuthorizeTime);
         }
+        if (source.SealIds != null) {
+            this.SealIds = new String[source.SealIds.length];
+            for (int i = 0; i < source.SealIds.length; i++) {
+                this.SealIds[i] = new String(source.SealIds[i]);
+            }
+        }
+        if (source.SealTypes != null) {
+            this.SealTypes = new String[source.SealTypes.length];
+            for (int i = 0; i < source.SealTypes.length; i++) {
+                this.SealTypes[i] = new String(source.SealTypes[i]);
+            }
+        }
     }
 
 
@@ -173,6 +231,8 @@ public class HasAuthOrganization extends AbstractModel {
         this.setParamSimple(map, prefix + "AuthorizedOrganizationOpenId", this.AuthorizedOrganizationOpenId);
         this.setParamSimple(map, prefix + "AuthorizedOrganizationName", this.AuthorizedOrganizationName);
         this.setParamSimple(map, prefix + "AuthorizeTime", this.AuthorizeTime);
+        this.setParamArraySimple(map, prefix + "SealIds.", this.SealIds);
+        this.setParamArraySimple(map, prefix + "SealTypes.", this.SealTypes);
 
     }
 }

@@ -24,14 +24,14 @@ import java.util.HashMap;
 public class ListFunctionsResponse extends AbstractModel {
 
     /**
-    * 函数列表
+    * <p>函数列表</p>
     */
     @SerializedName("Functions")
     @Expose
     private Function [] Functions;
 
     /**
-    * 总数
+    * <p>总数</p>
     */
     @SerializedName("TotalCount")
     @Expose
@@ -45,32 +45,32 @@ public class ListFunctionsResponse extends AbstractModel {
     private String RequestId;
 
     /**
-     * Get 函数列表 
-     * @return Functions 函数列表
+     * Get <p>函数列表</p> 
+     * @return Functions <p>函数列表</p>
      */
     public Function [] getFunctions() {
         return this.Functions;
     }
 
     /**
-     * Set 函数列表
-     * @param Functions 函数列表
+     * Set <p>函数列表</p>
+     * @param Functions <p>函数列表</p>
      */
     public void setFunctions(Function [] Functions) {
         this.Functions = Functions;
     }
 
     /**
-     * Get 总数 
-     * @return TotalCount 总数
+     * Get <p>总数</p> 
+     * @return TotalCount <p>总数</p>
      */
     public Long getTotalCount() {
         return this.TotalCount;
     }
 
     /**
-     * Set 总数
-     * @param TotalCount 总数
+     * Set <p>总数</p>
+     * @param TotalCount <p>总数</p>
      */
     public void setTotalCount(Long TotalCount) {
         this.TotalCount = TotalCount;

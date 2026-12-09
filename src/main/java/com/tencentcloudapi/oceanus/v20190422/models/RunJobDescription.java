@@ -24,220 +24,233 @@ import java.util.HashMap;
 public class RunJobDescription extends AbstractModel {
 
     /**
-    * 作业Id
+    * <p>作业Id</p>
     */
     @SerializedName("JobId")
     @Expose
     private String JobId;
 
     /**
-    * 运行类型，1：启动，2：恢复
+    * <p>运行类型，1：启动，2：恢复</p>
     */
     @SerializedName("RunType")
     @Expose
     private Long RunType;
 
     /**
-    * 兼容旧版 SQL 类型作业启动参数：指定数据源消费起始时间点（建议传值）
-保证参数为 LATEST、EARLIEST、T+Timestamp （例:T1557394288000）
+    * <p>兼容旧版 SQL 类型作业启动参数：指定数据源消费起始时间点（建议传值）<br>保证参数为 LATEST、EARLIEST、T+Timestamp （例:T1557394288000）</p>
     */
     @SerializedName("StartMode")
     @Expose
     private String StartMode;
 
     /**
-    * 当前作业的某个版本
-（不传默认为非草稿的作业版本）
+    * <p>当前作业的某个版本<br>（不传默认为非草稿的作业版本）</p>
     */
     @SerializedName("JobConfigVersion")
     @Expose
     private Long JobConfigVersion;
 
     /**
-    * Savepoint路径
+    * <p>Savepoint路径</p>
     */
     @SerializedName("SavepointPath")
     @Expose
     private String SavepointPath;
 
     /**
-    * Savepoint的Id
+    * <p>Savepoint的Id</p>
     */
     @SerializedName("SavepointId")
     @Expose
     private String SavepointId;
 
     /**
-    * 使用历史版本系统依赖
+    * <p>使用历史版本系统依赖</p>
     */
     @SerializedName("UseOldSystemConnector")
     @Expose
     private Boolean UseOldSystemConnector;
 
     /**
-    * 自定义时间戳
+    * <p>自定义时间戳</p>
     */
     @SerializedName("CustomTimestamp")
     @Expose
     private Long CustomTimestamp;
 
     /**
-    * timestamp; latest-offset;  earliest-offset; 任选一种
+    * <p>timestamp; latest-offset;  earliest-offset; 任选一种</p>
     */
     @SerializedName("KafkaScanMode")
     @Expose
     private String KafkaScanMode;
 
     /**
-     * Get 作业Id 
-     * @return JobId 作业Id
+    * <p>变量</p>
+    */
+    @SerializedName("RuntimeVars")
+    @Expose
+    private RuntimeVar [] RuntimeVars;
+
+    /**
+     * Get <p>作业Id</p> 
+     * @return JobId <p>作业Id</p>
      */
     public String getJobId() {
         return this.JobId;
     }
 
     /**
-     * Set 作业Id
-     * @param JobId 作业Id
+     * Set <p>作业Id</p>
+     * @param JobId <p>作业Id</p>
      */
     public void setJobId(String JobId) {
         this.JobId = JobId;
     }
 
     /**
-     * Get 运行类型，1：启动，2：恢复 
-     * @return RunType 运行类型，1：启动，2：恢复
+     * Get <p>运行类型，1：启动，2：恢复</p> 
+     * @return RunType <p>运行类型，1：启动，2：恢复</p>
      */
     public Long getRunType() {
         return this.RunType;
     }
 
     /**
-     * Set 运行类型，1：启动，2：恢复
-     * @param RunType 运行类型，1：启动，2：恢复
+     * Set <p>运行类型，1：启动，2：恢复</p>
+     * @param RunType <p>运行类型，1：启动，2：恢复</p>
      */
     public void setRunType(Long RunType) {
         this.RunType = RunType;
     }
 
     /**
-     * Get 兼容旧版 SQL 类型作业启动参数：指定数据源消费起始时间点（建议传值）
-保证参数为 LATEST、EARLIEST、T+Timestamp （例:T1557394288000） 
-     * @return StartMode 兼容旧版 SQL 类型作业启动参数：指定数据源消费起始时间点（建议传值）
-保证参数为 LATEST、EARLIEST、T+Timestamp （例:T1557394288000）
+     * Get <p>兼容旧版 SQL 类型作业启动参数：指定数据源消费起始时间点（建议传值）<br>保证参数为 LATEST、EARLIEST、T+Timestamp （例:T1557394288000）</p> 
+     * @return StartMode <p>兼容旧版 SQL 类型作业启动参数：指定数据源消费起始时间点（建议传值）<br>保证参数为 LATEST、EARLIEST、T+Timestamp （例:T1557394288000）</p>
      */
     public String getStartMode() {
         return this.StartMode;
     }
 
     /**
-     * Set 兼容旧版 SQL 类型作业启动参数：指定数据源消费起始时间点（建议传值）
-保证参数为 LATEST、EARLIEST、T+Timestamp （例:T1557394288000）
-     * @param StartMode 兼容旧版 SQL 类型作业启动参数：指定数据源消费起始时间点（建议传值）
-保证参数为 LATEST、EARLIEST、T+Timestamp （例:T1557394288000）
+     * Set <p>兼容旧版 SQL 类型作业启动参数：指定数据源消费起始时间点（建议传值）<br>保证参数为 LATEST、EARLIEST、T+Timestamp （例:T1557394288000）</p>
+     * @param StartMode <p>兼容旧版 SQL 类型作业启动参数：指定数据源消费起始时间点（建议传值）<br>保证参数为 LATEST、EARLIEST、T+Timestamp （例:T1557394288000）</p>
      */
     public void setStartMode(String StartMode) {
         this.StartMode = StartMode;
     }
 
     /**
-     * Get 当前作业的某个版本
-（不传默认为非草稿的作业版本） 
-     * @return JobConfigVersion 当前作业的某个版本
-（不传默认为非草稿的作业版本）
+     * Get <p>当前作业的某个版本<br>（不传默认为非草稿的作业版本）</p> 
+     * @return JobConfigVersion <p>当前作业的某个版本<br>（不传默认为非草稿的作业版本）</p>
      */
     public Long getJobConfigVersion() {
         return this.JobConfigVersion;
     }
 
     /**
-     * Set 当前作业的某个版本
-（不传默认为非草稿的作业版本）
-     * @param JobConfigVersion 当前作业的某个版本
-（不传默认为非草稿的作业版本）
+     * Set <p>当前作业的某个版本<br>（不传默认为非草稿的作业版本）</p>
+     * @param JobConfigVersion <p>当前作业的某个版本<br>（不传默认为非草稿的作业版本）</p>
      */
     public void setJobConfigVersion(Long JobConfigVersion) {
         this.JobConfigVersion = JobConfigVersion;
     }
 
     /**
-     * Get Savepoint路径 
-     * @return SavepointPath Savepoint路径
+     * Get <p>Savepoint路径</p> 
+     * @return SavepointPath <p>Savepoint路径</p>
      */
     public String getSavepointPath() {
         return this.SavepointPath;
     }
 
     /**
-     * Set Savepoint路径
-     * @param SavepointPath Savepoint路径
+     * Set <p>Savepoint路径</p>
+     * @param SavepointPath <p>Savepoint路径</p>
      */
     public void setSavepointPath(String SavepointPath) {
         this.SavepointPath = SavepointPath;
     }
 
     /**
-     * Get Savepoint的Id 
-     * @return SavepointId Savepoint的Id
+     * Get <p>Savepoint的Id</p> 
+     * @return SavepointId <p>Savepoint的Id</p>
      */
     public String getSavepointId() {
         return this.SavepointId;
     }
 
     /**
-     * Set Savepoint的Id
-     * @param SavepointId Savepoint的Id
+     * Set <p>Savepoint的Id</p>
+     * @param SavepointId <p>Savepoint的Id</p>
      */
     public void setSavepointId(String SavepointId) {
         this.SavepointId = SavepointId;
     }
 
     /**
-     * Get 使用历史版本系统依赖 
-     * @return UseOldSystemConnector 使用历史版本系统依赖
+     * Get <p>使用历史版本系统依赖</p> 
+     * @return UseOldSystemConnector <p>使用历史版本系统依赖</p>
      */
     public Boolean getUseOldSystemConnector() {
         return this.UseOldSystemConnector;
     }
 
     /**
-     * Set 使用历史版本系统依赖
-     * @param UseOldSystemConnector 使用历史版本系统依赖
+     * Set <p>使用历史版本系统依赖</p>
+     * @param UseOldSystemConnector <p>使用历史版本系统依赖</p>
      */
     public void setUseOldSystemConnector(Boolean UseOldSystemConnector) {
         this.UseOldSystemConnector = UseOldSystemConnector;
     }
 
     /**
-     * Get 自定义时间戳 
-     * @return CustomTimestamp 自定义时间戳
+     * Get <p>自定义时间戳</p> 
+     * @return CustomTimestamp <p>自定义时间戳</p>
      */
     public Long getCustomTimestamp() {
         return this.CustomTimestamp;
     }
 
     /**
-     * Set 自定义时间戳
-     * @param CustomTimestamp 自定义时间戳
+     * Set <p>自定义时间戳</p>
+     * @param CustomTimestamp <p>自定义时间戳</p>
      */
     public void setCustomTimestamp(Long CustomTimestamp) {
         this.CustomTimestamp = CustomTimestamp;
     }
 
     /**
-     * Get timestamp; latest-offset;  earliest-offset; 任选一种 
-     * @return KafkaScanMode timestamp; latest-offset;  earliest-offset; 任选一种
+     * Get <p>timestamp; latest-offset;  earliest-offset; 任选一种</p> 
+     * @return KafkaScanMode <p>timestamp; latest-offset;  earliest-offset; 任选一种</p>
      */
     public String getKafkaScanMode() {
         return this.KafkaScanMode;
     }
 
     /**
-     * Set timestamp; latest-offset;  earliest-offset; 任选一种
-     * @param KafkaScanMode timestamp; latest-offset;  earliest-offset; 任选一种
+     * Set <p>timestamp; latest-offset;  earliest-offset; 任选一种</p>
+     * @param KafkaScanMode <p>timestamp; latest-offset;  earliest-offset; 任选一种</p>
      */
     public void setKafkaScanMode(String KafkaScanMode) {
         this.KafkaScanMode = KafkaScanMode;
+    }
+
+    /**
+     * Get <p>变量</p> 
+     * @return RuntimeVars <p>变量</p>
+     */
+    public RuntimeVar [] getRuntimeVars() {
+        return this.RuntimeVars;
+    }
+
+    /**
+     * Set <p>变量</p>
+     * @param RuntimeVars <p>变量</p>
+     */
+    public void setRuntimeVars(RuntimeVar [] RuntimeVars) {
+        this.RuntimeVars = RuntimeVars;
     }
 
     public RunJobDescription() {
@@ -275,6 +288,12 @@ public class RunJobDescription extends AbstractModel {
         if (source.KafkaScanMode != null) {
             this.KafkaScanMode = new String(source.KafkaScanMode);
         }
+        if (source.RuntimeVars != null) {
+            this.RuntimeVars = new RuntimeVar[source.RuntimeVars.length];
+            for (int i = 0; i < source.RuntimeVars.length; i++) {
+                this.RuntimeVars[i] = new RuntimeVar(source.RuntimeVars[i]);
+            }
+        }
     }
 
 
@@ -291,6 +310,7 @@ public class RunJobDescription extends AbstractModel {
         this.setParamSimple(map, prefix + "UseOldSystemConnector", this.UseOldSystemConnector);
         this.setParamSimple(map, prefix + "CustomTimestamp", this.CustomTimestamp);
         this.setParamSimple(map, prefix + "KafkaScanMode", this.KafkaScanMode);
+        this.setParamArrayObj(map, prefix + "RuntimeVars.", this.RuntimeVars);
 
     }
 }

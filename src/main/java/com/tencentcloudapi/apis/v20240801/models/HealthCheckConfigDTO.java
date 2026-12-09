@@ -40,7 +40,7 @@ public class HealthCheckConfigDTO extends AbstractModel {
     private Long [] ValidHealthCheckStatusCode;
 
     /**
-    * 请求的超时时间
+    * <p>请求的超时时间</p><p>单位：秒</p><p>请求的超时时间，单位：秒</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("HealthCheckTimeout")
@@ -88,9 +88,9 @@ public class HealthCheckConfigDTO extends AbstractModel {
     }
 
     /**
-     * Get 请求的超时时间
+     * Get <p>请求的超时时间</p><p>单位：秒</p><p>请求的超时时间，单位：秒</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return HealthCheckTimeout 请求的超时时间
+     * @return HealthCheckTimeout <p>请求的超时时间</p><p>单位：秒</p><p>请求的超时时间，单位：秒</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public Long getHealthCheckTimeout() {
@@ -98,9 +98,9 @@ public class HealthCheckConfigDTO extends AbstractModel {
     }
 
     /**
-     * Set 请求的超时时间
+     * Set <p>请求的超时时间</p><p>单位：秒</p><p>请求的超时时间，单位：秒</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param HealthCheckTimeout 请求的超时时间
+     * @param HealthCheckTimeout <p>请求的超时时间</p><p>单位：秒</p><p>请求的超时时间，单位：秒</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setHealthCheckTimeout(Long HealthCheckTimeout) {

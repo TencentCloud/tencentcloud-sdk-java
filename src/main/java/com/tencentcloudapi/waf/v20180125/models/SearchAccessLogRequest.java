@@ -24,184 +24,184 @@ import java.util.HashMap;
 public class SearchAccessLogRequest extends AbstractModel {
 
     /**
-    * 客户要查询的日志主题ID，每个客户都有对应的一个主题，新版本此字段填空字符串
+    * <p>客户要查询的日志主题ID，每个客户都有对应的一个主题，新版本此字段填空字符串</p><p>可通过查询日志主题列表接口 DescribeTopics 获取或在控制台查看</p>
     */
     @SerializedName("TopicId")
     @Expose
     private String TopicId;
 
     /**
-    * 要查询的日志的起始时间，Unix时间戳，单位ms
+    * <p>要查询的日志的起始时间，Unix时间戳，单位ms</p>
     */
     @SerializedName("From")
     @Expose
     private Long From;
 
     /**
-    * 要查询的日志的结束时间，Unix时间戳，单位ms
+    * <p>要查询的日志的结束时间，Unix时间戳，单位ms</p>
     */
     @SerializedName("To")
     @Expose
     private Long To;
 
     /**
-    * 查询语句，语句长度最大为4096
+    * <p>查询语句，语句长度最大为4096</p>
     */
     @SerializedName("Query")
     @Expose
     private String Query;
 
     /**
-    * 单次查询返回的日志条数，最大值为100
+    * <p>单次查询返回的日志条数，最大值为100</p>
     */
     @SerializedName("Limit")
     @Expose
     private Long Limit;
 
     /**
-    * 新版本此字段失效，填空字符串，翻页使用Page
+    * <p>新版本此字段失效，填空字符串，翻页使用Page</p>
     */
     @SerializedName("Context")
     @Expose
     private String Context;
 
     /**
-    * 日志接口是否按时间排序返回；可选值：asc(升序)、desc(降序)，默认为 desc
+    * <p>日志接口是否按时间排序返回；可选值：asc(升序)、desc(降序)，默认为 desc</p>
     */
     @SerializedName("Sort")
     @Expose
     private String Sort;
 
     /**
-    * 第几页，从0开始。新版本接口字段
+    * <p>第几页，从0开始。新版本接口字段</p>
     */
     @SerializedName("Page")
     @Expose
     private Long Page;
 
     /**
-     * Get 客户要查询的日志主题ID，每个客户都有对应的一个主题，新版本此字段填空字符串 
-     * @return TopicId 客户要查询的日志主题ID，每个客户都有对应的一个主题，新版本此字段填空字符串
+     * Get <p>客户要查询的日志主题ID，每个客户都有对应的一个主题，新版本此字段填空字符串</p><p>可通过查询日志主题列表接口 DescribeTopics 获取或在控制台查看</p> 
+     * @return TopicId <p>客户要查询的日志主题ID，每个客户都有对应的一个主题，新版本此字段填空字符串</p><p>可通过查询日志主题列表接口 DescribeTopics 获取或在控制台查看</p>
      */
     public String getTopicId() {
         return this.TopicId;
     }
 
     /**
-     * Set 客户要查询的日志主题ID，每个客户都有对应的一个主题，新版本此字段填空字符串
-     * @param TopicId 客户要查询的日志主题ID，每个客户都有对应的一个主题，新版本此字段填空字符串
+     * Set <p>客户要查询的日志主题ID，每个客户都有对应的一个主题，新版本此字段填空字符串</p><p>可通过查询日志主题列表接口 DescribeTopics 获取或在控制台查看</p>
+     * @param TopicId <p>客户要查询的日志主题ID，每个客户都有对应的一个主题，新版本此字段填空字符串</p><p>可通过查询日志主题列表接口 DescribeTopics 获取或在控制台查看</p>
      */
     public void setTopicId(String TopicId) {
         this.TopicId = TopicId;
     }
 
     /**
-     * Get 要查询的日志的起始时间，Unix时间戳，单位ms 
-     * @return From 要查询的日志的起始时间，Unix时间戳，单位ms
+     * Get <p>要查询的日志的起始时间，Unix时间戳，单位ms</p> 
+     * @return From <p>要查询的日志的起始时间，Unix时间戳，单位ms</p>
      */
     public Long getFrom() {
         return this.From;
     }
 
     /**
-     * Set 要查询的日志的起始时间，Unix时间戳，单位ms
-     * @param From 要查询的日志的起始时间，Unix时间戳，单位ms
+     * Set <p>要查询的日志的起始时间，Unix时间戳，单位ms</p>
+     * @param From <p>要查询的日志的起始时间，Unix时间戳，单位ms</p>
      */
     public void setFrom(Long From) {
         this.From = From;
     }
 
     /**
-     * Get 要查询的日志的结束时间，Unix时间戳，单位ms 
-     * @return To 要查询的日志的结束时间，Unix时间戳，单位ms
+     * Get <p>要查询的日志的结束时间，Unix时间戳，单位ms</p> 
+     * @return To <p>要查询的日志的结束时间，Unix时间戳，单位ms</p>
      */
     public Long getTo() {
         return this.To;
     }
 
     /**
-     * Set 要查询的日志的结束时间，Unix时间戳，单位ms
-     * @param To 要查询的日志的结束时间，Unix时间戳，单位ms
+     * Set <p>要查询的日志的结束时间，Unix时间戳，单位ms</p>
+     * @param To <p>要查询的日志的结束时间，Unix时间戳，单位ms</p>
      */
     public void setTo(Long To) {
         this.To = To;
     }
 
     /**
-     * Get 查询语句，语句长度最大为4096 
-     * @return Query 查询语句，语句长度最大为4096
+     * Get <p>查询语句，语句长度最大为4096</p> 
+     * @return Query <p>查询语句，语句长度最大为4096</p>
      */
     public String getQuery() {
         return this.Query;
     }
 
     /**
-     * Set 查询语句，语句长度最大为4096
-     * @param Query 查询语句，语句长度最大为4096
+     * Set <p>查询语句，语句长度最大为4096</p>
+     * @param Query <p>查询语句，语句长度最大为4096</p>
      */
     public void setQuery(String Query) {
         this.Query = Query;
     }
 
     /**
-     * Get 单次查询返回的日志条数，最大值为100 
-     * @return Limit 单次查询返回的日志条数，最大值为100
+     * Get <p>单次查询返回的日志条数，最大值为100</p> 
+     * @return Limit <p>单次查询返回的日志条数，最大值为100</p>
      */
     public Long getLimit() {
         return this.Limit;
     }
 
     /**
-     * Set 单次查询返回的日志条数，最大值为100
-     * @param Limit 单次查询返回的日志条数，最大值为100
+     * Set <p>单次查询返回的日志条数，最大值为100</p>
+     * @param Limit <p>单次查询返回的日志条数，最大值为100</p>
      */
     public void setLimit(Long Limit) {
         this.Limit = Limit;
     }
 
     /**
-     * Get 新版本此字段失效，填空字符串，翻页使用Page 
-     * @return Context 新版本此字段失效，填空字符串，翻页使用Page
+     * Get <p>新版本此字段失效，填空字符串，翻页使用Page</p> 
+     * @return Context <p>新版本此字段失效，填空字符串，翻页使用Page</p>
      */
     public String getContext() {
         return this.Context;
     }
 
     /**
-     * Set 新版本此字段失效，填空字符串，翻页使用Page
-     * @param Context 新版本此字段失效，填空字符串，翻页使用Page
+     * Set <p>新版本此字段失效，填空字符串，翻页使用Page</p>
+     * @param Context <p>新版本此字段失效，填空字符串，翻页使用Page</p>
      */
     public void setContext(String Context) {
         this.Context = Context;
     }
 
     /**
-     * Get 日志接口是否按时间排序返回；可选值：asc(升序)、desc(降序)，默认为 desc 
-     * @return Sort 日志接口是否按时间排序返回；可选值：asc(升序)、desc(降序)，默认为 desc
+     * Get <p>日志接口是否按时间排序返回；可选值：asc(升序)、desc(降序)，默认为 desc</p> 
+     * @return Sort <p>日志接口是否按时间排序返回；可选值：asc(升序)、desc(降序)，默认为 desc</p>
      */
     public String getSort() {
         return this.Sort;
     }
 
     /**
-     * Set 日志接口是否按时间排序返回；可选值：asc(升序)、desc(降序)，默认为 desc
-     * @param Sort 日志接口是否按时间排序返回；可选值：asc(升序)、desc(降序)，默认为 desc
+     * Set <p>日志接口是否按时间排序返回；可选值：asc(升序)、desc(降序)，默认为 desc</p>
+     * @param Sort <p>日志接口是否按时间排序返回；可选值：asc(升序)、desc(降序)，默认为 desc</p>
      */
     public void setSort(String Sort) {
         this.Sort = Sort;
     }
 
     /**
-     * Get 第几页，从0开始。新版本接口字段 
-     * @return Page 第几页，从0开始。新版本接口字段
+     * Get <p>第几页，从0开始。新版本接口字段</p> 
+     * @return Page <p>第几页，从0开始。新版本接口字段</p>
      */
     public Long getPage() {
         return this.Page;
     }
 
     /**
-     * Set 第几页，从0开始。新版本接口字段
-     * @param Page 第几页，从0开始。新版本接口字段
+     * Set <p>第几页，从0开始。新版本接口字段</p>
+     * @param Page <p>第几页，从0开始。新版本接口字段</p>
      */
     public void setPage(Long Page) {
         this.Page = Page;

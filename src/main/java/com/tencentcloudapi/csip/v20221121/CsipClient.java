@@ -7850,6 +7850,17 @@ capi 层处理流程：
     }
 
     /**
+     *保存CLS投递规则
+     * @param req ModifyLogAnalysisCLSDeliveryDetailRequest
+     * @return ModifyLogAnalysisCLSDeliveryDetailResponse
+     * @throws TencentCloudSDKException
+     */
+    public ModifyLogAnalysisCLSDeliveryDetailResponse ModifyLogAnalysisCLSDeliveryDetail(ModifyLogAnalysisCLSDeliveryDetailRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "ModifyLogAnalysisCLSDeliveryDetail", ModifyLogAnalysisCLSDeliveryDetailResponse.class);
+    }
+
+    /**
      *修改 CSC 异常登录自定义白名单，全量覆盖保存（未传字段视为清空）。本接口不触发历史告警回扫；查重时排除自身；规则不存在返回 ResourceNotFound。
      * @param req ModifyLoginWhiteCustomEDRRequest
      * @return ModifyLoginWhiteCustomEDRResponse

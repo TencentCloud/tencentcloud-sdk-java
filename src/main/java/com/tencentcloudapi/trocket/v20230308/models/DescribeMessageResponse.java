@@ -98,6 +98,22 @@ public class DescribeMessageResponse extends AbstractModel {
     private String DelayMessageStatus;
 
     /**
+    * <p>同 UniqKey/MsgId 命中的消息总条数，为 0 时表示没有重复消息</p>
+注意：此字段可能返回 null，表示取不到有效值。
+    */
+    @SerializedName("DuplicateMessagesCount")
+    @Expose
+    private Long DuplicateMessagesCount;
+
+    /**
+    * <p>同 UniqKey/MsgId 命中的其它消息列表</p>
+注意：此字段可能返回 null，表示取不到有效值。
+    */
+    @SerializedName("DuplicateMessages")
+    @Expose
+    private DuplicateMessageItem [] DuplicateMessages;
+
+    /**
     * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
     */
     @SerializedName("RequestId")
@@ -281,6 +297,46 @@ public class DescribeMessageResponse extends AbstractModel {
     }
 
     /**
+     * Get <p>同 UniqKey/MsgId 命中的消息总条数，为 0 时表示没有重复消息</p>
+注意：此字段可能返回 null，表示取不到有效值。 
+     * @return DuplicateMessagesCount <p>同 UniqKey/MsgId 命中的消息总条数，为 0 时表示没有重复消息</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public Long getDuplicateMessagesCount() {
+        return this.DuplicateMessagesCount;
+    }
+
+    /**
+     * Set <p>同 UniqKey/MsgId 命中的消息总条数，为 0 时表示没有重复消息</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     * @param DuplicateMessagesCount <p>同 UniqKey/MsgId 命中的消息总条数，为 0 时表示没有重复消息</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public void setDuplicateMessagesCount(Long DuplicateMessagesCount) {
+        this.DuplicateMessagesCount = DuplicateMessagesCount;
+    }
+
+    /**
+     * Get <p>同 UniqKey/MsgId 命中的其它消息列表</p>
+注意：此字段可能返回 null，表示取不到有效值。 
+     * @return DuplicateMessages <p>同 UniqKey/MsgId 命中的其它消息列表</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public DuplicateMessageItem [] getDuplicateMessages() {
+        return this.DuplicateMessages;
+    }
+
+    /**
+     * Set <p>同 UniqKey/MsgId 命中的其它消息列表</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     * @param DuplicateMessages <p>同 UniqKey/MsgId 命中的其它消息列表</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public void setDuplicateMessages(DuplicateMessageItem [] DuplicateMessages) {
+        this.DuplicateMessages = DuplicateMessages;
+    }
+
+    /**
      * Get 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。 
      * @return RequestId 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
      */
@@ -337,6 +393,15 @@ public class DescribeMessageResponse extends AbstractModel {
         if (source.DelayMessageStatus != null) {
             this.DelayMessageStatus = new String(source.DelayMessageStatus);
         }
+        if (source.DuplicateMessagesCount != null) {
+            this.DuplicateMessagesCount = new Long(source.DuplicateMessagesCount);
+        }
+        if (source.DuplicateMessages != null) {
+            this.DuplicateMessages = new DuplicateMessageItem[source.DuplicateMessages.length];
+            for (int i = 0; i < source.DuplicateMessages.length; i++) {
+                this.DuplicateMessages[i] = new DuplicateMessageItem(source.DuplicateMessages[i]);
+            }
+        }
         if (source.RequestId != null) {
             this.RequestId = new String(source.RequestId);
         }
@@ -357,6 +422,8 @@ public class DescribeMessageResponse extends AbstractModel {
         this.setParamSimple(map, prefix + "LiteTopic", this.LiteTopic);
         this.setParamSimple(map, prefix + "MessageTracksCount", this.MessageTracksCount);
         this.setParamSimple(map, prefix + "DelayMessageStatus", this.DelayMessageStatus);
+        this.setParamSimple(map, prefix + "DuplicateMessagesCount", this.DuplicateMessagesCount);
+        this.setParamArrayObj(map, prefix + "DuplicateMessages.", this.DuplicateMessages);
         this.setParamSimple(map, prefix + "RequestId", this.RequestId);
 
     }

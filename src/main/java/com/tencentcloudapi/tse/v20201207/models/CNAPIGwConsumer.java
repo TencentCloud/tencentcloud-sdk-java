@@ -52,7 +52,7 @@ public class CNAPIGwConsumer extends AbstractModel {
     private String ModifyTime;
 
     /**
-    * <p>消费者优先级</p><p>枚举值：</p><ul><li>Low： 低优先级</li><li>Medium： 中优先级</li><li>High： 高优先级</li></ul>
+    * <p>消费者优先级</p><p>枚举值：</p><ul><li>High： 高优</li><li>Medium： 中优</li><li>Low： 低优</li></ul>
     */
     @SerializedName("Priority")
     @Expose
@@ -75,14 +75,14 @@ public class CNAPIGwConsumer extends AbstractModel {
     private CNAPIGwConsumerGroup [] ConsumerGroups;
 
     /**
-    * <p>同步状态</p><p>枚举值：</p><ul><li>Success： 成功</li><li>Fail： 失败</li></ul>
+    * <p>同步状态</p><p>枚举值：</p><ul><li>Fail： 失败</li></ul>
     */
     @SerializedName("SyncStatus")
     @Expose
     private String SyncStatus;
 
     /**
-    * <p>资源类型</p><p>枚举值：</p><ul><li>Public： 公共</li><li>Private： 私有</li><li>SourceDeleted： 已删除</li></ul>
+    * <p>资源类型</p><p>枚举值：</p><ul><li>ModelService： 模型服务</li><li>Consumer： 消费者</li><li>SecretKey： 密钥</li></ul>
     */
     @SerializedName("SourceType")
     @Expose
@@ -94,6 +94,69 @@ public class CNAPIGwConsumer extends AbstractModel {
     @SerializedName("SyncedVersion")
     @Expose
     private String SyncedVersion;
+
+    /**
+    * <p>消费者展示名称；目录同步对象可与登录名不同。</p>
+    */
+    @SerializedName("DisplayName")
+    @Expose
+    private String DisplayName;
+
+    /**
+    * <p>消费者登录名称。</p>
+    */
+    @SerializedName("UserName")
+    @Expose
+    private String UserName;
+
+    /**
+    * <p>目录消费者状态：active / disabled / soft_deleted。保留存量接口原始值，不转换为 AIGW 枚举。</p>
+    */
+    @SerializedName("Status")
+    @Expose
+    private String Status;
+
+    /**
+    * <p>消费者来源：manual / sync；保留目录隔离和同步对象只读规则。</p>
+    */
+    @SerializedName("Origin")
+    @Expose
+    private String Origin;
+
+    /**
+    * <p>产生该消费者的同步源 ID；手工消费者可为空。</p>
+    */
+    @SerializedName("SyncSourceId")
+    @Expose
+    private String SyncSourceId;
+
+    /**
+    * <p>对象在外部目录中的稳定标识；手工消费者可为空。</p>
+    */
+    @SerializedName("ExternalId")
+    @Expose
+    private String ExternalId;
+
+    /**
+    * <p>模型可用范围</p>
+    */
+    @SerializedName("ModelScope")
+    @Expose
+    private AIGWModelScope ModelScope;
+
+    /**
+    * <p>生效的模型 + 供应商明细</p>
+    */
+    @SerializedName("EffectiveAllowedModels")
+    @Expose
+    private AIGWAllowedModel [] EffectiveAllowedModels;
+
+    /**
+    * <p>从消费者组继承的模型范围</p>
+    */
+    @SerializedName("ConsumerInheritModelScope")
+    @Expose
+    private AIGWConsumerModelScope ConsumerInheritModelScope;
 
     /**
      * Get <p>消费者 ID。</p> 
@@ -160,16 +223,16 @@ public class CNAPIGwConsumer extends AbstractModel {
     }
 
     /**
-     * Get <p>消费者优先级</p><p>枚举值：</p><ul><li>Low： 低优先级</li><li>Medium： 中优先级</li><li>High： 高优先级</li></ul> 
-     * @return Priority <p>消费者优先级</p><p>枚举值：</p><ul><li>Low： 低优先级</li><li>Medium： 中优先级</li><li>High： 高优先级</li></ul>
+     * Get <p>消费者优先级</p><p>枚举值：</p><ul><li>High： 高优</li><li>Medium： 中优</li><li>Low： 低优</li></ul> 
+     * @return Priority <p>消费者优先级</p><p>枚举值：</p><ul><li>High： 高优</li><li>Medium： 中优</li><li>Low： 低优</li></ul>
      */
     public String getPriority() {
         return this.Priority;
     }
 
     /**
-     * Set <p>消费者优先级</p><p>枚举值：</p><ul><li>Low： 低优先级</li><li>Medium： 中优先级</li><li>High： 高优先级</li></ul>
-     * @param Priority <p>消费者优先级</p><p>枚举值：</p><ul><li>Low： 低优先级</li><li>Medium： 中优先级</li><li>High： 高优先级</li></ul>
+     * Set <p>消费者优先级</p><p>枚举值：</p><ul><li>High： 高优</li><li>Medium： 中优</li><li>Low： 低优</li></ul>
+     * @param Priority <p>消费者优先级</p><p>枚举值：</p><ul><li>High： 高优</li><li>Medium： 中优</li><li>Low： 低优</li></ul>
      */
     public void setPriority(String Priority) {
         this.Priority = Priority;
@@ -216,32 +279,32 @@ public class CNAPIGwConsumer extends AbstractModel {
     }
 
     /**
-     * Get <p>同步状态</p><p>枚举值：</p><ul><li>Success： 成功</li><li>Fail： 失败</li></ul> 
-     * @return SyncStatus <p>同步状态</p><p>枚举值：</p><ul><li>Success： 成功</li><li>Fail： 失败</li></ul>
+     * Get <p>同步状态</p><p>枚举值：</p><ul><li>Fail： 失败</li></ul> 
+     * @return SyncStatus <p>同步状态</p><p>枚举值：</p><ul><li>Fail： 失败</li></ul>
      */
     public String getSyncStatus() {
         return this.SyncStatus;
     }
 
     /**
-     * Set <p>同步状态</p><p>枚举值：</p><ul><li>Success： 成功</li><li>Fail： 失败</li></ul>
-     * @param SyncStatus <p>同步状态</p><p>枚举值：</p><ul><li>Success： 成功</li><li>Fail： 失败</li></ul>
+     * Set <p>同步状态</p><p>枚举值：</p><ul><li>Fail： 失败</li></ul>
+     * @param SyncStatus <p>同步状态</p><p>枚举值：</p><ul><li>Fail： 失败</li></ul>
      */
     public void setSyncStatus(String SyncStatus) {
         this.SyncStatus = SyncStatus;
     }
 
     /**
-     * Get <p>资源类型</p><p>枚举值：</p><ul><li>Public： 公共</li><li>Private： 私有</li><li>SourceDeleted： 已删除</li></ul> 
-     * @return SourceType <p>资源类型</p><p>枚举值：</p><ul><li>Public： 公共</li><li>Private： 私有</li><li>SourceDeleted： 已删除</li></ul>
+     * Get <p>资源类型</p><p>枚举值：</p><ul><li>ModelService： 模型服务</li><li>Consumer： 消费者</li><li>SecretKey： 密钥</li></ul> 
+     * @return SourceType <p>资源类型</p><p>枚举值：</p><ul><li>ModelService： 模型服务</li><li>Consumer： 消费者</li><li>SecretKey： 密钥</li></ul>
      */
     public String getSourceType() {
         return this.SourceType;
     }
 
     /**
-     * Set <p>资源类型</p><p>枚举值：</p><ul><li>Public： 公共</li><li>Private： 私有</li><li>SourceDeleted： 已删除</li></ul>
-     * @param SourceType <p>资源类型</p><p>枚举值：</p><ul><li>Public： 公共</li><li>Private： 私有</li><li>SourceDeleted： 已删除</li></ul>
+     * Set <p>资源类型</p><p>枚举值：</p><ul><li>ModelService： 模型服务</li><li>Consumer： 消费者</li><li>SecretKey： 密钥</li></ul>
+     * @param SourceType <p>资源类型</p><p>枚举值：</p><ul><li>ModelService： 模型服务</li><li>Consumer： 消费者</li><li>SecretKey： 密钥</li></ul>
      */
     public void setSourceType(String SourceType) {
         this.SourceType = SourceType;
@@ -261,6 +324,150 @@ public class CNAPIGwConsumer extends AbstractModel {
      */
     public void setSyncedVersion(String SyncedVersion) {
         this.SyncedVersion = SyncedVersion;
+    }
+
+    /**
+     * Get <p>消费者展示名称；目录同步对象可与登录名不同。</p> 
+     * @return DisplayName <p>消费者展示名称；目录同步对象可与登录名不同。</p>
+     */
+    public String getDisplayName() {
+        return this.DisplayName;
+    }
+
+    /**
+     * Set <p>消费者展示名称；目录同步对象可与登录名不同。</p>
+     * @param DisplayName <p>消费者展示名称；目录同步对象可与登录名不同。</p>
+     */
+    public void setDisplayName(String DisplayName) {
+        this.DisplayName = DisplayName;
+    }
+
+    /**
+     * Get <p>消费者登录名称。</p> 
+     * @return UserName <p>消费者登录名称。</p>
+     */
+    public String getUserName() {
+        return this.UserName;
+    }
+
+    /**
+     * Set <p>消费者登录名称。</p>
+     * @param UserName <p>消费者登录名称。</p>
+     */
+    public void setUserName(String UserName) {
+        this.UserName = UserName;
+    }
+
+    /**
+     * Get <p>目录消费者状态：active / disabled / soft_deleted。保留存量接口原始值，不转换为 AIGW 枚举。</p> 
+     * @return Status <p>目录消费者状态：active / disabled / soft_deleted。保留存量接口原始值，不转换为 AIGW 枚举。</p>
+     */
+    public String getStatus() {
+        return this.Status;
+    }
+
+    /**
+     * Set <p>目录消费者状态：active / disabled / soft_deleted。保留存量接口原始值，不转换为 AIGW 枚举。</p>
+     * @param Status <p>目录消费者状态：active / disabled / soft_deleted。保留存量接口原始值，不转换为 AIGW 枚举。</p>
+     */
+    public void setStatus(String Status) {
+        this.Status = Status;
+    }
+
+    /**
+     * Get <p>消费者来源：manual / sync；保留目录隔离和同步对象只读规则。</p> 
+     * @return Origin <p>消费者来源：manual / sync；保留目录隔离和同步对象只读规则。</p>
+     */
+    public String getOrigin() {
+        return this.Origin;
+    }
+
+    /**
+     * Set <p>消费者来源：manual / sync；保留目录隔离和同步对象只读规则。</p>
+     * @param Origin <p>消费者来源：manual / sync；保留目录隔离和同步对象只读规则。</p>
+     */
+    public void setOrigin(String Origin) {
+        this.Origin = Origin;
+    }
+
+    /**
+     * Get <p>产生该消费者的同步源 ID；手工消费者可为空。</p> 
+     * @return SyncSourceId <p>产生该消费者的同步源 ID；手工消费者可为空。</p>
+     */
+    public String getSyncSourceId() {
+        return this.SyncSourceId;
+    }
+
+    /**
+     * Set <p>产生该消费者的同步源 ID；手工消费者可为空。</p>
+     * @param SyncSourceId <p>产生该消费者的同步源 ID；手工消费者可为空。</p>
+     */
+    public void setSyncSourceId(String SyncSourceId) {
+        this.SyncSourceId = SyncSourceId;
+    }
+
+    /**
+     * Get <p>对象在外部目录中的稳定标识；手工消费者可为空。</p> 
+     * @return ExternalId <p>对象在外部目录中的稳定标识；手工消费者可为空。</p>
+     */
+    public String getExternalId() {
+        return this.ExternalId;
+    }
+
+    /**
+     * Set <p>对象在外部目录中的稳定标识；手工消费者可为空。</p>
+     * @param ExternalId <p>对象在外部目录中的稳定标识；手工消费者可为空。</p>
+     */
+    public void setExternalId(String ExternalId) {
+        this.ExternalId = ExternalId;
+    }
+
+    /**
+     * Get <p>模型可用范围</p> 
+     * @return ModelScope <p>模型可用范围</p>
+     */
+    public AIGWModelScope getModelScope() {
+        return this.ModelScope;
+    }
+
+    /**
+     * Set <p>模型可用范围</p>
+     * @param ModelScope <p>模型可用范围</p>
+     */
+    public void setModelScope(AIGWModelScope ModelScope) {
+        this.ModelScope = ModelScope;
+    }
+
+    /**
+     * Get <p>生效的模型 + 供应商明细</p> 
+     * @return EffectiveAllowedModels <p>生效的模型 + 供应商明细</p>
+     */
+    public AIGWAllowedModel [] getEffectiveAllowedModels() {
+        return this.EffectiveAllowedModels;
+    }
+
+    /**
+     * Set <p>生效的模型 + 供应商明细</p>
+     * @param EffectiveAllowedModels <p>生效的模型 + 供应商明细</p>
+     */
+    public void setEffectiveAllowedModels(AIGWAllowedModel [] EffectiveAllowedModels) {
+        this.EffectiveAllowedModels = EffectiveAllowedModels;
+    }
+
+    /**
+     * Get <p>从消费者组继承的模型范围</p> 
+     * @return ConsumerInheritModelScope <p>从消费者组继承的模型范围</p>
+     */
+    public AIGWConsumerModelScope getConsumerInheritModelScope() {
+        return this.ConsumerInheritModelScope;
+    }
+
+    /**
+     * Set <p>从消费者组继承的模型范围</p>
+     * @param ConsumerInheritModelScope <p>从消费者组继承的模型范围</p>
+     */
+    public void setConsumerInheritModelScope(AIGWConsumerModelScope ConsumerInheritModelScope) {
+        this.ConsumerInheritModelScope = ConsumerInheritModelScope;
     }
 
     public CNAPIGwConsumer() {
@@ -304,6 +511,36 @@ public class CNAPIGwConsumer extends AbstractModel {
         if (source.SyncedVersion != null) {
             this.SyncedVersion = new String(source.SyncedVersion);
         }
+        if (source.DisplayName != null) {
+            this.DisplayName = new String(source.DisplayName);
+        }
+        if (source.UserName != null) {
+            this.UserName = new String(source.UserName);
+        }
+        if (source.Status != null) {
+            this.Status = new String(source.Status);
+        }
+        if (source.Origin != null) {
+            this.Origin = new String(source.Origin);
+        }
+        if (source.SyncSourceId != null) {
+            this.SyncSourceId = new String(source.SyncSourceId);
+        }
+        if (source.ExternalId != null) {
+            this.ExternalId = new String(source.ExternalId);
+        }
+        if (source.ModelScope != null) {
+            this.ModelScope = new AIGWModelScope(source.ModelScope);
+        }
+        if (source.EffectiveAllowedModels != null) {
+            this.EffectiveAllowedModels = new AIGWAllowedModel[source.EffectiveAllowedModels.length];
+            for (int i = 0; i < source.EffectiveAllowedModels.length; i++) {
+                this.EffectiveAllowedModels[i] = new AIGWAllowedModel(source.EffectiveAllowedModels[i]);
+            }
+        }
+        if (source.ConsumerInheritModelScope != null) {
+            this.ConsumerInheritModelScope = new AIGWConsumerModelScope(source.ConsumerInheritModelScope);
+        }
     }
 
 
@@ -321,6 +558,15 @@ public class CNAPIGwConsumer extends AbstractModel {
         this.setParamSimple(map, prefix + "SyncStatus", this.SyncStatus);
         this.setParamSimple(map, prefix + "SourceType", this.SourceType);
         this.setParamSimple(map, prefix + "SyncedVersion", this.SyncedVersion);
+        this.setParamSimple(map, prefix + "DisplayName", this.DisplayName);
+        this.setParamSimple(map, prefix + "UserName", this.UserName);
+        this.setParamSimple(map, prefix + "Status", this.Status);
+        this.setParamSimple(map, prefix + "Origin", this.Origin);
+        this.setParamSimple(map, prefix + "SyncSourceId", this.SyncSourceId);
+        this.setParamSimple(map, prefix + "ExternalId", this.ExternalId);
+        this.setParamObj(map, prefix + "ModelScope.", this.ModelScope);
+        this.setParamArrayObj(map, prefix + "EffectiveAllowedModels.", this.EffectiveAllowedModels);
+        this.setParamObj(map, prefix + "ConsumerInheritModelScope.", this.ConsumerInheritModelScope);
 
     }
 }

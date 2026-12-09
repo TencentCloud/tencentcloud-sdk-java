@@ -24,23 +24,23 @@ import java.util.HashMap;
 public class GetActionSequenceRequest extends AbstractModel {
 
     /**
-    * 默认不需要使用。
+    * <p>默认不需要使用。</p>
     */
     @SerializedName("ActionType")
     @Expose
     private String ActionType;
 
     /**
-     * Get 默认不需要使用。 
-     * @return ActionType 默认不需要使用。
+     * Get <p>默认不需要使用。</p> 
+     * @return ActionType <p>默认不需要使用。</p>
      */
     public String getActionType() {
         return this.ActionType;
     }
 
     /**
-     * Set 默认不需要使用。
-     * @param ActionType 默认不需要使用。
+     * Set <p>默认不需要使用。</p>
+     * @param ActionType <p>默认不需要使用。</p>
      */
     public void setActionType(String ActionType) {
         this.ActionType = ActionType;

@@ -144,6 +144,9 @@ public enum CngwErrorCode {
      /* InvalidParameterValue.InvalidParameterValue */
      INVALIDPARAMETERVALUE_INVALIDPARAMETERVALUE("InvalidParameterValue.InvalidParameterValue"),
      
+     /* InvalidParameterValue.InvalidVersionFormat */
+     INVALIDPARAMETERVALUE_INVALIDVERSIONFORMAT("InvalidParameterValue.InvalidVersionFormat"),
+     
      /* InvalidParameterValue.KeyNotExist */
      INVALIDPARAMETERVALUE_KEYNOTEXIST("InvalidParameterValue.KeyNotExist"),
      
@@ -185,6 +188,12 @@ public enum CngwErrorCode {
      
      /* InvalidParameterValue.UpdateError */
      INVALIDPARAMETERVALUE_UPDATEERROR("InvalidParameterValue.UpdateError"),
+     
+     /* InvalidParameterValue.VersionDuplicated */
+     INVALIDPARAMETERVALUE_VERSIONDUPLICATED("InvalidParameterValue.VersionDuplicated"),
+     
+     /* InvalidParameterValue.VersionRequired */
+     INVALIDPARAMETERVALUE_VERSIONREQUIRED("InvalidParameterValue.VersionRequired"),
      
      /* InvalidParameterValue.ZipFile */
      INVALIDPARAMETERVALUE_ZIPFILE("InvalidParameterValue.ZipFile"),

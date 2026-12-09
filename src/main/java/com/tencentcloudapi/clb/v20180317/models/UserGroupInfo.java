@@ -138,6 +138,21 @@ public class UserGroupInfo extends AbstractModel {
     private String ModifiedTime;
 
     /**
+    * <p>Key轮转配置</p>
+    */
+    @SerializedName("RotationConfig")
+    @Expose
+    private RotationConfig RotationConfig;
+
+    /**
+    * <p>用户组配置的业务优先级。</p><p>未设置及未分组项返回 null。上述请求到达后，将沿用实例级别的默认优先级。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+    */
+    @SerializedName("QoSPriority")
+    @Expose
+    private Long QoSPriority;
+
+    /**
      * Get <p>用户组ID。「未分组」虚拟分组固定为 ugrp-ungrouped。</p> 
      * @return UserGroupId <p>用户组ID。「未分组」虚拟分组固定为 ugrp-ungrouped。</p>
      */
@@ -401,6 +416,42 @@ public class UserGroupInfo extends AbstractModel {
         this.ModifiedTime = ModifiedTime;
     }
 
+    /**
+     * Get <p>Key轮转配置</p> 
+     * @return RotationConfig <p>Key轮转配置</p>
+     */
+    public RotationConfig getRotationConfig() {
+        return this.RotationConfig;
+    }
+
+    /**
+     * Set <p>Key轮转配置</p>
+     * @param RotationConfig <p>Key轮转配置</p>
+     */
+    public void setRotationConfig(RotationConfig RotationConfig) {
+        this.RotationConfig = RotationConfig;
+    }
+
+    /**
+     * Get <p>用户组配置的业务优先级。</p><p>未设置及未分组项返回 null。上述请求到达后，将沿用实例级别的默认优先级。</p>
+注意：此字段可能返回 null，表示取不到有效值。 
+     * @return QoSPriority <p>用户组配置的业务优先级。</p><p>未设置及未分组项返回 null。上述请求到达后，将沿用实例级别的默认优先级。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public Long getQoSPriority() {
+        return this.QoSPriority;
+    }
+
+    /**
+     * Set <p>用户组配置的业务优先级。</p><p>未设置及未分组项返回 null。上述请求到达后，将沿用实例级别的默认优先级。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     * @param QoSPriority <p>用户组配置的业务优先级。</p><p>未设置及未分组项返回 null。上述请求到达后，将沿用实例级别的默认优先级。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public void setQoSPriority(Long QoSPriority) {
+        this.QoSPriority = QoSPriority;
+    }
+
     public UserGroupInfo() {
     }
 
@@ -469,6 +520,12 @@ public class UserGroupInfo extends AbstractModel {
         if (source.ModifiedTime != null) {
             this.ModifiedTime = new String(source.ModifiedTime);
         }
+        if (source.RotationConfig != null) {
+            this.RotationConfig = new RotationConfig(source.RotationConfig);
+        }
+        if (source.QoSPriority != null) {
+            this.QoSPriority = new Long(source.QoSPriority);
+        }
     }
 
 
@@ -492,6 +549,8 @@ public class UserGroupInfo extends AbstractModel {
         this.setParamArrayObj(map, prefix + "Tags.", this.Tags);
         this.setParamSimple(map, prefix + "CreatedTime", this.CreatedTime);
         this.setParamSimple(map, prefix + "ModifiedTime", this.ModifiedTime);
+        this.setParamObj(map, prefix + "RotationConfig.", this.RotationConfig);
+        this.setParamSimple(map, prefix + "QoSPriority", this.QoSPriority);
 
     }
 }

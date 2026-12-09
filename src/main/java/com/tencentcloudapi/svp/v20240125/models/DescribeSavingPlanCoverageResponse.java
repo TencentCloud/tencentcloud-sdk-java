@@ -24,21 +24,21 @@ import java.util.HashMap;
 public class DescribeSavingPlanCoverageResponse extends AbstractModel {
 
     /**
-    * 节省计划覆盖率明细数据
+    * <p>节省计划覆盖率明细数据</p>
     */
     @SerializedName("DetailSet")
     @Expose
     private SavingPlanCoverageDetail [] DetailSet;
 
     /**
-    * 节省计划覆盖率聚合数据
+    * <p>节省计划覆盖率聚合数据</p>
     */
     @SerializedName("RateSet")
     @Expose
     private SavingPlanCoverageRate [] RateSet;
 
     /**
-    * 查询命中的节省计划覆盖率明细数据总条数
+    * <p>查询命中的节省计划覆盖率明细数据总条数</p>
     */
     @SerializedName("TotalCount")
     @Expose
@@ -52,48 +52,48 @@ public class DescribeSavingPlanCoverageResponse extends AbstractModel {
     private String RequestId;
 
     /**
-     * Get 节省计划覆盖率明细数据 
-     * @return DetailSet 节省计划覆盖率明细数据
+     * Get <p>节省计划覆盖率明细数据</p> 
+     * @return DetailSet <p>节省计划覆盖率明细数据</p>
      */
     public SavingPlanCoverageDetail [] getDetailSet() {
         return this.DetailSet;
     }
 
     /**
-     * Set 节省计划覆盖率明细数据
-     * @param DetailSet 节省计划覆盖率明细数据
+     * Set <p>节省计划覆盖率明细数据</p>
+     * @param DetailSet <p>节省计划覆盖率明细数据</p>
      */
     public void setDetailSet(SavingPlanCoverageDetail [] DetailSet) {
         this.DetailSet = DetailSet;
     }
 
     /**
-     * Get 节省计划覆盖率聚合数据 
-     * @return RateSet 节省计划覆盖率聚合数据
+     * Get <p>节省计划覆盖率聚合数据</p> 
+     * @return RateSet <p>节省计划覆盖率聚合数据</p>
      */
     public SavingPlanCoverageRate [] getRateSet() {
         return this.RateSet;
     }
 
     /**
-     * Set 节省计划覆盖率聚合数据
-     * @param RateSet 节省计划覆盖率聚合数据
+     * Set <p>节省计划覆盖率聚合数据</p>
+     * @param RateSet <p>节省计划覆盖率聚合数据</p>
      */
     public void setRateSet(SavingPlanCoverageRate [] RateSet) {
         this.RateSet = RateSet;
     }
 
     /**
-     * Get 查询命中的节省计划覆盖率明细数据总条数 
-     * @return TotalCount 查询命中的节省计划覆盖率明细数据总条数
+     * Get <p>查询命中的节省计划覆盖率明细数据总条数</p> 
+     * @return TotalCount <p>查询命中的节省计划覆盖率明细数据总条数</p>
      */
     public Long getTotalCount() {
         return this.TotalCount;
     }
 
     /**
-     * Set 查询命中的节省计划覆盖率明细数据总条数
-     * @param TotalCount 查询命中的节省计划覆盖率明细数据总条数
+     * Set <p>查询命中的节省计划覆盖率明细数据总条数</p>
+     * @param TotalCount <p>查询命中的节省计划覆盖率明细数据总条数</p>
      */
     public void setTotalCount(Long TotalCount) {
         this.TotalCount = TotalCount;

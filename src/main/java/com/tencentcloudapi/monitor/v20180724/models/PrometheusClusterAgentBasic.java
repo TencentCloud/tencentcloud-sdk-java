@@ -108,6 +108,13 @@ public class PrometheusClusterAgentBasic extends AbstractModel {
     private Boolean OpenDefaultRecord;
 
     /**
+    * <p>全局采集间隔</p>
+    */
+    @SerializedName("ScrapeInterval")
+    @Expose
+    private String ScrapeInterval;
+
+    /**
      * Get <p>地域</p> 
      * @return Region <p>地域</p>
      */
@@ -299,6 +306,22 @@ public class PrometheusClusterAgentBasic extends AbstractModel {
         this.OpenDefaultRecord = OpenDefaultRecord;
     }
 
+    /**
+     * Get <p>全局采集间隔</p> 
+     * @return ScrapeInterval <p>全局采集间隔</p>
+     */
+    public String getScrapeInterval() {
+        return this.ScrapeInterval;
+    }
+
+    /**
+     * Set <p>全局采集间隔</p>
+     * @param ScrapeInterval <p>全局采集间隔</p>
+     */
+    public void setScrapeInterval(String ScrapeInterval) {
+        this.ScrapeInterval = ScrapeInterval;
+    }
+
     public PrometheusClusterAgentBasic() {
     }
 
@@ -346,6 +369,9 @@ public class PrometheusClusterAgentBasic extends AbstractModel {
         if (source.OpenDefaultRecord != null) {
             this.OpenDefaultRecord = new Boolean(source.OpenDefaultRecord);
         }
+        if (source.ScrapeInterval != null) {
+            this.ScrapeInterval = new String(source.ScrapeInterval);
+        }
     }
 
 
@@ -365,6 +391,7 @@ public class PrometheusClusterAgentBasic extends AbstractModel {
         this.setParamSimple(map, prefix + "CollectAll", this.CollectAll);
         this.setParamSimple(map, prefix + "PrivateLinkIP", this.PrivateLinkIP);
         this.setParamSimple(map, prefix + "OpenDefaultRecord", this.OpenDefaultRecord);
+        this.setParamSimple(map, prefix + "ScrapeInterval", this.ScrapeInterval);
 
     }
 }

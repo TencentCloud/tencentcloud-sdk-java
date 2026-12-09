@@ -108,6 +108,13 @@ public class AIGWMCPRoute extends AbstractModel {
     private Boolean PreserveHost;
 
     /**
+    * <p>路由描述</p>
+    */
+    @SerializedName("Description")
+    @Expose
+    private String Description;
+
+    /**
      * Get <p>创建时间</p> 
      * @return CreateTime <p>创建时间</p>
      */
@@ -299,6 +306,22 @@ public class AIGWMCPRoute extends AbstractModel {
         this.PreserveHost = PreserveHost;
     }
 
+    /**
+     * Get <p>路由描述</p> 
+     * @return Description <p>路由描述</p>
+     */
+    public String getDescription() {
+        return this.Description;
+    }
+
+    /**
+     * Set <p>路由描述</p>
+     * @param Description <p>路由描述</p>
+     */
+    public void setDescription(String Description) {
+        this.Description = Description;
+    }
+
     public AIGWMCPRoute() {
     }
 
@@ -349,6 +372,9 @@ public class AIGWMCPRoute extends AbstractModel {
         if (source.PreserveHost != null) {
             this.PreserveHost = new Boolean(source.PreserveHost);
         }
+        if (source.Description != null) {
+            this.Description = new String(source.Description);
+        }
     }
 
 
@@ -368,6 +394,7 @@ public class AIGWMCPRoute extends AbstractModel {
         this.setParamSimple(map, prefix + "RouteId", this.RouteId);
         this.setParamSimple(map, prefix + "Status", this.Status);
         this.setParamSimple(map, prefix + "PreserveHost", this.PreserveHost);
+        this.setParamSimple(map, prefix + "Description", this.Description);
 
     }
 }

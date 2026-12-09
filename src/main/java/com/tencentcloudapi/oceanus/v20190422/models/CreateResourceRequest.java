@@ -24,161 +24,161 @@ import java.util.HashMap;
 public class CreateResourceRequest extends AbstractModel {
 
     /**
-    * 资源位置
+    * <p>资源位置</p>
     */
     @SerializedName("ResourceLoc")
     @Expose
     private ResourceLoc ResourceLoc;
 
     /**
-    * 资源类型。目前只支持 JAR，取值为 1
+    * <p>资源类型。目前只支持 JAR，取值为 1</p>
     */
     @SerializedName("ResourceType")
     @Expose
     private Long ResourceType;
 
     /**
-    * 资源描述
+    * <p>资源描述</p>
     */
     @SerializedName("Remark")
     @Expose
     private String Remark;
 
     /**
-    * 资源名称
+    * <p>资源名称</p>
     */
     @SerializedName("Name")
     @Expose
     private String Name;
 
     /**
-    * 资源版本描述
+    * <p>资源版本描述</p>
     */
     @SerializedName("ResourceConfigRemark")
     @Expose
     private String ResourceConfigRemark;
 
     /**
-    * 目录ID
+    * <p>目录ID</p>
     */
     @SerializedName("FolderId")
     @Expose
     private String FolderId;
 
     /**
-    * 工作空间 SerialId
+    * <p>工作空间 SerialId</p>
     */
     @SerializedName("WorkSpaceId")
     @Expose
     private String WorkSpaceId;
 
     /**
-     * Get 资源位置 
-     * @return ResourceLoc 资源位置
+     * Get <p>资源位置</p> 
+     * @return ResourceLoc <p>资源位置</p>
      */
     public ResourceLoc getResourceLoc() {
         return this.ResourceLoc;
     }
 
     /**
-     * Set 资源位置
-     * @param ResourceLoc 资源位置
+     * Set <p>资源位置</p>
+     * @param ResourceLoc <p>资源位置</p>
      */
     public void setResourceLoc(ResourceLoc ResourceLoc) {
         this.ResourceLoc = ResourceLoc;
     }
 
     /**
-     * Get 资源类型。目前只支持 JAR，取值为 1 
-     * @return ResourceType 资源类型。目前只支持 JAR，取值为 1
+     * Get <p>资源类型。目前只支持 JAR，取值为 1</p> 
+     * @return ResourceType <p>资源类型。目前只支持 JAR，取值为 1</p>
      */
     public Long getResourceType() {
         return this.ResourceType;
     }
 
     /**
-     * Set 资源类型。目前只支持 JAR，取值为 1
-     * @param ResourceType 资源类型。目前只支持 JAR，取值为 1
+     * Set <p>资源类型。目前只支持 JAR，取值为 1</p>
+     * @param ResourceType <p>资源类型。目前只支持 JAR，取值为 1</p>
      */
     public void setResourceType(Long ResourceType) {
         this.ResourceType = ResourceType;
     }
 
     /**
-     * Get 资源描述 
-     * @return Remark 资源描述
+     * Get <p>资源描述</p> 
+     * @return Remark <p>资源描述</p>
      */
     public String getRemark() {
         return this.Remark;
     }
 
     /**
-     * Set 资源描述
-     * @param Remark 资源描述
+     * Set <p>资源描述</p>
+     * @param Remark <p>资源描述</p>
      */
     public void setRemark(String Remark) {
         this.Remark = Remark;
     }
 
     /**
-     * Get 资源名称 
-     * @return Name 资源名称
+     * Get <p>资源名称</p> 
+     * @return Name <p>资源名称</p>
      */
     public String getName() {
         return this.Name;
     }
 
     /**
-     * Set 资源名称
-     * @param Name 资源名称
+     * Set <p>资源名称</p>
+     * @param Name <p>资源名称</p>
      */
     public void setName(String Name) {
         this.Name = Name;
     }
 
     /**
-     * Get 资源版本描述 
-     * @return ResourceConfigRemark 资源版本描述
+     * Get <p>资源版本描述</p> 
+     * @return ResourceConfigRemark <p>资源版本描述</p>
      */
     public String getResourceConfigRemark() {
         return this.ResourceConfigRemark;
     }
 
     /**
-     * Set 资源版本描述
-     * @param ResourceConfigRemark 资源版本描述
+     * Set <p>资源版本描述</p>
+     * @param ResourceConfigRemark <p>资源版本描述</p>
      */
     public void setResourceConfigRemark(String ResourceConfigRemark) {
         this.ResourceConfigRemark = ResourceConfigRemark;
     }
 
     /**
-     * Get 目录ID 
-     * @return FolderId 目录ID
+     * Get <p>目录ID</p> 
+     * @return FolderId <p>目录ID</p>
      */
     public String getFolderId() {
         return this.FolderId;
     }
 
     /**
-     * Set 目录ID
-     * @param FolderId 目录ID
+     * Set <p>目录ID</p>
+     * @param FolderId <p>目录ID</p>
      */
     public void setFolderId(String FolderId) {
         this.FolderId = FolderId;
     }
 
     /**
-     * Get 工作空间 SerialId 
-     * @return WorkSpaceId 工作空间 SerialId
+     * Get <p>工作空间 SerialId</p> 
+     * @return WorkSpaceId <p>工作空间 SerialId</p>
      */
     public String getWorkSpaceId() {
         return this.WorkSpaceId;
     }
 
     /**
-     * Set 工作空间 SerialId
-     * @param WorkSpaceId 工作空间 SerialId
+     * Set <p>工作空间 SerialId</p>
+     * @param WorkSpaceId <p>工作空间 SerialId</p>
      */
     public void setWorkSpaceId(String WorkSpaceId) {
         this.WorkSpaceId = WorkSpaceId;

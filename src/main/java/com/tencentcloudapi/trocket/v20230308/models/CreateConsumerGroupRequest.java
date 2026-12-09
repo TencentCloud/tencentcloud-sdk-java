@@ -94,6 +94,20 @@ public class CreateConsumerGroupRequest extends AbstractModel {
     private String DeadLetterTargetTopic;
 
     /**
+    * <p>是否开启通配符订阅</p><p>默认值：false</p>
+    */
+    @SerializedName("LiteSubWildcard")
+    @Expose
+    private Boolean LiteSubWildcard;
+
+    /**
+    * <p>轻量消息的订阅模式</p><p>枚举值：</p><ul><li>Shared： 共享模式</li><li>Exclusive： 排他模式</li></ul><p>默认值：Shared</p>
+    */
+    @SerializedName("LiteSubModel")
+    @Expose
+    private String LiteSubModel;
+
+    /**
      * Get 腾讯云 RocketMQ 实例 ID，从 [DescribeFusionInstanceList](https://cloud.tencent.com/document/api/1493/106745) 接口或控制台获得。 
      * @return InstanceId 腾讯云 RocketMQ 实例 ID，从 [DescribeFusionInstanceList](https://cloud.tencent.com/document/api/1493/106745) 接口或控制台获得。
      */
@@ -253,6 +267,38 @@ public class CreateConsumerGroupRequest extends AbstractModel {
         this.DeadLetterTargetTopic = DeadLetterTargetTopic;
     }
 
+    /**
+     * Get <p>是否开启通配符订阅</p><p>默认值：false</p> 
+     * @return LiteSubWildcard <p>是否开启通配符订阅</p><p>默认值：false</p>
+     */
+    public Boolean getLiteSubWildcard() {
+        return this.LiteSubWildcard;
+    }
+
+    /**
+     * Set <p>是否开启通配符订阅</p><p>默认值：false</p>
+     * @param LiteSubWildcard <p>是否开启通配符订阅</p><p>默认值：false</p>
+     */
+    public void setLiteSubWildcard(Boolean LiteSubWildcard) {
+        this.LiteSubWildcard = LiteSubWildcard;
+    }
+
+    /**
+     * Get <p>轻量消息的订阅模式</p><p>枚举值：</p><ul><li>Shared： 共享模式</li><li>Exclusive： 排他模式</li></ul><p>默认值：Shared</p> 
+     * @return LiteSubModel <p>轻量消息的订阅模式</p><p>枚举值：</p><ul><li>Shared： 共享模式</li><li>Exclusive： 排他模式</li></ul><p>默认值：Shared</p>
+     */
+    public String getLiteSubModel() {
+        return this.LiteSubModel;
+    }
+
+    /**
+     * Set <p>轻量消息的订阅模式</p><p>枚举值：</p><ul><li>Shared： 共享模式</li><li>Exclusive： 排他模式</li></ul><p>默认值：Shared</p>
+     * @param LiteSubModel <p>轻量消息的订阅模式</p><p>枚举值：</p><ul><li>Shared： 共享模式</li><li>Exclusive： 排他模式</li></ul><p>默认值：Shared</p>
+     */
+    public void setLiteSubModel(String LiteSubModel) {
+        this.LiteSubModel = LiteSubModel;
+    }
+
     public CreateConsumerGroupRequest() {
     }
 
@@ -294,6 +340,12 @@ public class CreateConsumerGroupRequest extends AbstractModel {
         if (source.DeadLetterTargetTopic != null) {
             this.DeadLetterTargetTopic = new String(source.DeadLetterTargetTopic);
         }
+        if (source.LiteSubWildcard != null) {
+            this.LiteSubWildcard = new Boolean(source.LiteSubWildcard);
+        }
+        if (source.LiteSubModel != null) {
+            this.LiteSubModel = new String(source.LiteSubModel);
+        }
     }
 
 
@@ -311,6 +363,8 @@ public class CreateConsumerGroupRequest extends AbstractModel {
         this.setParamObj(map, prefix + "RetryPolicy.", this.RetryPolicy);
         this.setParamSimple(map, prefix + "LiteTopic", this.LiteTopic);
         this.setParamSimple(map, prefix + "DeadLetterTargetTopic", this.DeadLetterTargetTopic);
+        this.setParamSimple(map, prefix + "LiteSubWildcard", this.LiteSubWildcard);
+        this.setParamSimple(map, prefix + "LiteSubModel", this.LiteSubModel);
 
     }
 }

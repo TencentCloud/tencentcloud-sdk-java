@@ -24,46 +24,46 @@ import java.util.HashMap;
 public class RunJobsRequest extends AbstractModel {
 
     /**
-    * 批量启动作业的描述信息
+    * <p>批量启动作业的描述信息</p>
     */
     @SerializedName("RunJobDescriptions")
     @Expose
     private RunJobDescription [] RunJobDescriptions;
 
     /**
-    * 工作空间 SerialId
+    * <p>工作空间 SerialId</p>
     */
     @SerializedName("WorkSpaceId")
     @Expose
     private String WorkSpaceId;
 
     /**
-     * Get 批量启动作业的描述信息 
-     * @return RunJobDescriptions 批量启动作业的描述信息
+     * Get <p>批量启动作业的描述信息</p> 
+     * @return RunJobDescriptions <p>批量启动作业的描述信息</p>
      */
     public RunJobDescription [] getRunJobDescriptions() {
         return this.RunJobDescriptions;
     }
 
     /**
-     * Set 批量启动作业的描述信息
-     * @param RunJobDescriptions 批量启动作业的描述信息
+     * Set <p>批量启动作业的描述信息</p>
+     * @param RunJobDescriptions <p>批量启动作业的描述信息</p>
      */
     public void setRunJobDescriptions(RunJobDescription [] RunJobDescriptions) {
         this.RunJobDescriptions = RunJobDescriptions;
     }
 
     /**
-     * Get 工作空间 SerialId 
-     * @return WorkSpaceId 工作空间 SerialId
+     * Get <p>工作空间 SerialId</p> 
+     * @return WorkSpaceId <p>工作空间 SerialId</p>
      */
     public String getWorkSpaceId() {
         return this.WorkSpaceId;
     }
 
     /**
-     * Set 工作空间 SerialId
-     * @param WorkSpaceId 工作空间 SerialId
+     * Set <p>工作空间 SerialId</p>
+     * @param WorkSpaceId <p>工作空间 SerialId</p>
      */
     public void setWorkSpaceId(String WorkSpaceId) {
         this.WorkSpaceId = WorkSpaceId;

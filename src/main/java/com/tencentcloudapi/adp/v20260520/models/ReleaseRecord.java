@@ -108,6 +108,13 @@ public class ReleaseRecord extends AbstractModel {
     private String Updater;
 
     /**
+    * 对比模式(创建时固化)。枚举值: 0:老版配置对比: 读 t_release_config, 调用 DescribeReleasePreviewList, 1:结构化对比: 读结构化快照, 调用 DescribeReleaseShapePreview
+    */
+    @SerializedName("CompareMode")
+    @Expose
+    private Long CompareMode;
+
+    /**
      * Get 是否可导出 
      * @return CanExport 是否可导出
      */
@@ -299,6 +306,22 @@ public class ReleaseRecord extends AbstractModel {
         this.Updater = Updater;
     }
 
+    /**
+     * Get 对比模式(创建时固化)。枚举值: 0:老版配置对比: 读 t_release_config, 调用 DescribeReleasePreviewList, 1:结构化对比: 读结构化快照, 调用 DescribeReleaseShapePreview 
+     * @return CompareMode 对比模式(创建时固化)。枚举值: 0:老版配置对比: 读 t_release_config, 调用 DescribeReleasePreviewList, 1:结构化对比: 读结构化快照, 调用 DescribeReleaseShapePreview
+     */
+    public Long getCompareMode() {
+        return this.CompareMode;
+    }
+
+    /**
+     * Set 对比模式(创建时固化)。枚举值: 0:老版配置对比: 读 t_release_config, 调用 DescribeReleasePreviewList, 1:结构化对比: 读结构化快照, 调用 DescribeReleaseShapePreview
+     * @param CompareMode 对比模式(创建时固化)。枚举值: 0:老版配置对比: 读 t_release_config, 调用 DescribeReleasePreviewList, 1:结构化对比: 读结构化快照, 调用 DescribeReleaseShapePreview
+     */
+    public void setCompareMode(Long CompareMode) {
+        this.CompareMode = CompareMode;
+    }
+
     public ReleaseRecord() {
     }
 
@@ -343,6 +366,9 @@ public class ReleaseRecord extends AbstractModel {
         if (source.Updater != null) {
             this.Updater = new String(source.Updater);
         }
+        if (source.CompareMode != null) {
+            this.CompareMode = new Long(source.CompareMode);
+        }
     }
 
 
@@ -362,6 +388,7 @@ public class ReleaseRecord extends AbstractModel {
         this.setParamSimple(map, prefix + "SuccessCount", this.SuccessCount);
         this.setParamSimple(map, prefix + "UpdateTime", this.UpdateTime);
         this.setParamSimple(map, prefix + "Updater", this.Updater);
+        this.setParamSimple(map, prefix + "CompareMode", this.CompareMode);
 
     }
 }

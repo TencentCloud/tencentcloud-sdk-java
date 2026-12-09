@@ -59,6 +59,13 @@ public class AIGWIntentRouteRule extends AbstractModel {
     private String StandardModelName;
 
     /**
+    * <p>意图路由的二级路由配置</p>
+    */
+    @SerializedName("Target")
+    @Expose
+    private AIGWIntentRouteTarget Target;
+
+    /**
      * Get <p>意图编码</p><p>枚举值：</p><ul><li>Coder： 代码编写</li><li>Math： 数学计算</li><li>Translation： 翻译</li><li>Flash： 快速问答</li><li>Complex： 复杂推理</li></ul> 
      * @return IntentCode <p>意图编码</p><p>枚举值：</p><ul><li>Coder： 代码编写</li><li>Math： 数学计算</li><li>Translation： 翻译</li><li>Flash： 快速问答</li><li>Complex： 复杂推理</li></ul>
      */
@@ -138,6 +145,22 @@ public class AIGWIntentRouteRule extends AbstractModel {
         this.StandardModelName = StandardModelName;
     }
 
+    /**
+     * Get <p>意图路由的二级路由配置</p> 
+     * @return Target <p>意图路由的二级路由配置</p>
+     */
+    public AIGWIntentRouteTarget getTarget() {
+        return this.Target;
+    }
+
+    /**
+     * Set <p>意图路由的二级路由配置</p>
+     * @param Target <p>意图路由的二级路由配置</p>
+     */
+    public void setTarget(AIGWIntentRouteTarget Target) {
+        this.Target = Target;
+    }
+
     public AIGWIntentRouteRule() {
     }
 
@@ -161,6 +184,9 @@ public class AIGWIntentRouteRule extends AbstractModel {
         if (source.StandardModelName != null) {
             this.StandardModelName = new String(source.StandardModelName);
         }
+        if (source.Target != null) {
+            this.Target = new AIGWIntentRouteTarget(source.Target);
+        }
     }
 
 
@@ -173,6 +199,7 @@ public class AIGWIntentRouteRule extends AbstractModel {
         this.setParamSimple(map, prefix + "IntentId", this.IntentId);
         this.setParamSimple(map, prefix + "IntentName", this.IntentName);
         this.setParamSimple(map, prefix + "StandardModelName", this.StandardModelName);
+        this.setParamObj(map, prefix + "Target.", this.Target);
 
     }
 }

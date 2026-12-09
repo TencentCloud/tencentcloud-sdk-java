@@ -38,6 +38,13 @@ public class DescribeConflictQARequest extends AbstractModel {
     private String KbId;
 
     /**
+    * <p>空间ID</p>
+    */
+    @SerializedName("SpaceId")
+    @Expose
+    private String SpaceId;
+
+    /**
      * Get <p>冲突组 ID</p> 
      * @return ConflictGroupId <p>冲突组 ID</p>
      */
@@ -69,6 +76,22 @@ public class DescribeConflictQARequest extends AbstractModel {
         this.KbId = KbId;
     }
 
+    /**
+     * Get <p>空间ID</p> 
+     * @return SpaceId <p>空间ID</p>
+     */
+    public String getSpaceId() {
+        return this.SpaceId;
+    }
+
+    /**
+     * Set <p>空间ID</p>
+     * @param SpaceId <p>空间ID</p>
+     */
+    public void setSpaceId(String SpaceId) {
+        this.SpaceId = SpaceId;
+    }
+
     public DescribeConflictQARequest() {
     }
 
@@ -83,6 +106,9 @@ public class DescribeConflictQARequest extends AbstractModel {
         if (source.KbId != null) {
             this.KbId = new String(source.KbId);
         }
+        if (source.SpaceId != null) {
+            this.SpaceId = new String(source.SpaceId);
+        }
     }
 
 
@@ -92,6 +118,7 @@ public class DescribeConflictQARequest extends AbstractModel {
     public void toMap(HashMap<String, String> map, String prefix) {
         this.setParamSimple(map, prefix + "ConflictGroupId", this.ConflictGroupId);
         this.setParamSimple(map, prefix + "KbId", this.KbId);
+        this.setParamSimple(map, prefix + "SpaceId", this.SpaceId);
 
     }
 }

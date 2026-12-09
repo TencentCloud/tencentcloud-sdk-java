@@ -195,6 +195,20 @@ public class AIGWMCPServer extends AbstractModel {
     private AIGWGatewayVerifyConfig GatewayVerifyConfig;
 
     /**
+    * <p>Rest2MCP类型的服务，响应格式</p><p>枚举值：</p><ul><li>application/json： json格式</li><li>text/event-stream： 流式传输</li></ul>
+    */
+    @SerializedName("ResponseContentType")
+    @Expose
+    private String ResponseContentType;
+
+    /**
+    * <p>数据库映射配置</p>
+    */
+    @SerializedName("MappingConfig")
+    @Expose
+    private AIGWDBMappingConfig MappingConfig;
+
+    /**
      * Get <p>MCP Server ID</p> 
      * @return ServerId <p>MCP Server ID</p>
      */
@@ -590,6 +604,38 @@ public class AIGWMCPServer extends AbstractModel {
         this.GatewayVerifyConfig = GatewayVerifyConfig;
     }
 
+    /**
+     * Get <p>Rest2MCP类型的服务，响应格式</p><p>枚举值：</p><ul><li>application/json： json格式</li><li>text/event-stream： 流式传输</li></ul> 
+     * @return ResponseContentType <p>Rest2MCP类型的服务，响应格式</p><p>枚举值：</p><ul><li>application/json： json格式</li><li>text/event-stream： 流式传输</li></ul>
+     */
+    public String getResponseContentType() {
+        return this.ResponseContentType;
+    }
+
+    /**
+     * Set <p>Rest2MCP类型的服务，响应格式</p><p>枚举值：</p><ul><li>application/json： json格式</li><li>text/event-stream： 流式传输</li></ul>
+     * @param ResponseContentType <p>Rest2MCP类型的服务，响应格式</p><p>枚举值：</p><ul><li>application/json： json格式</li><li>text/event-stream： 流式传输</li></ul>
+     */
+    public void setResponseContentType(String ResponseContentType) {
+        this.ResponseContentType = ResponseContentType;
+    }
+
+    /**
+     * Get <p>数据库映射配置</p> 
+     * @return MappingConfig <p>数据库映射配置</p>
+     */
+    public AIGWDBMappingConfig getMappingConfig() {
+        return this.MappingConfig;
+    }
+
+    /**
+     * Set <p>数据库映射配置</p>
+     * @param MappingConfig <p>数据库映射配置</p>
+     */
+    public void setMappingConfig(AIGWDBMappingConfig MappingConfig) {
+        this.MappingConfig = MappingConfig;
+    }
+
     public AIGWMCPServer() {
     }
 
@@ -670,6 +716,12 @@ public class AIGWMCPServer extends AbstractModel {
         if (source.GatewayVerifyConfig != null) {
             this.GatewayVerifyConfig = new AIGWGatewayVerifyConfig(source.GatewayVerifyConfig);
         }
+        if (source.ResponseContentType != null) {
+            this.ResponseContentType = new String(source.ResponseContentType);
+        }
+        if (source.MappingConfig != null) {
+            this.MappingConfig = new AIGWDBMappingConfig(source.MappingConfig);
+        }
     }
 
 
@@ -701,6 +753,8 @@ public class AIGWMCPServer extends AbstractModel {
         this.setParamObj(map, prefix + "LogConfig.", this.LogConfig);
         this.setParamObj(map, prefix + "ParamRewriteConfig.", this.ParamRewriteConfig);
         this.setParamObj(map, prefix + "GatewayVerifyConfig.", this.GatewayVerifyConfig);
+        this.setParamSimple(map, prefix + "ResponseContentType", this.ResponseContentType);
+        this.setParamObj(map, prefix + "MappingConfig.", this.MappingConfig);
 
     }
 }

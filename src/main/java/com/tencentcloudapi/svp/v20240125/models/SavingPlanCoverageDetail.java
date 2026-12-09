@@ -143,6 +143,20 @@ public class SavingPlanCoverageDetail extends AbstractModel {
     private String SubProductName;
 
     /**
+    * <p>交易类型编码</p>
+    */
+    @SerializedName("ActionType")
+    @Expose
+    private String ActionType;
+
+    /**
+    * <p>交易类型名称</p>
+    */
+    @SerializedName("ActionName")
+    @Expose
+    private String ActionName;
+
+    /**
      * Get <p>资源 ID：账单中出账对象 ID，不同产品因资源形态不同，资源内容不完全相同，如云服务器 CVM 为对应的实例 ID</p> 
      * @return ResourceId <p>资源 ID：账单中出账对象 ID，不同产品因资源形态不同，资源内容不完全相同，如云服务器 CVM 为对应的实例 ID</p>
      */
@@ -414,6 +428,38 @@ public class SavingPlanCoverageDetail extends AbstractModel {
         this.SubProductName = SubProductName;
     }
 
+    /**
+     * Get <p>交易类型编码</p> 
+     * @return ActionType <p>交易类型编码</p>
+     */
+    public String getActionType() {
+        return this.ActionType;
+    }
+
+    /**
+     * Set <p>交易类型编码</p>
+     * @param ActionType <p>交易类型编码</p>
+     */
+    public void setActionType(String ActionType) {
+        this.ActionType = ActionType;
+    }
+
+    /**
+     * Get <p>交易类型名称</p> 
+     * @return ActionName <p>交易类型名称</p>
+     */
+    public String getActionName() {
+        return this.ActionName;
+    }
+
+    /**
+     * Set <p>交易类型名称</p>
+     * @param ActionName <p>交易类型名称</p>
+     */
+    public void setActionName(String ActionName) {
+        this.ActionName = ActionName;
+    }
+
     public SavingPlanCoverageDetail() {
     }
 
@@ -473,6 +519,12 @@ public class SavingPlanCoverageDetail extends AbstractModel {
         if (source.SubProductName != null) {
             this.SubProductName = new String(source.SubProductName);
         }
+        if (source.ActionType != null) {
+            this.ActionType = new String(source.ActionType);
+        }
+        if (source.ActionName != null) {
+            this.ActionName = new String(source.ActionName);
+        }
     }
 
 
@@ -497,6 +549,8 @@ public class SavingPlanCoverageDetail extends AbstractModel {
         this.setParamSimple(map, prefix + "SubBillingItemName", this.SubBillingItemName);
         this.setParamSimple(map, prefix + "BillingItemName", this.BillingItemName);
         this.setParamSimple(map, prefix + "SubProductName", this.SubProductName);
+        this.setParamSimple(map, prefix + "ActionType", this.ActionType);
+        this.setParamSimple(map, prefix + "ActionName", this.ActionName);
 
     }
 }

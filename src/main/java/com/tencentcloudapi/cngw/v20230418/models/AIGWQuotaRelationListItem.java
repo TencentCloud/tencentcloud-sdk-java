@@ -80,6 +80,27 @@ public class AIGWQuotaRelationListItem extends AbstractModel {
     private Boolean Enabled;
 
     /**
+    * <p>Consumer粒度某资源对象的配额范围，支持：全部模型服务（all）、指定模型服务（specified）</p><p>枚举值：</p><ul><li>All： 全部</li><li>Specified： 指定模型服务</li></ul><p>默认值：All</p>
+    */
+    @SerializedName("Scope")
+    @Expose
+    private String Scope;
+
+    /**
+    * <p>Consumer粒度配额的资源类型，如“模型服务” </p><p>枚举值：</p><ul><li>ModelService： 模型服务</li></ul><p>默认值：ModelService</p>
+    */
+    @SerializedName("SubResourceType")
+    @Expose
+    private String SubResourceType;
+
+    /**
+    * <p>Consumer粒度配额若支持指定子资源配额，则该项为子资源配额个数</p>
+    */
+    @SerializedName("SubResourceCount")
+    @Expose
+    private Long SubResourceCount;
+
+    /**
     * <p>创建时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
     */
     @SerializedName("CreateTime")
@@ -115,6 +136,20 @@ public class AIGWQuotaRelationListItem extends AbstractModel {
     private String CacheHitStat;
 
     /**
+    * <p>Consumer 的超量百分比；ConsumerGroup 固定为 0。</p>
+    */
+    @SerializedName("ExceedPercentage")
+    @Expose
+    private Long ExceedPercentage;
+
+    /**
+    * <p>是否设置超量百分比，仅 Consumer 的 AllowOverage 场景可用；ConsumerGroup 必须为 false。</p>
+    */
+    @SerializedName("SetExceedPercentage")
+    @Expose
+    private Boolean SetExceedPercentage;
+
+    /**
     * <p>消费者组完整层级路径。仅 ResourceType=ConsumerGroup 返回，未知时为空字符串；Consumer 行省略。</p>
     */
     @SerializedName("ConsumerGroupPath")
@@ -136,7 +171,7 @@ public class AIGWQuotaRelationListItem extends AbstractModel {
     private Long Used;
 
     /**
-    * <p>精确使用量。Cost 单位为元，保留 1e-7 元精度；TotalToken 单位为 token；RequestCount 单位为次。旧版插件不提供精确值时省略，调用方可回退使用 Used；该值已换算为业务单位，前端无需再次换算。</p> 仅支持用量查询的实际规则返回；旧 Consumer 网关和 DefaultPolicy 模板可省略。
+    * <p>精确使用量。Cost 单位为元，保留 1e-7 元精度；TotalToken 单位为 token；RequestCount 单位为次。旧版插件不提供精确值时省略，调用方可回退使用 Used；该值已换算为业务单位，不要再除以 ValueScale。</p> 仅支持用量查询的实际规则返回；旧 Consumer 网关和 DefaultPolicy 模板可省略。
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("UsedExact")
@@ -177,6 +212,34 @@ public class AIGWQuotaRelationListItem extends AbstractModel {
     @SerializedName("Depth")
     @Expose
     private Long Depth;
+
+    /**
+    * <p>月度结转开关，默认 false。仅 PeriodUnit=Month 且 ResourceType=Consumer 且 SubResourceType=ModelService 且 Scope=All 时允许传 true。</p>
+    */
+    @SerializedName("QuotaCarryOverEnabled")
+    @Expose
+    private Boolean QuotaCarryOverEnabled;
+
+    /**
+    * <p>月末结转额度上限，QuotaCarryOverEnabled=true 时必填，需 &gt;0 且 ≤ QuotaLimit；QuotaCarryOverEnabled=false 时忽略该字段</p>
+    */
+    @SerializedName("QuotaCarryOverLimit")
+    @Expose
+    private Long QuotaCarryOverLimit;
+
+    /**
+    * <p>本期结转转入额度，未开启/本期无转入/维度不支持结转时为 0</p>
+    */
+    @SerializedName("QuotaCarryInAmount")
+    @Expose
+    private Long QuotaCarryInAmount;
+
+    /**
+    * <p>本期有效额度，= QuotaLimit + QuotaCarryInAmount（AllowOverage 场景叠加超支百分比）。未开启结转时 EffectiveLimit 退化为现状逻辑下的有效硬上限，不受影响</p>
+    */
+    @SerializedName("EffectiveLimit")
+    @Expose
+    private Long EffectiveLimit;
 
     /**
      * Get <p>Id</p> 
@@ -307,6 +370,54 @@ public class AIGWQuotaRelationListItem extends AbstractModel {
     }
 
     /**
+     * Get <p>Consumer粒度某资源对象的配额范围，支持：全部模型服务（all）、指定模型服务（specified）</p><p>枚举值：</p><ul><li>All： 全部</li><li>Specified： 指定模型服务</li></ul><p>默认值：All</p> 
+     * @return Scope <p>Consumer粒度某资源对象的配额范围，支持：全部模型服务（all）、指定模型服务（specified）</p><p>枚举值：</p><ul><li>All： 全部</li><li>Specified： 指定模型服务</li></ul><p>默认值：All</p>
+     */
+    public String getScope() {
+        return this.Scope;
+    }
+
+    /**
+     * Set <p>Consumer粒度某资源对象的配额范围，支持：全部模型服务（all）、指定模型服务（specified）</p><p>枚举值：</p><ul><li>All： 全部</li><li>Specified： 指定模型服务</li></ul><p>默认值：All</p>
+     * @param Scope <p>Consumer粒度某资源对象的配额范围，支持：全部模型服务（all）、指定模型服务（specified）</p><p>枚举值：</p><ul><li>All： 全部</li><li>Specified： 指定模型服务</li></ul><p>默认值：All</p>
+     */
+    public void setScope(String Scope) {
+        this.Scope = Scope;
+    }
+
+    /**
+     * Get <p>Consumer粒度配额的资源类型，如“模型服务” </p><p>枚举值：</p><ul><li>ModelService： 模型服务</li></ul><p>默认值：ModelService</p> 
+     * @return SubResourceType <p>Consumer粒度配额的资源类型，如“模型服务” </p><p>枚举值：</p><ul><li>ModelService： 模型服务</li></ul><p>默认值：ModelService</p>
+     */
+    public String getSubResourceType() {
+        return this.SubResourceType;
+    }
+
+    /**
+     * Set <p>Consumer粒度配额的资源类型，如“模型服务” </p><p>枚举值：</p><ul><li>ModelService： 模型服务</li></ul><p>默认值：ModelService</p>
+     * @param SubResourceType <p>Consumer粒度配额的资源类型，如“模型服务” </p><p>枚举值：</p><ul><li>ModelService： 模型服务</li></ul><p>默认值：ModelService</p>
+     */
+    public void setSubResourceType(String SubResourceType) {
+        this.SubResourceType = SubResourceType;
+    }
+
+    /**
+     * Get <p>Consumer粒度配额若支持指定子资源配额，则该项为子资源配额个数</p> 
+     * @return SubResourceCount <p>Consumer粒度配额若支持指定子资源配额，则该项为子资源配额个数</p>
+     */
+    public Long getSubResourceCount() {
+        return this.SubResourceCount;
+    }
+
+    /**
+     * Set <p>Consumer粒度配额若支持指定子资源配额，则该项为子资源配额个数</p>
+     * @param SubResourceCount <p>Consumer粒度配额若支持指定子资源配额，则该项为子资源配额个数</p>
+     */
+    public void setSubResourceCount(Long SubResourceCount) {
+        this.SubResourceCount = SubResourceCount;
+    }
+
+    /**
      * Get <p>创建时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p> 
      * @return CreateTime <p>创建时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
      */
@@ -387,6 +498,38 @@ public class AIGWQuotaRelationListItem extends AbstractModel {
     }
 
     /**
+     * Get <p>Consumer 的超量百分比；ConsumerGroup 固定为 0。</p> 
+     * @return ExceedPercentage <p>Consumer 的超量百分比；ConsumerGroup 固定为 0。</p>
+     */
+    public Long getExceedPercentage() {
+        return this.ExceedPercentage;
+    }
+
+    /**
+     * Set <p>Consumer 的超量百分比；ConsumerGroup 固定为 0。</p>
+     * @param ExceedPercentage <p>Consumer 的超量百分比；ConsumerGroup 固定为 0。</p>
+     */
+    public void setExceedPercentage(Long ExceedPercentage) {
+        this.ExceedPercentage = ExceedPercentage;
+    }
+
+    /**
+     * Get <p>是否设置超量百分比，仅 Consumer 的 AllowOverage 场景可用；ConsumerGroup 必须为 false。</p> 
+     * @return SetExceedPercentage <p>是否设置超量百分比，仅 Consumer 的 AllowOverage 场景可用；ConsumerGroup 必须为 false。</p>
+     */
+    public Boolean getSetExceedPercentage() {
+        return this.SetExceedPercentage;
+    }
+
+    /**
+     * Set <p>是否设置超量百分比，仅 Consumer 的 AllowOverage 场景可用；ConsumerGroup 必须为 false。</p>
+     * @param SetExceedPercentage <p>是否设置超量百分比，仅 Consumer 的 AllowOverage 场景可用；ConsumerGroup 必须为 false。</p>
+     */
+    public void setSetExceedPercentage(Boolean SetExceedPercentage) {
+        this.SetExceedPercentage = SetExceedPercentage;
+    }
+
+    /**
      * Get <p>消费者组完整层级路径。仅 ResourceType=ConsumerGroup 返回，未知时为空字符串；Consumer 行省略。</p> 
      * @return ConsumerGroupPath <p>消费者组完整层级路径。仅 ResourceType=ConsumerGroup 返回，未知时为空字符串；Consumer 行省略。</p>
      */
@@ -435,9 +578,9 @@ public class AIGWQuotaRelationListItem extends AbstractModel {
     }
 
     /**
-     * Get <p>精确使用量。Cost 单位为元，保留 1e-7 元精度；TotalToken 单位为 token；RequestCount 单位为次。旧版插件不提供精确值时省略，调用方可回退使用 Used；该值已换算为业务单位，前端无需再次换算。</p> 仅支持用量查询的实际规则返回；旧 Consumer 网关和 DefaultPolicy 模板可省略。
+     * Get <p>精确使用量。Cost 单位为元，保留 1e-7 元精度；TotalToken 单位为 token；RequestCount 单位为次。旧版插件不提供精确值时省略，调用方可回退使用 Used；该值已换算为业务单位，不要再除以 ValueScale。</p> 仅支持用量查询的实际规则返回；旧 Consumer 网关和 DefaultPolicy 模板可省略。
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return UsedExact <p>精确使用量。Cost 单位为元，保留 1e-7 元精度；TotalToken 单位为 token；RequestCount 单位为次。旧版插件不提供精确值时省略，调用方可回退使用 Used；该值已换算为业务单位，前端无需再次换算。</p> 仅支持用量查询的实际规则返回；旧 Consumer 网关和 DefaultPolicy 模板可省略。
+     * @return UsedExact <p>精确使用量。Cost 单位为元，保留 1e-7 元精度；TotalToken 单位为 token；RequestCount 单位为次。旧版插件不提供精确值时省略，调用方可回退使用 Used；该值已换算为业务单位，不要再除以 ValueScale。</p> 仅支持用量查询的实际规则返回；旧 Consumer 网关和 DefaultPolicy 模板可省略。
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public Float getUsedExact() {
@@ -445,9 +588,9 @@ public class AIGWQuotaRelationListItem extends AbstractModel {
     }
 
     /**
-     * Set <p>精确使用量。Cost 单位为元，保留 1e-7 元精度；TotalToken 单位为 token；RequestCount 单位为次。旧版插件不提供精确值时省略，调用方可回退使用 Used；该值已换算为业务单位，前端无需再次换算。</p> 仅支持用量查询的实际规则返回；旧 Consumer 网关和 DefaultPolicy 模板可省略。
+     * Set <p>精确使用量。Cost 单位为元，保留 1e-7 元精度；TotalToken 单位为 token；RequestCount 单位为次。旧版插件不提供精确值时省略，调用方可回退使用 Used；该值已换算为业务单位，不要再除以 ValueScale。</p> 仅支持用量查询的实际规则返回；旧 Consumer 网关和 DefaultPolicy 模板可省略。
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param UsedExact <p>精确使用量。Cost 单位为元，保留 1e-7 元精度；TotalToken 单位为 token；RequestCount 单位为次。旧版插件不提供精确值时省略，调用方可回退使用 Used；该值已换算为业务单位，前端无需再次换算。</p> 仅支持用量查询的实际规则返回；旧 Consumer 网关和 DefaultPolicy 模板可省略。
+     * @param UsedExact <p>精确使用量。Cost 单位为元，保留 1e-7 元精度；TotalToken 单位为 token；RequestCount 单位为次。旧版插件不提供精确值时省略，调用方可回退使用 Used；该值已换算为业务单位，不要再除以 ValueScale。</p> 仅支持用量查询的实际规则返回；旧 Consumer 网关和 DefaultPolicy 模板可省略。
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setUsedExact(Float UsedExact) {
@@ -534,6 +677,70 @@ public class AIGWQuotaRelationListItem extends AbstractModel {
         this.Depth = Depth;
     }
 
+    /**
+     * Get <p>月度结转开关，默认 false。仅 PeriodUnit=Month 且 ResourceType=Consumer 且 SubResourceType=ModelService 且 Scope=All 时允许传 true。</p> 
+     * @return QuotaCarryOverEnabled <p>月度结转开关，默认 false。仅 PeriodUnit=Month 且 ResourceType=Consumer 且 SubResourceType=ModelService 且 Scope=All 时允许传 true。</p>
+     */
+    public Boolean getQuotaCarryOverEnabled() {
+        return this.QuotaCarryOverEnabled;
+    }
+
+    /**
+     * Set <p>月度结转开关，默认 false。仅 PeriodUnit=Month 且 ResourceType=Consumer 且 SubResourceType=ModelService 且 Scope=All 时允许传 true。</p>
+     * @param QuotaCarryOverEnabled <p>月度结转开关，默认 false。仅 PeriodUnit=Month 且 ResourceType=Consumer 且 SubResourceType=ModelService 且 Scope=All 时允许传 true。</p>
+     */
+    public void setQuotaCarryOverEnabled(Boolean QuotaCarryOverEnabled) {
+        this.QuotaCarryOverEnabled = QuotaCarryOverEnabled;
+    }
+
+    /**
+     * Get <p>月末结转额度上限，QuotaCarryOverEnabled=true 时必填，需 &gt;0 且 ≤ QuotaLimit；QuotaCarryOverEnabled=false 时忽略该字段</p> 
+     * @return QuotaCarryOverLimit <p>月末结转额度上限，QuotaCarryOverEnabled=true 时必填，需 &gt;0 且 ≤ QuotaLimit；QuotaCarryOverEnabled=false 时忽略该字段</p>
+     */
+    public Long getQuotaCarryOverLimit() {
+        return this.QuotaCarryOverLimit;
+    }
+
+    /**
+     * Set <p>月末结转额度上限，QuotaCarryOverEnabled=true 时必填，需 &gt;0 且 ≤ QuotaLimit；QuotaCarryOverEnabled=false 时忽略该字段</p>
+     * @param QuotaCarryOverLimit <p>月末结转额度上限，QuotaCarryOverEnabled=true 时必填，需 &gt;0 且 ≤ QuotaLimit；QuotaCarryOverEnabled=false 时忽略该字段</p>
+     */
+    public void setQuotaCarryOverLimit(Long QuotaCarryOverLimit) {
+        this.QuotaCarryOverLimit = QuotaCarryOverLimit;
+    }
+
+    /**
+     * Get <p>本期结转转入额度，未开启/本期无转入/维度不支持结转时为 0</p> 
+     * @return QuotaCarryInAmount <p>本期结转转入额度，未开启/本期无转入/维度不支持结转时为 0</p>
+     */
+    public Long getQuotaCarryInAmount() {
+        return this.QuotaCarryInAmount;
+    }
+
+    /**
+     * Set <p>本期结转转入额度，未开启/本期无转入/维度不支持结转时为 0</p>
+     * @param QuotaCarryInAmount <p>本期结转转入额度，未开启/本期无转入/维度不支持结转时为 0</p>
+     */
+    public void setQuotaCarryInAmount(Long QuotaCarryInAmount) {
+        this.QuotaCarryInAmount = QuotaCarryInAmount;
+    }
+
+    /**
+     * Get <p>本期有效额度，= QuotaLimit + QuotaCarryInAmount（AllowOverage 场景叠加超支百分比）。未开启结转时 EffectiveLimit 退化为现状逻辑下的有效硬上限，不受影响</p> 
+     * @return EffectiveLimit <p>本期有效额度，= QuotaLimit + QuotaCarryInAmount（AllowOverage 场景叠加超支百分比）。未开启结转时 EffectiveLimit 退化为现状逻辑下的有效硬上限，不受影响</p>
+     */
+    public Long getEffectiveLimit() {
+        return this.EffectiveLimit;
+    }
+
+    /**
+     * Set <p>本期有效额度，= QuotaLimit + QuotaCarryInAmount（AllowOverage 场景叠加超支百分比）。未开启结转时 EffectiveLimit 退化为现状逻辑下的有效硬上限，不受影响</p>
+     * @param EffectiveLimit <p>本期有效额度，= QuotaLimit + QuotaCarryInAmount（AllowOverage 场景叠加超支百分比）。未开启结转时 EffectiveLimit 退化为现状逻辑下的有效硬上限，不受影响</p>
+     */
+    public void setEffectiveLimit(Long EffectiveLimit) {
+        this.EffectiveLimit = EffectiveLimit;
+    }
+
     public AIGWQuotaRelationListItem() {
     }
 
@@ -566,6 +773,15 @@ public class AIGWQuotaRelationListItem extends AbstractModel {
         if (source.Enabled != null) {
             this.Enabled = new Boolean(source.Enabled);
         }
+        if (source.Scope != null) {
+            this.Scope = new String(source.Scope);
+        }
+        if (source.SubResourceType != null) {
+            this.SubResourceType = new String(source.SubResourceType);
+        }
+        if (source.SubResourceCount != null) {
+            this.SubResourceCount = new Long(source.SubResourceCount);
+        }
         if (source.CreateTime != null) {
             this.CreateTime = new String(source.CreateTime);
         }
@@ -580,6 +796,12 @@ public class AIGWQuotaRelationListItem extends AbstractModel {
         }
         if (source.CacheHitStat != null) {
             this.CacheHitStat = new String(source.CacheHitStat);
+        }
+        if (source.ExceedPercentage != null) {
+            this.ExceedPercentage = new Long(source.ExceedPercentage);
+        }
+        if (source.SetExceedPercentage != null) {
+            this.SetExceedPercentage = new Boolean(source.SetExceedPercentage);
         }
         if (source.ConsumerGroupPath != null) {
             this.ConsumerGroupPath = new String(source.ConsumerGroupPath);
@@ -608,6 +830,18 @@ public class AIGWQuotaRelationListItem extends AbstractModel {
         if (source.Depth != null) {
             this.Depth = new Long(source.Depth);
         }
+        if (source.QuotaCarryOverEnabled != null) {
+            this.QuotaCarryOverEnabled = new Boolean(source.QuotaCarryOverEnabled);
+        }
+        if (source.QuotaCarryOverLimit != null) {
+            this.QuotaCarryOverLimit = new Long(source.QuotaCarryOverLimit);
+        }
+        if (source.QuotaCarryInAmount != null) {
+            this.QuotaCarryInAmount = new Long(source.QuotaCarryInAmount);
+        }
+        if (source.EffectiveLimit != null) {
+            this.EffectiveLimit = new Long(source.EffectiveLimit);
+        }
     }
 
 
@@ -623,11 +857,16 @@ public class AIGWQuotaRelationListItem extends AbstractModel {
         this.setParamSimple(map, prefix + "PeriodUnit", this.PeriodUnit);
         this.setParamSimple(map, prefix + "QuotaLimit", this.QuotaLimit);
         this.setParamSimple(map, prefix + "Enabled", this.Enabled);
+        this.setParamSimple(map, prefix + "Scope", this.Scope);
+        this.setParamSimple(map, prefix + "SubResourceType", this.SubResourceType);
+        this.setParamSimple(map, prefix + "SubResourceCount", this.SubResourceCount);
         this.setParamSimple(map, prefix + "CreateTime", this.CreateTime);
         this.setParamSimple(map, prefix + "ModifyTime", this.ModifyTime);
         this.setParamSimple(map, prefix + "Source", this.Source);
         this.setParamSimple(map, prefix + "ExceedAction", this.ExceedAction);
         this.setParamSimple(map, prefix + "CacheHitStat", this.CacheHitStat);
+        this.setParamSimple(map, prefix + "ExceedPercentage", this.ExceedPercentage);
+        this.setParamSimple(map, prefix + "SetExceedPercentage", this.SetExceedPercentage);
         this.setParamSimple(map, prefix + "ConsumerGroupPath", this.ConsumerGroupPath);
         this.setParamSimple(map, prefix + "ConsumerGroupActive", this.ConsumerGroupActive);
         this.setParamSimple(map, prefix + "Used", this.Used);
@@ -637,6 +876,10 @@ public class AIGWQuotaRelationListItem extends AbstractModel {
         this.setParamSimple(map, prefix + "SecretKeyCount", this.SecretKeyCount);
         this.setParamSimple(map, prefix + "RelationType", this.RelationType);
         this.setParamSimple(map, prefix + "Depth", this.Depth);
+        this.setParamSimple(map, prefix + "QuotaCarryOverEnabled", this.QuotaCarryOverEnabled);
+        this.setParamSimple(map, prefix + "QuotaCarryOverLimit", this.QuotaCarryOverLimit);
+        this.setParamSimple(map, prefix + "QuotaCarryInAmount", this.QuotaCarryInAmount);
+        this.setParamSimple(map, prefix + "EffectiveLimit", this.EffectiveLimit);
 
     }
 }

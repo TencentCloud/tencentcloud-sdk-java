@@ -24,11 +24,25 @@ import java.util.HashMap;
 public class DescribeCfwLogsRequest extends AbstractModel {
 
     /**
+    * 单页返回条数。首次查询可选，默认 100；取值 1 至 1000；使用 NextToken 续查时不能传。
+    */
+    @SerializedName("Limit")
+    @Expose
+    private Long Limit;
+
+    /**
     * 日志类型。首次查询必填；使用 NextToken 续查时不能传。cfw_netflow_border=互联网边界流量，cfw_netflow_vpc=VPC 东西向流量，cfw_netflow_nat=NAT 防火墙流量，cfw_netflow_nta=NDR/NTA 流量，cfw_netflow_dns=DNS 防火墙日志，cfw_rule_threatinfo=入侵防御/威胁情报告警，cfw_rule_acl=互联网边界访问控制日志，cfw_rule_vpc_acl=VPC 访问控制日志，cfw_rule_nat_acl=NAT 访问控制日志，cfw_ndr_subject_risk=NDR 专题风险，cfw_ndr_dataleak_entry=NDR 敏感数据泄露，cfw_ndr_ai_audit=NDR AI 应用识别与大模型调用审计，cfw_feature_collect=统计特征与基线异常，cfw_behavior_collect=Beacon/DNS/端口/证书/VPC 互访行为，operate_log_all=操作审计日志。
     */
     @SerializedName("LogType")
     @Expose
     private String LogType;
+
+    /**
+    * 上一页 Response.Data 返回的不透明续查 token。首次查询不传；续查时只传 NextToken。无效、篡改或租户不匹配会被拒绝。
+    */
+    @SerializedName("NextToken")
+    @Expose
+    private String NextToken;
 
     /**
     * 日志过滤表达式。默认 * 表示不过滤；例如 src_ip:1.1.1.1。可查询字段随 LogType 变化，应优先使用对应 Items 中已返回的字段名，不要猜测不存在的字段；使用 NextToken 续查时不能传。
@@ -52,18 +66,20 @@ public class DescribeCfwLogsRequest extends AbstractModel {
     private String TimeRange;
 
     /**
-    * 单页返回条数。首次查询可选，默认 100；取值 1 至 1000；使用 NextToken 续查时不能传。
-    */
-    @SerializedName("Limit")
-    @Expose
-    private Long Limit;
+     * Get 单页返回条数。首次查询可选，默认 100；取值 1 至 1000；使用 NextToken 续查时不能传。 
+     * @return Limit 单页返回条数。首次查询可选，默认 100；取值 1 至 1000；使用 NextToken 续查时不能传。
+     */
+    public Long getLimit() {
+        return this.Limit;
+    }
 
     /**
-    * 上一页 Response.Data 返回的不透明续查 token。首次查询不传；续查时只传 NextToken。无效、篡改或租户不匹配会被拒绝。
-    */
-    @SerializedName("NextToken")
-    @Expose
-    private String NextToken;
+     * Set 单页返回条数。首次查询可选，默认 100；取值 1 至 1000；使用 NextToken 续查时不能传。
+     * @param Limit 单页返回条数。首次查询可选，默认 100；取值 1 至 1000；使用 NextToken 续查时不能传。
+     */
+    public void setLimit(Long Limit) {
+        this.Limit = Limit;
+    }
 
     /**
      * Get 日志类型。首次查询必填；使用 NextToken 续查时不能传。cfw_netflow_border=互联网边界流量，cfw_netflow_vpc=VPC 东西向流量，cfw_netflow_nat=NAT 防火墙流量，cfw_netflow_nta=NDR/NTA 流量，cfw_netflow_dns=DNS 防火墙日志，cfw_rule_threatinfo=入侵防御/威胁情报告警，cfw_rule_acl=互联网边界访问控制日志，cfw_rule_vpc_acl=VPC 访问控制日志，cfw_rule_nat_acl=NAT 访问控制日志，cfw_ndr_subject_risk=NDR 专题风险，cfw_ndr_dataleak_entry=NDR 敏感数据泄露，cfw_ndr_ai_audit=NDR AI 应用识别与大模型调用审计，cfw_feature_collect=统计特征与基线异常，cfw_behavior_collect=Beacon/DNS/端口/证书/VPC 互访行为，operate_log_all=操作审计日志。 
@@ -79,6 +95,22 @@ public class DescribeCfwLogsRequest extends AbstractModel {
      */
     public void setLogType(String LogType) {
         this.LogType = LogType;
+    }
+
+    /**
+     * Get 上一页 Response.Data 返回的不透明续查 token。首次查询不传；续查时只传 NextToken。无效、篡改或租户不匹配会被拒绝。 
+     * @return NextToken 上一页 Response.Data 返回的不透明续查 token。首次查询不传；续查时只传 NextToken。无效、篡改或租户不匹配会被拒绝。
+     */
+    public String getNextToken() {
+        return this.NextToken;
+    }
+
+    /**
+     * Set 上一页 Response.Data 返回的不透明续查 token。首次查询不传；续查时只传 NextToken。无效、篡改或租户不匹配会被拒绝。
+     * @param NextToken 上一页 Response.Data 返回的不透明续查 token。首次查询不传；续查时只传 NextToken。无效、篡改或租户不匹配会被拒绝。
+     */
+    public void setNextToken(String NextToken) {
+        this.NextToken = NextToken;
     }
 
     /**
@@ -129,38 +161,6 @@ public class DescribeCfwLogsRequest extends AbstractModel {
         this.TimeRange = TimeRange;
     }
 
-    /**
-     * Get 单页返回条数。首次查询可选，默认 100；取值 1 至 1000；使用 NextToken 续查时不能传。 
-     * @return Limit 单页返回条数。首次查询可选，默认 100；取值 1 至 1000；使用 NextToken 续查时不能传。
-     */
-    public Long getLimit() {
-        return this.Limit;
-    }
-
-    /**
-     * Set 单页返回条数。首次查询可选，默认 100；取值 1 至 1000；使用 NextToken 续查时不能传。
-     * @param Limit 单页返回条数。首次查询可选，默认 100；取值 1 至 1000；使用 NextToken 续查时不能传。
-     */
-    public void setLimit(Long Limit) {
-        this.Limit = Limit;
-    }
-
-    /**
-     * Get 上一页 Response.Data 返回的不透明续查 token。首次查询不传；续查时只传 NextToken。无效、篡改或租户不匹配会被拒绝。 
-     * @return NextToken 上一页 Response.Data 返回的不透明续查 token。首次查询不传；续查时只传 NextToken。无效、篡改或租户不匹配会被拒绝。
-     */
-    public String getNextToken() {
-        return this.NextToken;
-    }
-
-    /**
-     * Set 上一页 Response.Data 返回的不透明续查 token。首次查询不传；续查时只传 NextToken。无效、篡改或租户不匹配会被拒绝。
-     * @param NextToken 上一页 Response.Data 返回的不透明续查 token。首次查询不传；续查时只传 NextToken。无效、篡改或租户不匹配会被拒绝。
-     */
-    public void setNextToken(String NextToken) {
-        this.NextToken = NextToken;
-    }
-
     public DescribeCfwLogsRequest() {
     }
 
@@ -169,8 +169,14 @@ public class DescribeCfwLogsRequest extends AbstractModel {
      *       and any explicit key, i.e Foo, set via .setFoo("value") will be a deep copy.
      */
     public DescribeCfwLogsRequest(DescribeCfwLogsRequest source) {
+        if (source.Limit != null) {
+            this.Limit = new Long(source.Limit);
+        }
         if (source.LogType != null) {
             this.LogType = new String(source.LogType);
+        }
+        if (source.NextToken != null) {
+            this.NextToken = new String(source.NextToken);
         }
         if (source.Query != null) {
             this.Query = new String(source.Query);
@@ -181,12 +187,6 @@ public class DescribeCfwLogsRequest extends AbstractModel {
         if (source.TimeRange != null) {
             this.TimeRange = new String(source.TimeRange);
         }
-        if (source.Limit != null) {
-            this.Limit = new Long(source.Limit);
-        }
-        if (source.NextToken != null) {
-            this.NextToken = new String(source.NextToken);
-        }
     }
 
 
@@ -194,12 +194,12 @@ public class DescribeCfwLogsRequest extends AbstractModel {
      * Internal implementation, normal users should not use it.
      */
     public void toMap(HashMap<String, String> map, String prefix) {
+        this.setParamSimple(map, prefix + "Limit", this.Limit);
         this.setParamSimple(map, prefix + "LogType", this.LogType);
+        this.setParamSimple(map, prefix + "NextToken", this.NextToken);
         this.setParamSimple(map, prefix + "Query", this.Query);
         this.setParamSimple(map, prefix + "StartTime", this.StartTime);
         this.setParamSimple(map, prefix + "TimeRange", this.TimeRange);
-        this.setParamSimple(map, prefix + "Limit", this.Limit);
-        this.setParamSimple(map, prefix + "NextToken", this.NextToken);
 
     }
 }

@@ -24,69 +24,69 @@ import java.util.HashMap;
 public class TriggerJobSavepointRequest extends AbstractModel {
 
     /**
-    * 作业 SerialId
+    * <p>作业 SerialId</p>
     */
     @SerializedName("JobId")
     @Expose
     private String JobId;
 
     /**
-    * 描述
+    * <p>描述</p>
     */
     @SerializedName("Description")
     @Expose
     private String Description;
 
     /**
-    * 工作空间 SerialId
+    * <p>工作空间 SerialId</p>
     */
     @SerializedName("WorkSpaceId")
     @Expose
     private String WorkSpaceId;
 
     /**
-     * Get 作业 SerialId 
-     * @return JobId 作业 SerialId
+     * Get <p>作业 SerialId</p> 
+     * @return JobId <p>作业 SerialId</p>
      */
     public String getJobId() {
         return this.JobId;
     }
 
     /**
-     * Set 作业 SerialId
-     * @param JobId 作业 SerialId
+     * Set <p>作业 SerialId</p>
+     * @param JobId <p>作业 SerialId</p>
      */
     public void setJobId(String JobId) {
         this.JobId = JobId;
     }
 
     /**
-     * Get 描述 
-     * @return Description 描述
+     * Get <p>描述</p> 
+     * @return Description <p>描述</p>
      */
     public String getDescription() {
         return this.Description;
     }
 
     /**
-     * Set 描述
-     * @param Description 描述
+     * Set <p>描述</p>
+     * @param Description <p>描述</p>
      */
     public void setDescription(String Description) {
         this.Description = Description;
     }
 
     /**
-     * Get 工作空间 SerialId 
-     * @return WorkSpaceId 工作空间 SerialId
+     * Get <p>工作空间 SerialId</p> 
+     * @return WorkSpaceId <p>工作空间 SerialId</p>
      */
     public String getWorkSpaceId() {
         return this.WorkSpaceId;
     }
 
     /**
-     * Set 工作空间 SerialId
-     * @param WorkSpaceId 工作空间 SerialId
+     * Set <p>工作空间 SerialId</p>
+     * @param WorkSpaceId <p>工作空间 SerialId</p>
      */
     public void setWorkSpaceId(String WorkSpaceId) {
         this.WorkSpaceId = WorkSpaceId;

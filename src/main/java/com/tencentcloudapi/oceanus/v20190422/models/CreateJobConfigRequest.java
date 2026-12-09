@@ -318,6 +318,20 @@ public class CreateJobConfigRequest extends AbstractModel {
     private String StateCOSBucket;
 
     /**
+    * <p>Session集群SerialId</p>
+    */
+    @SerializedName("SessionClusterSerialId")
+    @Expose
+    private String SessionClusterSerialId;
+
+    /**
+    * <p>增量作业调度间隔(秒)</p>
+    */
+    @SerializedName("ScheduleInterval")
+    @Expose
+    private Long ScheduleInterval;
+
+    /**
      * Get <p>作业Id</p> 
      * @return JobId <p>作业Id</p>
      */
@@ -989,6 +1003,38 @@ public class CreateJobConfigRequest extends AbstractModel {
         this.StateCOSBucket = StateCOSBucket;
     }
 
+    /**
+     * Get <p>Session集群SerialId</p> 
+     * @return SessionClusterSerialId <p>Session集群SerialId</p>
+     */
+    public String getSessionClusterSerialId() {
+        return this.SessionClusterSerialId;
+    }
+
+    /**
+     * Set <p>Session集群SerialId</p>
+     * @param SessionClusterSerialId <p>Session集群SerialId</p>
+     */
+    public void setSessionClusterSerialId(String SessionClusterSerialId) {
+        this.SessionClusterSerialId = SessionClusterSerialId;
+    }
+
+    /**
+     * Get <p>增量作业调度间隔(秒)</p> 
+     * @return ScheduleInterval <p>增量作业调度间隔(秒)</p>
+     */
+    public Long getScheduleInterval() {
+        return this.ScheduleInterval;
+    }
+
+    /**
+     * Set <p>增量作业调度间隔(秒)</p>
+     * @param ScheduleInterval <p>增量作业调度间隔(秒)</p>
+     */
+    public void setScheduleInterval(Long ScheduleInterval) {
+        this.ScheduleInterval = ScheduleInterval;
+    }
+
     public CreateJobConfigRequest() {
     }
 
@@ -1132,6 +1178,12 @@ public class CreateJobConfigRequest extends AbstractModel {
         if (source.StateCOSBucket != null) {
             this.StateCOSBucket = new String(source.StateCOSBucket);
         }
+        if (source.SessionClusterSerialId != null) {
+            this.SessionClusterSerialId = new String(source.SessionClusterSerialId);
+        }
+        if (source.ScheduleInterval != null) {
+            this.ScheduleInterval = new Long(source.ScheduleInterval);
+        }
     }
 
 
@@ -1181,6 +1233,8 @@ public class CreateJobConfigRequest extends AbstractModel {
         this.setParamSimple(map, prefix + "OperatorName", this.OperatorName);
         this.setParamSimple(map, prefix + "ConfigScope", this.ConfigScope);
         this.setParamSimple(map, prefix + "StateCOSBucket", this.StateCOSBucket);
+        this.setParamSimple(map, prefix + "SessionClusterSerialId", this.SessionClusterSerialId);
+        this.setParamSimple(map, prefix + "ScheduleInterval", this.ScheduleInterval);
 
     }
 }

@@ -40,6 +40,34 @@ public class SchedulePolicy extends AbstractModel {
     private Long BackOffLimit;
 
     /**
+    * <p>是否支持跨资源组调度</p><p>默认值：false</p><p>开启后，任务调度策略中会带上跨资源组调度标记</p>
+    */
+    @SerializedName("CrossResourceGroupScheduling")
+    @Expose
+    private Boolean CrossResourceGroupScheduling;
+
+    /**
+    * <p>是否关闭任务失败作为重启触发条件</p><p>默认值：false</p><ul><li>取值含义：true 表示关闭任务失败触发，false 表示开启（默认，任务失败即重启）。</li><li>本字段单独为 true 不会关闭重启，仍为任务失败即重启。</li><li>只有与 CheckNodeFailureAsRestartTrigger 同时为 true，才改为节点故障触发（判定规则见该字段）。</li></ul>
+    */
+    @SerializedName("DisableTaskFailureAsRestartTrigger")
+    @Expose
+    private Boolean DisableTaskFailureAsRestartTrigger;
+
+    /**
+    * <p>是否开启节点故障作为重启触发条件</p><p>默认值：false</p><ul><li>取值含义：true 表示开启节点故障触发，false 表示关闭（默认）。</li><li>生效条件：需与 DisableTaskFailureAsRestartTrigger 同时为 true。</li><li>生效后行为：任务失败后先确认节点故障，确认后才重启，超时未确认则不重启。</li><li>未同时为 true 时（含本字段单独为 true）：任务失败即重启。</li></ul>
+    */
+    @SerializedName("CheckNodeFailureAsRestartTrigger")
+    @Expose
+    private Boolean CheckNodeFailureAsRestartTrigger;
+
+    /**
+    * <p>重启保留资源配置</p>
+    */
+    @SerializedName("ResourceReservationConfig")
+    @Expose
+    private ResourceReservationConfig ResourceReservationConfig;
+
+    /**
      * Get <p>任务优先级，取值 p0~p9，p0 最高、p9 最低</p>
 注意：此字段可能返回 null，表示取不到有效值。 
      * @return PriorityClass <p>任务优先级，取值 p0~p9，p0 最高、p9 最低</p>
@@ -79,6 +107,70 @@ public class SchedulePolicy extends AbstractModel {
         this.BackOffLimit = BackOffLimit;
     }
 
+    /**
+     * Get <p>是否支持跨资源组调度</p><p>默认值：false</p><p>开启后，任务调度策略中会带上跨资源组调度标记</p> 
+     * @return CrossResourceGroupScheduling <p>是否支持跨资源组调度</p><p>默认值：false</p><p>开启后，任务调度策略中会带上跨资源组调度标记</p>
+     */
+    public Boolean getCrossResourceGroupScheduling() {
+        return this.CrossResourceGroupScheduling;
+    }
+
+    /**
+     * Set <p>是否支持跨资源组调度</p><p>默认值：false</p><p>开启后，任务调度策略中会带上跨资源组调度标记</p>
+     * @param CrossResourceGroupScheduling <p>是否支持跨资源组调度</p><p>默认值：false</p><p>开启后，任务调度策略中会带上跨资源组调度标记</p>
+     */
+    public void setCrossResourceGroupScheduling(Boolean CrossResourceGroupScheduling) {
+        this.CrossResourceGroupScheduling = CrossResourceGroupScheduling;
+    }
+
+    /**
+     * Get <p>是否关闭任务失败作为重启触发条件</p><p>默认值：false</p><ul><li>取值含义：true 表示关闭任务失败触发，false 表示开启（默认，任务失败即重启）。</li><li>本字段单独为 true 不会关闭重启，仍为任务失败即重启。</li><li>只有与 CheckNodeFailureAsRestartTrigger 同时为 true，才改为节点故障触发（判定规则见该字段）。</li></ul> 
+     * @return DisableTaskFailureAsRestartTrigger <p>是否关闭任务失败作为重启触发条件</p><p>默认值：false</p><ul><li>取值含义：true 表示关闭任务失败触发，false 表示开启（默认，任务失败即重启）。</li><li>本字段单独为 true 不会关闭重启，仍为任务失败即重启。</li><li>只有与 CheckNodeFailureAsRestartTrigger 同时为 true，才改为节点故障触发（判定规则见该字段）。</li></ul>
+     */
+    public Boolean getDisableTaskFailureAsRestartTrigger() {
+        return this.DisableTaskFailureAsRestartTrigger;
+    }
+
+    /**
+     * Set <p>是否关闭任务失败作为重启触发条件</p><p>默认值：false</p><ul><li>取值含义：true 表示关闭任务失败触发，false 表示开启（默认，任务失败即重启）。</li><li>本字段单独为 true 不会关闭重启，仍为任务失败即重启。</li><li>只有与 CheckNodeFailureAsRestartTrigger 同时为 true，才改为节点故障触发（判定规则见该字段）。</li></ul>
+     * @param DisableTaskFailureAsRestartTrigger <p>是否关闭任务失败作为重启触发条件</p><p>默认值：false</p><ul><li>取值含义：true 表示关闭任务失败触发，false 表示开启（默认，任务失败即重启）。</li><li>本字段单独为 true 不会关闭重启，仍为任务失败即重启。</li><li>只有与 CheckNodeFailureAsRestartTrigger 同时为 true，才改为节点故障触发（判定规则见该字段）。</li></ul>
+     */
+    public void setDisableTaskFailureAsRestartTrigger(Boolean DisableTaskFailureAsRestartTrigger) {
+        this.DisableTaskFailureAsRestartTrigger = DisableTaskFailureAsRestartTrigger;
+    }
+
+    /**
+     * Get <p>是否开启节点故障作为重启触发条件</p><p>默认值：false</p><ul><li>取值含义：true 表示开启节点故障触发，false 表示关闭（默认）。</li><li>生效条件：需与 DisableTaskFailureAsRestartTrigger 同时为 true。</li><li>生效后行为：任务失败后先确认节点故障，确认后才重启，超时未确认则不重启。</li><li>未同时为 true 时（含本字段单独为 true）：任务失败即重启。</li></ul> 
+     * @return CheckNodeFailureAsRestartTrigger <p>是否开启节点故障作为重启触发条件</p><p>默认值：false</p><ul><li>取值含义：true 表示开启节点故障触发，false 表示关闭（默认）。</li><li>生效条件：需与 DisableTaskFailureAsRestartTrigger 同时为 true。</li><li>生效后行为：任务失败后先确认节点故障，确认后才重启，超时未确认则不重启。</li><li>未同时为 true 时（含本字段单独为 true）：任务失败即重启。</li></ul>
+     */
+    public Boolean getCheckNodeFailureAsRestartTrigger() {
+        return this.CheckNodeFailureAsRestartTrigger;
+    }
+
+    /**
+     * Set <p>是否开启节点故障作为重启触发条件</p><p>默认值：false</p><ul><li>取值含义：true 表示开启节点故障触发，false 表示关闭（默认）。</li><li>生效条件：需与 DisableTaskFailureAsRestartTrigger 同时为 true。</li><li>生效后行为：任务失败后先确认节点故障，确认后才重启，超时未确认则不重启。</li><li>未同时为 true 时（含本字段单独为 true）：任务失败即重启。</li></ul>
+     * @param CheckNodeFailureAsRestartTrigger <p>是否开启节点故障作为重启触发条件</p><p>默认值：false</p><ul><li>取值含义：true 表示开启节点故障触发，false 表示关闭（默认）。</li><li>生效条件：需与 DisableTaskFailureAsRestartTrigger 同时为 true。</li><li>生效后行为：任务失败后先确认节点故障，确认后才重启，超时未确认则不重启。</li><li>未同时为 true 时（含本字段单独为 true）：任务失败即重启。</li></ul>
+     */
+    public void setCheckNodeFailureAsRestartTrigger(Boolean CheckNodeFailureAsRestartTrigger) {
+        this.CheckNodeFailureAsRestartTrigger = CheckNodeFailureAsRestartTrigger;
+    }
+
+    /**
+     * Get <p>重启保留资源配置</p> 
+     * @return ResourceReservationConfig <p>重启保留资源配置</p>
+     */
+    public ResourceReservationConfig getResourceReservationConfig() {
+        return this.ResourceReservationConfig;
+    }
+
+    /**
+     * Set <p>重启保留资源配置</p>
+     * @param ResourceReservationConfig <p>重启保留资源配置</p>
+     */
+    public void setResourceReservationConfig(ResourceReservationConfig ResourceReservationConfig) {
+        this.ResourceReservationConfig = ResourceReservationConfig;
+    }
+
     public SchedulePolicy() {
     }
 
@@ -93,6 +185,18 @@ public class SchedulePolicy extends AbstractModel {
         if (source.BackOffLimit != null) {
             this.BackOffLimit = new Long(source.BackOffLimit);
         }
+        if (source.CrossResourceGroupScheduling != null) {
+            this.CrossResourceGroupScheduling = new Boolean(source.CrossResourceGroupScheduling);
+        }
+        if (source.DisableTaskFailureAsRestartTrigger != null) {
+            this.DisableTaskFailureAsRestartTrigger = new Boolean(source.DisableTaskFailureAsRestartTrigger);
+        }
+        if (source.CheckNodeFailureAsRestartTrigger != null) {
+            this.CheckNodeFailureAsRestartTrigger = new Boolean(source.CheckNodeFailureAsRestartTrigger);
+        }
+        if (source.ResourceReservationConfig != null) {
+            this.ResourceReservationConfig = new ResourceReservationConfig(source.ResourceReservationConfig);
+        }
     }
 
 
@@ -102,6 +206,10 @@ public class SchedulePolicy extends AbstractModel {
     public void toMap(HashMap<String, String> map, String prefix) {
         this.setParamSimple(map, prefix + "PriorityClass", this.PriorityClass);
         this.setParamSimple(map, prefix + "BackOffLimit", this.BackOffLimit);
+        this.setParamSimple(map, prefix + "CrossResourceGroupScheduling", this.CrossResourceGroupScheduling);
+        this.setParamSimple(map, prefix + "DisableTaskFailureAsRestartTrigger", this.DisableTaskFailureAsRestartTrigger);
+        this.setParamSimple(map, prefix + "CheckNodeFailureAsRestartTrigger", this.CheckNodeFailureAsRestartTrigger);
+        this.setParamObj(map, prefix + "ResourceReservationConfig.", this.ResourceReservationConfig);
 
     }
 }

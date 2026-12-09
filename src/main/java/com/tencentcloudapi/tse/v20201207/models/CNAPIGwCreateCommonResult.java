@@ -24,49 +24,72 @@ import java.util.HashMap;
 public class CNAPIGwCreateCommonResult extends AbstractModel {
 
     /**
-    * 对应的id 值
+    * <p>对应的id 值</p>
     */
     @SerializedName("ID")
     @Expose
     private String ID;
 
     /**
-    * 是否成功
+    * <p>是否成功</p>
     */
     @SerializedName("Success")
     @Expose
     private Boolean Success;
 
     /**
-     * Get 对应的id 值 
-     * @return ID 对应的id 值
+    * <p>数据库来源创建/修改时的连通性复测结果</p>
+    */
+    @SerializedName("Probe")
+    @Expose
+    private AIGWAISourceProbeInfo Probe;
+
+    /**
+     * Get <p>对应的id 值</p> 
+     * @return ID <p>对应的id 值</p>
      */
     public String getID() {
         return this.ID;
     }
 
     /**
-     * Set 对应的id 值
-     * @param ID 对应的id 值
+     * Set <p>对应的id 值</p>
+     * @param ID <p>对应的id 值</p>
      */
     public void setID(String ID) {
         this.ID = ID;
     }
 
     /**
-     * Get 是否成功 
-     * @return Success 是否成功
+     * Get <p>是否成功</p> 
+     * @return Success <p>是否成功</p>
      */
     public Boolean getSuccess() {
         return this.Success;
     }
 
     /**
-     * Set 是否成功
-     * @param Success 是否成功
+     * Set <p>是否成功</p>
+     * @param Success <p>是否成功</p>
      */
     public void setSuccess(Boolean Success) {
         this.Success = Success;
+    }
+
+    /**
+     * Get <p>数据库来源创建/修改时的连通性复测结果</p> 
+     * @return Probe <p>数据库来源创建/修改时的连通性复测结果</p>
+     */
+    public AIGWAISourceProbeInfo getProbe() {
+        return this.Probe;
+    }
+
+    /**
+     * Set <p>数据库来源创建/修改时的连通性复测结果</p>
+     * @param Probe <p>数据库来源创建/修改时的连通性复测结果</p>
+     */
+    public void setProbe(AIGWAISourceProbeInfo Probe) {
+        this.Probe = Probe;
     }
 
     public CNAPIGwCreateCommonResult() {
@@ -83,6 +106,9 @@ public class CNAPIGwCreateCommonResult extends AbstractModel {
         if (source.Success != null) {
             this.Success = new Boolean(source.Success);
         }
+        if (source.Probe != null) {
+            this.Probe = new AIGWAISourceProbeInfo(source.Probe);
+        }
     }
 
 
@@ -92,6 +118,7 @@ public class CNAPIGwCreateCommonResult extends AbstractModel {
     public void toMap(HashMap<String, String> map, String prefix) {
         this.setParamSimple(map, prefix + "ID", this.ID);
         this.setParamSimple(map, prefix + "Success", this.Success);
+        this.setParamObj(map, prefix + "Probe.", this.Probe);
 
     }
 }

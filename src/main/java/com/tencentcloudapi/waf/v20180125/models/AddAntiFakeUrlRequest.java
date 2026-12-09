@@ -38,7 +38,7 @@ public class AddAntiFakeUrlRequest extends AbstractModel {
     private String Name;
 
     /**
-    * uri
+    * 需要防护的 URL 路径
     */
     @SerializedName("Uri")
     @Expose
@@ -77,16 +77,16 @@ public class AddAntiFakeUrlRequest extends AbstractModel {
     }
 
     /**
-     * Get uri 
-     * @return Uri uri
+     * Get 需要防护的 URL 路径 
+     * @return Uri 需要防护的 URL 路径
      */
     public String getUri() {
         return this.Uri;
     }
 
     /**
-     * Set uri
-     * @param Uri uri
+     * Set 需要防护的 URL 路径
+     * @param Uri 需要防护的 URL 路径
      */
     public void setUri(String Uri) {
         this.Uri = Uri;

@@ -24,7 +24,7 @@ import java.util.HashMap;
 public class MessageItem extends AbstractModel {
 
     /**
-    * 消息ID
+    * <p>消息ID</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("MsgId")
@@ -32,7 +32,7 @@ public class MessageItem extends AbstractModel {
     private String MsgId;
 
     /**
-    * 消息tag
+    * <p>消息tag</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("Tags")
@@ -40,7 +40,7 @@ public class MessageItem extends AbstractModel {
     private String Tags;
 
     /**
-    * 消息key
+    * <p>消息key</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("Keys")
@@ -48,7 +48,7 @@ public class MessageItem extends AbstractModel {
     private String Keys;
 
     /**
-    * 客户端地址	
+    * <p>客户端地址</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("ProducerAddr")
@@ -56,7 +56,7 @@ public class MessageItem extends AbstractModel {
     private String ProducerAddr;
 
     /**
-    * 消息发送时间	
+    * <p>消息发送时间</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("ProduceTime")
@@ -64,7 +64,7 @@ public class MessageItem extends AbstractModel {
     private String ProduceTime;
 
     /**
-    * 死信重发次数	
+    * <p>死信重发次数</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("DeadLetterResendTimes")
@@ -72,7 +72,7 @@ public class MessageItem extends AbstractModel {
     private Long DeadLetterResendTimes;
 
     /**
-    * 死信重发成功次数
+    * <p>死信重发成功次数</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("DeadLetterResendSuccessTimes")
@@ -80,9 +80,17 @@ public class MessageItem extends AbstractModel {
     private Long DeadLetterResendSuccessTimes;
 
     /**
-     * Get 消息ID
+    * <p>消息进入死信队列的时间</p>
+注意：此字段可能返回 null，表示取不到有效值。
+    */
+    @SerializedName("EnterDeadLetterTime")
+    @Expose
+    private String EnterDeadLetterTime;
+
+    /**
+     * Get <p>消息ID</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return MsgId 消息ID
+     * @return MsgId <p>消息ID</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public String getMsgId() {
@@ -90,9 +98,9 @@ public class MessageItem extends AbstractModel {
     }
 
     /**
-     * Set 消息ID
+     * Set <p>消息ID</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param MsgId 消息ID
+     * @param MsgId <p>消息ID</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setMsgId(String MsgId) {
@@ -100,9 +108,9 @@ public class MessageItem extends AbstractModel {
     }
 
     /**
-     * Get 消息tag
+     * Get <p>消息tag</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return Tags 消息tag
+     * @return Tags <p>消息tag</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public String getTags() {
@@ -110,9 +118,9 @@ public class MessageItem extends AbstractModel {
     }
 
     /**
-     * Set 消息tag
+     * Set <p>消息tag</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param Tags 消息tag
+     * @param Tags <p>消息tag</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setTags(String Tags) {
@@ -120,9 +128,9 @@ public class MessageItem extends AbstractModel {
     }
 
     /**
-     * Get 消息key
+     * Get <p>消息key</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return Keys 消息key
+     * @return Keys <p>消息key</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public String getKeys() {
@@ -130,9 +138,9 @@ public class MessageItem extends AbstractModel {
     }
 
     /**
-     * Set 消息key
+     * Set <p>消息key</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param Keys 消息key
+     * @param Keys <p>消息key</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setKeys(String Keys) {
@@ -140,9 +148,9 @@ public class MessageItem extends AbstractModel {
     }
 
     /**
-     * Get 客户端地址	
+     * Get <p>客户端地址</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return ProducerAddr 客户端地址	
+     * @return ProducerAddr <p>客户端地址</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public String getProducerAddr() {
@@ -150,9 +158,9 @@ public class MessageItem extends AbstractModel {
     }
 
     /**
-     * Set 客户端地址	
+     * Set <p>客户端地址</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param ProducerAddr 客户端地址	
+     * @param ProducerAddr <p>客户端地址</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setProducerAddr(String ProducerAddr) {
@@ -160,9 +168,9 @@ public class MessageItem extends AbstractModel {
     }
 
     /**
-     * Get 消息发送时间	
+     * Get <p>消息发送时间</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return ProduceTime 消息发送时间	
+     * @return ProduceTime <p>消息发送时间</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public String getProduceTime() {
@@ -170,9 +178,9 @@ public class MessageItem extends AbstractModel {
     }
 
     /**
-     * Set 消息发送时间	
+     * Set <p>消息发送时间</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param ProduceTime 消息发送时间	
+     * @param ProduceTime <p>消息发送时间</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setProduceTime(String ProduceTime) {
@@ -180,9 +188,9 @@ public class MessageItem extends AbstractModel {
     }
 
     /**
-     * Get 死信重发次数	
+     * Get <p>死信重发次数</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return DeadLetterResendTimes 死信重发次数	
+     * @return DeadLetterResendTimes <p>死信重发次数</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public Long getDeadLetterResendTimes() {
@@ -190,9 +198,9 @@ public class MessageItem extends AbstractModel {
     }
 
     /**
-     * Set 死信重发次数	
+     * Set <p>死信重发次数</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param DeadLetterResendTimes 死信重发次数	
+     * @param DeadLetterResendTimes <p>死信重发次数</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setDeadLetterResendTimes(Long DeadLetterResendTimes) {
@@ -200,9 +208,9 @@ public class MessageItem extends AbstractModel {
     }
 
     /**
-     * Get 死信重发成功次数
+     * Get <p>死信重发成功次数</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return DeadLetterResendSuccessTimes 死信重发成功次数
+     * @return DeadLetterResendSuccessTimes <p>死信重发成功次数</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public Long getDeadLetterResendSuccessTimes() {
@@ -210,13 +218,33 @@ public class MessageItem extends AbstractModel {
     }
 
     /**
-     * Set 死信重发成功次数
+     * Set <p>死信重发成功次数</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param DeadLetterResendSuccessTimes 死信重发成功次数
+     * @param DeadLetterResendSuccessTimes <p>死信重发成功次数</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setDeadLetterResendSuccessTimes(Long DeadLetterResendSuccessTimes) {
         this.DeadLetterResendSuccessTimes = DeadLetterResendSuccessTimes;
+    }
+
+    /**
+     * Get <p>消息进入死信队列的时间</p>
+注意：此字段可能返回 null，表示取不到有效值。 
+     * @return EnterDeadLetterTime <p>消息进入死信队列的时间</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public String getEnterDeadLetterTime() {
+        return this.EnterDeadLetterTime;
+    }
+
+    /**
+     * Set <p>消息进入死信队列的时间</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     * @param EnterDeadLetterTime <p>消息进入死信队列的时间</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public void setEnterDeadLetterTime(String EnterDeadLetterTime) {
+        this.EnterDeadLetterTime = EnterDeadLetterTime;
     }
 
     public MessageItem() {
@@ -248,6 +276,9 @@ public class MessageItem extends AbstractModel {
         if (source.DeadLetterResendSuccessTimes != null) {
             this.DeadLetterResendSuccessTimes = new Long(source.DeadLetterResendSuccessTimes);
         }
+        if (source.EnterDeadLetterTime != null) {
+            this.EnterDeadLetterTime = new String(source.EnterDeadLetterTime);
+        }
     }
 
 
@@ -262,6 +293,7 @@ public class MessageItem extends AbstractModel {
         this.setParamSimple(map, prefix + "ProduceTime", this.ProduceTime);
         this.setParamSimple(map, prefix + "DeadLetterResendTimes", this.DeadLetterResendTimes);
         this.setParamSimple(map, prefix + "DeadLetterResendSuccessTimes", this.DeadLetterResendSuccessTimes);
+        this.setParamSimple(map, prefix + "EnterDeadLetterTime", this.EnterDeadLetterTime);
 
     }
 }

@@ -157,6 +157,13 @@ public class CreateCloudNativeAPIGatewaySecretKeyRequest extends AbstractModel {
     private AIGWBasicCredentialConfig BasicCredentialConfig;
 
     /**
+    * <p>消费者私有 API Key 有效期配置，仅网关版本 &gt;= 3.9.9 支持。省略时默认 90 天、Asia/Shanghai（可受服务端策略限制）；旧版本省略仍为永久，显式传入则拒绝。不可为 null；不接受客户端过期时间戳。 仅 ResourceType=Consumer 且 SecretType=ApiKey 可配置；KMS 有限期受服务端同步能力限制。</p>
+    */
+    @SerializedName("Validity")
+    @Expose
+    private APIKeyValidity Validity;
+
+    /**
      * Get <p>实例 ID</p> 
      * @return GatewayId <p>实例 ID</p>
      */
@@ -460,6 +467,22 @@ public class CreateCloudNativeAPIGatewaySecretKeyRequest extends AbstractModel {
         this.BasicCredentialConfig = BasicCredentialConfig;
     }
 
+    /**
+     * Get <p>消费者私有 API Key 有效期配置，仅网关版本 &gt;= 3.9.9 支持。省略时默认 90 天、Asia/Shanghai（可受服务端策略限制）；旧版本省略仍为永久，显式传入则拒绝。不可为 null；不接受客户端过期时间戳。 仅 ResourceType=Consumer 且 SecretType=ApiKey 可配置；KMS 有限期受服务端同步能力限制。</p> 
+     * @return Validity <p>消费者私有 API Key 有效期配置，仅网关版本 &gt;= 3.9.9 支持。省略时默认 90 天、Asia/Shanghai（可受服务端策略限制）；旧版本省略仍为永久，显式传入则拒绝。不可为 null；不接受客户端过期时间戳。 仅 ResourceType=Consumer 且 SecretType=ApiKey 可配置；KMS 有限期受服务端同步能力限制。</p>
+     */
+    public APIKeyValidity getValidity() {
+        return this.Validity;
+    }
+
+    /**
+     * Set <p>消费者私有 API Key 有效期配置，仅网关版本 &gt;= 3.9.9 支持。省略时默认 90 天、Asia/Shanghai（可受服务端策略限制）；旧版本省略仍为永久，显式传入则拒绝。不可为 null；不接受客户端过期时间戳。 仅 ResourceType=Consumer 且 SecretType=ApiKey 可配置；KMS 有限期受服务端同步能力限制。</p>
+     * @param Validity <p>消费者私有 API Key 有效期配置，仅网关版本 &gt;= 3.9.9 支持。省略时默认 90 天、Asia/Shanghai（可受服务端策略限制）；旧版本省略仍为永久，显式传入则拒绝。不可为 null；不接受客户端过期时间戳。 仅 ResourceType=Consumer 且 SecretType=ApiKey 可配置；KMS 有限期受服务端同步能力限制。</p>
+     */
+    public void setValidity(APIKeyValidity Validity) {
+        this.Validity = Validity;
+    }
+
     public CreateCloudNativeAPIGatewaySecretKeyRequest() {
     }
 
@@ -525,6 +548,9 @@ public class CreateCloudNativeAPIGatewaySecretKeyRequest extends AbstractModel {
         if (source.BasicCredentialConfig != null) {
             this.BasicCredentialConfig = new AIGWBasicCredentialConfig(source.BasicCredentialConfig);
         }
+        if (source.Validity != null) {
+            this.Validity = new APIKeyValidity(source.Validity);
+        }
     }
 
 
@@ -551,6 +577,7 @@ public class CreateCloudNativeAPIGatewaySecretKeyRequest extends AbstractModel {
         this.setParamObj(map, prefix + "CustomHeaderCredentialConfig.", this.CustomHeaderCredentialConfig);
         this.setParamObj(map, prefix + "QueryParamCredentialConfig.", this.QueryParamCredentialConfig);
         this.setParamObj(map, prefix + "BasicCredentialConfig.", this.BasicCredentialConfig);
+        this.setParamObj(map, prefix + "Validity.", this.Validity);
 
     }
 }

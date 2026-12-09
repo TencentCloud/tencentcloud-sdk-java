@@ -38,6 +38,13 @@ public class DescribeQARequest extends AbstractModel {
     private String QaId;
 
     /**
+    * <p>空间ID</p>
+    */
+    @SerializedName("SpaceId")
+    @Expose
+    private String SpaceId;
+
+    /**
      * Get <p>所属知识库 ID</p> 
      * @return KbId <p>所属知识库 ID</p>
      */
@@ -69,6 +76,22 @@ public class DescribeQARequest extends AbstractModel {
         this.QaId = QaId;
     }
 
+    /**
+     * Get <p>空间ID</p> 
+     * @return SpaceId <p>空间ID</p>
+     */
+    public String getSpaceId() {
+        return this.SpaceId;
+    }
+
+    /**
+     * Set <p>空间ID</p>
+     * @param SpaceId <p>空间ID</p>
+     */
+    public void setSpaceId(String SpaceId) {
+        this.SpaceId = SpaceId;
+    }
+
     public DescribeQARequest() {
     }
 
@@ -83,6 +106,9 @@ public class DescribeQARequest extends AbstractModel {
         if (source.QaId != null) {
             this.QaId = new String(source.QaId);
         }
+        if (source.SpaceId != null) {
+            this.SpaceId = new String(source.SpaceId);
+        }
     }
 
 
@@ -92,6 +118,7 @@ public class DescribeQARequest extends AbstractModel {
     public void toMap(HashMap<String, String> map, String prefix) {
         this.setParamSimple(map, prefix + "KbId", this.KbId);
         this.setParamSimple(map, prefix + "QaId", this.QaId);
+        this.setParamSimple(map, prefix + "SpaceId", this.SpaceId);
 
     }
 }

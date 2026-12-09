@@ -31,18 +31,18 @@ public class ModifyCloudNativeAPIGatewaySecretKeyStatusRequest extends AbstractM
     private String GatewayId;
 
     /**
-    * <p>密钥状态。</p><p>枚举值：</p><ul><li>Enable：启用</li><li>Disable：禁用</li></ul>
-    */
-    @SerializedName("Status")
-    @Expose
-    private String Status;
-
-    /**
     * <p>密钥 ID（以 secret- 开头）。</p>
     */
     @SerializedName("SecretKeyId")
     @Expose
     private String SecretKeyId;
+
+    /**
+    * <p>密钥状态。</p><p>枚举值：</p><ul><li>Enable：启用</li><li>Disable：禁用</li></ul>
+    */
+    @SerializedName("Status")
+    @Expose
+    private String Status;
 
     /**
      * Get <p>实例 ID</p> 
@@ -61,22 +61,6 @@ public class ModifyCloudNativeAPIGatewaySecretKeyStatusRequest extends AbstractM
     }
 
     /**
-     * Get <p>密钥状态。</p><p>枚举值：</p><ul><li>Enable：启用</li><li>Disable：禁用</li></ul> 
-     * @return Status <p>密钥状态。</p><p>枚举值：</p><ul><li>Enable：启用</li><li>Disable：禁用</li></ul>
-     */
-    public String getStatus() {
-        return this.Status;
-    }
-
-    /**
-     * Set <p>密钥状态。</p><p>枚举值：</p><ul><li>Enable：启用</li><li>Disable：禁用</li></ul>
-     * @param Status <p>密钥状态。</p><p>枚举值：</p><ul><li>Enable：启用</li><li>Disable：禁用</li></ul>
-     */
-    public void setStatus(String Status) {
-        this.Status = Status;
-    }
-
-    /**
      * Get <p>密钥 ID（以 secret- 开头）。</p> 
      * @return SecretKeyId <p>密钥 ID（以 secret- 开头）。</p>
      */
@@ -92,6 +76,22 @@ public class ModifyCloudNativeAPIGatewaySecretKeyStatusRequest extends AbstractM
         this.SecretKeyId = SecretKeyId;
     }
 
+    /**
+     * Get <p>密钥状态。</p><p>枚举值：</p><ul><li>Enable：启用</li><li>Disable：禁用</li></ul> 
+     * @return Status <p>密钥状态。</p><p>枚举值：</p><ul><li>Enable：启用</li><li>Disable：禁用</li></ul>
+     */
+    public String getStatus() {
+        return this.Status;
+    }
+
+    /**
+     * Set <p>密钥状态。</p><p>枚举值：</p><ul><li>Enable：启用</li><li>Disable：禁用</li></ul>
+     * @param Status <p>密钥状态。</p><p>枚举值：</p><ul><li>Enable：启用</li><li>Disable：禁用</li></ul>
+     */
+    public void setStatus(String Status) {
+        this.Status = Status;
+    }
+
     public ModifyCloudNativeAPIGatewaySecretKeyStatusRequest() {
     }
 
@@ -103,11 +103,11 @@ public class ModifyCloudNativeAPIGatewaySecretKeyStatusRequest extends AbstractM
         if (source.GatewayId != null) {
             this.GatewayId = new String(source.GatewayId);
         }
-        if (source.Status != null) {
-            this.Status = new String(source.Status);
-        }
         if (source.SecretKeyId != null) {
             this.SecretKeyId = new String(source.SecretKeyId);
+        }
+        if (source.Status != null) {
+            this.Status = new String(source.Status);
         }
     }
 
@@ -117,8 +117,8 @@ public class ModifyCloudNativeAPIGatewaySecretKeyStatusRequest extends AbstractM
      */
     public void toMap(HashMap<String, String> map, String prefix) {
         this.setParamSimple(map, prefix + "GatewayId", this.GatewayId);
-        this.setParamSimple(map, prefix + "Status", this.Status);
         this.setParamSimple(map, prefix + "SecretKeyId", this.SecretKeyId);
+        this.setParamSimple(map, prefix + "Status", this.Status);
 
     }
 }

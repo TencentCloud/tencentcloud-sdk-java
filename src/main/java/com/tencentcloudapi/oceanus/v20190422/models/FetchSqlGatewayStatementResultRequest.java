@@ -24,95 +24,118 @@ import java.util.HashMap;
 public class FetchSqlGatewayStatementResultRequest extends AbstractModel {
 
     /**
-    * 集群ID
+    * <p>集群ID</p>
     */
     @SerializedName("ClusterId")
     @Expose
     private String ClusterId;
 
     /**
-    * Sql Gateway会话ID
+    * <p>Sql Gateway会话ID</p>
     */
     @SerializedName("SessionId")
     @Expose
     private String SessionId;
 
     /**
-    * sql的查询id
+    * <p>sql的查询id</p>
     */
     @SerializedName("OperationHandleId")
     @Expose
     private String OperationHandleId;
 
     /**
-    * 下一条结果的获取url，首次获取执行结果时可以为空，当获取下一批查询结果时需要传递
+    * <p>下一条结果的获取url，首次获取执行结果时可以为空，当获取下一批查询结果时需要传递</p>
     */
     @SerializedName("ResultUri")
     @Expose
     private String ResultUri;
 
     /**
-     * Get 集群ID 
-     * @return ClusterId 集群ID
+    * <p>flink version</p>
+    */
+    @SerializedName("FlinkVersion")
+    @Expose
+    private String FlinkVersion;
+
+    /**
+     * Get <p>集群ID</p> 
+     * @return ClusterId <p>集群ID</p>
      */
     public String getClusterId() {
         return this.ClusterId;
     }
 
     /**
-     * Set 集群ID
-     * @param ClusterId 集群ID
+     * Set <p>集群ID</p>
+     * @param ClusterId <p>集群ID</p>
      */
     public void setClusterId(String ClusterId) {
         this.ClusterId = ClusterId;
     }
 
     /**
-     * Get Sql Gateway会话ID 
-     * @return SessionId Sql Gateway会话ID
+     * Get <p>Sql Gateway会话ID</p> 
+     * @return SessionId <p>Sql Gateway会话ID</p>
      */
     public String getSessionId() {
         return this.SessionId;
     }
 
     /**
-     * Set Sql Gateway会话ID
-     * @param SessionId Sql Gateway会话ID
+     * Set <p>Sql Gateway会话ID</p>
+     * @param SessionId <p>Sql Gateway会话ID</p>
      */
     public void setSessionId(String SessionId) {
         this.SessionId = SessionId;
     }
 
     /**
-     * Get sql的查询id 
-     * @return OperationHandleId sql的查询id
+     * Get <p>sql的查询id</p> 
+     * @return OperationHandleId <p>sql的查询id</p>
      */
     public String getOperationHandleId() {
         return this.OperationHandleId;
     }
 
     /**
-     * Set sql的查询id
-     * @param OperationHandleId sql的查询id
+     * Set <p>sql的查询id</p>
+     * @param OperationHandleId <p>sql的查询id</p>
      */
     public void setOperationHandleId(String OperationHandleId) {
         this.OperationHandleId = OperationHandleId;
     }
 
     /**
-     * Get 下一条结果的获取url，首次获取执行结果时可以为空，当获取下一批查询结果时需要传递 
-     * @return ResultUri 下一条结果的获取url，首次获取执行结果时可以为空，当获取下一批查询结果时需要传递
+     * Get <p>下一条结果的获取url，首次获取执行结果时可以为空，当获取下一批查询结果时需要传递</p> 
+     * @return ResultUri <p>下一条结果的获取url，首次获取执行结果时可以为空，当获取下一批查询结果时需要传递</p>
      */
     public String getResultUri() {
         return this.ResultUri;
     }
 
     /**
-     * Set 下一条结果的获取url，首次获取执行结果时可以为空，当获取下一批查询结果时需要传递
-     * @param ResultUri 下一条结果的获取url，首次获取执行结果时可以为空，当获取下一批查询结果时需要传递
+     * Set <p>下一条结果的获取url，首次获取执行结果时可以为空，当获取下一批查询结果时需要传递</p>
+     * @param ResultUri <p>下一条结果的获取url，首次获取执行结果时可以为空，当获取下一批查询结果时需要传递</p>
      */
     public void setResultUri(String ResultUri) {
         this.ResultUri = ResultUri;
+    }
+
+    /**
+     * Get <p>flink version</p> 
+     * @return FlinkVersion <p>flink version</p>
+     */
+    public String getFlinkVersion() {
+        return this.FlinkVersion;
+    }
+
+    /**
+     * Set <p>flink version</p>
+     * @param FlinkVersion <p>flink version</p>
+     */
+    public void setFlinkVersion(String FlinkVersion) {
+        this.FlinkVersion = FlinkVersion;
     }
 
     public FetchSqlGatewayStatementResultRequest() {
@@ -135,6 +158,9 @@ public class FetchSqlGatewayStatementResultRequest extends AbstractModel {
         if (source.ResultUri != null) {
             this.ResultUri = new String(source.ResultUri);
         }
+        if (source.FlinkVersion != null) {
+            this.FlinkVersion = new String(source.FlinkVersion);
+        }
     }
 
 
@@ -146,6 +172,7 @@ public class FetchSqlGatewayStatementResultRequest extends AbstractModel {
         this.setParamSimple(map, prefix + "SessionId", this.SessionId);
         this.setParamSimple(map, prefix + "OperationHandleId", this.OperationHandleId);
         this.setParamSimple(map, prefix + "ResultUri", this.ResultUri);
+        this.setParamSimple(map, prefix + "FlinkVersion", this.FlinkVersion);
 
     }
 }

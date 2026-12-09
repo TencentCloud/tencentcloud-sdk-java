@@ -66,6 +66,13 @@ public class DescribeLabelRequest extends AbstractModel {
     private String Query;
 
     /**
+    * <p>空间ID</p>
+    */
+    @SerializedName("SpaceId")
+    @Expose
+    private String SpaceId;
+
+    /**
      * Get <p>所属知识库 ID</p> 
      * @return KbId <p>所属知识库 ID</p>
      */
@@ -161,6 +168,22 @@ public class DescribeLabelRequest extends AbstractModel {
         this.Query = Query;
     }
 
+    /**
+     * Get <p>空间ID</p> 
+     * @return SpaceId <p>空间ID</p>
+     */
+    public String getSpaceId() {
+        return this.SpaceId;
+    }
+
+    /**
+     * Set <p>空间ID</p>
+     * @param SpaceId <p>空间ID</p>
+     */
+    public void setSpaceId(String SpaceId) {
+        this.SpaceId = SpaceId;
+    }
+
     public DescribeLabelRequest() {
     }
 
@@ -190,6 +213,9 @@ public class DescribeLabelRequest extends AbstractModel {
         if (source.Query != null) {
             this.Query = new String(source.Query);
         }
+        if (source.SpaceId != null) {
+            this.SpaceId = new String(source.SpaceId);
+        }
     }
 
 
@@ -203,6 +229,7 @@ public class DescribeLabelRequest extends AbstractModel {
         this.setParamSimple(map, prefix + "LastTermId", this.LastTermId);
         this.setParamSimple(map, prefix + "Limit", this.Limit);
         this.setParamSimple(map, prefix + "Query", this.Query);
+        this.setParamSimple(map, prefix + "SpaceId", this.SpaceId);
 
     }
 }

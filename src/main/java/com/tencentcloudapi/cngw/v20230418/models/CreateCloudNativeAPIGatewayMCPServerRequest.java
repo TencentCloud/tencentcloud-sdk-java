@@ -45,7 +45,7 @@ public class CreateCloudNativeAPIGatewayMCPServerRequest extends AbstractModel {
     private String DisplayName;
 
     /**
-    * <p>MCP服务类型</p><ul><li>MCP</li><li>Rest2MCP</li></ul>
+    * <p>MCP服务类型</p><p>枚举值：</p><ul><li>MCP： MCP</li><li>Rest2MCP： Rest2MCP</li><li>Database： Database</li></ul>
     */
     @SerializedName("ServerType")
     @Expose
@@ -59,7 +59,7 @@ public class CreateCloudNativeAPIGatewayMCPServerRequest extends AbstractModel {
     private String Transport;
 
     /**
-    * <p>后端类型</p><p>枚举值：</p><ul><li>MCPRegistry： mcp 注册中心</li><li>Registry： 普通注册中心</li><li>HostIP： 域名或ip</li><li>VirtualMCPServer： 虚拟MCPServer</li><li>DNS： 私有域名</li><li>Kubernetes： Kubernetes服务</li></ul>
+    * <p>后端类型</p><p>枚举值：</p><ul><li>MCPRegistry： mcp 注册中心</li><li>Registry： 普通注册中心</li><li>HostIP： 域名或ip</li><li>VirtualMCPServer： 虚拟MCPServer</li><li>DNS： 私有域名</li><li>Kubernetes： Kubernetes服务</li><li>Database： 数据库</li></ul>
     */
     @SerializedName("UpstreamType")
     @Expose
@@ -136,6 +136,20 @@ public class CreateCloudNativeAPIGatewayMCPServerRequest extends AbstractModel {
     private AIGWMCPServerParamRewriteConfig ParamRewriteConfig;
 
     /**
+    * <p>Rest2MCP类型服务的响应格式</p><p>枚举值：</p><ul><li>text/event-stream： 流式传输</li><li>application/json： json格式</li></ul>
+    */
+    @SerializedName("ResponseContentType")
+    @Expose
+    private String ResponseContentType;
+
+    /**
+    * <p>数据库映射配置</p>
+    */
+    @SerializedName("MappingConfig")
+    @Expose
+    private AIGWDBMappingConfig MappingConfig;
+
+    /**
      * Get <p>实例 ID</p> 
      * @return GatewayId <p>实例 ID</p>
      */
@@ -184,16 +198,16 @@ public class CreateCloudNativeAPIGatewayMCPServerRequest extends AbstractModel {
     }
 
     /**
-     * Get <p>MCP服务类型</p><ul><li>MCP</li><li>Rest2MCP</li></ul> 
-     * @return ServerType <p>MCP服务类型</p><ul><li>MCP</li><li>Rest2MCP</li></ul>
+     * Get <p>MCP服务类型</p><p>枚举值：</p><ul><li>MCP： MCP</li><li>Rest2MCP： Rest2MCP</li><li>Database： Database</li></ul> 
+     * @return ServerType <p>MCP服务类型</p><p>枚举值：</p><ul><li>MCP： MCP</li><li>Rest2MCP： Rest2MCP</li><li>Database： Database</li></ul>
      */
     public String getServerType() {
         return this.ServerType;
     }
 
     /**
-     * Set <p>MCP服务类型</p><ul><li>MCP</li><li>Rest2MCP</li></ul>
-     * @param ServerType <p>MCP服务类型</p><ul><li>MCP</li><li>Rest2MCP</li></ul>
+     * Set <p>MCP服务类型</p><p>枚举值：</p><ul><li>MCP： MCP</li><li>Rest2MCP： Rest2MCP</li><li>Database： Database</li></ul>
+     * @param ServerType <p>MCP服务类型</p><p>枚举值：</p><ul><li>MCP： MCP</li><li>Rest2MCP： Rest2MCP</li><li>Database： Database</li></ul>
      */
     public void setServerType(String ServerType) {
         this.ServerType = ServerType;
@@ -216,16 +230,16 @@ public class CreateCloudNativeAPIGatewayMCPServerRequest extends AbstractModel {
     }
 
     /**
-     * Get <p>后端类型</p><p>枚举值：</p><ul><li>MCPRegistry： mcp 注册中心</li><li>Registry： 普通注册中心</li><li>HostIP： 域名或ip</li><li>VirtualMCPServer： 虚拟MCPServer</li><li>DNS： 私有域名</li><li>Kubernetes： Kubernetes服务</li></ul> 
-     * @return UpstreamType <p>后端类型</p><p>枚举值：</p><ul><li>MCPRegistry： mcp 注册中心</li><li>Registry： 普通注册中心</li><li>HostIP： 域名或ip</li><li>VirtualMCPServer： 虚拟MCPServer</li><li>DNS： 私有域名</li><li>Kubernetes： Kubernetes服务</li></ul>
+     * Get <p>后端类型</p><p>枚举值：</p><ul><li>MCPRegistry： mcp 注册中心</li><li>Registry： 普通注册中心</li><li>HostIP： 域名或ip</li><li>VirtualMCPServer： 虚拟MCPServer</li><li>DNS： 私有域名</li><li>Kubernetes： Kubernetes服务</li><li>Database： 数据库</li></ul> 
+     * @return UpstreamType <p>后端类型</p><p>枚举值：</p><ul><li>MCPRegistry： mcp 注册中心</li><li>Registry： 普通注册中心</li><li>HostIP： 域名或ip</li><li>VirtualMCPServer： 虚拟MCPServer</li><li>DNS： 私有域名</li><li>Kubernetes： Kubernetes服务</li><li>Database： 数据库</li></ul>
      */
     public String getUpstreamType() {
         return this.UpstreamType;
     }
 
     /**
-     * Set <p>后端类型</p><p>枚举值：</p><ul><li>MCPRegistry： mcp 注册中心</li><li>Registry： 普通注册中心</li><li>HostIP： 域名或ip</li><li>VirtualMCPServer： 虚拟MCPServer</li><li>DNS： 私有域名</li><li>Kubernetes： Kubernetes服务</li></ul>
-     * @param UpstreamType <p>后端类型</p><p>枚举值：</p><ul><li>MCPRegistry： mcp 注册中心</li><li>Registry： 普通注册中心</li><li>HostIP： 域名或ip</li><li>VirtualMCPServer： 虚拟MCPServer</li><li>DNS： 私有域名</li><li>Kubernetes： Kubernetes服务</li></ul>
+     * Set <p>后端类型</p><p>枚举值：</p><ul><li>MCPRegistry： mcp 注册中心</li><li>Registry： 普通注册中心</li><li>HostIP： 域名或ip</li><li>VirtualMCPServer： 虚拟MCPServer</li><li>DNS： 私有域名</li><li>Kubernetes： Kubernetes服务</li><li>Database： 数据库</li></ul>
+     * @param UpstreamType <p>后端类型</p><p>枚举值：</p><ul><li>MCPRegistry： mcp 注册中心</li><li>Registry： 普通注册中心</li><li>HostIP： 域名或ip</li><li>VirtualMCPServer： 虚拟MCPServer</li><li>DNS： 私有域名</li><li>Kubernetes： Kubernetes服务</li><li>Database： 数据库</li></ul>
      */
     public void setUpstreamType(String UpstreamType) {
         this.UpstreamType = UpstreamType;
@@ -391,6 +405,38 @@ public class CreateCloudNativeAPIGatewayMCPServerRequest extends AbstractModel {
         this.ParamRewriteConfig = ParamRewriteConfig;
     }
 
+    /**
+     * Get <p>Rest2MCP类型服务的响应格式</p><p>枚举值：</p><ul><li>text/event-stream： 流式传输</li><li>application/json： json格式</li></ul> 
+     * @return ResponseContentType <p>Rest2MCP类型服务的响应格式</p><p>枚举值：</p><ul><li>text/event-stream： 流式传输</li><li>application/json： json格式</li></ul>
+     */
+    public String getResponseContentType() {
+        return this.ResponseContentType;
+    }
+
+    /**
+     * Set <p>Rest2MCP类型服务的响应格式</p><p>枚举值：</p><ul><li>text/event-stream： 流式传输</li><li>application/json： json格式</li></ul>
+     * @param ResponseContentType <p>Rest2MCP类型服务的响应格式</p><p>枚举值：</p><ul><li>text/event-stream： 流式传输</li><li>application/json： json格式</li></ul>
+     */
+    public void setResponseContentType(String ResponseContentType) {
+        this.ResponseContentType = ResponseContentType;
+    }
+
+    /**
+     * Get <p>数据库映射配置</p> 
+     * @return MappingConfig <p>数据库映射配置</p>
+     */
+    public AIGWDBMappingConfig getMappingConfig() {
+        return this.MappingConfig;
+    }
+
+    /**
+     * Set <p>数据库映射配置</p>
+     * @param MappingConfig <p>数据库映射配置</p>
+     */
+    public void setMappingConfig(AIGWDBMappingConfig MappingConfig) {
+        this.MappingConfig = MappingConfig;
+    }
+
     public CreateCloudNativeAPIGatewayMCPServerRequest() {
     }
 
@@ -447,6 +493,12 @@ public class CreateCloudNativeAPIGatewayMCPServerRequest extends AbstractModel {
         if (source.ParamRewriteConfig != null) {
             this.ParamRewriteConfig = new AIGWMCPServerParamRewriteConfig(source.ParamRewriteConfig);
         }
+        if (source.ResponseContentType != null) {
+            this.ResponseContentType = new String(source.ResponseContentType);
+        }
+        if (source.MappingConfig != null) {
+            this.MappingConfig = new AIGWDBMappingConfig(source.MappingConfig);
+        }
     }
 
 
@@ -470,6 +522,8 @@ public class CreateCloudNativeAPIGatewayMCPServerRequest extends AbstractModel {
         this.setParamSimple(map, prefix + "PreserveHost", this.PreserveHost);
         this.setParamObj(map, prefix + "LogConfig.", this.LogConfig);
         this.setParamObj(map, prefix + "ParamRewriteConfig.", this.ParamRewriteConfig);
+        this.setParamSimple(map, prefix + "ResponseContentType", this.ResponseContentType);
+        this.setParamObj(map, prefix + "MappingConfig.", this.MappingConfig);
 
     }
 }

@@ -24,7 +24,7 @@ import java.util.HashMap;
 public class DescribeHistogramResponse extends AbstractModel {
 
     /**
-    * 统计数据
+    * <p>统计数据</p>
     */
     @SerializedName("Histogram")
     @Expose
@@ -38,16 +38,16 @@ public class DescribeHistogramResponse extends AbstractModel {
     private String RequestId;
 
     /**
-     * Get 统计数据 
-     * @return Histogram 统计数据
+     * Get <p>统计数据</p> 
+     * @return Histogram <p>统计数据</p>
      */
     public String [] getHistogram() {
         return this.Histogram;
     }
 
     /**
-     * Set 统计数据
-     * @param Histogram 统计数据
+     * Set <p>统计数据</p>
+     * @param Histogram <p>统计数据</p>
      */
     public void setHistogram(String [] Histogram) {
         this.Histogram = Histogram;

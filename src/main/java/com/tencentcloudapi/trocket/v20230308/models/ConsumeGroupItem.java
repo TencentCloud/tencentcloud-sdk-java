@@ -141,6 +141,30 @@ public class ConsumeGroupItem extends AbstractModel {
     private String DeadLetterTargetTopic;
 
     /**
+    * <p>资源更新时间</p><p>单位：毫秒</p>
+注意：此字段可能返回 null，表示取不到有效值。
+    */
+    @SerializedName("UpdateTime")
+    @Expose
+    private Long UpdateTime;
+
+    /**
+    * <p>Lite 订阅模式</p>
+注意：此字段可能返回 null，表示取不到有效值。
+    */
+    @SerializedName("LiteSubModel")
+    @Expose
+    private String LiteSubModel;
+
+    /**
+    * <p>Lite 是否通配订阅</p>
+注意：此字段可能返回 null，表示取不到有效值。
+    */
+    @SerializedName("LiteSubWildcard")
+    @Expose
+    private Boolean LiteSubWildcard;
+
+    /**
      * Get <p>实例ID</p> 
      * @return InstanceId <p>实例ID</p>
      */
@@ -416,6 +440,66 @@ public class ConsumeGroupItem extends AbstractModel {
         this.DeadLetterTargetTopic = DeadLetterTargetTopic;
     }
 
+    /**
+     * Get <p>资源更新时间</p><p>单位：毫秒</p>
+注意：此字段可能返回 null，表示取不到有效值。 
+     * @return UpdateTime <p>资源更新时间</p><p>单位：毫秒</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public Long getUpdateTime() {
+        return this.UpdateTime;
+    }
+
+    /**
+     * Set <p>资源更新时间</p><p>单位：毫秒</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     * @param UpdateTime <p>资源更新时间</p><p>单位：毫秒</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public void setUpdateTime(Long UpdateTime) {
+        this.UpdateTime = UpdateTime;
+    }
+
+    /**
+     * Get <p>Lite 订阅模式</p>
+注意：此字段可能返回 null，表示取不到有效值。 
+     * @return LiteSubModel <p>Lite 订阅模式</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public String getLiteSubModel() {
+        return this.LiteSubModel;
+    }
+
+    /**
+     * Set <p>Lite 订阅模式</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     * @param LiteSubModel <p>Lite 订阅模式</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public void setLiteSubModel(String LiteSubModel) {
+        this.LiteSubModel = LiteSubModel;
+    }
+
+    /**
+     * Get <p>Lite 是否通配订阅</p>
+注意：此字段可能返回 null，表示取不到有效值。 
+     * @return LiteSubWildcard <p>Lite 是否通配订阅</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public Boolean getLiteSubWildcard() {
+        return this.LiteSubWildcard;
+    }
+
+    /**
+     * Set <p>Lite 是否通配订阅</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     * @param LiteSubWildcard <p>Lite 是否通配订阅</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public void setLiteSubWildcard(Boolean LiteSubWildcard) {
+        this.LiteSubWildcard = LiteSubWildcard;
+    }
+
     public ConsumeGroupItem() {
     }
 
@@ -475,6 +559,15 @@ public class ConsumeGroupItem extends AbstractModel {
         if (source.DeadLetterTargetTopic != null) {
             this.DeadLetterTargetTopic = new String(source.DeadLetterTargetTopic);
         }
+        if (source.UpdateTime != null) {
+            this.UpdateTime = new Long(source.UpdateTime);
+        }
+        if (source.LiteSubModel != null) {
+            this.LiteSubModel = new String(source.LiteSubModel);
+        }
+        if (source.LiteSubWildcard != null) {
+            this.LiteSubWildcard = new Boolean(source.LiteSubWildcard);
+        }
     }
 
 
@@ -498,6 +591,9 @@ public class ConsumeGroupItem extends AbstractModel {
         this.setParamObj(map, prefix + "RetryPolicy.", this.RetryPolicy);
         this.setParamSimple(map, prefix + "ConsumeModel", this.ConsumeModel);
         this.setParamSimple(map, prefix + "DeadLetterTargetTopic", this.DeadLetterTargetTopic);
+        this.setParamSimple(map, prefix + "UpdateTime", this.UpdateTime);
+        this.setParamSimple(map, prefix + "LiteSubModel", this.LiteSubModel);
+        this.setParamSimple(map, prefix + "LiteSubWildcard", this.LiteSubWildcard);
 
     }
 }

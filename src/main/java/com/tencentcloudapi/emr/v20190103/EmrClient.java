@@ -229,6 +229,17 @@ public class EmrClient extends AbstractClient{
     }
 
     /**
+     *查询Airflow Dag目录源
+     * @param req DescribeAirflowDagSourceRequest
+     * @return DescribeAirflowDagSourceResponse
+     * @throws TencentCloudSDKException
+     */
+    public DescribeAirflowDagSourceResponse DescribeAirflowDagSource(DescribeAirflowDagSourceRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DescribeAirflowDagSource", DescribeAirflowDagSourceResponse.class);
+    }
+
+    /**
      *获取自动扩缩容全局配置
      * @param req DescribeAutoScaleGroupGlobalConfRequest
      * @return DescribeAutoScaleGroupGlobalConfResponse
@@ -821,6 +832,17 @@ public class EmrClient extends AbstractClient{
     public InstallSoftwareResponse InstallSoftware(InstallSoftwareRequest req) throws TencentCloudSDKException{
         req.setSkipSign(false);
         return this.internalRequest(req, "InstallSoftware", InstallSoftwareResponse.class);
+    }
+
+    /**
+     *测试Airflow Dag源是否可达
+     * @param req ModifyAirflowDagSourceRequest
+     * @return ModifyAirflowDagSourceResponse
+     * @throws TencentCloudSDKException
+     */
+    public ModifyAirflowDagSourceResponse ModifyAirflowDagSource(ModifyAirflowDagSourceRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "ModifyAirflowDagSource", ModifyAirflowDagSourceResponse.class);
     }
 
     /**

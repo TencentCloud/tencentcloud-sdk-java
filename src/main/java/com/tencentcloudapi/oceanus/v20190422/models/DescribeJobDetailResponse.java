@@ -24,7 +24,7 @@ import java.util.HashMap;
 public class DescribeJobDetailResponse extends AbstractModel {
 
     /**
-    * flink rest api 响应
+    * <p>flink rest api 响应</p>
     */
     @SerializedName("Data")
     @Expose
@@ -38,16 +38,16 @@ public class DescribeJobDetailResponse extends AbstractModel {
     private String RequestId;
 
     /**
-     * Get flink rest api 响应 
-     * @return Data flink rest api 响应
+     * Get <p>flink rest api 响应</p> 
+     * @return Data <p>flink rest api 响应</p>
      */
     public String getData() {
         return this.Data;
     }
 
     /**
-     * Set flink rest api 响应
-     * @param Data flink rest api 响应
+     * Set <p>flink rest api 响应</p>
+     * @param Data <p>flink rest api 响应</p>
      */
     public void setData(String Data) {
         this.Data = Data;

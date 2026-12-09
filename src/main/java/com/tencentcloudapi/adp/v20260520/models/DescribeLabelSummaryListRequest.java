@@ -66,6 +66,13 @@ public class DescribeLabelSummaryListRequest extends AbstractModel {
     private SummaryListSwitch SummaryListSwitch;
 
     /**
+    * <p>空间ID</p>
+    */
+    @SerializedName("SpaceId")
+    @Expose
+    private String SpaceId;
+
+    /**
      * Get <p>所属知识库 ID</p> 
      * @return KbId <p>所属知识库 ID</p>
      */
@@ -161,6 +168,22 @@ public class DescribeLabelSummaryListRequest extends AbstractModel {
         this.SummaryListSwitch = SummaryListSwitch;
     }
 
+    /**
+     * Get <p>空间ID</p> 
+     * @return SpaceId <p>空间ID</p>
+     */
+    public String getSpaceId() {
+        return this.SpaceId;
+    }
+
+    /**
+     * Set <p>空间ID</p>
+     * @param SpaceId <p>空间ID</p>
+     */
+    public void setSpaceId(String SpaceId) {
+        this.SpaceId = SpaceId;
+    }
+
     public DescribeLabelSummaryListRequest() {
     }
 
@@ -190,6 +213,9 @@ public class DescribeLabelSummaryListRequest extends AbstractModel {
         if (source.SummaryListSwitch != null) {
             this.SummaryListSwitch = new SummaryListSwitch(source.SummaryListSwitch);
         }
+        if (source.SpaceId != null) {
+            this.SpaceId = new String(source.SpaceId);
+        }
     }
 
 
@@ -203,6 +229,7 @@ public class DescribeLabelSummaryListRequest extends AbstractModel {
         this.setParamSimple(map, prefix + "PageSize", this.PageSize);
         this.setParamSimple(map, prefix + "Query", this.Query);
         this.setParamObj(map, prefix + "SummaryListSwitch.", this.SummaryListSwitch);
+        this.setParamSimple(map, prefix + "SpaceId", this.SpaceId);
 
     }
 }

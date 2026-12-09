@@ -24,14 +24,14 @@ import java.util.HashMap;
 public class ListTriggersResponse extends AbstractModel {
 
     /**
-    * 触发器总数
+    * <p>触发器总数</p>
     */
     @SerializedName("TotalCount")
     @Expose
     private Long TotalCount;
 
     /**
-    * 触发器列表
+    * <p>触发器列表</p>
     */
     @SerializedName("Triggers")
     @Expose
@@ -45,32 +45,32 @@ public class ListTriggersResponse extends AbstractModel {
     private String RequestId;
 
     /**
-     * Get 触发器总数 
-     * @return TotalCount 触发器总数
+     * Get <p>触发器总数</p> 
+     * @return TotalCount <p>触发器总数</p>
      */
     public Long getTotalCount() {
         return this.TotalCount;
     }
 
     /**
-     * Set 触发器总数
-     * @param TotalCount 触发器总数
+     * Set <p>触发器总数</p>
+     * @param TotalCount <p>触发器总数</p>
      */
     public void setTotalCount(Long TotalCount) {
         this.TotalCount = TotalCount;
     }
 
     /**
-     * Get 触发器列表 
-     * @return Triggers 触发器列表
+     * Get <p>触发器列表</p> 
+     * @return Triggers <p>触发器列表</p>
      */
     public TriggerInfo [] getTriggers() {
         return this.Triggers;
     }
 
     /**
-     * Set 触发器列表
-     * @param Triggers 触发器列表
+     * Set <p>触发器列表</p>
+     * @param Triggers <p>触发器列表</p>
      */
     public void setTriggers(TriggerInfo [] Triggers) {
         this.Triggers = Triggers;

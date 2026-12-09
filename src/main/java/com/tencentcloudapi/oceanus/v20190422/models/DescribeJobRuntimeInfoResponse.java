@@ -24,7 +24,7 @@ import java.util.HashMap;
 public class DescribeJobRuntimeInfoResponse extends AbstractModel {
 
     /**
-    * 作业运行时信息
+    * <p>作业运行时信息</p>
     */
     @SerializedName("JobRuntimeInfo")
     @Expose
@@ -38,16 +38,16 @@ public class DescribeJobRuntimeInfoResponse extends AbstractModel {
     private String RequestId;
 
     /**
-     * Get 作业运行时信息 
-     * @return JobRuntimeInfo 作业运行时信息
+     * Get <p>作业运行时信息</p> 
+     * @return JobRuntimeInfo <p>作业运行时信息</p>
      */
     public JobRuntimeInfo [] getJobRuntimeInfo() {
         return this.JobRuntimeInfo;
     }
 
     /**
-     * Set 作业运行时信息
-     * @param JobRuntimeInfo 作业运行时信息
+     * Set <p>作业运行时信息</p>
+     * @param JobRuntimeInfo <p>作业运行时信息</p>
      */
     public void setJobRuntimeInfo(JobRuntimeInfo [] JobRuntimeInfo) {
         this.JobRuntimeInfo = JobRuntimeInfo;

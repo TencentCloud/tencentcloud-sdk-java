@@ -73,6 +73,27 @@ public class AIGWHealthCheckSetting extends AbstractModel {
     private String HealthCheckMethod;
 
     /**
+    * <p>健康检查自定义范围状态码，每项格式 ^\d{3}-\d{3}$；200 ≤ start ≤ end ≤ 599；最多 10 个</p>
+    */
+    @SerializedName("HealthyHttpStatusRanges")
+    @Expose
+    private String [] HealthyHttpStatusRanges;
+
+    /**
+    * <p>健康检查自定义状态码数组，200 ≤ code ≤ 599；最多 20 个；</p>
+    */
+    @SerializedName("HealthyHttpStatuses")
+    @Expose
+    private Long [] HealthyHttpStatuses;
+
+    /**
+    * <p>状态码模式</p><p>枚举值：</p><ul><li>default： 内置默认判定（2xx），不接受非空集合</li><li>custom： 自定义集合，集合为空表示全部不命中。不传=沿用存量</li></ul>
+    */
+    @SerializedName("HealthyStatusMode")
+    @Expose
+    private String HealthyStatusMode;
+
+    /**
      * Get <p>健康检查类型</p><p>枚举值：</p><ul><li>MCP： 标准mcp</li><li>HTTP： http</li></ul> 
      * @return HealthCheckType <p>健康检查类型</p><p>枚举值：</p><ul><li>MCP： 标准mcp</li><li>HTTP： http</li></ul>
      */
@@ -184,6 +205,54 @@ public class AIGWHealthCheckSetting extends AbstractModel {
         this.HealthCheckMethod = HealthCheckMethod;
     }
 
+    /**
+     * Get <p>健康检查自定义范围状态码，每项格式 ^\d{3}-\d{3}$；200 ≤ start ≤ end ≤ 599；最多 10 个</p> 
+     * @return HealthyHttpStatusRanges <p>健康检查自定义范围状态码，每项格式 ^\d{3}-\d{3}$；200 ≤ start ≤ end ≤ 599；最多 10 个</p>
+     */
+    public String [] getHealthyHttpStatusRanges() {
+        return this.HealthyHttpStatusRanges;
+    }
+
+    /**
+     * Set <p>健康检查自定义范围状态码，每项格式 ^\d{3}-\d{3}$；200 ≤ start ≤ end ≤ 599；最多 10 个</p>
+     * @param HealthyHttpStatusRanges <p>健康检查自定义范围状态码，每项格式 ^\d{3}-\d{3}$；200 ≤ start ≤ end ≤ 599；最多 10 个</p>
+     */
+    public void setHealthyHttpStatusRanges(String [] HealthyHttpStatusRanges) {
+        this.HealthyHttpStatusRanges = HealthyHttpStatusRanges;
+    }
+
+    /**
+     * Get <p>健康检查自定义状态码数组，200 ≤ code ≤ 599；最多 20 个；</p> 
+     * @return HealthyHttpStatuses <p>健康检查自定义状态码数组，200 ≤ code ≤ 599；最多 20 个；</p>
+     */
+    public Long [] getHealthyHttpStatuses() {
+        return this.HealthyHttpStatuses;
+    }
+
+    /**
+     * Set <p>健康检查自定义状态码数组，200 ≤ code ≤ 599；最多 20 个；</p>
+     * @param HealthyHttpStatuses <p>健康检查自定义状态码数组，200 ≤ code ≤ 599；最多 20 个；</p>
+     */
+    public void setHealthyHttpStatuses(Long [] HealthyHttpStatuses) {
+        this.HealthyHttpStatuses = HealthyHttpStatuses;
+    }
+
+    /**
+     * Get <p>状态码模式</p><p>枚举值：</p><ul><li>default： 内置默认判定（2xx），不接受非空集合</li><li>custom： 自定义集合，集合为空表示全部不命中。不传=沿用存量</li></ul> 
+     * @return HealthyStatusMode <p>状态码模式</p><p>枚举值：</p><ul><li>default： 内置默认判定（2xx），不接受非空集合</li><li>custom： 自定义集合，集合为空表示全部不命中。不传=沿用存量</li></ul>
+     */
+    public String getHealthyStatusMode() {
+        return this.HealthyStatusMode;
+    }
+
+    /**
+     * Set <p>状态码模式</p><p>枚举值：</p><ul><li>default： 内置默认判定（2xx），不接受非空集合</li><li>custom： 自定义集合，集合为空表示全部不命中。不传=沿用存量</li></ul>
+     * @param HealthyStatusMode <p>状态码模式</p><p>枚举值：</p><ul><li>default： 内置默认判定（2xx），不接受非空集合</li><li>custom： 自定义集合，集合为空表示全部不命中。不传=沿用存量</li></ul>
+     */
+    public void setHealthyStatusMode(String HealthyStatusMode) {
+        this.HealthyStatusMode = HealthyStatusMode;
+    }
+
     public AIGWHealthCheckSetting() {
     }
 
@@ -213,6 +282,21 @@ public class AIGWHealthCheckSetting extends AbstractModel {
         if (source.HealthCheckMethod != null) {
             this.HealthCheckMethod = new String(source.HealthCheckMethod);
         }
+        if (source.HealthyHttpStatusRanges != null) {
+            this.HealthyHttpStatusRanges = new String[source.HealthyHttpStatusRanges.length];
+            for (int i = 0; i < source.HealthyHttpStatusRanges.length; i++) {
+                this.HealthyHttpStatusRanges[i] = new String(source.HealthyHttpStatusRanges[i]);
+            }
+        }
+        if (source.HealthyHttpStatuses != null) {
+            this.HealthyHttpStatuses = new Long[source.HealthyHttpStatuses.length];
+            for (int i = 0; i < source.HealthyHttpStatuses.length; i++) {
+                this.HealthyHttpStatuses[i] = new Long(source.HealthyHttpStatuses[i]);
+            }
+        }
+        if (source.HealthyStatusMode != null) {
+            this.HealthyStatusMode = new String(source.HealthyStatusMode);
+        }
     }
 
 
@@ -227,6 +311,9 @@ public class AIGWHealthCheckSetting extends AbstractModel {
         this.setParamSimple(map, prefix + "HealthCheckRecoverThreshold", this.HealthCheckRecoverThreshold);
         this.setParamSimple(map, prefix + "HealthCheckPath", this.HealthCheckPath);
         this.setParamSimple(map, prefix + "HealthCheckMethod", this.HealthCheckMethod);
+        this.setParamArraySimple(map, prefix + "HealthyHttpStatusRanges.", this.HealthyHttpStatusRanges);
+        this.setParamArraySimple(map, prefix + "HealthyHttpStatuses.", this.HealthyHttpStatuses);
+        this.setParamSimple(map, prefix + "HealthyStatusMode", this.HealthyStatusMode);
 
     }
 }

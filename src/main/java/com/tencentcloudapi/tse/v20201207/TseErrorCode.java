@@ -156,6 +156,9 @@ public enum TseErrorCode {
      /* 操作被拒绝。 */
      OPERATIONDENIED("OperationDenied"),
      
+     /* OperationDenied.BatchKeyPending */
+     OPERATIONDENIED_BATCHKEYPENDING("OperationDenied.BatchKeyPending"),
+     
      /* 不允许的操作。 */
      OPERATIONDENIED_OPERATIONDENIED("OperationDenied.OperationDenied"),
      

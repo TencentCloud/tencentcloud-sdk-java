@@ -109,6 +109,7 @@ public class DescribeConsumerGroupResponse extends AbstractModel {
 
     /**
     * <p>订阅的轻量主题（仅适用于轻量消费模式）</p>
+注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("LiteTopic")
     @Expose
@@ -116,10 +117,35 @@ public class DescribeConsumerGroupResponse extends AbstractModel {
 
     /**
     * <p>自定义死信Topic</p>
+注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("DeadLetterTargetTopic")
     @Expose
     private String DeadLetterTargetTopic;
+
+    /**
+    * <p>资源更新时间</p><p>单位：毫秒</p>
+注意：此字段可能返回 null，表示取不到有效值。
+    */
+    @SerializedName("UpdateTime")
+    @Expose
+    private Long UpdateTime;
+
+    /**
+    * <p>是否开启通配符订阅</p><p>默认值：false</p>
+注意：此字段可能返回 null，表示取不到有效值。
+    */
+    @SerializedName("LiteSubWildcard")
+    @Expose
+    private Boolean LiteSubWildcard;
+
+    /**
+    * <p>轻量消息的订阅模式</p><p>枚举值：</p><ul><li>Shared： 共享模式</li><li>Exclusive： 排他模式</li></ul><p>默认值：Shared</p>
+注意：此字段可能返回 null，表示取不到有效值。
+    */
+    @SerializedName("LiteSubModel")
+    @Expose
+    private String LiteSubModel;
 
     /**
     * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
@@ -321,8 +347,10 @@ public class DescribeConsumerGroupResponse extends AbstractModel {
     }
 
     /**
-     * Get <p>订阅的轻量主题（仅适用于轻量消费模式）</p> 
+     * Get <p>订阅的轻量主题（仅适用于轻量消费模式）</p>
+注意：此字段可能返回 null，表示取不到有效值。 
      * @return LiteTopic <p>订阅的轻量主题（仅适用于轻量消费模式）</p>
+注意：此字段可能返回 null，表示取不到有效值。
      */
     public String getLiteTopic() {
         return this.LiteTopic;
@@ -330,15 +358,19 @@ public class DescribeConsumerGroupResponse extends AbstractModel {
 
     /**
      * Set <p>订阅的轻量主题（仅适用于轻量消费模式）</p>
+注意：此字段可能返回 null，表示取不到有效值。
      * @param LiteTopic <p>订阅的轻量主题（仅适用于轻量消费模式）</p>
+注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setLiteTopic(String LiteTopic) {
         this.LiteTopic = LiteTopic;
     }
 
     /**
-     * Get <p>自定义死信Topic</p> 
+     * Get <p>自定义死信Topic</p>
+注意：此字段可能返回 null，表示取不到有效值。 
      * @return DeadLetterTargetTopic <p>自定义死信Topic</p>
+注意：此字段可能返回 null，表示取不到有效值。
      */
     public String getDeadLetterTargetTopic() {
         return this.DeadLetterTargetTopic;
@@ -346,10 +378,72 @@ public class DescribeConsumerGroupResponse extends AbstractModel {
 
     /**
      * Set <p>自定义死信Topic</p>
+注意：此字段可能返回 null，表示取不到有效值。
      * @param DeadLetterTargetTopic <p>自定义死信Topic</p>
+注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setDeadLetterTargetTopic(String DeadLetterTargetTopic) {
         this.DeadLetterTargetTopic = DeadLetterTargetTopic;
+    }
+
+    /**
+     * Get <p>资源更新时间</p><p>单位：毫秒</p>
+注意：此字段可能返回 null，表示取不到有效值。 
+     * @return UpdateTime <p>资源更新时间</p><p>单位：毫秒</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public Long getUpdateTime() {
+        return this.UpdateTime;
+    }
+
+    /**
+     * Set <p>资源更新时间</p><p>单位：毫秒</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     * @param UpdateTime <p>资源更新时间</p><p>单位：毫秒</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public void setUpdateTime(Long UpdateTime) {
+        this.UpdateTime = UpdateTime;
+    }
+
+    /**
+     * Get <p>是否开启通配符订阅</p><p>默认值：false</p>
+注意：此字段可能返回 null，表示取不到有效值。 
+     * @return LiteSubWildcard <p>是否开启通配符订阅</p><p>默认值：false</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public Boolean getLiteSubWildcard() {
+        return this.LiteSubWildcard;
+    }
+
+    /**
+     * Set <p>是否开启通配符订阅</p><p>默认值：false</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     * @param LiteSubWildcard <p>是否开启通配符订阅</p><p>默认值：false</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public void setLiteSubWildcard(Boolean LiteSubWildcard) {
+        this.LiteSubWildcard = LiteSubWildcard;
+    }
+
+    /**
+     * Get <p>轻量消息的订阅模式</p><p>枚举值：</p><ul><li>Shared： 共享模式</li><li>Exclusive： 排他模式</li></ul><p>默认值：Shared</p>
+注意：此字段可能返回 null，表示取不到有效值。 
+     * @return LiteSubModel <p>轻量消息的订阅模式</p><p>枚举值：</p><ul><li>Shared： 共享模式</li><li>Exclusive： 排他模式</li></ul><p>默认值：Shared</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public String getLiteSubModel() {
+        return this.LiteSubModel;
+    }
+
+    /**
+     * Set <p>轻量消息的订阅模式</p><p>枚举值：</p><ul><li>Shared： 共享模式</li><li>Exclusive： 排他模式</li></ul><p>默认值：Shared</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     * @param LiteSubModel <p>轻量消息的订阅模式</p><p>枚举值：</p><ul><li>Shared： 共享模式</li><li>Exclusive： 排他模式</li></ul><p>默认值：Shared</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public void setLiteSubModel(String LiteSubModel) {
+        this.LiteSubModel = LiteSubModel;
     }
 
     /**
@@ -418,6 +512,15 @@ public class DescribeConsumerGroupResponse extends AbstractModel {
         if (source.DeadLetterTargetTopic != null) {
             this.DeadLetterTargetTopic = new String(source.DeadLetterTargetTopic);
         }
+        if (source.UpdateTime != null) {
+            this.UpdateTime = new Long(source.UpdateTime);
+        }
+        if (source.LiteSubWildcard != null) {
+            this.LiteSubWildcard = new Boolean(source.LiteSubWildcard);
+        }
+        if (source.LiteSubModel != null) {
+            this.LiteSubModel = new String(source.LiteSubModel);
+        }
         if (source.RequestId != null) {
             this.RequestId = new String(source.RequestId);
         }
@@ -442,6 +545,9 @@ public class DescribeConsumerGroupResponse extends AbstractModel {
         this.setParamSimple(map, prefix + "ConsumeModel", this.ConsumeModel);
         this.setParamSimple(map, prefix + "LiteTopic", this.LiteTopic);
         this.setParamSimple(map, prefix + "DeadLetterTargetTopic", this.DeadLetterTargetTopic);
+        this.setParamSimple(map, prefix + "UpdateTime", this.UpdateTime);
+        this.setParamSimple(map, prefix + "LiteSubWildcard", this.LiteSubWildcard);
+        this.setParamSimple(map, prefix + "LiteSubModel", this.LiteSubModel);
         this.setParamSimple(map, prefix + "RequestId", this.RequestId);
 
     }

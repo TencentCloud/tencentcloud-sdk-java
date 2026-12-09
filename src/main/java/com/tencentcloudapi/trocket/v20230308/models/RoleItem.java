@@ -24,70 +24,70 @@ import java.util.HashMap;
 public class RoleItem extends AbstractModel {
 
     /**
-    * 角色名称
+    * <p>角色名称</p>
     */
     @SerializedName("RoleName")
     @Expose
     private String RoleName;
 
     /**
-    * 是否开启消费
+    * <p>是否开启消费</p>
     */
     @SerializedName("PermRead")
     @Expose
     private Boolean PermRead;
 
     /**
-    * 是否开启生产
+    * <p>是否开启生产</p>
     */
     @SerializedName("PermWrite")
     @Expose
     private Boolean PermWrite;
 
     /**
-    * Access Key
+    * <p>Access Key</p>
     */
     @SerializedName("AccessKey")
     @Expose
     private String AccessKey;
 
     /**
-    * Secret Key
+    * <p>Secret Key</p>
     */
     @SerializedName("SecretKey")
     @Expose
     private String SecretKey;
 
     /**
-    * 备注信息
+    * <p>备注信息</p>
     */
     @SerializedName("Remark")
     @Expose
     private String Remark;
 
     /**
-    * 角色的创建时间，**Unix时间戳（毫秒）**
+    * <p>角色的创建时间，<strong>Unix时间戳（毫秒）</strong></p>
     */
     @SerializedName("CreatedTime")
     @Expose
     private Long CreatedTime;
 
     /**
-    * 角色的更新时间，**Unix时间戳（毫秒）**
+    * <p>角色的更新时间，<strong>Unix时间戳（毫秒）</strong></p>
     */
     @SerializedName("ModifiedTime")
     @Expose
     private Long ModifiedTime;
 
     /**
-    * 权限类型，默认按集群授权（Cluster：集群级别；TopicAndGroup：主题&消费组级别）
+    * <p>权限类型，默认按集群授权（Cluster：集群级别；TopicAndGroup：主题&amp;消费组级别）</p>
     */
     @SerializedName("PermType")
     @Expose
     private String PermType;
 
     /**
-    * Topic和Group维度权限配置
+    * <p>Topic和Group维度权限配置</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("DetailedRolePerms")
@@ -95,153 +95,169 @@ public class RoleItem extends AbstractModel {
     private DetailedRolePerm [] DetailedRolePerms;
 
     /**
-     * Get 角色名称 
-     * @return RoleName 角色名称
+    * <p>此角色对相关Topic的权限明细</p>
+注意：此字段可能返回 null，表示取不到有效值。
+    */
+    @SerializedName("TopicPerm")
+    @Expose
+    private ResourcePermVo TopicPerm;
+
+    /**
+    * <p>此角色对相关ConsumeGroup的权限明细</p>
+注意：此字段可能返回 null，表示取不到有效值。
+    */
+    @SerializedName("GroupPerm")
+    @Expose
+    private ResourcePermVo GroupPerm;
+
+    /**
+     * Get <p>角色名称</p> 
+     * @return RoleName <p>角色名称</p>
      */
     public String getRoleName() {
         return this.RoleName;
     }
 
     /**
-     * Set 角色名称
-     * @param RoleName 角色名称
+     * Set <p>角色名称</p>
+     * @param RoleName <p>角色名称</p>
      */
     public void setRoleName(String RoleName) {
         this.RoleName = RoleName;
     }
 
     /**
-     * Get 是否开启消费 
-     * @return PermRead 是否开启消费
+     * Get <p>是否开启消费</p> 
+     * @return PermRead <p>是否开启消费</p>
      */
     public Boolean getPermRead() {
         return this.PermRead;
     }
 
     /**
-     * Set 是否开启消费
-     * @param PermRead 是否开启消费
+     * Set <p>是否开启消费</p>
+     * @param PermRead <p>是否开启消费</p>
      */
     public void setPermRead(Boolean PermRead) {
         this.PermRead = PermRead;
     }
 
     /**
-     * Get 是否开启生产 
-     * @return PermWrite 是否开启生产
+     * Get <p>是否开启生产</p> 
+     * @return PermWrite <p>是否开启生产</p>
      */
     public Boolean getPermWrite() {
         return this.PermWrite;
     }
 
     /**
-     * Set 是否开启生产
-     * @param PermWrite 是否开启生产
+     * Set <p>是否开启生产</p>
+     * @param PermWrite <p>是否开启生产</p>
      */
     public void setPermWrite(Boolean PermWrite) {
         this.PermWrite = PermWrite;
     }
 
     /**
-     * Get Access Key 
-     * @return AccessKey Access Key
+     * Get <p>Access Key</p> 
+     * @return AccessKey <p>Access Key</p>
      */
     public String getAccessKey() {
         return this.AccessKey;
     }
 
     /**
-     * Set Access Key
-     * @param AccessKey Access Key
+     * Set <p>Access Key</p>
+     * @param AccessKey <p>Access Key</p>
      */
     public void setAccessKey(String AccessKey) {
         this.AccessKey = AccessKey;
     }
 
     /**
-     * Get Secret Key 
-     * @return SecretKey Secret Key
+     * Get <p>Secret Key</p> 
+     * @return SecretKey <p>Secret Key</p>
      */
     public String getSecretKey() {
         return this.SecretKey;
     }
 
     /**
-     * Set Secret Key
-     * @param SecretKey Secret Key
+     * Set <p>Secret Key</p>
+     * @param SecretKey <p>Secret Key</p>
      */
     public void setSecretKey(String SecretKey) {
         this.SecretKey = SecretKey;
     }
 
     /**
-     * Get 备注信息 
-     * @return Remark 备注信息
+     * Get <p>备注信息</p> 
+     * @return Remark <p>备注信息</p>
      */
     public String getRemark() {
         return this.Remark;
     }
 
     /**
-     * Set 备注信息
-     * @param Remark 备注信息
+     * Set <p>备注信息</p>
+     * @param Remark <p>备注信息</p>
      */
     public void setRemark(String Remark) {
         this.Remark = Remark;
     }
 
     /**
-     * Get 角色的创建时间，**Unix时间戳（毫秒）** 
-     * @return CreatedTime 角色的创建时间，**Unix时间戳（毫秒）**
+     * Get <p>角色的创建时间，<strong>Unix时间戳（毫秒）</strong></p> 
+     * @return CreatedTime <p>角色的创建时间，<strong>Unix时间戳（毫秒）</strong></p>
      */
     public Long getCreatedTime() {
         return this.CreatedTime;
     }
 
     /**
-     * Set 角色的创建时间，**Unix时间戳（毫秒）**
-     * @param CreatedTime 角色的创建时间，**Unix时间戳（毫秒）**
+     * Set <p>角色的创建时间，<strong>Unix时间戳（毫秒）</strong></p>
+     * @param CreatedTime <p>角色的创建时间，<strong>Unix时间戳（毫秒）</strong></p>
      */
     public void setCreatedTime(Long CreatedTime) {
         this.CreatedTime = CreatedTime;
     }
 
     /**
-     * Get 角色的更新时间，**Unix时间戳（毫秒）** 
-     * @return ModifiedTime 角色的更新时间，**Unix时间戳（毫秒）**
+     * Get <p>角色的更新时间，<strong>Unix时间戳（毫秒）</strong></p> 
+     * @return ModifiedTime <p>角色的更新时间，<strong>Unix时间戳（毫秒）</strong></p>
      */
     public Long getModifiedTime() {
         return this.ModifiedTime;
     }
 
     /**
-     * Set 角色的更新时间，**Unix时间戳（毫秒）**
-     * @param ModifiedTime 角色的更新时间，**Unix时间戳（毫秒）**
+     * Set <p>角色的更新时间，<strong>Unix时间戳（毫秒）</strong></p>
+     * @param ModifiedTime <p>角色的更新时间，<strong>Unix时间戳（毫秒）</strong></p>
      */
     public void setModifiedTime(Long ModifiedTime) {
         this.ModifiedTime = ModifiedTime;
     }
 
     /**
-     * Get 权限类型，默认按集群授权（Cluster：集群级别；TopicAndGroup：主题&消费组级别） 
-     * @return PermType 权限类型，默认按集群授权（Cluster：集群级别；TopicAndGroup：主题&消费组级别）
+     * Get <p>权限类型，默认按集群授权（Cluster：集群级别；TopicAndGroup：主题&amp;消费组级别）</p> 
+     * @return PermType <p>权限类型，默认按集群授权（Cluster：集群级别；TopicAndGroup：主题&amp;消费组级别）</p>
      */
     public String getPermType() {
         return this.PermType;
     }
 
     /**
-     * Set 权限类型，默认按集群授权（Cluster：集群级别；TopicAndGroup：主题&消费组级别）
-     * @param PermType 权限类型，默认按集群授权（Cluster：集群级别；TopicAndGroup：主题&消费组级别）
+     * Set <p>权限类型，默认按集群授权（Cluster：集群级别；TopicAndGroup：主题&amp;消费组级别）</p>
+     * @param PermType <p>权限类型，默认按集群授权（Cluster：集群级别；TopicAndGroup：主题&amp;消费组级别）</p>
      */
     public void setPermType(String PermType) {
         this.PermType = PermType;
     }
 
     /**
-     * Get Topic和Group维度权限配置
+     * Get <p>Topic和Group维度权限配置</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return DetailedRolePerms Topic和Group维度权限配置
+     * @return DetailedRolePerms <p>Topic和Group维度权限配置</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public DetailedRolePerm [] getDetailedRolePerms() {
@@ -249,13 +265,53 @@ public class RoleItem extends AbstractModel {
     }
 
     /**
-     * Set Topic和Group维度权限配置
+     * Set <p>Topic和Group维度权限配置</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param DetailedRolePerms Topic和Group维度权限配置
+     * @param DetailedRolePerms <p>Topic和Group维度权限配置</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setDetailedRolePerms(DetailedRolePerm [] DetailedRolePerms) {
         this.DetailedRolePerms = DetailedRolePerms;
+    }
+
+    /**
+     * Get <p>此角色对相关Topic的权限明细</p>
+注意：此字段可能返回 null，表示取不到有效值。 
+     * @return TopicPerm <p>此角色对相关Topic的权限明细</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public ResourcePermVo getTopicPerm() {
+        return this.TopicPerm;
+    }
+
+    /**
+     * Set <p>此角色对相关Topic的权限明细</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     * @param TopicPerm <p>此角色对相关Topic的权限明细</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public void setTopicPerm(ResourcePermVo TopicPerm) {
+        this.TopicPerm = TopicPerm;
+    }
+
+    /**
+     * Get <p>此角色对相关ConsumeGroup的权限明细</p>
+注意：此字段可能返回 null，表示取不到有效值。 
+     * @return GroupPerm <p>此角色对相关ConsumeGroup的权限明细</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public ResourcePermVo getGroupPerm() {
+        return this.GroupPerm;
+    }
+
+    /**
+     * Set <p>此角色对相关ConsumeGroup的权限明细</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     * @param GroupPerm <p>此角色对相关ConsumeGroup的权限明细</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public void setGroupPerm(ResourcePermVo GroupPerm) {
+        this.GroupPerm = GroupPerm;
     }
 
     public RoleItem() {
@@ -299,6 +355,12 @@ public class RoleItem extends AbstractModel {
                 this.DetailedRolePerms[i] = new DetailedRolePerm(source.DetailedRolePerms[i]);
             }
         }
+        if (source.TopicPerm != null) {
+            this.TopicPerm = new ResourcePermVo(source.TopicPerm);
+        }
+        if (source.GroupPerm != null) {
+            this.GroupPerm = new ResourcePermVo(source.GroupPerm);
+        }
     }
 
 
@@ -316,6 +378,8 @@ public class RoleItem extends AbstractModel {
         this.setParamSimple(map, prefix + "ModifiedTime", this.ModifiedTime);
         this.setParamSimple(map, prefix + "PermType", this.PermType);
         this.setParamArrayObj(map, prefix + "DetailedRolePerms.", this.DetailedRolePerms);
+        this.setParamObj(map, prefix + "TopicPerm.", this.TopicPerm);
+        this.setParamObj(map, prefix + "GroupPerm.", this.GroupPerm);
 
     }
 }

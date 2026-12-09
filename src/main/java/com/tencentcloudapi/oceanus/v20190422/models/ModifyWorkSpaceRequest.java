@@ -24,72 +24,118 @@ import java.util.HashMap;
 public class ModifyWorkSpaceRequest extends AbstractModel {
 
     /**
-    * 工作空间 SerialId
+    * <p>工作空间 SerialId</p>
     */
     @SerializedName("WorkSpaceId")
     @Expose
     private String WorkSpaceId;
 
     /**
-    * 待修改的工作空间名称
+    * <p>待修改的工作空间名称</p>
     */
     @SerializedName("WorkSpaceName")
     @Expose
     private String WorkSpaceName;
 
     /**
-    * 待修改的工作空间备注
+    * <p>待修改的工作空间备注</p>
     */
     @SerializedName("Description")
     @Expose
     private String Description;
 
     /**
-     * Get 工作空间 SerialId 
-     * @return WorkSpaceId 工作空间 SerialId
+    * <p>可替换标签</p>
+    */
+    @SerializedName("ReplaceTags")
+    @Expose
+    private Tag [] ReplaceTags;
+
+    /**
+    * <p>需删除标签</p>
+    */
+    @SerializedName("DeleteTags")
+    @Expose
+    private DeletedTag [] DeleteTags;
+
+    /**
+     * Get <p>工作空间 SerialId</p> 
+     * @return WorkSpaceId <p>工作空间 SerialId</p>
      */
     public String getWorkSpaceId() {
         return this.WorkSpaceId;
     }
 
     /**
-     * Set 工作空间 SerialId
-     * @param WorkSpaceId 工作空间 SerialId
+     * Set <p>工作空间 SerialId</p>
+     * @param WorkSpaceId <p>工作空间 SerialId</p>
      */
     public void setWorkSpaceId(String WorkSpaceId) {
         this.WorkSpaceId = WorkSpaceId;
     }
 
     /**
-     * Get 待修改的工作空间名称 
-     * @return WorkSpaceName 待修改的工作空间名称
+     * Get <p>待修改的工作空间名称</p> 
+     * @return WorkSpaceName <p>待修改的工作空间名称</p>
      */
     public String getWorkSpaceName() {
         return this.WorkSpaceName;
     }
 
     /**
-     * Set 待修改的工作空间名称
-     * @param WorkSpaceName 待修改的工作空间名称
+     * Set <p>待修改的工作空间名称</p>
+     * @param WorkSpaceName <p>待修改的工作空间名称</p>
      */
     public void setWorkSpaceName(String WorkSpaceName) {
         this.WorkSpaceName = WorkSpaceName;
     }
 
     /**
-     * Get 待修改的工作空间备注 
-     * @return Description 待修改的工作空间备注
+     * Get <p>待修改的工作空间备注</p> 
+     * @return Description <p>待修改的工作空间备注</p>
      */
     public String getDescription() {
         return this.Description;
     }
 
     /**
-     * Set 待修改的工作空间备注
-     * @param Description 待修改的工作空间备注
+     * Set <p>待修改的工作空间备注</p>
+     * @param Description <p>待修改的工作空间备注</p>
      */
     public void setDescription(String Description) {
         this.Description = Description;
+    }
+
+    /**
+     * Get <p>可替换标签</p> 
+     * @return ReplaceTags <p>可替换标签</p>
+     */
+    public Tag [] getReplaceTags() {
+        return this.ReplaceTags;
+    }
+
+    /**
+     * Set <p>可替换标签</p>
+     * @param ReplaceTags <p>可替换标签</p>
+     */
+    public void setReplaceTags(Tag [] ReplaceTags) {
+        this.ReplaceTags = ReplaceTags;
+    }
+
+    /**
+     * Get <p>需删除标签</p> 
+     * @return DeleteTags <p>需删除标签</p>
+     */
+    public DeletedTag [] getDeleteTags() {
+        return this.DeleteTags;
+    }
+
+    /**
+     * Set <p>需删除标签</p>
+     * @param DeleteTags <p>需删除标签</p>
+     */
+    public void setDeleteTags(DeletedTag [] DeleteTags) {
+        this.DeleteTags = DeleteTags;
     }
 
     public ModifyWorkSpaceRequest() {
@@ -109,6 +155,18 @@ public class ModifyWorkSpaceRequest extends AbstractModel {
         if (source.Description != null) {
             this.Description = new String(source.Description);
         }
+        if (source.ReplaceTags != null) {
+            this.ReplaceTags = new Tag[source.ReplaceTags.length];
+            for (int i = 0; i < source.ReplaceTags.length; i++) {
+                this.ReplaceTags[i] = new Tag(source.ReplaceTags[i]);
+            }
+        }
+        if (source.DeleteTags != null) {
+            this.DeleteTags = new DeletedTag[source.DeleteTags.length];
+            for (int i = 0; i < source.DeleteTags.length; i++) {
+                this.DeleteTags[i] = new DeletedTag(source.DeleteTags[i]);
+            }
+        }
     }
 
 
@@ -119,6 +177,8 @@ public class ModifyWorkSpaceRequest extends AbstractModel {
         this.setParamSimple(map, prefix + "WorkSpaceId", this.WorkSpaceId);
         this.setParamSimple(map, prefix + "WorkSpaceName", this.WorkSpaceName);
         this.setParamSimple(map, prefix + "Description", this.Description);
+        this.setParamArrayObj(map, prefix + "ReplaceTags.", this.ReplaceTags);
+        this.setParamArrayObj(map, prefix + "DeleteTags.", this.DeleteTags);
 
     }
 }

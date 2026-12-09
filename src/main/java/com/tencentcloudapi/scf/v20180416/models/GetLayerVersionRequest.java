@@ -24,46 +24,46 @@ import java.util.HashMap;
 public class GetLayerVersionRequest extends AbstractModel {
 
     /**
-    * 层名称
+    * <p>层名称</p>
     */
     @SerializedName("LayerName")
     @Expose
     private String LayerName;
 
     /**
-    * 版本号
+    * <p>版本号</p>
     */
     @SerializedName("LayerVersion")
     @Expose
     private Long LayerVersion;
 
     /**
-     * Get 层名称 
-     * @return LayerName 层名称
+     * Get <p>层名称</p> 
+     * @return LayerName <p>层名称</p>
      */
     public String getLayerName() {
         return this.LayerName;
     }
 
     /**
-     * Set 层名称
-     * @param LayerName 层名称
+     * Set <p>层名称</p>
+     * @param LayerName <p>层名称</p>
      */
     public void setLayerName(String LayerName) {
         this.LayerName = LayerName;
     }
 
     /**
-     * Get 版本号 
-     * @return LayerVersion 版本号
+     * Get <p>版本号</p> 
+     * @return LayerVersion <p>版本号</p>
      */
     public Long getLayerVersion() {
         return this.LayerVersion;
     }
 
     /**
-     * Set 版本号
-     * @param LayerVersion 版本号
+     * Set <p>版本号</p>
+     * @param LayerVersion <p>版本号</p>
      */
     public void setLayerVersion(Long LayerVersion) {
         this.LayerVersion = LayerVersion;

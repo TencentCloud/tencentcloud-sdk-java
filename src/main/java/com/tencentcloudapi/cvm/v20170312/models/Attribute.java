@@ -24,23 +24,23 @@ import java.util.HashMap;
 public class Attribute extends AbstractModel {
 
     /**
-    * 实例的自定义数据。
+    * <p>实例的自定义数据。</p>
     */
     @SerializedName("UserData")
     @Expose
     private String UserData;
 
     /**
-     * Get 实例的自定义数据。 
-     * @return UserData 实例的自定义数据。
+     * Get <p>实例的自定义数据。</p> 
+     * @return UserData <p>实例的自定义数据。</p>
      */
     public String getUserData() {
         return this.UserData;
     }
 
     /**
-     * Set 实例的自定义数据。
-     * @param UserData 实例的自定义数据。
+     * Set <p>实例的自定义数据。</p>
+     * @param UserData <p>实例的自定义数据。</p>
      */
     public void setUserData(String UserData) {
         this.UserData = UserData;

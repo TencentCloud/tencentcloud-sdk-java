@@ -24,184 +24,184 @@ import java.util.HashMap;
 public class DescribeHistogramRequest extends AbstractModel {
 
     /**
-    * 起始时间
+    * <p>起始时间</p>
     */
     @SerializedName("FromTime")
     @Expose
     private String FromTime;
 
     /**
-    * 结束时间
+    * <p>结束时间</p>
     */
     @SerializedName("ToTime")
     @Expose
     private String ToTime;
 
     /**
-    * 聚类字段，ip为ip聚合，art为响应耗时聚合，url为url聚合，local为ip转化的城市聚合,qps为每秒请求数峰值的聚合，up为上行带宽峰值聚合，down为下行带峰值聚合
+    * <p>聚类字段，ip为ip聚合，art为响应耗时聚合，url为url聚合，local为ip转化的城市聚合,qps为每秒请求数峰值的聚合，up为上行带宽峰值聚合，down为下行带峰值聚合</p>
     */
     @SerializedName("QueryField")
     @Expose
     private String QueryField;
 
     /**
-    * 条件，access为访问日志，attack为攻击日志
+    * <p>条件，access为访问日志，attack为攻击日志</p>
     */
     @SerializedName("Source")
     @Expose
     private String Source;
 
     /**
-    * 兼容Host，逐步淘汰Host字段
+    * <p>兼容Host，逐步淘汰Host字段</p>
     */
     @SerializedName("Host")
     @Expose
     private String Host;
 
     /**
-    * 只有两个值有效，sparta-waf，clb-waf，不传则不过滤
+    * <p>只有两个值有效，sparta-waf，clb-waf，不传则不过滤</p>
     */
     @SerializedName("Edition")
     @Expose
     private String Edition;
 
     /**
-    * WAF实例ID，不传则不过滤
+    * <p>WAF实例ID，不传则不过滤</p>
     */
     @SerializedName("InstanceID")
     @Expose
     private String InstanceID;
 
     /**
-    * 域名过滤，不传则不过滤，用于替代Host字段，逐步淘汰Host
+    * <p>域名过滤，不传则不过滤，用于替代Host字段，逐步淘汰Host</p>
     */
     @SerializedName("Domain")
     @Expose
     private String Domain;
 
     /**
-     * Get 起始时间 
-     * @return FromTime 起始时间
+     * Get <p>起始时间</p> 
+     * @return FromTime <p>起始时间</p>
      */
     public String getFromTime() {
         return this.FromTime;
     }
 
     /**
-     * Set 起始时间
-     * @param FromTime 起始时间
+     * Set <p>起始时间</p>
+     * @param FromTime <p>起始时间</p>
      */
     public void setFromTime(String FromTime) {
         this.FromTime = FromTime;
     }
 
     /**
-     * Get 结束时间 
-     * @return ToTime 结束时间
+     * Get <p>结束时间</p> 
+     * @return ToTime <p>结束时间</p>
      */
     public String getToTime() {
         return this.ToTime;
     }
 
     /**
-     * Set 结束时间
-     * @param ToTime 结束时间
+     * Set <p>结束时间</p>
+     * @param ToTime <p>结束时间</p>
      */
     public void setToTime(String ToTime) {
         this.ToTime = ToTime;
     }
 
     /**
-     * Get 聚类字段，ip为ip聚合，art为响应耗时聚合，url为url聚合，local为ip转化的城市聚合,qps为每秒请求数峰值的聚合，up为上行带宽峰值聚合，down为下行带峰值聚合 
-     * @return QueryField 聚类字段，ip为ip聚合，art为响应耗时聚合，url为url聚合，local为ip转化的城市聚合,qps为每秒请求数峰值的聚合，up为上行带宽峰值聚合，down为下行带峰值聚合
+     * Get <p>聚类字段，ip为ip聚合，art为响应耗时聚合，url为url聚合，local为ip转化的城市聚合,qps为每秒请求数峰值的聚合，up为上行带宽峰值聚合，down为下行带峰值聚合</p> 
+     * @return QueryField <p>聚类字段，ip为ip聚合，art为响应耗时聚合，url为url聚合，local为ip转化的城市聚合,qps为每秒请求数峰值的聚合，up为上行带宽峰值聚合，down为下行带峰值聚合</p>
      */
     public String getQueryField() {
         return this.QueryField;
     }
 
     /**
-     * Set 聚类字段，ip为ip聚合，art为响应耗时聚合，url为url聚合，local为ip转化的城市聚合,qps为每秒请求数峰值的聚合，up为上行带宽峰值聚合，down为下行带峰值聚合
-     * @param QueryField 聚类字段，ip为ip聚合，art为响应耗时聚合，url为url聚合，local为ip转化的城市聚合,qps为每秒请求数峰值的聚合，up为上行带宽峰值聚合，down为下行带峰值聚合
+     * Set <p>聚类字段，ip为ip聚合，art为响应耗时聚合，url为url聚合，local为ip转化的城市聚合,qps为每秒请求数峰值的聚合，up为上行带宽峰值聚合，down为下行带峰值聚合</p>
+     * @param QueryField <p>聚类字段，ip为ip聚合，art为响应耗时聚合，url为url聚合，local为ip转化的城市聚合,qps为每秒请求数峰值的聚合，up为上行带宽峰值聚合，down为下行带峰值聚合</p>
      */
     public void setQueryField(String QueryField) {
         this.QueryField = QueryField;
     }
 
     /**
-     * Get 条件，access为访问日志，attack为攻击日志 
-     * @return Source 条件，access为访问日志，attack为攻击日志
+     * Get <p>条件，access为访问日志，attack为攻击日志</p> 
+     * @return Source <p>条件，access为访问日志，attack为攻击日志</p>
      */
     public String getSource() {
         return this.Source;
     }
 
     /**
-     * Set 条件，access为访问日志，attack为攻击日志
-     * @param Source 条件，access为访问日志，attack为攻击日志
+     * Set <p>条件，access为访问日志，attack为攻击日志</p>
+     * @param Source <p>条件，access为访问日志，attack为攻击日志</p>
      */
     public void setSource(String Source) {
         this.Source = Source;
     }
 
     /**
-     * Get 兼容Host，逐步淘汰Host字段 
-     * @return Host 兼容Host，逐步淘汰Host字段
+     * Get <p>兼容Host，逐步淘汰Host字段</p> 
+     * @return Host <p>兼容Host，逐步淘汰Host字段</p>
      */
     public String getHost() {
         return this.Host;
     }
 
     /**
-     * Set 兼容Host，逐步淘汰Host字段
-     * @param Host 兼容Host，逐步淘汰Host字段
+     * Set <p>兼容Host，逐步淘汰Host字段</p>
+     * @param Host <p>兼容Host，逐步淘汰Host字段</p>
      */
     public void setHost(String Host) {
         this.Host = Host;
     }
 
     /**
-     * Get 只有两个值有效，sparta-waf，clb-waf，不传则不过滤 
-     * @return Edition 只有两个值有效，sparta-waf，clb-waf，不传则不过滤
+     * Get <p>只有两个值有效，sparta-waf，clb-waf，不传则不过滤</p> 
+     * @return Edition <p>只有两个值有效，sparta-waf，clb-waf，不传则不过滤</p>
      */
     public String getEdition() {
         return this.Edition;
     }
 
     /**
-     * Set 只有两个值有效，sparta-waf，clb-waf，不传则不过滤
-     * @param Edition 只有两个值有效，sparta-waf，clb-waf，不传则不过滤
+     * Set <p>只有两个值有效，sparta-waf，clb-waf，不传则不过滤</p>
+     * @param Edition <p>只有两个值有效，sparta-waf，clb-waf，不传则不过滤</p>
      */
     public void setEdition(String Edition) {
         this.Edition = Edition;
     }
 
     /**
-     * Get WAF实例ID，不传则不过滤 
-     * @return InstanceID WAF实例ID，不传则不过滤
+     * Get <p>WAF实例ID，不传则不过滤</p> 
+     * @return InstanceID <p>WAF实例ID，不传则不过滤</p>
      */
     public String getInstanceID() {
         return this.InstanceID;
     }
 
     /**
-     * Set WAF实例ID，不传则不过滤
-     * @param InstanceID WAF实例ID，不传则不过滤
+     * Set <p>WAF实例ID，不传则不过滤</p>
+     * @param InstanceID <p>WAF实例ID，不传则不过滤</p>
      */
     public void setInstanceID(String InstanceID) {
         this.InstanceID = InstanceID;
     }
 
     /**
-     * Get 域名过滤，不传则不过滤，用于替代Host字段，逐步淘汰Host 
-     * @return Domain 域名过滤，不传则不过滤，用于替代Host字段，逐步淘汰Host
+     * Get <p>域名过滤，不传则不过滤，用于替代Host字段，逐步淘汰Host</p> 
+     * @return Domain <p>域名过滤，不传则不过滤，用于替代Host字段，逐步淘汰Host</p>
      */
     public String getDomain() {
         return this.Domain;
     }
 
     /**
-     * Set 域名过滤，不传则不过滤，用于替代Host字段，逐步淘汰Host
-     * @param Domain 域名过滤，不传则不过滤，用于替代Host字段，逐步淘汰Host
+     * Set <p>域名过滤，不传则不过滤，用于替代Host字段，逐步淘汰Host</p>
+     * @param Domain <p>域名过滤，不传则不过滤，用于替代Host字段，逐步淘汰Host</p>
      */
     public void setDomain(String Domain) {
         this.Domain = Domain;
