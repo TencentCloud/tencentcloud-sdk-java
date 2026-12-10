@@ -24,7 +24,7 @@ import java.util.HashMap;
 public class GenerateTextEmbeddingRequest extends AbstractModel {
 
     /**
-    * <p>选择生成向量的模型（不同模型计费单价不同）。取值：</p><ul><li>0：text-embedding-0.6b</li><li>1：text-embedding-4b</li></ul>
+    * <p>选择生成向量的模型（不同模型计费单价不同）。取值：</p><ul><li>0：text-embedding-flash</li><li>1：text-embedding</li></ul>
     */
     @SerializedName("Model")
     @Expose
@@ -38,7 +38,7 @@ public class GenerateTextEmbeddingRequest extends AbstractModel {
     private String [] Inputs;
 
     /**
-    * <p>文本向量化类型。取值：</p><ul><li>query：查询文本，用于检索场景的查询侧</li><li>document：文档文本，用于检索场景的文档侧</li></ul><p>默认为 document</p>
+    * <p>文本向量化类型。取值：</p><ul><li>query：查询文本，用于检索场景的查询侧</li><li>document：文档文本，用于检索场景的文档侧</li></ul><p>默认值：document</p>
     */
     @SerializedName("TextType")
     @Expose
@@ -52,16 +52,16 @@ public class GenerateTextEmbeddingRequest extends AbstractModel {
     private String Instruction;
 
     /**
-     * Get <p>选择生成向量的模型（不同模型计费单价不同）。取值：</p><ul><li>0：text-embedding-0.6b</li><li>1：text-embedding-4b</li></ul> 
-     * @return Model <p>选择生成向量的模型（不同模型计费单价不同）。取值：</p><ul><li>0：text-embedding-0.6b</li><li>1：text-embedding-4b</li></ul>
+     * Get <p>选择生成向量的模型（不同模型计费单价不同）。取值：</p><ul><li>0：text-embedding-flash</li><li>1：text-embedding</li></ul> 
+     * @return Model <p>选择生成向量的模型（不同模型计费单价不同）。取值：</p><ul><li>0：text-embedding-flash</li><li>1：text-embedding</li></ul>
      */
     public String getModel() {
         return this.Model;
     }
 
     /**
-     * Set <p>选择生成向量的模型（不同模型计费单价不同）。取值：</p><ul><li>0：text-embedding-0.6b</li><li>1：text-embedding-4b</li></ul>
-     * @param Model <p>选择生成向量的模型（不同模型计费单价不同）。取值：</p><ul><li>0：text-embedding-0.6b</li><li>1：text-embedding-4b</li></ul>
+     * Set <p>选择生成向量的模型（不同模型计费单价不同）。取值：</p><ul><li>0：text-embedding-flash</li><li>1：text-embedding</li></ul>
+     * @param Model <p>选择生成向量的模型（不同模型计费单价不同）。取值：</p><ul><li>0：text-embedding-flash</li><li>1：text-embedding</li></ul>
      */
     public void setModel(String Model) {
         this.Model = Model;
@@ -84,16 +84,16 @@ public class GenerateTextEmbeddingRequest extends AbstractModel {
     }
 
     /**
-     * Get <p>文本向量化类型。取值：</p><ul><li>query：查询文本，用于检索场景的查询侧</li><li>document：文档文本，用于检索场景的文档侧</li></ul><p>默认为 document</p> 
-     * @return TextType <p>文本向量化类型。取值：</p><ul><li>query：查询文本，用于检索场景的查询侧</li><li>document：文档文本，用于检索场景的文档侧</li></ul><p>默认为 document</p>
+     * Get <p>文本向量化类型。取值：</p><ul><li>query：查询文本，用于检索场景的查询侧</li><li>document：文档文本，用于检索场景的文档侧</li></ul><p>默认值：document</p> 
+     * @return TextType <p>文本向量化类型。取值：</p><ul><li>query：查询文本，用于检索场景的查询侧</li><li>document：文档文本，用于检索场景的文档侧</li></ul><p>默认值：document</p>
      */
     public String getTextType() {
         return this.TextType;
     }
 
     /**
-     * Set <p>文本向量化类型。取值：</p><ul><li>query：查询文本，用于检索场景的查询侧</li><li>document：文档文本，用于检索场景的文档侧</li></ul><p>默认为 document</p>
-     * @param TextType <p>文本向量化类型。取值：</p><ul><li>query：查询文本，用于检索场景的查询侧</li><li>document：文档文本，用于检索场景的文档侧</li></ul><p>默认为 document</p>
+     * Set <p>文本向量化类型。取值：</p><ul><li>query：查询文本，用于检索场景的查询侧</li><li>document：文档文本，用于检索场景的文档侧</li></ul><p>默认值：document</p>
+     * @param TextType <p>文本向量化类型。取值：</p><ul><li>query：查询文本，用于检索场景的查询侧</li><li>document：文档文本，用于检索场景的文档侧</li></ul><p>默认值：document</p>
      */
     public void setTextType(String TextType) {
         this.TextType = TextType;

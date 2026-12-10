@@ -66,14 +66,14 @@ public class SceneAigcImageOutputConfig extends AbstractModel {
     private ImageSceneAigcEncodeConfig EncodeConfig;
 
     /**
-    * <p>输出图像宽度，<strong>仅AI扩图场景有效</strong>。</p>
+    * <p>输出图像宽度，<strong>仅 <code>outpainting (AI扩图)</code>、<code>ai_try_on (AI换装)</code> 场景有效</strong>。</p>
     */
     @SerializedName("ImageWidth")
     @Expose
     private Long ImageWidth;
 
     /**
-    * <p>输出图像高度，<strong>仅AI扩图场景有效</strong>。</p>
+    * <p>输出图像高度，<strong>仅 <code>outpainting (AI扩图)</code>、<code>ai_try_on (AI换装)</code> 场景有效</strong>。</p>
     */
     @SerializedName("ImageHeight")
     @Expose
@@ -183,32 +183,32 @@ public class SceneAigcImageOutputConfig extends AbstractModel {
     }
 
     /**
-     * Get <p>输出图像宽度，<strong>仅AI扩图场景有效</strong>。</p> 
-     * @return ImageWidth <p>输出图像宽度，<strong>仅AI扩图场景有效</strong>。</p>
+     * Get <p>输出图像宽度，<strong>仅 <code>outpainting (AI扩图)</code>、<code>ai_try_on (AI换装)</code> 场景有效</strong>。</p> 
+     * @return ImageWidth <p>输出图像宽度，<strong>仅 <code>outpainting (AI扩图)</code>、<code>ai_try_on (AI换装)</code> 场景有效</strong>。</p>
      */
     public Long getImageWidth() {
         return this.ImageWidth;
     }
 
     /**
-     * Set <p>输出图像宽度，<strong>仅AI扩图场景有效</strong>。</p>
-     * @param ImageWidth <p>输出图像宽度，<strong>仅AI扩图场景有效</strong>。</p>
+     * Set <p>输出图像宽度，<strong>仅 <code>outpainting (AI扩图)</code>、<code>ai_try_on (AI换装)</code> 场景有效</strong>。</p>
+     * @param ImageWidth <p>输出图像宽度，<strong>仅 <code>outpainting (AI扩图)</code>、<code>ai_try_on (AI换装)</code> 场景有效</strong>。</p>
      */
     public void setImageWidth(Long ImageWidth) {
         this.ImageWidth = ImageWidth;
     }
 
     /**
-     * Get <p>输出图像高度，<strong>仅AI扩图场景有效</strong>。</p> 
-     * @return ImageHeight <p>输出图像高度，<strong>仅AI扩图场景有效</strong>。</p>
+     * Get <p>输出图像高度，<strong>仅 <code>outpainting (AI扩图)</code>、<code>ai_try_on (AI换装)</code> 场景有效</strong>。</p> 
+     * @return ImageHeight <p>输出图像高度，<strong>仅 <code>outpainting (AI扩图)</code>、<code>ai_try_on (AI换装)</code> 场景有效</strong>。</p>
      */
     public Long getImageHeight() {
         return this.ImageHeight;
     }
 
     /**
-     * Set <p>输出图像高度，<strong>仅AI扩图场景有效</strong>。</p>
-     * @param ImageHeight <p>输出图像高度，<strong>仅AI扩图场景有效</strong>。</p>
+     * Set <p>输出图像高度，<strong>仅 <code>outpainting (AI扩图)</code>、<code>ai_try_on (AI换装)</code> 场景有效</strong>。</p>
+     * @param ImageHeight <p>输出图像高度，<strong>仅 <code>outpainting (AI扩图)</code>、<code>ai_try_on (AI换装)</code> 场景有效</strong>。</p>
      */
     public void setImageHeight(Long ImageHeight) {
         this.ImageHeight = ImageHeight;

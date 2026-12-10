@@ -91,6 +91,20 @@ OTHER: 其他
     private String Email;
 
     /**
+    * 
+    */
+    @SerializedName("Id")
+    @Expose
+    private Long Id;
+
+    /**
+    * 
+    */
+    @SerializedName("CreateTime")
+    @Expose
+    private String CreateTime;
+
+    /**
      * Get 证件号码 
      * @return IDCardNumber 证件号码
      */
@@ -250,6 +264,38 @@ OTHER: 其他
         this.Email = Email;
     }
 
+    /**
+     * Get  
+     * @return Id 
+     */
+    public Long getId() {
+        return this.Id;
+    }
+
+    /**
+     * Set 
+     * @param Id 
+     */
+    public void setId(Long Id) {
+        this.Id = Id;
+    }
+
+    /**
+     * Get  
+     * @return CreateTime 
+     */
+    public String getCreateTime() {
+        return this.CreateTime;
+    }
+
+    /**
+     * Set 
+     * @param CreateTime 
+     */
+    public void setCreateTime(String CreateTime) {
+        this.CreateTime = CreateTime;
+    }
+
     public Personnel() {
     }
 
@@ -285,6 +331,12 @@ OTHER: 其他
         if (source.Email != null) {
             this.Email = new String(source.Email);
         }
+        if (source.Id != null) {
+            this.Id = new Long(source.Id);
+        }
+        if (source.CreateTime != null) {
+            this.CreateTime = new String(source.CreateTime);
+        }
     }
 
 
@@ -301,6 +353,8 @@ OTHER: 其他
         this.setParamSimple(map, prefix + "Position", this.Position);
         this.setParamSimple(map, prefix + "Wechat", this.Wechat);
         this.setParamSimple(map, prefix + "Email", this.Email);
+        this.setParamSimple(map, prefix + "Id", this.Id);
+        this.setParamSimple(map, prefix + "CreateTime", this.CreateTime);
 
     }
 }

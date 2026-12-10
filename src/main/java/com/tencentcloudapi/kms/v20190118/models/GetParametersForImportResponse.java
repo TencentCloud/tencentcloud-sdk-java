@@ -24,28 +24,28 @@ import java.util.HashMap;
 public class GetParametersForImportResponse extends AbstractModel {
 
     /**
-    * CMK的唯一标识，用于指定目标导入密钥材料的CMK。
+    * <p>CMK的唯一标识，用于指定目标导入密钥材料的CMK。</p>
     */
     @SerializedName("KeyId")
     @Expose
     private String KeyId;
 
     /**
-    * 导入密钥材料需要的token，用于作为 ImportKeyMaterial 的参数。
+    * <p>导入密钥材料需要的token，用于作为 ImportKeyMaterial 的参数。</p>
     */
     @SerializedName("ImportToken")
     @Expose
     private String ImportToken;
 
     /**
-    * 用于加密密钥材料的RSA公钥，base64编码。使用PublicKey base64解码后的公钥将导入密钥进行加密后作为 ImportKeyMaterial 的参数。
+    * <p>用于加密密钥材料的RSA公钥，base64编码。使用PublicKey base64解码后的公钥将导入密钥进行加密后作为 ImportKeyMaterial 的参数。</p>
     */
     @SerializedName("PublicKey")
     @Expose
     private String PublicKey;
 
     /**
-    * 该导出token和公钥的有效期，超过该时间后无法导入，需要重新调用GetParametersForImport获取。
+    * <p>该导出token和公钥的有效期，超过该时间后无法导入，需要重新调用GetParametersForImport获取。</p>
     */
     @SerializedName("ParametersValidTo")
     @Expose
@@ -59,64 +59,64 @@ public class GetParametersForImportResponse extends AbstractModel {
     private String RequestId;
 
     /**
-     * Get CMK的唯一标识，用于指定目标导入密钥材料的CMK。 
-     * @return KeyId CMK的唯一标识，用于指定目标导入密钥材料的CMK。
+     * Get <p>CMK的唯一标识，用于指定目标导入密钥材料的CMK。</p> 
+     * @return KeyId <p>CMK的唯一标识，用于指定目标导入密钥材料的CMK。</p>
      */
     public String getKeyId() {
         return this.KeyId;
     }
 
     /**
-     * Set CMK的唯一标识，用于指定目标导入密钥材料的CMK。
-     * @param KeyId CMK的唯一标识，用于指定目标导入密钥材料的CMK。
+     * Set <p>CMK的唯一标识，用于指定目标导入密钥材料的CMK。</p>
+     * @param KeyId <p>CMK的唯一标识，用于指定目标导入密钥材料的CMK。</p>
      */
     public void setKeyId(String KeyId) {
         this.KeyId = KeyId;
     }
 
     /**
-     * Get 导入密钥材料需要的token，用于作为 ImportKeyMaterial 的参数。 
-     * @return ImportToken 导入密钥材料需要的token，用于作为 ImportKeyMaterial 的参数。
+     * Get <p>导入密钥材料需要的token，用于作为 ImportKeyMaterial 的参数。</p> 
+     * @return ImportToken <p>导入密钥材料需要的token，用于作为 ImportKeyMaterial 的参数。</p>
      */
     public String getImportToken() {
         return this.ImportToken;
     }
 
     /**
-     * Set 导入密钥材料需要的token，用于作为 ImportKeyMaterial 的参数。
-     * @param ImportToken 导入密钥材料需要的token，用于作为 ImportKeyMaterial 的参数。
+     * Set <p>导入密钥材料需要的token，用于作为 ImportKeyMaterial 的参数。</p>
+     * @param ImportToken <p>导入密钥材料需要的token，用于作为 ImportKeyMaterial 的参数。</p>
      */
     public void setImportToken(String ImportToken) {
         this.ImportToken = ImportToken;
     }
 
     /**
-     * Get 用于加密密钥材料的RSA公钥，base64编码。使用PublicKey base64解码后的公钥将导入密钥进行加密后作为 ImportKeyMaterial 的参数。 
-     * @return PublicKey 用于加密密钥材料的RSA公钥，base64编码。使用PublicKey base64解码后的公钥将导入密钥进行加密后作为 ImportKeyMaterial 的参数。
+     * Get <p>用于加密密钥材料的RSA公钥，base64编码。使用PublicKey base64解码后的公钥将导入密钥进行加密后作为 ImportKeyMaterial 的参数。</p> 
+     * @return PublicKey <p>用于加密密钥材料的RSA公钥，base64编码。使用PublicKey base64解码后的公钥将导入密钥进行加密后作为 ImportKeyMaterial 的参数。</p>
      */
     public String getPublicKey() {
         return this.PublicKey;
     }
 
     /**
-     * Set 用于加密密钥材料的RSA公钥，base64编码。使用PublicKey base64解码后的公钥将导入密钥进行加密后作为 ImportKeyMaterial 的参数。
-     * @param PublicKey 用于加密密钥材料的RSA公钥，base64编码。使用PublicKey base64解码后的公钥将导入密钥进行加密后作为 ImportKeyMaterial 的参数。
+     * Set <p>用于加密密钥材料的RSA公钥，base64编码。使用PublicKey base64解码后的公钥将导入密钥进行加密后作为 ImportKeyMaterial 的参数。</p>
+     * @param PublicKey <p>用于加密密钥材料的RSA公钥，base64编码。使用PublicKey base64解码后的公钥将导入密钥进行加密后作为 ImportKeyMaterial 的参数。</p>
      */
     public void setPublicKey(String PublicKey) {
         this.PublicKey = PublicKey;
     }
 
     /**
-     * Get 该导出token和公钥的有效期，超过该时间后无法导入，需要重新调用GetParametersForImport获取。 
-     * @return ParametersValidTo 该导出token和公钥的有效期，超过该时间后无法导入，需要重新调用GetParametersForImport获取。
+     * Get <p>该导出token和公钥的有效期，超过该时间后无法导入，需要重新调用GetParametersForImport获取。</p> 
+     * @return ParametersValidTo <p>该导出token和公钥的有效期，超过该时间后无法导入，需要重新调用GetParametersForImport获取。</p>
      */
     public Long getParametersValidTo() {
         return this.ParametersValidTo;
     }
 
     /**
-     * Set 该导出token和公钥的有效期，超过该时间后无法导入，需要重新调用GetParametersForImport获取。
-     * @param ParametersValidTo 该导出token和公钥的有效期，超过该时间后无法导入，需要重新调用GetParametersForImport获取。
+     * Set <p>该导出token和公钥的有效期，超过该时间后无法导入，需要重新调用GetParametersForImport获取。</p>
+     * @param ParametersValidTo <p>该导出token和公钥的有效期，超过该时间后无法导入，需要重新调用GetParametersForImport获取。</p>
      */
     public void setParametersValidTo(Long ParametersValidTo) {
         this.ParametersValidTo = ParametersValidTo;

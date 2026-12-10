@@ -38,6 +38,13 @@ public class RemoveModelRewriteRequest extends AbstractModel {
     private String SourceModel;
 
     /**
+    * <p>模型输出模态。不填写时默认为 chat。</p>
+    */
+    @SerializedName("Capability")
+    @Expose
+    private String Capability;
+
+    /**
      * Get <p>模型路由实例 ID。</p> 
      * @return ModelRouterId <p>模型路由实例 ID。</p>
      */
@@ -69,6 +76,22 @@ public class RemoveModelRewriteRequest extends AbstractModel {
         this.SourceModel = SourceModel;
     }
 
+    /**
+     * Get <p>模型输出模态。不填写时默认为 chat。</p> 
+     * @return Capability <p>模型输出模态。不填写时默认为 chat。</p>
+     */
+    public String getCapability() {
+        return this.Capability;
+    }
+
+    /**
+     * Set <p>模型输出模态。不填写时默认为 chat。</p>
+     * @param Capability <p>模型输出模态。不填写时默认为 chat。</p>
+     */
+    public void setCapability(String Capability) {
+        this.Capability = Capability;
+    }
+
     public RemoveModelRewriteRequest() {
     }
 
@@ -83,6 +106,9 @@ public class RemoveModelRewriteRequest extends AbstractModel {
         if (source.SourceModel != null) {
             this.SourceModel = new String(source.SourceModel);
         }
+        if (source.Capability != null) {
+            this.Capability = new String(source.Capability);
+        }
     }
 
 
@@ -92,6 +118,7 @@ public class RemoveModelRewriteRequest extends AbstractModel {
     public void toMap(HashMap<String, String> map, String prefix) {
         this.setParamSimple(map, prefix + "ModelRouterId", this.ModelRouterId);
         this.setParamSimple(map, prefix + "SourceModel", this.SourceModel);
+        this.setParamSimple(map, prefix + "Capability", this.Capability);
 
     }
 }

@@ -24,23 +24,23 @@ import java.util.HashMap;
 public class InputDeleteNameListData extends AbstractModel {
 
     /**
-    * 黑白名单数据ID集合
+    * <p>黑白名单数据ID集合</p>
     */
     @SerializedName("NameListDataIdList")
     @Expose
     private Long [] NameListDataIdList;
 
     /**
-     * Get 黑白名单数据ID集合 
-     * @return NameListDataIdList 黑白名单数据ID集合
+     * Get <p>黑白名单数据ID集合</p> 
+     * @return NameListDataIdList <p>黑白名单数据ID集合</p>
      */
     public Long [] getNameListDataIdList() {
         return this.NameListDataIdList;
     }
 
     /**
-     * Set 黑白名单数据ID集合
-     * @param NameListDataIdList 黑白名单数据ID集合
+     * Set <p>黑白名单数据ID集合</p>
+     * @param NameListDataIdList <p>黑白名单数据ID集合</p>
      */
     public void setNameListDataIdList(Long [] NameListDataIdList) {
         this.NameListDataIdList = NameListDataIdList;

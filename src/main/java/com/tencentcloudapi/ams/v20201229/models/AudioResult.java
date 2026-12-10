@@ -178,6 +178,13 @@ public class AudioResult extends AbstractModel {
     private AIGCRecognitionResult [] AIGCRecognitionResults;
 
     /**
+    * <p>命中信息</p>
+    */
+    @SerializedName("HitSnippetInfos")
+    @Expose
+    private HitSnippetInfos [] HitSnippetInfos;
+
+    /**
      * Get <p>该字段用于返回审核内容是否命中审核模型；取值：0（<strong>未命中</strong>）、1（<strong>命中</strong>）。</p> 
      * @return HitFlag <p>该字段用于返回审核内容是否命中审核模型；取值：0（<strong>未命中</strong>）、1（<strong>命中</strong>）。</p>
      */
@@ -529,6 +536,22 @@ public class AudioResult extends AbstractModel {
         this.AIGCRecognitionResults = AIGCRecognitionResults;
     }
 
+    /**
+     * Get <p>命中信息</p> 
+     * @return HitSnippetInfos <p>命中信息</p>
+     */
+    public HitSnippetInfos [] getHitSnippetInfos() {
+        return this.HitSnippetInfos;
+    }
+
+    /**
+     * Set <p>命中信息</p>
+     * @param HitSnippetInfos <p>命中信息</p>
+     */
+    public void setHitSnippetInfos(HitSnippetInfos [] HitSnippetInfos) {
+        this.HitSnippetInfos = HitSnippetInfos;
+    }
+
     public AudioResult() {
     }
 
@@ -630,6 +653,12 @@ public class AudioResult extends AbstractModel {
                 this.AIGCRecognitionResults[i] = new AIGCRecognitionResult(source.AIGCRecognitionResults[i]);
             }
         }
+        if (source.HitSnippetInfos != null) {
+            this.HitSnippetInfos = new HitSnippetInfos[source.HitSnippetInfos.length];
+            for (int i = 0; i < source.HitSnippetInfos.length; i++) {
+                this.HitSnippetInfos[i] = new HitSnippetInfos(source.HitSnippetInfos[i]);
+            }
+        }
     }
 
 
@@ -659,6 +688,7 @@ public class AudioResult extends AbstractModel {
         this.setParamArrayObj(map, prefix + "Sentences.", this.Sentences);
         this.setParamSimple(map, prefix + "RequestId", this.RequestId);
         this.setParamArrayObj(map, prefix + "AIGCRecognitionResults.", this.AIGCRecognitionResults);
+        this.setParamArrayObj(map, prefix + "HitSnippetInfos.", this.HitSnippetInfos);
 
     }
 }

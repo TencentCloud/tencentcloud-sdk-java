@@ -24,28 +24,28 @@ import java.util.HashMap;
 public class ImportDataKeyResponse extends AbstractModel {
 
     /**
-    * CMK的全局唯一标识
+    * <p>CMK的全局唯一标识</p>
     */
     @SerializedName("KeyId")
     @Expose
     private String KeyId;
 
     /**
-    * DataKey的全局唯一标识  否  官网/国内&国际站展示
+    * <p>DataKey的全局唯一标识</p>
     */
     @SerializedName("DataKeyId")
     @Expose
     private String DataKeyId;
 
     /**
-    * 标签操作的返回码. 0: 成功；1: 内部错误；2: 业务处理错误
+    * <p>标签操作的返回码. 0: 成功；1: 内部错误；2: 业务处理错误</p>
     */
     @SerializedName("TagCode")
     @Expose
     private Long TagCode;
 
     /**
-    * 标签操作的返回信息
+    * <p>标签操作的返回信息</p>
     */
     @SerializedName("TagMsg")
     @Expose
@@ -59,64 +59,64 @@ public class ImportDataKeyResponse extends AbstractModel {
     private String RequestId;
 
     /**
-     * Get CMK的全局唯一标识 
-     * @return KeyId CMK的全局唯一标识
+     * Get <p>CMK的全局唯一标识</p> 
+     * @return KeyId <p>CMK的全局唯一标识</p>
      */
     public String getKeyId() {
         return this.KeyId;
     }
 
     /**
-     * Set CMK的全局唯一标识
-     * @param KeyId CMK的全局唯一标识
+     * Set <p>CMK的全局唯一标识</p>
+     * @param KeyId <p>CMK的全局唯一标识</p>
      */
     public void setKeyId(String KeyId) {
         this.KeyId = KeyId;
     }
 
     /**
-     * Get DataKey的全局唯一标识  否  官网/国内&国际站展示 
-     * @return DataKeyId DataKey的全局唯一标识  否  官网/国内&国际站展示
+     * Get <p>DataKey的全局唯一标识</p> 
+     * @return DataKeyId <p>DataKey的全局唯一标识</p>
      */
     public String getDataKeyId() {
         return this.DataKeyId;
     }
 
     /**
-     * Set DataKey的全局唯一标识  否  官网/国内&国际站展示
-     * @param DataKeyId DataKey的全局唯一标识  否  官网/国内&国际站展示
+     * Set <p>DataKey的全局唯一标识</p>
+     * @param DataKeyId <p>DataKey的全局唯一标识</p>
      */
     public void setDataKeyId(String DataKeyId) {
         this.DataKeyId = DataKeyId;
     }
 
     /**
-     * Get 标签操作的返回码. 0: 成功；1: 内部错误；2: 业务处理错误 
-     * @return TagCode 标签操作的返回码. 0: 成功；1: 内部错误；2: 业务处理错误
+     * Get <p>标签操作的返回码. 0: 成功；1: 内部错误；2: 业务处理错误</p> 
+     * @return TagCode <p>标签操作的返回码. 0: 成功；1: 内部错误；2: 业务处理错误</p>
      */
     public Long getTagCode() {
         return this.TagCode;
     }
 
     /**
-     * Set 标签操作的返回码. 0: 成功；1: 内部错误；2: 业务处理错误
-     * @param TagCode 标签操作的返回码. 0: 成功；1: 内部错误；2: 业务处理错误
+     * Set <p>标签操作的返回码. 0: 成功；1: 内部错误；2: 业务处理错误</p>
+     * @param TagCode <p>标签操作的返回码. 0: 成功；1: 内部错误；2: 业务处理错误</p>
      */
     public void setTagCode(Long TagCode) {
         this.TagCode = TagCode;
     }
 
     /**
-     * Get 标签操作的返回信息 
-     * @return TagMsg 标签操作的返回信息
+     * Get <p>标签操作的返回信息</p> 
+     * @return TagMsg <p>标签操作的返回信息</p>
      */
     public String getTagMsg() {
         return this.TagMsg;
     }
 
     /**
-     * Set 标签操作的返回信息
-     * @param TagMsg 标签操作的返回信息
+     * Set <p>标签操作的返回信息</p>
+     * @param TagMsg <p>标签操作的返回信息</p>
      */
     public void setTagMsg(String TagMsg) {
         this.TagMsg = TagMsg;

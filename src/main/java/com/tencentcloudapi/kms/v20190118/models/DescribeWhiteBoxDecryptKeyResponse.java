@@ -24,7 +24,7 @@ import java.util.HashMap;
 public class DescribeWhiteBoxDecryptKeyResponse extends AbstractModel {
 
     /**
-    * 白盒解密密钥，base64编码
+    * <p>白盒解密密钥，base64编码</p>
     */
     @SerializedName("DecryptKey")
     @Expose
@@ -38,16 +38,16 @@ public class DescribeWhiteBoxDecryptKeyResponse extends AbstractModel {
     private String RequestId;
 
     /**
-     * Get 白盒解密密钥，base64编码 
-     * @return DecryptKey 白盒解密密钥，base64编码
+     * Get <p>白盒解密密钥，base64编码</p> 
+     * @return DecryptKey <p>白盒解密密钥，base64编码</p>
      */
     public String getDecryptKey() {
         return this.DecryptKey;
     }
 
     /**
-     * Set 白盒解密密钥，base64编码
-     * @param DecryptKey 白盒解密密钥，base64编码
+     * Set <p>白盒解密密钥，base64编码</p>
+     * @param DecryptKey <p>白盒解密密钥，base64编码</p>
      */
     public void setDecryptKey(String DecryptKey) {
         this.DecryptKey = DecryptKey;

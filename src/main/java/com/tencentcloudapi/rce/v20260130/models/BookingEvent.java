@@ -31,7 +31,7 @@ public class BookingEvent extends AbstractModel {
     private String BookingScene;
 
     /**
-    * <p>预约时间。要求符合ISO-8601标准的带时区的毫秒级时间，格式&quot;YYYY-MM-DDTHH:mm:ss.sssZ&quot; ，例如&quot;2025-10-19T09:11:10.145+08:00&quot;。</p>
+    * <p>预约时间。要求符合ISO-8601标准的带相对UTC时区偏移的毫秒级时间，格式&quot;YYYY-MM-DDTHH:mm:ss.sssZ&quot; ，例如&quot;2025-10-19T09:11:10.145+08:00&quot;。</p>
     */
     @SerializedName("BookingTime")
     @Expose
@@ -68,16 +68,16 @@ public class BookingEvent extends AbstractModel {
     }
 
     /**
-     * Get <p>预约时间。要求符合ISO-8601标准的带时区的毫秒级时间，格式&quot;YYYY-MM-DDTHH:mm:ss.sssZ&quot; ，例如&quot;2025-10-19T09:11:10.145+08:00&quot;。</p> 
-     * @return BookingTime <p>预约时间。要求符合ISO-8601标准的带时区的毫秒级时间，格式&quot;YYYY-MM-DDTHH:mm:ss.sssZ&quot; ，例如&quot;2025-10-19T09:11:10.145+08:00&quot;。</p>
+     * Get <p>预约时间。要求符合ISO-8601标准的带相对UTC时区偏移的毫秒级时间，格式&quot;YYYY-MM-DDTHH:mm:ss.sssZ&quot; ，例如&quot;2025-10-19T09:11:10.145+08:00&quot;。</p> 
+     * @return BookingTime <p>预约时间。要求符合ISO-8601标准的带相对UTC时区偏移的毫秒级时间，格式&quot;YYYY-MM-DDTHH:mm:ss.sssZ&quot; ，例如&quot;2025-10-19T09:11:10.145+08:00&quot;。</p>
      */
     public String getBookingTime() {
         return this.BookingTime;
     }
 
     /**
-     * Set <p>预约时间。要求符合ISO-8601标准的带时区的毫秒级时间，格式&quot;YYYY-MM-DDTHH:mm:ss.sssZ&quot; ，例如&quot;2025-10-19T09:11:10.145+08:00&quot;。</p>
-     * @param BookingTime <p>预约时间。要求符合ISO-8601标准的带时区的毫秒级时间，格式&quot;YYYY-MM-DDTHH:mm:ss.sssZ&quot; ，例如&quot;2025-10-19T09:11:10.145+08:00&quot;。</p>
+     * Set <p>预约时间。要求符合ISO-8601标准的带相对UTC时区偏移的毫秒级时间，格式&quot;YYYY-MM-DDTHH:mm:ss.sssZ&quot; ，例如&quot;2025-10-19T09:11:10.145+08:00&quot;。</p>
+     * @param BookingTime <p>预约时间。要求符合ISO-8601标准的带相对UTC时区偏移的毫秒级时间，格式&quot;YYYY-MM-DDTHH:mm:ss.sssZ&quot; ，例如&quot;2025-10-19T09:11:10.145+08:00&quot;。</p>
      */
     public void setBookingTime(String BookingTime) {
         this.BookingTime = BookingTime;

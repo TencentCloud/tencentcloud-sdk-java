@@ -45,7 +45,7 @@ public class CreatePartitionQueueRequest extends AbstractModel {
     private Long QueueType;
 
     /**
-    * <p>队列名称</p>
+    * <p>队列编码（不可变 code）：透传时按 RFC1123 校验并作为队列的固定标识；未透传时系统自动生成（格式 dlc-rg-xxxxxxxx）。落库后不可修改</p>
     */
     @SerializedName("QueueName")
     @Expose
@@ -128,16 +128,16 @@ public class CreatePartitionQueueRequest extends AbstractModel {
     }
 
     /**
-     * Get <p>队列名称</p> 
-     * @return QueueName <p>队列名称</p>
+     * Get <p>队列编码（不可变 code）：透传时按 RFC1123 校验并作为队列的固定标识；未透传时系统自动生成（格式 dlc-rg-xxxxxxxx）。落库后不可修改</p> 
+     * @return QueueName <p>队列编码（不可变 code）：透传时按 RFC1123 校验并作为队列的固定标识；未透传时系统自动生成（格式 dlc-rg-xxxxxxxx）。落库后不可修改</p>
      */
     public String getQueueName() {
         return this.QueueName;
     }
 
     /**
-     * Set <p>队列名称</p>
-     * @param QueueName <p>队列名称</p>
+     * Set <p>队列编码（不可变 code）：透传时按 RFC1123 校验并作为队列的固定标识；未透传时系统自动生成（格式 dlc-rg-xxxxxxxx）。落库后不可修改</p>
+     * @param QueueName <p>队列编码（不可变 code）：透传时按 RFC1123 校验并作为队列的固定标识；未透传时系统自动生成（格式 dlc-rg-xxxxxxxx）。落库后不可修改</p>
      */
     public void setQueueName(String QueueName) {
         this.QueueName = QueueName;

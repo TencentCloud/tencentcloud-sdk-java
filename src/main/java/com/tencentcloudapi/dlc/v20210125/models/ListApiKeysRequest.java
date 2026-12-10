@@ -66,6 +66,13 @@ public class ListApiKeysRequest extends AbstractModel {
     private SortField [] SortFields;
 
     /**
+    * <p>按推理服务 ID 过滤（在服务端过滤）。效果和 Filters 里传 Name=ServiceId 一样，两种都传时以这个参数为准。服务不存在时返回空列表。</p>
+    */
+    @SerializedName("ServiceId")
+    @Expose
+    private String ServiceId;
+
+    /**
      * Get <p>页码（默认1）</p> 
      * @return Page <p>页码（默认1）</p>
      */
@@ -161,6 +168,22 @@ public class ListApiKeysRequest extends AbstractModel {
         this.SortFields = SortFields;
     }
 
+    /**
+     * Get <p>按推理服务 ID 过滤（在服务端过滤）。效果和 Filters 里传 Name=ServiceId 一样，两种都传时以这个参数为准。服务不存在时返回空列表。</p> 
+     * @return ServiceId <p>按推理服务 ID 过滤（在服务端过滤）。效果和 Filters 里传 Name=ServiceId 一样，两种都传时以这个参数为准。服务不存在时返回空列表。</p>
+     */
+    public String getServiceId() {
+        return this.ServiceId;
+    }
+
+    /**
+     * Set <p>按推理服务 ID 过滤（在服务端过滤）。效果和 Filters 里传 Name=ServiceId 一样，两种都传时以这个参数为准。服务不存在时返回空列表。</p>
+     * @param ServiceId <p>按推理服务 ID 过滤（在服务端过滤）。效果和 Filters 里传 Name=ServiceId 一样，两种都传时以这个参数为准。服务不存在时返回空列表。</p>
+     */
+    public void setServiceId(String ServiceId) {
+        this.ServiceId = ServiceId;
+    }
+
     public ListApiKeysRequest() {
     }
 
@@ -193,6 +216,9 @@ public class ListApiKeysRequest extends AbstractModel {
                 this.SortFields[i] = new SortField(source.SortFields[i]);
             }
         }
+        if (source.ServiceId != null) {
+            this.ServiceId = new String(source.ServiceId);
+        }
     }
 
 
@@ -206,6 +232,7 @@ public class ListApiKeysRequest extends AbstractModel {
         this.setParamSimple(map, prefix + "EndTime", this.EndTime);
         this.setParamArrayObj(map, prefix + "Filters.", this.Filters);
         this.setParamArrayObj(map, prefix + "SortFields.", this.SortFields);
+        this.setParamSimple(map, prefix + "ServiceId", this.ServiceId);
 
     }
 }

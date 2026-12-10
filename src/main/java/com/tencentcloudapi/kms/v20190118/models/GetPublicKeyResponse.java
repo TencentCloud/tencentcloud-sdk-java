@@ -24,21 +24,21 @@ import java.util.HashMap;
 public class GetPublicKeyResponse extends AbstractModel {
 
     /**
-    * CMK的唯一标识。
+    * <p>CMK的唯一标识。</p>
     */
     @SerializedName("KeyId")
     @Expose
     private String KeyId;
 
     /**
-    * 经过base64编码的公钥内容。
+    * <p>经过base64编码的公钥内容。</p>
     */
     @SerializedName("PublicKey")
     @Expose
     private String PublicKey;
 
     /**
-    * PEM格式的公钥内容。
+    * <p>PEM格式的公钥内容。</p>
     */
     @SerializedName("PublicKeyPem")
     @Expose
@@ -52,48 +52,48 @@ public class GetPublicKeyResponse extends AbstractModel {
     private String RequestId;
 
     /**
-     * Get CMK的唯一标识。 
-     * @return KeyId CMK的唯一标识。
+     * Get <p>CMK的唯一标识。</p> 
+     * @return KeyId <p>CMK的唯一标识。</p>
      */
     public String getKeyId() {
         return this.KeyId;
     }
 
     /**
-     * Set CMK的唯一标识。
-     * @param KeyId CMK的唯一标识。
+     * Set <p>CMK的唯一标识。</p>
+     * @param KeyId <p>CMK的唯一标识。</p>
      */
     public void setKeyId(String KeyId) {
         this.KeyId = KeyId;
     }
 
     /**
-     * Get 经过base64编码的公钥内容。 
-     * @return PublicKey 经过base64编码的公钥内容。
+     * Get <p>经过base64编码的公钥内容。</p> 
+     * @return PublicKey <p>经过base64编码的公钥内容。</p>
      */
     public String getPublicKey() {
         return this.PublicKey;
     }
 
     /**
-     * Set 经过base64编码的公钥内容。
-     * @param PublicKey 经过base64编码的公钥内容。
+     * Set <p>经过base64编码的公钥内容。</p>
+     * @param PublicKey <p>经过base64编码的公钥内容。</p>
      */
     public void setPublicKey(String PublicKey) {
         this.PublicKey = PublicKey;
     }
 
     /**
-     * Get PEM格式的公钥内容。 
-     * @return PublicKeyPem PEM格式的公钥内容。
+     * Get <p>PEM格式的公钥内容。</p> 
+     * @return PublicKeyPem <p>PEM格式的公钥内容。</p>
      */
     public String getPublicKeyPem() {
         return this.PublicKeyPem;
     }
 
     /**
-     * Set PEM格式的公钥内容。
-     * @param PublicKeyPem PEM格式的公钥内容。
+     * Set <p>PEM格式的公钥内容。</p>
+     * @param PublicKeyPem <p>PEM格式的公钥内容。</p>
      */
     public void setPublicKeyPem(String PublicKeyPem) {
         this.PublicKeyPem = PublicKeyPem;

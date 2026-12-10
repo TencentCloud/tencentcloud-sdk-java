@@ -630,6 +630,9 @@ public enum DlcErrorCode {
      /* 机型步长不规范，cpu需要为32倍数 */
      INVALIDPARAMETERVALUE_BILLINGITEMSTEP("InvalidParameterValue.BillingItemStep"),
      
+     /* InvalidParameterValue.HybridBasePartitionRegionMismatch */
+     INVALIDPARAMETERVALUE_HYBRIDBASEPARTITIONREGIONMISMATCH("InvalidParameterValue.HybridBasePartitionRegionMismatch"),
+     
      /* InvalidParameterValue.HybridElasticCuStepMismatch */
      INVALIDPARAMETERVALUE_HYBRIDELASTICCUSTEPMISMATCH("InvalidParameterValue.HybridElasticCuStepMismatch"),
      
@@ -638,6 +641,9 @@ public enum DlcErrorCode {
      
      /* InvalidParameterValue.HybridElasticParamConflict */
      INVALIDPARAMETERVALUE_HYBRIDELASTICPARAMCONFLICT("InvalidParameterValue.HybridElasticParamConflict"),
+     
+     /* InvalidParameterValue.HybridElasticPartitionCodeTooLong */
+     INVALIDPARAMETERVALUE_HYBRIDELASTICPARTITIONCODETOOLONG("InvalidParameterValue.HybridElasticPartitionCodeTooLong"),
      
      /* InvalidParameterValue.HybridQueueBillingItemNotSupported */
      INVALIDPARAMETERVALUE_HYBRIDQUEUEBILLINGITEMNOTSUPPORTED("InvalidParameterValue.HybridQueueBillingItemNotSupported"),
@@ -666,6 +672,9 @@ public enum DlcErrorCode {
      /* InvalidParameterValue.QueueNameRequiredForHybridElastic */
      INVALIDPARAMETERVALUE_QUEUENAMEREQUIREDFORHYBRIDELASTIC("InvalidParameterValue.QueueNameRequiredForHybridElastic"),
      
+     /* InvalidParameterValue.QueueType */
+     INVALIDPARAMETERVALUE_QUEUETYPE("InvalidParameterValue.QueueType"),
+     
      /* 申请资源配额超过分区可用额度 */
      INVALIDPARAMETERVALUE_QUOTAEXCEEDED("InvalidParameterValue.QuotaExceeded"),
      
@@ -684,11 +693,17 @@ public enum DlcErrorCode {
      /* 默认队列不允许删除 */
      OPERATIONDENIED_DEFAULTQUEUEDELETEFORBIDDEN("OperationDenied.DefaultQueueDeleteForbidden"),
      
+     /* OperationDenied.HybridBasePartitionNotPrepay */
+     OPERATIONDENIED_HYBRIDBASEPARTITIONNOTPREPAY("OperationDenied.HybridBasePartitionNotPrepay"),
+     
      /* OperationDenied.HybridBillingNotEnabled */
      OPERATIONDENIED_HYBRIDBILLINGNOTENABLED("OperationDenied.HybridBillingNotEnabled"),
      
      /* OperationDenied.HybridElasticNotEnabledQueue */
      OPERATIONDENIED_HYBRIDELASTICNOTENABLEDQUEUE("OperationDenied.HybridElasticNotEnabledQueue"),
+     
+     /* OperationDenied.HybridElasticPoolUnsupported */
+     OPERATIONDENIED_HYBRIDELASTICPOOLUNSUPPORTED("OperationDenied.HybridElasticPoolUnsupported"),
      
      /* OperationDenied.HybridElasticQueueDeleteForbidden */
      OPERATIONDENIED_HYBRIDELASTICQUEUEDELETEFORBIDDEN("OperationDenied.HybridElasticQueueDeleteForbidden"),
@@ -701,6 +716,9 @@ public enum DlcErrorCode {
      
      /* OperationDenied.HybridElasticScaleInFlight */
      OPERATIONDENIED_HYBRIDELASTICSCALEINFLIGHT("OperationDenied.HybridElasticScaleInFlight"),
+     
+     /* 该服务下仅剩最后 1 个 API Key，无法删除；请先为服务绑定其他 API Key 后再删除 */
+     OPERATIONDENIED_LASTAPIKEYOFSERVICE("OperationDenied.LastApiKeyOfService"),
      
      /* 资源分区当前状态不允许该操作 */
      OPERATIONDENIED_PARTITIONNOTREADY("OperationDenied.PartitionNotReady"),

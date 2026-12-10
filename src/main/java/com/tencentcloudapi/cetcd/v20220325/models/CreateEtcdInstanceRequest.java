@@ -24,286 +24,391 @@ import java.util.HashMap;
 public class CreateEtcdInstanceRequest extends AbstractModel {
 
     /**
-    * etcd实例名称
+    * <p>etcd实例名称</p>
     */
     @SerializedName("Name")
     @Expose
     private String Name;
 
     /**
-    * etcd所属vpc
+    * <p>etcd所属vpc</p>
     */
     @SerializedName("VpcId")
     @Expose
     private String VpcId;
 
     /**
-    * etcd对外提供访问ip地址所在子网
+    * <p>etcd对外提供访问ip地址所在子网</p>
     */
     @SerializedName("ServiceSubnetId")
     @Expose
     private String ServiceSubnetId;
 
     /**
-    * etcd部署子网
+    * <p>etcd部署子网</p>
     */
     @SerializedName("SubnetIds")
     @Expose
     private String [] SubnetIds;
 
     /**
-    * etcd版本
+    * <p>etcd版本</p>
     */
     @SerializedName("EtcdVersion")
     @Expose
     private String EtcdVersion;
 
     /**
-    * etcd节点个数，可选范围: 1, 3, 5, 7, 9
+    * <p>etcd节点个数，可选范围: 1, 3, 5</p>
     */
     @SerializedName("Size")
     @Expose
     private Long Size;
 
     /**
-    * etcd集群描述信息
+    * <p>etcd集群描述信息</p>
     */
     @SerializedName("Description")
     @Expose
     private String Description;
 
     /**
-    * 高级设置
+    * <p>节点cpu</p>
+    */
+    @SerializedName("Cpu")
+    @Expose
+    private Long Cpu;
+
+    /**
+    * <p>节点内存</p>
+    */
+    @SerializedName("Mem")
+    @Expose
+    private Long Mem;
+
+    /**
+    * <p>节点存储类型</p>
+    */
+    @SerializedName("StorageType")
+    @Expose
+    private String StorageType;
+
+    /**
+    * <p>高级设置</p>
     */
     @SerializedName("AdvancedSettings")
     @Expose
     private EtcdAdvancedSettings AdvancedSettings;
 
     /**
-    * 付费类型：
-PREPAID 预付费
-POSTPAID_BY_HOUR 后付费按小时付费
+    * <p>实例绑定安全组列表</p>
+    */
+    @SerializedName("SecurityGroupIds")
+    @Expose
+    private String [] SecurityGroupIds;
+
+    /**
+    * <p>腾讯云标签</p>
+    */
+    @SerializedName("Tags")
+    @Expose
+    private Tag [] Tags;
+
+    /**
+    * <p>付费类型：<br>PREPAID 预付费<br>POSTPAID_BY_HOUR 后付费按小时付费</p>
     */
     @SerializedName("ChargeType")
     @Expose
     private String ChargeType;
 
     /**
-    * 预付费相关配置
+    * <p>预付费相关配置</p>
     */
     @SerializedName("ChargePrepaid")
     @Expose
     private ChargePrepaidConfig ChargePrepaid;
 
     /**
-    * 存储大小GB
+    * <p>存储大小GB</p>
     */
     @SerializedName("DiskSize")
     @Expose
     private Long DiskSize;
 
     /**
-    * 删除保护，true 删除保护开启；false删除保护关闭
+    * <p>删除保护，true 删除保护开启；false删除保护关闭</p>
     */
     @SerializedName("DeletionProtection")
     @Expose
     private Boolean DeletionProtection;
 
     /**
-     * Get etcd实例名称 
-     * @return Name etcd实例名称
+     * Get <p>etcd实例名称</p> 
+     * @return Name <p>etcd实例名称</p>
      */
     public String getName() {
         return this.Name;
     }
 
     /**
-     * Set etcd实例名称
-     * @param Name etcd实例名称
+     * Set <p>etcd实例名称</p>
+     * @param Name <p>etcd实例名称</p>
      */
     public void setName(String Name) {
         this.Name = Name;
     }
 
     /**
-     * Get etcd所属vpc 
-     * @return VpcId etcd所属vpc
+     * Get <p>etcd所属vpc</p> 
+     * @return VpcId <p>etcd所属vpc</p>
      */
     public String getVpcId() {
         return this.VpcId;
     }
 
     /**
-     * Set etcd所属vpc
-     * @param VpcId etcd所属vpc
+     * Set <p>etcd所属vpc</p>
+     * @param VpcId <p>etcd所属vpc</p>
      */
     public void setVpcId(String VpcId) {
         this.VpcId = VpcId;
     }
 
     /**
-     * Get etcd对外提供访问ip地址所在子网 
-     * @return ServiceSubnetId etcd对外提供访问ip地址所在子网
+     * Get <p>etcd对外提供访问ip地址所在子网</p> 
+     * @return ServiceSubnetId <p>etcd对外提供访问ip地址所在子网</p>
      */
     public String getServiceSubnetId() {
         return this.ServiceSubnetId;
     }
 
     /**
-     * Set etcd对外提供访问ip地址所在子网
-     * @param ServiceSubnetId etcd对外提供访问ip地址所在子网
+     * Set <p>etcd对外提供访问ip地址所在子网</p>
+     * @param ServiceSubnetId <p>etcd对外提供访问ip地址所在子网</p>
      */
     public void setServiceSubnetId(String ServiceSubnetId) {
         this.ServiceSubnetId = ServiceSubnetId;
     }
 
     /**
-     * Get etcd部署子网 
-     * @return SubnetIds etcd部署子网
+     * Get <p>etcd部署子网</p> 
+     * @return SubnetIds <p>etcd部署子网</p>
      */
     public String [] getSubnetIds() {
         return this.SubnetIds;
     }
 
     /**
-     * Set etcd部署子网
-     * @param SubnetIds etcd部署子网
+     * Set <p>etcd部署子网</p>
+     * @param SubnetIds <p>etcd部署子网</p>
      */
     public void setSubnetIds(String [] SubnetIds) {
         this.SubnetIds = SubnetIds;
     }
 
     /**
-     * Get etcd版本 
-     * @return EtcdVersion etcd版本
+     * Get <p>etcd版本</p> 
+     * @return EtcdVersion <p>etcd版本</p>
      */
     public String getEtcdVersion() {
         return this.EtcdVersion;
     }
 
     /**
-     * Set etcd版本
-     * @param EtcdVersion etcd版本
+     * Set <p>etcd版本</p>
+     * @param EtcdVersion <p>etcd版本</p>
      */
     public void setEtcdVersion(String EtcdVersion) {
         this.EtcdVersion = EtcdVersion;
     }
 
     /**
-     * Get etcd节点个数，可选范围: 1, 3, 5, 7, 9 
-     * @return Size etcd节点个数，可选范围: 1, 3, 5, 7, 9
+     * Get <p>etcd节点个数，可选范围: 1, 3, 5</p> 
+     * @return Size <p>etcd节点个数，可选范围: 1, 3, 5</p>
      */
     public Long getSize() {
         return this.Size;
     }
 
     /**
-     * Set etcd节点个数，可选范围: 1, 3, 5, 7, 9
-     * @param Size etcd节点个数，可选范围: 1, 3, 5, 7, 9
+     * Set <p>etcd节点个数，可选范围: 1, 3, 5</p>
+     * @param Size <p>etcd节点个数，可选范围: 1, 3, 5</p>
      */
     public void setSize(Long Size) {
         this.Size = Size;
     }
 
     /**
-     * Get etcd集群描述信息 
-     * @return Description etcd集群描述信息
+     * Get <p>etcd集群描述信息</p> 
+     * @return Description <p>etcd集群描述信息</p>
      */
     public String getDescription() {
         return this.Description;
     }
 
     /**
-     * Set etcd集群描述信息
-     * @param Description etcd集群描述信息
+     * Set <p>etcd集群描述信息</p>
+     * @param Description <p>etcd集群描述信息</p>
      */
     public void setDescription(String Description) {
         this.Description = Description;
     }
 
     /**
-     * Get 高级设置 
-     * @return AdvancedSettings 高级设置
+     * Get <p>节点cpu</p> 
+     * @return Cpu <p>节点cpu</p>
+     */
+    public Long getCpu() {
+        return this.Cpu;
+    }
+
+    /**
+     * Set <p>节点cpu</p>
+     * @param Cpu <p>节点cpu</p>
+     */
+    public void setCpu(Long Cpu) {
+        this.Cpu = Cpu;
+    }
+
+    /**
+     * Get <p>节点内存</p> 
+     * @return Mem <p>节点内存</p>
+     */
+    public Long getMem() {
+        return this.Mem;
+    }
+
+    /**
+     * Set <p>节点内存</p>
+     * @param Mem <p>节点内存</p>
+     */
+    public void setMem(Long Mem) {
+        this.Mem = Mem;
+    }
+
+    /**
+     * Get <p>节点存储类型</p> 
+     * @return StorageType <p>节点存储类型</p>
+     */
+    public String getStorageType() {
+        return this.StorageType;
+    }
+
+    /**
+     * Set <p>节点存储类型</p>
+     * @param StorageType <p>节点存储类型</p>
+     */
+    public void setStorageType(String StorageType) {
+        this.StorageType = StorageType;
+    }
+
+    /**
+     * Get <p>高级设置</p> 
+     * @return AdvancedSettings <p>高级设置</p>
      */
     public EtcdAdvancedSettings getAdvancedSettings() {
         return this.AdvancedSettings;
     }
 
     /**
-     * Set 高级设置
-     * @param AdvancedSettings 高级设置
+     * Set <p>高级设置</p>
+     * @param AdvancedSettings <p>高级设置</p>
      */
     public void setAdvancedSettings(EtcdAdvancedSettings AdvancedSettings) {
         this.AdvancedSettings = AdvancedSettings;
     }
 
     /**
-     * Get 付费类型：
-PREPAID 预付费
-POSTPAID_BY_HOUR 后付费按小时付费 
-     * @return ChargeType 付费类型：
-PREPAID 预付费
-POSTPAID_BY_HOUR 后付费按小时付费
+     * Get <p>实例绑定安全组列表</p> 
+     * @return SecurityGroupIds <p>实例绑定安全组列表</p>
+     */
+    public String [] getSecurityGroupIds() {
+        return this.SecurityGroupIds;
+    }
+
+    /**
+     * Set <p>实例绑定安全组列表</p>
+     * @param SecurityGroupIds <p>实例绑定安全组列表</p>
+     */
+    public void setSecurityGroupIds(String [] SecurityGroupIds) {
+        this.SecurityGroupIds = SecurityGroupIds;
+    }
+
+    /**
+     * Get <p>腾讯云标签</p> 
+     * @return Tags <p>腾讯云标签</p>
+     */
+    public Tag [] getTags() {
+        return this.Tags;
+    }
+
+    /**
+     * Set <p>腾讯云标签</p>
+     * @param Tags <p>腾讯云标签</p>
+     */
+    public void setTags(Tag [] Tags) {
+        this.Tags = Tags;
+    }
+
+    /**
+     * Get <p>付费类型：<br>PREPAID 预付费<br>POSTPAID_BY_HOUR 后付费按小时付费</p> 
+     * @return ChargeType <p>付费类型：<br>PREPAID 预付费<br>POSTPAID_BY_HOUR 后付费按小时付费</p>
      */
     public String getChargeType() {
         return this.ChargeType;
     }
 
     /**
-     * Set 付费类型：
-PREPAID 预付费
-POSTPAID_BY_HOUR 后付费按小时付费
-     * @param ChargeType 付费类型：
-PREPAID 预付费
-POSTPAID_BY_HOUR 后付费按小时付费
+     * Set <p>付费类型：<br>PREPAID 预付费<br>POSTPAID_BY_HOUR 后付费按小时付费</p>
+     * @param ChargeType <p>付费类型：<br>PREPAID 预付费<br>POSTPAID_BY_HOUR 后付费按小时付费</p>
      */
     public void setChargeType(String ChargeType) {
         this.ChargeType = ChargeType;
     }
 
     /**
-     * Get 预付费相关配置 
-     * @return ChargePrepaid 预付费相关配置
+     * Get <p>预付费相关配置</p> 
+     * @return ChargePrepaid <p>预付费相关配置</p>
      */
     public ChargePrepaidConfig getChargePrepaid() {
         return this.ChargePrepaid;
     }
 
     /**
-     * Set 预付费相关配置
-     * @param ChargePrepaid 预付费相关配置
+     * Set <p>预付费相关配置</p>
+     * @param ChargePrepaid <p>预付费相关配置</p>
      */
     public void setChargePrepaid(ChargePrepaidConfig ChargePrepaid) {
         this.ChargePrepaid = ChargePrepaid;
     }
 
     /**
-     * Get 存储大小GB 
-     * @return DiskSize 存储大小GB
+     * Get <p>存储大小GB</p> 
+     * @return DiskSize <p>存储大小GB</p>
      */
     public Long getDiskSize() {
         return this.DiskSize;
     }
 
     /**
-     * Set 存储大小GB
-     * @param DiskSize 存储大小GB
+     * Set <p>存储大小GB</p>
+     * @param DiskSize <p>存储大小GB</p>
      */
     public void setDiskSize(Long DiskSize) {
         this.DiskSize = DiskSize;
     }
 
     /**
-     * Get 删除保护，true 删除保护开启；false删除保护关闭 
-     * @return DeletionProtection 删除保护，true 删除保护开启；false删除保护关闭
+     * Get <p>删除保护，true 删除保护开启；false删除保护关闭</p> 
+     * @return DeletionProtection <p>删除保护，true 删除保护开启；false删除保护关闭</p>
      */
     public Boolean getDeletionProtection() {
         return this.DeletionProtection;
     }
 
     /**
-     * Set 删除保护，true 删除保护开启；false删除保护关闭
-     * @param DeletionProtection 删除保护，true 删除保护开启；false删除保护关闭
+     * Set <p>删除保护，true 删除保护开启；false删除保护关闭</p>
+     * @param DeletionProtection <p>删除保护，true 删除保护开启；false删除保护关闭</p>
      */
     public void setDeletionProtection(Boolean DeletionProtection) {
         this.DeletionProtection = DeletionProtection;
@@ -341,8 +446,29 @@ POSTPAID_BY_HOUR 后付费按小时付费
         if (source.Description != null) {
             this.Description = new String(source.Description);
         }
+        if (source.Cpu != null) {
+            this.Cpu = new Long(source.Cpu);
+        }
+        if (source.Mem != null) {
+            this.Mem = new Long(source.Mem);
+        }
+        if (source.StorageType != null) {
+            this.StorageType = new String(source.StorageType);
+        }
         if (source.AdvancedSettings != null) {
             this.AdvancedSettings = new EtcdAdvancedSettings(source.AdvancedSettings);
+        }
+        if (source.SecurityGroupIds != null) {
+            this.SecurityGroupIds = new String[source.SecurityGroupIds.length];
+            for (int i = 0; i < source.SecurityGroupIds.length; i++) {
+                this.SecurityGroupIds[i] = new String(source.SecurityGroupIds[i]);
+            }
+        }
+        if (source.Tags != null) {
+            this.Tags = new Tag[source.Tags.length];
+            for (int i = 0; i < source.Tags.length; i++) {
+                this.Tags[i] = new Tag(source.Tags[i]);
+            }
         }
         if (source.ChargeType != null) {
             this.ChargeType = new String(source.ChargeType);
@@ -370,7 +496,12 @@ POSTPAID_BY_HOUR 后付费按小时付费
         this.setParamSimple(map, prefix + "EtcdVersion", this.EtcdVersion);
         this.setParamSimple(map, prefix + "Size", this.Size);
         this.setParamSimple(map, prefix + "Description", this.Description);
+        this.setParamSimple(map, prefix + "Cpu", this.Cpu);
+        this.setParamSimple(map, prefix + "Mem", this.Mem);
+        this.setParamSimple(map, prefix + "StorageType", this.StorageType);
         this.setParamObj(map, prefix + "AdvancedSettings.", this.AdvancedSettings);
+        this.setParamArraySimple(map, prefix + "SecurityGroupIds.", this.SecurityGroupIds);
+        this.setParamArrayObj(map, prefix + "Tags.", this.Tags);
         this.setParamSimple(map, prefix + "ChargeType", this.ChargeType);
         this.setParamObj(map, prefix + "ChargePrepaid.", this.ChargePrepaid);
         this.setParamSimple(map, prefix + "DiskSize", this.DiskSize);

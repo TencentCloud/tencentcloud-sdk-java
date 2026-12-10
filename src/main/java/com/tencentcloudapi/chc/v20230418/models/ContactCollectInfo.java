@@ -38,6 +38,20 @@ public class ContactCollectInfo extends AbstractModel {
     private String ContactPhone;
 
     /**
+    * 
+    */
+    @SerializedName("Id")
+    @Expose
+    private Long Id;
+
+    /**
+    * 
+    */
+    @SerializedName("CreateTime")
+    @Expose
+    private String CreateTime;
+
+    /**
      * Get 业务联系人姓名 
      * @return ContactName 业务联系人姓名
      */
@@ -69,6 +83,38 @@ public class ContactCollectInfo extends AbstractModel {
         this.ContactPhone = ContactPhone;
     }
 
+    /**
+     * Get  
+     * @return Id 
+     */
+    public Long getId() {
+        return this.Id;
+    }
+
+    /**
+     * Set 
+     * @param Id 
+     */
+    public void setId(Long Id) {
+        this.Id = Id;
+    }
+
+    /**
+     * Get  
+     * @return CreateTime 
+     */
+    public String getCreateTime() {
+        return this.CreateTime;
+    }
+
+    /**
+     * Set 
+     * @param CreateTime 
+     */
+    public void setCreateTime(String CreateTime) {
+        this.CreateTime = CreateTime;
+    }
+
     public ContactCollectInfo() {
     }
 
@@ -83,6 +129,12 @@ public class ContactCollectInfo extends AbstractModel {
         if (source.ContactPhone != null) {
             this.ContactPhone = new String(source.ContactPhone);
         }
+        if (source.Id != null) {
+            this.Id = new Long(source.Id);
+        }
+        if (source.CreateTime != null) {
+            this.CreateTime = new String(source.CreateTime);
+        }
     }
 
 
@@ -92,6 +144,8 @@ public class ContactCollectInfo extends AbstractModel {
     public void toMap(HashMap<String, String> map, String prefix) {
         this.setParamSimple(map, prefix + "ContactName", this.ContactName);
         this.setParamSimple(map, prefix + "ContactPhone", this.ContactPhone);
+        this.setParamSimple(map, prefix + "Id", this.Id);
+        this.setParamSimple(map, prefix + "CreateTime", this.CreateTime);
 
     }
 }

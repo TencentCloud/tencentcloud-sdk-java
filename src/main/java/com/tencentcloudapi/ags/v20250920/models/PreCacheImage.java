@@ -94,6 +94,27 @@ public class PreCacheImage extends AbstractModel {
     private String LastUsedTime;
 
     /**
+    * <p>镜像预热闲置过期清理配置</p>
+    */
+    @SerializedName("IdleTTL")
+    @Expose
+    private String IdleTTL;
+
+    /**
+    * <p>预计镜像预热过期清理时间</p>
+    */
+    @SerializedName("ExpireTime")
+    @Expose
+    private String ExpireTime;
+
+    /**
+    * <p>镜像仓库ID</p>
+    */
+    @SerializedName("PreCacheImageRepositoryId")
+    @Expose
+    private String PreCacheImageRepositoryId;
+
+    /**
      * Get <p>镜像地址</p> 
      * @return Image <p>镜像地址</p>
      */
@@ -253,6 +274,54 @@ public class PreCacheImage extends AbstractModel {
         this.LastUsedTime = LastUsedTime;
     }
 
+    /**
+     * Get <p>镜像预热闲置过期清理配置</p> 
+     * @return IdleTTL <p>镜像预热闲置过期清理配置</p>
+     */
+    public String getIdleTTL() {
+        return this.IdleTTL;
+    }
+
+    /**
+     * Set <p>镜像预热闲置过期清理配置</p>
+     * @param IdleTTL <p>镜像预热闲置过期清理配置</p>
+     */
+    public void setIdleTTL(String IdleTTL) {
+        this.IdleTTL = IdleTTL;
+    }
+
+    /**
+     * Get <p>预计镜像预热过期清理时间</p> 
+     * @return ExpireTime <p>预计镜像预热过期清理时间</p>
+     */
+    public String getExpireTime() {
+        return this.ExpireTime;
+    }
+
+    /**
+     * Set <p>预计镜像预热过期清理时间</p>
+     * @param ExpireTime <p>预计镜像预热过期清理时间</p>
+     */
+    public void setExpireTime(String ExpireTime) {
+        this.ExpireTime = ExpireTime;
+    }
+
+    /**
+     * Get <p>镜像仓库ID</p> 
+     * @return PreCacheImageRepositoryId <p>镜像仓库ID</p>
+     */
+    public String getPreCacheImageRepositoryId() {
+        return this.PreCacheImageRepositoryId;
+    }
+
+    /**
+     * Set <p>镜像仓库ID</p>
+     * @param PreCacheImageRepositoryId <p>镜像仓库ID</p>
+     */
+    public void setPreCacheImageRepositoryId(String PreCacheImageRepositoryId) {
+        this.PreCacheImageRepositoryId = PreCacheImageRepositoryId;
+    }
+
     public PreCacheImage() {
     }
 
@@ -291,6 +360,15 @@ public class PreCacheImage extends AbstractModel {
         if (source.LastUsedTime != null) {
             this.LastUsedTime = new String(source.LastUsedTime);
         }
+        if (source.IdleTTL != null) {
+            this.IdleTTL = new String(source.IdleTTL);
+        }
+        if (source.ExpireTime != null) {
+            this.ExpireTime = new String(source.ExpireTime);
+        }
+        if (source.PreCacheImageRepositoryId != null) {
+            this.PreCacheImageRepositoryId = new String(source.PreCacheImageRepositoryId);
+        }
     }
 
 
@@ -308,6 +386,9 @@ public class PreCacheImage extends AbstractModel {
         this.setParamSimple(map, prefix + "CachedImageSizeBytes", this.CachedImageSizeBytes);
         this.setParamSimple(map, prefix + "ReadyTime", this.ReadyTime);
         this.setParamSimple(map, prefix + "LastUsedTime", this.LastUsedTime);
+        this.setParamSimple(map, prefix + "IdleTTL", this.IdleTTL);
+        this.setParamSimple(map, prefix + "ExpireTime", this.ExpireTime);
+        this.setParamSimple(map, prefix + "PreCacheImageRepositoryId", this.PreCacheImageRepositoryId);
 
     }
 }

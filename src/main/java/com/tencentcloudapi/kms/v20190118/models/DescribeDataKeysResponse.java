@@ -24,7 +24,7 @@ import java.util.HashMap;
 public class DescribeDataKeysResponse extends AbstractModel {
 
     /**
-    * 返回数据密钥属性信息列表
+    * <p>返回数据密钥属性信息列表</p>
     */
     @SerializedName("DataKeyMetadatas")
     @Expose
@@ -38,16 +38,16 @@ public class DescribeDataKeysResponse extends AbstractModel {
     private String RequestId;
 
     /**
-     * Get 返回数据密钥属性信息列表 
-     * @return DataKeyMetadatas 返回数据密钥属性信息列表
+     * Get <p>返回数据密钥属性信息列表</p> 
+     * @return DataKeyMetadatas <p>返回数据密钥属性信息列表</p>
      */
     public DataKeyMetadata [] getDataKeyMetadatas() {
         return this.DataKeyMetadatas;
     }
 
     /**
-     * Set 返回数据密钥属性信息列表
-     * @param DataKeyMetadatas 返回数据密钥属性信息列表
+     * Set <p>返回数据密钥属性信息列表</p>
+     * @param DataKeyMetadatas <p>返回数据密钥属性信息列表</p>
      */
     public void setDataKeyMetadatas(DataKeyMetadata [] DataKeyMetadatas) {
         this.DataKeyMetadatas = DataKeyMetadatas;

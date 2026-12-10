@@ -24,14 +24,14 @@ import java.util.HashMap;
 public class ListKeysResponse extends AbstractModel {
 
     /**
-    * CMK列表数组
+    * <p>CMK列表数组</p>
     */
     @SerializedName("Keys")
     @Expose
     private Key [] Keys;
 
     /**
-    * CMK的总数量
+    * <p>CMK的总数量</p>
     */
     @SerializedName("TotalCount")
     @Expose
@@ -45,32 +45,32 @@ public class ListKeysResponse extends AbstractModel {
     private String RequestId;
 
     /**
-     * Get CMK列表数组 
-     * @return Keys CMK列表数组
+     * Get <p>CMK列表数组</p> 
+     * @return Keys <p>CMK列表数组</p>
      */
     public Key [] getKeys() {
         return this.Keys;
     }
 
     /**
-     * Set CMK列表数组
-     * @param Keys CMK列表数组
+     * Set <p>CMK列表数组</p>
+     * @param Keys <p>CMK列表数组</p>
      */
     public void setKeys(Key [] Keys) {
         this.Keys = Keys;
     }
 
     /**
-     * Get CMK的总数量 
-     * @return TotalCount CMK的总数量
+     * Get <p>CMK的总数量</p> 
+     * @return TotalCount <p>CMK的总数量</p>
      */
     public Long getTotalCount() {
         return this.TotalCount;
     }
 
     /**
-     * Set CMK的总数量
-     * @param TotalCount CMK的总数量
+     * Set <p>CMK的总数量</p>
+     * @param TotalCount <p>CMK的总数量</p>
      */
     public void setTotalCount(Long TotalCount) {
         this.TotalCount = TotalCount;

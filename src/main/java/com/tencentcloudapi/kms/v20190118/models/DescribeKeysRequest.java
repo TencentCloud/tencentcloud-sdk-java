@@ -24,46 +24,46 @@ import java.util.HashMap;
 public class DescribeKeysRequest extends AbstractModel {
 
     /**
-    * 查询CMK的ID列表，批量查询一次最多支持100个KeyId
+    * <p>查询CMK的ID列表，批量查询一次最多支持100个KeyId。可通过查询主密钥列表接口获取或在控制台 CMK 列表查看。</p>
     */
     @SerializedName("KeyIds")
     @Expose
     private String [] KeyIds;
 
     /**
-    * 可信服务成员账号信息,当前账号时管理员或者委派管理员时有效。
+    * <p>可信服务成员账号信息,当前账号时管理员或者委派管理员时有效。</p>
     */
     @SerializedName("MemberAccount")
     @Expose
     private MemberAccount MemberAccount;
 
     /**
-     * Get 查询CMK的ID列表，批量查询一次最多支持100个KeyId 
-     * @return KeyIds 查询CMK的ID列表，批量查询一次最多支持100个KeyId
+     * Get <p>查询CMK的ID列表，批量查询一次最多支持100个KeyId。可通过查询主密钥列表接口获取或在控制台 CMK 列表查看。</p> 
+     * @return KeyIds <p>查询CMK的ID列表，批量查询一次最多支持100个KeyId。可通过查询主密钥列表接口获取或在控制台 CMK 列表查看。</p>
      */
     public String [] getKeyIds() {
         return this.KeyIds;
     }
 
     /**
-     * Set 查询CMK的ID列表，批量查询一次最多支持100个KeyId
-     * @param KeyIds 查询CMK的ID列表，批量查询一次最多支持100个KeyId
+     * Set <p>查询CMK的ID列表，批量查询一次最多支持100个KeyId。可通过查询主密钥列表接口获取或在控制台 CMK 列表查看。</p>
+     * @param KeyIds <p>查询CMK的ID列表，批量查询一次最多支持100个KeyId。可通过查询主密钥列表接口获取或在控制台 CMK 列表查看。</p>
      */
     public void setKeyIds(String [] KeyIds) {
         this.KeyIds = KeyIds;
     }
 
     /**
-     * Get 可信服务成员账号信息,当前账号时管理员或者委派管理员时有效。 
-     * @return MemberAccount 可信服务成员账号信息,当前账号时管理员或者委派管理员时有效。
+     * Get <p>可信服务成员账号信息,当前账号时管理员或者委派管理员时有效。</p> 
+     * @return MemberAccount <p>可信服务成员账号信息,当前账号时管理员或者委派管理员时有效。</p>
      */
     public MemberAccount getMemberAccount() {
         return this.MemberAccount;
     }
 
     /**
-     * Set 可信服务成员账号信息,当前账号时管理员或者委派管理员时有效。
-     * @param MemberAccount 可信服务成员账号信息,当前账号时管理员或者委派管理员时有效。
+     * Set <p>可信服务成员账号信息,当前账号时管理员或者委派管理员时有效。</p>
+     * @param MemberAccount <p>可信服务成员账号信息,当前账号时管理员或者委派管理员时有效。</p>
      */
     public void setMemberAccount(MemberAccount MemberAccount) {
         this.MemberAccount = MemberAccount;

@@ -24,166 +24,161 @@ import java.util.HashMap;
 public class ImportDataKeyRequest extends AbstractModel {
 
     /**
-    * 数据密钥的名称
+    * <p>数据密钥的名称</p>
     */
     @SerializedName("DataKeyName")
     @Expose
     private String DataKeyName;
 
     /**
-    * 如果导入的是明文数据密钥，则是base64 转换后的明文数据密钥，  如果导入的是密文数据密钥，则是由KMS GenerateDataKey接口生成的密文数据密钥。
+    * <p>如果导入的是明文数据密钥，则是base64 转换后的明文数据密钥，  如果导入的是密文数据密钥，则是由KMS GenerateDataKey接口生成的密文数据密钥。</p>
     */
     @SerializedName("ImportKeyMaterial")
     @Expose
     private String ImportKeyMaterial;
 
     /**
-    * 1:密文导入(由KMS接口生成的密文数据密钥)，2:明文导入。
+    * <p>1:密文导入(由KMS接口生成的密文数据密钥)，2:明文导入。</p>
     */
     @SerializedName("ImportType")
     @Expose
     private Long ImportType;
 
     /**
-    * 数据密钥 的描述，最大100字节
+    * <p>数据密钥 的描述，最大100字节</p>
     */
     @SerializedName("Description")
     @Expose
     private String Description;
 
     /**
-    * 当导入密文数据密钥时，无需传入根密钥,如果传入会校验此KeyId是否和密文中一致。
-当导入明文数据密钥，KeyId 不能为空，会根据指定的根密钥加密数据密钥。
+    * <p>当导入密文数据密钥时，无需传入根密钥,如果传入会校验此KeyId是否和密文中一致。<br>当导入明文数据密钥，KeyId 不能为空，会根据指定的根密钥加密数据密钥。</p>
     */
     @SerializedName("KeyId")
     @Expose
     private String KeyId;
 
     /**
-    * KMS 独享版对应的 HSM 集群 ID。如果指定HsmClusterId，表明根密钥在此集群里，会校验KeyId是否和HsmClusterId对应。
+    * <p>KMS 独享版对应的 HSM 集群 ID。如果指定HsmClusterId，表明根密钥在此集群里，会校验KeyId是否和HsmClusterId对应。HsmClusterId可通过查询 HSM 集群列表接口获取或在控制台查看</p>
     */
     @SerializedName("HsmClusterId")
     @Expose
     private String HsmClusterId;
 
     /**
-    * 标签列表
+    * <p>标签列表</p>
     */
     @SerializedName("Tags")
     @Expose
     private Tag [] Tags;
 
     /**
-     * Get 数据密钥的名称 
-     * @return DataKeyName 数据密钥的名称
+     * Get <p>数据密钥的名称</p> 
+     * @return DataKeyName <p>数据密钥的名称</p>
      */
     public String getDataKeyName() {
         return this.DataKeyName;
     }
 
     /**
-     * Set 数据密钥的名称
-     * @param DataKeyName 数据密钥的名称
+     * Set <p>数据密钥的名称</p>
+     * @param DataKeyName <p>数据密钥的名称</p>
      */
     public void setDataKeyName(String DataKeyName) {
         this.DataKeyName = DataKeyName;
     }
 
     /**
-     * Get 如果导入的是明文数据密钥，则是base64 转换后的明文数据密钥，  如果导入的是密文数据密钥，则是由KMS GenerateDataKey接口生成的密文数据密钥。 
-     * @return ImportKeyMaterial 如果导入的是明文数据密钥，则是base64 转换后的明文数据密钥，  如果导入的是密文数据密钥，则是由KMS GenerateDataKey接口生成的密文数据密钥。
+     * Get <p>如果导入的是明文数据密钥，则是base64 转换后的明文数据密钥，  如果导入的是密文数据密钥，则是由KMS GenerateDataKey接口生成的密文数据密钥。</p> 
+     * @return ImportKeyMaterial <p>如果导入的是明文数据密钥，则是base64 转换后的明文数据密钥，  如果导入的是密文数据密钥，则是由KMS GenerateDataKey接口生成的密文数据密钥。</p>
      */
     public String getImportKeyMaterial() {
         return this.ImportKeyMaterial;
     }
 
     /**
-     * Set 如果导入的是明文数据密钥，则是base64 转换后的明文数据密钥，  如果导入的是密文数据密钥，则是由KMS GenerateDataKey接口生成的密文数据密钥。
-     * @param ImportKeyMaterial 如果导入的是明文数据密钥，则是base64 转换后的明文数据密钥，  如果导入的是密文数据密钥，则是由KMS GenerateDataKey接口生成的密文数据密钥。
+     * Set <p>如果导入的是明文数据密钥，则是base64 转换后的明文数据密钥，  如果导入的是密文数据密钥，则是由KMS GenerateDataKey接口生成的密文数据密钥。</p>
+     * @param ImportKeyMaterial <p>如果导入的是明文数据密钥，则是base64 转换后的明文数据密钥，  如果导入的是密文数据密钥，则是由KMS GenerateDataKey接口生成的密文数据密钥。</p>
      */
     public void setImportKeyMaterial(String ImportKeyMaterial) {
         this.ImportKeyMaterial = ImportKeyMaterial;
     }
 
     /**
-     * Get 1:密文导入(由KMS接口生成的密文数据密钥)，2:明文导入。 
-     * @return ImportType 1:密文导入(由KMS接口生成的密文数据密钥)，2:明文导入。
+     * Get <p>1:密文导入(由KMS接口生成的密文数据密钥)，2:明文导入。</p> 
+     * @return ImportType <p>1:密文导入(由KMS接口生成的密文数据密钥)，2:明文导入。</p>
      */
     public Long getImportType() {
         return this.ImportType;
     }
 
     /**
-     * Set 1:密文导入(由KMS接口生成的密文数据密钥)，2:明文导入。
-     * @param ImportType 1:密文导入(由KMS接口生成的密文数据密钥)，2:明文导入。
+     * Set <p>1:密文导入(由KMS接口生成的密文数据密钥)，2:明文导入。</p>
+     * @param ImportType <p>1:密文导入(由KMS接口生成的密文数据密钥)，2:明文导入。</p>
      */
     public void setImportType(Long ImportType) {
         this.ImportType = ImportType;
     }
 
     /**
-     * Get 数据密钥 的描述，最大100字节 
-     * @return Description 数据密钥 的描述，最大100字节
+     * Get <p>数据密钥 的描述，最大100字节</p> 
+     * @return Description <p>数据密钥 的描述，最大100字节</p>
      */
     public String getDescription() {
         return this.Description;
     }
 
     /**
-     * Set 数据密钥 的描述，最大100字节
-     * @param Description 数据密钥 的描述，最大100字节
+     * Set <p>数据密钥 的描述，最大100字节</p>
+     * @param Description <p>数据密钥 的描述，最大100字节</p>
      */
     public void setDescription(String Description) {
         this.Description = Description;
     }
 
     /**
-     * Get 当导入密文数据密钥时，无需传入根密钥,如果传入会校验此KeyId是否和密文中一致。
-当导入明文数据密钥，KeyId 不能为空，会根据指定的根密钥加密数据密钥。 
-     * @return KeyId 当导入密文数据密钥时，无需传入根密钥,如果传入会校验此KeyId是否和密文中一致。
-当导入明文数据密钥，KeyId 不能为空，会根据指定的根密钥加密数据密钥。
+     * Get <p>当导入密文数据密钥时，无需传入根密钥,如果传入会校验此KeyId是否和密文中一致。<br>当导入明文数据密钥，KeyId 不能为空，会根据指定的根密钥加密数据密钥。</p> 
+     * @return KeyId <p>当导入密文数据密钥时，无需传入根密钥,如果传入会校验此KeyId是否和密文中一致。<br>当导入明文数据密钥，KeyId 不能为空，会根据指定的根密钥加密数据密钥。</p>
      */
     public String getKeyId() {
         return this.KeyId;
     }
 
     /**
-     * Set 当导入密文数据密钥时，无需传入根密钥,如果传入会校验此KeyId是否和密文中一致。
-当导入明文数据密钥，KeyId 不能为空，会根据指定的根密钥加密数据密钥。
-     * @param KeyId 当导入密文数据密钥时，无需传入根密钥,如果传入会校验此KeyId是否和密文中一致。
-当导入明文数据密钥，KeyId 不能为空，会根据指定的根密钥加密数据密钥。
+     * Set <p>当导入密文数据密钥时，无需传入根密钥,如果传入会校验此KeyId是否和密文中一致。<br>当导入明文数据密钥，KeyId 不能为空，会根据指定的根密钥加密数据密钥。</p>
+     * @param KeyId <p>当导入密文数据密钥时，无需传入根密钥,如果传入会校验此KeyId是否和密文中一致。<br>当导入明文数据密钥，KeyId 不能为空，会根据指定的根密钥加密数据密钥。</p>
      */
     public void setKeyId(String KeyId) {
         this.KeyId = KeyId;
     }
 
     /**
-     * Get KMS 独享版对应的 HSM 集群 ID。如果指定HsmClusterId，表明根密钥在此集群里，会校验KeyId是否和HsmClusterId对应。 
-     * @return HsmClusterId KMS 独享版对应的 HSM 集群 ID。如果指定HsmClusterId，表明根密钥在此集群里，会校验KeyId是否和HsmClusterId对应。
+     * Get <p>KMS 独享版对应的 HSM 集群 ID。如果指定HsmClusterId，表明根密钥在此集群里，会校验KeyId是否和HsmClusterId对应。HsmClusterId可通过查询 HSM 集群列表接口获取或在控制台查看</p> 
+     * @return HsmClusterId <p>KMS 独享版对应的 HSM 集群 ID。如果指定HsmClusterId，表明根密钥在此集群里，会校验KeyId是否和HsmClusterId对应。HsmClusterId可通过查询 HSM 集群列表接口获取或在控制台查看</p>
      */
     public String getHsmClusterId() {
         return this.HsmClusterId;
     }
 
     /**
-     * Set KMS 独享版对应的 HSM 集群 ID。如果指定HsmClusterId，表明根密钥在此集群里，会校验KeyId是否和HsmClusterId对应。
-     * @param HsmClusterId KMS 独享版对应的 HSM 集群 ID。如果指定HsmClusterId，表明根密钥在此集群里，会校验KeyId是否和HsmClusterId对应。
+     * Set <p>KMS 独享版对应的 HSM 集群 ID。如果指定HsmClusterId，表明根密钥在此集群里，会校验KeyId是否和HsmClusterId对应。HsmClusterId可通过查询 HSM 集群列表接口获取或在控制台查看</p>
+     * @param HsmClusterId <p>KMS 独享版对应的 HSM 集群 ID。如果指定HsmClusterId，表明根密钥在此集群里，会校验KeyId是否和HsmClusterId对应。HsmClusterId可通过查询 HSM 集群列表接口获取或在控制台查看</p>
      */
     public void setHsmClusterId(String HsmClusterId) {
         this.HsmClusterId = HsmClusterId;
     }
 
     /**
-     * Get 标签列表 
-     * @return Tags 标签列表
+     * Get <p>标签列表</p> 
+     * @return Tags <p>标签列表</p>
      */
     public Tag [] getTags() {
         return this.Tags;
     }
 
     /**
-     * Set 标签列表
-     * @param Tags 标签列表
+     * Set <p>标签列表</p>
+     * @param Tags <p>标签列表</p>
      */
     public void setTags(Tag [] Tags) {
         this.Tags = Tags;

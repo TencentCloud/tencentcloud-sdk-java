@@ -283,7 +283,7 @@ public class DescribeNDRDataLeakOutAlertDetailResponse extends AbstractModel {
     private String HttpResponseBody;
 
     /**
-    * 敏感数据条目
+    * <p>json 格式的敏感数据条目列表：[{&quot;Data&quot;:&quot;Dyx****1013&quot;,&quot;Type&quot;:900009,&quot;Fingerprint&quot;:&quot;f1:3c9a4e0b7d21a6f58e1c9d02b4a7b07d&quot;,&quot;PlaintextSupported&quot;:true}]；Fingerprint 为敏感值指纹，PlaintextSupported 表示服务端是否具备还原资格（不含授权状态）</p>
     */
     @SerializedName("LeakDataEntries")
     @Expose
@@ -903,16 +903,16 @@ public class DescribeNDRDataLeakOutAlertDetailResponse extends AbstractModel {
     }
 
     /**
-     * Get 敏感数据条目 
-     * @return LeakDataEntries 敏感数据条目
+     * Get <p>json 格式的敏感数据条目列表：[{&quot;Data&quot;:&quot;Dyx****1013&quot;,&quot;Type&quot;:900009,&quot;Fingerprint&quot;:&quot;f1:3c9a4e0b7d21a6f58e1c9d02b4a7b07d&quot;,&quot;PlaintextSupported&quot;:true}]；Fingerprint 为敏感值指纹，PlaintextSupported 表示服务端是否具备还原资格（不含授权状态）</p> 
+     * @return LeakDataEntries <p>json 格式的敏感数据条目列表：[{&quot;Data&quot;:&quot;Dyx****1013&quot;,&quot;Type&quot;:900009,&quot;Fingerprint&quot;:&quot;f1:3c9a4e0b7d21a6f58e1c9d02b4a7b07d&quot;,&quot;PlaintextSupported&quot;:true}]；Fingerprint 为敏感值指纹，PlaintextSupported 表示服务端是否具备还原资格（不含授权状态）</p>
      */
     public String getLeakDataEntries() {
         return this.LeakDataEntries;
     }
 
     /**
-     * Set 敏感数据条目
-     * @param LeakDataEntries 敏感数据条目
+     * Set <p>json 格式的敏感数据条目列表：[{&quot;Data&quot;:&quot;Dyx****1013&quot;,&quot;Type&quot;:900009,&quot;Fingerprint&quot;:&quot;f1:3c9a4e0b7d21a6f58e1c9d02b4a7b07d&quot;,&quot;PlaintextSupported&quot;:true}]；Fingerprint 为敏感值指纹，PlaintextSupported 表示服务端是否具备还原资格（不含授权状态）</p>
+     * @param LeakDataEntries <p>json 格式的敏感数据条目列表：[{&quot;Data&quot;:&quot;Dyx****1013&quot;,&quot;Type&quot;:900009,&quot;Fingerprint&quot;:&quot;f1:3c9a4e0b7d21a6f58e1c9d02b4a7b07d&quot;,&quot;PlaintextSupported&quot;:true}]；Fingerprint 为敏感值指纹，PlaintextSupported 表示服务端是否具备还原资格（不含授权状态）</p>
      */
     public void setLeakDataEntries(String LeakDataEntries) {
         this.LeakDataEntries = LeakDataEntries;

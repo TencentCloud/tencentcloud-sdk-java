@@ -24,138 +24,138 @@ import java.util.HashMap;
 public class InputCreateNameListFront extends AbstractModel {
 
     /**
-    * 名单名称
+    * <p>名单名称</p>
     */
     @SerializedName("ListName")
     @Expose
     private String ListName;
 
     /**
-    * 名单类型 [1 黑名单 2白名单]
+    * <p>名单类型 [1 黑名单 2白名单]</p>
     */
     @SerializedName("ListType")
     @Expose
     private Long ListType;
 
     /**
-    * 数据类型[1 手机号 2 qqOpenId 3 2echatOpenId 4 ip 6 idfa 7 imei]
+    * <p>数据类型</p><p>枚举值：</p><ul><li>1： 手机号</li><li>2： qqOpenId</li><li>3： wechatOpenId</li><li>4： ip</li><li>6： idfa</li><li>7： imei</li></ul>
     */
     @SerializedName("DataType")
     @Expose
     private Long DataType;
 
     /**
-    * 描述
+    * <p>描述</p>
     */
     @SerializedName("Remark")
     @Expose
     private String Remark;
 
     /**
-    * 加密类型[0 无需加密 1 MD5加密 2 SHA256加密]
+    * <p>加密类型[0 无需加密 1 MD5加密 2 SHA256加密]</p>
     */
     @SerializedName("EncryptionType")
     @Expose
     private Long EncryptionType;
 
     /**
-    * 场景Code，all_scene代表全部场景
+    * <p>场景Code，all_scene代表全部场景</p>
     */
     @SerializedName("SceneCode")
     @Expose
     private String SceneCode;
 
     /**
-     * Get 名单名称 
-     * @return ListName 名单名称
+     * Get <p>名单名称</p> 
+     * @return ListName <p>名单名称</p>
      */
     public String getListName() {
         return this.ListName;
     }
 
     /**
-     * Set 名单名称
-     * @param ListName 名单名称
+     * Set <p>名单名称</p>
+     * @param ListName <p>名单名称</p>
      */
     public void setListName(String ListName) {
         this.ListName = ListName;
     }
 
     /**
-     * Get 名单类型 [1 黑名单 2白名单] 
-     * @return ListType 名单类型 [1 黑名单 2白名单]
+     * Get <p>名单类型 [1 黑名单 2白名单]</p> 
+     * @return ListType <p>名单类型 [1 黑名单 2白名单]</p>
      */
     public Long getListType() {
         return this.ListType;
     }
 
     /**
-     * Set 名单类型 [1 黑名单 2白名单]
-     * @param ListType 名单类型 [1 黑名单 2白名单]
+     * Set <p>名单类型 [1 黑名单 2白名单]</p>
+     * @param ListType <p>名单类型 [1 黑名单 2白名单]</p>
      */
     public void setListType(Long ListType) {
         this.ListType = ListType;
     }
 
     /**
-     * Get 数据类型[1 手机号 2 qqOpenId 3 2echatOpenId 4 ip 6 idfa 7 imei] 
-     * @return DataType 数据类型[1 手机号 2 qqOpenId 3 2echatOpenId 4 ip 6 idfa 7 imei]
+     * Get <p>数据类型</p><p>枚举值：</p><ul><li>1： 手机号</li><li>2： qqOpenId</li><li>3： wechatOpenId</li><li>4： ip</li><li>6： idfa</li><li>7： imei</li></ul> 
+     * @return DataType <p>数据类型</p><p>枚举值：</p><ul><li>1： 手机号</li><li>2： qqOpenId</li><li>3： wechatOpenId</li><li>4： ip</li><li>6： idfa</li><li>7： imei</li></ul>
      */
     public Long getDataType() {
         return this.DataType;
     }
 
     /**
-     * Set 数据类型[1 手机号 2 qqOpenId 3 2echatOpenId 4 ip 6 idfa 7 imei]
-     * @param DataType 数据类型[1 手机号 2 qqOpenId 3 2echatOpenId 4 ip 6 idfa 7 imei]
+     * Set <p>数据类型</p><p>枚举值：</p><ul><li>1： 手机号</li><li>2： qqOpenId</li><li>3： wechatOpenId</li><li>4： ip</li><li>6： idfa</li><li>7： imei</li></ul>
+     * @param DataType <p>数据类型</p><p>枚举值：</p><ul><li>1： 手机号</li><li>2： qqOpenId</li><li>3： wechatOpenId</li><li>4： ip</li><li>6： idfa</li><li>7： imei</li></ul>
      */
     public void setDataType(Long DataType) {
         this.DataType = DataType;
     }
 
     /**
-     * Get 描述 
-     * @return Remark 描述
+     * Get <p>描述</p> 
+     * @return Remark <p>描述</p>
      */
     public String getRemark() {
         return this.Remark;
     }
 
     /**
-     * Set 描述
-     * @param Remark 描述
+     * Set <p>描述</p>
+     * @param Remark <p>描述</p>
      */
     public void setRemark(String Remark) {
         this.Remark = Remark;
     }
 
     /**
-     * Get 加密类型[0 无需加密 1 MD5加密 2 SHA256加密] 
-     * @return EncryptionType 加密类型[0 无需加密 1 MD5加密 2 SHA256加密]
+     * Get <p>加密类型[0 无需加密 1 MD5加密 2 SHA256加密]</p> 
+     * @return EncryptionType <p>加密类型[0 无需加密 1 MD5加密 2 SHA256加密]</p>
      */
     public Long getEncryptionType() {
         return this.EncryptionType;
     }
 
     /**
-     * Set 加密类型[0 无需加密 1 MD5加密 2 SHA256加密]
-     * @param EncryptionType 加密类型[0 无需加密 1 MD5加密 2 SHA256加密]
+     * Set <p>加密类型[0 无需加密 1 MD5加密 2 SHA256加密]</p>
+     * @param EncryptionType <p>加密类型[0 无需加密 1 MD5加密 2 SHA256加密]</p>
      */
     public void setEncryptionType(Long EncryptionType) {
         this.EncryptionType = EncryptionType;
     }
 
     /**
-     * Get 场景Code，all_scene代表全部场景 
-     * @return SceneCode 场景Code，all_scene代表全部场景
+     * Get <p>场景Code，all_scene代表全部场景</p> 
+     * @return SceneCode <p>场景Code，all_scene代表全部场景</p>
      */
     public String getSceneCode() {
         return this.SceneCode;
     }
 
     /**
-     * Set 场景Code，all_scene代表全部场景
-     * @param SceneCode 场景Code，all_scene代表全部场景
+     * Set <p>场景Code，all_scene代表全部场景</p>
+     * @param SceneCode <p>场景Code，all_scene代表全部场景</p>
      */
     public void setSceneCode(String SceneCode) {
         this.SceneCode = SceneCode;

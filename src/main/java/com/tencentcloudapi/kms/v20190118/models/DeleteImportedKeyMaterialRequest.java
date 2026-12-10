@@ -24,23 +24,23 @@ import java.util.HashMap;
 public class DeleteImportedKeyMaterialRequest extends AbstractModel {
 
     /**
-    * 指定需要删除密钥材料的EXTERNAL CMK。
+    * <p>指定需要删除密钥材料的EXTERNAL CMK。可通过查询主密钥列表接口获取或在控制台 CMK 列表查看。</p>
     */
     @SerializedName("KeyId")
     @Expose
     private String KeyId;
 
     /**
-     * Get 指定需要删除密钥材料的EXTERNAL CMK。 
-     * @return KeyId 指定需要删除密钥材料的EXTERNAL CMK。
+     * Get <p>指定需要删除密钥材料的EXTERNAL CMK。可通过查询主密钥列表接口获取或在控制台 CMK 列表查看。</p> 
+     * @return KeyId <p>指定需要删除密钥材料的EXTERNAL CMK。可通过查询主密钥列表接口获取或在控制台 CMK 列表查看。</p>
      */
     public String getKeyId() {
         return this.KeyId;
     }
 
     /**
-     * Set 指定需要删除密钥材料的EXTERNAL CMK。
-     * @param KeyId 指定需要删除密钥材料的EXTERNAL CMK。
+     * Set <p>指定需要删除密钥材料的EXTERNAL CMK。可通过查询主密钥列表接口获取或在控制台 CMK 列表查看。</p>
+     * @param KeyId <p>指定需要删除密钥材料的EXTERNAL CMK。可通过查询主密钥列表接口获取或在控制台 CMK 列表查看。</p>
      */
     public void setKeyId(String KeyId) {
         this.KeyId = KeyId;

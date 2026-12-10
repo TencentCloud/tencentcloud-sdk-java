@@ -24,14 +24,14 @@ import java.util.HashMap;
 public class ListDataKeysResponse extends AbstractModel {
 
     /**
-    * 数据密钥Id列表数组
+    * <p>数据密钥Id列表数组</p>
     */
     @SerializedName("DataKeys")
     @Expose
     private DataKey [] DataKeys;
 
     /**
-    * 数据密钥的总数量
+    * <p>数据密钥的总数量</p>
     */
     @SerializedName("TotalCount")
     @Expose
@@ -45,32 +45,32 @@ public class ListDataKeysResponse extends AbstractModel {
     private String RequestId;
 
     /**
-     * Get 数据密钥Id列表数组 
-     * @return DataKeys 数据密钥Id列表数组
+     * Get <p>数据密钥Id列表数组</p> 
+     * @return DataKeys <p>数据密钥Id列表数组</p>
      */
     public DataKey [] getDataKeys() {
         return this.DataKeys;
     }
 
     /**
-     * Set 数据密钥Id列表数组
-     * @param DataKeys 数据密钥Id列表数组
+     * Set <p>数据密钥Id列表数组</p>
+     * @param DataKeys <p>数据密钥Id列表数组</p>
      */
     public void setDataKeys(DataKey [] DataKeys) {
         this.DataKeys = DataKeys;
     }
 
     /**
-     * Get 数据密钥的总数量 
-     * @return TotalCount 数据密钥的总数量
+     * Get <p>数据密钥的总数量</p> 
+     * @return TotalCount <p>数据密钥的总数量</p>
      */
     public Long getTotalCount() {
         return this.TotalCount;
     }
 
     /**
-     * Set 数据密钥的总数量
-     * @param TotalCount 数据密钥的总数量
+     * Set <p>数据密钥的总数量</p>
+     * @param TotalCount <p>数据密钥的总数量</p>
      */
     public void setTotalCount(Long TotalCount) {
         this.TotalCount = TotalCount;

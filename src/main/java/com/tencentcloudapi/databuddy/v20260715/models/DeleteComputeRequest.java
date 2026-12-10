@@ -38,13 +38,6 @@ public class DeleteComputeRequest extends AbstractModel {
     private String ComputeResourceId;
 
     /**
-    * [已废弃，请使用 ComputeResourceId] 计算资源 ID，可通过 ListComputes 接口获取（返回字段 Items[].BasicInfo.ResourceId）
-    */
-    @SerializedName("ResourceId")
-    @Expose
-    private String ResourceId;
-
-    /**
     * 是否强制删除
     */
     @SerializedName("ForceDelete")
@@ -84,22 +77,6 @@ public class DeleteComputeRequest extends AbstractModel {
     }
 
     /**
-     * Get [已废弃，请使用 ComputeResourceId] 计算资源 ID，可通过 ListComputes 接口获取（返回字段 Items[].BasicInfo.ResourceId） 
-     * @return ResourceId [已废弃，请使用 ComputeResourceId] 计算资源 ID，可通过 ListComputes 接口获取（返回字段 Items[].BasicInfo.ResourceId）
-     */
-    public String getResourceId() {
-        return this.ResourceId;
-    }
-
-    /**
-     * Set [已废弃，请使用 ComputeResourceId] 计算资源 ID，可通过 ListComputes 接口获取（返回字段 Items[].BasicInfo.ResourceId）
-     * @param ResourceId [已废弃，请使用 ComputeResourceId] 计算资源 ID，可通过 ListComputes 接口获取（返回字段 Items[].BasicInfo.ResourceId）
-     */
-    public void setResourceId(String ResourceId) {
-        this.ResourceId = ResourceId;
-    }
-
-    /**
      * Get 是否强制删除 
      * @return ForceDelete 是否强制删除
      */
@@ -129,9 +106,6 @@ public class DeleteComputeRequest extends AbstractModel {
         if (source.ComputeResourceId != null) {
             this.ComputeResourceId = new String(source.ComputeResourceId);
         }
-        if (source.ResourceId != null) {
-            this.ResourceId = new String(source.ResourceId);
-        }
         if (source.ForceDelete != null) {
             this.ForceDelete = new Boolean(source.ForceDelete);
         }
@@ -144,7 +118,6 @@ public class DeleteComputeRequest extends AbstractModel {
     public void toMap(HashMap<String, String> map, String prefix) {
         this.setParamSimple(map, prefix + "WorkspaceId", this.WorkspaceId);
         this.setParamSimple(map, prefix + "ComputeResourceId", this.ComputeResourceId);
-        this.setParamSimple(map, prefix + "ResourceId", this.ResourceId);
         this.setParamSimple(map, prefix + "ForceDelete", this.ForceDelete);
 
     }

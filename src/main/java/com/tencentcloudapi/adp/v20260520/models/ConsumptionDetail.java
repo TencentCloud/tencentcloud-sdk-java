@@ -73,6 +73,20 @@ public class ConsumptionDetail extends AbstractModel {
     private String UserName;
 
     /**
+    * <p>明细所属空间 ID，无空间归属时为空</p>
+    */
+    @SerializedName("SpaceId")
+    @Expose
+    private String SpaceId;
+
+    /**
+    * <p>明细对应的原始资源 ID，无资源归属时为空</p>
+    */
+    @SerializedName("ResourceId")
+    @Expose
+    private String ResourceId;
+
+    /**
      * Get <p>消耗分类（类型/目标/场景/套餐包）</p> 
      * @return Classification <p>消耗分类（类型/目标/场景/套餐包）</p>
      */
@@ -184,6 +198,38 @@ public class ConsumptionDetail extends AbstractModel {
         this.UserName = UserName;
     }
 
+    /**
+     * Get <p>明细所属空间 ID，无空间归属时为空</p> 
+     * @return SpaceId <p>明细所属空间 ID，无空间归属时为空</p>
+     */
+    public String getSpaceId() {
+        return this.SpaceId;
+    }
+
+    /**
+     * Set <p>明细所属空间 ID，无空间归属时为空</p>
+     * @param SpaceId <p>明细所属空间 ID，无空间归属时为空</p>
+     */
+    public void setSpaceId(String SpaceId) {
+        this.SpaceId = SpaceId;
+    }
+
+    /**
+     * Get <p>明细对应的原始资源 ID，无资源归属时为空</p> 
+     * @return ResourceId <p>明细对应的原始资源 ID，无资源归属时为空</p>
+     */
+    public String getResourceId() {
+        return this.ResourceId;
+    }
+
+    /**
+     * Set <p>明细对应的原始资源 ID，无资源归属时为空</p>
+     * @param ResourceId <p>明细对应的原始资源 ID，无资源归属时为空</p>
+     */
+    public void setResourceId(String ResourceId) {
+        this.ResourceId = ResourceId;
+    }
+
     public ConsumptionDetail() {
     }
 
@@ -213,6 +259,12 @@ public class ConsumptionDetail extends AbstractModel {
         if (source.UserName != null) {
             this.UserName = new String(source.UserName);
         }
+        if (source.SpaceId != null) {
+            this.SpaceId = new String(source.SpaceId);
+        }
+        if (source.ResourceId != null) {
+            this.ResourceId = new String(source.ResourceId);
+        }
     }
 
 
@@ -227,6 +279,8 @@ public class ConsumptionDetail extends AbstractModel {
         this.setParamSimple(map, prefix + "SpaceName", this.SpaceName);
         this.setParamObj(map, prefix + "Usage.", this.Usage);
         this.setParamSimple(map, prefix + "UserName", this.UserName);
+        this.setParamSimple(map, prefix + "SpaceId", this.SpaceId);
+        this.setParamSimple(map, prefix + "ResourceId", this.ResourceId);
 
     }
 }

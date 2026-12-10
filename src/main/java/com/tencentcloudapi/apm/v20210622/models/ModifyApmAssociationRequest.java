@@ -52,6 +52,13 @@ public class ModifyApmAssociationRequest extends AbstractModel {
     private String PeerId;
 
     /**
+    * <p>关联产品所在地域，如 TDEM 业务系统所在地域（例如 ap-shanghai）。该值写入关联记录，并决定 APM 回查该关联产品时请求的地域；为空时取公共参数 Region。ProductName 为 TDEM 时必填</p>
+    */
+    @SerializedName("PeerRegion")
+    @Expose
+    private String PeerRegion;
+
+    /**
     * <p>CKafka消息主题</p>
     */
     @SerializedName("Topic")
@@ -130,6 +137,22 @@ public class ModifyApmAssociationRequest extends AbstractModel {
     }
 
     /**
+     * Get <p>关联产品所在地域，如 TDEM 业务系统所在地域（例如 ap-shanghai）。该值写入关联记录，并决定 APM 回查该关联产品时请求的地域；为空时取公共参数 Region。ProductName 为 TDEM 时必填</p> 
+     * @return PeerRegion <p>关联产品所在地域，如 TDEM 业务系统所在地域（例如 ap-shanghai）。该值写入关联记录，并决定 APM 回查该关联产品时请求的地域；为空时取公共参数 Region。ProductName 为 TDEM 时必填</p>
+     */
+    public String getPeerRegion() {
+        return this.PeerRegion;
+    }
+
+    /**
+     * Set <p>关联产品所在地域，如 TDEM 业务系统所在地域（例如 ap-shanghai）。该值写入关联记录，并决定 APM 回查该关联产品时请求的地域；为空时取公共参数 Region。ProductName 为 TDEM 时必填</p>
+     * @param PeerRegion <p>关联产品所在地域，如 TDEM 业务系统所在地域（例如 ap-shanghai）。该值写入关联记录，并决定 APM 回查该关联产品时请求的地域；为空时取公共参数 Region。ProductName 为 TDEM 时必填</p>
+     */
+    public void setPeerRegion(String PeerRegion) {
+        this.PeerRegion = PeerRegion;
+    }
+
+    /**
      * Get <p>CKafka消息主题</p> 
      * @return Topic <p>CKafka消息主题</p>
      */
@@ -181,6 +204,9 @@ public class ModifyApmAssociationRequest extends AbstractModel {
         if (source.PeerId != null) {
             this.PeerId = new String(source.PeerId);
         }
+        if (source.PeerRegion != null) {
+            this.PeerRegion = new String(source.PeerRegion);
+        }
         if (source.Topic != null) {
             this.Topic = new String(source.Topic);
         }
@@ -198,6 +224,7 @@ public class ModifyApmAssociationRequest extends AbstractModel {
         this.setParamSimple(map, prefix + "Status", this.Status);
         this.setParamSimple(map, prefix + "InstanceId", this.InstanceId);
         this.setParamSimple(map, prefix + "PeerId", this.PeerId);
+        this.setParamSimple(map, prefix + "PeerRegion", this.PeerRegion);
         this.setParamSimple(map, prefix + "Topic", this.Topic);
         this.setParamSimple(map, prefix + "MetricTopic", this.MetricTopic);
 

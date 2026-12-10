@@ -457,6 +457,17 @@ public class GoosefsClient extends AbstractClient{
     }
 
     /**
+     *列出所有 GooseFS 集群
+     * @param req ListClustersRequest
+     * @return ListClustersResponse
+     * @throws TencentCloudSDKException
+     */
+    public ListClustersResponse ListClusters(ListClustersRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "ListClusters", ListClustersResponse.class);
+    }
+
+    /**
      *列出该集群下所有预热任务。注意，该接口需要 GooseFS 集群版本 ≥ 1.5.1。
      * @param req ListLoadTasksRequest
      * @return ListLoadTasksResponse

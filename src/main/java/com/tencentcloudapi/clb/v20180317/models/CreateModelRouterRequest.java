@@ -185,7 +185,7 @@ public class CreateModelRouterRequest extends AbstractModel {
     private RealtimeConfig RealtimeConfig;
 
     /**
-    * <p>推理总时限，单位秒，取值 1～900，不传默认 300</p><p>取值范围：[30, 900]</p><p>默认值：300</p>
+    * <p>推理时限，单位秒，取值 1～900，不传默认 300</p><p>取值范围：[30, 900]</p><p>默认值：300</p>
     */
     @SerializedName("InferenceTimeoutSeconds")
     @Expose
@@ -560,16 +560,16 @@ public class CreateModelRouterRequest extends AbstractModel {
     }
 
     /**
-     * Get <p>推理总时限，单位秒，取值 1～900，不传默认 300</p><p>取值范围：[30, 900]</p><p>默认值：300</p> 
-     * @return InferenceTimeoutSeconds <p>推理总时限，单位秒，取值 1～900，不传默认 300</p><p>取值范围：[30, 900]</p><p>默认值：300</p>
+     * Get <p>推理时限，单位秒，取值 1～900，不传默认 300</p><p>取值范围：[30, 900]</p><p>默认值：300</p> 
+     * @return InferenceTimeoutSeconds <p>推理时限，单位秒，取值 1～900，不传默认 300</p><p>取值范围：[30, 900]</p><p>默认值：300</p>
      */
     public Long getInferenceTimeoutSeconds() {
         return this.InferenceTimeoutSeconds;
     }
 
     /**
-     * Set <p>推理总时限，单位秒，取值 1～900，不传默认 300</p><p>取值范围：[30, 900]</p><p>默认值：300</p>
-     * @param InferenceTimeoutSeconds <p>推理总时限，单位秒，取值 1～900，不传默认 300</p><p>取值范围：[30, 900]</p><p>默认值：300</p>
+     * Set <p>推理时限，单位秒，取值 1～900，不传默认 300</p><p>取值范围：[30, 900]</p><p>默认值：300</p>
+     * @param InferenceTimeoutSeconds <p>推理时限，单位秒，取值 1～900，不传默认 300</p><p>取值范围：[30, 900]</p><p>默认值：300</p>
      */
     public void setInferenceTimeoutSeconds(Long InferenceTimeoutSeconds) {
         this.InferenceTimeoutSeconds = InferenceTimeoutSeconds;

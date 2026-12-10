@@ -38,6 +38,13 @@ public class RewriteItem extends AbstractModel {
     private String TargetModel;
 
     /**
+    * <p>模型输出模态。</p>
+    */
+    @SerializedName("Capability")
+    @Expose
+    private String Capability;
+
+    /**
      * Get <p>源模型名（重写规则的 key）。</p><p>特殊值 <code>default</code> 表示兜底规则（命中所有未显式列出的源模型）。</p> 
      * @return SourceModel <p>源模型名（重写规则的 key）。</p><p>特殊值 <code>default</code> 表示兜底规则（命中所有未显式列出的源模型）。</p>
      */
@@ -69,6 +76,22 @@ public class RewriteItem extends AbstractModel {
         this.TargetModel = TargetModel;
     }
 
+    /**
+     * Get <p>模型输出模态。</p> 
+     * @return Capability <p>模型输出模态。</p>
+     */
+    public String getCapability() {
+        return this.Capability;
+    }
+
+    /**
+     * Set <p>模型输出模态。</p>
+     * @param Capability <p>模型输出模态。</p>
+     */
+    public void setCapability(String Capability) {
+        this.Capability = Capability;
+    }
+
     public RewriteItem() {
     }
 
@@ -83,6 +106,9 @@ public class RewriteItem extends AbstractModel {
         if (source.TargetModel != null) {
             this.TargetModel = new String(source.TargetModel);
         }
+        if (source.Capability != null) {
+            this.Capability = new String(source.Capability);
+        }
     }
 
 
@@ -92,6 +118,7 @@ public class RewriteItem extends AbstractModel {
     public void toMap(HashMap<String, String> map, String prefix) {
         this.setParamSimple(map, prefix + "SourceModel", this.SourceModel);
         this.setParamSimple(map, prefix + "TargetModel", this.TargetModel);
+        this.setParamSimple(map, prefix + "Capability", this.Capability);
 
     }
 }

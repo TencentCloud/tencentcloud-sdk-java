@@ -45,6 +45,20 @@ public class PersonnelVisitCar extends AbstractModel {
     private String DriverNumber;
 
     /**
+    * 
+    */
+    @SerializedName("Id")
+    @Expose
+    private Long Id;
+
+    /**
+    * 
+    */
+    @SerializedName("CreateTime")
+    @Expose
+    private String CreateTime;
+
+    /**
      * Get 车牌号 
      * @return CarNumber 车牌号
      */
@@ -92,6 +106,38 @@ public class PersonnelVisitCar extends AbstractModel {
         this.DriverNumber = DriverNumber;
     }
 
+    /**
+     * Get  
+     * @return Id 
+     */
+    public Long getId() {
+        return this.Id;
+    }
+
+    /**
+     * Set 
+     * @param Id 
+     */
+    public void setId(Long Id) {
+        this.Id = Id;
+    }
+
+    /**
+     * Get  
+     * @return CreateTime 
+     */
+    public String getCreateTime() {
+        return this.CreateTime;
+    }
+
+    /**
+     * Set 
+     * @param CreateTime 
+     */
+    public void setCreateTime(String CreateTime) {
+        this.CreateTime = CreateTime;
+    }
+
     public PersonnelVisitCar() {
     }
 
@@ -109,6 +155,12 @@ public class PersonnelVisitCar extends AbstractModel {
         if (source.DriverNumber != null) {
             this.DriverNumber = new String(source.DriverNumber);
         }
+        if (source.Id != null) {
+            this.Id = new Long(source.Id);
+        }
+        if (source.CreateTime != null) {
+            this.CreateTime = new String(source.CreateTime);
+        }
     }
 
 
@@ -119,6 +171,8 @@ public class PersonnelVisitCar extends AbstractModel {
         this.setParamSimple(map, prefix + "CarNumber", this.CarNumber);
         this.setParamSimple(map, prefix + "DriverName", this.DriverName);
         this.setParamSimple(map, prefix + "DriverNumber", this.DriverNumber);
+        this.setParamSimple(map, prefix + "Id", this.Id);
+        this.setParamSimple(map, prefix + "CreateTime", this.CreateTime);
 
     }
 }

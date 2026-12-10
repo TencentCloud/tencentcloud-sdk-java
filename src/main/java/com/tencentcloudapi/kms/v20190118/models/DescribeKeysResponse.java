@@ -24,7 +24,7 @@ import java.util.HashMap;
 public class DescribeKeysResponse extends AbstractModel {
 
     /**
-    * 返回的属性信息列表
+    * <p>返回的属性信息列表</p>
     */
     @SerializedName("KeyMetadatas")
     @Expose
@@ -38,16 +38,16 @@ public class DescribeKeysResponse extends AbstractModel {
     private String RequestId;
 
     /**
-     * Get 返回的属性信息列表 
-     * @return KeyMetadatas 返回的属性信息列表
+     * Get <p>返回的属性信息列表</p> 
+     * @return KeyMetadatas <p>返回的属性信息列表</p>
      */
     public KeyMetadata [] getKeyMetadatas() {
         return this.KeyMetadatas;
     }
 
     /**
-     * Set 返回的属性信息列表
-     * @param KeyMetadatas 返回的属性信息列表
+     * Set <p>返回的属性信息列表</p>
+     * @param KeyMetadatas <p>返回的属性信息列表</p>
      */
     public void setKeyMetadatas(KeyMetadata [] KeyMetadatas) {
         this.KeyMetadatas = KeyMetadatas;

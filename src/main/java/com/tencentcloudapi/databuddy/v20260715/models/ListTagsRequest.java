@@ -31,7 +31,7 @@ public class ListTagsRequest extends AbstractModel {
     private String WorkspaceId;
 
     /**
-    * <p>标签ID列表（可选，精确过滤，多个ID用数组传入）</p><p>来源：ListTags 返回的 Items[].TagId 或 CreateTags 返回的 TagIds[]</p>
+    * <p>标签ID列表（可选，精确过滤，多个ID用数组传入）<br>来源：ListTags 返回的 Items[].TagId 或 CreateTags 返回的 TagIds[]</p>
     */
     @SerializedName("TagIds")
     @Expose
@@ -59,7 +59,7 @@ public class ListTagsRequest extends AbstractModel {
     private Long [] Types;
 
     /**
-    * <p>关键词（可选，模糊查询标签名称，优先级高于TagNames）</p>
+    * <p>已废弃，请使用Keyword。关键词（可选，模糊查询标签名称，优先级高于TagNames）</p>
     */
     @SerializedName("KeyWord")
     @Expose
@@ -115,6 +115,13 @@ public class ListTagsRequest extends AbstractModel {
     private Long PageSize;
 
     /**
+    * <p>关键词（可选，模糊查询标签名称，优先级高于TagNames）</p>
+    */
+    @SerializedName("Keyword")
+    @Expose
+    private String Keyword;
+
+    /**
      * Get <p>工作空间ID（必填）</p> 
      * @return WorkspaceId <p>工作空间ID（必填）</p>
      */
@@ -131,16 +138,16 @@ public class ListTagsRequest extends AbstractModel {
     }
 
     /**
-     * Get <p>标签ID列表（可选，精确过滤，多个ID用数组传入）</p><p>来源：ListTags 返回的 Items[].TagId 或 CreateTags 返回的 TagIds[]</p> 
-     * @return TagIds <p>标签ID列表（可选，精确过滤，多个ID用数组传入）</p><p>来源：ListTags 返回的 Items[].TagId 或 CreateTags 返回的 TagIds[]</p>
+     * Get <p>标签ID列表（可选，精确过滤，多个ID用数组传入）<br>来源：ListTags 返回的 Items[].TagId 或 CreateTags 返回的 TagIds[]</p> 
+     * @return TagIds <p>标签ID列表（可选，精确过滤，多个ID用数组传入）<br>来源：ListTags 返回的 Items[].TagId 或 CreateTags 返回的 TagIds[]</p>
      */
     public String [] getTagIds() {
         return this.TagIds;
     }
 
     /**
-     * Set <p>标签ID列表（可选，精确过滤，多个ID用数组传入）</p><p>来源：ListTags 返回的 Items[].TagId 或 CreateTags 返回的 TagIds[]</p>
-     * @param TagIds <p>标签ID列表（可选，精确过滤，多个ID用数组传入）</p><p>来源：ListTags 返回的 Items[].TagId 或 CreateTags 返回的 TagIds[]</p>
+     * Set <p>标签ID列表（可选，精确过滤，多个ID用数组传入）<br>来源：ListTags 返回的 Items[].TagId 或 CreateTags 返回的 TagIds[]</p>
+     * @param TagIds <p>标签ID列表（可选，精确过滤，多个ID用数组传入）<br>来源：ListTags 返回的 Items[].TagId 或 CreateTags 返回的 TagIds[]</p>
      */
     public void setTagIds(String [] TagIds) {
         this.TagIds = TagIds;
@@ -195,16 +202,16 @@ public class ListTagsRequest extends AbstractModel {
     }
 
     /**
-     * Get <p>关键词（可选，模糊查询标签名称，优先级高于TagNames）</p> 
-     * @return KeyWord <p>关键词（可选，模糊查询标签名称，优先级高于TagNames）</p>
+     * Get <p>已废弃，请使用Keyword。关键词（可选，模糊查询标签名称，优先级高于TagNames）</p> 
+     * @return KeyWord <p>已废弃，请使用Keyword。关键词（可选，模糊查询标签名称，优先级高于TagNames）</p>
      */
     public String getKeyWord() {
         return this.KeyWord;
     }
 
     /**
-     * Set <p>关键词（可选，模糊查询标签名称，优先级高于TagNames）</p>
-     * @param KeyWord <p>关键词（可选，模糊查询标签名称，优先级高于TagNames）</p>
+     * Set <p>已废弃，请使用Keyword。关键词（可选，模糊查询标签名称，优先级高于TagNames）</p>
+     * @param KeyWord <p>已废弃，请使用Keyword。关键词（可选，模糊查询标签名称，优先级高于TagNames）</p>
      */
     public void setKeyWord(String KeyWord) {
         this.KeyWord = KeyWord;
@@ -322,6 +329,22 @@ public class ListTagsRequest extends AbstractModel {
         this.PageSize = PageSize;
     }
 
+    /**
+     * Get <p>关键词（可选，模糊查询标签名称，优先级高于TagNames）</p> 
+     * @return Keyword <p>关键词（可选，模糊查询标签名称，优先级高于TagNames）</p>
+     */
+    public String getKeyword() {
+        return this.Keyword;
+    }
+
+    /**
+     * Set <p>关键词（可选，模糊查询标签名称，优先级高于TagNames）</p>
+     * @param Keyword <p>关键词（可选，模糊查询标签名称，优先级高于TagNames）</p>
+     */
+    public void setKeyword(String Keyword) {
+        this.Keyword = Keyword;
+    }
+
     public ListTagsRequest() {
     }
 
@@ -387,6 +410,9 @@ public class ListTagsRequest extends AbstractModel {
         if (source.PageSize != null) {
             this.PageSize = new Long(source.PageSize);
         }
+        if (source.Keyword != null) {
+            this.Keyword = new String(source.Keyword);
+        }
     }
 
 
@@ -407,6 +433,7 @@ public class ListTagsRequest extends AbstractModel {
         this.setParamSimple(map, prefix + "Shared", this.Shared);
         this.setParamSimple(map, prefix + "PageNumber", this.PageNumber);
         this.setParamSimple(map, prefix + "PageSize", this.PageSize);
+        this.setParamSimple(map, prefix + "Keyword", this.Keyword);
 
     }
 }

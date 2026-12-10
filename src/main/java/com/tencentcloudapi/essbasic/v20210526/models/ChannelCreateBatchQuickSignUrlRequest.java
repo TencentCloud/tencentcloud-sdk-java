@@ -136,6 +136,13 @@ public class ChannelCreateBatchQuickSignUrlRequest extends AbstractModel {
     private Long ExpiredOn;
 
     /**
+    * <p>批量签署场景下，是否跳过列表页，直接展示合同详情页。- true，跳过列表页- false (默认) 展示列表页</p>
+    */
+    @SerializedName("JumpToDetail")
+    @Expose
+    private Boolean JumpToDetail;
+
+    /**
      * Get <p>批量签署的流程签署人，其中姓名(ApproverName)、参与人类型(ApproverType)必传，手机号(ApproverMobile)和证件信息(ApproverIdCardType、ApproverIdCardNumber)可任选一种或全部传入。</p><ul><li>若为个人参与方：ApproverType:"PERSON"</li><li>若为企业参与方：ApproverType:"ORGANIZATION"。同时若签署方为saas企业员工， OrganizationName 参数需传入参与方企业名称。若签署方为渠道子客企业员工，除了 OrganizationName 还需要传 OpenId、OrganizationOpenId。（如果OrganizationOpenId对应子客企业已经认证激活，则可以省略OrganizationName参数）</li></ul><p>注:<br><code>1. 暂不支持签署人拖动签署控件功能，以及签批控件。</code><br><code>2. 当需要通过短信验证码签署时，手机号ApproverMobile需要与发起合同时填写的用户手机号一致。</code></p> 
      * @return FlowApproverInfo <p>批量签署的流程签署人，其中姓名(ApproverName)、参与人类型(ApproverType)必传，手机号(ApproverMobile)和证件信息(ApproverIdCardType、ApproverIdCardNumber)可任选一种或全部传入。</p><ul><li>若为个人参与方：ApproverType:"PERSON"</li><li>若为企业参与方：ApproverType:"ORGANIZATION"。同时若签署方为saas企业员工， OrganizationName 参数需传入参与方企业名称。若签署方为渠道子客企业员工，除了 OrganizationName 还需要传 OpenId、OrganizationOpenId。（如果OrganizationOpenId对应子客企业已经认证激活，则可以省略OrganizationName参数）</li></ul><p>注:<br><code>1. 暂不支持签署人拖动签署控件功能，以及签批控件。</code><br><code>2. 当需要通过短信验证码签署时，手机号ApproverMobile需要与发起合同时填写的用户手机号一致。</code></p>
      */
@@ -391,6 +398,22 @@ public class ChannelCreateBatchQuickSignUrlRequest extends AbstractModel {
         this.ExpiredOn = ExpiredOn;
     }
 
+    /**
+     * Get <p>批量签署场景下，是否跳过列表页，直接展示合同详情页。- true，跳过列表页- false (默认) 展示列表页</p> 
+     * @return JumpToDetail <p>批量签署场景下，是否跳过列表页，直接展示合同详情页。- true，跳过列表页- false (默认) 展示列表页</p>
+     */
+    public Boolean getJumpToDetail() {
+        return this.JumpToDetail;
+    }
+
+    /**
+     * Set <p>批量签署场景下，是否跳过列表页，直接展示合同详情页。- true，跳过列表页- false (默认) 展示列表页</p>
+     * @param JumpToDetail <p>批量签署场景下，是否跳过列表页，直接展示合同详情页。- true，跳过列表页- false (默认) 展示列表页</p>
+     */
+    public void setJumpToDetail(Boolean JumpToDetail) {
+        this.JumpToDetail = JumpToDetail;
+    }
+
     public ChannelCreateBatchQuickSignUrlRequest() {
     }
 
@@ -456,6 +479,9 @@ public class ChannelCreateBatchQuickSignUrlRequest extends AbstractModel {
         if (source.ExpiredOn != null) {
             this.ExpiredOn = new Long(source.ExpiredOn);
         }
+        if (source.JumpToDetail != null) {
+            this.JumpToDetail = new Boolean(source.JumpToDetail);
+        }
     }
 
 
@@ -479,6 +505,7 @@ public class ChannelCreateBatchQuickSignUrlRequest extends AbstractModel {
         this.setParamObj(map, prefix + "PresetApproverInfo.", this.PresetApproverInfo);
         this.setParamSimple(map, prefix + "CanSkipReadFlow", this.CanSkipReadFlow);
         this.setParamSimple(map, prefix + "ExpiredOn", this.ExpiredOn);
+        this.setParamSimple(map, prefix + "JumpToDetail", this.JumpToDetail);
 
     }
 }

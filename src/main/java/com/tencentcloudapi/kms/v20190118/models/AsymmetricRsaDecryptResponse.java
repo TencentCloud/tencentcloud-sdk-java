@@ -24,14 +24,14 @@ import java.util.HashMap;
 public class AsymmetricRsaDecryptResponse extends AbstractModel {
 
     /**
-    * CMK的唯一标识
+    * <p>CMK的唯一标识</p>
     */
     @SerializedName("KeyId")
     @Expose
     private String KeyId;
 
     /**
-    * 解密后的明文，base64编码
+    * <p>解密后的明文，base64编码</p>
     */
     @SerializedName("Plaintext")
     @Expose
@@ -45,32 +45,32 @@ public class AsymmetricRsaDecryptResponse extends AbstractModel {
     private String RequestId;
 
     /**
-     * Get CMK的唯一标识 
-     * @return KeyId CMK的唯一标识
+     * Get <p>CMK的唯一标识</p> 
+     * @return KeyId <p>CMK的唯一标识</p>
      */
     public String getKeyId() {
         return this.KeyId;
     }
 
     /**
-     * Set CMK的唯一标识
-     * @param KeyId CMK的唯一标识
+     * Set <p>CMK的唯一标识</p>
+     * @param KeyId <p>CMK的唯一标识</p>
      */
     public void setKeyId(String KeyId) {
         this.KeyId = KeyId;
     }
 
     /**
-     * Get 解密后的明文，base64编码 
-     * @return Plaintext 解密后的明文，base64编码
+     * Get <p>解密后的明文，base64编码</p> 
+     * @return Plaintext <p>解密后的明文，base64编码</p>
      */
     public String getPlaintext() {
         return this.Plaintext;
     }
 
     /**
-     * Set 解密后的明文，base64编码
-     * @param Plaintext 解密后的明文，base64编码
+     * Set <p>解密后的明文，base64编码</p>
+     * @param Plaintext <p>解密后的明文，base64编码</p>
      */
     public void setPlaintext(String Plaintext) {
         this.Plaintext = Plaintext;

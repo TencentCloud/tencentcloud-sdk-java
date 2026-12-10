@@ -24,69 +24,69 @@ import java.util.HashMap;
 public class GetParametersForImportRequest extends AbstractModel {
 
     /**
-    * CMK的唯一标识，获取密钥参数的CMK必须是EXTERNAL类型，即在CreateKey时指定Type=2 类型的CMK。
+    * <p>CMK的唯一标识，获取密钥参数的CMK必须是EXTERNAL类型，即在CreateKey时指定Type=2 类型的CMK。</p>
     */
     @SerializedName("KeyId")
     @Expose
     private String KeyId;
 
     /**
-    * 指定加密密钥材料的算法，目前支持RSAES_PKCS1_V1_5、RSAES_OAEP_SHA_1、RSAES_OAEP_SHA_256
+    * <p>指定加密密钥材料的算法，目前支持RSAES_PKCS1_V1_5、RSAES_OAEP_SHA_1、RSAES_OAEP_SHA_256</p>
     */
     @SerializedName("WrappingAlgorithm")
     @Expose
     private String WrappingAlgorithm;
 
     /**
-    * 指定加密密钥材料的类型，目前只支持RSA_2048
+    * <p>指定加密密钥材料的类型，目前只支持RSA_2048</p>
     */
     @SerializedName("WrappingKeySpec")
     @Expose
     private String WrappingKeySpec;
 
     /**
-     * Get CMK的唯一标识，获取密钥参数的CMK必须是EXTERNAL类型，即在CreateKey时指定Type=2 类型的CMK。 
-     * @return KeyId CMK的唯一标识，获取密钥参数的CMK必须是EXTERNAL类型，即在CreateKey时指定Type=2 类型的CMK。
+     * Get <p>CMK的唯一标识，获取密钥参数的CMK必须是EXTERNAL类型，即在CreateKey时指定Type=2 类型的CMK。</p> 
+     * @return KeyId <p>CMK的唯一标识，获取密钥参数的CMK必须是EXTERNAL类型，即在CreateKey时指定Type=2 类型的CMK。</p>
      */
     public String getKeyId() {
         return this.KeyId;
     }
 
     /**
-     * Set CMK的唯一标识，获取密钥参数的CMK必须是EXTERNAL类型，即在CreateKey时指定Type=2 类型的CMK。
-     * @param KeyId CMK的唯一标识，获取密钥参数的CMK必须是EXTERNAL类型，即在CreateKey时指定Type=2 类型的CMK。
+     * Set <p>CMK的唯一标识，获取密钥参数的CMK必须是EXTERNAL类型，即在CreateKey时指定Type=2 类型的CMK。</p>
+     * @param KeyId <p>CMK的唯一标识，获取密钥参数的CMK必须是EXTERNAL类型，即在CreateKey时指定Type=2 类型的CMK。</p>
      */
     public void setKeyId(String KeyId) {
         this.KeyId = KeyId;
     }
 
     /**
-     * Get 指定加密密钥材料的算法，目前支持RSAES_PKCS1_V1_5、RSAES_OAEP_SHA_1、RSAES_OAEP_SHA_256 
-     * @return WrappingAlgorithm 指定加密密钥材料的算法，目前支持RSAES_PKCS1_V1_5、RSAES_OAEP_SHA_1、RSAES_OAEP_SHA_256
+     * Get <p>指定加密密钥材料的算法，目前支持RSAES_PKCS1_V1_5、RSAES_OAEP_SHA_1、RSAES_OAEP_SHA_256</p> 
+     * @return WrappingAlgorithm <p>指定加密密钥材料的算法，目前支持RSAES_PKCS1_V1_5、RSAES_OAEP_SHA_1、RSAES_OAEP_SHA_256</p>
      */
     public String getWrappingAlgorithm() {
         return this.WrappingAlgorithm;
     }
 
     /**
-     * Set 指定加密密钥材料的算法，目前支持RSAES_PKCS1_V1_5、RSAES_OAEP_SHA_1、RSAES_OAEP_SHA_256
-     * @param WrappingAlgorithm 指定加密密钥材料的算法，目前支持RSAES_PKCS1_V1_5、RSAES_OAEP_SHA_1、RSAES_OAEP_SHA_256
+     * Set <p>指定加密密钥材料的算法，目前支持RSAES_PKCS1_V1_5、RSAES_OAEP_SHA_1、RSAES_OAEP_SHA_256</p>
+     * @param WrappingAlgorithm <p>指定加密密钥材料的算法，目前支持RSAES_PKCS1_V1_5、RSAES_OAEP_SHA_1、RSAES_OAEP_SHA_256</p>
      */
     public void setWrappingAlgorithm(String WrappingAlgorithm) {
         this.WrappingAlgorithm = WrappingAlgorithm;
     }
 
     /**
-     * Get 指定加密密钥材料的类型，目前只支持RSA_2048 
-     * @return WrappingKeySpec 指定加密密钥材料的类型，目前只支持RSA_2048
+     * Get <p>指定加密密钥材料的类型，目前只支持RSA_2048</p> 
+     * @return WrappingKeySpec <p>指定加密密钥材料的类型，目前只支持RSA_2048</p>
      */
     public String getWrappingKeySpec() {
         return this.WrappingKeySpec;
     }
 
     /**
-     * Set 指定加密密钥材料的类型，目前只支持RSA_2048
-     * @param WrappingKeySpec 指定加密密钥材料的类型，目前只支持RSA_2048
+     * Set <p>指定加密密钥材料的类型，目前只支持RSA_2048</p>
+     * @param WrappingKeySpec <p>指定加密密钥材料的类型，目前只支持RSA_2048</p>
      */
     public void setWrappingKeySpec(String WrappingKeySpec) {
         this.WrappingKeySpec = WrappingKeySpec;

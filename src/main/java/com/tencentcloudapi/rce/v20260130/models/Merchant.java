@@ -38,7 +38,7 @@ public class Merchant extends AbstractModel {
     private String Name;
 
     /**
-    * <p>商家的注册时间</p><p>参数格式：符合ISO 8601标准的带UTC时区的毫秒级时间</p>
+    * <p>商家的注册时间</p><p>参数格式：符合ISO 8601标准的带相对UTC时区偏移的毫秒级时间</p>
     */
     @SerializedName("RegisterTime")
     @Expose
@@ -147,16 +147,16 @@ public class Merchant extends AbstractModel {
     }
 
     /**
-     * Get <p>商家的注册时间</p><p>参数格式：符合ISO 8601标准的带UTC时区的毫秒级时间</p> 
-     * @return RegisterTime <p>商家的注册时间</p><p>参数格式：符合ISO 8601标准的带UTC时区的毫秒级时间</p>
+     * Get <p>商家的注册时间</p><p>参数格式：符合ISO 8601标准的带相对UTC时区偏移的毫秒级时间</p> 
+     * @return RegisterTime <p>商家的注册时间</p><p>参数格式：符合ISO 8601标准的带相对UTC时区偏移的毫秒级时间</p>
      */
     public String getRegisterTime() {
         return this.RegisterTime;
     }
 
     /**
-     * Set <p>商家的注册时间</p><p>参数格式：符合ISO 8601标准的带UTC时区的毫秒级时间</p>
-     * @param RegisterTime <p>商家的注册时间</p><p>参数格式：符合ISO 8601标准的带UTC时区的毫秒级时间</p>
+     * Set <p>商家的注册时间</p><p>参数格式：符合ISO 8601标准的带相对UTC时区偏移的毫秒级时间</p>
+     * @param RegisterTime <p>商家的注册时间</p><p>参数格式：符合ISO 8601标准的带相对UTC时区偏移的毫秒级时间</p>
      */
     public void setRegisterTime(String RegisterTime) {
         this.RegisterTime = RegisterTime;

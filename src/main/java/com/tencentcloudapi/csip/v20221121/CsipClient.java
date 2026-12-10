@@ -5407,6 +5407,17 @@ public class CsipClient extends AbstractClient{
     }
 
     /**
+     *查询日志接入概览信息列表。返回当前版本配置、检索页的 V1 栏，以及存储页和投递页使用的可配置产品列表。
+     * @param req DescribeLogAnalysisAccessConfigRequest
+     * @return DescribeLogAnalysisAccessConfigResponse
+     * @throws TencentCloudSDKException
+     */
+    public DescribeLogAnalysisAccessConfigResponse DescribeLogAnalysisAccessConfig(DescribeLogAnalysisAccessConfigRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DescribeLogAnalysisAccessConfig", DescribeLogAnalysisAccessConfigResponse.class);
+    }
+
+    /**
      *获取防卸载全局配置
      * @param req DescribeLoginTypeGlobalConfRequest
      * @return DescribeLoginTypeGlobalConfResponse
@@ -7858,6 +7869,17 @@ capi 层处理流程：
     public ModifyLogAnalysisCLSDeliveryDetailResponse ModifyLogAnalysisCLSDeliveryDetail(ModifyLogAnalysisCLSDeliveryDetailRequest req) throws TencentCloudSDKException{
         req.setSkipSign(false);
         return this.internalRequest(req, "ModifyLogAnalysisCLSDeliveryDetail", ModifyLogAnalysisCLSDeliveryDetailResponse.class);
+    }
+
+    /**
+     *保存用户存储地域
+     * @param req ModifyLogAnalysisStoreRegionRequest
+     * @return ModifyLogAnalysisStoreRegionResponse
+     * @throws TencentCloudSDKException
+     */
+    public ModifyLogAnalysisStoreRegionResponse ModifyLogAnalysisStoreRegion(ModifyLogAnalysisStoreRegionRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "ModifyLogAnalysisStoreRegion", ModifyLogAnalysisStoreRegionResponse.class);
     }
 
     /**

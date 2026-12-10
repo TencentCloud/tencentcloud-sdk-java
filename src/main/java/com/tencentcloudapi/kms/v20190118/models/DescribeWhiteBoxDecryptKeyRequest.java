@@ -24,23 +24,23 @@ import java.util.HashMap;
 public class DescribeWhiteBoxDecryptKeyRequest extends AbstractModel {
 
     /**
-    * 白盒密钥的全局唯一标识符
+    * <p>白盒密钥的全局唯一标识符</p>
     */
     @SerializedName("KeyId")
     @Expose
     private String KeyId;
 
     /**
-     * Get 白盒密钥的全局唯一标识符 
-     * @return KeyId 白盒密钥的全局唯一标识符
+     * Get <p>白盒密钥的全局唯一标识符</p> 
+     * @return KeyId <p>白盒密钥的全局唯一标识符</p>
      */
     public String getKeyId() {
         return this.KeyId;
     }
 
     /**
-     * Set 白盒密钥的全局唯一标识符
-     * @param KeyId 白盒密钥的全局唯一标识符
+     * Set <p>白盒密钥的全局唯一标识符</p>
+     * @param KeyId <p>白盒密钥的全局唯一标识符</p>
      */
     public void setKeyId(String KeyId) {
         this.KeyId = KeyId;

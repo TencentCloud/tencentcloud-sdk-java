@@ -96,6 +96,14 @@ public class AgentVersionItem extends AbstractModel {
     private String ModifiedTime;
 
     /**
+    * <p>版本发布说明；未填写时不下发该字段</p>
+注意：此字段可能返回 null，表示取不到有效值。
+    */
+    @SerializedName("Description")
+    @Expose
+    private String Description;
+
+    /**
      * Get 版本 ID（雪花算法生成的数字字符串，唯一标识）
 注意：此字段可能返回 null，表示取不到有效值。 
      * @return VersionId 版本 ID（雪花算法生成的数字字符串，唯一标识）
@@ -275,6 +283,26 @@ public class AgentVersionItem extends AbstractModel {
         this.ModifiedTime = ModifiedTime;
     }
 
+    /**
+     * Get <p>版本发布说明；未填写时不下发该字段</p>
+注意：此字段可能返回 null，表示取不到有效值。 
+     * @return Description <p>版本发布说明；未填写时不下发该字段</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public String getDescription() {
+        return this.Description;
+    }
+
+    /**
+     * Set <p>版本发布说明；未填写时不下发该字段</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     * @param Description <p>版本发布说明；未填写时不下发该字段</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public void setDescription(String Description) {
+        this.Description = Description;
+    }
+
     public AgentVersionItem() {
     }
 
@@ -310,6 +338,9 @@ public class AgentVersionItem extends AbstractModel {
         if (source.ModifiedTime != null) {
             this.ModifiedTime = new String(source.ModifiedTime);
         }
+        if (source.Description != null) {
+            this.Description = new String(source.Description);
+        }
     }
 
 
@@ -326,6 +357,7 @@ public class AgentVersionItem extends AbstractModel {
         this.setParamSimple(map, prefix + "SessionCount", this.SessionCount);
         this.setParamSimple(map, prefix + "CreatedTime", this.CreatedTime);
         this.setParamSimple(map, prefix + "ModifiedTime", this.ModifiedTime);
+        this.setParamSimple(map, prefix + "Description", this.Description);
 
     }
 }

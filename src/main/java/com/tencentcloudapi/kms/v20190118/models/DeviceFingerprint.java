@@ -24,46 +24,46 @@ import java.util.HashMap;
 public class DeviceFingerprint extends AbstractModel {
 
     /**
-    * 指纹信息，由设备指纹采集工具采集获得，格式满足正则表达式：^[0-9a-f]{8}[\-][0-9a-f]{14}[\-][0-9a-f]{14}[\-][0-9a-f]{14}[\-][0-9a-f]{16}$
+    * <p>指纹信息，由设备指纹采集工具采集获得，格式满足正则表达式：^[0-9a-f]{8}[-][0-9a-f]{14}[-][0-9a-f]{14}[-][0-9a-f]{14}[-][0-9a-f]{16}$</p>
     */
     @SerializedName("Identity")
     @Expose
     private String Identity;
 
     /**
-    * 描述信息，如：IP，设备名称等，最大1024字节
+    * <p>描述信息，如：IP，设备名称等，最大1024字节</p>
     */
     @SerializedName("Description")
     @Expose
     private String Description;
 
     /**
-     * Get 指纹信息，由设备指纹采集工具采集获得，格式满足正则表达式：^[0-9a-f]{8}[\-][0-9a-f]{14}[\-][0-9a-f]{14}[\-][0-9a-f]{14}[\-][0-9a-f]{16}$ 
-     * @return Identity 指纹信息，由设备指纹采集工具采集获得，格式满足正则表达式：^[0-9a-f]{8}[\-][0-9a-f]{14}[\-][0-9a-f]{14}[\-][0-9a-f]{14}[\-][0-9a-f]{16}$
+     * Get <p>指纹信息，由设备指纹采集工具采集获得，格式满足正则表达式：^[0-9a-f]{8}[-][0-9a-f]{14}[-][0-9a-f]{14}[-][0-9a-f]{14}[-][0-9a-f]{16}$</p> 
+     * @return Identity <p>指纹信息，由设备指纹采集工具采集获得，格式满足正则表达式：^[0-9a-f]{8}[-][0-9a-f]{14}[-][0-9a-f]{14}[-][0-9a-f]{14}[-][0-9a-f]{16}$</p>
      */
     public String getIdentity() {
         return this.Identity;
     }
 
     /**
-     * Set 指纹信息，由设备指纹采集工具采集获得，格式满足正则表达式：^[0-9a-f]{8}[\-][0-9a-f]{14}[\-][0-9a-f]{14}[\-][0-9a-f]{14}[\-][0-9a-f]{16}$
-     * @param Identity 指纹信息，由设备指纹采集工具采集获得，格式满足正则表达式：^[0-9a-f]{8}[\-][0-9a-f]{14}[\-][0-9a-f]{14}[\-][0-9a-f]{14}[\-][0-9a-f]{16}$
+     * Set <p>指纹信息，由设备指纹采集工具采集获得，格式满足正则表达式：^[0-9a-f]{8}[-][0-9a-f]{14}[-][0-9a-f]{14}[-][0-9a-f]{14}[-][0-9a-f]{16}$</p>
+     * @param Identity <p>指纹信息，由设备指纹采集工具采集获得，格式满足正则表达式：^[0-9a-f]{8}[-][0-9a-f]{14}[-][0-9a-f]{14}[-][0-9a-f]{14}[-][0-9a-f]{16}$</p>
      */
     public void setIdentity(String Identity) {
         this.Identity = Identity;
     }
 
     /**
-     * Get 描述信息，如：IP，设备名称等，最大1024字节 
-     * @return Description 描述信息，如：IP，设备名称等，最大1024字节
+     * Get <p>描述信息，如：IP，设备名称等，最大1024字节</p> 
+     * @return Description <p>描述信息，如：IP，设备名称等，最大1024字节</p>
      */
     public String getDescription() {
         return this.Description;
     }
 
     /**
-     * Set 描述信息，如：IP，设备名称等，最大1024字节
-     * @param Description 描述信息，如：IP，设备名称等，最大1024字节
+     * Set <p>描述信息，如：IP，设备名称等，最大1024字节</p>
+     * @param Description <p>描述信息，如：IP，设备名称等，最大1024字节</p>
      */
     public void setDescription(String Description) {
         this.Description = Description;

@@ -52,7 +52,7 @@ public class ScanCodeEvent extends AbstractModel {
     private String Description;
 
     /**
-    * <p>邀请人ID</p>
+    * <p>邀请人ID。客户系统中的用户ID。</p>
     */
     @SerializedName("InviterUserId")
     @Expose
@@ -130,16 +130,16 @@ public class ScanCodeEvent extends AbstractModel {
     }
 
     /**
-     * Get <p>邀请人ID</p> 
-     * @return InviterUserId <p>邀请人ID</p>
+     * Get <p>邀请人ID。客户系统中的用户ID。</p> 
+     * @return InviterUserId <p>邀请人ID。客户系统中的用户ID。</p>
      */
     public String getInviterUserId() {
         return this.InviterUserId;
     }
 
     /**
-     * Set <p>邀请人ID</p>
-     * @param InviterUserId <p>邀请人ID</p>
+     * Set <p>邀请人ID。客户系统中的用户ID。</p>
+     * @param InviterUserId <p>邀请人ID。客户系统中的用户ID。</p>
      */
     public void setInviterUserId(String InviterUserId) {
         this.InviterUserId = InviterUserId;

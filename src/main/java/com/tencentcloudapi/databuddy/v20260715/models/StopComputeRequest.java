@@ -38,13 +38,6 @@ public class StopComputeRequest extends AbstractModel {
     private String ComputeResourceId;
 
     /**
-    * [已废弃，请使用 ComputeResourceId] 计算资源 ID，可通过 ListComputes 接口获取（返回字段 Items[].BasicInfo.ResourceId）
-    */
-    @SerializedName("ResourceId")
-    @Expose
-    private String ResourceId;
-
-    /**
      * Get 工作空间 ID 
      * @return WorkspaceId 工作空间 ID
      */
@@ -76,22 +69,6 @@ public class StopComputeRequest extends AbstractModel {
         this.ComputeResourceId = ComputeResourceId;
     }
 
-    /**
-     * Get [已废弃，请使用 ComputeResourceId] 计算资源 ID，可通过 ListComputes 接口获取（返回字段 Items[].BasicInfo.ResourceId） 
-     * @return ResourceId [已废弃，请使用 ComputeResourceId] 计算资源 ID，可通过 ListComputes 接口获取（返回字段 Items[].BasicInfo.ResourceId）
-     */
-    public String getResourceId() {
-        return this.ResourceId;
-    }
-
-    /**
-     * Set [已废弃，请使用 ComputeResourceId] 计算资源 ID，可通过 ListComputes 接口获取（返回字段 Items[].BasicInfo.ResourceId）
-     * @param ResourceId [已废弃，请使用 ComputeResourceId] 计算资源 ID，可通过 ListComputes 接口获取（返回字段 Items[].BasicInfo.ResourceId）
-     */
-    public void setResourceId(String ResourceId) {
-        this.ResourceId = ResourceId;
-    }
-
     public StopComputeRequest() {
     }
 
@@ -106,9 +83,6 @@ public class StopComputeRequest extends AbstractModel {
         if (source.ComputeResourceId != null) {
             this.ComputeResourceId = new String(source.ComputeResourceId);
         }
-        if (source.ResourceId != null) {
-            this.ResourceId = new String(source.ResourceId);
-        }
     }
 
 
@@ -118,7 +92,6 @@ public class StopComputeRequest extends AbstractModel {
     public void toMap(HashMap<String, String> map, String prefix) {
         this.setParamSimple(map, prefix + "WorkspaceId", this.WorkspaceId);
         this.setParamSimple(map, prefix + "ComputeResourceId", this.ComputeResourceId);
-        this.setParamSimple(map, prefix + "ResourceId", this.ResourceId);
 
     }
 }

@@ -24,46 +24,46 @@ import java.util.HashMap;
 public class DescribeDataKeysRequest extends AbstractModel {
 
     /**
-    * 查询DataKey的ID列表，批量查询一次最多支持100个DataKeyId
+    * <p>查询DataKey的ID列表，批量查询一次最多支持100个DataKeyId。可通过数据密钥列表接口获取或在控制台查看。</p>
     */
     @SerializedName("DataKeyIds")
     @Expose
     private String [] DataKeyIds;
 
     /**
-    * 可信服务成员账号信息,当前账号时管理员或者委派管理员时有效。
+    * <p>可信服务成员账号信息,当前账号时管理员或者委派管理员时有效。</p>
     */
     @SerializedName("MemberAccount")
     @Expose
     private MemberAccount MemberAccount;
 
     /**
-     * Get 查询DataKey的ID列表，批量查询一次最多支持100个DataKeyId 
-     * @return DataKeyIds 查询DataKey的ID列表，批量查询一次最多支持100个DataKeyId
+     * Get <p>查询DataKey的ID列表，批量查询一次最多支持100个DataKeyId。可通过数据密钥列表接口获取或在控制台查看。</p> 
+     * @return DataKeyIds <p>查询DataKey的ID列表，批量查询一次最多支持100个DataKeyId。可通过数据密钥列表接口获取或在控制台查看。</p>
      */
     public String [] getDataKeyIds() {
         return this.DataKeyIds;
     }
 
     /**
-     * Set 查询DataKey的ID列表，批量查询一次最多支持100个DataKeyId
-     * @param DataKeyIds 查询DataKey的ID列表，批量查询一次最多支持100个DataKeyId
+     * Set <p>查询DataKey的ID列表，批量查询一次最多支持100个DataKeyId。可通过数据密钥列表接口获取或在控制台查看。</p>
+     * @param DataKeyIds <p>查询DataKey的ID列表，批量查询一次最多支持100个DataKeyId。可通过数据密钥列表接口获取或在控制台查看。</p>
      */
     public void setDataKeyIds(String [] DataKeyIds) {
         this.DataKeyIds = DataKeyIds;
     }
 
     /**
-     * Get 可信服务成员账号信息,当前账号时管理员或者委派管理员时有效。 
-     * @return MemberAccount 可信服务成员账号信息,当前账号时管理员或者委派管理员时有效。
+     * Get <p>可信服务成员账号信息,当前账号时管理员或者委派管理员时有效。</p> 
+     * @return MemberAccount <p>可信服务成员账号信息,当前账号时管理员或者委派管理员时有效。</p>
      */
     public MemberAccount getMemberAccount() {
         return this.MemberAccount;
     }
 
     /**
-     * Set 可信服务成员账号信息,当前账号时管理员或者委派管理员时有效。
-     * @param MemberAccount 可信服务成员账号信息,当前账号时管理员或者委派管理员时有效。
+     * Set <p>可信服务成员账号信息,当前账号时管理员或者委派管理员时有效。</p>
+     * @param MemberAccount <p>可信服务成员账号信息,当前账号时管理员或者委派管理员时有效。</p>
      */
     public void setMemberAccount(MemberAccount MemberAccount) {
         this.MemberAccount = MemberAccount;

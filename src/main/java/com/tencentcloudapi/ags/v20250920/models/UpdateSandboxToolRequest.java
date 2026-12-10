@@ -73,6 +73,13 @@ public class UpdateSandboxToolRequest extends AbstractModel {
     private StorageMount [] StorageMounts;
 
     /**
+    * 
+    */
+    @SerializedName("LogConfiguration")
+    @Expose
+    private LogConfiguration LogConfiguration;
+
+    /**
      * Get <p>沙箱工具ID</p> 
      * @return ToolId <p>沙箱工具ID</p>
      */
@@ -184,6 +191,22 @@ public class UpdateSandboxToolRequest extends AbstractModel {
         this.StorageMounts = StorageMounts;
     }
 
+    /**
+     * Get  
+     * @return LogConfiguration 
+     */
+    public LogConfiguration getLogConfiguration() {
+        return this.LogConfiguration;
+    }
+
+    /**
+     * Set 
+     * @param LogConfiguration 
+     */
+    public void setLogConfiguration(LogConfiguration LogConfiguration) {
+        this.LogConfiguration = LogConfiguration;
+    }
+
     public UpdateSandboxToolRequest() {
     }
 
@@ -219,6 +242,9 @@ public class UpdateSandboxToolRequest extends AbstractModel {
                 this.StorageMounts[i] = new StorageMount(source.StorageMounts[i]);
             }
         }
+        if (source.LogConfiguration != null) {
+            this.LogConfiguration = new LogConfiguration(source.LogConfiguration);
+        }
     }
 
 
@@ -233,6 +259,7 @@ public class UpdateSandboxToolRequest extends AbstractModel {
         this.setParamObj(map, prefix + "CustomConfiguration.", this.CustomConfiguration);
         this.setParamObj(map, prefix + "ComputerConfiguration.", this.ComputerConfiguration);
         this.setParamArrayObj(map, prefix + "StorageMounts.", this.StorageMounts);
+        this.setParamObj(map, prefix + "LogConfiguration.", this.LogConfiguration);
 
     }
 }

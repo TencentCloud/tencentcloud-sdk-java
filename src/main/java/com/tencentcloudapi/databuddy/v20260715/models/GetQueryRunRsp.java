@@ -24,187 +24,220 @@ import java.util.HashMap;
 public class GetQueryRunRsp extends AbstractModel {
 
     /**
-    * 执行内容
+    * <p>执行内容</p>
     */
     @SerializedName("Content")
     @Expose
     private String Content;
 
     /**
-    * 执行耗时(毫秒)
+    * <p>执行耗时(毫秒)</p>
     */
     @SerializedName("CostTime")
     @Expose
     private String CostTime;
 
     /**
-    * 执行开始时间
+    * <p>执行开始时间</p>
     */
     @SerializedName("CreateTime")
     @Expose
     private String CreateTime;
 
     /**
-    * Dashboard 配置
+    * <p>Dashboard 配置</p>
+注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("DashBoardConf")
     @Expose
     private String DashBoardConf;
 
     /**
-    * 结果数据
+    * <p>结果数据</p>
     */
     @SerializedName("Data")
     @Expose
     private String Data;
 
     /**
-    * 结果文件路径
+    * <p>结果文件路径</p>
     */
     @SerializedName("ResultFilePath")
     @Expose
     private String ResultFilePath;
 
     /**
-    * 结果字段列表
+    * <p>结果字段列表</p>
     */
     @SerializedName("ResultSchema")
     @Expose
     private QueryResultColumn [] ResultSchema;
 
     /**
-    * 结果总行数
+    * <p>结果总行数</p>
     */
     @SerializedName("TotalCount")
     @Expose
     private String TotalCount;
 
     /**
-     * Get 执行内容 
-     * @return Content 执行内容
+    * <p>Dashboard 配置</p>
+注意：此字段可能返回 null，表示取不到有效值。
+    */
+    @SerializedName("DashboardConf")
+    @Expose
+    private String DashboardConf;
+
+    /**
+     * Get <p>执行内容</p> 
+     * @return Content <p>执行内容</p>
      */
     public String getContent() {
         return this.Content;
     }
 
     /**
-     * Set 执行内容
-     * @param Content 执行内容
+     * Set <p>执行内容</p>
+     * @param Content <p>执行内容</p>
      */
     public void setContent(String Content) {
         this.Content = Content;
     }
 
     /**
-     * Get 执行耗时(毫秒) 
-     * @return CostTime 执行耗时(毫秒)
+     * Get <p>执行耗时(毫秒)</p> 
+     * @return CostTime <p>执行耗时(毫秒)</p>
      */
     public String getCostTime() {
         return this.CostTime;
     }
 
     /**
-     * Set 执行耗时(毫秒)
-     * @param CostTime 执行耗时(毫秒)
+     * Set <p>执行耗时(毫秒)</p>
+     * @param CostTime <p>执行耗时(毫秒)</p>
      */
     public void setCostTime(String CostTime) {
         this.CostTime = CostTime;
     }
 
     /**
-     * Get 执行开始时间 
-     * @return CreateTime 执行开始时间
+     * Get <p>执行开始时间</p> 
+     * @return CreateTime <p>执行开始时间</p>
      */
     public String getCreateTime() {
         return this.CreateTime;
     }
 
     /**
-     * Set 执行开始时间
-     * @param CreateTime 执行开始时间
+     * Set <p>执行开始时间</p>
+     * @param CreateTime <p>执行开始时间</p>
      */
     public void setCreateTime(String CreateTime) {
         this.CreateTime = CreateTime;
     }
 
     /**
-     * Get Dashboard 配置 
-     * @return DashBoardConf Dashboard 配置
+     * Get <p>Dashboard 配置</p>
+注意：此字段可能返回 null，表示取不到有效值。 
+     * @return DashBoardConf <p>Dashboard 配置</p>
+注意：此字段可能返回 null，表示取不到有效值。
      */
     public String getDashBoardConf() {
         return this.DashBoardConf;
     }
 
     /**
-     * Set Dashboard 配置
-     * @param DashBoardConf Dashboard 配置
+     * Set <p>Dashboard 配置</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     * @param DashBoardConf <p>Dashboard 配置</p>
+注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setDashBoardConf(String DashBoardConf) {
         this.DashBoardConf = DashBoardConf;
     }
 
     /**
-     * Get 结果数据 
-     * @return Data 结果数据
+     * Get <p>结果数据</p> 
+     * @return Data <p>结果数据</p>
      */
     public String getData() {
         return this.Data;
     }
 
     /**
-     * Set 结果数据
-     * @param Data 结果数据
+     * Set <p>结果数据</p>
+     * @param Data <p>结果数据</p>
      */
     public void setData(String Data) {
         this.Data = Data;
     }
 
     /**
-     * Get 结果文件路径 
-     * @return ResultFilePath 结果文件路径
+     * Get <p>结果文件路径</p> 
+     * @return ResultFilePath <p>结果文件路径</p>
      */
     public String getResultFilePath() {
         return this.ResultFilePath;
     }
 
     /**
-     * Set 结果文件路径
-     * @param ResultFilePath 结果文件路径
+     * Set <p>结果文件路径</p>
+     * @param ResultFilePath <p>结果文件路径</p>
      */
     public void setResultFilePath(String ResultFilePath) {
         this.ResultFilePath = ResultFilePath;
     }
 
     /**
-     * Get 结果字段列表 
-     * @return ResultSchema 结果字段列表
+     * Get <p>结果字段列表</p> 
+     * @return ResultSchema <p>结果字段列表</p>
      */
     public QueryResultColumn [] getResultSchema() {
         return this.ResultSchema;
     }
 
     /**
-     * Set 结果字段列表
-     * @param ResultSchema 结果字段列表
+     * Set <p>结果字段列表</p>
+     * @param ResultSchema <p>结果字段列表</p>
      */
     public void setResultSchema(QueryResultColumn [] ResultSchema) {
         this.ResultSchema = ResultSchema;
     }
 
     /**
-     * Get 结果总行数 
-     * @return TotalCount 结果总行数
+     * Get <p>结果总行数</p> 
+     * @return TotalCount <p>结果总行数</p>
      */
     public String getTotalCount() {
         return this.TotalCount;
     }
 
     /**
-     * Set 结果总行数
-     * @param TotalCount 结果总行数
+     * Set <p>结果总行数</p>
+     * @param TotalCount <p>结果总行数</p>
      */
     public void setTotalCount(String TotalCount) {
         this.TotalCount = TotalCount;
+    }
+
+    /**
+     * Get <p>Dashboard 配置</p>
+注意：此字段可能返回 null，表示取不到有效值。 
+     * @return DashboardConf <p>Dashboard 配置</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public String getDashboardConf() {
+        return this.DashboardConf;
+    }
+
+    /**
+     * Set <p>Dashboard 配置</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     * @param DashboardConf <p>Dashboard 配置</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public void setDashboardConf(String DashboardConf) {
+        this.DashboardConf = DashboardConf;
     }
 
     public GetQueryRunRsp() {
@@ -242,6 +275,9 @@ public class GetQueryRunRsp extends AbstractModel {
         if (source.TotalCount != null) {
             this.TotalCount = new String(source.TotalCount);
         }
+        if (source.DashboardConf != null) {
+            this.DashboardConf = new String(source.DashboardConf);
+        }
     }
 
 
@@ -257,6 +293,7 @@ public class GetQueryRunRsp extends AbstractModel {
         this.setParamSimple(map, prefix + "ResultFilePath", this.ResultFilePath);
         this.setParamArrayObj(map, prefix + "ResultSchema.", this.ResultSchema);
         this.setParamSimple(map, prefix + "TotalCount", this.TotalCount);
+        this.setParamSimple(map, prefix + "DashboardConf", this.DashboardConf);
 
     }
 }

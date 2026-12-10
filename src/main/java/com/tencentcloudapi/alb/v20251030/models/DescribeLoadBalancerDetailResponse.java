@@ -24,7 +24,7 @@ import java.util.HashMap;
 public class DescribeLoadBalancerDetailResponse extends AbstractModel {
 
     /**
-    * 负载均衡详细信息
+    * <p>负载均衡详细信息</p>
     */
     @SerializedName("LoadBalancerDetail")
     @Expose
@@ -38,16 +38,16 @@ public class DescribeLoadBalancerDetailResponse extends AbstractModel {
     private String RequestId;
 
     /**
-     * Get 负载均衡详细信息 
-     * @return LoadBalancerDetail 负载均衡详细信息
+     * Get <p>负载均衡详细信息</p> 
+     * @return LoadBalancerDetail <p>负载均衡详细信息</p>
      */
     public LoadBalancerDetail getLoadBalancerDetail() {
         return this.LoadBalancerDetail;
     }
 
     /**
-     * Set 负载均衡详细信息
-     * @param LoadBalancerDetail 负载均衡详细信息
+     * Set <p>负载均衡详细信息</p>
+     * @param LoadBalancerDetail <p>负载均衡详细信息</p>
      */
     public void setLoadBalancerDetail(LoadBalancerDetail LoadBalancerDetail) {
         this.LoadBalancerDetail = LoadBalancerDetail;

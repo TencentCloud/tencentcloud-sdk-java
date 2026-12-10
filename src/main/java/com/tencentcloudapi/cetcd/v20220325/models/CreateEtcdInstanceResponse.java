@@ -24,7 +24,7 @@ import java.util.HashMap;
 public class CreateEtcdInstanceResponse extends AbstractModel {
 
     /**
-    * 创建etcd实例的Id
+    * <p>创建etcd实例的Id</p>
     */
     @SerializedName("InstanceId")
     @Expose
@@ -38,16 +38,16 @@ public class CreateEtcdInstanceResponse extends AbstractModel {
     private String RequestId;
 
     /**
-     * Get 创建etcd实例的Id 
-     * @return InstanceId 创建etcd实例的Id
+     * Get <p>创建etcd实例的Id</p> 
+     * @return InstanceId <p>创建etcd实例的Id</p>
      */
     public String getInstanceId() {
         return this.InstanceId;
     }
 
     /**
-     * Set 创建etcd实例的Id
-     * @param InstanceId 创建etcd实例的Id
+     * Set <p>创建etcd实例的Id</p>
+     * @param InstanceId <p>创建etcd实例的Id</p>
      */
     public void setInstanceId(String InstanceId) {
         this.InstanceId = InstanceId;

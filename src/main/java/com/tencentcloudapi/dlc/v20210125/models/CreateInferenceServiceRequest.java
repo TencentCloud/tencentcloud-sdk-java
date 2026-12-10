@@ -192,6 +192,13 @@ public class CreateInferenceServiceRequest extends AbstractModel {
     private LoraAdapterBinding [] LoraBindings;
 
     /**
+    * <p>未指定 ApiKeyIds 时，是否自动创建默认 API Key，默认 true。传 false 时，服务创建后不绑定任何 Key，需要再调用 CreateApiKey / BindApiKey 绑定后才能鉴权调用。指定了非空 ApiKeyIds 时，这个参数不生效。</p>
+    */
+    @SerializedName("AutoCreateApiKey")
+    @Expose
+    private Boolean AutoCreateApiKey;
+
+    /**
      * Get <p>推理服务名称</p> 
      * @return Name <p>推理服务名称</p>
      */
@@ -575,6 +582,22 @@ public class CreateInferenceServiceRequest extends AbstractModel {
         this.LoraBindings = LoraBindings;
     }
 
+    /**
+     * Get <p>未指定 ApiKeyIds 时，是否自动创建默认 API Key，默认 true。传 false 时，服务创建后不绑定任何 Key，需要再调用 CreateApiKey / BindApiKey 绑定后才能鉴权调用。指定了非空 ApiKeyIds 时，这个参数不生效。</p> 
+     * @return AutoCreateApiKey <p>未指定 ApiKeyIds 时，是否自动创建默认 API Key，默认 true。传 false 时，服务创建后不绑定任何 Key，需要再调用 CreateApiKey / BindApiKey 绑定后才能鉴权调用。指定了非空 ApiKeyIds 时，这个参数不生效。</p>
+     */
+    public Boolean getAutoCreateApiKey() {
+        return this.AutoCreateApiKey;
+    }
+
+    /**
+     * Set <p>未指定 ApiKeyIds 时，是否自动创建默认 API Key，默认 true。传 false 时，服务创建后不绑定任何 Key，需要再调用 CreateApiKey / BindApiKey 绑定后才能鉴权调用。指定了非空 ApiKeyIds 时，这个参数不生效。</p>
+     * @param AutoCreateApiKey <p>未指定 ApiKeyIds 时，是否自动创建默认 API Key，默认 true。传 false 时，服务创建后不绑定任何 Key，需要再调用 CreateApiKey / BindApiKey 绑定后才能鉴权调用。指定了非空 ApiKeyIds 时，这个参数不生效。</p>
+     */
+    public void setAutoCreateApiKey(Boolean AutoCreateApiKey) {
+        this.AutoCreateApiKey = AutoCreateApiKey;
+    }
+
     public CreateInferenceServiceRequest() {
     }
 
@@ -664,6 +687,9 @@ public class CreateInferenceServiceRequest extends AbstractModel {
                 this.LoraBindings[i] = new LoraAdapterBinding(source.LoraBindings[i]);
             }
         }
+        if (source.AutoCreateApiKey != null) {
+            this.AutoCreateApiKey = new Boolean(source.AutoCreateApiKey);
+        }
     }
 
 
@@ -695,6 +721,7 @@ public class CreateInferenceServiceRequest extends AbstractModel {
         this.setParamSimple(map, prefix + "RuntimeEnv", this.RuntimeEnv);
         this.setParamSimple(map, prefix + "NetworkConfig", this.NetworkConfig);
         this.setParamArrayObj(map, prefix + "LoraBindings.", this.LoraBindings);
+        this.setParamSimple(map, prefix + "AutoCreateApiKey", this.AutoCreateApiKey);
 
     }
 }

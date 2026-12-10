@@ -45,6 +45,13 @@ public class AddModelRewriteRequest extends AbstractModel {
     private String TargetModel;
 
     /**
+    * <p>模型输出模态。不填写时默认为 chat。</p>
+    */
+    @SerializedName("Capability")
+    @Expose
+    private String Capability;
+
+    /**
      * Get <p>模型路由实例 ID。</p> 
      * @return ModelRouterId <p>模型路由实例 ID。</p>
      */
@@ -92,6 +99,22 @@ public class AddModelRewriteRequest extends AbstractModel {
         this.TargetModel = TargetModel;
     }
 
+    /**
+     * Get <p>模型输出模态。不填写时默认为 chat。</p> 
+     * @return Capability <p>模型输出模态。不填写时默认为 chat。</p>
+     */
+    public String getCapability() {
+        return this.Capability;
+    }
+
+    /**
+     * Set <p>模型输出模态。不填写时默认为 chat。</p>
+     * @param Capability <p>模型输出模态。不填写时默认为 chat。</p>
+     */
+    public void setCapability(String Capability) {
+        this.Capability = Capability;
+    }
+
     public AddModelRewriteRequest() {
     }
 
@@ -109,6 +132,9 @@ public class AddModelRewriteRequest extends AbstractModel {
         if (source.TargetModel != null) {
             this.TargetModel = new String(source.TargetModel);
         }
+        if (source.Capability != null) {
+            this.Capability = new String(source.Capability);
+        }
     }
 
 
@@ -119,6 +145,7 @@ public class AddModelRewriteRequest extends AbstractModel {
         this.setParamSimple(map, prefix + "ModelRouterId", this.ModelRouterId);
         this.setParamSimple(map, prefix + "SourceModel", this.SourceModel);
         this.setParamSimple(map, prefix + "TargetModel", this.TargetModel);
+        this.setParamSimple(map, prefix + "Capability", this.Capability);
 
     }
 }

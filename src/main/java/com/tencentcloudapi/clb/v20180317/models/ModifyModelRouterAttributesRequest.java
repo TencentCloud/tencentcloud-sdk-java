@@ -143,7 +143,7 @@ public class ModifyModelRouterAttributesRequest extends AbstractModel {
     private QoSConfig QoSConfig;
 
     /**
-    * <p>修改推理总时限（秒），取值 30～900，不传表示不修改。修改是异步任务，任务成功后才生效。</p><p>取值范围：[30, 900]</p><p>默认值：300</p>
+    * <p>修改推理时限（秒），取值 30～900，不传表示不修改。修改是异步任务，任务成功后才生效。</p><p>取值范围：[30, 900]</p><p>默认值：300</p>
     */
     @SerializedName("InferenceTimeoutSeconds")
     @Expose
@@ -422,16 +422,16 @@ public class ModifyModelRouterAttributesRequest extends AbstractModel {
     }
 
     /**
-     * Get <p>修改推理总时限（秒），取值 30～900，不传表示不修改。修改是异步任务，任务成功后才生效。</p><p>取值范围：[30, 900]</p><p>默认值：300</p> 
-     * @return InferenceTimeoutSeconds <p>修改推理总时限（秒），取值 30～900，不传表示不修改。修改是异步任务，任务成功后才生效。</p><p>取值范围：[30, 900]</p><p>默认值：300</p>
+     * Get <p>修改推理时限（秒），取值 30～900，不传表示不修改。修改是异步任务，任务成功后才生效。</p><p>取值范围：[30, 900]</p><p>默认值：300</p> 
+     * @return InferenceTimeoutSeconds <p>修改推理时限（秒），取值 30～900，不传表示不修改。修改是异步任务，任务成功后才生效。</p><p>取值范围：[30, 900]</p><p>默认值：300</p>
      */
     public Long getInferenceTimeoutSeconds() {
         return this.InferenceTimeoutSeconds;
     }
 
     /**
-     * Set <p>修改推理总时限（秒），取值 30～900，不传表示不修改。修改是异步任务，任务成功后才生效。</p><p>取值范围：[30, 900]</p><p>默认值：300</p>
-     * @param InferenceTimeoutSeconds <p>修改推理总时限（秒），取值 30～900，不传表示不修改。修改是异步任务，任务成功后才生效。</p><p>取值范围：[30, 900]</p><p>默认值：300</p>
+     * Set <p>修改推理时限（秒），取值 30～900，不传表示不修改。修改是异步任务，任务成功后才生效。</p><p>取值范围：[30, 900]</p><p>默认值：300</p>
+     * @param InferenceTimeoutSeconds <p>修改推理时限（秒），取值 30～900，不传表示不修改。修改是异步任务，任务成功后才生效。</p><p>取值范围：[30, 900]</p><p>默认值：300</p>
      */
     public void setInferenceTimeoutSeconds(Long InferenceTimeoutSeconds) {
         this.InferenceTimeoutSeconds = InferenceTimeoutSeconds;

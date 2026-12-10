@@ -40,6 +40,13 @@ public class MessageEventMessage extends AbstractModel {
     private TokenUsage TokenUsage;
 
     /**
+    * <p>用户消息的有序内容块列表，包含文本和附件。</p><p>按顺序渲染各内容块；Type 为 TEXT 时显示 Text，为 ATTACHMENT 时可根据 FileName 和 ArtifactId 显示附件控件。有内容块时避免重复渲染 Content；内容块缺省时回退显示 Content。旧消息只有文件名时不能从文本推断附件 ID。</p>
+    */
+    @SerializedName("ContentBlockSet")
+    @Expose
+    private MessageEventContentBlock [] ContentBlockSet;
+
+    /**
      * Get <p>文本内容</p>
 注意：此字段可能返回 null，表示取不到有效值。 
      * @return Content <p>文本内容</p>
@@ -79,6 +86,22 @@ public class MessageEventMessage extends AbstractModel {
         this.TokenUsage = TokenUsage;
     }
 
+    /**
+     * Get <p>用户消息的有序内容块列表，包含文本和附件。</p><p>按顺序渲染各内容块；Type 为 TEXT 时显示 Text，为 ATTACHMENT 时可根据 FileName 和 ArtifactId 显示附件控件。有内容块时避免重复渲染 Content；内容块缺省时回退显示 Content。旧消息只有文件名时不能从文本推断附件 ID。</p> 
+     * @return ContentBlockSet <p>用户消息的有序内容块列表，包含文本和附件。</p><p>按顺序渲染各内容块；Type 为 TEXT 时显示 Text，为 ATTACHMENT 时可根据 FileName 和 ArtifactId 显示附件控件。有内容块时避免重复渲染 Content；内容块缺省时回退显示 Content。旧消息只有文件名时不能从文本推断附件 ID。</p>
+     */
+    public MessageEventContentBlock [] getContentBlockSet() {
+        return this.ContentBlockSet;
+    }
+
+    /**
+     * Set <p>用户消息的有序内容块列表，包含文本和附件。</p><p>按顺序渲染各内容块；Type 为 TEXT 时显示 Text，为 ATTACHMENT 时可根据 FileName 和 ArtifactId 显示附件控件。有内容块时避免重复渲染 Content；内容块缺省时回退显示 Content。旧消息只有文件名时不能从文本推断附件 ID。</p>
+     * @param ContentBlockSet <p>用户消息的有序内容块列表，包含文本和附件。</p><p>按顺序渲染各内容块；Type 为 TEXT 时显示 Text，为 ATTACHMENT 时可根据 FileName 和 ArtifactId 显示附件控件。有内容块时避免重复渲染 Content；内容块缺省时回退显示 Content。旧消息只有文件名时不能从文本推断附件 ID。</p>
+     */
+    public void setContentBlockSet(MessageEventContentBlock [] ContentBlockSet) {
+        this.ContentBlockSet = ContentBlockSet;
+    }
+
     public MessageEventMessage() {
     }
 
@@ -93,6 +116,12 @@ public class MessageEventMessage extends AbstractModel {
         if (source.TokenUsage != null) {
             this.TokenUsage = new TokenUsage(source.TokenUsage);
         }
+        if (source.ContentBlockSet != null) {
+            this.ContentBlockSet = new MessageEventContentBlock[source.ContentBlockSet.length];
+            for (int i = 0; i < source.ContentBlockSet.length; i++) {
+                this.ContentBlockSet[i] = new MessageEventContentBlock(source.ContentBlockSet[i]);
+            }
+        }
     }
 
 
@@ -102,6 +131,7 @@ public class MessageEventMessage extends AbstractModel {
     public void toMap(HashMap<String, String> map, String prefix) {
         this.setParamSimple(map, prefix + "Content", this.Content);
         this.setParamObj(map, prefix + "TokenUsage.", this.TokenUsage);
+        this.setParamArrayObj(map, prefix + "ContentBlockSet.", this.ContentBlockSet);
 
     }
 }

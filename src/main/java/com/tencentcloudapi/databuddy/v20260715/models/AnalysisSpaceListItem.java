@@ -114,7 +114,7 @@ public class AnalysisSpaceListItem extends AbstractModel {
     private String ModifyTime;
 
     /**
-    * 健康度汇总（2026-11），用于列表页健康状态标签。
+    * <p>健康度汇总（2026-11），用于列表页健康状态标签。</p>
     */
     @SerializedName("Health")
     @Expose
@@ -133,6 +133,14 @@ public class AnalysisSpaceListItem extends AbstractModel {
     @SerializedName("PrepareError")
     @Expose
     private String PrepareError;
+
+    /**
+    * <p>分析智能体绑定知识库id</p>
+注意：此字段可能返回 null，表示取不到有效值。
+    */
+    @SerializedName("KbId")
+    @Expose
+    private String KbId;
 
     /**
      * Get <p>分析空间唯一标识。由 CreateAnalysisSpace 创建成功后返回；也可从 ListAnalysisSpaces 列表项或 GetAnalysisSpace 返回值获取。</p> 
@@ -351,16 +359,16 @@ public class AnalysisSpaceListItem extends AbstractModel {
     }
 
     /**
-     * Get 健康度汇总（2026-11），用于列表页健康状态标签。 
-     * @return Health 健康度汇总（2026-11），用于列表页健康状态标签。
+     * Get <p>健康度汇总（2026-11），用于列表页健康状态标签。</p> 
+     * @return Health <p>健康度汇总（2026-11），用于列表页健康状态标签。</p>
      */
     public AnalysisAgentHealth getHealth() {
         return this.Health;
     }
 
     /**
-     * Set 健康度汇总（2026-11），用于列表页健康状态标签。
-     * @param Health 健康度汇总（2026-11），用于列表页健康状态标签。
+     * Set <p>健康度汇总（2026-11），用于列表页健康状态标签。</p>
+     * @param Health <p>健康度汇总（2026-11），用于列表页健康状态标签。</p>
      */
     public void setHealth(AnalysisAgentHealth Health) {
         this.Health = Health;
@@ -396,6 +404,26 @@ public class AnalysisSpaceListItem extends AbstractModel {
      */
     public void setPrepareError(String PrepareError) {
         this.PrepareError = PrepareError;
+    }
+
+    /**
+     * Get <p>分析智能体绑定知识库id</p>
+注意：此字段可能返回 null，表示取不到有效值。 
+     * @return KbId <p>分析智能体绑定知识库id</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public String getKbId() {
+        return this.KbId;
+    }
+
+    /**
+     * Set <p>分析智能体绑定知识库id</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     * @param KbId <p>分析智能体绑定知识库id</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public void setKbId(String KbId) {
+        this.KbId = KbId;
     }
 
     public AnalysisSpaceListItem() {
@@ -451,6 +479,9 @@ public class AnalysisSpaceListItem extends AbstractModel {
         if (source.PrepareError != null) {
             this.PrepareError = new String(source.PrepareError);
         }
+        if (source.KbId != null) {
+            this.KbId = new String(source.KbId);
+        }
     }
 
 
@@ -473,6 +504,7 @@ public class AnalysisSpaceListItem extends AbstractModel {
         this.setParamObj(map, prefix + "Health.", this.Health);
         this.setParamSimple(map, prefix + "PrepareStatus", this.PrepareStatus);
         this.setParamSimple(map, prefix + "PrepareError", this.PrepareError);
+        this.setParamSimple(map, prefix + "KbId", this.KbId);
 
     }
 }
