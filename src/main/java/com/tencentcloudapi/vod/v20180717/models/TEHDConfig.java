@@ -31,8 +31,7 @@ public class TEHDConfig extends AbstractModel {
     private String Type;
 
     /**
-    * 视频码率上限，当 Type 指定了极速高清类型时有效。
-不填或填0表示由云点播自动设置码率上限。
+    * <p>视频码率上限，单位：kbps。当 Type 指定了极速高清类型时有效。<br>不填或填 0 表示由云点播自动设置码率上限。</p>
     */
     @SerializedName("MaxVideoBitrate")
     @Expose
@@ -55,20 +54,16 @@ public class TEHDConfig extends AbstractModel {
     }
 
     /**
-     * Get 视频码率上限，当 Type 指定了极速高清类型时有效。
-不填或填0表示由云点播自动设置码率上限。 
-     * @return MaxVideoBitrate 视频码率上限，当 Type 指定了极速高清类型时有效。
-不填或填0表示由云点播自动设置码率上限。
+     * Get <p>视频码率上限，单位：kbps。当 Type 指定了极速高清类型时有效。<br>不填或填 0 表示由云点播自动设置码率上限。</p> 
+     * @return MaxVideoBitrate <p>视频码率上限，单位：kbps。当 Type 指定了极速高清类型时有效。<br>不填或填 0 表示由云点播自动设置码率上限。</p>
      */
     public Long getMaxVideoBitrate() {
         return this.MaxVideoBitrate;
     }
 
     /**
-     * Set 视频码率上限，当 Type 指定了极速高清类型时有效。
-不填或填0表示由云点播自动设置码率上限。
-     * @param MaxVideoBitrate 视频码率上限，当 Type 指定了极速高清类型时有效。
-不填或填0表示由云点播自动设置码率上限。
+     * Set <p>视频码率上限，单位：kbps。当 Type 指定了极速高清类型时有效。<br>不填或填 0 表示由云点播自动设置码率上限。</p>
+     * @param MaxVideoBitrate <p>视频码率上限，单位：kbps。当 Type 指定了极速高清类型时有效。<br>不填或填 0 表示由云点播自动设置码率上限。</p>
      */
     public void setMaxVideoBitrate(Long MaxVideoBitrate) {
         this.MaxVideoBitrate = MaxVideoBitrate;

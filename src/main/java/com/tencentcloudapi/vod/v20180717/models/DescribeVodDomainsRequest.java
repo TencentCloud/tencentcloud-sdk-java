@@ -24,8 +24,7 @@ import java.util.HashMap;
 public class DescribeVodDomainsRequest extends AbstractModel {
 
     /**
-    * 域名列表。当该字段不填时，则默认列出所有域名信息。本字段限制如下：
-<li>域名个数度最大为 20。</li>
+    * <p>域名列表。当该字段不填时，则默认列出所有域名信息。本字段限制如下：</p><li>域名个数最大为 20。</li>
     */
     @SerializedName("Domains")
     @Expose
@@ -53,20 +52,16 @@ public class DescribeVodDomainsRequest extends AbstractModel {
     private Long SubAppId;
 
     /**
-     * Get 域名列表。当该字段不填时，则默认列出所有域名信息。本字段限制如下：
-<li>域名个数度最大为 20。</li> 
-     * @return Domains 域名列表。当该字段不填时，则默认列出所有域名信息。本字段限制如下：
-<li>域名个数度最大为 20。</li>
+     * Get <p>域名列表。当该字段不填时，则默认列出所有域名信息。本字段限制如下：</p><li>域名个数最大为 20。</li> 
+     * @return Domains <p>域名列表。当该字段不填时，则默认列出所有域名信息。本字段限制如下：</p><li>域名个数最大为 20。</li>
      */
     public String [] getDomains() {
         return this.Domains;
     }
 
     /**
-     * Set 域名列表。当该字段不填时，则默认列出所有域名信息。本字段限制如下：
-<li>域名个数度最大为 20。</li>
-     * @param Domains 域名列表。当该字段不填时，则默认列出所有域名信息。本字段限制如下：
-<li>域名个数度最大为 20。</li>
+     * Set <p>域名列表。当该字段不填时，则默认列出所有域名信息。本字段限制如下：</p><li>域名个数最大为 20。</li>
+     * @param Domains <p>域名列表。当该字段不填时，则默认列出所有域名信息。本字段限制如下：</p><li>域名个数最大为 20。</li>
      */
     public void setDomains(String [] Domains) {
         this.Domains = Domains;

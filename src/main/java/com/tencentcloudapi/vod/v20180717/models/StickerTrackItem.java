@@ -88,12 +88,7 @@ public class StickerTrackItem extends AbstractModel {
     private String Width;
 
     /**
-    * 贴图的高度。支持 %、px 两种格式：
-<li>当字符串以 % 结尾，表示贴图 Height 为画布高度的百分比大小，如 10% 表示 Height 为画布高度的 10%。</li>
-<li>当字符串以 px 结尾，表示贴图 Height 单位为像素，如 100px 表示 Hieght 为 100 像素。</li>
-<li>当 Width、Height 均为空，则 Width 和 Height 取贴图素材本身的 Width、Height。</li>
-<li>当 Width 为空，Height 非空，则 Width 按比例缩放</li>
-<li>当 Width 非空，Height 为空，则 Height 按比例缩放。</li>
+    * <p>贴图的高度。支持 %、px 两种格式：</p><li>当字符串以 % 结尾，表示贴图 Height 为画布高度的百分比大小，如 10% 表示 Height 为画布高度的 10%。</li><li>当字符串以 px 结尾，表示贴图 Height 单位为像素，如 100px 表示 Height 为 100 像素。</li><li>当 Width、Height 均为空，则 Width 和 Height 取贴图素材本身的 Width、Height。</li><li>当 Width 为空，Height 非空，则 Width 按比例缩放</li><li>当 Width 非空，Height 为空，则 Height 按比例缩放。</li>
     */
     @SerializedName("Height")
     @Expose
@@ -279,36 +274,16 @@ public class StickerTrackItem extends AbstractModel {
     }
 
     /**
-     * Get 贴图的高度。支持 %、px 两种格式：
-<li>当字符串以 % 结尾，表示贴图 Height 为画布高度的百分比大小，如 10% 表示 Height 为画布高度的 10%。</li>
-<li>当字符串以 px 结尾，表示贴图 Height 单位为像素，如 100px 表示 Hieght 为 100 像素。</li>
-<li>当 Width、Height 均为空，则 Width 和 Height 取贴图素材本身的 Width、Height。</li>
-<li>当 Width 为空，Height 非空，则 Width 按比例缩放</li>
-<li>当 Width 非空，Height 为空，则 Height 按比例缩放。</li> 
-     * @return Height 贴图的高度。支持 %、px 两种格式：
-<li>当字符串以 % 结尾，表示贴图 Height 为画布高度的百分比大小，如 10% 表示 Height 为画布高度的 10%。</li>
-<li>当字符串以 px 结尾，表示贴图 Height 单位为像素，如 100px 表示 Hieght 为 100 像素。</li>
-<li>当 Width、Height 均为空，则 Width 和 Height 取贴图素材本身的 Width、Height。</li>
-<li>当 Width 为空，Height 非空，则 Width 按比例缩放</li>
-<li>当 Width 非空，Height 为空，则 Height 按比例缩放。</li>
+     * Get <p>贴图的高度。支持 %、px 两种格式：</p><li>当字符串以 % 结尾，表示贴图 Height 为画布高度的百分比大小，如 10% 表示 Height 为画布高度的 10%。</li><li>当字符串以 px 结尾，表示贴图 Height 单位为像素，如 100px 表示 Height 为 100 像素。</li><li>当 Width、Height 均为空，则 Width 和 Height 取贴图素材本身的 Width、Height。</li><li>当 Width 为空，Height 非空，则 Width 按比例缩放</li><li>当 Width 非空，Height 为空，则 Height 按比例缩放。</li> 
+     * @return Height <p>贴图的高度。支持 %、px 两种格式：</p><li>当字符串以 % 结尾，表示贴图 Height 为画布高度的百分比大小，如 10% 表示 Height 为画布高度的 10%。</li><li>当字符串以 px 结尾，表示贴图 Height 单位为像素，如 100px 表示 Height 为 100 像素。</li><li>当 Width、Height 均为空，则 Width 和 Height 取贴图素材本身的 Width、Height。</li><li>当 Width 为空，Height 非空，则 Width 按比例缩放</li><li>当 Width 非空，Height 为空，则 Height 按比例缩放。</li>
      */
     public String getHeight() {
         return this.Height;
     }
 
     /**
-     * Set 贴图的高度。支持 %、px 两种格式：
-<li>当字符串以 % 结尾，表示贴图 Height 为画布高度的百分比大小，如 10% 表示 Height 为画布高度的 10%。</li>
-<li>当字符串以 px 结尾，表示贴图 Height 单位为像素，如 100px 表示 Hieght 为 100 像素。</li>
-<li>当 Width、Height 均为空，则 Width 和 Height 取贴图素材本身的 Width、Height。</li>
-<li>当 Width 为空，Height 非空，则 Width 按比例缩放</li>
-<li>当 Width 非空，Height 为空，则 Height 按比例缩放。</li>
-     * @param Height 贴图的高度。支持 %、px 两种格式：
-<li>当字符串以 % 结尾，表示贴图 Height 为画布高度的百分比大小，如 10% 表示 Height 为画布高度的 10%。</li>
-<li>当字符串以 px 结尾，表示贴图 Height 单位为像素，如 100px 表示 Hieght 为 100 像素。</li>
-<li>当 Width、Height 均为空，则 Width 和 Height 取贴图素材本身的 Width、Height。</li>
-<li>当 Width 为空，Height 非空，则 Width 按比例缩放</li>
-<li>当 Width 非空，Height 为空，则 Height 按比例缩放。</li>
+     * Set <p>贴图的高度。支持 %、px 两种格式：</p><li>当字符串以 % 结尾，表示贴图 Height 为画布高度的百分比大小，如 10% 表示 Height 为画布高度的 10%。</li><li>当字符串以 px 结尾，表示贴图 Height 单位为像素，如 100px 表示 Height 为 100 像素。</li><li>当 Width、Height 均为空，则 Width 和 Height 取贴图素材本身的 Width、Height。</li><li>当 Width 为空，Height 非空，则 Width 按比例缩放</li><li>当 Width 非空，Height 为空，则 Height 按比例缩放。</li>
+     * @param Height <p>贴图的高度。支持 %、px 两种格式：</p><li>当字符串以 % 结尾，表示贴图 Height 为画布高度的百分比大小，如 10% 表示 Height 为画布高度的 10%。</li><li>当字符串以 px 结尾，表示贴图 Height 单位为像素，如 100px 表示 Height 为 100 像素。</li><li>当 Width、Height 均为空，则 Width 和 Height 取贴图素材本身的 Width、Height。</li><li>当 Width 为空，Height 非空，则 Width 按比例缩放</li><li>当 Width 非空，Height 为空，则 Height 按比例缩放。</li>
      */
     public void setHeight(String Height) {
         this.Height = Height;

@@ -24,35 +24,35 @@ import java.util.HashMap;
 public class InquiryPriceBuyVsmResponse extends AbstractModel {
 
     /**
-    * 原始总金额，浮点型参数，精确到小数点后两位，如：2000.99
+    * <p>原始总金额，浮点型参数，精确到小数点后两位，如：2000.99</p><p>单位：元</p>
     */
     @SerializedName("TotalCost")
     @Expose
     private Float TotalCost;
 
     /**
-    * 购买的实例数量
+    * <p>购买的实例数量</p>
     */
     @SerializedName("GoodsNum")
     @Expose
     private Long GoodsNum;
 
     /**
-    * 商品的时间大小，整型参数，举例：当TimeSpan为1，TImeUnit为m时，表示询价购买时长为1个月时的价格
+    * <p>商品的时间大小，整型参数，举例：当TimeSpan为1，TImeUnit为m时，表示询价购买时长为1个月时的价格</p>
     */
     @SerializedName("TimeSpan")
     @Expose
     private String TimeSpan;
 
     /**
-    * 商品的时间单位，m表示月，y表示年
+    * <p>商品的时间单位，m表示月，y表示年</p>
     */
     @SerializedName("TimeUnit")
     @Expose
     private String TimeUnit;
 
     /**
-    * 应付总金额，浮点型参数，精确到小数点后两位，如：2000.99
+    * <p>应付总金额，浮点型参数，精确到小数点后两位，如：2000.99</p><p>单位：元</p>
     */
     @SerializedName("OriginalCost")
     @Expose
@@ -66,80 +66,80 @@ public class InquiryPriceBuyVsmResponse extends AbstractModel {
     private String RequestId;
 
     /**
-     * Get 原始总金额，浮点型参数，精确到小数点后两位，如：2000.99 
-     * @return TotalCost 原始总金额，浮点型参数，精确到小数点后两位，如：2000.99
+     * Get <p>原始总金额，浮点型参数，精确到小数点后两位，如：2000.99</p><p>单位：元</p> 
+     * @return TotalCost <p>原始总金额，浮点型参数，精确到小数点后两位，如：2000.99</p><p>单位：元</p>
      */
     public Float getTotalCost() {
         return this.TotalCost;
     }
 
     /**
-     * Set 原始总金额，浮点型参数，精确到小数点后两位，如：2000.99
-     * @param TotalCost 原始总金额，浮点型参数，精确到小数点后两位，如：2000.99
+     * Set <p>原始总金额，浮点型参数，精确到小数点后两位，如：2000.99</p><p>单位：元</p>
+     * @param TotalCost <p>原始总金额，浮点型参数，精确到小数点后两位，如：2000.99</p><p>单位：元</p>
      */
     public void setTotalCost(Float TotalCost) {
         this.TotalCost = TotalCost;
     }
 
     /**
-     * Get 购买的实例数量 
-     * @return GoodsNum 购买的实例数量
+     * Get <p>购买的实例数量</p> 
+     * @return GoodsNum <p>购买的实例数量</p>
      */
     public Long getGoodsNum() {
         return this.GoodsNum;
     }
 
     /**
-     * Set 购买的实例数量
-     * @param GoodsNum 购买的实例数量
+     * Set <p>购买的实例数量</p>
+     * @param GoodsNum <p>购买的实例数量</p>
      */
     public void setGoodsNum(Long GoodsNum) {
         this.GoodsNum = GoodsNum;
     }
 
     /**
-     * Get 商品的时间大小，整型参数，举例：当TimeSpan为1，TImeUnit为m时，表示询价购买时长为1个月时的价格 
-     * @return TimeSpan 商品的时间大小，整型参数，举例：当TimeSpan为1，TImeUnit为m时，表示询价购买时长为1个月时的价格
+     * Get <p>商品的时间大小，整型参数，举例：当TimeSpan为1，TImeUnit为m时，表示询价购买时长为1个月时的价格</p> 
+     * @return TimeSpan <p>商品的时间大小，整型参数，举例：当TimeSpan为1，TImeUnit为m时，表示询价购买时长为1个月时的价格</p>
      */
     public String getTimeSpan() {
         return this.TimeSpan;
     }
 
     /**
-     * Set 商品的时间大小，整型参数，举例：当TimeSpan为1，TImeUnit为m时，表示询价购买时长为1个月时的价格
-     * @param TimeSpan 商品的时间大小，整型参数，举例：当TimeSpan为1，TImeUnit为m时，表示询价购买时长为1个月时的价格
+     * Set <p>商品的时间大小，整型参数，举例：当TimeSpan为1，TImeUnit为m时，表示询价购买时长为1个月时的价格</p>
+     * @param TimeSpan <p>商品的时间大小，整型参数，举例：当TimeSpan为1，TImeUnit为m时，表示询价购买时长为1个月时的价格</p>
      */
     public void setTimeSpan(String TimeSpan) {
         this.TimeSpan = TimeSpan;
     }
 
     /**
-     * Get 商品的时间单位，m表示月，y表示年 
-     * @return TimeUnit 商品的时间单位，m表示月，y表示年
+     * Get <p>商品的时间单位，m表示月，y表示年</p> 
+     * @return TimeUnit <p>商品的时间单位，m表示月，y表示年</p>
      */
     public String getTimeUnit() {
         return this.TimeUnit;
     }
 
     /**
-     * Set 商品的时间单位，m表示月，y表示年
-     * @param TimeUnit 商品的时间单位，m表示月，y表示年
+     * Set <p>商品的时间单位，m表示月，y表示年</p>
+     * @param TimeUnit <p>商品的时间单位，m表示月，y表示年</p>
      */
     public void setTimeUnit(String TimeUnit) {
         this.TimeUnit = TimeUnit;
     }
 
     /**
-     * Get 应付总金额，浮点型参数，精确到小数点后两位，如：2000.99 
-     * @return OriginalCost 应付总金额，浮点型参数，精确到小数点后两位，如：2000.99
+     * Get <p>应付总金额，浮点型参数，精确到小数点后两位，如：2000.99</p><p>单位：元</p> 
+     * @return OriginalCost <p>应付总金额，浮点型参数，精确到小数点后两位，如：2000.99</p><p>单位：元</p>
      */
     public Float getOriginalCost() {
         return this.OriginalCost;
     }
 
     /**
-     * Set 应付总金额，浮点型参数，精确到小数点后两位，如：2000.99
-     * @param OriginalCost 应付总金额，浮点型参数，精确到小数点后两位，如：2000.99
+     * Set <p>应付总金额，浮点型参数，精确到小数点后两位，如：2000.99</p><p>单位：元</p>
+     * @param OriginalCost <p>应付总金额，浮点型参数，精确到小数点后两位，如：2000.99</p><p>单位：元</p>
      */
     public void setOriginalCost(Float OriginalCost) {
         this.OriginalCost = OriginalCost;

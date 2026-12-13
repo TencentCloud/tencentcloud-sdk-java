@@ -52,7 +52,7 @@ public class CreateAigcAdvancedCustomElementRequest extends AbstractModel {
     private String ReferenceType;
 
     /**
-    * <p>主体音色，可绑定音色库中已有音色。</p><ul><li>当前参数为空时，当前主体不绑定音色。</li><li>仅视频定制的主体支持绑定音色。</li></ul>
+    * <p>主体音色，可绑定音色库中已有音色。</p><ul><li>当前参数为空时，当前主体不绑定音色。</li><li>仅视频定制的主体支持绑定音色。<br>音色 ID 可在云点播控制台的音色库页面查看，或通过查询音色列表（DescribeVoices）接口获取。</li></ul>
     */
     @SerializedName("ElementVoiceId")
     @Expose
@@ -172,16 +172,16 @@ public class CreateAigcAdvancedCustomElementRequest extends AbstractModel {
     }
 
     /**
-     * Get <p>主体音色，可绑定音色库中已有音色。</p><ul><li>当前参数为空时，当前主体不绑定音色。</li><li>仅视频定制的主体支持绑定音色。</li></ul> 
-     * @return ElementVoiceId <p>主体音色，可绑定音色库中已有音色。</p><ul><li>当前参数为空时，当前主体不绑定音色。</li><li>仅视频定制的主体支持绑定音色。</li></ul>
+     * Get <p>主体音色，可绑定音色库中已有音色。</p><ul><li>当前参数为空时，当前主体不绑定音色。</li><li>仅视频定制的主体支持绑定音色。<br>音色 ID 可在云点播控制台的音色库页面查看，或通过查询音色列表（DescribeVoices）接口获取。</li></ul> 
+     * @return ElementVoiceId <p>主体音色，可绑定音色库中已有音色。</p><ul><li>当前参数为空时，当前主体不绑定音色。</li><li>仅视频定制的主体支持绑定音色。<br>音色 ID 可在云点播控制台的音色库页面查看，或通过查询音色列表（DescribeVoices）接口获取。</li></ul>
      */
     public String getElementVoiceId() {
         return this.ElementVoiceId;
     }
 
     /**
-     * Set <p>主体音色，可绑定音色库中已有音色。</p><ul><li>当前参数为空时，当前主体不绑定音色。</li><li>仅视频定制的主体支持绑定音色。</li></ul>
-     * @param ElementVoiceId <p>主体音色，可绑定音色库中已有音色。</p><ul><li>当前参数为空时，当前主体不绑定音色。</li><li>仅视频定制的主体支持绑定音色。</li></ul>
+     * Set <p>主体音色，可绑定音色库中已有音色。</p><ul><li>当前参数为空时，当前主体不绑定音色。</li><li>仅视频定制的主体支持绑定音色。<br>音色 ID 可在云点播控制台的音色库页面查看，或通过查询音色列表（DescribeVoices）接口获取。</li></ul>
+     * @param ElementVoiceId <p>主体音色，可绑定音色库中已有音色。</p><ul><li>当前参数为空时，当前主体不绑定音色。</li><li>仅视频定制的主体支持绑定音色。<br>音色 ID 可在云点播控制台的音色库页面查看，或通过查询音色列表（DescribeVoices）接口获取。</li></ul>
      */
     public void setElementVoiceId(String ElementVoiceId) {
         this.ElementVoiceId = ElementVoiceId;

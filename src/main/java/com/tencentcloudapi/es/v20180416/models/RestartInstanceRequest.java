@@ -52,6 +52,20 @@ public class RestartInstanceRequest extends AbstractModel {
     private Boolean UpgradeKernel;
 
     /**
+    * <p>是否启用灰度升级功能</p>
+    */
+    @SerializedName("EnableGrayUpgrade")
+    @Expose
+    private Boolean EnableGrayUpgrade;
+
+    /**
+    * <p>是否接受灰度流程导致集群不健康风险，如yellow状态</p>
+    */
+    @SerializedName("AcceptUnhealthyRisk")
+    @Expose
+    private Boolean AcceptUnhealthyRisk;
+
+    /**
      * Get <p>实例ID</p> 
      * @return InstanceId <p>实例ID</p>
      */
@@ -115,6 +129,38 @@ public class RestartInstanceRequest extends AbstractModel {
         this.UpgradeKernel = UpgradeKernel;
     }
 
+    /**
+     * Get <p>是否启用灰度升级功能</p> 
+     * @return EnableGrayUpgrade <p>是否启用灰度升级功能</p>
+     */
+    public Boolean getEnableGrayUpgrade() {
+        return this.EnableGrayUpgrade;
+    }
+
+    /**
+     * Set <p>是否启用灰度升级功能</p>
+     * @param EnableGrayUpgrade <p>是否启用灰度升级功能</p>
+     */
+    public void setEnableGrayUpgrade(Boolean EnableGrayUpgrade) {
+        this.EnableGrayUpgrade = EnableGrayUpgrade;
+    }
+
+    /**
+     * Get <p>是否接受灰度流程导致集群不健康风险，如yellow状态</p> 
+     * @return AcceptUnhealthyRisk <p>是否接受灰度流程导致集群不健康风险，如yellow状态</p>
+     */
+    public Boolean getAcceptUnhealthyRisk() {
+        return this.AcceptUnhealthyRisk;
+    }
+
+    /**
+     * Set <p>是否接受灰度流程导致集群不健康风险，如yellow状态</p>
+     * @param AcceptUnhealthyRisk <p>是否接受灰度流程导致集群不健康风险，如yellow状态</p>
+     */
+    public void setAcceptUnhealthyRisk(Boolean AcceptUnhealthyRisk) {
+        this.AcceptUnhealthyRisk = AcceptUnhealthyRisk;
+    }
+
     public RestartInstanceRequest() {
     }
 
@@ -135,6 +181,12 @@ public class RestartInstanceRequest extends AbstractModel {
         if (source.UpgradeKernel != null) {
             this.UpgradeKernel = new Boolean(source.UpgradeKernel);
         }
+        if (source.EnableGrayUpgrade != null) {
+            this.EnableGrayUpgrade = new Boolean(source.EnableGrayUpgrade);
+        }
+        if (source.AcceptUnhealthyRisk != null) {
+            this.AcceptUnhealthyRisk = new Boolean(source.AcceptUnhealthyRisk);
+        }
     }
 
 
@@ -146,6 +198,8 @@ public class RestartInstanceRequest extends AbstractModel {
         this.setParamSimple(map, prefix + "ForceRestart", this.ForceRestart);
         this.setParamSimple(map, prefix + "RestartMode", this.RestartMode);
         this.setParamSimple(map, prefix + "UpgradeKernel", this.UpgradeKernel);
+        this.setParamSimple(map, prefix + "EnableGrayUpgrade", this.EnableGrayUpgrade);
+        this.setParamSimple(map, prefix + "AcceptUnhealthyRisk", this.AcceptUnhealthyRisk);
 
     }
 }

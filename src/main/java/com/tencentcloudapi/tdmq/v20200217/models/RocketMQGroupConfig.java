@@ -24,151 +24,164 @@ import java.util.HashMap;
 public class RocketMQGroupConfig extends AbstractModel {
 
     /**
-    * 命名空间
+    * <p>命名空间</p>
     */
     @SerializedName("Namespace")
     @Expose
     private String Namespace;
 
     /**
-    * 消费组名称
+    * <p>消费组名称</p>
     */
     @SerializedName("GroupName")
     @Expose
     private String GroupName;
 
     /**
-    * 是否开启广播消费
+    * <p>是否开启广播消费</p>
     */
     @SerializedName("ConsumeBroadcastEnable")
     @Expose
     private Boolean ConsumeBroadcastEnable;
 
     /**
-    * 是否开启消费
+    * <p>是否开启消费</p>
     */
     @SerializedName("ConsumeEnable")
     @Expose
     private Boolean ConsumeEnable;
 
     /**
-    * 备注信息
+    * <p>备注信息</p>
     */
     @SerializedName("Remark")
     @Expose
     private String Remark;
 
     /**
-    * 协议类型，支持以下枚举值
-TCP;
-HTTP;
+    * <p>协议类型，支持以下枚举值<br>TCP;<br>HTTP;</p>
     */
     @SerializedName("ConsumerGroupType")
     @Expose
     private String ConsumerGroupType;
 
     /**
-     * Get 命名空间 
-     * @return Namespace 命名空间
+    * <p>绑定的标签列表</p>
+    */
+    @SerializedName("TagList")
+    @Expose
+    private Tag [] TagList;
+
+    /**
+     * Get <p>命名空间</p> 
+     * @return Namespace <p>命名空间</p>
      */
     public String getNamespace() {
         return this.Namespace;
     }
 
     /**
-     * Set 命名空间
-     * @param Namespace 命名空间
+     * Set <p>命名空间</p>
+     * @param Namespace <p>命名空间</p>
      */
     public void setNamespace(String Namespace) {
         this.Namespace = Namespace;
     }
 
     /**
-     * Get 消费组名称 
-     * @return GroupName 消费组名称
+     * Get <p>消费组名称</p> 
+     * @return GroupName <p>消费组名称</p>
      */
     public String getGroupName() {
         return this.GroupName;
     }
 
     /**
-     * Set 消费组名称
-     * @param GroupName 消费组名称
+     * Set <p>消费组名称</p>
+     * @param GroupName <p>消费组名称</p>
      */
     public void setGroupName(String GroupName) {
         this.GroupName = GroupName;
     }
 
     /**
-     * Get 是否开启广播消费 
-     * @return ConsumeBroadcastEnable 是否开启广播消费
+     * Get <p>是否开启广播消费</p> 
+     * @return ConsumeBroadcastEnable <p>是否开启广播消费</p>
      */
     public Boolean getConsumeBroadcastEnable() {
         return this.ConsumeBroadcastEnable;
     }
 
     /**
-     * Set 是否开启广播消费
-     * @param ConsumeBroadcastEnable 是否开启广播消费
+     * Set <p>是否开启广播消费</p>
+     * @param ConsumeBroadcastEnable <p>是否开启广播消费</p>
      */
     public void setConsumeBroadcastEnable(Boolean ConsumeBroadcastEnable) {
         this.ConsumeBroadcastEnable = ConsumeBroadcastEnable;
     }
 
     /**
-     * Get 是否开启消费 
-     * @return ConsumeEnable 是否开启消费
+     * Get <p>是否开启消费</p> 
+     * @return ConsumeEnable <p>是否开启消费</p>
      */
     public Boolean getConsumeEnable() {
         return this.ConsumeEnable;
     }
 
     /**
-     * Set 是否开启消费
-     * @param ConsumeEnable 是否开启消费
+     * Set <p>是否开启消费</p>
+     * @param ConsumeEnable <p>是否开启消费</p>
      */
     public void setConsumeEnable(Boolean ConsumeEnable) {
         this.ConsumeEnable = ConsumeEnable;
     }
 
     /**
-     * Get 备注信息 
-     * @return Remark 备注信息
+     * Get <p>备注信息</p> 
+     * @return Remark <p>备注信息</p>
      */
     public String getRemark() {
         return this.Remark;
     }
 
     /**
-     * Set 备注信息
-     * @param Remark 备注信息
+     * Set <p>备注信息</p>
+     * @param Remark <p>备注信息</p>
      */
     public void setRemark(String Remark) {
         this.Remark = Remark;
     }
 
     /**
-     * Get 协议类型，支持以下枚举值
-TCP;
-HTTP; 
-     * @return ConsumerGroupType 协议类型，支持以下枚举值
-TCP;
-HTTP;
+     * Get <p>协议类型，支持以下枚举值<br>TCP;<br>HTTP;</p> 
+     * @return ConsumerGroupType <p>协议类型，支持以下枚举值<br>TCP;<br>HTTP;</p>
      */
     public String getConsumerGroupType() {
         return this.ConsumerGroupType;
     }
 
     /**
-     * Set 协议类型，支持以下枚举值
-TCP;
-HTTP;
-     * @param ConsumerGroupType 协议类型，支持以下枚举值
-TCP;
-HTTP;
+     * Set <p>协议类型，支持以下枚举值<br>TCP;<br>HTTP;</p>
+     * @param ConsumerGroupType <p>协议类型，支持以下枚举值<br>TCP;<br>HTTP;</p>
      */
     public void setConsumerGroupType(String ConsumerGroupType) {
         this.ConsumerGroupType = ConsumerGroupType;
+    }
+
+    /**
+     * Get <p>绑定的标签列表</p> 
+     * @return TagList <p>绑定的标签列表</p>
+     */
+    public Tag [] getTagList() {
+        return this.TagList;
+    }
+
+    /**
+     * Set <p>绑定的标签列表</p>
+     * @param TagList <p>绑定的标签列表</p>
+     */
+    public void setTagList(Tag [] TagList) {
+        this.TagList = TagList;
     }
 
     public RocketMQGroupConfig() {
@@ -197,6 +210,12 @@ HTTP;
         if (source.ConsumerGroupType != null) {
             this.ConsumerGroupType = new String(source.ConsumerGroupType);
         }
+        if (source.TagList != null) {
+            this.TagList = new Tag[source.TagList.length];
+            for (int i = 0; i < source.TagList.length; i++) {
+                this.TagList[i] = new Tag(source.TagList[i]);
+            }
+        }
     }
 
 
@@ -210,6 +229,7 @@ HTTP;
         this.setParamSimple(map, prefix + "ConsumeEnable", this.ConsumeEnable);
         this.setParamSimple(map, prefix + "Remark", this.Remark);
         this.setParamSimple(map, prefix + "ConsumerGroupType", this.ConsumerGroupType);
+        this.setParamArrayObj(map, prefix + "TagList.", this.TagList);
 
     }
 }

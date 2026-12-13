@@ -24,14 +24,14 @@ import java.util.HashMap;
 public class DescribeSubnetResponse extends AbstractModel {
 
     /**
-    * 返回的子网数量。
+    * <p>返回的子网数量。</p>
     */
     @SerializedName("TotalCount")
     @Expose
     private Long TotalCount;
 
     /**
-    * 返回的子网实例列表。
+    * <p>返回的子网实例列表。</p>
     */
     @SerializedName("SubnetList")
     @Expose
@@ -45,32 +45,32 @@ public class DescribeSubnetResponse extends AbstractModel {
     private String RequestId;
 
     /**
-     * Get 返回的子网数量。 
-     * @return TotalCount 返回的子网数量。
+     * Get <p>返回的子网数量。</p> 
+     * @return TotalCount <p>返回的子网数量。</p>
      */
     public Long getTotalCount() {
         return this.TotalCount;
     }
 
     /**
-     * Set 返回的子网数量。
-     * @param TotalCount 返回的子网数量。
+     * Set <p>返回的子网数量。</p>
+     * @param TotalCount <p>返回的子网数量。</p>
      */
     public void setTotalCount(Long TotalCount) {
         this.TotalCount = TotalCount;
     }
 
     /**
-     * Get 返回的子网实例列表。 
-     * @return SubnetList 返回的子网实例列表。
+     * Get <p>返回的子网实例列表。</p> 
+     * @return SubnetList <p>返回的子网实例列表。</p>
      */
     public Subnet [] getSubnetList() {
         return this.SubnetList;
     }
 
     /**
-     * Set 返回的子网实例列表。
-     * @param SubnetList 返回的子网实例列表。
+     * Set <p>返回的子网实例列表。</p>
+     * @param SubnetList <p>返回的子网实例列表。</p>
      */
     public void setSubnetList(Subnet [] SubnetList) {
         this.SubnetList = SubnetList;

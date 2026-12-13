@@ -178,6 +178,13 @@ public class CreateDBCustomNodesRequest extends AbstractModel {
     private String [] DisasterRecoverGroupIds;
 
     /**
+    * <p>提供给节点使用的用户数据，使用该参数需要开白名单</p><p>入参限制：需要以 base64 方式编码，支持的最大数据大小为 16KB</p>
+    */
+    @SerializedName("UserData")
+    @Expose
+    private String UserData;
+
+    /**
      * Get <p>产品支持的可用区</p><p>枚举值：</p><ul><li>ap-shanghai-5： 上海五区</li><li>ap-shanghai-8： 上海八区</li><li>ap-nanjing-3： 南京三区</li></ul> 
      * @return Zone <p>产品支持的可用区</p><p>枚举值：</p><ul><li>ap-shanghai-5： 上海五区</li><li>ap-shanghai-8： 上海八区</li><li>ap-nanjing-3： 南京三区</li></ul>
      */
@@ -529,6 +536,22 @@ public class CreateDBCustomNodesRequest extends AbstractModel {
         this.DisasterRecoverGroupIds = DisasterRecoverGroupIds;
     }
 
+    /**
+     * Get <p>提供给节点使用的用户数据，使用该参数需要开白名单</p><p>入参限制：需要以 base64 方式编码，支持的最大数据大小为 16KB</p> 
+     * @return UserData <p>提供给节点使用的用户数据，使用该参数需要开白名单</p><p>入参限制：需要以 base64 方式编码，支持的最大数据大小为 16KB</p>
+     */
+    public String getUserData() {
+        return this.UserData;
+    }
+
+    /**
+     * Set <p>提供给节点使用的用户数据，使用该参数需要开白名单</p><p>入参限制：需要以 base64 方式编码，支持的最大数据大小为 16KB</p>
+     * @param UserData <p>提供给节点使用的用户数据，使用该参数需要开白名单</p><p>入参限制：需要以 base64 方式编码，支持的最大数据大小为 16KB</p>
+     */
+    public void setUserData(String UserData) {
+        this.UserData = UserData;
+    }
+
     public CreateDBCustomNodesRequest() {
     }
 
@@ -618,6 +641,9 @@ public class CreateDBCustomNodesRequest extends AbstractModel {
                 this.DisasterRecoverGroupIds[i] = new String(source.DisasterRecoverGroupIds[i]);
             }
         }
+        if (source.UserData != null) {
+            this.UserData = new String(source.UserData);
+        }
     }
 
 
@@ -647,6 +673,7 @@ public class CreateDBCustomNodesRequest extends AbstractModel {
         this.setParamSimple(map, prefix + "DryRun", this.DryRun);
         this.setParamArraySimple(map, prefix + "SecurityGroupIds.", this.SecurityGroupIds);
         this.setParamArraySimple(map, prefix + "DisasterRecoverGroupIds.", this.DisasterRecoverGroupIds);
+        this.setParamSimple(map, prefix + "UserData", this.UserData);
 
     }
 }

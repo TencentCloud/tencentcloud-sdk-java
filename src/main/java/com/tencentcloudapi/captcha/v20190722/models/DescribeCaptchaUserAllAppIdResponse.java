@@ -24,21 +24,21 @@ import java.util.HashMap;
 public class DescribeCaptchaUserAllAppIdResponse extends AbstractModel {
 
     /**
-    * 用户注册的所有Appid和应用名称
+    * <p>用户注册的所有Appid和应用名称</p>
     */
     @SerializedName("Data")
     @Expose
     private CaptchaUserAllAppId [] Data;
 
     /**
-    * 成功返回 0  其它失败
+    * <p>成功返回 0  其它失败</p>
     */
     @SerializedName("CaptchaCode")
     @Expose
     private Long CaptchaCode;
 
     /**
-    * 返回操作信息
+    * <p>返回操作信息</p>
     */
     @SerializedName("CaptchaMsg")
     @Expose
@@ -52,48 +52,48 @@ public class DescribeCaptchaUserAllAppIdResponse extends AbstractModel {
     private String RequestId;
 
     /**
-     * Get 用户注册的所有Appid和应用名称 
-     * @return Data 用户注册的所有Appid和应用名称
+     * Get <p>用户注册的所有Appid和应用名称</p> 
+     * @return Data <p>用户注册的所有Appid和应用名称</p>
      */
     public CaptchaUserAllAppId [] getData() {
         return this.Data;
     }
 
     /**
-     * Set 用户注册的所有Appid和应用名称
-     * @param Data 用户注册的所有Appid和应用名称
+     * Set <p>用户注册的所有Appid和应用名称</p>
+     * @param Data <p>用户注册的所有Appid和应用名称</p>
      */
     public void setData(CaptchaUserAllAppId [] Data) {
         this.Data = Data;
     }
 
     /**
-     * Get 成功返回 0  其它失败 
-     * @return CaptchaCode 成功返回 0  其它失败
+     * Get <p>成功返回 0  其它失败</p> 
+     * @return CaptchaCode <p>成功返回 0  其它失败</p>
      */
     public Long getCaptchaCode() {
         return this.CaptchaCode;
     }
 
     /**
-     * Set 成功返回 0  其它失败
-     * @param CaptchaCode 成功返回 0  其它失败
+     * Set <p>成功返回 0  其它失败</p>
+     * @param CaptchaCode <p>成功返回 0  其它失败</p>
      */
     public void setCaptchaCode(Long CaptchaCode) {
         this.CaptchaCode = CaptchaCode;
     }
 
     /**
-     * Get 返回操作信息 
-     * @return CaptchaMsg 返回操作信息
+     * Get <p>返回操作信息</p> 
+     * @return CaptchaMsg <p>返回操作信息</p>
      */
     public String getCaptchaMsg() {
         return this.CaptchaMsg;
     }
 
     /**
-     * Set 返回操作信息
-     * @param CaptchaMsg 返回操作信息
+     * Set <p>返回操作信息</p>
+     * @param CaptchaMsg <p>返回操作信息</p>
      */
     public void setCaptchaMsg(String CaptchaMsg) {
         this.CaptchaMsg = CaptchaMsg;

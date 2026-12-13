@@ -80,6 +80,13 @@ public class AdaptiveDynamicStreamingTaskInput extends AbstractModel {
     private ThirdPartyDrmInfo DrmInfo;
 
     /**
+    * <p>输出文件的保存路径。</p><p>需要设置OutputAsIndependentMedia=ON<br>需要与 <a href="https://cloud.tencent.com/document/product/266/126825">FileID + Path 模式</a>的应用配合使用</p>
+    */
+    @SerializedName("OutputObjectPath")
+    @Expose
+    private String OutputObjectPath;
+
+    /**
      * Get <p>转自适应码流模板 ID。</p> 
      * @return Definition <p>转自适应码流模板 ID。</p>
      */
@@ -207,6 +214,22 @@ public class AdaptiveDynamicStreamingTaskInput extends AbstractModel {
         this.DrmInfo = DrmInfo;
     }
 
+    /**
+     * Get <p>输出文件的保存路径。</p><p>需要设置OutputAsIndependentMedia=ON<br>需要与 <a href="https://cloud.tencent.com/document/product/266/126825">FileID + Path 模式</a>的应用配合使用</p> 
+     * @return OutputObjectPath <p>输出文件的保存路径。</p><p>需要设置OutputAsIndependentMedia=ON<br>需要与 <a href="https://cloud.tencent.com/document/product/266/126825">FileID + Path 模式</a>的应用配合使用</p>
+     */
+    public String getOutputObjectPath() {
+        return this.OutputObjectPath;
+    }
+
+    /**
+     * Set <p>输出文件的保存路径。</p><p>需要设置OutputAsIndependentMedia=ON<br>需要与 <a href="https://cloud.tencent.com/document/product/266/126825">FileID + Path 模式</a>的应用配合使用</p>
+     * @param OutputObjectPath <p>输出文件的保存路径。</p><p>需要设置OutputAsIndependentMedia=ON<br>需要与 <a href="https://cloud.tencent.com/document/product/266/126825">FileID + Path 模式</a>的应用配合使用</p>
+     */
+    public void setOutputObjectPath(String OutputObjectPath) {
+        this.OutputObjectPath = OutputObjectPath;
+    }
+
     public AdaptiveDynamicStreamingTaskInput() {
     }
 
@@ -248,6 +271,9 @@ public class AdaptiveDynamicStreamingTaskInput extends AbstractModel {
         if (source.DrmInfo != null) {
             this.DrmInfo = new ThirdPartyDrmInfo(source.DrmInfo);
         }
+        if (source.OutputObjectPath != null) {
+            this.OutputObjectPath = new String(source.OutputObjectPath);
+        }
     }
 
 
@@ -263,6 +289,7 @@ public class AdaptiveDynamicStreamingTaskInput extends AbstractModel {
         this.setParamArraySimple(map, prefix + "SubtitleSet.", this.SubtitleSet);
         this.setParamArrayObj(map, prefix + "SubtitleInfoSet.", this.SubtitleInfoSet);
         this.setParamObj(map, prefix + "DrmInfo.", this.DrmInfo);
+        this.setParamSimple(map, prefix + "OutputObjectPath", this.OutputObjectPath);
 
     }
 }

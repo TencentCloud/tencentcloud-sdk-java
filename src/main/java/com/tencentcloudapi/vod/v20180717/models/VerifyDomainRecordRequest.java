@@ -38,11 +38,7 @@ public class VerifyDomainRecordRequest extends AbstractModel {
     private Long SubAppId;
 
     /**
-    * 验证方式：
-<li>dns：DNS 解析验证；</li>
-<li>fIle：文件验证。</li>
-
-默认值：dns。
+    * <p>验证方式：</p><li>dns：DNS 解析验证；</li><li>file：文件验证。</li><p>默认值：dns。</p>
     */
     @SerializedName("VerifyType")
     @Expose
@@ -81,32 +77,16 @@ public class VerifyDomainRecordRequest extends AbstractModel {
     }
 
     /**
-     * Get 验证方式：
-<li>dns：DNS 解析验证；</li>
-<li>fIle：文件验证。</li>
-
-默认值：dns。 
-     * @return VerifyType 验证方式：
-<li>dns：DNS 解析验证；</li>
-<li>fIle：文件验证。</li>
-
-默认值：dns。
+     * Get <p>验证方式：</p><li>dns：DNS 解析验证；</li><li>file：文件验证。</li><p>默认值：dns。</p> 
+     * @return VerifyType <p>验证方式：</p><li>dns：DNS 解析验证；</li><li>file：文件验证。</li><p>默认值：dns。</p>
      */
     public String getVerifyType() {
         return this.VerifyType;
     }
 
     /**
-     * Set 验证方式：
-<li>dns：DNS 解析验证；</li>
-<li>fIle：文件验证。</li>
-
-默认值：dns。
-     * @param VerifyType 验证方式：
-<li>dns：DNS 解析验证；</li>
-<li>fIle：文件验证。</li>
-
-默认值：dns。
+     * Set <p>验证方式：</p><li>dns：DNS 解析验证；</li><li>file：文件验证。</li><p>默认值：dns。</p>
+     * @param VerifyType <p>验证方式：</p><li>dns：DNS 解析验证；</li><li>file：文件验证。</li><p>默认值：dns。</p>
      */
     public void setVerifyType(String VerifyType) {
         this.VerifyType = VerifyType;

@@ -24,70 +24,70 @@ import java.util.HashMap;
 public class DescribeCaptchaAppIdInfoResponse extends AbstractModel {
 
     /**
-    * 界面风格
+    * <p>界面风格</p>
     */
     @SerializedName("SchemeColor")
     @Expose
     private String SchemeColor;
 
     /**
-    * 语言
+    * <p>语言</p>
     */
     @SerializedName("Language")
     @Expose
     private Long Language;
 
     /**
-    * 场景
+    * <p>场景</p>
     */
     @SerializedName("SceneType")
     @Expose
     private Long SceneType;
 
     /**
-    * 防控风险等级
+    * <p>防控风险等级</p>
     */
     @SerializedName("EvilInterceptGrade")
     @Expose
     private Long EvilInterceptGrade;
 
     /**
-    * 智能验证
+    * <p>智能验证</p>
     */
     @SerializedName("SmartVerify")
     @Expose
     private Long SmartVerify;
 
     /**
-    * 智能引擎
+    * <p>智能引擎</p>
     */
     @SerializedName("SmartEngine")
     @Expose
     private Long SmartEngine;
 
     /**
-    * 验证码类型
+    * <p>验证码类型</p>
     */
     @SerializedName("CapType")
     @Expose
     private Long CapType;
 
     /**
-    * 应用名称
+    * <p>应用名称</p>
     */
     @SerializedName("AppName")
     @Expose
     private String AppName;
 
     /**
-    * 域名限制
+    * <p>域名限制</p>
     */
     @SerializedName("DomainLimit")
     @Expose
     private String DomainLimit;
 
     /**
-    * 邮件告警
+    * <p>邮件告警</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("MailAlarm")
@@ -95,35 +95,35 @@ public class DescribeCaptchaAppIdInfoResponse extends AbstractModel {
     private String [] MailAlarm;
 
     /**
-    * 流量控制
+    * <p>流量控制</p>
     */
     @SerializedName("TrafficThreshold")
     @Expose
     private Long TrafficThreshold;
 
     /**
-    * 加密key
+    * <p>加密key</p>
     */
     @SerializedName("EncryptKey")
     @Expose
     private String EncryptKey;
 
     /**
-    * 是否全屏
+    * <p>是否全屏</p>
     */
     @SerializedName("TopFullScreen")
     @Expose
     private Long TopFullScreen;
 
     /**
-    * 成功返回0 其它失败
+    * <p>成功返回0 其它失败</p>
     */
     @SerializedName("CaptchaCode")
     @Expose
     private Long CaptchaCode;
 
     /**
-    * 返回操作信息
+    * <p>返回操作信息</p>
     */
     @SerializedName("CaptchaMsg")
     @Expose
@@ -137,153 +137,153 @@ public class DescribeCaptchaAppIdInfoResponse extends AbstractModel {
     private String RequestId;
 
     /**
-     * Get 界面风格 
-     * @return SchemeColor 界面风格
+     * Get <p>界面风格</p> 
+     * @return SchemeColor <p>界面风格</p>
      */
     public String getSchemeColor() {
         return this.SchemeColor;
     }
 
     /**
-     * Set 界面风格
-     * @param SchemeColor 界面风格
+     * Set <p>界面风格</p>
+     * @param SchemeColor <p>界面风格</p>
      */
     public void setSchemeColor(String SchemeColor) {
         this.SchemeColor = SchemeColor;
     }
 
     /**
-     * Get 语言 
-     * @return Language 语言
+     * Get <p>语言</p> 
+     * @return Language <p>语言</p>
      */
     public Long getLanguage() {
         return this.Language;
     }
 
     /**
-     * Set 语言
-     * @param Language 语言
+     * Set <p>语言</p>
+     * @param Language <p>语言</p>
      */
     public void setLanguage(Long Language) {
         this.Language = Language;
     }
 
     /**
-     * Get 场景 
-     * @return SceneType 场景
+     * Get <p>场景</p> 
+     * @return SceneType <p>场景</p>
      */
     public Long getSceneType() {
         return this.SceneType;
     }
 
     /**
-     * Set 场景
-     * @param SceneType 场景
+     * Set <p>场景</p>
+     * @param SceneType <p>场景</p>
      */
     public void setSceneType(Long SceneType) {
         this.SceneType = SceneType;
     }
 
     /**
-     * Get 防控风险等级 
-     * @return EvilInterceptGrade 防控风险等级
+     * Get <p>防控风险等级</p> 
+     * @return EvilInterceptGrade <p>防控风险等级</p>
      */
     public Long getEvilInterceptGrade() {
         return this.EvilInterceptGrade;
     }
 
     /**
-     * Set 防控风险等级
-     * @param EvilInterceptGrade 防控风险等级
+     * Set <p>防控风险等级</p>
+     * @param EvilInterceptGrade <p>防控风险等级</p>
      */
     public void setEvilInterceptGrade(Long EvilInterceptGrade) {
         this.EvilInterceptGrade = EvilInterceptGrade;
     }
 
     /**
-     * Get 智能验证 
-     * @return SmartVerify 智能验证
+     * Get <p>智能验证</p> 
+     * @return SmartVerify <p>智能验证</p>
      */
     public Long getSmartVerify() {
         return this.SmartVerify;
     }
 
     /**
-     * Set 智能验证
-     * @param SmartVerify 智能验证
+     * Set <p>智能验证</p>
+     * @param SmartVerify <p>智能验证</p>
      */
     public void setSmartVerify(Long SmartVerify) {
         this.SmartVerify = SmartVerify;
     }
 
     /**
-     * Get 智能引擎 
-     * @return SmartEngine 智能引擎
+     * Get <p>智能引擎</p> 
+     * @return SmartEngine <p>智能引擎</p>
      */
     public Long getSmartEngine() {
         return this.SmartEngine;
     }
 
     /**
-     * Set 智能引擎
-     * @param SmartEngine 智能引擎
+     * Set <p>智能引擎</p>
+     * @param SmartEngine <p>智能引擎</p>
      */
     public void setSmartEngine(Long SmartEngine) {
         this.SmartEngine = SmartEngine;
     }
 
     /**
-     * Get 验证码类型 
-     * @return CapType 验证码类型
+     * Get <p>验证码类型</p> 
+     * @return CapType <p>验证码类型</p>
      */
     public Long getCapType() {
         return this.CapType;
     }
 
     /**
-     * Set 验证码类型
-     * @param CapType 验证码类型
+     * Set <p>验证码类型</p>
+     * @param CapType <p>验证码类型</p>
      */
     public void setCapType(Long CapType) {
         this.CapType = CapType;
     }
 
     /**
-     * Get 应用名称 
-     * @return AppName 应用名称
+     * Get <p>应用名称</p> 
+     * @return AppName <p>应用名称</p>
      */
     public String getAppName() {
         return this.AppName;
     }
 
     /**
-     * Set 应用名称
-     * @param AppName 应用名称
+     * Set <p>应用名称</p>
+     * @param AppName <p>应用名称</p>
      */
     public void setAppName(String AppName) {
         this.AppName = AppName;
     }
 
     /**
-     * Get 域名限制 
-     * @return DomainLimit 域名限制
+     * Get <p>域名限制</p> 
+     * @return DomainLimit <p>域名限制</p>
      */
     public String getDomainLimit() {
         return this.DomainLimit;
     }
 
     /**
-     * Set 域名限制
-     * @param DomainLimit 域名限制
+     * Set <p>域名限制</p>
+     * @param DomainLimit <p>域名限制</p>
      */
     public void setDomainLimit(String DomainLimit) {
         this.DomainLimit = DomainLimit;
     }
 
     /**
-     * Get 邮件告警
+     * Get <p>邮件告警</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return MailAlarm 邮件告警
+     * @return MailAlarm <p>邮件告警</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public String [] getMailAlarm() {
@@ -291,9 +291,9 @@ public class DescribeCaptchaAppIdInfoResponse extends AbstractModel {
     }
 
     /**
-     * Set 邮件告警
+     * Set <p>邮件告警</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param MailAlarm 邮件告警
+     * @param MailAlarm <p>邮件告警</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setMailAlarm(String [] MailAlarm) {
@@ -301,80 +301,80 @@ public class DescribeCaptchaAppIdInfoResponse extends AbstractModel {
     }
 
     /**
-     * Get 流量控制 
-     * @return TrafficThreshold 流量控制
+     * Get <p>流量控制</p> 
+     * @return TrafficThreshold <p>流量控制</p>
      */
     public Long getTrafficThreshold() {
         return this.TrafficThreshold;
     }
 
     /**
-     * Set 流量控制
-     * @param TrafficThreshold 流量控制
+     * Set <p>流量控制</p>
+     * @param TrafficThreshold <p>流量控制</p>
      */
     public void setTrafficThreshold(Long TrafficThreshold) {
         this.TrafficThreshold = TrafficThreshold;
     }
 
     /**
-     * Get 加密key 
-     * @return EncryptKey 加密key
+     * Get <p>加密key</p> 
+     * @return EncryptKey <p>加密key</p>
      */
     public String getEncryptKey() {
         return this.EncryptKey;
     }
 
     /**
-     * Set 加密key
-     * @param EncryptKey 加密key
+     * Set <p>加密key</p>
+     * @param EncryptKey <p>加密key</p>
      */
     public void setEncryptKey(String EncryptKey) {
         this.EncryptKey = EncryptKey;
     }
 
     /**
-     * Get 是否全屏 
-     * @return TopFullScreen 是否全屏
+     * Get <p>是否全屏</p> 
+     * @return TopFullScreen <p>是否全屏</p>
      */
     public Long getTopFullScreen() {
         return this.TopFullScreen;
     }
 
     /**
-     * Set 是否全屏
-     * @param TopFullScreen 是否全屏
+     * Set <p>是否全屏</p>
+     * @param TopFullScreen <p>是否全屏</p>
      */
     public void setTopFullScreen(Long TopFullScreen) {
         this.TopFullScreen = TopFullScreen;
     }
 
     /**
-     * Get 成功返回0 其它失败 
-     * @return CaptchaCode 成功返回0 其它失败
+     * Get <p>成功返回0 其它失败</p> 
+     * @return CaptchaCode <p>成功返回0 其它失败</p>
      */
     public Long getCaptchaCode() {
         return this.CaptchaCode;
     }
 
     /**
-     * Set 成功返回0 其它失败
-     * @param CaptchaCode 成功返回0 其它失败
+     * Set <p>成功返回0 其它失败</p>
+     * @param CaptchaCode <p>成功返回0 其它失败</p>
      */
     public void setCaptchaCode(Long CaptchaCode) {
         this.CaptchaCode = CaptchaCode;
     }
 
     /**
-     * Get 返回操作信息 
-     * @return CaptchaMsg 返回操作信息
+     * Get <p>返回操作信息</p> 
+     * @return CaptchaMsg <p>返回操作信息</p>
      */
     public String getCaptchaMsg() {
         return this.CaptchaMsg;
     }
 
     /**
-     * Set 返回操作信息
-     * @param CaptchaMsg 返回操作信息
+     * Set <p>返回操作信息</p>
+     * @param CaptchaMsg <p>返回操作信息</p>
      */
     public void setCaptchaMsg(String CaptchaMsg) {
         this.CaptchaMsg = CaptchaMsg;

@@ -24,7 +24,7 @@ import java.util.HashMap;
 public class DescribeRotationDetailResponse extends AbstractModel {
 
     /**
-    * <p>否允许轮转，true表示开启轮转，false表示禁止轮转。</p>
+    * <p>是否允许轮转，true表示开启轮转，false表示禁止轮转。</p>
     */
     @SerializedName("EnableRotation")
     @Expose
@@ -59,16 +59,16 @@ public class DescribeRotationDetailResponse extends AbstractModel {
     private String RequestId;
 
     /**
-     * Get <p>否允许轮转，true表示开启轮转，false表示禁止轮转。</p> 
-     * @return EnableRotation <p>否允许轮转，true表示开启轮转，false表示禁止轮转。</p>
+     * Get <p>是否允许轮转，true表示开启轮转，false表示禁止轮转。</p> 
+     * @return EnableRotation <p>是否允许轮转，true表示开启轮转，false表示禁止轮转。</p>
      */
     public Boolean getEnableRotation() {
         return this.EnableRotation;
     }
 
     /**
-     * Set <p>否允许轮转，true表示开启轮转，false表示禁止轮转。</p>
-     * @param EnableRotation <p>否允许轮转，true表示开启轮转，false表示禁止轮转。</p>
+     * Set <p>是否允许轮转，true表示开启轮转，false表示禁止轮转。</p>
+     * @param EnableRotation <p>是否允许轮转，true表示开启轮转，false表示禁止轮转。</p>
      */
     public void setEnableRotation(Boolean EnableRotation) {
         this.EnableRotation = EnableRotation;

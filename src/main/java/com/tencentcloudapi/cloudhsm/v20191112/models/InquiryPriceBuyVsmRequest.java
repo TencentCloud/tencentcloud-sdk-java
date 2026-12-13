@@ -24,161 +24,161 @@ import java.util.HashMap;
 public class InquiryPriceBuyVsmRequest extends AbstractModel {
 
     /**
-    * 需购买实例的数量
+    * <p>需购买实例的数量</p>
     */
     @SerializedName("GoodsNum")
     @Expose
     private Long GoodsNum;
 
     /**
-    * 付费模式：0表示按需计费/后付费，1表示预付费
+    * <p>付费模式：0表示按需计费/后付费，1表示预付费</p>
     */
     @SerializedName("PayMode")
     @Expose
     private Long PayMode;
 
     /**
-    * 商品的时间大小，整型参数，举例：当TimeSpan为1，TImeUnit为m时，表示询价购买时长为1个月时的价格
+    * <p>商品的时间大小，整型参数，举例：当TimeSpan为1，TimeUnit为m时，表示询价购买时长为1个月时的价格</p>
     */
     @SerializedName("TimeSpan")
     @Expose
     private String TimeSpan;
 
     /**
-    * 商品的时间单位，m表示月，y表示年
+    * <p>商品的时间单位，m表示月，y表示年</p>
     */
     @SerializedName("TimeUnit")
     @Expose
     private String TimeUnit;
 
     /**
-    * 默认为CREATE，可选RENEW
+    * <p>默认为CREATE，可选RENEW</p>
     */
     @SerializedName("Type")
     @Expose
     private String Type;
 
     /**
-    * Hsm服务类型，可选值virtualization、physical、GHSM、EHSM、SHSM
+    * <p>Hsm服务类型，可选值virtualization、physical、GHSM、EHSM、SHSM</p>
     */
     @SerializedName("HsmType")
     @Expose
     private String HsmType;
 
     /**
-    * 货币类型，默认为CNY
+    * <p>货币类型，默认为CNY</p>
     */
     @SerializedName("Currency")
     @Expose
     private String Currency;
 
     /**
-     * Get 需购买实例的数量 
-     * @return GoodsNum 需购买实例的数量
+     * Get <p>需购买实例的数量</p> 
+     * @return GoodsNum <p>需购买实例的数量</p>
      */
     public Long getGoodsNum() {
         return this.GoodsNum;
     }
 
     /**
-     * Set 需购买实例的数量
-     * @param GoodsNum 需购买实例的数量
+     * Set <p>需购买实例的数量</p>
+     * @param GoodsNum <p>需购买实例的数量</p>
      */
     public void setGoodsNum(Long GoodsNum) {
         this.GoodsNum = GoodsNum;
     }
 
     /**
-     * Get 付费模式：0表示按需计费/后付费，1表示预付费 
-     * @return PayMode 付费模式：0表示按需计费/后付费，1表示预付费
+     * Get <p>付费模式：0表示按需计费/后付费，1表示预付费</p> 
+     * @return PayMode <p>付费模式：0表示按需计费/后付费，1表示预付费</p>
      */
     public Long getPayMode() {
         return this.PayMode;
     }
 
     /**
-     * Set 付费模式：0表示按需计费/后付费，1表示预付费
-     * @param PayMode 付费模式：0表示按需计费/后付费，1表示预付费
+     * Set <p>付费模式：0表示按需计费/后付费，1表示预付费</p>
+     * @param PayMode <p>付费模式：0表示按需计费/后付费，1表示预付费</p>
      */
     public void setPayMode(Long PayMode) {
         this.PayMode = PayMode;
     }
 
     /**
-     * Get 商品的时间大小，整型参数，举例：当TimeSpan为1，TImeUnit为m时，表示询价购买时长为1个月时的价格 
-     * @return TimeSpan 商品的时间大小，整型参数，举例：当TimeSpan为1，TImeUnit为m时，表示询价购买时长为1个月时的价格
+     * Get <p>商品的时间大小，整型参数，举例：当TimeSpan为1，TimeUnit为m时，表示询价购买时长为1个月时的价格</p> 
+     * @return TimeSpan <p>商品的时间大小，整型参数，举例：当TimeSpan为1，TimeUnit为m时，表示询价购买时长为1个月时的价格</p>
      */
     public String getTimeSpan() {
         return this.TimeSpan;
     }
 
     /**
-     * Set 商品的时间大小，整型参数，举例：当TimeSpan为1，TImeUnit为m时，表示询价购买时长为1个月时的价格
-     * @param TimeSpan 商品的时间大小，整型参数，举例：当TimeSpan为1，TImeUnit为m时，表示询价购买时长为1个月时的价格
+     * Set <p>商品的时间大小，整型参数，举例：当TimeSpan为1，TimeUnit为m时，表示询价购买时长为1个月时的价格</p>
+     * @param TimeSpan <p>商品的时间大小，整型参数，举例：当TimeSpan为1，TimeUnit为m时，表示询价购买时长为1个月时的价格</p>
      */
     public void setTimeSpan(String TimeSpan) {
         this.TimeSpan = TimeSpan;
     }
 
     /**
-     * Get 商品的时间单位，m表示月，y表示年 
-     * @return TimeUnit 商品的时间单位，m表示月，y表示年
+     * Get <p>商品的时间单位，m表示月，y表示年</p> 
+     * @return TimeUnit <p>商品的时间单位，m表示月，y表示年</p>
      */
     public String getTimeUnit() {
         return this.TimeUnit;
     }
 
     /**
-     * Set 商品的时间单位，m表示月，y表示年
-     * @param TimeUnit 商品的时间单位，m表示月，y表示年
+     * Set <p>商品的时间单位，m表示月，y表示年</p>
+     * @param TimeUnit <p>商品的时间单位，m表示月，y表示年</p>
      */
     public void setTimeUnit(String TimeUnit) {
         this.TimeUnit = TimeUnit;
     }
 
     /**
-     * Get 默认为CREATE，可选RENEW 
-     * @return Type 默认为CREATE，可选RENEW
+     * Get <p>默认为CREATE，可选RENEW</p> 
+     * @return Type <p>默认为CREATE，可选RENEW</p>
      */
     public String getType() {
         return this.Type;
     }
 
     /**
-     * Set 默认为CREATE，可选RENEW
-     * @param Type 默认为CREATE，可选RENEW
+     * Set <p>默认为CREATE，可选RENEW</p>
+     * @param Type <p>默认为CREATE，可选RENEW</p>
      */
     public void setType(String Type) {
         this.Type = Type;
     }
 
     /**
-     * Get Hsm服务类型，可选值virtualization、physical、GHSM、EHSM、SHSM 
-     * @return HsmType Hsm服务类型，可选值virtualization、physical、GHSM、EHSM、SHSM
+     * Get <p>Hsm服务类型，可选值virtualization、physical、GHSM、EHSM、SHSM</p> 
+     * @return HsmType <p>Hsm服务类型，可选值virtualization、physical、GHSM、EHSM、SHSM</p>
      */
     public String getHsmType() {
         return this.HsmType;
     }
 
     /**
-     * Set Hsm服务类型，可选值virtualization、physical、GHSM、EHSM、SHSM
-     * @param HsmType Hsm服务类型，可选值virtualization、physical、GHSM、EHSM、SHSM
+     * Set <p>Hsm服务类型，可选值virtualization、physical、GHSM、EHSM、SHSM</p>
+     * @param HsmType <p>Hsm服务类型，可选值virtualization、physical、GHSM、EHSM、SHSM</p>
      */
     public void setHsmType(String HsmType) {
         this.HsmType = HsmType;
     }
 
     /**
-     * Get 货币类型，默认为CNY 
-     * @return Currency 货币类型，默认为CNY
+     * Get <p>货币类型，默认为CNY</p> 
+     * @return Currency <p>货币类型，默认为CNY</p>
      */
     public String getCurrency() {
         return this.Currency;
     }
 
     /**
-     * Set 货币类型，默认为CNY
-     * @param Currency 货币类型，默认为CNY
+     * Set <p>货币类型，默认为CNY</p>
+     * @param Currency <p>货币类型，默认为CNY</p>
      */
     public void setCurrency(String Currency) {
         this.Currency = Currency;

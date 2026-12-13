@@ -52,14 +52,14 @@ public class CreateEnhanceMediaTemplateRequest extends AbstractModel {
     private String Comment;
 
     /**
-    * 音画质重生视频控制控制信息。
+    * <p>音画质重生视频控制信息。</p>
     */
     @SerializedName("RebuildVideoInfo")
     @Expose
     private RebuildVideoInfo RebuildVideoInfo;
 
     /**
-    * 音画质重生音频控制控制信息。
+    * <p>音画质重生音频控制信息。</p>
     */
     @SerializedName("RebuildAudioInfo")
     @Expose
@@ -164,32 +164,32 @@ public class CreateEnhanceMediaTemplateRequest extends AbstractModel {
     }
 
     /**
-     * Get 音画质重生视频控制控制信息。 
-     * @return RebuildVideoInfo 音画质重生视频控制控制信息。
+     * Get <p>音画质重生视频控制信息。</p> 
+     * @return RebuildVideoInfo <p>音画质重生视频控制信息。</p>
      */
     public RebuildVideoInfo getRebuildVideoInfo() {
         return this.RebuildVideoInfo;
     }
 
     /**
-     * Set 音画质重生视频控制控制信息。
-     * @param RebuildVideoInfo 音画质重生视频控制控制信息。
+     * Set <p>音画质重生视频控制信息。</p>
+     * @param RebuildVideoInfo <p>音画质重生视频控制信息。</p>
      */
     public void setRebuildVideoInfo(RebuildVideoInfo RebuildVideoInfo) {
         this.RebuildVideoInfo = RebuildVideoInfo;
     }
 
     /**
-     * Get 音画质重生音频控制控制信息。 
-     * @return RebuildAudioInfo 音画质重生音频控制控制信息。
+     * Get <p>音画质重生音频控制信息。</p> 
+     * @return RebuildAudioInfo <p>音画质重生音频控制信息。</p>
      */
     public RebuildAudioInfo getRebuildAudioInfo() {
         return this.RebuildAudioInfo;
     }
 
     /**
-     * Set 音画质重生音频控制控制信息。
-     * @param RebuildAudioInfo 音画质重生音频控制控制信息。
+     * Set <p>音画质重生音频控制信息。</p>
+     * @param RebuildAudioInfo <p>音画质重生音频控制信息。</p>
      */
     public void setRebuildAudioInfo(RebuildAudioInfo RebuildAudioInfo) {
         this.RebuildAudioInfo = RebuildAudioInfo;

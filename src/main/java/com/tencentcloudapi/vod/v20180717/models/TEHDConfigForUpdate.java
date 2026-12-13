@@ -31,7 +31,7 @@ public class TEHDConfigForUpdate extends AbstractModel {
     private String Type;
 
     /**
-    * 视频码率上限，不填代表不修改。
+    * <p>视频码率上限，单位：kbps。不填代表不修改。</p>
     */
     @SerializedName("MaxVideoBitrate")
     @Expose
@@ -54,16 +54,16 @@ public class TEHDConfigForUpdate extends AbstractModel {
     }
 
     /**
-     * Get 视频码率上限，不填代表不修改。 
-     * @return MaxVideoBitrate 视频码率上限，不填代表不修改。
+     * Get <p>视频码率上限，单位：kbps。不填代表不修改。</p> 
+     * @return MaxVideoBitrate <p>视频码率上限，单位：kbps。不填代表不修改。</p>
      */
     public Long getMaxVideoBitrate() {
         return this.MaxVideoBitrate;
     }
 
     /**
-     * Set 视频码率上限，不填代表不修改。
-     * @param MaxVideoBitrate 视频码率上限，不填代表不修改。
+     * Set <p>视频码率上限，单位：kbps。不填代表不修改。</p>
+     * @param MaxVideoBitrate <p>视频码率上限，单位：kbps。不填代表不修改。</p>
      */
     public void setMaxVideoBitrate(Long MaxVideoBitrate) {
         this.MaxVideoBitrate = MaxVideoBitrate;

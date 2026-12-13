@@ -24,14 +24,14 @@ import java.util.HashMap;
 public class ExportRocketMQMessageDetailResponse extends AbstractModel {
 
     /**
-    * 消息id
+    * <p>消息id</p>
     */
     @SerializedName("MsgId")
     @Expose
     private String MsgId;
 
     /**
-    * 消息生成时间戳
+    * <p>消息生成时间戳</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("BornTimestamp")
@@ -39,7 +39,7 @@ public class ExportRocketMQMessageDetailResponse extends AbstractModel {
     private Long BornTimestamp;
 
     /**
-    * 消息存储时间戳
+    * <p>消息存储时间戳</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("StoreTimestamp")
@@ -47,7 +47,7 @@ public class ExportRocketMQMessageDetailResponse extends AbstractModel {
     private Long StoreTimestamp;
 
     /**
-    * 消息生产客户端地址
+    * <p>消息生产客户端地址</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("BornHost")
@@ -55,7 +55,7 @@ public class ExportRocketMQMessageDetailResponse extends AbstractModel {
     private String BornHost;
 
     /**
-    * 消息Tag
+    * <p>消息Tag</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("MsgTag")
@@ -63,7 +63,7 @@ public class ExportRocketMQMessageDetailResponse extends AbstractModel {
     private String MsgTag;
 
     /**
-    * 消息Key
+    * <p>消息Key</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("MsgKey")
@@ -71,7 +71,7 @@ public class ExportRocketMQMessageDetailResponse extends AbstractModel {
     private String MsgKey;
 
     /**
-    * 消息属性
+    * <p>消息属性</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("Properties")
@@ -79,7 +79,7 @@ public class ExportRocketMQMessageDetailResponse extends AbstractModel {
     private String Properties;
 
     /**
-    * 消息重试次数
+    * <p>消息重试次数</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("ReConsumeTimes")
@@ -87,7 +87,7 @@ public class ExportRocketMQMessageDetailResponse extends AbstractModel {
     private Long ReConsumeTimes;
 
     /**
-    * Base64编码格式字符串
+    * <p>Base64编码格式字符串</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("MsgBody")
@@ -95,7 +95,7 @@ public class ExportRocketMQMessageDetailResponse extends AbstractModel {
     private String MsgBody;
 
     /**
-    * 消息内容的CRC32 Code
+    * <p>消息内容的CRC32 Code</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("MsgBodyCRC")
@@ -103,8 +103,7 @@ public class ExportRocketMQMessageDetailResponse extends AbstractModel {
     private Long MsgBodyCRC;
 
     /**
-    * 消息体大小（单位K）
-当大于2048时不返回消息
+    * <p>消息体大小（单位K）<br>当大于2048时不返回消息</p>
     */
     @SerializedName("MsgBodySize")
     @Expose
@@ -118,25 +117,25 @@ public class ExportRocketMQMessageDetailResponse extends AbstractModel {
     private String RequestId;
 
     /**
-     * Get 消息id 
-     * @return MsgId 消息id
+     * Get <p>消息id</p> 
+     * @return MsgId <p>消息id</p>
      */
     public String getMsgId() {
         return this.MsgId;
     }
 
     /**
-     * Set 消息id
-     * @param MsgId 消息id
+     * Set <p>消息id</p>
+     * @param MsgId <p>消息id</p>
      */
     public void setMsgId(String MsgId) {
         this.MsgId = MsgId;
     }
 
     /**
-     * Get 消息生成时间戳
+     * Get <p>消息生成时间戳</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return BornTimestamp 消息生成时间戳
+     * @return BornTimestamp <p>消息生成时间戳</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public Long getBornTimestamp() {
@@ -144,9 +143,9 @@ public class ExportRocketMQMessageDetailResponse extends AbstractModel {
     }
 
     /**
-     * Set 消息生成时间戳
+     * Set <p>消息生成时间戳</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param BornTimestamp 消息生成时间戳
+     * @param BornTimestamp <p>消息生成时间戳</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setBornTimestamp(Long BornTimestamp) {
@@ -154,9 +153,9 @@ public class ExportRocketMQMessageDetailResponse extends AbstractModel {
     }
 
     /**
-     * Get 消息存储时间戳
+     * Get <p>消息存储时间戳</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return StoreTimestamp 消息存储时间戳
+     * @return StoreTimestamp <p>消息存储时间戳</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public Long getStoreTimestamp() {
@@ -164,9 +163,9 @@ public class ExportRocketMQMessageDetailResponse extends AbstractModel {
     }
 
     /**
-     * Set 消息存储时间戳
+     * Set <p>消息存储时间戳</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param StoreTimestamp 消息存储时间戳
+     * @param StoreTimestamp <p>消息存储时间戳</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setStoreTimestamp(Long StoreTimestamp) {
@@ -174,9 +173,9 @@ public class ExportRocketMQMessageDetailResponse extends AbstractModel {
     }
 
     /**
-     * Get 消息生产客户端地址
+     * Get <p>消息生产客户端地址</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return BornHost 消息生产客户端地址
+     * @return BornHost <p>消息生产客户端地址</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public String getBornHost() {
@@ -184,9 +183,9 @@ public class ExportRocketMQMessageDetailResponse extends AbstractModel {
     }
 
     /**
-     * Set 消息生产客户端地址
+     * Set <p>消息生产客户端地址</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param BornHost 消息生产客户端地址
+     * @param BornHost <p>消息生产客户端地址</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setBornHost(String BornHost) {
@@ -194,9 +193,9 @@ public class ExportRocketMQMessageDetailResponse extends AbstractModel {
     }
 
     /**
-     * Get 消息Tag
+     * Get <p>消息Tag</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return MsgTag 消息Tag
+     * @return MsgTag <p>消息Tag</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public String getMsgTag() {
@@ -204,9 +203,9 @@ public class ExportRocketMQMessageDetailResponse extends AbstractModel {
     }
 
     /**
-     * Set 消息Tag
+     * Set <p>消息Tag</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param MsgTag 消息Tag
+     * @param MsgTag <p>消息Tag</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setMsgTag(String MsgTag) {
@@ -214,9 +213,9 @@ public class ExportRocketMQMessageDetailResponse extends AbstractModel {
     }
 
     /**
-     * Get 消息Key
+     * Get <p>消息Key</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return MsgKey 消息Key
+     * @return MsgKey <p>消息Key</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public String getMsgKey() {
@@ -224,9 +223,9 @@ public class ExportRocketMQMessageDetailResponse extends AbstractModel {
     }
 
     /**
-     * Set 消息Key
+     * Set <p>消息Key</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param MsgKey 消息Key
+     * @param MsgKey <p>消息Key</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setMsgKey(String MsgKey) {
@@ -234,9 +233,9 @@ public class ExportRocketMQMessageDetailResponse extends AbstractModel {
     }
 
     /**
-     * Get 消息属性
+     * Get <p>消息属性</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return Properties 消息属性
+     * @return Properties <p>消息属性</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public String getProperties() {
@@ -244,9 +243,9 @@ public class ExportRocketMQMessageDetailResponse extends AbstractModel {
     }
 
     /**
-     * Set 消息属性
+     * Set <p>消息属性</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param Properties 消息属性
+     * @param Properties <p>消息属性</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setProperties(String Properties) {
@@ -254,9 +253,9 @@ public class ExportRocketMQMessageDetailResponse extends AbstractModel {
     }
 
     /**
-     * Get 消息重试次数
+     * Get <p>消息重试次数</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return ReConsumeTimes 消息重试次数
+     * @return ReConsumeTimes <p>消息重试次数</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public Long getReConsumeTimes() {
@@ -264,9 +263,9 @@ public class ExportRocketMQMessageDetailResponse extends AbstractModel {
     }
 
     /**
-     * Set 消息重试次数
+     * Set <p>消息重试次数</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param ReConsumeTimes 消息重试次数
+     * @param ReConsumeTimes <p>消息重试次数</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setReConsumeTimes(Long ReConsumeTimes) {
@@ -274,9 +273,9 @@ public class ExportRocketMQMessageDetailResponse extends AbstractModel {
     }
 
     /**
-     * Get Base64编码格式字符串
+     * Get <p>Base64编码格式字符串</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return MsgBody Base64编码格式字符串
+     * @return MsgBody <p>Base64编码格式字符串</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public String getMsgBody() {
@@ -284,9 +283,9 @@ public class ExportRocketMQMessageDetailResponse extends AbstractModel {
     }
 
     /**
-     * Set Base64编码格式字符串
+     * Set <p>Base64编码格式字符串</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param MsgBody Base64编码格式字符串
+     * @param MsgBody <p>Base64编码格式字符串</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setMsgBody(String MsgBody) {
@@ -294,9 +293,9 @@ public class ExportRocketMQMessageDetailResponse extends AbstractModel {
     }
 
     /**
-     * Get 消息内容的CRC32 Code
+     * Get <p>消息内容的CRC32 Code</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return MsgBodyCRC 消息内容的CRC32 Code
+     * @return MsgBodyCRC <p>消息内容的CRC32 Code</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public Long getMsgBodyCRC() {
@@ -304,9 +303,9 @@ public class ExportRocketMQMessageDetailResponse extends AbstractModel {
     }
 
     /**
-     * Set 消息内容的CRC32 Code
+     * Set <p>消息内容的CRC32 Code</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param MsgBodyCRC 消息内容的CRC32 Code
+     * @param MsgBodyCRC <p>消息内容的CRC32 Code</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setMsgBodyCRC(Long MsgBodyCRC) {
@@ -314,20 +313,16 @@ public class ExportRocketMQMessageDetailResponse extends AbstractModel {
     }
 
     /**
-     * Get 消息体大小（单位K）
-当大于2048时不返回消息 
-     * @return MsgBodySize 消息体大小（单位K）
-当大于2048时不返回消息
+     * Get <p>消息体大小（单位K）<br>当大于2048时不返回消息</p> 
+     * @return MsgBodySize <p>消息体大小（单位K）<br>当大于2048时不返回消息</p>
      */
     public Long getMsgBodySize() {
         return this.MsgBodySize;
     }
 
     /**
-     * Set 消息体大小（单位K）
-当大于2048时不返回消息
-     * @param MsgBodySize 消息体大小（单位K）
-当大于2048时不返回消息
+     * Set <p>消息体大小（单位K）<br>当大于2048时不返回消息</p>
+     * @param MsgBodySize <p>消息体大小（单位K）<br>当大于2048时不返回消息</p>
      */
     public void setMsgBodySize(Long MsgBodySize) {
         this.MsgBodySize = MsgBodySize;

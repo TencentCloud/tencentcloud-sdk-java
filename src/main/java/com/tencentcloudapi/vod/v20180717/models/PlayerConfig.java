@@ -81,7 +81,7 @@ public class PlayerConfig extends AbstractModel {
     private Long ImageSpriteDefinition;
 
     /**
-    * <p>播放器对不于不同分辨率的子流展示名字。</p>
+    * <p>播放器对于不同分辨率的子流展示名字。</p>
     */
     @SerializedName("ResolutionNameSet")
     @Expose
@@ -255,16 +255,16 @@ public class PlayerConfig extends AbstractModel {
     }
 
     /**
-     * Get <p>播放器对不于不同分辨率的子流展示名字。</p> 
-     * @return ResolutionNameSet <p>播放器对不于不同分辨率的子流展示名字。</p>
+     * Get <p>播放器对于不同分辨率的子流展示名字。</p> 
+     * @return ResolutionNameSet <p>播放器对于不同分辨率的子流展示名字。</p>
      */
     public ResolutionNameInfo [] getResolutionNameSet() {
         return this.ResolutionNameSet;
     }
 
     /**
-     * Set <p>播放器对不于不同分辨率的子流展示名字。</p>
-     * @param ResolutionNameSet <p>播放器对不于不同分辨率的子流展示名字。</p>
+     * Set <p>播放器对于不同分辨率的子流展示名字。</p>
+     * @param ResolutionNameSet <p>播放器对于不同分辨率的子流展示名字。</p>
      */
     public void setResolutionNameSet(ResolutionNameInfo [] ResolutionNameSet) {
         this.ResolutionNameSet = ResolutionNameSet;

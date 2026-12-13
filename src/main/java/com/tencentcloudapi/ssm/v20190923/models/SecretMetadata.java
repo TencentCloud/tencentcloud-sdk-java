@@ -52,7 +52,7 @@ public class SecretMetadata extends AbstractModel {
     private Long CreateUin;
 
     /**
-    * <p>凭据状态：Enabled、Disabled、PendingDelete、Creating、Failed</p>
+    * <p>凭据状态，取值如下：</p><p>枚举值：</p><ul><li>Enabled： 凭据已启用</li><li>Disabled： 凭据已禁用</li><li>PendingDelete： 计划删除中</li><li>PendingCreate： 云产品凭据创建中</li><li>CreateFailed： 云产品凭据创建失败</li><li>Deleting： 云产品凭据异步删除中</li><li>DeleteFailed： 云产品凭据异步删除失败</li></ul>
     */
     @SerializedName("Status")
     @Expose
@@ -87,7 +87,7 @@ public class SecretMetadata extends AbstractModel {
     private Long RotationStatus;
 
     /**
-    * <p>下一次轮转开始时间，uinx 时间戳</p>
+    * <p>下一次轮转开始时间，unix 时间戳</p>
     */
     @SerializedName("NextRotationTime")
     @Expose
@@ -185,7 +185,7 @@ public class SecretMetadata extends AbstractModel {
     private String TargetUinString;
 
     /**
-    * 
+    * <p>凭据归属账号信息</p>
     */
     @SerializedName("Owner")
     @Expose
@@ -256,16 +256,16 @@ public class SecretMetadata extends AbstractModel {
     }
 
     /**
-     * Get <p>凭据状态：Enabled、Disabled、PendingDelete、Creating、Failed</p> 
-     * @return Status <p>凭据状态：Enabled、Disabled、PendingDelete、Creating、Failed</p>
+     * Get <p>凭据状态，取值如下：</p><p>枚举值：</p><ul><li>Enabled： 凭据已启用</li><li>Disabled： 凭据已禁用</li><li>PendingDelete： 计划删除中</li><li>PendingCreate： 云产品凭据创建中</li><li>CreateFailed： 云产品凭据创建失败</li><li>Deleting： 云产品凭据异步删除中</li><li>DeleteFailed： 云产品凭据异步删除失败</li></ul> 
+     * @return Status <p>凭据状态，取值如下：</p><p>枚举值：</p><ul><li>Enabled： 凭据已启用</li><li>Disabled： 凭据已禁用</li><li>PendingDelete： 计划删除中</li><li>PendingCreate： 云产品凭据创建中</li><li>CreateFailed： 云产品凭据创建失败</li><li>Deleting： 云产品凭据异步删除中</li><li>DeleteFailed： 云产品凭据异步删除失败</li></ul>
      */
     public String getStatus() {
         return this.Status;
     }
 
     /**
-     * Set <p>凭据状态：Enabled、Disabled、PendingDelete、Creating、Failed</p>
-     * @param Status <p>凭据状态：Enabled、Disabled、PendingDelete、Creating、Failed</p>
+     * Set <p>凭据状态，取值如下：</p><p>枚举值：</p><ul><li>Enabled： 凭据已启用</li><li>Disabled： 凭据已禁用</li><li>PendingDelete： 计划删除中</li><li>PendingCreate： 云产品凭据创建中</li><li>CreateFailed： 云产品凭据创建失败</li><li>Deleting： 云产品凭据异步删除中</li><li>DeleteFailed： 云产品凭据异步删除失败</li></ul>
+     * @param Status <p>凭据状态，取值如下：</p><p>枚举值：</p><ul><li>Enabled： 凭据已启用</li><li>Disabled： 凭据已禁用</li><li>PendingDelete： 计划删除中</li><li>PendingCreate： 云产品凭据创建中</li><li>CreateFailed： 云产品凭据创建失败</li><li>Deleting： 云产品凭据异步删除中</li><li>DeleteFailed： 云产品凭据异步删除失败</li></ul>
      */
     public void setStatus(String Status) {
         this.Status = Status;
@@ -336,16 +336,16 @@ public class SecretMetadata extends AbstractModel {
     }
 
     /**
-     * Get <p>下一次轮转开始时间，uinx 时间戳</p> 
-     * @return NextRotationTime <p>下一次轮转开始时间，uinx 时间戳</p>
+     * Get <p>下一次轮转开始时间，unix 时间戳</p> 
+     * @return NextRotationTime <p>下一次轮转开始时间，unix 时间戳</p>
      */
     public Long getNextRotationTime() {
         return this.NextRotationTime;
     }
 
     /**
-     * Set <p>下一次轮转开始时间，uinx 时间戳</p>
-     * @param NextRotationTime <p>下一次轮转开始时间，uinx 时间戳</p>
+     * Set <p>下一次轮转开始时间，unix 时间戳</p>
+     * @param NextRotationTime <p>下一次轮转开始时间，unix 时间戳</p>
      */
     public void setNextRotationTime(Long NextRotationTime) {
         this.NextRotationTime = NextRotationTime;
@@ -560,16 +560,16 @@ public class SecretMetadata extends AbstractModel {
     }
 
     /**
-     * Get  
-     * @return Owner 
+     * Get <p>凭据归属账号信息</p> 
+     * @return Owner <p>凭据归属账号信息</p>
      */
     public SecretAccount getOwner() {
         return this.Owner;
     }
 
     /**
-     * Set 
-     * @param Owner 
+     * Set <p>凭据归属账号信息</p>
+     * @param Owner <p>凭据归属账号信息</p>
      */
     public void setOwner(SecretAccount Owner) {
         this.Owner = Owner;

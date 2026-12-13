@@ -52,6 +52,20 @@ public class DescribePreCacheImageListRequest extends AbstractModel {
     private Boolean NeedTotalCount;
 
     /**
+    * <p>返回数量</p><p>取值范围：[1, 100]</p><p>默认值：20</p>
+    */
+    @SerializedName("Limit")
+    @Expose
+    private Long Limit;
+
+    /**
+    * <p>偏移量</p><p>默认值：0</p>
+    */
+    @SerializedName("Offset")
+    @Expose
+    private Long Offset;
+
+    /**
      * Get <p>查询过滤条件。支持 Image, ImageDigest, ImageRegistryType, Status, SourceType；不同 Filter 之间为 AND，同一 Filter 的 Values 之间为 OR。</p> 
      * @return Filters <p>查询过滤条件。支持 Image, ImageDigest, ImageRegistryType, Status, SourceType；不同 Filter 之间为 AND，同一 Filter 的 Values 之间为 OR。</p>
      */
@@ -115,6 +129,38 @@ public class DescribePreCacheImageListRequest extends AbstractModel {
         this.NeedTotalCount = NeedTotalCount;
     }
 
+    /**
+     * Get <p>返回数量</p><p>取值范围：[1, 100]</p><p>默认值：20</p> 
+     * @return Limit <p>返回数量</p><p>取值范围：[1, 100]</p><p>默认值：20</p>
+     */
+    public Long getLimit() {
+        return this.Limit;
+    }
+
+    /**
+     * Set <p>返回数量</p><p>取值范围：[1, 100]</p><p>默认值：20</p>
+     * @param Limit <p>返回数量</p><p>取值范围：[1, 100]</p><p>默认值：20</p>
+     */
+    public void setLimit(Long Limit) {
+        this.Limit = Limit;
+    }
+
+    /**
+     * Get <p>偏移量</p><p>默认值：0</p> 
+     * @return Offset <p>偏移量</p><p>默认值：0</p>
+     */
+    public Long getOffset() {
+        return this.Offset;
+    }
+
+    /**
+     * Set <p>偏移量</p><p>默认值：0</p>
+     * @param Offset <p>偏移量</p><p>默认值：0</p>
+     */
+    public void setOffset(Long Offset) {
+        this.Offset = Offset;
+    }
+
     public DescribePreCacheImageListRequest() {
     }
 
@@ -138,6 +184,12 @@ public class DescribePreCacheImageListRequest extends AbstractModel {
         if (source.NeedTotalCount != null) {
             this.NeedTotalCount = new Boolean(source.NeedTotalCount);
         }
+        if (source.Limit != null) {
+            this.Limit = new Long(source.Limit);
+        }
+        if (source.Offset != null) {
+            this.Offset = new Long(source.Offset);
+        }
     }
 
 
@@ -149,6 +201,8 @@ public class DescribePreCacheImageListRequest extends AbstractModel {
         this.setParamSimple(map, prefix + "MaxResults", this.MaxResults);
         this.setParamSimple(map, prefix + "NextToken", this.NextToken);
         this.setParamSimple(map, prefix + "NeedTotalCount", this.NeedTotalCount);
+        this.setParamSimple(map, prefix + "Limit", this.Limit);
+        this.setParamSimple(map, prefix + "Offset", this.Offset);
 
     }
 }

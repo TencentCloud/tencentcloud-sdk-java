@@ -24,69 +24,69 @@ import java.util.HashMap;
 public class CaptchaOperDataLoadTimeUnit extends AbstractModel {
 
     /**
-    * 时间
+    * <p>时间</p>
     */
     @SerializedName("DateKey")
     @Expose
     private String DateKey;
 
     /**
-    * Market加载时间
+    * <p>Market加载时间</p><p>单位：毫秒</p>
     */
     @SerializedName("MarketLoadTime")
     @Expose
     private Float MarketLoadTime;
 
     /**
-    * AppId加载时间
+    * <p>AppId加载时间</p><p>单位：毫秒</p>
     */
     @SerializedName("AppIdLoadTime")
     @Expose
     private Float AppIdLoadTime;
 
     /**
-     * Get 时间 
-     * @return DateKey 时间
+     * Get <p>时间</p> 
+     * @return DateKey <p>时间</p>
      */
     public String getDateKey() {
         return this.DateKey;
     }
 
     /**
-     * Set 时间
-     * @param DateKey 时间
+     * Set <p>时间</p>
+     * @param DateKey <p>时间</p>
      */
     public void setDateKey(String DateKey) {
         this.DateKey = DateKey;
     }
 
     /**
-     * Get Market加载时间 
-     * @return MarketLoadTime Market加载时间
+     * Get <p>Market加载时间</p><p>单位：毫秒</p> 
+     * @return MarketLoadTime <p>Market加载时间</p><p>单位：毫秒</p>
      */
     public Float getMarketLoadTime() {
         return this.MarketLoadTime;
     }
 
     /**
-     * Set Market加载时间
-     * @param MarketLoadTime Market加载时间
+     * Set <p>Market加载时间</p><p>单位：毫秒</p>
+     * @param MarketLoadTime <p>Market加载时间</p><p>单位：毫秒</p>
      */
     public void setMarketLoadTime(Float MarketLoadTime) {
         this.MarketLoadTime = MarketLoadTime;
     }
 
     /**
-     * Get AppId加载时间 
-     * @return AppIdLoadTime AppId加载时间
+     * Get <p>AppId加载时间</p><p>单位：毫秒</p> 
+     * @return AppIdLoadTime <p>AppId加载时间</p><p>单位：毫秒</p>
      */
     public Float getAppIdLoadTime() {
         return this.AppIdLoadTime;
     }
 
     /**
-     * Set AppId加载时间
-     * @param AppIdLoadTime AppId加载时间
+     * Set <p>AppId加载时间</p><p>单位：毫秒</p>
+     * @param AppIdLoadTime <p>AppId加载时间</p><p>单位：毫秒</p>
      */
     public void setAppIdLoadTime(Float AppIdLoadTime) {
         this.AppIdLoadTime = AppIdLoadTime;

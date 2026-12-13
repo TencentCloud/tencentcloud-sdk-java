@@ -24,128 +24,141 @@ import java.util.HashMap;
 public class DescribeJobSavepointRequest extends AbstractModel {
 
     /**
-    * 作业 SerialId
+    * <p>作业 SerialId</p>
     */
     @SerializedName("JobId")
     @Expose
     private String JobId;
 
     /**
-    * 分页参数，单页总数
+    * <p>分页参数，单页总数</p>
     */
     @SerializedName("Limit")
     @Expose
     private Long Limit;
 
     /**
-    * 分页参数，偏移量
+    * <p>分页参数，偏移量</p>
     */
     @SerializedName("Offset")
     @Expose
     private Long Offset;
 
     /**
-    * 工作空间 SerialId
+    * <p>工作空间 SerialId</p>
     */
     @SerializedName("WorkSpaceId")
     @Expose
     private String WorkSpaceId;
 
     /**
-    * 2 是checkpoint
-1 是触发savepoint
-3 停止触发的savepoint
+    * <p>2 是checkpoint<br>1 是触发savepoint<br>3 停止触发的savepoint</p>
     */
     @SerializedName("RecordTypes")
     @Expose
     private Long [] RecordTypes;
 
     /**
-     * Get 作业 SerialId 
-     * @return JobId 作业 SerialId
+    * <p>实例id</p>
+    */
+    @SerializedName("JobInstanceSerialId")
+    @Expose
+    private String JobInstanceSerialId;
+
+    /**
+     * Get <p>作业 SerialId</p> 
+     * @return JobId <p>作业 SerialId</p>
      */
     public String getJobId() {
         return this.JobId;
     }
 
     /**
-     * Set 作业 SerialId
-     * @param JobId 作业 SerialId
+     * Set <p>作业 SerialId</p>
+     * @param JobId <p>作业 SerialId</p>
      */
     public void setJobId(String JobId) {
         this.JobId = JobId;
     }
 
     /**
-     * Get 分页参数，单页总数 
-     * @return Limit 分页参数，单页总数
+     * Get <p>分页参数，单页总数</p> 
+     * @return Limit <p>分页参数，单页总数</p>
      */
     public Long getLimit() {
         return this.Limit;
     }
 
     /**
-     * Set 分页参数，单页总数
-     * @param Limit 分页参数，单页总数
+     * Set <p>分页参数，单页总数</p>
+     * @param Limit <p>分页参数，单页总数</p>
      */
     public void setLimit(Long Limit) {
         this.Limit = Limit;
     }
 
     /**
-     * Get 分页参数，偏移量 
-     * @return Offset 分页参数，偏移量
+     * Get <p>分页参数，偏移量</p> 
+     * @return Offset <p>分页参数，偏移量</p>
      */
     public Long getOffset() {
         return this.Offset;
     }
 
     /**
-     * Set 分页参数，偏移量
-     * @param Offset 分页参数，偏移量
+     * Set <p>分页参数，偏移量</p>
+     * @param Offset <p>分页参数，偏移量</p>
      */
     public void setOffset(Long Offset) {
         this.Offset = Offset;
     }
 
     /**
-     * Get 工作空间 SerialId 
-     * @return WorkSpaceId 工作空间 SerialId
+     * Get <p>工作空间 SerialId</p> 
+     * @return WorkSpaceId <p>工作空间 SerialId</p>
      */
     public String getWorkSpaceId() {
         return this.WorkSpaceId;
     }
 
     /**
-     * Set 工作空间 SerialId
-     * @param WorkSpaceId 工作空间 SerialId
+     * Set <p>工作空间 SerialId</p>
+     * @param WorkSpaceId <p>工作空间 SerialId</p>
      */
     public void setWorkSpaceId(String WorkSpaceId) {
         this.WorkSpaceId = WorkSpaceId;
     }
 
     /**
-     * Get 2 是checkpoint
-1 是触发savepoint
-3 停止触发的savepoint 
-     * @return RecordTypes 2 是checkpoint
-1 是触发savepoint
-3 停止触发的savepoint
+     * Get <p>2 是checkpoint<br>1 是触发savepoint<br>3 停止触发的savepoint</p> 
+     * @return RecordTypes <p>2 是checkpoint<br>1 是触发savepoint<br>3 停止触发的savepoint</p>
      */
     public Long [] getRecordTypes() {
         return this.RecordTypes;
     }
 
     /**
-     * Set 2 是checkpoint
-1 是触发savepoint
-3 停止触发的savepoint
-     * @param RecordTypes 2 是checkpoint
-1 是触发savepoint
-3 停止触发的savepoint
+     * Set <p>2 是checkpoint<br>1 是触发savepoint<br>3 停止触发的savepoint</p>
+     * @param RecordTypes <p>2 是checkpoint<br>1 是触发savepoint<br>3 停止触发的savepoint</p>
      */
     public void setRecordTypes(Long [] RecordTypes) {
         this.RecordTypes = RecordTypes;
+    }
+
+    /**
+     * Get <p>实例id</p> 
+     * @return JobInstanceSerialId <p>实例id</p>
+     */
+    public String getJobInstanceSerialId() {
+        return this.JobInstanceSerialId;
+    }
+
+    /**
+     * Set <p>实例id</p>
+     * @param JobInstanceSerialId <p>实例id</p>
+     */
+    public void setJobInstanceSerialId(String JobInstanceSerialId) {
+        this.JobInstanceSerialId = JobInstanceSerialId;
     }
 
     public DescribeJobSavepointRequest() {
@@ -174,6 +187,9 @@ public class DescribeJobSavepointRequest extends AbstractModel {
                 this.RecordTypes[i] = new Long(source.RecordTypes[i]);
             }
         }
+        if (source.JobInstanceSerialId != null) {
+            this.JobInstanceSerialId = new String(source.JobInstanceSerialId);
+        }
     }
 
 
@@ -186,6 +202,7 @@ public class DescribeJobSavepointRequest extends AbstractModel {
         this.setParamSimple(map, prefix + "Offset", this.Offset);
         this.setParamSimple(map, prefix + "WorkSpaceId", this.WorkSpaceId);
         this.setParamArraySimple(map, prefix + "RecordTypes.", this.RecordTypes);
+        this.setParamSimple(map, prefix + "JobInstanceSerialId", this.JobInstanceSerialId);
 
     }
 }

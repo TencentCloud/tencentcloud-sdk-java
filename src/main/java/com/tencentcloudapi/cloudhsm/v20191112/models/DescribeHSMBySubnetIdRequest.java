@@ -24,23 +24,23 @@ import java.util.HashMap;
 public class DescribeHSMBySubnetIdRequest extends AbstractModel {
 
     /**
-    * Subnet标识符
+    * <p>SubnetId，查询子网列表接口获取或在子网控制台查看。</p>
     */
     @SerializedName("SubnetId")
     @Expose
     private String SubnetId;
 
     /**
-     * Get Subnet标识符 
-     * @return SubnetId Subnet标识符
+     * Get <p>SubnetId，查询子网列表接口获取或在子网控制台查看。</p> 
+     * @return SubnetId <p>SubnetId，查询子网列表接口获取或在子网控制台查看。</p>
      */
     public String getSubnetId() {
         return this.SubnetId;
     }
 
     /**
-     * Set Subnet标识符
-     * @param SubnetId Subnet标识符
+     * Set <p>SubnetId，查询子网列表接口获取或在子网控制台查看。</p>
+     * @param SubnetId <p>SubnetId，查询子网列表接口获取或在子网控制台查看。</p>
      */
     public void setSubnetId(String SubnetId) {
         this.SubnetId = SubnetId;

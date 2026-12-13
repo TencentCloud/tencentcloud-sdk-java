@@ -38,7 +38,7 @@ public class AigcVideoTaskOutput extends AbstractModel {
     private String [] ProcedureTaskIds;
 
     /**
-    * <p>输入视频时长。</p>
+    * <p>输入视频时长，单位：秒。</p>
     */
     @SerializedName("TotalInputVideoDuration")
     @Expose
@@ -84,16 +84,16 @@ public class AigcVideoTaskOutput extends AbstractModel {
     }
 
     /**
-     * Get <p>输入视频时长。</p> 
-     * @return TotalInputVideoDuration <p>输入视频时长。</p>
+     * Get <p>输入视频时长，单位：秒。</p> 
+     * @return TotalInputVideoDuration <p>输入视频时长，单位：秒。</p>
      */
     public Long getTotalInputVideoDuration() {
         return this.TotalInputVideoDuration;
     }
 
     /**
-     * Set <p>输入视频时长。</p>
-     * @param TotalInputVideoDuration <p>输入视频时长。</p>
+     * Set <p>输入视频时长，单位：秒。</p>
+     * @param TotalInputVideoDuration <p>输入视频时长，单位：秒。</p>
      */
     public void setTotalInputVideoDuration(Long TotalInputVideoDuration) {
         this.TotalInputVideoDuration = TotalInputVideoDuration;

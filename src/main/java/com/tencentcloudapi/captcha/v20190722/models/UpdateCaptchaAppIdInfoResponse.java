@@ -24,14 +24,14 @@ import java.util.HashMap;
 public class UpdateCaptchaAppIdInfoResponse extends AbstractModel {
 
     /**
-    * 返回码 0 成功，其它失败
+    * <p>返回码 0 成功，其它失败</p>
     */
     @SerializedName("CaptchaCode")
     @Expose
     private Long CaptchaCode;
 
     /**
-    * 返回操作信息
+    * <p>返回操作信息</p>
     */
     @SerializedName("CaptchaMsg")
     @Expose
@@ -45,32 +45,32 @@ public class UpdateCaptchaAppIdInfoResponse extends AbstractModel {
     private String RequestId;
 
     /**
-     * Get 返回码 0 成功，其它失败 
-     * @return CaptchaCode 返回码 0 成功，其它失败
+     * Get <p>返回码 0 成功，其它失败</p> 
+     * @return CaptchaCode <p>返回码 0 成功，其它失败</p>
      */
     public Long getCaptchaCode() {
         return this.CaptchaCode;
     }
 
     /**
-     * Set 返回码 0 成功，其它失败
-     * @param CaptchaCode 返回码 0 成功，其它失败
+     * Set <p>返回码 0 成功，其它失败</p>
+     * @param CaptchaCode <p>返回码 0 成功，其它失败</p>
      */
     public void setCaptchaCode(Long CaptchaCode) {
         this.CaptchaCode = CaptchaCode;
     }
 
     /**
-     * Get 返回操作信息 
-     * @return CaptchaMsg 返回操作信息
+     * Get <p>返回操作信息</p> 
+     * @return CaptchaMsg <p>返回操作信息</p>
      */
     public String getCaptchaMsg() {
         return this.CaptchaMsg;
     }
 
     /**
-     * Set 返回操作信息
-     * @param CaptchaMsg 返回操作信息
+     * Set <p>返回操作信息</p>
+     * @param CaptchaMsg <p>返回操作信息</p>
      */
     public void setCaptchaMsg(String CaptchaMsg) {
         this.CaptchaMsg = CaptchaMsg;

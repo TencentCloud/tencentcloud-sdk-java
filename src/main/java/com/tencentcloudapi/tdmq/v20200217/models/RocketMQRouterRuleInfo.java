@@ -108,6 +108,20 @@ public class RocketMQRouterRuleInfo extends AbstractModel {
     private RouterTencentMQTTTarget TenMQTTTarget;
 
     /**
+    * <p>源的网络连接配置</p>
+    */
+    @SerializedName("SourceNetworkConnectConfig")
+    @Expose
+    private RouterNetworkConnectConfig SourceNetworkConnectConfig;
+
+    /**
+    * <p>目标的网络连接配置</p>
+    */
+    @SerializedName("TargetNetworkConnectConfig")
+    @Expose
+    private RouterNetworkConnectConfig TargetNetworkConnectConfig;
+
+    /**
      * Get <p>源类型。<br>OPEN_SOURCE_ROCKETMQ：开源rocketmq<br>ALI_ROCKETMQ：阿里云rocketmq<br>TENCENT_ROCKETMQ：腾讯云rocketmq<br>TENCENT_MQTT：腾讯云MQTT<br>ALI_MNS：阿里云mns</p> 
      * @return SourceType <p>源类型。<br>OPEN_SOURCE_ROCKETMQ：开源rocketmq<br>ALI_ROCKETMQ：阿里云rocketmq<br>TENCENT_ROCKETMQ：腾讯云rocketmq<br>TENCENT_MQTT：腾讯云MQTT<br>ALI_MNS：阿里云mns</p>
      */
@@ -299,6 +313,38 @@ public class RocketMQRouterRuleInfo extends AbstractModel {
         this.TenMQTTTarget = TenMQTTTarget;
     }
 
+    /**
+     * Get <p>源的网络连接配置</p> 
+     * @return SourceNetworkConnectConfig <p>源的网络连接配置</p>
+     */
+    public RouterNetworkConnectConfig getSourceNetworkConnectConfig() {
+        return this.SourceNetworkConnectConfig;
+    }
+
+    /**
+     * Set <p>源的网络连接配置</p>
+     * @param SourceNetworkConnectConfig <p>源的网络连接配置</p>
+     */
+    public void setSourceNetworkConnectConfig(RouterNetworkConnectConfig SourceNetworkConnectConfig) {
+        this.SourceNetworkConnectConfig = SourceNetworkConnectConfig;
+    }
+
+    /**
+     * Get <p>目标的网络连接配置</p> 
+     * @return TargetNetworkConnectConfig <p>目标的网络连接配置</p>
+     */
+    public RouterNetworkConnectConfig getTargetNetworkConnectConfig() {
+        return this.TargetNetworkConnectConfig;
+    }
+
+    /**
+     * Set <p>目标的网络连接配置</p>
+     * @param TargetNetworkConnectConfig <p>目标的网络连接配置</p>
+     */
+    public void setTargetNetworkConnectConfig(RouterNetworkConnectConfig TargetNetworkConnectConfig) {
+        this.TargetNetworkConnectConfig = TargetNetworkConnectConfig;
+    }
+
     public RocketMQRouterRuleInfo() {
     }
 
@@ -343,6 +389,12 @@ public class RocketMQRouterRuleInfo extends AbstractModel {
         if (source.TenMQTTTarget != null) {
             this.TenMQTTTarget = new RouterTencentMQTTTarget(source.TenMQTTTarget);
         }
+        if (source.SourceNetworkConnectConfig != null) {
+            this.SourceNetworkConnectConfig = new RouterNetworkConnectConfig(source.SourceNetworkConnectConfig);
+        }
+        if (source.TargetNetworkConnectConfig != null) {
+            this.TargetNetworkConnectConfig = new RouterNetworkConnectConfig(source.TargetNetworkConnectConfig);
+        }
     }
 
 
@@ -362,6 +414,8 @@ public class RocketMQRouterRuleInfo extends AbstractModel {
         this.setParamSimple(map, prefix + "AliasName", this.AliasName);
         this.setParamObj(map, prefix + "TenMQTTSource.", this.TenMQTTSource);
         this.setParamObj(map, prefix + "TenMQTTTarget.", this.TenMQTTTarget);
+        this.setParamObj(map, prefix + "SourceNetworkConnectConfig.", this.SourceNetworkConnectConfig);
+        this.setParamObj(map, prefix + "TargetNetworkConnectConfig.", this.TargetNetworkConnectConfig);
 
     }
 }

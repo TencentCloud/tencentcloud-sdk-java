@@ -156,6 +156,13 @@ public class PulsarProClusterInfo extends AbstractModel {
     private Long AutoExpansionEnabled;
 
     /**
+    * <p>付费类型，0：按量 ，1：包年包月</p><p>枚举值：</p><ul><li>1： 包年包月</li></ul>
+    */
+    @SerializedName("PayMode")
+    @Expose
+    private Long PayMode;
+
+    /**
      * Get <p>集群Id。</p> 
      * @return ClusterId <p>集群Id。</p>
      */
@@ -467,6 +474,22 @@ public class PulsarProClusterInfo extends AbstractModel {
         this.AutoExpansionEnabled = AutoExpansionEnabled;
     }
 
+    /**
+     * Get <p>付费类型，0：按量 ，1：包年包月</p><p>枚举值：</p><ul><li>1： 包年包月</li></ul> 
+     * @return PayMode <p>付费类型，0：按量 ，1：包年包月</p><p>枚举值：</p><ul><li>1： 包年包月</li></ul>
+     */
+    public Long getPayMode() {
+        return this.PayMode;
+    }
+
+    /**
+     * Set <p>付费类型，0：按量 ，1：包年包月</p><p>枚举值：</p><ul><li>1： 包年包月</li></ul>
+     * @param PayMode <p>付费类型，0：按量 ，1：包年包月</p><p>枚举值：</p><ul><li>1： 包年包月</li></ul>
+     */
+    public void setPayMode(Long PayMode) {
+        this.PayMode = PayMode;
+    }
+
     public PulsarProClusterInfo() {
     }
 
@@ -532,6 +555,9 @@ public class PulsarProClusterInfo extends AbstractModel {
         if (source.AutoExpansionEnabled != null) {
             this.AutoExpansionEnabled = new Long(source.AutoExpansionEnabled);
         }
+        if (source.PayMode != null) {
+            this.PayMode = new Long(source.PayMode);
+        }
     }
 
 
@@ -557,6 +583,7 @@ public class PulsarProClusterInfo extends AbstractModel {
         this.setParamSimple(map, prefix + "ElasticTpsEnabled", this.ElasticTpsEnabled);
         this.setParamSimple(map, prefix + "EncryptionStatus", this.EncryptionStatus);
         this.setParamSimple(map, prefix + "AutoExpansionEnabled", this.AutoExpansionEnabled);
+        this.setParamSimple(map, prefix + "PayMode", this.PayMode);
 
     }
 }

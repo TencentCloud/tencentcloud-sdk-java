@@ -31,6 +31,20 @@ public class AigcImageTaskOutput extends AbstractModel {
     private AigcImageTaskOutputFileInfo [] FileInfos;
 
     /**
+    * <p>AIGC 生图任务的用量。</p>
+    */
+    @SerializedName("Usage")
+    @Expose
+    private AigcImageTaskUsage Usage;
+
+    /**
+    * <p>AIGC 生图任务的AVG用量。</p>
+    */
+    @SerializedName("SvgUsage")
+    @Expose
+    private AigcImageTaskSvgUsage SvgUsage;
+
+    /**
      * Get <p>AIGC 生图任务的输出文件信息。</p> 
      * @return FileInfos <p>AIGC 生图任务的输出文件信息。</p>
      */
@@ -44,6 +58,38 @@ public class AigcImageTaskOutput extends AbstractModel {
      */
     public void setFileInfos(AigcImageTaskOutputFileInfo [] FileInfos) {
         this.FileInfos = FileInfos;
+    }
+
+    /**
+     * Get <p>AIGC 生图任务的用量。</p> 
+     * @return Usage <p>AIGC 生图任务的用量。</p>
+     */
+    public AigcImageTaskUsage getUsage() {
+        return this.Usage;
+    }
+
+    /**
+     * Set <p>AIGC 生图任务的用量。</p>
+     * @param Usage <p>AIGC 生图任务的用量。</p>
+     */
+    public void setUsage(AigcImageTaskUsage Usage) {
+        this.Usage = Usage;
+    }
+
+    /**
+     * Get <p>AIGC 生图任务的AVG用量。</p> 
+     * @return SvgUsage <p>AIGC 生图任务的AVG用量。</p>
+     */
+    public AigcImageTaskSvgUsage getSvgUsage() {
+        return this.SvgUsage;
+    }
+
+    /**
+     * Set <p>AIGC 生图任务的AVG用量。</p>
+     * @param SvgUsage <p>AIGC 生图任务的AVG用量。</p>
+     */
+    public void setSvgUsage(AigcImageTaskSvgUsage SvgUsage) {
+        this.SvgUsage = SvgUsage;
     }
 
     public AigcImageTaskOutput() {
@@ -60,6 +106,12 @@ public class AigcImageTaskOutput extends AbstractModel {
                 this.FileInfos[i] = new AigcImageTaskOutputFileInfo(source.FileInfos[i]);
             }
         }
+        if (source.Usage != null) {
+            this.Usage = new AigcImageTaskUsage(source.Usage);
+        }
+        if (source.SvgUsage != null) {
+            this.SvgUsage = new AigcImageTaskSvgUsage(source.SvgUsage);
+        }
     }
 
 
@@ -68,6 +120,8 @@ public class AigcImageTaskOutput extends AbstractModel {
      */
     public void toMap(HashMap<String, String> map, String prefix) {
         this.setParamArrayObj(map, prefix + "FileInfos.", this.FileInfos);
+        this.setParamObj(map, prefix + "Usage.", this.Usage);
+        this.setParamObj(map, prefix + "SvgUsage.", this.SvgUsage);
 
     }
 }

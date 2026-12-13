@@ -45,7 +45,7 @@ public class AigcModelQuotaWithUsage extends AbstractModel {
     private Long QuotaLimit;
 
     /**
-    * <p>已经使用的用量数</p><p>单位：</p><ul><li>当QuotaLimit=Image时，单位为张</li><li>当QuotaLimit=Video时，单位为秒</li></ul>
+    * <p>已经使用的用量数。</p><p>单位按 QuotaType 区分：</p><ul><li>当 QuotaType 为 Image 时，单位为张；</li><li>当 QuotaType 为 Video 时，单位为秒；</li></ul>
     */
     @SerializedName("Usage")
     @Expose
@@ -100,16 +100,16 @@ public class AigcModelQuotaWithUsage extends AbstractModel {
     }
 
     /**
-     * Get <p>已经使用的用量数</p><p>单位：</p><ul><li>当QuotaLimit=Image时，单位为张</li><li>当QuotaLimit=Video时，单位为秒</li></ul> 
-     * @return Usage <p>已经使用的用量数</p><p>单位：</p><ul><li>当QuotaLimit=Image时，单位为张</li><li>当QuotaLimit=Video时，单位为秒</li></ul>
+     * Get <p>已经使用的用量数。</p><p>单位按 QuotaType 区分：</p><ul><li>当 QuotaType 为 Image 时，单位为张；</li><li>当 QuotaType 为 Video 时，单位为秒；</li></ul> 
+     * @return Usage <p>已经使用的用量数。</p><p>单位按 QuotaType 区分：</p><ul><li>当 QuotaType 为 Image 时，单位为张；</li><li>当 QuotaType 为 Video 时，单位为秒；</li></ul>
      */
     public Long getUsage() {
         return this.Usage;
     }
 
     /**
-     * Set <p>已经使用的用量数</p><p>单位：</p><ul><li>当QuotaLimit=Image时，单位为张</li><li>当QuotaLimit=Video时，单位为秒</li></ul>
-     * @param Usage <p>已经使用的用量数</p><p>单位：</p><ul><li>当QuotaLimit=Image时，单位为张</li><li>当QuotaLimit=Video时，单位为秒</li></ul>
+     * Set <p>已经使用的用量数。</p><p>单位按 QuotaType 区分：</p><ul><li>当 QuotaType 为 Image 时，单位为张；</li><li>当 QuotaType 为 Video 时，单位为秒；</li></ul>
+     * @param Usage <p>已经使用的用量数。</p><p>单位按 QuotaType 区分：</p><ul><li>当 QuotaType 为 Image 时，单位为张；</li><li>当 QuotaType 为 Video 时，单位为秒；</li></ul>
      */
     public void setUsage(Long Usage) {
         this.Usage = Usage;

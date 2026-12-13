@@ -24,54 +24,72 @@ import java.util.HashMap;
 public class FunctionInfo extends AbstractModel {
 
     /**
-    * 命名空间
+    * <p>命名空间</p>
     */
     @SerializedName("Namespace")
     @Expose
     private String Namespace;
 
     /**
-    * 所属地域。
-当前支持ap-shanghai
+    * <p>所属地域。<br>当前支持ap-shanghai</p>
     */
     @SerializedName("Region")
     @Expose
     private String Region;
 
     /**
-     * Get 命名空间 
-     * @return Namespace 命名空间
+    * <p>backend</p>
+    */
+    @SerializedName("Backend")
+    @Expose
+    private String Backend;
+
+    /**
+     * Get <p>命名空间</p> 
+     * @return Namespace <p>命名空间</p>
      */
     public String getNamespace() {
         return this.Namespace;
     }
 
     /**
-     * Set 命名空间
-     * @param Namespace 命名空间
+     * Set <p>命名空间</p>
+     * @param Namespace <p>命名空间</p>
      */
     public void setNamespace(String Namespace) {
         this.Namespace = Namespace;
     }
 
     /**
-     * Get 所属地域。
-当前支持ap-shanghai 
-     * @return Region 所属地域。
-当前支持ap-shanghai
+     * Get <p>所属地域。<br>当前支持ap-shanghai</p> 
+     * @return Region <p>所属地域。<br>当前支持ap-shanghai</p>
      */
     public String getRegion() {
         return this.Region;
     }
 
     /**
-     * Set 所属地域。
-当前支持ap-shanghai
-     * @param Region 所属地域。
-当前支持ap-shanghai
+     * Set <p>所属地域。<br>当前支持ap-shanghai</p>
+     * @param Region <p>所属地域。<br>当前支持ap-shanghai</p>
      */
     public void setRegion(String Region) {
         this.Region = Region;
+    }
+
+    /**
+     * Get <p>backend</p> 
+     * @return Backend <p>backend</p>
+     */
+    public String getBackend() {
+        return this.Backend;
+    }
+
+    /**
+     * Set <p>backend</p>
+     * @param Backend <p>backend</p>
+     */
+    public void setBackend(String Backend) {
+        this.Backend = Backend;
     }
 
     public FunctionInfo() {
@@ -88,6 +106,9 @@ public class FunctionInfo extends AbstractModel {
         if (source.Region != null) {
             this.Region = new String(source.Region);
         }
+        if (source.Backend != null) {
+            this.Backend = new String(source.Backend);
+        }
     }
 
 
@@ -97,6 +118,7 @@ public class FunctionInfo extends AbstractModel {
     public void toMap(HashMap<String, String> map, String prefix) {
         this.setParamSimple(map, prefix + "Namespace", this.Namespace);
         this.setParamSimple(map, prefix + "Region", this.Region);
+        this.setParamSimple(map, prefix + "Backend", this.Backend);
 
     }
 }

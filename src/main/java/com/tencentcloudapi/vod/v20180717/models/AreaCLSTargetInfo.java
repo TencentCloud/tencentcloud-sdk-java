@@ -38,14 +38,14 @@ public class AreaCLSTargetInfo extends AbstractModel {
     private String CLSRegion;
 
     /**
-    * 投递的目标主题 ID。
+    * <p>投递的目标日志主题 ID，可在 CLS 控制台的主题列表查看，或通过 CLS 查询日志主题接口（DescribeTopics）获取。</p>
     */
     @SerializedName("TopicId")
     @Expose
     private String TopicId;
 
     /**
-    * 投递的目标集 ID。
+    * <p>投递的目标日志集 ID，可在 CLS 控制台的日志集列表查看，或通过 CLS 查询日志集接口（DescribeLogsets）获取。</p>
     */
     @SerializedName("LogsetId")
     @Expose
@@ -105,32 +105,32 @@ public class AreaCLSTargetInfo extends AbstractModel {
     }
 
     /**
-     * Get 投递的目标主题 ID。 
-     * @return TopicId 投递的目标主题 ID。
+     * Get <p>投递的目标日志主题 ID，可在 CLS 控制台的主题列表查看，或通过 CLS 查询日志主题接口（DescribeTopics）获取。</p> 
+     * @return TopicId <p>投递的目标日志主题 ID，可在 CLS 控制台的主题列表查看，或通过 CLS 查询日志主题接口（DescribeTopics）获取。</p>
      */
     public String getTopicId() {
         return this.TopicId;
     }
 
     /**
-     * Set 投递的目标主题 ID。
-     * @param TopicId 投递的目标主题 ID。
+     * Set <p>投递的目标日志主题 ID，可在 CLS 控制台的主题列表查看，或通过 CLS 查询日志主题接口（DescribeTopics）获取。</p>
+     * @param TopicId <p>投递的目标日志主题 ID，可在 CLS 控制台的主题列表查看，或通过 CLS 查询日志主题接口（DescribeTopics）获取。</p>
      */
     public void setTopicId(String TopicId) {
         this.TopicId = TopicId;
     }
 
     /**
-     * Get 投递的目标集 ID。 
-     * @return LogsetId 投递的目标集 ID。
+     * Get <p>投递的目标日志集 ID，可在 CLS 控制台的日志集列表查看，或通过 CLS 查询日志集接口（DescribeLogsets）获取。</p> 
+     * @return LogsetId <p>投递的目标日志集 ID，可在 CLS 控制台的日志集列表查看，或通过 CLS 查询日志集接口（DescribeLogsets）获取。</p>
      */
     public String getLogsetId() {
         return this.LogsetId;
     }
 
     /**
-     * Set 投递的目标集 ID。
-     * @param LogsetId 投递的目标集 ID。
+     * Set <p>投递的目标日志集 ID，可在 CLS 控制台的日志集列表查看，或通过 CLS 查询日志集接口（DescribeLogsets）获取。</p>
+     * @param LogsetId <p>投递的目标日志集 ID，可在 CLS 控制台的日志集列表查看，或通过 CLS 查询日志集接口（DescribeLogsets）获取。</p>
      */
     public void setLogsetId(String LogsetId) {
         this.LogsetId = LogsetId;

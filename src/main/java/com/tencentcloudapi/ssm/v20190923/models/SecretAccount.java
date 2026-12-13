@@ -24,69 +24,69 @@ import java.util.HashMap;
 public class SecretAccount extends AbstractModel {
 
     /**
-    * 
+    * <p>凭据拥有者账号的主账号 UIN。</p>
     */
     @SerializedName("AccountUin")
     @Expose
     private String AccountUin;
 
     /**
-    * 
+    * <p>凭据拥有者账号的名称。</p><p>拥有者为请求者本人（单账号场景）时，没有名称数据来源，返回空字符串。</p>
     */
     @SerializedName("AccountName")
     @Expose
     private String AccountName;
 
     /**
-    * 
+    * <p>凭据拥有者账号的 AppID。</p>
     */
     @SerializedName("AccountAppID")
     @Expose
     private String AccountAppID;
 
     /**
-     * Get  
-     * @return AccountUin 
+     * Get <p>凭据拥有者账号的主账号 UIN。</p> 
+     * @return AccountUin <p>凭据拥有者账号的主账号 UIN。</p>
      */
     public String getAccountUin() {
         return this.AccountUin;
     }
 
     /**
-     * Set 
-     * @param AccountUin 
+     * Set <p>凭据拥有者账号的主账号 UIN。</p>
+     * @param AccountUin <p>凭据拥有者账号的主账号 UIN。</p>
      */
     public void setAccountUin(String AccountUin) {
         this.AccountUin = AccountUin;
     }
 
     /**
-     * Get  
-     * @return AccountName 
+     * Get <p>凭据拥有者账号的名称。</p><p>拥有者为请求者本人（单账号场景）时，没有名称数据来源，返回空字符串。</p> 
+     * @return AccountName <p>凭据拥有者账号的名称。</p><p>拥有者为请求者本人（单账号场景）时，没有名称数据来源，返回空字符串。</p>
      */
     public String getAccountName() {
         return this.AccountName;
     }
 
     /**
-     * Set 
-     * @param AccountName 
+     * Set <p>凭据拥有者账号的名称。</p><p>拥有者为请求者本人（单账号场景）时，没有名称数据来源，返回空字符串。</p>
+     * @param AccountName <p>凭据拥有者账号的名称。</p><p>拥有者为请求者本人（单账号场景）时，没有名称数据来源，返回空字符串。</p>
      */
     public void setAccountName(String AccountName) {
         this.AccountName = AccountName;
     }
 
     /**
-     * Get  
-     * @return AccountAppID 
+     * Get <p>凭据拥有者账号的 AppID。</p> 
+     * @return AccountAppID <p>凭据拥有者账号的 AppID。</p>
      */
     public String getAccountAppID() {
         return this.AccountAppID;
     }
 
     /**
-     * Set 
-     * @param AccountAppID 
+     * Set <p>凭据拥有者账号的 AppID。</p>
+     * @param AccountAppID <p>凭据拥有者账号的 AppID。</p>
      */
     public void setAccountAppID(String AccountAppID) {
         this.AccountAppID = AccountAppID;

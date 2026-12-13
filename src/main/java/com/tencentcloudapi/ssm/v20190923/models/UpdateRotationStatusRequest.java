@@ -31,7 +31,7 @@ public class UpdateRotationStatusRequest extends AbstractModel {
     private String SecretName;
 
     /**
-    * <p>是否开启轮转。<br>true -- 开启轮转；<br>false -- 禁止轮转。</p>
+    * <p>是否开启轮转。</p><p>枚举值：</p><ul><li>true： 开启轮转</li><li>false： 禁止轮转</li></ul>
     */
     @SerializedName("EnableRotation")
     @Expose
@@ -75,16 +75,16 @@ public class UpdateRotationStatusRequest extends AbstractModel {
     }
 
     /**
-     * Get <p>是否开启轮转。<br>true -- 开启轮转；<br>false -- 禁止轮转。</p> 
-     * @return EnableRotation <p>是否开启轮转。<br>true -- 开启轮转；<br>false -- 禁止轮转。</p>
+     * Get <p>是否开启轮转。</p><p>枚举值：</p><ul><li>true： 开启轮转</li><li>false： 禁止轮转</li></ul> 
+     * @return EnableRotation <p>是否开启轮转。</p><p>枚举值：</p><ul><li>true： 开启轮转</li><li>false： 禁止轮转</li></ul>
      */
     public Boolean getEnableRotation() {
         return this.EnableRotation;
     }
 
     /**
-     * Set <p>是否开启轮转。<br>true -- 开启轮转；<br>false -- 禁止轮转。</p>
-     * @param EnableRotation <p>是否开启轮转。<br>true -- 开启轮转；<br>false -- 禁止轮转。</p>
+     * Set <p>是否开启轮转。</p><p>枚举值：</p><ul><li>true： 开启轮转</li><li>false： 禁止轮转</li></ul>
+     * @param EnableRotation <p>是否开启轮转。</p><p>枚举值：</p><ul><li>true： 开启轮转</li><li>false： 禁止轮转</li></ul>
      */
     public void setEnableRotation(Boolean EnableRotation) {
         this.EnableRotation = EnableRotation;

@@ -24,7 +24,7 @@ import java.util.HashMap;
 public class DescribeSupportedHsmResponse extends AbstractModel {
 
     /**
-    * 当前地域所支持的设备列表
+    * <p>当前地域所支持的设备列表</p>
     */
     @SerializedName("DeviceTypes")
     @Expose
@@ -38,16 +38,16 @@ public class DescribeSupportedHsmResponse extends AbstractModel {
     private String RequestId;
 
     /**
-     * Get 当前地域所支持的设备列表 
-     * @return DeviceTypes 当前地域所支持的设备列表
+     * Get <p>当前地域所支持的设备列表</p> 
+     * @return DeviceTypes <p>当前地域所支持的设备列表</p>
      */
     public DeviceInfo [] getDeviceTypes() {
         return this.DeviceTypes;
     }
 
     /**
-     * Set 当前地域所支持的设备列表
-     * @param DeviceTypes 当前地域所支持的设备列表
+     * Set <p>当前地域所支持的设备列表</p>
+     * @param DeviceTypes <p>当前地域所支持的设备列表</p>
      */
     public void setDeviceTypes(DeviceInfo [] DeviceTypes) {
         this.DeviceTypes = DeviceTypes;

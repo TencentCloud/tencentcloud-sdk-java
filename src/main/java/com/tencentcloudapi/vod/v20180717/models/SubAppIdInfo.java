@@ -24,242 +24,207 @@ import java.util.HashMap;
 public class SubAppIdInfo extends AbstractModel {
 
     /**
-    * 子应用 ID。
+    * <p>子应用 ID。</p>
     */
     @SerializedName("SubAppId")
     @Expose
     private Long SubAppId;
 
     /**
-    * 子应用名称。
+    * <p>子应用名称。</p>
     */
     @SerializedName("SubAppIdName")
     @Expose
     private String SubAppIdName;
 
     /**
-    * 子应用简介。
+    * <p>子应用简介。</p>
     */
     @SerializedName("Description")
     @Expose
     private String Description;
 
     /**
-    * 子应用创建时间，采用 [ISO 日期格式](https://cloud.tencent.com/document/product/266/11732#I)。
+    * <p>子应用创建时间，采用 <a href="https://cloud.tencent.com/document/product/266/11732#I">ISO 日期格式</a>。</p>
     */
     @SerializedName("CreateTime")
     @Expose
     private String CreateTime;
 
     /**
-    * 子应用状态，有效值：
-<li>On：启用；</li>
-<li>Off：停用。</li>
-<li>Destroying：销毁中。</li>
-<li>Destroyed：销毁完成。</li>
+    * <p>子应用状态，有效值：</p><li>On：启用；</li><li>Off：停用。</li><li>Destroying：销毁中。</li><li>Destroyed：销毁完成。</li>
     */
     @SerializedName("Status")
     @Expose
     private String Status;
 
     /**
-    * 子应用名称（该字段已不推荐使用，建议使用新的子应用名称字段 SubAppIdName）。
+    * <p>子应用名称（该字段已不推荐使用，建议使用新的子应用名称字段 SubAppIdName）。</p>
     */
     @SerializedName("Name")
     @Expose
     private String Name;
 
     /**
-    * 此应用的模式，可选值为：
-- fileid：仅FileID模式
-- - fileid+path：FileID & Path模式
-留空时默认选择仅FileID模式
+    * <p>此应用的模式，可选值为：</p><ul><li>fileid：仅FileID模式</li><li><ul><li>fileid+path：FileID &amp; Path模式<br>留空时默认选择仅FileID模式</li></ul></li></ul>
     */
     @SerializedName("Mode")
     @Expose
     private String Mode;
 
     /**
-    * 子应用已启用的存储地域。
+    * <p>子应用已启用的存储地域。</p>
     */
     @SerializedName("StorageRegions")
     @Expose
     private String [] StorageRegions;
 
     /**
-    * 子应用绑定的tag。
+    * <p>子应用绑定的tag。</p>
     */
     @SerializedName("Tags")
     @Expose
     private ResourceTag [] Tags;
 
     /**
-     * Get 子应用 ID。 
-     * @return SubAppId 子应用 ID。
+     * Get <p>子应用 ID。</p> 
+     * @return SubAppId <p>子应用 ID。</p>
      */
     public Long getSubAppId() {
         return this.SubAppId;
     }
 
     /**
-     * Set 子应用 ID。
-     * @param SubAppId 子应用 ID。
+     * Set <p>子应用 ID。</p>
+     * @param SubAppId <p>子应用 ID。</p>
      */
     public void setSubAppId(Long SubAppId) {
         this.SubAppId = SubAppId;
     }
 
     /**
-     * Get 子应用名称。 
-     * @return SubAppIdName 子应用名称。
+     * Get <p>子应用名称。</p> 
+     * @return SubAppIdName <p>子应用名称。</p>
      */
     public String getSubAppIdName() {
         return this.SubAppIdName;
     }
 
     /**
-     * Set 子应用名称。
-     * @param SubAppIdName 子应用名称。
+     * Set <p>子应用名称。</p>
+     * @param SubAppIdName <p>子应用名称。</p>
      */
     public void setSubAppIdName(String SubAppIdName) {
         this.SubAppIdName = SubAppIdName;
     }
 
     /**
-     * Get 子应用简介。 
-     * @return Description 子应用简介。
+     * Get <p>子应用简介。</p> 
+     * @return Description <p>子应用简介。</p>
      */
     public String getDescription() {
         return this.Description;
     }
 
     /**
-     * Set 子应用简介。
-     * @param Description 子应用简介。
+     * Set <p>子应用简介。</p>
+     * @param Description <p>子应用简介。</p>
      */
     public void setDescription(String Description) {
         this.Description = Description;
     }
 
     /**
-     * Get 子应用创建时间，采用 [ISO 日期格式](https://cloud.tencent.com/document/product/266/11732#I)。 
-     * @return CreateTime 子应用创建时间，采用 [ISO 日期格式](https://cloud.tencent.com/document/product/266/11732#I)。
+     * Get <p>子应用创建时间，采用 <a href="https://cloud.tencent.com/document/product/266/11732#I">ISO 日期格式</a>。</p> 
+     * @return CreateTime <p>子应用创建时间，采用 <a href="https://cloud.tencent.com/document/product/266/11732#I">ISO 日期格式</a>。</p>
      */
     public String getCreateTime() {
         return this.CreateTime;
     }
 
     /**
-     * Set 子应用创建时间，采用 [ISO 日期格式](https://cloud.tencent.com/document/product/266/11732#I)。
-     * @param CreateTime 子应用创建时间，采用 [ISO 日期格式](https://cloud.tencent.com/document/product/266/11732#I)。
+     * Set <p>子应用创建时间，采用 <a href="https://cloud.tencent.com/document/product/266/11732#I">ISO 日期格式</a>。</p>
+     * @param CreateTime <p>子应用创建时间，采用 <a href="https://cloud.tencent.com/document/product/266/11732#I">ISO 日期格式</a>。</p>
      */
     public void setCreateTime(String CreateTime) {
         this.CreateTime = CreateTime;
     }
 
     /**
-     * Get 子应用状态，有效值：
-<li>On：启用；</li>
-<li>Off：停用。</li>
-<li>Destroying：销毁中。</li>
-<li>Destroyed：销毁完成。</li> 
-     * @return Status 子应用状态，有效值：
-<li>On：启用；</li>
-<li>Off：停用。</li>
-<li>Destroying：销毁中。</li>
-<li>Destroyed：销毁完成。</li>
+     * Get <p>子应用状态，有效值：</p><li>On：启用；</li><li>Off：停用。</li><li>Destroying：销毁中。</li><li>Destroyed：销毁完成。</li> 
+     * @return Status <p>子应用状态，有效值：</p><li>On：启用；</li><li>Off：停用。</li><li>Destroying：销毁中。</li><li>Destroyed：销毁完成。</li>
      */
     public String getStatus() {
         return this.Status;
     }
 
     /**
-     * Set 子应用状态，有效值：
-<li>On：启用；</li>
-<li>Off：停用。</li>
-<li>Destroying：销毁中。</li>
-<li>Destroyed：销毁完成。</li>
-     * @param Status 子应用状态，有效值：
-<li>On：启用；</li>
-<li>Off：停用。</li>
-<li>Destroying：销毁中。</li>
-<li>Destroyed：销毁完成。</li>
+     * Set <p>子应用状态，有效值：</p><li>On：启用；</li><li>Off：停用。</li><li>Destroying：销毁中。</li><li>Destroyed：销毁完成。</li>
+     * @param Status <p>子应用状态，有效值：</p><li>On：启用；</li><li>Off：停用。</li><li>Destroying：销毁中。</li><li>Destroyed：销毁完成。</li>
      */
     public void setStatus(String Status) {
         this.Status = Status;
     }
 
     /**
-     * Get 子应用名称（该字段已不推荐使用，建议使用新的子应用名称字段 SubAppIdName）。 
-     * @return Name 子应用名称（该字段已不推荐使用，建议使用新的子应用名称字段 SubAppIdName）。
+     * Get <p>子应用名称（该字段已不推荐使用，建议使用新的子应用名称字段 SubAppIdName）。</p> 
+     * @return Name <p>子应用名称（该字段已不推荐使用，建议使用新的子应用名称字段 SubAppIdName）。</p>
      */
     public String getName() {
         return this.Name;
     }
 
     /**
-     * Set 子应用名称（该字段已不推荐使用，建议使用新的子应用名称字段 SubAppIdName）。
-     * @param Name 子应用名称（该字段已不推荐使用，建议使用新的子应用名称字段 SubAppIdName）。
+     * Set <p>子应用名称（该字段已不推荐使用，建议使用新的子应用名称字段 SubAppIdName）。</p>
+     * @param Name <p>子应用名称（该字段已不推荐使用，建议使用新的子应用名称字段 SubAppIdName）。</p>
      */
     public void setName(String Name) {
         this.Name = Name;
     }
 
     /**
-     * Get 此应用的模式，可选值为：
-- fileid：仅FileID模式
-- - fileid+path：FileID & Path模式
-留空时默认选择仅FileID模式 
-     * @return Mode 此应用的模式，可选值为：
-- fileid：仅FileID模式
-- - fileid+path：FileID & Path模式
-留空时默认选择仅FileID模式
+     * Get <p>此应用的模式，可选值为：</p><ul><li>fileid：仅FileID模式</li><li><ul><li>fileid+path：FileID &amp; Path模式<br>留空时默认选择仅FileID模式</li></ul></li></ul> 
+     * @return Mode <p>此应用的模式，可选值为：</p><ul><li>fileid：仅FileID模式</li><li><ul><li>fileid+path：FileID &amp; Path模式<br>留空时默认选择仅FileID模式</li></ul></li></ul>
      */
     public String getMode() {
         return this.Mode;
     }
 
     /**
-     * Set 此应用的模式，可选值为：
-- fileid：仅FileID模式
-- - fileid+path：FileID & Path模式
-留空时默认选择仅FileID模式
-     * @param Mode 此应用的模式，可选值为：
-- fileid：仅FileID模式
-- - fileid+path：FileID & Path模式
-留空时默认选择仅FileID模式
+     * Set <p>此应用的模式，可选值为：</p><ul><li>fileid：仅FileID模式</li><li><ul><li>fileid+path：FileID &amp; Path模式<br>留空时默认选择仅FileID模式</li></ul></li></ul>
+     * @param Mode <p>此应用的模式，可选值为：</p><ul><li>fileid：仅FileID模式</li><li><ul><li>fileid+path：FileID &amp; Path模式<br>留空时默认选择仅FileID模式</li></ul></li></ul>
      */
     public void setMode(String Mode) {
         this.Mode = Mode;
     }
 
     /**
-     * Get 子应用已启用的存储地域。 
-     * @return StorageRegions 子应用已启用的存储地域。
+     * Get <p>子应用已启用的存储地域。</p> 
+     * @return StorageRegions <p>子应用已启用的存储地域。</p>
      */
     public String [] getStorageRegions() {
         return this.StorageRegions;
     }
 
     /**
-     * Set 子应用已启用的存储地域。
-     * @param StorageRegions 子应用已启用的存储地域。
+     * Set <p>子应用已启用的存储地域。</p>
+     * @param StorageRegions <p>子应用已启用的存储地域。</p>
      */
     public void setStorageRegions(String [] StorageRegions) {
         this.StorageRegions = StorageRegions;
     }
 
     /**
-     * Get 子应用绑定的tag。 
-     * @return Tags 子应用绑定的tag。
+     * Get <p>子应用绑定的tag。</p> 
+     * @return Tags <p>子应用绑定的tag。</p>
      */
     public ResourceTag [] getTags() {
         return this.Tags;
     }
 
     /**
-     * Set 子应用绑定的tag。
-     * @param Tags 子应用绑定的tag。
+     * Set <p>子应用绑定的tag。</p>
+     * @param Tags <p>子应用绑定的tag。</p>
      */
     public void setTags(ResourceTag [] Tags) {
         this.Tags = Tags;

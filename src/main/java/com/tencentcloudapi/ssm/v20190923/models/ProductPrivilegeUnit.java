@@ -24,17 +24,7 @@ import java.util.HashMap;
 public class ProductPrivilegeUnit extends AbstractModel {
 
     /**
-    * 权限名称，当前可选：
-GlobalPrivileges
-DatabasePrivileges
-TablePrivileges
-ColumnPrivileges
-
-当权限为DatabasePrivileges时，必须通过参数Database指定数据库名；
-
-当权限为TablePrivileges时，必须通过参数Database和TableName指定数据库名以及数据库中的表名；
-
-当权限为ColumnPrivileges时，必须通过参数Database、TableName和CoulmnName指定数据库、数据库中的表名以及表中的列名。
+    * <p>权限名称。</p><p>权限名称，当前可选：<br>GlobalPrivileges<br>DatabasePrivileges<br>TablePrivileges<br>ColumnPrivileges</p><p>当权限为DatabasePrivileges时，必须通过参数Database指定数据库名；</p><p>当权限为TablePrivileges时，必须通过参数Database和TableName指定数据库名以及数据库中的表名；</p><p>当权限为ColumnPrivileges时，必须通过参数Database、TableName和ColumnName指定数据库、数据库中的表名以及表中的列名。</p>
     */
     @SerializedName("PrivilegeName")
     @Expose
@@ -140,56 +130,16 @@ TableName - 显式指明所在表
     private String MatviewName;
 
     /**
-     * Get 权限名称，当前可选：
-GlobalPrivileges
-DatabasePrivileges
-TablePrivileges
-ColumnPrivileges
-
-当权限为DatabasePrivileges时，必须通过参数Database指定数据库名；
-
-当权限为TablePrivileges时，必须通过参数Database和TableName指定数据库名以及数据库中的表名；
-
-当权限为ColumnPrivileges时，必须通过参数Database、TableName和CoulmnName指定数据库、数据库中的表名以及表中的列名。 
-     * @return PrivilegeName 权限名称，当前可选：
-GlobalPrivileges
-DatabasePrivileges
-TablePrivileges
-ColumnPrivileges
-
-当权限为DatabasePrivileges时，必须通过参数Database指定数据库名；
-
-当权限为TablePrivileges时，必须通过参数Database和TableName指定数据库名以及数据库中的表名；
-
-当权限为ColumnPrivileges时，必须通过参数Database、TableName和CoulmnName指定数据库、数据库中的表名以及表中的列名。
+     * Get <p>权限名称。</p><p>权限名称，当前可选：<br>GlobalPrivileges<br>DatabasePrivileges<br>TablePrivileges<br>ColumnPrivileges</p><p>当权限为DatabasePrivileges时，必须通过参数Database指定数据库名；</p><p>当权限为TablePrivileges时，必须通过参数Database和TableName指定数据库名以及数据库中的表名；</p><p>当权限为ColumnPrivileges时，必须通过参数Database、TableName和ColumnName指定数据库、数据库中的表名以及表中的列名。</p> 
+     * @return PrivilegeName <p>权限名称。</p><p>权限名称，当前可选：<br>GlobalPrivileges<br>DatabasePrivileges<br>TablePrivileges<br>ColumnPrivileges</p><p>当权限为DatabasePrivileges时，必须通过参数Database指定数据库名；</p><p>当权限为TablePrivileges时，必须通过参数Database和TableName指定数据库名以及数据库中的表名；</p><p>当权限为ColumnPrivileges时，必须通过参数Database、TableName和ColumnName指定数据库、数据库中的表名以及表中的列名。</p>
      */
     public String getPrivilegeName() {
         return this.PrivilegeName;
     }
 
     /**
-     * Set 权限名称，当前可选：
-GlobalPrivileges
-DatabasePrivileges
-TablePrivileges
-ColumnPrivileges
-
-当权限为DatabasePrivileges时，必须通过参数Database指定数据库名；
-
-当权限为TablePrivileges时，必须通过参数Database和TableName指定数据库名以及数据库中的表名；
-
-当权限为ColumnPrivileges时，必须通过参数Database、TableName和CoulmnName指定数据库、数据库中的表名以及表中的列名。
-     * @param PrivilegeName 权限名称，当前可选：
-GlobalPrivileges
-DatabasePrivileges
-TablePrivileges
-ColumnPrivileges
-
-当权限为DatabasePrivileges时，必须通过参数Database指定数据库名；
-
-当权限为TablePrivileges时，必须通过参数Database和TableName指定数据库名以及数据库中的表名；
-
-当权限为ColumnPrivileges时，必须通过参数Database、TableName和CoulmnName指定数据库、数据库中的表名以及表中的列名。
+     * Set <p>权限名称。</p><p>权限名称，当前可选：<br>GlobalPrivileges<br>DatabasePrivileges<br>TablePrivileges<br>ColumnPrivileges</p><p>当权限为DatabasePrivileges时，必须通过参数Database指定数据库名；</p><p>当权限为TablePrivileges时，必须通过参数Database和TableName指定数据库名以及数据库中的表名；</p><p>当权限为ColumnPrivileges时，必须通过参数Database、TableName和ColumnName指定数据库、数据库中的表名以及表中的列名。</p>
+     * @param PrivilegeName <p>权限名称。</p><p>权限名称，当前可选：<br>GlobalPrivileges<br>DatabasePrivileges<br>TablePrivileges<br>ColumnPrivileges</p><p>当权限为DatabasePrivileges时，必须通过参数Database指定数据库名；</p><p>当权限为TablePrivileges时，必须通过参数Database和TableName指定数据库名以及数据库中的表名；</p><p>当权限为ColumnPrivileges时，必须通过参数Database、TableName和ColumnName指定数据库、数据库中的表名以及表中的列名。</p>
      */
     public void setPrivilegeName(String PrivilegeName) {
         this.PrivilegeName = PrivilegeName;

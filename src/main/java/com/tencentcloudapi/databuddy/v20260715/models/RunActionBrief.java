@@ -64,7 +64,7 @@ public class RunActionBrief extends AbstractModel {
     private Boolean OpStatus;
 
     /**
-    * 工作流运行ID。重跑 / 终止场景返回被操作的运行ID；运行工作流场景为空
+    * 工作流运行ID。运行工作流场景为本次新创建的运行ID；重跑 / 终止场景为被操作的运行ID
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("WorkflowRunId")
@@ -172,9 +172,9 @@ public class RunActionBrief extends AbstractModel {
     }
 
     /**
-     * Get 工作流运行ID。重跑 / 终止场景返回被操作的运行ID；运行工作流场景为空
+     * Get 工作流运行ID。运行工作流场景为本次新创建的运行ID；重跑 / 终止场景为被操作的运行ID
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return WorkflowRunId 工作流运行ID。重跑 / 终止场景返回被操作的运行ID；运行工作流场景为空
+     * @return WorkflowRunId 工作流运行ID。运行工作流场景为本次新创建的运行ID；重跑 / 终止场景为被操作的运行ID
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public String getWorkflowRunId() {
@@ -182,9 +182,9 @@ public class RunActionBrief extends AbstractModel {
     }
 
     /**
-     * Set 工作流运行ID。重跑 / 终止场景返回被操作的运行ID；运行工作流场景为空
+     * Set 工作流运行ID。运行工作流场景为本次新创建的运行ID；重跑 / 终止场景为被操作的运行ID
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param WorkflowRunId 工作流运行ID。重跑 / 终止场景返回被操作的运行ID；运行工作流场景为空
+     * @param WorkflowRunId 工作流运行ID。运行工作流场景为本次新创建的运行ID；重跑 / 终止场景为被操作的运行ID
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setWorkflowRunId(String WorkflowRunId) {

@@ -7861,6 +7861,17 @@ capi 层处理流程：
     }
 
     /**
+     *修改日志接入概览信息
+     * @param req ModifyLogAnalysisAccessConfigRequest
+     * @return ModifyLogAnalysisAccessConfigResponse
+     * @throws TencentCloudSDKException
+     */
+    public ModifyLogAnalysisAccessConfigResponse ModifyLogAnalysisAccessConfig(ModifyLogAnalysisAccessConfigRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "ModifyLogAnalysisAccessConfig", ModifyLogAnalysisAccessConfigResponse.class);
+    }
+
+    /**
      *保存CLS投递规则
      * @param req ModifyLogAnalysisCLSDeliveryDetailRequest
      * @return ModifyLogAnalysisCLSDeliveryDetailResponse

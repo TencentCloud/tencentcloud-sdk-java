@@ -24,92 +24,92 @@ import java.util.HashMap;
 public class DescribeSubnetRequest extends AbstractModel {
 
     /**
-    * 返回数量。Limit需要在[1, 100]之间。
+    * <p>返回数量。Limit需要在[1, 100]之间。</p>
     */
     @SerializedName("Limit")
     @Expose
     private Long Limit;
 
     /**
-    * 偏移量。偏移量最小为0。
+    * <p>偏移量。偏移量最小为0。</p>
     */
     @SerializedName("Offset")
     @Expose
     private Long Offset;
 
     /**
-    * 查询指定VpcId下的子网信息。
+    * <p>VpcId，可通过查询私有网络列表接口 DescribeVpc 获取或在vpc控制台查看。</p>
     */
     @SerializedName("VpcId")
     @Expose
     private String VpcId;
 
     /**
-    * 过滤条件
+    * <p>过滤条件</p>
     */
     @SerializedName("SearchWord")
     @Expose
     private String SearchWord;
 
     /**
-     * Get 返回数量。Limit需要在[1, 100]之间。 
-     * @return Limit 返回数量。Limit需要在[1, 100]之间。
+     * Get <p>返回数量。Limit需要在[1, 100]之间。</p> 
+     * @return Limit <p>返回数量。Limit需要在[1, 100]之间。</p>
      */
     public Long getLimit() {
         return this.Limit;
     }
 
     /**
-     * Set 返回数量。Limit需要在[1, 100]之间。
-     * @param Limit 返回数量。Limit需要在[1, 100]之间。
+     * Set <p>返回数量。Limit需要在[1, 100]之间。</p>
+     * @param Limit <p>返回数量。Limit需要在[1, 100]之间。</p>
      */
     public void setLimit(Long Limit) {
         this.Limit = Limit;
     }
 
     /**
-     * Get 偏移量。偏移量最小为0。 
-     * @return Offset 偏移量。偏移量最小为0。
+     * Get <p>偏移量。偏移量最小为0。</p> 
+     * @return Offset <p>偏移量。偏移量最小为0。</p>
      */
     public Long getOffset() {
         return this.Offset;
     }
 
     /**
-     * Set 偏移量。偏移量最小为0。
-     * @param Offset 偏移量。偏移量最小为0。
+     * Set <p>偏移量。偏移量最小为0。</p>
+     * @param Offset <p>偏移量。偏移量最小为0。</p>
      */
     public void setOffset(Long Offset) {
         this.Offset = Offset;
     }
 
     /**
-     * Get 查询指定VpcId下的子网信息。 
-     * @return VpcId 查询指定VpcId下的子网信息。
+     * Get <p>VpcId，可通过查询私有网络列表接口 DescribeVpc 获取或在vpc控制台查看。</p> 
+     * @return VpcId <p>VpcId，可通过查询私有网络列表接口 DescribeVpc 获取或在vpc控制台查看。</p>
      */
     public String getVpcId() {
         return this.VpcId;
     }
 
     /**
-     * Set 查询指定VpcId下的子网信息。
-     * @param VpcId 查询指定VpcId下的子网信息。
+     * Set <p>VpcId，可通过查询私有网络列表接口 DescribeVpc 获取或在vpc控制台查看。</p>
+     * @param VpcId <p>VpcId，可通过查询私有网络列表接口 DescribeVpc 获取或在vpc控制台查看。</p>
      */
     public void setVpcId(String VpcId) {
         this.VpcId = VpcId;
     }
 
     /**
-     * Get 过滤条件 
-     * @return SearchWord 过滤条件
+     * Get <p>过滤条件</p> 
+     * @return SearchWord <p>过滤条件</p>
      */
     public String getSearchWord() {
         return this.SearchWord;
     }
 
     /**
-     * Set 过滤条件
-     * @param SearchWord 过滤条件
+     * Set <p>过滤条件</p>
+     * @param SearchWord <p>过滤条件</p>
      */
     public void setSearchWord(String SearchWord) {
         this.SearchWord = SearchWord;

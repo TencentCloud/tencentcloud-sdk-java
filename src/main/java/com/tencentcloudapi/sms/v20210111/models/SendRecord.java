@@ -87,6 +87,20 @@ public class SendRecord extends AbstractModel {
     private Long UserReceiveTime;
 
     /**
+    * <p>子错误码，描述失败具体原因</p><p>参数格式：515</p>
+    */
+    @SerializedName("SubError")
+    @Expose
+    private String SubError;
+
+    /**
+    * <p>子错误码对应的失败原因描述</p>
+    */
+    @SerializedName("SubErrorDesc")
+    @Expose
+    private String SubErrorDesc;
+
+    /**
      * Get <p>下发的手机号码，依据 E.164 标准为：+[国家（或地区）码][手机号] ，示例如：+8613601238015， 其中前面有一个+号 ，86为国家码，13601238015为手机号。</p> 
      * @return PhoneNumber <p>下发的手机号码，依据 E.164 标准为：+[国家（或地区）码][手机号] ，示例如：+8613601238015， 其中前面有一个+号 ，86为国家码，13601238015为手机号。</p>
      */
@@ -230,6 +244,38 @@ public class SendRecord extends AbstractModel {
         this.UserReceiveTime = UserReceiveTime;
     }
 
+    /**
+     * Get <p>子错误码，描述失败具体原因</p><p>参数格式：515</p> 
+     * @return SubError <p>子错误码，描述失败具体原因</p><p>参数格式：515</p>
+     */
+    public String getSubError() {
+        return this.SubError;
+    }
+
+    /**
+     * Set <p>子错误码，描述失败具体原因</p><p>参数格式：515</p>
+     * @param SubError <p>子错误码，描述失败具体原因</p><p>参数格式：515</p>
+     */
+    public void setSubError(String SubError) {
+        this.SubError = SubError;
+    }
+
+    /**
+     * Get <p>子错误码对应的失败原因描述</p> 
+     * @return SubErrorDesc <p>子错误码对应的失败原因描述</p>
+     */
+    public String getSubErrorDesc() {
+        return this.SubErrorDesc;
+    }
+
+    /**
+     * Set <p>子错误码对应的失败原因描述</p>
+     * @param SubErrorDesc <p>子错误码对应的失败原因描述</p>
+     */
+    public void setSubErrorDesc(String SubErrorDesc) {
+        this.SubErrorDesc = SubErrorDesc;
+    }
+
     public SendRecord() {
     }
 
@@ -265,6 +311,12 @@ public class SendRecord extends AbstractModel {
         if (source.UserReceiveTime != null) {
             this.UserReceiveTime = new Long(source.UserReceiveTime);
         }
+        if (source.SubError != null) {
+            this.SubError = new String(source.SubError);
+        }
+        if (source.SubErrorDesc != null) {
+            this.SubErrorDesc = new String(source.SubErrorDesc);
+        }
     }
 
 
@@ -281,6 +333,8 @@ public class SendRecord extends AbstractModel {
         this.setParamSimple(map, prefix + "Content", this.Content);
         this.setParamSimple(map, prefix + "SendTime", this.SendTime);
         this.setParamSimple(map, prefix + "UserReceiveTime", this.UserReceiveTime);
+        this.setParamSimple(map, prefix + "SubError", this.SubError);
+        this.setParamSimple(map, prefix + "SubErrorDesc", this.SubErrorDesc);
 
     }
 }

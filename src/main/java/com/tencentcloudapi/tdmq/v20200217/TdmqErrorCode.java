@@ -144,8 +144,14 @@ public enum TdmqErrorCode {
      /* 必须先清除关联角色数据才能继续操作。 */
      FAILEDOPERATION_ROLEINUSE("FailedOperation.RoleInUse"),
      
-     /* 角色权限不足。 */
-     FAILEDOPERATION_ROLENOSYNCPERMISSION("FailedOperation.RoleNoSyncPermission"),
+     /* 访问源/目标集群失败，请检查网络连通性、AK/SK 及 topic/group 授权。 */
+     FAILEDOPERATION_ROUTERCLUSTERACCESS("FailedOperation.RouterClusterAccess"),
+     
+     /* 路由服务依赖调用失败，请稍后重试。 */
+     FAILEDOPERATION_ROUTERDEPENDENCY("FailedOperation.RouterDependency"),
+     
+     /* 消息体 SQL 过滤与转换表达式不合法 */
+     FAILEDOPERATION_ROUTERPAYLOADSQL("FailedOperation.RouterPayloadSql"),
      
      /* 操作复制任务失败 */
      FAILEDOPERATION_ROUTERRULE("FailedOperation.RouterRule"),
@@ -210,6 +216,9 @@ public enum TdmqErrorCode {
      /* 重试可以成功。 */
      INTERNALERROR_RETRY("InternalError.Retry"),
      
+     /* 路由服务内部错误，请联系管理员。 */
+     INTERNALERROR_ROUTER("InternalError.Router"),
+     
      /* 系统错误。 */
      INTERNALERROR_SYSTEMERROR("InternalError.SystemError"),
      
@@ -227,6 +236,9 @@ public enum TdmqErrorCode {
      
      /* 错误的分区数。 */
      INVALIDPARAMETER_PARTITION("InvalidParameter.Partition"),
+     
+     /* VPC 网络打通参数不合法 */
+     INVALIDPARAMETER_ROUTERVPCNETWORK("InvalidParameter.RouterVpcNetwork"),
      
      /* InvalidParameter.StorageSize */
      INVALIDPARAMETER_STORAGESIZE("InvalidParameter.StorageSize"),
@@ -266,6 +278,9 @@ public enum TdmqErrorCode {
      
      /* 超过配额限制。 */
      LIMITEXCEEDED("LimitExceeded"),
+     
+     /* LimitExceeded.ClusterTotalPartitions */
+     LIMITEXCEEDED_CLUSTERTOTALPARTITIONS("LimitExceeded.ClusterTotalPartitions"),
      
      /* 实例下集群数量超过限制。 */
      LIMITEXCEEDED_CLUSTERS("LimitExceeded.Clusters"),
@@ -365,6 +380,9 @@ public enum TdmqErrorCode {
      
      /* 命名空间不存在。 */
      RESOURCENOTFOUND_NAMSPACE("ResourceNotFound.Namspace"),
+     
+     /* 重试主题不存在。 */
+     RESOURCENOTFOUND_RETRYTOPIC("ResourceNotFound.RetryTopic"),
      
      /* 角色不存在。 */
      RESOURCENOTFOUND_ROLE("ResourceNotFound.Role"),

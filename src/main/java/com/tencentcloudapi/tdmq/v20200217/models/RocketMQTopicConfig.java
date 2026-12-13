@@ -24,138 +24,141 @@ import java.util.HashMap;
 public class RocketMQTopicConfig extends AbstractModel {
 
     /**
-    * 命名空间
+    * <p>命名空间</p>
     */
     @SerializedName("Namespace")
     @Expose
     private String Namespace;
 
     /**
-    * 主题名称
+    * <p>主题名称</p>
     */
     @SerializedName("TopicName")
     @Expose
     private String TopicName;
 
     /**
-    * 主题类型：
-Normal，普通
-PartitionedOrder, 分区顺序
-Transaction，事务消息
-DelayScheduled，延迟/定时消息
+    * <p>主题类型：<br>Normal，普通<br>PartitionedOrder, 分区顺序<br>Transaction，事务消息<br>DelayScheduled，延迟/定时消息</p>
     */
     @SerializedName("Type")
     @Expose
     private String Type;
 
     /**
-    * 分区个数
+    * <p>分区个数</p>
     */
     @SerializedName("Partitions")
     @Expose
     private Long Partitions;
 
     /**
-    * 备注信息
+    * <p>备注信息</p>
     */
     @SerializedName("Remark")
     @Expose
     private String Remark;
 
     /**
-     * Get 命名空间 
-     * @return Namespace 命名空间
+    * <p>绑定的标签列表</p>
+    */
+    @SerializedName("TagList")
+    @Expose
+    private Tag [] TagList;
+
+    /**
+     * Get <p>命名空间</p> 
+     * @return Namespace <p>命名空间</p>
      */
     public String getNamespace() {
         return this.Namespace;
     }
 
     /**
-     * Set 命名空间
-     * @param Namespace 命名空间
+     * Set <p>命名空间</p>
+     * @param Namespace <p>命名空间</p>
      */
     public void setNamespace(String Namespace) {
         this.Namespace = Namespace;
     }
 
     /**
-     * Get 主题名称 
-     * @return TopicName 主题名称
+     * Get <p>主题名称</p> 
+     * @return TopicName <p>主题名称</p>
      */
     public String getTopicName() {
         return this.TopicName;
     }
 
     /**
-     * Set 主题名称
-     * @param TopicName 主题名称
+     * Set <p>主题名称</p>
+     * @param TopicName <p>主题名称</p>
      */
     public void setTopicName(String TopicName) {
         this.TopicName = TopicName;
     }
 
     /**
-     * Get 主题类型：
-Normal，普通
-PartitionedOrder, 分区顺序
-Transaction，事务消息
-DelayScheduled，延迟/定时消息 
-     * @return Type 主题类型：
-Normal，普通
-PartitionedOrder, 分区顺序
-Transaction，事务消息
-DelayScheduled，延迟/定时消息
+     * Get <p>主题类型：<br>Normal，普通<br>PartitionedOrder, 分区顺序<br>Transaction，事务消息<br>DelayScheduled，延迟/定时消息</p> 
+     * @return Type <p>主题类型：<br>Normal，普通<br>PartitionedOrder, 分区顺序<br>Transaction，事务消息<br>DelayScheduled，延迟/定时消息</p>
      */
     public String getType() {
         return this.Type;
     }
 
     /**
-     * Set 主题类型：
-Normal，普通
-PartitionedOrder, 分区顺序
-Transaction，事务消息
-DelayScheduled，延迟/定时消息
-     * @param Type 主题类型：
-Normal，普通
-PartitionedOrder, 分区顺序
-Transaction，事务消息
-DelayScheduled，延迟/定时消息
+     * Set <p>主题类型：<br>Normal，普通<br>PartitionedOrder, 分区顺序<br>Transaction，事务消息<br>DelayScheduled，延迟/定时消息</p>
+     * @param Type <p>主题类型：<br>Normal，普通<br>PartitionedOrder, 分区顺序<br>Transaction，事务消息<br>DelayScheduled，延迟/定时消息</p>
      */
     public void setType(String Type) {
         this.Type = Type;
     }
 
     /**
-     * Get 分区个数 
-     * @return Partitions 分区个数
+     * Get <p>分区个数</p> 
+     * @return Partitions <p>分区个数</p>
      */
     public Long getPartitions() {
         return this.Partitions;
     }
 
     /**
-     * Set 分区个数
-     * @param Partitions 分区个数
+     * Set <p>分区个数</p>
+     * @param Partitions <p>分区个数</p>
      */
     public void setPartitions(Long Partitions) {
         this.Partitions = Partitions;
     }
 
     /**
-     * Get 备注信息 
-     * @return Remark 备注信息
+     * Get <p>备注信息</p> 
+     * @return Remark <p>备注信息</p>
      */
     public String getRemark() {
         return this.Remark;
     }
 
     /**
-     * Set 备注信息
-     * @param Remark 备注信息
+     * Set <p>备注信息</p>
+     * @param Remark <p>备注信息</p>
      */
     public void setRemark(String Remark) {
         this.Remark = Remark;
+    }
+
+    /**
+     * Get <p>绑定的标签列表</p> 
+     * @return TagList <p>绑定的标签列表</p>
+     */
+    public Tag [] getTagList() {
+        return this.TagList;
+    }
+
+    /**
+     * Set <p>绑定的标签列表</p>
+     * @param TagList <p>绑定的标签列表</p>
+     */
+    public void setTagList(Tag [] TagList) {
+        this.TagList = TagList;
     }
 
     public RocketMQTopicConfig() {
@@ -181,6 +184,12 @@ DelayScheduled，延迟/定时消息
         if (source.Remark != null) {
             this.Remark = new String(source.Remark);
         }
+        if (source.TagList != null) {
+            this.TagList = new Tag[source.TagList.length];
+            for (int i = 0; i < source.TagList.length; i++) {
+                this.TagList[i] = new Tag(source.TagList[i]);
+            }
+        }
     }
 
 
@@ -193,6 +202,7 @@ DelayScheduled，延迟/定时消息
         this.setParamSimple(map, prefix + "Type", this.Type);
         this.setParamSimple(map, prefix + "Partitions", this.Partitions);
         this.setParamSimple(map, prefix + "Remark", this.Remark);
+        this.setParamArrayObj(map, prefix + "TagList.", this.TagList);
 
     }
 }

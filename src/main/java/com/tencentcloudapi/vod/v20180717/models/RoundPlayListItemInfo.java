@@ -24,107 +24,92 @@ import java.util.HashMap;
 public class RoundPlayListItemInfo extends AbstractModel {
 
     /**
-    * 媒体文件标识。
+    * <p>媒体文件标识。</p>
     */
     @SerializedName("FileId")
     @Expose
     private String FileId;
 
     /**
-    * 播放的音视频类型，可选值：
-<li>Transcode：转码输出；转码输出会有多个模版，必须指定 Definition 字段</li>
-<li>Original：原始音视频。</li>
-Type 对应的格式必须为 HLS 格式。
+    * <p>播放的音视频类型，Type 对应的格式必须为 HLS 格式。</p><p>枚举值：</p><ul><li>Transcode： 转码输出；转码输出会有多个模版，必须指定 Definition。 字段</li><li>Original： 原始音视频。</li><li>JustInTimeTranscode： 即时转码。</li></ul>
     */
     @SerializedName("AudioVideoType")
     @Expose
     private String AudioVideoType;
 
     /**
-    * 播放节目的 ID，由系统分配。
+    * <p>播放节目的 ID，由系统分配。</p>
     */
     @SerializedName("ItemId")
     @Expose
     private String ItemId;
 
     /**
-    * 指定播放的转码模板，当 AudioVideoType 为 Transcode 时必须指定。
+    * <p>指定播放的转码模板，当 AudioVideoType 为 Transcode 时必须指定。</p>
     */
     @SerializedName("Definition")
     @Expose
     private Long Definition;
 
     /**
-     * Get 媒体文件标识。 
-     * @return FileId 媒体文件标识。
+     * Get <p>媒体文件标识。</p> 
+     * @return FileId <p>媒体文件标识。</p>
      */
     public String getFileId() {
         return this.FileId;
     }
 
     /**
-     * Set 媒体文件标识。
-     * @param FileId 媒体文件标识。
+     * Set <p>媒体文件标识。</p>
+     * @param FileId <p>媒体文件标识。</p>
      */
     public void setFileId(String FileId) {
         this.FileId = FileId;
     }
 
     /**
-     * Get 播放的音视频类型，可选值：
-<li>Transcode：转码输出；转码输出会有多个模版，必须指定 Definition 字段</li>
-<li>Original：原始音视频。</li>
-Type 对应的格式必须为 HLS 格式。 
-     * @return AudioVideoType 播放的音视频类型，可选值：
-<li>Transcode：转码输出；转码输出会有多个模版，必须指定 Definition 字段</li>
-<li>Original：原始音视频。</li>
-Type 对应的格式必须为 HLS 格式。
+     * Get <p>播放的音视频类型，Type 对应的格式必须为 HLS 格式。</p><p>枚举值：</p><ul><li>Transcode： 转码输出；转码输出会有多个模版，必须指定 Definition。 字段</li><li>Original： 原始音视频。</li><li>JustInTimeTranscode： 即时转码。</li></ul> 
+     * @return AudioVideoType <p>播放的音视频类型，Type 对应的格式必须为 HLS 格式。</p><p>枚举值：</p><ul><li>Transcode： 转码输出；转码输出会有多个模版，必须指定 Definition。 字段</li><li>Original： 原始音视频。</li><li>JustInTimeTranscode： 即时转码。</li></ul>
      */
     public String getAudioVideoType() {
         return this.AudioVideoType;
     }
 
     /**
-     * Set 播放的音视频类型，可选值：
-<li>Transcode：转码输出；转码输出会有多个模版，必须指定 Definition 字段</li>
-<li>Original：原始音视频。</li>
-Type 对应的格式必须为 HLS 格式。
-     * @param AudioVideoType 播放的音视频类型，可选值：
-<li>Transcode：转码输出；转码输出会有多个模版，必须指定 Definition 字段</li>
-<li>Original：原始音视频。</li>
-Type 对应的格式必须为 HLS 格式。
+     * Set <p>播放的音视频类型，Type 对应的格式必须为 HLS 格式。</p><p>枚举值：</p><ul><li>Transcode： 转码输出；转码输出会有多个模版，必须指定 Definition。 字段</li><li>Original： 原始音视频。</li><li>JustInTimeTranscode： 即时转码。</li></ul>
+     * @param AudioVideoType <p>播放的音视频类型，Type 对应的格式必须为 HLS 格式。</p><p>枚举值：</p><ul><li>Transcode： 转码输出；转码输出会有多个模版，必须指定 Definition。 字段</li><li>Original： 原始音视频。</li><li>JustInTimeTranscode： 即时转码。</li></ul>
      */
     public void setAudioVideoType(String AudioVideoType) {
         this.AudioVideoType = AudioVideoType;
     }
 
     /**
-     * Get 播放节目的 ID，由系统分配。 
-     * @return ItemId 播放节目的 ID，由系统分配。
+     * Get <p>播放节目的 ID，由系统分配。</p> 
+     * @return ItemId <p>播放节目的 ID，由系统分配。</p>
      */
     public String getItemId() {
         return this.ItemId;
     }
 
     /**
-     * Set 播放节目的 ID，由系统分配。
-     * @param ItemId 播放节目的 ID，由系统分配。
+     * Set <p>播放节目的 ID，由系统分配。</p>
+     * @param ItemId <p>播放节目的 ID，由系统分配。</p>
      */
     public void setItemId(String ItemId) {
         this.ItemId = ItemId;
     }
 
     /**
-     * Get 指定播放的转码模板，当 AudioVideoType 为 Transcode 时必须指定。 
-     * @return Definition 指定播放的转码模板，当 AudioVideoType 为 Transcode 时必须指定。
+     * Get <p>指定播放的转码模板，当 AudioVideoType 为 Transcode 时必须指定。</p> 
+     * @return Definition <p>指定播放的转码模板，当 AudioVideoType 为 Transcode 时必须指定。</p>
      */
     public Long getDefinition() {
         return this.Definition;
     }
 
     /**
-     * Set 指定播放的转码模板，当 AudioVideoType 为 Transcode 时必须指定。
-     * @param Definition 指定播放的转码模板，当 AudioVideoType 为 Transcode 时必须指定。
+     * Set <p>指定播放的转码模板，当 AudioVideoType 为 Transcode 时必须指定。</p>
+     * @param Definition <p>指定播放的转码模板，当 AudioVideoType 为 Transcode 时必须指定。</p>
      */
     public void setDefinition(Long Definition) {
         this.Definition = Definition;

@@ -73,6 +73,20 @@ public class CreateCloneInstanceRequest extends AbstractModel {
     private String InstanceId;
 
     /**
+    * <p>存储节点CPU核数</p>
+    */
+    @SerializedName("StorageNodeCpu")
+    @Expose
+    private Long StorageNodeCpu;
+
+    /**
+    * <p>存储节点内存大小</p>
+    */
+    @SerializedName("StorageNodeMem")
+    @Expose
+    private Long StorageNodeMem;
+
+    /**
     * <p>实例名称，要求长度1-60，允许包含中文、英文大小写、数字、-、_</p>
     */
     @SerializedName("InstanceName")
@@ -92,20 +106,6 @@ public class CreateCloneInstanceRequest extends AbstractModel {
     @SerializedName("BackupName")
     @Expose
     private String BackupName;
-
-    /**
-    * <p>存储节点CPU核数</p>
-    */
-    @SerializedName("StorageNodeCpu")
-    @Expose
-    private Long StorageNodeCpu;
-
-    /**
-    * <p>存储节点内存大小</p>
-    */
-    @SerializedName("StorageNodeMem")
-    @Expose
-    private Long StorageNodeMem;
 
     /**
     * <p>创建版本</p>
@@ -283,6 +283,38 @@ public class CreateCloneInstanceRequest extends AbstractModel {
     }
 
     /**
+     * Get <p>存储节点CPU核数</p> 
+     * @return StorageNodeCpu <p>存储节点CPU核数</p>
+     */
+    public Long getStorageNodeCpu() {
+        return this.StorageNodeCpu;
+    }
+
+    /**
+     * Set <p>存储节点CPU核数</p>
+     * @param StorageNodeCpu <p>存储节点CPU核数</p>
+     */
+    public void setStorageNodeCpu(Long StorageNodeCpu) {
+        this.StorageNodeCpu = StorageNodeCpu;
+    }
+
+    /**
+     * Get <p>存储节点内存大小</p> 
+     * @return StorageNodeMem <p>存储节点内存大小</p>
+     */
+    public Long getStorageNodeMem() {
+        return this.StorageNodeMem;
+    }
+
+    /**
+     * Set <p>存储节点内存大小</p>
+     * @param StorageNodeMem <p>存储节点内存大小</p>
+     */
+    public void setStorageNodeMem(Long StorageNodeMem) {
+        this.StorageNodeMem = StorageNodeMem;
+    }
+
+    /**
      * Get <p>实例名称，要求长度1-60，允许包含中文、英文大小写、数字、-、_</p> 
      * @return InstanceName <p>实例名称，要求长度1-60，允许包含中文、英文大小写、数字、-、_</p>
      */
@@ -328,38 +360,6 @@ public class CreateCloneInstanceRequest extends AbstractModel {
      */
     public void setBackupName(String BackupName) {
         this.BackupName = BackupName;
-    }
-
-    /**
-     * Get <p>存储节点CPU核数</p> 
-     * @return StorageNodeCpu <p>存储节点CPU核数</p>
-     */
-    public Long getStorageNodeCpu() {
-        return this.StorageNodeCpu;
-    }
-
-    /**
-     * Set <p>存储节点CPU核数</p>
-     * @param StorageNodeCpu <p>存储节点CPU核数</p>
-     */
-    public void setStorageNodeCpu(Long StorageNodeCpu) {
-        this.StorageNodeCpu = StorageNodeCpu;
-    }
-
-    /**
-     * Get <p>存储节点内存大小</p> 
-     * @return StorageNodeMem <p>存储节点内存大小</p>
-     */
-    public Long getStorageNodeMem() {
-        return this.StorageNodeMem;
-    }
-
-    /**
-     * Set <p>存储节点内存大小</p>
-     * @param StorageNodeMem <p>存储节点内存大小</p>
-     */
-    public void setStorageNodeMem(Long StorageNodeMem) {
-        this.StorageNodeMem = StorageNodeMem;
     }
 
     /**
@@ -535,6 +535,12 @@ public class CreateCloneInstanceRequest extends AbstractModel {
         if (source.InstanceId != null) {
             this.InstanceId = new String(source.InstanceId);
         }
+        if (source.StorageNodeCpu != null) {
+            this.StorageNodeCpu = new Long(source.StorageNodeCpu);
+        }
+        if (source.StorageNodeMem != null) {
+            this.StorageNodeMem = new Long(source.StorageNodeMem);
+        }
         if (source.InstanceName != null) {
             this.InstanceName = new String(source.InstanceName);
         }
@@ -546,12 +552,6 @@ public class CreateCloneInstanceRequest extends AbstractModel {
         }
         if (source.BackupName != null) {
             this.BackupName = new String(source.BackupName);
-        }
-        if (source.StorageNodeCpu != null) {
-            this.StorageNodeCpu = new Long(source.StorageNodeCpu);
-        }
-        if (source.StorageNodeMem != null) {
-            this.StorageNodeMem = new Long(source.StorageNodeMem);
         }
         if (source.CreateVersion != null) {
             this.CreateVersion = new String(source.CreateVersion);
@@ -600,11 +600,11 @@ public class CreateCloneInstanceRequest extends AbstractModel {
         this.setParamSimple(map, prefix + "Disk", this.Disk);
         this.setParamSimple(map, prefix + "StorageNodeNum", this.StorageNodeNum);
         this.setParamSimple(map, prefix + "InstanceId", this.InstanceId);
+        this.setParamSimple(map, prefix + "StorageNodeCpu", this.StorageNodeCpu);
+        this.setParamSimple(map, prefix + "StorageNodeMem", this.StorageNodeMem);
         this.setParamSimple(map, prefix + "InstanceName", this.InstanceName);
         this.setParamArrayObj(map, prefix + "ResourceTags.", this.ResourceTags);
         this.setParamSimple(map, prefix + "BackupName", this.BackupName);
-        this.setParamSimple(map, prefix + "StorageNodeCpu", this.StorageNodeCpu);
-        this.setParamSimple(map, prefix + "StorageNodeMem", this.StorageNodeMem);
         this.setParamSimple(map, prefix + "CreateVersion", this.CreateVersion);
         this.setParamSimple(map, prefix + "Vport", this.Vport);
         this.setParamSimple(map, prefix + "RecoverTime", this.RecoverTime);

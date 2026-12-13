@@ -87,7 +87,7 @@ public class RocketMQClusterInfo extends AbstractModel {
     */
     @SerializedName("Vpcs")
     @Expose
-    private VpcConfig [] Vpcs;
+    private RocketMQVpcInfo [] Vpcs;
 
     /**
     * <p>是否为专享实例</p>
@@ -270,6 +270,13 @@ public class RocketMQClusterInfo extends AbstractModel {
     private Boolean AutoCreateConsumeGroupEnabled;
 
     /**
+    * <p>付费模式</p><p>枚举值：</p><ul><li>后付费： 0</li><li>预付费： 1</li></ul>
+    */
+    @SerializedName("PayMode")
+    @Expose
+    private Long PayMode;
+
+    /**
      * Get <p>集群ID</p> 
      * @return ClusterId <p>集群ID</p>
      */
@@ -411,7 +418,7 @@ public class RocketMQClusterInfo extends AbstractModel {
      * @return Vpcs <p>VPC信息</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
-    public VpcConfig [] getVpcs() {
+    public RocketMQVpcInfo [] getVpcs() {
         return this.Vpcs;
     }
 
@@ -421,7 +428,7 @@ public class RocketMQClusterInfo extends AbstractModel {
      * @param Vpcs <p>VPC信息</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
-    public void setVpcs(VpcConfig [] Vpcs) {
+    public void setVpcs(RocketMQVpcInfo [] Vpcs) {
         this.Vpcs = Vpcs;
     }
 
@@ -869,6 +876,22 @@ public class RocketMQClusterInfo extends AbstractModel {
         this.AutoCreateConsumeGroupEnabled = AutoCreateConsumeGroupEnabled;
     }
 
+    /**
+     * Get <p>付费模式</p><p>枚举值：</p><ul><li>后付费： 0</li><li>预付费： 1</li></ul> 
+     * @return PayMode <p>付费模式</p><p>枚举值：</p><ul><li>后付费： 0</li><li>预付费： 1</li></ul>
+     */
+    public Long getPayMode() {
+        return this.PayMode;
+    }
+
+    /**
+     * Set <p>付费模式</p><p>枚举值：</p><ul><li>后付费： 0</li><li>预付费： 1</li></ul>
+     * @param PayMode <p>付费模式</p><p>枚举值：</p><ul><li>后付费： 0</li><li>预付费： 1</li></ul>
+     */
+    public void setPayMode(Long PayMode) {
+        this.PayMode = PayMode;
+    }
+
     public RocketMQClusterInfo() {
     }
 
@@ -902,9 +925,9 @@ public class RocketMQClusterInfo extends AbstractModel {
             this.SupportNamespaceEndpoint = new Boolean(source.SupportNamespaceEndpoint);
         }
         if (source.Vpcs != null) {
-            this.Vpcs = new VpcConfig[source.Vpcs.length];
+            this.Vpcs = new RocketMQVpcInfo[source.Vpcs.length];
             for (int i = 0; i < source.Vpcs.length; i++) {
-                this.Vpcs[i] = new VpcConfig(source.Vpcs[i]);
+                this.Vpcs[i] = new RocketMQVpcInfo(source.Vpcs[i]);
             }
         }
         if (source.IsVip != null) {
@@ -979,6 +1002,9 @@ public class RocketMQClusterInfo extends AbstractModel {
         if (source.AutoCreateConsumeGroupEnabled != null) {
             this.AutoCreateConsumeGroupEnabled = new Boolean(source.AutoCreateConsumeGroupEnabled);
         }
+        if (source.PayMode != null) {
+            this.PayMode = new Long(source.PayMode);
+        }
     }
 
 
@@ -1018,6 +1044,7 @@ public class RocketMQClusterInfo extends AbstractModel {
         this.setParamSimple(map, prefix + "AdminSecretKey", this.AdminSecretKey);
         this.setParamSimple(map, prefix + "EnableDeletionProtection", this.EnableDeletionProtection);
         this.setParamSimple(map, prefix + "AutoCreateConsumeGroupEnabled", this.AutoCreateConsumeGroupEnabled);
+        this.setParamSimple(map, prefix + "PayMode", this.PayMode);
 
     }
 }

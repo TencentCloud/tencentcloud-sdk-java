@@ -24,69 +24,69 @@ import java.util.HashMap;
 public class CaptchaOperDataTryTimesUnit extends AbstractModel {
 
     /**
-    * 时间
+    * <p>时间</p>
     */
     @SerializedName("DateKey")
     @Expose
     private String DateKey;
 
     /**
-    * 平均尝试次数
+    * <p>平均尝试次数</p>
     */
     @SerializedName("CntPerPass")
     @Expose
     private Float [] CntPerPass;
 
     /**
-    * market平均尝试次数
+    * <p>market平均尝试次数</p>
     */
     @SerializedName("MarketCntPerPass")
     @Expose
     private Float MarketCntPerPass;
 
     /**
-     * Get 时间 
-     * @return DateKey 时间
+     * Get <p>时间</p> 
+     * @return DateKey <p>时间</p>
      */
     public String getDateKey() {
         return this.DateKey;
     }
 
     /**
-     * Set 时间
-     * @param DateKey 时间
+     * Set <p>时间</p>
+     * @param DateKey <p>时间</p>
      */
     public void setDateKey(String DateKey) {
         this.DateKey = DateKey;
     }
 
     /**
-     * Get 平均尝试次数 
-     * @return CntPerPass 平均尝试次数
+     * Get <p>平均尝试次数</p> 
+     * @return CntPerPass <p>平均尝试次数</p>
      */
     public Float [] getCntPerPass() {
         return this.CntPerPass;
     }
 
     /**
-     * Set 平均尝试次数
-     * @param CntPerPass 平均尝试次数
+     * Set <p>平均尝试次数</p>
+     * @param CntPerPass <p>平均尝试次数</p>
      */
     public void setCntPerPass(Float [] CntPerPass) {
         this.CntPerPass = CntPerPass;
     }
 
     /**
-     * Get market平均尝试次数 
-     * @return MarketCntPerPass market平均尝试次数
+     * Get <p>market平均尝试次数</p> 
+     * @return MarketCntPerPass <p>market平均尝试次数</p>
      */
     public Float getMarketCntPerPass() {
         return this.MarketCntPerPass;
     }
 
     /**
-     * Set market平均尝试次数
-     * @param MarketCntPerPass market平均尝试次数
+     * Set <p>market平均尝试次数</p>
+     * @param MarketCntPerPass <p>market平均尝试次数</p>
      */
     public void setMarketCntPerPass(Float MarketCntPerPass) {
         this.MarketCntPerPass = MarketCntPerPass;

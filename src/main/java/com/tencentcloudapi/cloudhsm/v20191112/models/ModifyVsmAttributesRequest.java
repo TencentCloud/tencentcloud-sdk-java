@@ -24,176 +24,161 @@ import java.util.HashMap;
 public class ModifyVsmAttributesRequest extends AbstractModel {
 
     /**
-    * 资源Id
+    * <p>资源Id</p>
     */
     @SerializedName("ResourceId")
     @Expose
     private String ResourceId;
 
     /**
-    * UpdateResourceName-修改资源名称,
-UpdateSgIds-修改安全组名称,
-UpdateNetWork-修改网络,
-Default-默认不修改
+    * <p>UpdateResourceName-修改资源名称,<br>UpdateSgIds-修改安全组名称,<br>UpdateNetWork-修改网络,<br>Default-默认不修改</p>
     */
     @SerializedName("Type")
     @Expose
     private String [] Type;
 
     /**
-    * 资源名称
+    * <p>资源名称</p>
     */
     @SerializedName("ResourceName")
     @Expose
     private String ResourceName;
 
     /**
-    * 安全组Id
+    * <p>安全组Id，可通过查询安全组列表接口或安全组控制台获取。</p>
     */
     @SerializedName("SgIds")
     @Expose
     private String [] SgIds;
 
     /**
-    * 虚拟专网Id
+    * <p>VpcId，可通过查询私有网络列表接口获取或在VPC控制台查看。</p>
     */
     @SerializedName("VpcId")
     @Expose
     private String VpcId;
 
     /**
-    * 子网Id
+    * <p>子网Id，通过查询子网列表接口获取或在子网控制台查看。</p>
     */
     @SerializedName("SubnetId")
     @Expose
     private String SubnetId;
 
     /**
-    * 告警开关，0表示关闭告警，1表示启用告警
+    * <p>告警开关，0表示关闭告警，1表示启用告警</p>
     */
     @SerializedName("AlarmStatus")
     @Expose
     private Long AlarmStatus;
 
     /**
-     * Get 资源Id 
-     * @return ResourceId 资源Id
+     * Get <p>资源Id</p> 
+     * @return ResourceId <p>资源Id</p>
      */
     public String getResourceId() {
         return this.ResourceId;
     }
 
     /**
-     * Set 资源Id
-     * @param ResourceId 资源Id
+     * Set <p>资源Id</p>
+     * @param ResourceId <p>资源Id</p>
      */
     public void setResourceId(String ResourceId) {
         this.ResourceId = ResourceId;
     }
 
     /**
-     * Get UpdateResourceName-修改资源名称,
-UpdateSgIds-修改安全组名称,
-UpdateNetWork-修改网络,
-Default-默认不修改 
-     * @return Type UpdateResourceName-修改资源名称,
-UpdateSgIds-修改安全组名称,
-UpdateNetWork-修改网络,
-Default-默认不修改
+     * Get <p>UpdateResourceName-修改资源名称,<br>UpdateSgIds-修改安全组名称,<br>UpdateNetWork-修改网络,<br>Default-默认不修改</p> 
+     * @return Type <p>UpdateResourceName-修改资源名称,<br>UpdateSgIds-修改安全组名称,<br>UpdateNetWork-修改网络,<br>Default-默认不修改</p>
      */
     public String [] getType() {
         return this.Type;
     }
 
     /**
-     * Set UpdateResourceName-修改资源名称,
-UpdateSgIds-修改安全组名称,
-UpdateNetWork-修改网络,
-Default-默认不修改
-     * @param Type UpdateResourceName-修改资源名称,
-UpdateSgIds-修改安全组名称,
-UpdateNetWork-修改网络,
-Default-默认不修改
+     * Set <p>UpdateResourceName-修改资源名称,<br>UpdateSgIds-修改安全组名称,<br>UpdateNetWork-修改网络,<br>Default-默认不修改</p>
+     * @param Type <p>UpdateResourceName-修改资源名称,<br>UpdateSgIds-修改安全组名称,<br>UpdateNetWork-修改网络,<br>Default-默认不修改</p>
      */
     public void setType(String [] Type) {
         this.Type = Type;
     }
 
     /**
-     * Get 资源名称 
-     * @return ResourceName 资源名称
+     * Get <p>资源名称</p> 
+     * @return ResourceName <p>资源名称</p>
      */
     public String getResourceName() {
         return this.ResourceName;
     }
 
     /**
-     * Set 资源名称
-     * @param ResourceName 资源名称
+     * Set <p>资源名称</p>
+     * @param ResourceName <p>资源名称</p>
      */
     public void setResourceName(String ResourceName) {
         this.ResourceName = ResourceName;
     }
 
     /**
-     * Get 安全组Id 
-     * @return SgIds 安全组Id
+     * Get <p>安全组Id，可通过查询安全组列表接口或安全组控制台获取。</p> 
+     * @return SgIds <p>安全组Id，可通过查询安全组列表接口或安全组控制台获取。</p>
      */
     public String [] getSgIds() {
         return this.SgIds;
     }
 
     /**
-     * Set 安全组Id
-     * @param SgIds 安全组Id
+     * Set <p>安全组Id，可通过查询安全组列表接口或安全组控制台获取。</p>
+     * @param SgIds <p>安全组Id，可通过查询安全组列表接口或安全组控制台获取。</p>
      */
     public void setSgIds(String [] SgIds) {
         this.SgIds = SgIds;
     }
 
     /**
-     * Get 虚拟专网Id 
-     * @return VpcId 虚拟专网Id
+     * Get <p>VpcId，可通过查询私有网络列表接口获取或在VPC控制台查看。</p> 
+     * @return VpcId <p>VpcId，可通过查询私有网络列表接口获取或在VPC控制台查看。</p>
      */
     public String getVpcId() {
         return this.VpcId;
     }
 
     /**
-     * Set 虚拟专网Id
-     * @param VpcId 虚拟专网Id
+     * Set <p>VpcId，可通过查询私有网络列表接口获取或在VPC控制台查看。</p>
+     * @param VpcId <p>VpcId，可通过查询私有网络列表接口获取或在VPC控制台查看。</p>
      */
     public void setVpcId(String VpcId) {
         this.VpcId = VpcId;
     }
 
     /**
-     * Get 子网Id 
-     * @return SubnetId 子网Id
+     * Get <p>子网Id，通过查询子网列表接口获取或在子网控制台查看。</p> 
+     * @return SubnetId <p>子网Id，通过查询子网列表接口获取或在子网控制台查看。</p>
      */
     public String getSubnetId() {
         return this.SubnetId;
     }
 
     /**
-     * Set 子网Id
-     * @param SubnetId 子网Id
+     * Set <p>子网Id，通过查询子网列表接口获取或在子网控制台查看。</p>
+     * @param SubnetId <p>子网Id，通过查询子网列表接口获取或在子网控制台查看。</p>
      */
     public void setSubnetId(String SubnetId) {
         this.SubnetId = SubnetId;
     }
 
     /**
-     * Get 告警开关，0表示关闭告警，1表示启用告警 
-     * @return AlarmStatus 告警开关，0表示关闭告警，1表示启用告警
+     * Get <p>告警开关，0表示关闭告警，1表示启用告警</p> 
+     * @return AlarmStatus <p>告警开关，0表示关闭告警，1表示启用告警</p>
      */
     public Long getAlarmStatus() {
         return this.AlarmStatus;
     }
 
     /**
-     * Set 告警开关，0表示关闭告警，1表示启用告警
-     * @param AlarmStatus 告警开关，0表示关闭告警，1表示启用告警
+     * Set <p>告警开关，0表示关闭告警，1表示启用告警</p>
+     * @param AlarmStatus <p>告警开关，0表示关闭告警，1表示启用告警</p>
      */
     public void setAlarmStatus(Long AlarmStatus) {
         this.AlarmStatus = AlarmStatus;

@@ -143,6 +143,13 @@ public class EnvBillingInfoItem extends AbstractModel {
     private String EnvActivated;
 
     /**
+    * <p>环境QPS配置信息</p>
+    */
+    @SerializedName("EnvQps")
+    @Expose
+    private QpsConfig EnvQps;
+
+    /**
      * Get <p>环境ID</p> 
      * @return EnvId <p>环境ID</p>
      */
@@ -414,6 +421,22 @@ public class EnvBillingInfoItem extends AbstractModel {
         this.EnvActivated = EnvActivated;
     }
 
+    /**
+     * Get <p>环境QPS配置信息</p> 
+     * @return EnvQps <p>环境QPS配置信息</p>
+     */
+    public QpsConfig getEnvQps() {
+        return this.EnvQps;
+    }
+
+    /**
+     * Set <p>环境QPS配置信息</p>
+     * @param EnvQps <p>环境QPS配置信息</p>
+     */
+    public void setEnvQps(QpsConfig EnvQps) {
+        this.EnvQps = EnvQps;
+    }
+
     public EnvBillingInfoItem() {
     }
 
@@ -473,6 +496,9 @@ public class EnvBillingInfoItem extends AbstractModel {
         if (source.EnvActivated != null) {
             this.EnvActivated = new String(source.EnvActivated);
         }
+        if (source.EnvQps != null) {
+            this.EnvQps = new QpsConfig(source.EnvQps);
+        }
     }
 
 
@@ -497,6 +523,7 @@ public class EnvBillingInfoItem extends AbstractModel {
         this.setParamSimple(map, prefix + "ExtPackageType", this.ExtPackageType);
         this.setParamSimple(map, prefix + "EnvCharged", this.EnvCharged);
         this.setParamSimple(map, prefix + "EnvActivated", this.EnvActivated);
+        this.setParamObj(map, prefix + "EnvQps.", this.EnvQps);
 
     }
 }

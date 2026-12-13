@@ -112,6 +112,14 @@ public class RouterTencentRocketMQSource extends AbstractModel {
     private String SecretKey;
 
     /**
+    * <p>消息体过滤与转换表达式</p>
+注意：此字段可能返回 null，表示取不到有效值。
+    */
+    @SerializedName("PayloadSql")
+    @Expose
+    private String PayloadSql;
+
+    /**
      * Get <p>过滤表达式, 参考：https://github.com/apache/rocketmq/blob/develop/common/src/main/java/org/apache/rocketmq/common/filter/ExpressionType.java</p>
 注意：此字段可能返回 null，表示取不到有效值。 
      * @return FilterExpression <p>过滤表达式, 参考：https://github.com/apache/rocketmq/blob/develop/common/src/main/java/org/apache/rocketmq/common/filter/ExpressionType.java</p>
@@ -331,6 +339,26 @@ public class RouterTencentRocketMQSource extends AbstractModel {
         this.SecretKey = SecretKey;
     }
 
+    /**
+     * Get <p>消息体过滤与转换表达式</p>
+注意：此字段可能返回 null，表示取不到有效值。 
+     * @return PayloadSql <p>消息体过滤与转换表达式</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public String getPayloadSql() {
+        return this.PayloadSql;
+    }
+
+    /**
+     * Set <p>消息体过滤与转换表达式</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     * @param PayloadSql <p>消息体过滤与转换表达式</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public void setPayloadSql(String PayloadSql) {
+        this.PayloadSql = PayloadSql;
+    }
+
     public RouterTencentRocketMQSource() {
     }
 
@@ -372,6 +400,9 @@ public class RouterTencentRocketMQSource extends AbstractModel {
         if (source.SecretKey != null) {
             this.SecretKey = new String(source.SecretKey);
         }
+        if (source.PayloadSql != null) {
+            this.PayloadSql = new String(source.PayloadSql);
+        }
     }
 
 
@@ -390,6 +421,7 @@ public class RouterTencentRocketMQSource extends AbstractModel {
         this.setParamSimple(map, prefix + "RoleName", this.RoleName);
         this.setParamSimple(map, prefix + "AccessKey", this.AccessKey);
         this.setParamSimple(map, prefix + "SecretKey", this.SecretKey);
+        this.setParamSimple(map, prefix + "PayloadSql", this.PayloadSql);
 
     }
 }

@@ -24,14 +24,14 @@ import java.util.HashMap;
 public class ListClustersResponse extends AbstractModel {
 
     /**
-    * 总共的文件系统数量
+    * <p>总共的文件系统数量</p>
     */
     @SerializedName("TotalCount")
     @Expose
     private Long TotalCount;
 
     /**
-    * 集群基本字段列表
+    * <p>集群基本字段列表</p>
     */
     @SerializedName("ClusterInfoList")
     @Expose
@@ -45,32 +45,32 @@ public class ListClustersResponse extends AbstractModel {
     private String RequestId;
 
     /**
-     * Get 总共的文件系统数量 
-     * @return TotalCount 总共的文件系统数量
+     * Get <p>总共的文件系统数量</p> 
+     * @return TotalCount <p>总共的文件系统数量</p>
      */
     public Long getTotalCount() {
         return this.TotalCount;
     }
 
     /**
-     * Set 总共的文件系统数量
-     * @param TotalCount 总共的文件系统数量
+     * Set <p>总共的文件系统数量</p>
+     * @param TotalCount <p>总共的文件系统数量</p>
      */
     public void setTotalCount(Long TotalCount) {
         this.TotalCount = TotalCount;
     }
 
     /**
-     * Get 集群基本字段列表 
-     * @return ClusterInfoList 集群基本字段列表
+     * Get <p>集群基本字段列表</p> 
+     * @return ClusterInfoList <p>集群基本字段列表</p>
      */
     public ClusterInfo [] getClusterInfoList() {
         return this.ClusterInfoList;
     }
 
     /**
-     * Set 集群基本字段列表
-     * @param ClusterInfoList 集群基本字段列表
+     * Set <p>集群基本字段列表</p>
+     * @param ClusterInfoList <p>集群基本字段列表</p>
      */
     public void setClusterInfoList(ClusterInfo [] ClusterInfoList) {
         this.ClusterInfoList = ClusterInfoList;

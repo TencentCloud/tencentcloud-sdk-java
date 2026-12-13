@@ -72,6 +72,14 @@ public class RouterRocketMQTarget extends AbstractModel {
     private Long TargetProduceConcurrentThreadCount;
 
     /**
+    * <p>是否使用阿里云 5.x Serverless 接入</p>
+注意：此字段可能返回 null，表示取不到有效值。
+    */
+    @SerializedName("AliYunServerlessPublicEndpoint")
+    @Expose
+    private Boolean AliYunServerlessPublicEndpoint;
+
+    /**
      * Get <p>access key</p>
 注意：此字段可能返回 null，表示取不到有效值。 
      * @return AccessKey <p>access key</p>
@@ -191,6 +199,26 @@ public class RouterRocketMQTarget extends AbstractModel {
         this.TargetProduceConcurrentThreadCount = TargetProduceConcurrentThreadCount;
     }
 
+    /**
+     * Get <p>是否使用阿里云 5.x Serverless 接入</p>
+注意：此字段可能返回 null，表示取不到有效值。 
+     * @return AliYunServerlessPublicEndpoint <p>是否使用阿里云 5.x Serverless 接入</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public Boolean getAliYunServerlessPublicEndpoint() {
+        return this.AliYunServerlessPublicEndpoint;
+    }
+
+    /**
+     * Set <p>是否使用阿里云 5.x Serverless 接入</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     * @param AliYunServerlessPublicEndpoint <p>是否使用阿里云 5.x Serverless 接入</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public void setAliYunServerlessPublicEndpoint(Boolean AliYunServerlessPublicEndpoint) {
+        this.AliYunServerlessPublicEndpoint = AliYunServerlessPublicEndpoint;
+    }
+
     public RouterRocketMQTarget() {
     }
 
@@ -217,6 +245,9 @@ public class RouterRocketMQTarget extends AbstractModel {
         if (source.TargetProduceConcurrentThreadCount != null) {
             this.TargetProduceConcurrentThreadCount = new Long(source.TargetProduceConcurrentThreadCount);
         }
+        if (source.AliYunServerlessPublicEndpoint != null) {
+            this.AliYunServerlessPublicEndpoint = new Boolean(source.AliYunServerlessPublicEndpoint);
+        }
     }
 
 
@@ -230,6 +261,7 @@ public class RouterRocketMQTarget extends AbstractModel {
         this.setParamSimple(map, prefix + "Topic", this.Topic);
         this.setParamSimple(map, prefix + "Namespace", this.Namespace);
         this.setParamSimple(map, prefix + "TargetProduceConcurrentThreadCount", this.TargetProduceConcurrentThreadCount);
+        this.setParamSimple(map, prefix + "AliYunServerlessPublicEndpoint", this.AliYunServerlessPublicEndpoint);
 
     }
 }

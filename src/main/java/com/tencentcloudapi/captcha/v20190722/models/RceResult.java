@@ -24,184 +24,184 @@ import java.util.HashMap;
 public class RceResult extends AbstractModel {
 
     /**
-    * 用户ID
+    * <p>用户ID</p>
     */
     @SerializedName("UserId")
     @Expose
     private String UserId;
 
     /**
-    * 操作时间戳
+    * <p>操作时间戳</p>
     */
     @SerializedName("PostTime")
     @Expose
     private Long PostTime;
 
     /**
-    * 业务参数
+    * <p>业务参数</p>
     */
     @SerializedName("AssociateAccount")
     @Expose
     private String AssociateAccount;
 
     /**
-    * 用户Ip
+    * <p>用户Ip</p>
     */
     @SerializedName("UserIp")
     @Expose
     private String UserIp;
 
     /**
-    * 风险等级
+    * <p>风险等级</p>
     */
     @SerializedName("RiskLevel")
     @Expose
     private String RiskLevel;
 
     /**
-    * 风险类型
+    * <p>风险类型</p>
     */
     @SerializedName("RiskType")
     @Expose
     private Long [] RiskType;
 
     /**
-    * 设备唯一ID
+    * <p>设备唯一ID</p>
     */
     @SerializedName("ConstId")
     @Expose
     private String ConstId;
 
     /**
-    * 风险扩展参数
+    * <p>风险扩展参数</p>
     */
     @SerializedName("RiskInformation")
     @Expose
     private String RiskInformation;
 
     /**
-     * Get 用户ID 
-     * @return UserId 用户ID
+     * Get <p>用户ID</p> 
+     * @return UserId <p>用户ID</p>
      */
     public String getUserId() {
         return this.UserId;
     }
 
     /**
-     * Set 用户ID
-     * @param UserId 用户ID
+     * Set <p>用户ID</p>
+     * @param UserId <p>用户ID</p>
      */
     public void setUserId(String UserId) {
         this.UserId = UserId;
     }
 
     /**
-     * Get 操作时间戳 
-     * @return PostTime 操作时间戳
+     * Get <p>操作时间戳</p> 
+     * @return PostTime <p>操作时间戳</p>
      */
     public Long getPostTime() {
         return this.PostTime;
     }
 
     /**
-     * Set 操作时间戳
-     * @param PostTime 操作时间戳
+     * Set <p>操作时间戳</p>
+     * @param PostTime <p>操作时间戳</p>
      */
     public void setPostTime(Long PostTime) {
         this.PostTime = PostTime;
     }
 
     /**
-     * Get 业务参数 
-     * @return AssociateAccount 业务参数
+     * Get <p>业务参数</p> 
+     * @return AssociateAccount <p>业务参数</p>
      */
     public String getAssociateAccount() {
         return this.AssociateAccount;
     }
 
     /**
-     * Set 业务参数
-     * @param AssociateAccount 业务参数
+     * Set <p>业务参数</p>
+     * @param AssociateAccount <p>业务参数</p>
      */
     public void setAssociateAccount(String AssociateAccount) {
         this.AssociateAccount = AssociateAccount;
     }
 
     /**
-     * Get 用户Ip 
-     * @return UserIp 用户Ip
+     * Get <p>用户Ip</p> 
+     * @return UserIp <p>用户Ip</p>
      */
     public String getUserIp() {
         return this.UserIp;
     }
 
     /**
-     * Set 用户Ip
-     * @param UserIp 用户Ip
+     * Set <p>用户Ip</p>
+     * @param UserIp <p>用户Ip</p>
      */
     public void setUserIp(String UserIp) {
         this.UserIp = UserIp;
     }
 
     /**
-     * Get 风险等级 
-     * @return RiskLevel 风险等级
+     * Get <p>风险等级</p> 
+     * @return RiskLevel <p>风险等级</p>
      */
     public String getRiskLevel() {
         return this.RiskLevel;
     }
 
     /**
-     * Set 风险等级
-     * @param RiskLevel 风险等级
+     * Set <p>风险等级</p>
+     * @param RiskLevel <p>风险等级</p>
      */
     public void setRiskLevel(String RiskLevel) {
         this.RiskLevel = RiskLevel;
     }
 
     /**
-     * Get 风险类型 
-     * @return RiskType 风险类型
+     * Get <p>风险类型</p> 
+     * @return RiskType <p>风险类型</p>
      */
     public Long [] getRiskType() {
         return this.RiskType;
     }
 
     /**
-     * Set 风险类型
-     * @param RiskType 风险类型
+     * Set <p>风险类型</p>
+     * @param RiskType <p>风险类型</p>
      */
     public void setRiskType(Long [] RiskType) {
         this.RiskType = RiskType;
     }
 
     /**
-     * Get 设备唯一ID 
-     * @return ConstId 设备唯一ID
+     * Get <p>设备唯一ID</p> 
+     * @return ConstId <p>设备唯一ID</p>
      */
     public String getConstId() {
         return this.ConstId;
     }
 
     /**
-     * Set 设备唯一ID
-     * @param ConstId 设备唯一ID
+     * Set <p>设备唯一ID</p>
+     * @param ConstId <p>设备唯一ID</p>
      */
     public void setConstId(String ConstId) {
         this.ConstId = ConstId;
     }
 
     /**
-     * Get 风险扩展参数 
-     * @return RiskInformation 风险扩展参数
+     * Get <p>风险扩展参数</p> 
+     * @return RiskInformation <p>风险扩展参数</p>
      */
     public String getRiskInformation() {
         return this.RiskInformation;
     }
 
     /**
-     * Set 风险扩展参数
-     * @param RiskInformation 风险扩展参数
+     * Set <p>风险扩展参数</p>
+     * @param RiskInformation <p>风险扩展参数</p>
      */
     public void setRiskInformation(String RiskInformation) {
         this.RiskInformation = RiskInformation;

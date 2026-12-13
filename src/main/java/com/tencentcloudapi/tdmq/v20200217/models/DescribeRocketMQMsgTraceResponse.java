@@ -24,14 +24,14 @@ import java.util.HashMap;
 public class DescribeRocketMQMsgTraceResponse extends AbstractModel {
 
     /**
-    * 轨迹详情列表
+    * <p>轨迹详情列表</p>
     */
     @SerializedName("Result")
     @Expose
     private TraceResult [] Result;
 
     /**
-    * 消息轨迹页展示的topic名称
+    * <p>消息轨迹页展示的topic名称</p>
     */
     @SerializedName("ShowTopicName")
     @Expose
@@ -45,32 +45,32 @@ public class DescribeRocketMQMsgTraceResponse extends AbstractModel {
     private String RequestId;
 
     /**
-     * Get 轨迹详情列表 
-     * @return Result 轨迹详情列表
+     * Get <p>轨迹详情列表</p> 
+     * @return Result <p>轨迹详情列表</p>
      */
     public TraceResult [] getResult() {
         return this.Result;
     }
 
     /**
-     * Set 轨迹详情列表
-     * @param Result 轨迹详情列表
+     * Set <p>轨迹详情列表</p>
+     * @param Result <p>轨迹详情列表</p>
      */
     public void setResult(TraceResult [] Result) {
         this.Result = Result;
     }
 
     /**
-     * Get 消息轨迹页展示的topic名称 
-     * @return ShowTopicName 消息轨迹页展示的topic名称
+     * Get <p>消息轨迹页展示的topic名称</p> 
+     * @return ShowTopicName <p>消息轨迹页展示的topic名称</p>
      */
     public String getShowTopicName() {
         return this.ShowTopicName;
     }
 
     /**
-     * Set 消息轨迹页展示的topic名称
-     * @param ShowTopicName 消息轨迹页展示的topic名称
+     * Set <p>消息轨迹页展示的topic名称</p>
+     * @param ShowTopicName <p>消息轨迹页展示的topic名称</p>
      */
     public void setShowTopicName(String ShowTopicName) {
         this.ShowTopicName = ShowTopicName;

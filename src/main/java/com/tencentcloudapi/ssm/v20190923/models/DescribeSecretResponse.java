@@ -59,7 +59,7 @@ public class DescribeSecretResponse extends AbstractModel {
     private String Status;
 
     /**
-    * <p>删除日期，uinx 时间戳，非计划删除状态的凭据为0。</p>
+    * <p>删除日期，unix 时间戳，非计划删除状态的凭据为0。</p>
     */
     @SerializedName("DeleteTime")
     @Expose
@@ -279,16 +279,16 @@ public class DescribeSecretResponse extends AbstractModel {
     }
 
     /**
-     * Get <p>删除日期，uinx 时间戳，非计划删除状态的凭据为0。</p> 
-     * @return DeleteTime <p>删除日期，uinx 时间戳，非计划删除状态的凭据为0。</p>
+     * Get <p>删除日期，unix 时间戳，非计划删除状态的凭据为0。</p> 
+     * @return DeleteTime <p>删除日期，unix 时间戳，非计划删除状态的凭据为0。</p>
      */
     public Long getDeleteTime() {
         return this.DeleteTime;
     }
 
     /**
-     * Set <p>删除日期，uinx 时间戳，非计划删除状态的凭据为0。</p>
-     * @param DeleteTime <p>删除日期，uinx 时间戳，非计划删除状态的凭据为0。</p>
+     * Set <p>删除日期，unix 时间戳，非计划删除状态的凭据为0。</p>
+     * @param DeleteTime <p>删除日期，unix 时间戳，非计划删除状态的凭据为0。</p>
      */
     public void setDeleteTime(Long DeleteTime) {
         this.DeleteTime = DeleteTime;

@@ -24,146 +24,187 @@ import java.util.HashMap;
 public class ExportRocketMQMessageDetailRequest extends AbstractModel {
 
     /**
-    * 集群id
+    * <p>集群id</p>
     */
     @SerializedName("ClusterId")
     @Expose
     private String ClusterId;
 
     /**
-    * 应用命名空间
+    * <p>应用命名空间</p>
     */
     @SerializedName("EnvironmentId")
     @Expose
     private String EnvironmentId;
 
     /**
-    * Topic名称
-如果是死信消息 isDlqMsg=true
+    * <p>Topic名称<br>如果是死信消息 isDlqMsg=true</p>
     */
     @SerializedName("TopicName")
     @Expose
     private String TopicName;
 
     /**
-    * 消息id
+    * <p>消息id</p>
     */
     @SerializedName("MsgId")
     @Expose
     private String MsgId;
 
     /**
-    * 是否包含消息体
+    * <p>是否包含消息体</p>
     */
     @SerializedName("IncludeMsgBody")
     @Expose
     private Boolean IncludeMsgBody;
 
     /**
-    * 是否死信消息
+    * <p>是否死信消息</p>
     */
     @SerializedName("DeadLetterMsg")
     @Expose
     private Boolean DeadLetterMsg;
 
     /**
-     * Get 集群id 
-     * @return ClusterId 集群id
+    * <p>是否为重试消息</p>
+    */
+    @SerializedName("QueryRetryMessage")
+    @Expose
+    private Boolean QueryRetryMessage;
+
+    /**
+    * <p>导出重试消息时，对应的消费组名称</p>
+    */
+    @SerializedName("GroupId")
+    @Expose
+    private String GroupId;
+
+    /**
+     * Get <p>集群id</p> 
+     * @return ClusterId <p>集群id</p>
      */
     public String getClusterId() {
         return this.ClusterId;
     }
 
     /**
-     * Set 集群id
-     * @param ClusterId 集群id
+     * Set <p>集群id</p>
+     * @param ClusterId <p>集群id</p>
      */
     public void setClusterId(String ClusterId) {
         this.ClusterId = ClusterId;
     }
 
     /**
-     * Get 应用命名空间 
-     * @return EnvironmentId 应用命名空间
+     * Get <p>应用命名空间</p> 
+     * @return EnvironmentId <p>应用命名空间</p>
      */
     public String getEnvironmentId() {
         return this.EnvironmentId;
     }
 
     /**
-     * Set 应用命名空间
-     * @param EnvironmentId 应用命名空间
+     * Set <p>应用命名空间</p>
+     * @param EnvironmentId <p>应用命名空间</p>
      */
     public void setEnvironmentId(String EnvironmentId) {
         this.EnvironmentId = EnvironmentId;
     }
 
     /**
-     * Get Topic名称
-如果是死信消息 isDlqMsg=true 
-     * @return TopicName Topic名称
-如果是死信消息 isDlqMsg=true
+     * Get <p>Topic名称<br>如果是死信消息 isDlqMsg=true</p> 
+     * @return TopicName <p>Topic名称<br>如果是死信消息 isDlqMsg=true</p>
      */
     public String getTopicName() {
         return this.TopicName;
     }
 
     /**
-     * Set Topic名称
-如果是死信消息 isDlqMsg=true
-     * @param TopicName Topic名称
-如果是死信消息 isDlqMsg=true
+     * Set <p>Topic名称<br>如果是死信消息 isDlqMsg=true</p>
+     * @param TopicName <p>Topic名称<br>如果是死信消息 isDlqMsg=true</p>
      */
     public void setTopicName(String TopicName) {
         this.TopicName = TopicName;
     }
 
     /**
-     * Get 消息id 
-     * @return MsgId 消息id
+     * Get <p>消息id</p> 
+     * @return MsgId <p>消息id</p>
      */
     public String getMsgId() {
         return this.MsgId;
     }
 
     /**
-     * Set 消息id
-     * @param MsgId 消息id
+     * Set <p>消息id</p>
+     * @param MsgId <p>消息id</p>
      */
     public void setMsgId(String MsgId) {
         this.MsgId = MsgId;
     }
 
     /**
-     * Get 是否包含消息体 
-     * @return IncludeMsgBody 是否包含消息体
+     * Get <p>是否包含消息体</p> 
+     * @return IncludeMsgBody <p>是否包含消息体</p>
      */
     public Boolean getIncludeMsgBody() {
         return this.IncludeMsgBody;
     }
 
     /**
-     * Set 是否包含消息体
-     * @param IncludeMsgBody 是否包含消息体
+     * Set <p>是否包含消息体</p>
+     * @param IncludeMsgBody <p>是否包含消息体</p>
      */
     public void setIncludeMsgBody(Boolean IncludeMsgBody) {
         this.IncludeMsgBody = IncludeMsgBody;
     }
 
     /**
-     * Get 是否死信消息 
-     * @return DeadLetterMsg 是否死信消息
+     * Get <p>是否死信消息</p> 
+     * @return DeadLetterMsg <p>是否死信消息</p>
      */
     public Boolean getDeadLetterMsg() {
         return this.DeadLetterMsg;
     }
 
     /**
-     * Set 是否死信消息
-     * @param DeadLetterMsg 是否死信消息
+     * Set <p>是否死信消息</p>
+     * @param DeadLetterMsg <p>是否死信消息</p>
      */
     public void setDeadLetterMsg(Boolean DeadLetterMsg) {
         this.DeadLetterMsg = DeadLetterMsg;
+    }
+
+    /**
+     * Get <p>是否为重试消息</p> 
+     * @return QueryRetryMessage <p>是否为重试消息</p>
+     */
+    public Boolean getQueryRetryMessage() {
+        return this.QueryRetryMessage;
+    }
+
+    /**
+     * Set <p>是否为重试消息</p>
+     * @param QueryRetryMessage <p>是否为重试消息</p>
+     */
+    public void setQueryRetryMessage(Boolean QueryRetryMessage) {
+        this.QueryRetryMessage = QueryRetryMessage;
+    }
+
+    /**
+     * Get <p>导出重试消息时，对应的消费组名称</p> 
+     * @return GroupId <p>导出重试消息时，对应的消费组名称</p>
+     */
+    public String getGroupId() {
+        return this.GroupId;
+    }
+
+    /**
+     * Set <p>导出重试消息时，对应的消费组名称</p>
+     * @param GroupId <p>导出重试消息时，对应的消费组名称</p>
+     */
+    public void setGroupId(String GroupId) {
+        this.GroupId = GroupId;
     }
 
     public ExportRocketMQMessageDetailRequest() {
@@ -192,6 +233,12 @@ public class ExportRocketMQMessageDetailRequest extends AbstractModel {
         if (source.DeadLetterMsg != null) {
             this.DeadLetterMsg = new Boolean(source.DeadLetterMsg);
         }
+        if (source.QueryRetryMessage != null) {
+            this.QueryRetryMessage = new Boolean(source.QueryRetryMessage);
+        }
+        if (source.GroupId != null) {
+            this.GroupId = new String(source.GroupId);
+        }
     }
 
 
@@ -205,6 +252,8 @@ public class ExportRocketMQMessageDetailRequest extends AbstractModel {
         this.setParamSimple(map, prefix + "MsgId", this.MsgId);
         this.setParamSimple(map, prefix + "IncludeMsgBody", this.IncludeMsgBody);
         this.setParamSimple(map, prefix + "DeadLetterMsg", this.DeadLetterMsg);
+        this.setParamSimple(map, prefix + "QueryRetryMessage", this.QueryRetryMessage);
+        this.setParamSimple(map, prefix + "GroupId", this.GroupId);
 
     }
 }

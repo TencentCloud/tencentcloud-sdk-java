@@ -117,6 +117,27 @@ public class PulsarProClusterSpecInfo extends AbstractModel {
     private Long TotalTps;
 
     /**
+    * <p>集群当前已使用的总分区数</p>
+    */
+    @SerializedName("TopicsPartitionsUsed")
+    @Expose
+    private Long TopicsPartitionsUsed;
+
+    /**
+    * <p>主题已使用数</p>
+    */
+    @SerializedName("TopicsUsed")
+    @Expose
+    private Long TopicsUsed;
+
+    /**
+    * <p>主题可调整上限</p>
+    */
+    @SerializedName("MaxTopicsUpperBound")
+    @Expose
+    private Long MaxTopicsUpperBound;
+
+    /**
      * Get <p>集群规格名称</p> 
      * @return SpecName <p>集群规格名称</p>
      */
@@ -332,6 +353,54 @@ public class PulsarProClusterSpecInfo extends AbstractModel {
         this.TotalTps = TotalTps;
     }
 
+    /**
+     * Get <p>集群当前已使用的总分区数</p> 
+     * @return TopicsPartitionsUsed <p>集群当前已使用的总分区数</p>
+     */
+    public Long getTopicsPartitionsUsed() {
+        return this.TopicsPartitionsUsed;
+    }
+
+    /**
+     * Set <p>集群当前已使用的总分区数</p>
+     * @param TopicsPartitionsUsed <p>集群当前已使用的总分区数</p>
+     */
+    public void setTopicsPartitionsUsed(Long TopicsPartitionsUsed) {
+        this.TopicsPartitionsUsed = TopicsPartitionsUsed;
+    }
+
+    /**
+     * Get <p>主题已使用数</p> 
+     * @return TopicsUsed <p>主题已使用数</p>
+     */
+    public Long getTopicsUsed() {
+        return this.TopicsUsed;
+    }
+
+    /**
+     * Set <p>主题已使用数</p>
+     * @param TopicsUsed <p>主题已使用数</p>
+     */
+    public void setTopicsUsed(Long TopicsUsed) {
+        this.TopicsUsed = TopicsUsed;
+    }
+
+    /**
+     * Get <p>主题可调整上限</p> 
+     * @return MaxTopicsUpperBound <p>主题可调整上限</p>
+     */
+    public Long getMaxTopicsUpperBound() {
+        return this.MaxTopicsUpperBound;
+    }
+
+    /**
+     * Set <p>主题可调整上限</p>
+     * @param MaxTopicsUpperBound <p>主题可调整上限</p>
+     */
+    public void setMaxTopicsUpperBound(Long MaxTopicsUpperBound) {
+        this.MaxTopicsUpperBound = MaxTopicsUpperBound;
+    }
+
     public PulsarProClusterSpecInfo() {
     }
 
@@ -379,6 +448,15 @@ public class PulsarProClusterSpecInfo extends AbstractModel {
         if (source.TotalTps != null) {
             this.TotalTps = new Long(source.TotalTps);
         }
+        if (source.TopicsPartitionsUsed != null) {
+            this.TopicsPartitionsUsed = new Long(source.TopicsPartitionsUsed);
+        }
+        if (source.TopicsUsed != null) {
+            this.TopicsUsed = new Long(source.TopicsUsed);
+        }
+        if (source.MaxTopicsUpperBound != null) {
+            this.MaxTopicsUpperBound = new Long(source.MaxTopicsUpperBound);
+        }
     }
 
 
@@ -399,6 +477,9 @@ public class PulsarProClusterSpecInfo extends AbstractModel {
         this.setParamSimple(map, prefix + "BrokerMaxConnectionsPerIp", this.BrokerMaxConnectionsPerIp);
         this.setParamSimple(map, prefix + "MaximumElasticStorage", this.MaximumElasticStorage);
         this.setParamSimple(map, prefix + "TotalTps", this.TotalTps);
+        this.setParamSimple(map, prefix + "TopicsPartitionsUsed", this.TopicsPartitionsUsed);
+        this.setParamSimple(map, prefix + "TopicsUsed", this.TopicsUsed);
+        this.setParamSimple(map, prefix + "MaxTopicsUpperBound", this.MaxTopicsUpperBound);
 
     }
 }

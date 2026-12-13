@@ -45,14 +45,6 @@ public class GetQueryRunRsp extends AbstractModel {
     private String CreateTime;
 
     /**
-    * <p>Dashboard 配置</p>
-注意：此字段可能返回 null，表示取不到有效值。
-    */
-    @SerializedName("DashBoardConf")
-    @Expose
-    private String DashBoardConf;
-
-    /**
     * <p>结果数据</p>
     */
     @SerializedName("Data")
@@ -134,26 +126,6 @@ public class GetQueryRunRsp extends AbstractModel {
      */
     public void setCreateTime(String CreateTime) {
         this.CreateTime = CreateTime;
-    }
-
-    /**
-     * Get <p>Dashboard 配置</p>
-注意：此字段可能返回 null，表示取不到有效值。 
-     * @return DashBoardConf <p>Dashboard 配置</p>
-注意：此字段可能返回 null，表示取不到有效值。
-     */
-    public String getDashBoardConf() {
-        return this.DashBoardConf;
-    }
-
-    /**
-     * Set <p>Dashboard 配置</p>
-注意：此字段可能返回 null，表示取不到有效值。
-     * @param DashBoardConf <p>Dashboard 配置</p>
-注意：此字段可能返回 null，表示取不到有效值。
-     */
-    public void setDashBoardConf(String DashBoardConf) {
-        this.DashBoardConf = DashBoardConf;
     }
 
     /**
@@ -257,9 +229,6 @@ public class GetQueryRunRsp extends AbstractModel {
         if (source.CreateTime != null) {
             this.CreateTime = new String(source.CreateTime);
         }
-        if (source.DashBoardConf != null) {
-            this.DashBoardConf = new String(source.DashBoardConf);
-        }
         if (source.Data != null) {
             this.Data = new String(source.Data);
         }
@@ -288,7 +257,6 @@ public class GetQueryRunRsp extends AbstractModel {
         this.setParamSimple(map, prefix + "Content", this.Content);
         this.setParamSimple(map, prefix + "CostTime", this.CostTime);
         this.setParamSimple(map, prefix + "CreateTime", this.CreateTime);
-        this.setParamSimple(map, prefix + "DashBoardConf", this.DashBoardConf);
         this.setParamSimple(map, prefix + "Data", this.Data);
         this.setParamSimple(map, prefix + "ResultFilePath", this.ResultFilePath);
         this.setParamArrayObj(map, prefix + "ResultSchema.", this.ResultSchema);

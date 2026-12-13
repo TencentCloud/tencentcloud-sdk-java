@@ -24,10 +24,7 @@ import java.util.HashMap;
 public class SubtitleFormatsOperation extends AbstractModel {
 
     /**
-    * 操作类型，取值范围：
-<li>add：添加 Formats 指定的格式列表；</li>
-<li>delete：删除 Formats 指定的格式列表；<l/i>
-<li>reset：将已配置的格式列表重置为  Formats 指定的格式列表。</li>
+    * <p>操作类型，取值范围：</p><li>add：添加 Formats 指定的格式列表；</li><li>delete：删除 Formats 指定的格式列表；</li><li>reset：将已配置的格式列表重置为  Formats 指定的格式列表。</li>
     */
     @SerializedName("Type")
     @Expose
@@ -43,28 +40,16 @@ public class SubtitleFormatsOperation extends AbstractModel {
     private String [] Formats;
 
     /**
-     * Get 操作类型，取值范围：
-<li>add：添加 Formats 指定的格式列表；</li>
-<li>delete：删除 Formats 指定的格式列表；<l/i>
-<li>reset：将已配置的格式列表重置为  Formats 指定的格式列表。</li> 
-     * @return Type 操作类型，取值范围：
-<li>add：添加 Formats 指定的格式列表；</li>
-<li>delete：删除 Formats 指定的格式列表；<l/i>
-<li>reset：将已配置的格式列表重置为  Formats 指定的格式列表。</li>
+     * Get <p>操作类型，取值范围：</p><li>add：添加 Formats 指定的格式列表；</li><li>delete：删除 Formats 指定的格式列表；</li><li>reset：将已配置的格式列表重置为  Formats 指定的格式列表。</li> 
+     * @return Type <p>操作类型，取值范围：</p><li>add：添加 Formats 指定的格式列表；</li><li>delete：删除 Formats 指定的格式列表；</li><li>reset：将已配置的格式列表重置为  Formats 指定的格式列表。</li>
      */
     public String getType() {
         return this.Type;
     }
 
     /**
-     * Set 操作类型，取值范围：
-<li>add：添加 Formats 指定的格式列表；</li>
-<li>delete：删除 Formats 指定的格式列表；<l/i>
-<li>reset：将已配置的格式列表重置为  Formats 指定的格式列表。</li>
-     * @param Type 操作类型，取值范围：
-<li>add：添加 Formats 指定的格式列表；</li>
-<li>delete：删除 Formats 指定的格式列表；<l/i>
-<li>reset：将已配置的格式列表重置为  Formats 指定的格式列表。</li>
+     * Set <p>操作类型，取值范围：</p><li>add：添加 Formats 指定的格式列表；</li><li>delete：删除 Formats 指定的格式列表；</li><li>reset：将已配置的格式列表重置为  Formats 指定的格式列表。</li>
+     * @param Type <p>操作类型，取值范围：</p><li>add：添加 Formats 指定的格式列表；</li><li>delete：删除 Formats 指定的格式列表；</li><li>reset：将已配置的格式列表重置为  Formats 指定的格式列表。</li>
      */
     public void setType(String Type) {
         this.Type = Type;

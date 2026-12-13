@@ -24,161 +24,161 @@ import java.util.HashMap;
 public class CreateRocketMQTopicV2Request extends AbstractModel {
 
     /**
-    * 主题名称
+    * <p>主题名称</p>
     */
     @SerializedName("Topic")
     @Expose
     private String Topic;
 
     /**
-    * 主题类型，可选值为Normal, GlobalOrder, PartitionedOrder, Transaction, DelayScheduled。Transaction仅在专享版支持。
+    * <p>主题类型，可选值为Normal, GlobalOrder, PartitionedOrder, Transaction, DelayScheduled。Transaction仅在专享版支持。</p>
     */
     @SerializedName("Type")
     @Expose
     private String Type;
 
     /**
-    * 集群ID
+    * <p>集群ID</p>
     */
     @SerializedName("ClusterId")
     @Expose
     private String ClusterId;
 
     /**
-    * 主题所在的命名空间，4.x 通用集群命名空间固定为: tdmq_default
+    * <p>主题所在的命名空间，4.x 通用集群命名空间固定为: tdmq_default</p>
     */
     @SerializedName("Namespace")
     @Expose
     private String Namespace;
 
     /**
-    * 备注
+    * <p>备注</p>
     */
     @SerializedName("Remark")
     @Expose
     private String Remark;
 
     /**
-    * 分区数，全局顺序无效
+    * <p>分区数，全局顺序无效</p>
     */
     @SerializedName("PartitionNum")
     @Expose
     private Long PartitionNum;
 
     /**
-    * 标签列表
+    * <p>标签列表</p>
     */
     @SerializedName("TagList")
     @Expose
     private Tag [] TagList;
 
     /**
-     * Get 主题名称 
-     * @return Topic 主题名称
+     * Get <p>主题名称</p> 
+     * @return Topic <p>主题名称</p>
      */
     public String getTopic() {
         return this.Topic;
     }
 
     /**
-     * Set 主题名称
-     * @param Topic 主题名称
+     * Set <p>主题名称</p>
+     * @param Topic <p>主题名称</p>
      */
     public void setTopic(String Topic) {
         this.Topic = Topic;
     }
 
     /**
-     * Get 主题类型，可选值为Normal, GlobalOrder, PartitionedOrder, Transaction, DelayScheduled。Transaction仅在专享版支持。 
-     * @return Type 主题类型，可选值为Normal, GlobalOrder, PartitionedOrder, Transaction, DelayScheduled。Transaction仅在专享版支持。
+     * Get <p>主题类型，可选值为Normal, GlobalOrder, PartitionedOrder, Transaction, DelayScheduled。Transaction仅在专享版支持。</p> 
+     * @return Type <p>主题类型，可选值为Normal, GlobalOrder, PartitionedOrder, Transaction, DelayScheduled。Transaction仅在专享版支持。</p>
      */
     public String getType() {
         return this.Type;
     }
 
     /**
-     * Set 主题类型，可选值为Normal, GlobalOrder, PartitionedOrder, Transaction, DelayScheduled。Transaction仅在专享版支持。
-     * @param Type 主题类型，可选值为Normal, GlobalOrder, PartitionedOrder, Transaction, DelayScheduled。Transaction仅在专享版支持。
+     * Set <p>主题类型，可选值为Normal, GlobalOrder, PartitionedOrder, Transaction, DelayScheduled。Transaction仅在专享版支持。</p>
+     * @param Type <p>主题类型，可选值为Normal, GlobalOrder, PartitionedOrder, Transaction, DelayScheduled。Transaction仅在专享版支持。</p>
      */
     public void setType(String Type) {
         this.Type = Type;
     }
 
     /**
-     * Get 集群ID 
-     * @return ClusterId 集群ID
+     * Get <p>集群ID</p> 
+     * @return ClusterId <p>集群ID</p>
      */
     public String getClusterId() {
         return this.ClusterId;
     }
 
     /**
-     * Set 集群ID
-     * @param ClusterId 集群ID
+     * Set <p>集群ID</p>
+     * @param ClusterId <p>集群ID</p>
      */
     public void setClusterId(String ClusterId) {
         this.ClusterId = ClusterId;
     }
 
     /**
-     * Get 主题所在的命名空间，4.x 通用集群命名空间固定为: tdmq_default 
-     * @return Namespace 主题所在的命名空间，4.x 通用集群命名空间固定为: tdmq_default
+     * Get <p>主题所在的命名空间，4.x 通用集群命名空间固定为: tdmq_default</p> 
+     * @return Namespace <p>主题所在的命名空间，4.x 通用集群命名空间固定为: tdmq_default</p>
      */
     public String getNamespace() {
         return this.Namespace;
     }
 
     /**
-     * Set 主题所在的命名空间，4.x 通用集群命名空间固定为: tdmq_default
-     * @param Namespace 主题所在的命名空间，4.x 通用集群命名空间固定为: tdmq_default
+     * Set <p>主题所在的命名空间，4.x 通用集群命名空间固定为: tdmq_default</p>
+     * @param Namespace <p>主题所在的命名空间，4.x 通用集群命名空间固定为: tdmq_default</p>
      */
     public void setNamespace(String Namespace) {
         this.Namespace = Namespace;
     }
 
     /**
-     * Get 备注 
-     * @return Remark 备注
+     * Get <p>备注</p> 
+     * @return Remark <p>备注</p>
      */
     public String getRemark() {
         return this.Remark;
     }
 
     /**
-     * Set 备注
-     * @param Remark 备注
+     * Set <p>备注</p>
+     * @param Remark <p>备注</p>
      */
     public void setRemark(String Remark) {
         this.Remark = Remark;
     }
 
     /**
-     * Get 分区数，全局顺序无效 
-     * @return PartitionNum 分区数，全局顺序无效
+     * Get <p>分区数，全局顺序无效</p> 
+     * @return PartitionNum <p>分区数，全局顺序无效</p>
      */
     public Long getPartitionNum() {
         return this.PartitionNum;
     }
 
     /**
-     * Set 分区数，全局顺序无效
-     * @param PartitionNum 分区数，全局顺序无效
+     * Set <p>分区数，全局顺序无效</p>
+     * @param PartitionNum <p>分区数，全局顺序无效</p>
      */
     public void setPartitionNum(Long PartitionNum) {
         this.PartitionNum = PartitionNum;
     }
 
     /**
-     * Get 标签列表 
-     * @return TagList 标签列表
+     * Get <p>标签列表</p> 
+     * @return TagList <p>标签列表</p>
      */
     public Tag [] getTagList() {
         return this.TagList;
     }
 
     /**
-     * Set 标签列表
-     * @param TagList 标签列表
+     * Set <p>标签列表</p>
+     * @param TagList <p>标签列表</p>
      */
     public void setTagList(Tag [] TagList) {
         this.TagList = TagList;

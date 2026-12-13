@@ -24,14 +24,14 @@ import java.util.HashMap;
 public class RocketMQMsgLog extends AbstractModel {
 
     /**
-    * 消息id
+    * <p>消息id</p>
     */
     @SerializedName("MsgId")
     @Expose
     private String MsgId;
 
     /**
-    * 消息tag
+    * <p>消息tag</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("MsgTag")
@@ -39,7 +39,7 @@ public class RocketMQMsgLog extends AbstractModel {
     private String MsgTag;
 
     /**
-    * 消息key
+    * <p>消息key</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("MsgKey")
@@ -47,28 +47,28 @@ public class RocketMQMsgLog extends AbstractModel {
     private String MsgKey;
 
     /**
-    * 客户端地址
+    * <p>客户端地址</p>
     */
     @SerializedName("ProducerAddr")
     @Expose
     private String ProducerAddr;
 
     /**
-    * 消息发送时间
+    * <p>消息发送时间</p>
     */
     @SerializedName("ProduceTime")
     @Expose
     private String ProduceTime;
 
     /**
-    * pulsar消息id
+    * <p>pulsar消息id</p>
     */
     @SerializedName("PulsarMsgId")
     @Expose
     private String PulsarMsgId;
 
     /**
-    * 死信重发次数
+    * <p>死信重发次数</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("DeadLetterResendTimes")
@@ -76,7 +76,7 @@ public class RocketMQMsgLog extends AbstractModel {
     private Long DeadLetterResendTimes;
 
     /**
-    * 死信重发成功次数
+    * <p>死信重发成功次数</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("ResendSuccessCount")
@@ -84,25 +84,33 @@ public class RocketMQMsgLog extends AbstractModel {
     private Long ResendSuccessCount;
 
     /**
-     * Get 消息id 
-     * @return MsgId 消息id
+    * <p>消息进入死信队列的时间</p>
+注意：此字段可能返回 null，表示取不到有效值。
+    */
+    @SerializedName("EnterDeadLetterTime")
+    @Expose
+    private String EnterDeadLetterTime;
+
+    /**
+     * Get <p>消息id</p> 
+     * @return MsgId <p>消息id</p>
      */
     public String getMsgId() {
         return this.MsgId;
     }
 
     /**
-     * Set 消息id
-     * @param MsgId 消息id
+     * Set <p>消息id</p>
+     * @param MsgId <p>消息id</p>
      */
     public void setMsgId(String MsgId) {
         this.MsgId = MsgId;
     }
 
     /**
-     * Get 消息tag
+     * Get <p>消息tag</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return MsgTag 消息tag
+     * @return MsgTag <p>消息tag</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public String getMsgTag() {
@@ -110,9 +118,9 @@ public class RocketMQMsgLog extends AbstractModel {
     }
 
     /**
-     * Set 消息tag
+     * Set <p>消息tag</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param MsgTag 消息tag
+     * @param MsgTag <p>消息tag</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setMsgTag(String MsgTag) {
@@ -120,9 +128,9 @@ public class RocketMQMsgLog extends AbstractModel {
     }
 
     /**
-     * Get 消息key
+     * Get <p>消息key</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return MsgKey 消息key
+     * @return MsgKey <p>消息key</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public String getMsgKey() {
@@ -130,9 +138,9 @@ public class RocketMQMsgLog extends AbstractModel {
     }
 
     /**
-     * Set 消息key
+     * Set <p>消息key</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param MsgKey 消息key
+     * @param MsgKey <p>消息key</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setMsgKey(String MsgKey) {
@@ -140,57 +148,57 @@ public class RocketMQMsgLog extends AbstractModel {
     }
 
     /**
-     * Get 客户端地址 
-     * @return ProducerAddr 客户端地址
+     * Get <p>客户端地址</p> 
+     * @return ProducerAddr <p>客户端地址</p>
      */
     public String getProducerAddr() {
         return this.ProducerAddr;
     }
 
     /**
-     * Set 客户端地址
-     * @param ProducerAddr 客户端地址
+     * Set <p>客户端地址</p>
+     * @param ProducerAddr <p>客户端地址</p>
      */
     public void setProducerAddr(String ProducerAddr) {
         this.ProducerAddr = ProducerAddr;
     }
 
     /**
-     * Get 消息发送时间 
-     * @return ProduceTime 消息发送时间
+     * Get <p>消息发送时间</p> 
+     * @return ProduceTime <p>消息发送时间</p>
      */
     public String getProduceTime() {
         return this.ProduceTime;
     }
 
     /**
-     * Set 消息发送时间
-     * @param ProduceTime 消息发送时间
+     * Set <p>消息发送时间</p>
+     * @param ProduceTime <p>消息发送时间</p>
      */
     public void setProduceTime(String ProduceTime) {
         this.ProduceTime = ProduceTime;
     }
 
     /**
-     * Get pulsar消息id 
-     * @return PulsarMsgId pulsar消息id
+     * Get <p>pulsar消息id</p> 
+     * @return PulsarMsgId <p>pulsar消息id</p>
      */
     public String getPulsarMsgId() {
         return this.PulsarMsgId;
     }
 
     /**
-     * Set pulsar消息id
-     * @param PulsarMsgId pulsar消息id
+     * Set <p>pulsar消息id</p>
+     * @param PulsarMsgId <p>pulsar消息id</p>
      */
     public void setPulsarMsgId(String PulsarMsgId) {
         this.PulsarMsgId = PulsarMsgId;
     }
 
     /**
-     * Get 死信重发次数
+     * Get <p>死信重发次数</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return DeadLetterResendTimes 死信重发次数
+     * @return DeadLetterResendTimes <p>死信重发次数</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public Long getDeadLetterResendTimes() {
@@ -198,9 +206,9 @@ public class RocketMQMsgLog extends AbstractModel {
     }
 
     /**
-     * Set 死信重发次数
+     * Set <p>死信重发次数</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param DeadLetterResendTimes 死信重发次数
+     * @param DeadLetterResendTimes <p>死信重发次数</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setDeadLetterResendTimes(Long DeadLetterResendTimes) {
@@ -208,9 +216,9 @@ public class RocketMQMsgLog extends AbstractModel {
     }
 
     /**
-     * Get 死信重发成功次数
+     * Get <p>死信重发成功次数</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return ResendSuccessCount 死信重发成功次数
+     * @return ResendSuccessCount <p>死信重发成功次数</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public Long getResendSuccessCount() {
@@ -218,13 +226,33 @@ public class RocketMQMsgLog extends AbstractModel {
     }
 
     /**
-     * Set 死信重发成功次数
+     * Set <p>死信重发成功次数</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param ResendSuccessCount 死信重发成功次数
+     * @param ResendSuccessCount <p>死信重发成功次数</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setResendSuccessCount(Long ResendSuccessCount) {
         this.ResendSuccessCount = ResendSuccessCount;
+    }
+
+    /**
+     * Get <p>消息进入死信队列的时间</p>
+注意：此字段可能返回 null，表示取不到有效值。 
+     * @return EnterDeadLetterTime <p>消息进入死信队列的时间</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public String getEnterDeadLetterTime() {
+        return this.EnterDeadLetterTime;
+    }
+
+    /**
+     * Set <p>消息进入死信队列的时间</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     * @param EnterDeadLetterTime <p>消息进入死信队列的时间</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public void setEnterDeadLetterTime(String EnterDeadLetterTime) {
+        this.EnterDeadLetterTime = EnterDeadLetterTime;
     }
 
     public RocketMQMsgLog() {
@@ -259,6 +287,9 @@ public class RocketMQMsgLog extends AbstractModel {
         if (source.ResendSuccessCount != null) {
             this.ResendSuccessCount = new Long(source.ResendSuccessCount);
         }
+        if (source.EnterDeadLetterTime != null) {
+            this.EnterDeadLetterTime = new String(source.EnterDeadLetterTime);
+        }
     }
 
 
@@ -274,6 +305,7 @@ public class RocketMQMsgLog extends AbstractModel {
         this.setParamSimple(map, prefix + "PulsarMsgId", this.PulsarMsgId);
         this.setParamSimple(map, prefix + "DeadLetterResendTimes", this.DeadLetterResendTimes);
         this.setParamSimple(map, prefix + "ResendSuccessCount", this.ResendSuccessCount);
+        this.setParamSimple(map, prefix + "EnterDeadLetterTime", this.EnterDeadLetterTime);
 
     }
 }

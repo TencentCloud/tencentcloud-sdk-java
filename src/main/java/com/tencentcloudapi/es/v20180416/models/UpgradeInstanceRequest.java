@@ -24,302 +24,348 @@ import java.util.HashMap;
 public class UpgradeInstanceRequest extends AbstractModel {
 
     /**
-    * 实例ID
+    * <p>实例ID</p>
     */
     @SerializedName("InstanceId")
     @Expose
     private String InstanceId;
 
     /**
-    * 目标ES版本，支持：”6.4.3“, "6.8.2"，"7.5.1", "7.10.1", "7.14.2"
+    * <p>目标ES版本，支持：”6.4.3“, &quot;6.8.2&quot;，&quot;7.5.1&quot;, &quot;7.10.1&quot;, &quot;7.14.2&quot;</p>
     */
     @SerializedName("EsVersion")
     @Expose
     private String EsVersion;
 
     /**
-    * 是否只做升级检查，默认值为false
+    * <p>是否只做升级检查，默认值为false</p>
     */
     @SerializedName("CheckOnly")
     @Expose
     private Boolean CheckOnly;
 
     /**
-    * 目标商业特性版本：<li>oss 开源版</li><li>basic 基础版</li>当前仅在5.6.4升级6.x版本时使用，默认值为basic
+    * <p>目标商业特性版本：<li>oss 开源版</li><li>basic 基础版</li>当前仅在5.6.4升级6.x版本时使用，默认值为basic</p>
     */
     @SerializedName("LicenseType")
     @Expose
     private String LicenseType;
 
     /**
-    * 6.8（及以上版本）基础版是否开启xpack security认证<li>1：不开启</li><li>2：开启</li>
+    * <p>6.8（及以上版本）基础版是否开启xpack security认证<li>1：不开启</li><li>2：开启</li></p>
     */
     @SerializedName("BasicSecurityType")
     @Expose
     private Long BasicSecurityType;
 
     /**
-    * 升级方式：<li>scale 蓝绿变更</li><li>restart 滚动重启</li>默认值为scale
+    * <p>升级方式：<li>scale 蓝绿变更</li><li>restart 滚动重启</li>默认值为scale</p>
     */
     @SerializedName("UpgradeMode")
     @Expose
     private String UpgradeMode;
 
     /**
-    * 升级版本前是否对集群进行备份，默认不备份
+    * <p>升级版本前是否对集群进行备份，默认不备份</p>
     */
     @SerializedName("CosBackup")
     @Expose
     private Boolean CosBackup;
 
     /**
-    * 滚动模式时，是否跳过检查，进行强制重启。默认值为false
+    * <p>滚动模式时，是否跳过检查，进行强制重启。默认值为false</p>
     */
     @SerializedName("SkipCheckForceRestart")
     @Expose
     private Boolean SkipCheckForceRestart;
 
     /**
-    * cvm延迟上架参数
+    * <p>cvm延迟上架参数</p>
     */
     @SerializedName("CvmDelayOnlineTime")
     @Expose
     private Long CvmDelayOnlineTime;
 
     /**
-    * 分片迁移并发数
+    * <p>分片迁移并发数</p>
     */
     @SerializedName("ShardAllocationConcurrents")
     @Expose
     private Long ShardAllocationConcurrents;
 
     /**
-    * 分片迁移并发速度
+    * <p>分片迁移并发速度</p>
     */
     @SerializedName("ShardAllocationBytes")
     @Expose
     private Long ShardAllocationBytes;
 
     /**
-    * 是否开启置放群组异步任务
+    * <p>是否开启置放群组异步任务</p>
     */
     @SerializedName("EnableScheduleRecoverGroup")
     @Expose
     private Boolean EnableScheduleRecoverGroup;
 
     /**
-    * 置放群组异步任务时间段
+    * <p>置放群组异步任务时间段</p>
     */
     @SerializedName("EnableScheduleOperationDuration")
     @Expose
     private EnableScheduleOperationDuration EnableScheduleOperationDuration;
 
     /**
-     * Get 实例ID 
-     * @return InstanceId 实例ID
+    * <p>是否启用灰度升级功能</p>
+    */
+    @SerializedName("EnableGrayUpgrade")
+    @Expose
+    private Boolean EnableGrayUpgrade;
+
+    /**
+    * <p>是否接受灰度流程导致集群不健康风险，如yellow状态</p>
+    */
+    @SerializedName("AcceptUnhealthyRisk")
+    @Expose
+    private Boolean AcceptUnhealthyRisk;
+
+    /**
+     * Get <p>实例ID</p> 
+     * @return InstanceId <p>实例ID</p>
      */
     public String getInstanceId() {
         return this.InstanceId;
     }
 
     /**
-     * Set 实例ID
-     * @param InstanceId 实例ID
+     * Set <p>实例ID</p>
+     * @param InstanceId <p>实例ID</p>
      */
     public void setInstanceId(String InstanceId) {
         this.InstanceId = InstanceId;
     }
 
     /**
-     * Get 目标ES版本，支持：”6.4.3“, "6.8.2"，"7.5.1", "7.10.1", "7.14.2" 
-     * @return EsVersion 目标ES版本，支持：”6.4.3“, "6.8.2"，"7.5.1", "7.10.1", "7.14.2"
+     * Get <p>目标ES版本，支持：”6.4.3“, &quot;6.8.2&quot;，&quot;7.5.1&quot;, &quot;7.10.1&quot;, &quot;7.14.2&quot;</p> 
+     * @return EsVersion <p>目标ES版本，支持：”6.4.3“, &quot;6.8.2&quot;，&quot;7.5.1&quot;, &quot;7.10.1&quot;, &quot;7.14.2&quot;</p>
      */
     public String getEsVersion() {
         return this.EsVersion;
     }
 
     /**
-     * Set 目标ES版本，支持：”6.4.3“, "6.8.2"，"7.5.1", "7.10.1", "7.14.2"
-     * @param EsVersion 目标ES版本，支持：”6.4.3“, "6.8.2"，"7.5.1", "7.10.1", "7.14.2"
+     * Set <p>目标ES版本，支持：”6.4.3“, &quot;6.8.2&quot;，&quot;7.5.1&quot;, &quot;7.10.1&quot;, &quot;7.14.2&quot;</p>
+     * @param EsVersion <p>目标ES版本，支持：”6.4.3“, &quot;6.8.2&quot;，&quot;7.5.1&quot;, &quot;7.10.1&quot;, &quot;7.14.2&quot;</p>
      */
     public void setEsVersion(String EsVersion) {
         this.EsVersion = EsVersion;
     }
 
     /**
-     * Get 是否只做升级检查，默认值为false 
-     * @return CheckOnly 是否只做升级检查，默认值为false
+     * Get <p>是否只做升级检查，默认值为false</p> 
+     * @return CheckOnly <p>是否只做升级检查，默认值为false</p>
      */
     public Boolean getCheckOnly() {
         return this.CheckOnly;
     }
 
     /**
-     * Set 是否只做升级检查，默认值为false
-     * @param CheckOnly 是否只做升级检查，默认值为false
+     * Set <p>是否只做升级检查，默认值为false</p>
+     * @param CheckOnly <p>是否只做升级检查，默认值为false</p>
      */
     public void setCheckOnly(Boolean CheckOnly) {
         this.CheckOnly = CheckOnly;
     }
 
     /**
-     * Get 目标商业特性版本：<li>oss 开源版</li><li>basic 基础版</li>当前仅在5.6.4升级6.x版本时使用，默认值为basic 
-     * @return LicenseType 目标商业特性版本：<li>oss 开源版</li><li>basic 基础版</li>当前仅在5.6.4升级6.x版本时使用，默认值为basic
+     * Get <p>目标商业特性版本：<li>oss 开源版</li><li>basic 基础版</li>当前仅在5.6.4升级6.x版本时使用，默认值为basic</p> 
+     * @return LicenseType <p>目标商业特性版本：<li>oss 开源版</li><li>basic 基础版</li>当前仅在5.6.4升级6.x版本时使用，默认值为basic</p>
      */
     public String getLicenseType() {
         return this.LicenseType;
     }
 
     /**
-     * Set 目标商业特性版本：<li>oss 开源版</li><li>basic 基础版</li>当前仅在5.6.4升级6.x版本时使用，默认值为basic
-     * @param LicenseType 目标商业特性版本：<li>oss 开源版</li><li>basic 基础版</li>当前仅在5.6.4升级6.x版本时使用，默认值为basic
+     * Set <p>目标商业特性版本：<li>oss 开源版</li><li>basic 基础版</li>当前仅在5.6.4升级6.x版本时使用，默认值为basic</p>
+     * @param LicenseType <p>目标商业特性版本：<li>oss 开源版</li><li>basic 基础版</li>当前仅在5.6.4升级6.x版本时使用，默认值为basic</p>
      */
     public void setLicenseType(String LicenseType) {
         this.LicenseType = LicenseType;
     }
 
     /**
-     * Get 6.8（及以上版本）基础版是否开启xpack security认证<li>1：不开启</li><li>2：开启</li> 
-     * @return BasicSecurityType 6.8（及以上版本）基础版是否开启xpack security认证<li>1：不开启</li><li>2：开启</li>
+     * Get <p>6.8（及以上版本）基础版是否开启xpack security认证<li>1：不开启</li><li>2：开启</li></p> 
+     * @return BasicSecurityType <p>6.8（及以上版本）基础版是否开启xpack security认证<li>1：不开启</li><li>2：开启</li></p>
      */
     public Long getBasicSecurityType() {
         return this.BasicSecurityType;
     }
 
     /**
-     * Set 6.8（及以上版本）基础版是否开启xpack security认证<li>1：不开启</li><li>2：开启</li>
-     * @param BasicSecurityType 6.8（及以上版本）基础版是否开启xpack security认证<li>1：不开启</li><li>2：开启</li>
+     * Set <p>6.8（及以上版本）基础版是否开启xpack security认证<li>1：不开启</li><li>2：开启</li></p>
+     * @param BasicSecurityType <p>6.8（及以上版本）基础版是否开启xpack security认证<li>1：不开启</li><li>2：开启</li></p>
      */
     public void setBasicSecurityType(Long BasicSecurityType) {
         this.BasicSecurityType = BasicSecurityType;
     }
 
     /**
-     * Get 升级方式：<li>scale 蓝绿变更</li><li>restart 滚动重启</li>默认值为scale 
-     * @return UpgradeMode 升级方式：<li>scale 蓝绿变更</li><li>restart 滚动重启</li>默认值为scale
+     * Get <p>升级方式：<li>scale 蓝绿变更</li><li>restart 滚动重启</li>默认值为scale</p> 
+     * @return UpgradeMode <p>升级方式：<li>scale 蓝绿变更</li><li>restart 滚动重启</li>默认值为scale</p>
      */
     public String getUpgradeMode() {
         return this.UpgradeMode;
     }
 
     /**
-     * Set 升级方式：<li>scale 蓝绿变更</li><li>restart 滚动重启</li>默认值为scale
-     * @param UpgradeMode 升级方式：<li>scale 蓝绿变更</li><li>restart 滚动重启</li>默认值为scale
+     * Set <p>升级方式：<li>scale 蓝绿变更</li><li>restart 滚动重启</li>默认值为scale</p>
+     * @param UpgradeMode <p>升级方式：<li>scale 蓝绿变更</li><li>restart 滚动重启</li>默认值为scale</p>
      */
     public void setUpgradeMode(String UpgradeMode) {
         this.UpgradeMode = UpgradeMode;
     }
 
     /**
-     * Get 升级版本前是否对集群进行备份，默认不备份 
-     * @return CosBackup 升级版本前是否对集群进行备份，默认不备份
+     * Get <p>升级版本前是否对集群进行备份，默认不备份</p> 
+     * @return CosBackup <p>升级版本前是否对集群进行备份，默认不备份</p>
      */
     public Boolean getCosBackup() {
         return this.CosBackup;
     }
 
     /**
-     * Set 升级版本前是否对集群进行备份，默认不备份
-     * @param CosBackup 升级版本前是否对集群进行备份，默认不备份
+     * Set <p>升级版本前是否对集群进行备份，默认不备份</p>
+     * @param CosBackup <p>升级版本前是否对集群进行备份，默认不备份</p>
      */
     public void setCosBackup(Boolean CosBackup) {
         this.CosBackup = CosBackup;
     }
 
     /**
-     * Get 滚动模式时，是否跳过检查，进行强制重启。默认值为false 
-     * @return SkipCheckForceRestart 滚动模式时，是否跳过检查，进行强制重启。默认值为false
+     * Get <p>滚动模式时，是否跳过检查，进行强制重启。默认值为false</p> 
+     * @return SkipCheckForceRestart <p>滚动模式时，是否跳过检查，进行强制重启。默认值为false</p>
      */
     public Boolean getSkipCheckForceRestart() {
         return this.SkipCheckForceRestart;
     }
 
     /**
-     * Set 滚动模式时，是否跳过检查，进行强制重启。默认值为false
-     * @param SkipCheckForceRestart 滚动模式时，是否跳过检查，进行强制重启。默认值为false
+     * Set <p>滚动模式时，是否跳过检查，进行强制重启。默认值为false</p>
+     * @param SkipCheckForceRestart <p>滚动模式时，是否跳过检查，进行强制重启。默认值为false</p>
      */
     public void setSkipCheckForceRestart(Boolean SkipCheckForceRestart) {
         this.SkipCheckForceRestart = SkipCheckForceRestart;
     }
 
     /**
-     * Get cvm延迟上架参数 
-     * @return CvmDelayOnlineTime cvm延迟上架参数
+     * Get <p>cvm延迟上架参数</p> 
+     * @return CvmDelayOnlineTime <p>cvm延迟上架参数</p>
      */
     public Long getCvmDelayOnlineTime() {
         return this.CvmDelayOnlineTime;
     }
 
     /**
-     * Set cvm延迟上架参数
-     * @param CvmDelayOnlineTime cvm延迟上架参数
+     * Set <p>cvm延迟上架参数</p>
+     * @param CvmDelayOnlineTime <p>cvm延迟上架参数</p>
      */
     public void setCvmDelayOnlineTime(Long CvmDelayOnlineTime) {
         this.CvmDelayOnlineTime = CvmDelayOnlineTime;
     }
 
     /**
-     * Get 分片迁移并发数 
-     * @return ShardAllocationConcurrents 分片迁移并发数
+     * Get <p>分片迁移并发数</p> 
+     * @return ShardAllocationConcurrents <p>分片迁移并发数</p>
      */
     public Long getShardAllocationConcurrents() {
         return this.ShardAllocationConcurrents;
     }
 
     /**
-     * Set 分片迁移并发数
-     * @param ShardAllocationConcurrents 分片迁移并发数
+     * Set <p>分片迁移并发数</p>
+     * @param ShardAllocationConcurrents <p>分片迁移并发数</p>
      */
     public void setShardAllocationConcurrents(Long ShardAllocationConcurrents) {
         this.ShardAllocationConcurrents = ShardAllocationConcurrents;
     }
 
     /**
-     * Get 分片迁移并发速度 
-     * @return ShardAllocationBytes 分片迁移并发速度
+     * Get <p>分片迁移并发速度</p> 
+     * @return ShardAllocationBytes <p>分片迁移并发速度</p>
      */
     public Long getShardAllocationBytes() {
         return this.ShardAllocationBytes;
     }
 
     /**
-     * Set 分片迁移并发速度
-     * @param ShardAllocationBytes 分片迁移并发速度
+     * Set <p>分片迁移并发速度</p>
+     * @param ShardAllocationBytes <p>分片迁移并发速度</p>
      */
     public void setShardAllocationBytes(Long ShardAllocationBytes) {
         this.ShardAllocationBytes = ShardAllocationBytes;
     }
 
     /**
-     * Get 是否开启置放群组异步任务 
-     * @return EnableScheduleRecoverGroup 是否开启置放群组异步任务
+     * Get <p>是否开启置放群组异步任务</p> 
+     * @return EnableScheduleRecoverGroup <p>是否开启置放群组异步任务</p>
      */
     public Boolean getEnableScheduleRecoverGroup() {
         return this.EnableScheduleRecoverGroup;
     }
 
     /**
-     * Set 是否开启置放群组异步任务
-     * @param EnableScheduleRecoverGroup 是否开启置放群组异步任务
+     * Set <p>是否开启置放群组异步任务</p>
+     * @param EnableScheduleRecoverGroup <p>是否开启置放群组异步任务</p>
      */
     public void setEnableScheduleRecoverGroup(Boolean EnableScheduleRecoverGroup) {
         this.EnableScheduleRecoverGroup = EnableScheduleRecoverGroup;
     }
 
     /**
-     * Get 置放群组异步任务时间段 
-     * @return EnableScheduleOperationDuration 置放群组异步任务时间段
+     * Get <p>置放群组异步任务时间段</p> 
+     * @return EnableScheduleOperationDuration <p>置放群组异步任务时间段</p>
      */
     public EnableScheduleOperationDuration getEnableScheduleOperationDuration() {
         return this.EnableScheduleOperationDuration;
     }
 
     /**
-     * Set 置放群组异步任务时间段
-     * @param EnableScheduleOperationDuration 置放群组异步任务时间段
+     * Set <p>置放群组异步任务时间段</p>
+     * @param EnableScheduleOperationDuration <p>置放群组异步任务时间段</p>
      */
     public void setEnableScheduleOperationDuration(EnableScheduleOperationDuration EnableScheduleOperationDuration) {
         this.EnableScheduleOperationDuration = EnableScheduleOperationDuration;
+    }
+
+    /**
+     * Get <p>是否启用灰度升级功能</p> 
+     * @return EnableGrayUpgrade <p>是否启用灰度升级功能</p>
+     */
+    public Boolean getEnableGrayUpgrade() {
+        return this.EnableGrayUpgrade;
+    }
+
+    /**
+     * Set <p>是否启用灰度升级功能</p>
+     * @param EnableGrayUpgrade <p>是否启用灰度升级功能</p>
+     */
+    public void setEnableGrayUpgrade(Boolean EnableGrayUpgrade) {
+        this.EnableGrayUpgrade = EnableGrayUpgrade;
+    }
+
+    /**
+     * Get <p>是否接受灰度流程导致集群不健康风险，如yellow状态</p> 
+     * @return AcceptUnhealthyRisk <p>是否接受灰度流程导致集群不健康风险，如yellow状态</p>
+     */
+    public Boolean getAcceptUnhealthyRisk() {
+        return this.AcceptUnhealthyRisk;
+    }
+
+    /**
+     * Set <p>是否接受灰度流程导致集群不健康风险，如yellow状态</p>
+     * @param AcceptUnhealthyRisk <p>是否接受灰度流程导致集群不健康风险，如yellow状态</p>
+     */
+    public void setAcceptUnhealthyRisk(Boolean AcceptUnhealthyRisk) {
+        this.AcceptUnhealthyRisk = AcceptUnhealthyRisk;
     }
 
     public UpgradeInstanceRequest() {
@@ -369,6 +415,12 @@ public class UpgradeInstanceRequest extends AbstractModel {
         if (source.EnableScheduleOperationDuration != null) {
             this.EnableScheduleOperationDuration = new EnableScheduleOperationDuration(source.EnableScheduleOperationDuration);
         }
+        if (source.EnableGrayUpgrade != null) {
+            this.EnableGrayUpgrade = new Boolean(source.EnableGrayUpgrade);
+        }
+        if (source.AcceptUnhealthyRisk != null) {
+            this.AcceptUnhealthyRisk = new Boolean(source.AcceptUnhealthyRisk);
+        }
     }
 
 
@@ -389,6 +441,8 @@ public class UpgradeInstanceRequest extends AbstractModel {
         this.setParamSimple(map, prefix + "ShardAllocationBytes", this.ShardAllocationBytes);
         this.setParamSimple(map, prefix + "EnableScheduleRecoverGroup", this.EnableScheduleRecoverGroup);
         this.setParamObj(map, prefix + "EnableScheduleOperationDuration.", this.EnableScheduleOperationDuration);
+        this.setParamSimple(map, prefix + "EnableGrayUpgrade", this.EnableGrayUpgrade);
+        this.setParamSimple(map, prefix + "AcceptUnhealthyRisk", this.AcceptUnhealthyRisk);
 
     }
 }

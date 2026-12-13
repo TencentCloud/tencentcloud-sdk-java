@@ -24,23 +24,23 @@ import java.util.HashMap;
 public class DescribeSupportedHsmRequest extends AbstractModel {
 
     /**
-    * Hsm类型，可选值all、virtulization、GHSM、EHSM、SHSM
+    * <p>Hsm类型，可选值all、virtualization、GHSM、EHSM、SHSM</p>
     */
     @SerializedName("HsmType")
     @Expose
     private String HsmType;
 
     /**
-     * Get Hsm类型，可选值all、virtulization、GHSM、EHSM、SHSM 
-     * @return HsmType Hsm类型，可选值all、virtulization、GHSM、EHSM、SHSM
+     * Get <p>Hsm类型，可选值all、virtualization、GHSM、EHSM、SHSM</p> 
+     * @return HsmType <p>Hsm类型，可选值all、virtualization、GHSM、EHSM、SHSM</p>
      */
     public String getHsmType() {
         return this.HsmType;
     }
 
     /**
-     * Set Hsm类型，可选值all、virtulization、GHSM、EHSM、SHSM
-     * @param HsmType Hsm类型，可选值all、virtulization、GHSM、EHSM、SHSM
+     * Set <p>Hsm类型，可选值all、virtualization、GHSM、EHSM、SHSM</p>
+     * @param HsmType <p>Hsm类型，可选值all、virtualization、GHSM、EHSM、SHSM</p>
      */
     public void setHsmType(String HsmType) {
         this.HsmType = HsmType;

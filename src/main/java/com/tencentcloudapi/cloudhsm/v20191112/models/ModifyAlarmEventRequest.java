@@ -24,115 +24,115 @@ import java.util.HashMap;
 public class ModifyAlarmEventRequest extends AbstractModel {
 
     /**
-    * 告警事件，支持CPU、MEM、TCP
+    * <p>告警事件，支持CPU、MEM、TCP，ClusterSync</p>
     */
     @SerializedName("Event")
     @Expose
     private String Event;
 
     /**
-    * 告警阈值
+    * <p>告警阈值</p>
     */
     @SerializedName("Limit")
     @Expose
     private Long Limit;
 
     /**
-    * 告警状态，0表示停用，1表示启动
+    * <p>告警状态，0表示停用，1表示启动</p>
     */
     @SerializedName("Status")
     @Expose
     private Long Status;
 
     /**
-    * 告警开始时间，只有在这个时间后才会发送告警，当跟EndTime同时为空时表示全天告警
+    * <p>告警开始时间，只有在这个时间后才会发送告警，当跟EndTime同时为空时表示全天告警</p>
     */
     @SerializedName("BeginTime")
     @Expose
     private String BeginTime;
 
     /**
-    * 告警结束时间，只有在这个时间前才会发送告警，当跟BeginTime同时为空时表示全天告警
+    * <p>告警结束时间，只有在这个时间前才会发送告警，当跟BeginTime同时为空时表示全天告警</p>
     */
     @SerializedName("EndTime")
     @Expose
     private String EndTime;
 
     /**
-     * Get 告警事件，支持CPU、MEM、TCP 
-     * @return Event 告警事件，支持CPU、MEM、TCP
+     * Get <p>告警事件，支持CPU、MEM、TCP，ClusterSync</p> 
+     * @return Event <p>告警事件，支持CPU、MEM、TCP，ClusterSync</p>
      */
     public String getEvent() {
         return this.Event;
     }
 
     /**
-     * Set 告警事件，支持CPU、MEM、TCP
-     * @param Event 告警事件，支持CPU、MEM、TCP
+     * Set <p>告警事件，支持CPU、MEM、TCP，ClusterSync</p>
+     * @param Event <p>告警事件，支持CPU、MEM、TCP，ClusterSync</p>
      */
     public void setEvent(String Event) {
         this.Event = Event;
     }
 
     /**
-     * Get 告警阈值 
-     * @return Limit 告警阈值
+     * Get <p>告警阈值</p> 
+     * @return Limit <p>告警阈值</p>
      */
     public Long getLimit() {
         return this.Limit;
     }
 
     /**
-     * Set 告警阈值
-     * @param Limit 告警阈值
+     * Set <p>告警阈值</p>
+     * @param Limit <p>告警阈值</p>
      */
     public void setLimit(Long Limit) {
         this.Limit = Limit;
     }
 
     /**
-     * Get 告警状态，0表示停用，1表示启动 
-     * @return Status 告警状态，0表示停用，1表示启动
+     * Get <p>告警状态，0表示停用，1表示启动</p> 
+     * @return Status <p>告警状态，0表示停用，1表示启动</p>
      */
     public Long getStatus() {
         return this.Status;
     }
 
     /**
-     * Set 告警状态，0表示停用，1表示启动
-     * @param Status 告警状态，0表示停用，1表示启动
+     * Set <p>告警状态，0表示停用，1表示启动</p>
+     * @param Status <p>告警状态，0表示停用，1表示启动</p>
      */
     public void setStatus(Long Status) {
         this.Status = Status;
     }
 
     /**
-     * Get 告警开始时间，只有在这个时间后才会发送告警，当跟EndTime同时为空时表示全天告警 
-     * @return BeginTime 告警开始时间，只有在这个时间后才会发送告警，当跟EndTime同时为空时表示全天告警
+     * Get <p>告警开始时间，只有在这个时间后才会发送告警，当跟EndTime同时为空时表示全天告警</p> 
+     * @return BeginTime <p>告警开始时间，只有在这个时间后才会发送告警，当跟EndTime同时为空时表示全天告警</p>
      */
     public String getBeginTime() {
         return this.BeginTime;
     }
 
     /**
-     * Set 告警开始时间，只有在这个时间后才会发送告警，当跟EndTime同时为空时表示全天告警
-     * @param BeginTime 告警开始时间，只有在这个时间后才会发送告警，当跟EndTime同时为空时表示全天告警
+     * Set <p>告警开始时间，只有在这个时间后才会发送告警，当跟EndTime同时为空时表示全天告警</p>
+     * @param BeginTime <p>告警开始时间，只有在这个时间后才会发送告警，当跟EndTime同时为空时表示全天告警</p>
      */
     public void setBeginTime(String BeginTime) {
         this.BeginTime = BeginTime;
     }
 
     /**
-     * Get 告警结束时间，只有在这个时间前才会发送告警，当跟BeginTime同时为空时表示全天告警 
-     * @return EndTime 告警结束时间，只有在这个时间前才会发送告警，当跟BeginTime同时为空时表示全天告警
+     * Get <p>告警结束时间，只有在这个时间前才会发送告警，当跟BeginTime同时为空时表示全天告警</p> 
+     * @return EndTime <p>告警结束时间，只有在这个时间前才会发送告警，当跟BeginTime同时为空时表示全天告警</p>
      */
     public String getEndTime() {
         return this.EndTime;
     }
 
     /**
-     * Set 告警结束时间，只有在这个时间前才会发送告警，当跟BeginTime同时为空时表示全天告警
-     * @param EndTime 告警结束时间，只有在这个时间前才会发送告警，当跟BeginTime同时为空时表示全天告警
+     * Set <p>告警结束时间，只有在这个时间前才会发送告警，当跟BeginTime同时为空时表示全天告警</p>
+     * @param EndTime <p>告警结束时间，只有在这个时间前才会发送告警，当跟BeginTime同时为空时表示全天告警</p>
      */
     public void setEndTime(String EndTime) {
         this.EndTime = EndTime;

@@ -24,7 +24,7 @@ import java.util.HashMap;
 public class DescribeJobSavepointResponse extends AbstractModel {
 
     /**
-    * 快照列表总数
+    * <p>快照列表总数</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("TotalNumber")
@@ -32,7 +32,7 @@ public class DescribeJobSavepointResponse extends AbstractModel {
     private Long TotalNumber;
 
     /**
-    * 快照列表
+    * <p>快照列表</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("Savepoint")
@@ -40,7 +40,7 @@ public class DescribeJobSavepointResponse extends AbstractModel {
     private Savepoint [] Savepoint;
 
     /**
-    * 进行中的快照列表
+    * <p>进行中的快照列表</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("RunningSavepoint")
@@ -48,7 +48,7 @@ public class DescribeJobSavepointResponse extends AbstractModel {
     private Savepoint [] RunningSavepoint;
 
     /**
-    * 进行中的快照列表总数
+    * <p>进行中的快照列表总数</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("RunningTotalNumber")
@@ -63,9 +63,9 @@ public class DescribeJobSavepointResponse extends AbstractModel {
     private String RequestId;
 
     /**
-     * Get 快照列表总数
+     * Get <p>快照列表总数</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return TotalNumber 快照列表总数
+     * @return TotalNumber <p>快照列表总数</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public Long getTotalNumber() {
@@ -73,9 +73,9 @@ public class DescribeJobSavepointResponse extends AbstractModel {
     }
 
     /**
-     * Set 快照列表总数
+     * Set <p>快照列表总数</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param TotalNumber 快照列表总数
+     * @param TotalNumber <p>快照列表总数</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setTotalNumber(Long TotalNumber) {
@@ -83,9 +83,9 @@ public class DescribeJobSavepointResponse extends AbstractModel {
     }
 
     /**
-     * Get 快照列表
+     * Get <p>快照列表</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return Savepoint 快照列表
+     * @return Savepoint <p>快照列表</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public Savepoint [] getSavepoint() {
@@ -93,9 +93,9 @@ public class DescribeJobSavepointResponse extends AbstractModel {
     }
 
     /**
-     * Set 快照列表
+     * Set <p>快照列表</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param Savepoint 快照列表
+     * @param Savepoint <p>快照列表</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setSavepoint(Savepoint [] Savepoint) {
@@ -103,9 +103,9 @@ public class DescribeJobSavepointResponse extends AbstractModel {
     }
 
     /**
-     * Get 进行中的快照列表
+     * Get <p>进行中的快照列表</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return RunningSavepoint 进行中的快照列表
+     * @return RunningSavepoint <p>进行中的快照列表</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public Savepoint [] getRunningSavepoint() {
@@ -113,9 +113,9 @@ public class DescribeJobSavepointResponse extends AbstractModel {
     }
 
     /**
-     * Set 进行中的快照列表
+     * Set <p>进行中的快照列表</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param RunningSavepoint 进行中的快照列表
+     * @param RunningSavepoint <p>进行中的快照列表</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setRunningSavepoint(Savepoint [] RunningSavepoint) {
@@ -123,9 +123,9 @@ public class DescribeJobSavepointResponse extends AbstractModel {
     }
 
     /**
-     * Get 进行中的快照列表总数
+     * Get <p>进行中的快照列表总数</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return RunningTotalNumber 进行中的快照列表总数
+     * @return RunningTotalNumber <p>进行中的快照列表总数</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public Long getRunningTotalNumber() {
@@ -133,9 +133,9 @@ public class DescribeJobSavepointResponse extends AbstractModel {
     }
 
     /**
-     * Set 进行中的快照列表总数
+     * Set <p>进行中的快照列表总数</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param RunningTotalNumber 进行中的快照列表总数
+     * @param RunningTotalNumber <p>进行中的快照列表总数</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setRunningTotalNumber(Long RunningTotalNumber) {

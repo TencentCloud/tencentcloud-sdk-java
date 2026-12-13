@@ -24,14 +24,14 @@ import java.util.HashMap;
 public class DescribeHSMBySubnetIdResponse extends AbstractModel {
 
     /**
-    * HSM数量
+    * <p>HSM数量</p>
     */
     @SerializedName("TotalCount")
     @Expose
     private Long TotalCount;
 
     /**
-    * 作为查询条件的SubnetId
+    * <p>SubnetId，可通过子网控制台查看。</p>
     */
     @SerializedName("SubnetId")
     @Expose
@@ -45,32 +45,32 @@ public class DescribeHSMBySubnetIdResponse extends AbstractModel {
     private String RequestId;
 
     /**
-     * Get HSM数量 
-     * @return TotalCount HSM数量
+     * Get <p>HSM数量</p> 
+     * @return TotalCount <p>HSM数量</p>
      */
     public Long getTotalCount() {
         return this.TotalCount;
     }
 
     /**
-     * Set HSM数量
-     * @param TotalCount HSM数量
+     * Set <p>HSM数量</p>
+     * @param TotalCount <p>HSM数量</p>
      */
     public void setTotalCount(Long TotalCount) {
         this.TotalCount = TotalCount;
     }
 
     /**
-     * Get 作为查询条件的SubnetId 
-     * @return SubnetId 作为查询条件的SubnetId
+     * Get <p>SubnetId，可通过子网控制台查看。</p> 
+     * @return SubnetId <p>SubnetId，可通过子网控制台查看。</p>
      */
     public String getSubnetId() {
         return this.SubnetId;
     }
 
     /**
-     * Set 作为查询条件的SubnetId
-     * @param SubnetId 作为查询条件的SubnetId
+     * Set <p>SubnetId，可通过子网控制台查看。</p>
+     * @param SubnetId <p>SubnetId，可通过子网控制台查看。</p>
      */
     public void setSubnetId(String SubnetId) {
         this.SubnetId = SubnetId;

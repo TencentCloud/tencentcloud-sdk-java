@@ -67,6 +67,7 @@ public class EnvInfo extends AbstractModel {
 
     /**
     * <p>数据库列表</p>
+注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("Databases")
     @Expose
@@ -74,6 +75,7 @@ public class EnvInfo extends AbstractModel {
 
     /**
     * <p>存储列表</p>
+注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("Storages")
     @Expose
@@ -81,6 +83,7 @@ public class EnvInfo extends AbstractModel {
 
     /**
     * <p>函数列表</p>
+注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("Functions")
     @Expose
@@ -102,6 +105,7 @@ public class EnvInfo extends AbstractModel {
 
     /**
     * <p>云日志服务列表</p>
+注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("LogServices")
     @Expose
@@ -109,6 +113,7 @@ public class EnvInfo extends AbstractModel {
 
     /**
     * <p>静态资源信息</p>
+注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("StaticStorages")
     @Expose
@@ -151,6 +156,7 @@ public class EnvInfo extends AbstractModel {
 
     /**
     * <p>环境标签列表</p>
+注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("Tags")
     @Expose
@@ -158,6 +164,7 @@ public class EnvInfo extends AbstractModel {
 
     /**
     * <p>自定义日志服务</p>
+注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("CustomLogServices")
     @Expose
@@ -211,6 +218,13 @@ public class EnvInfo extends AbstractModel {
     @SerializedName("PostgreSQL")
     @Expose
     private PostgreSQLInfo [] PostgreSQL;
+
+    /**
+    * <p>平台版套餐id</p>
+    */
+    @SerializedName("PlatformId")
+    @Expose
+    private String PlatformId;
 
     /**
      * Get <p>账户下该环境唯一标识</p> 
@@ -309,8 +323,10 @@ public class EnvInfo extends AbstractModel {
     }
 
     /**
-     * Get <p>数据库列表</p> 
+     * Get <p>数据库列表</p>
+注意：此字段可能返回 null，表示取不到有效值。 
      * @return Databases <p>数据库列表</p>
+注意：此字段可能返回 null，表示取不到有效值。
      */
     public DatabasesInfo [] getDatabases() {
         return this.Databases;
@@ -318,15 +334,19 @@ public class EnvInfo extends AbstractModel {
 
     /**
      * Set <p>数据库列表</p>
+注意：此字段可能返回 null，表示取不到有效值。
      * @param Databases <p>数据库列表</p>
+注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setDatabases(DatabasesInfo [] Databases) {
         this.Databases = Databases;
     }
 
     /**
-     * Get <p>存储列表</p> 
+     * Get <p>存储列表</p>
+注意：此字段可能返回 null，表示取不到有效值。 
      * @return Storages <p>存储列表</p>
+注意：此字段可能返回 null，表示取不到有效值。
      */
     public StorageInfo [] getStorages() {
         return this.Storages;
@@ -334,15 +354,19 @@ public class EnvInfo extends AbstractModel {
 
     /**
      * Set <p>存储列表</p>
+注意：此字段可能返回 null，表示取不到有效值。
      * @param Storages <p>存储列表</p>
+注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setStorages(StorageInfo [] Storages) {
         this.Storages = Storages;
     }
 
     /**
-     * Get <p>函数列表</p> 
+     * Get <p>函数列表</p>
+注意：此字段可能返回 null，表示取不到有效值。 
      * @return Functions <p>函数列表</p>
+注意：此字段可能返回 null，表示取不到有效值。
      */
     public FunctionInfo [] getFunctions() {
         return this.Functions;
@@ -350,7 +374,9 @@ public class EnvInfo extends AbstractModel {
 
     /**
      * Set <p>函数列表</p>
+注意：此字段可能返回 null，表示取不到有效值。
      * @param Functions <p>函数列表</p>
+注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setFunctions(FunctionInfo [] Functions) {
         this.Functions = Functions;
@@ -389,8 +415,10 @@ public class EnvInfo extends AbstractModel {
     }
 
     /**
-     * Get <p>云日志服务列表</p> 
+     * Get <p>云日志服务列表</p>
+注意：此字段可能返回 null，表示取不到有效值。 
      * @return LogServices <p>云日志服务列表</p>
+注意：此字段可能返回 null，表示取不到有效值。
      */
     public LogServiceInfo [] getLogServices() {
         return this.LogServices;
@@ -398,15 +426,19 @@ public class EnvInfo extends AbstractModel {
 
     /**
      * Set <p>云日志服务列表</p>
+注意：此字段可能返回 null，表示取不到有效值。
      * @param LogServices <p>云日志服务列表</p>
+注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setLogServices(LogServiceInfo [] LogServices) {
         this.LogServices = LogServices;
     }
 
     /**
-     * Get <p>静态资源信息</p> 
+     * Get <p>静态资源信息</p>
+注意：此字段可能返回 null，表示取不到有效值。 
      * @return StaticStorages <p>静态资源信息</p>
+注意：此字段可能返回 null，表示取不到有效值。
      */
     public StaticStorageInfo [] getStaticStorages() {
         return this.StaticStorages;
@@ -414,7 +446,9 @@ public class EnvInfo extends AbstractModel {
 
     /**
      * Set <p>静态资源信息</p>
+注意：此字段可能返回 null，表示取不到有效值。
      * @param StaticStorages <p>静态资源信息</p>
+注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setStaticStorages(StaticStorageInfo [] StaticStorages) {
         this.StaticStorages = StaticStorages;
@@ -501,8 +535,10 @@ public class EnvInfo extends AbstractModel {
     }
 
     /**
-     * Get <p>环境标签列表</p> 
+     * Get <p>环境标签列表</p>
+注意：此字段可能返回 null，表示取不到有效值。 
      * @return Tags <p>环境标签列表</p>
+注意：此字段可能返回 null，表示取不到有效值。
      */
     public Tag [] getTags() {
         return this.Tags;
@@ -510,15 +546,19 @@ public class EnvInfo extends AbstractModel {
 
     /**
      * Set <p>环境标签列表</p>
+注意：此字段可能返回 null，表示取不到有效值。
      * @param Tags <p>环境标签列表</p>
+注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setTags(Tag [] Tags) {
         this.Tags = Tags;
     }
 
     /**
-     * Get <p>自定义日志服务</p> 
+     * Get <p>自定义日志服务</p>
+注意：此字段可能返回 null，表示取不到有效值。 
      * @return CustomLogServices <p>自定义日志服务</p>
+注意：此字段可能返回 null，表示取不到有效值。
      */
     public ClsInfo [] getCustomLogServices() {
         return this.CustomLogServices;
@@ -526,7 +566,9 @@ public class EnvInfo extends AbstractModel {
 
     /**
      * Set <p>自定义日志服务</p>
+注意：此字段可能返回 null，表示取不到有效值。
      * @param CustomLogServices <p>自定义日志服务</p>
+注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setCustomLogServices(ClsInfo [] CustomLogServices) {
         this.CustomLogServices = CustomLogServices;
@@ -642,6 +684,22 @@ public class EnvInfo extends AbstractModel {
      */
     public void setPostgreSQL(PostgreSQLInfo [] PostgreSQL) {
         this.PostgreSQL = PostgreSQL;
+    }
+
+    /**
+     * Get <p>平台版套餐id</p> 
+     * @return PlatformId <p>平台版套餐id</p>
+     */
+    public String getPlatformId() {
+        return this.PlatformId;
+    }
+
+    /**
+     * Set <p>平台版套餐id</p>
+     * @param PlatformId <p>平台版套餐id</p>
+     */
+    public void setPlatformId(String PlatformId) {
+        this.PlatformId = PlatformId;
     }
 
     public EnvInfo() {
@@ -760,6 +818,9 @@ public class EnvInfo extends AbstractModel {
                 this.PostgreSQL[i] = new PostgreSQLInfo(source.PostgreSQL[i]);
             }
         }
+        if (source.PlatformId != null) {
+            this.PlatformId = new String(source.PlatformId);
+        }
     }
 
 
@@ -794,6 +855,7 @@ public class EnvInfo extends AbstractModel {
         this.setParamSimple(map, prefix + "Recycle", this.Recycle);
         this.setParamArrayObj(map, prefix + "Meta.", this.Meta);
         this.setParamArrayObj(map, prefix + "PostgreSQL.", this.PostgreSQL);
+        this.setParamSimple(map, prefix + "PlatformId", this.PlatformId);
 
     }
 }

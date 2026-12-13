@@ -24,46 +24,46 @@ import java.util.HashMap;
 public class ListClustersRequest extends AbstractModel {
 
     /**
-    * 偏移量
+    * <p>偏移量</p>
     */
     @SerializedName("Offset")
     @Expose
     private Long Offset;
 
     /**
-    * 每页的数量
+    * <p>每页的数量</p>
     */
     @SerializedName("Limit")
     @Expose
     private Long Limit;
 
     /**
-     * Get 偏移量 
-     * @return Offset 偏移量
+     * Get <p>偏移量</p> 
+     * @return Offset <p>偏移量</p>
      */
     public Long getOffset() {
         return this.Offset;
     }
 
     /**
-     * Set 偏移量
-     * @param Offset 偏移量
+     * Set <p>偏移量</p>
+     * @param Offset <p>偏移量</p>
      */
     public void setOffset(Long Offset) {
         this.Offset = Offset;
     }
 
     /**
-     * Get 每页的数量 
-     * @return Limit 每页的数量
+     * Get <p>每页的数量</p> 
+     * @return Limit <p>每页的数量</p>
      */
     public Long getLimit() {
         return this.Limit;
     }
 
     /**
-     * Set 每页的数量
-     * @param Limit 每页的数量
+     * Set <p>每页的数量</p>
+     * @param Limit <p>每页的数量</p>
      */
     public void setLimit(Long Limit) {
         this.Limit = Limit;

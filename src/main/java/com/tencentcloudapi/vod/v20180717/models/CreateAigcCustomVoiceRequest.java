@@ -45,7 +45,7 @@ public class CreateAigcCustomVoiceRequest extends AbstractModel {
     private String VoiceUrl;
 
     /**
-    * <p>历史作品 ID，可通过引用历史作品提供音频素材。</p>
+    * <p>历史作品 ID，可通过引用历史作品提供音频素材。<br>历史作品的 VideoId 即该作品的媒体文件 ID，可在云点播控制台的媒资列表中查看。</p>
     */
     @SerializedName("VideoId")
     @Expose
@@ -128,16 +128,16 @@ public class CreateAigcCustomVoiceRequest extends AbstractModel {
     }
 
     /**
-     * Get <p>历史作品 ID，可通过引用历史作品提供音频素材。</p> 
-     * @return VideoId <p>历史作品 ID，可通过引用历史作品提供音频素材。</p>
+     * Get <p>历史作品 ID，可通过引用历史作品提供音频素材。<br>历史作品的 VideoId 即该作品的媒体文件 ID，可在云点播控制台的媒资列表中查看。</p> 
+     * @return VideoId <p>历史作品 ID，可通过引用历史作品提供音频素材。<br>历史作品的 VideoId 即该作品的媒体文件 ID，可在云点播控制台的媒资列表中查看。</p>
      */
     public String getVideoId() {
         return this.VideoId;
     }
 
     /**
-     * Set <p>历史作品 ID，可通过引用历史作品提供音频素材。</p>
-     * @param VideoId <p>历史作品 ID，可通过引用历史作品提供音频素材。</p>
+     * Set <p>历史作品 ID，可通过引用历史作品提供音频素材。<br>历史作品的 VideoId 即该作品的媒体文件 ID，可在云点播控制台的媒资列表中查看。</p>
+     * @param VideoId <p>历史作品 ID，可通过引用历史作品提供音频素材。<br>历史作品的 VideoId 即该作品的媒体文件 ID，可在云点播控制台的媒资列表中查看。</p>
      */
     public void setVideoId(String VideoId) {
         this.VideoId = VideoId;

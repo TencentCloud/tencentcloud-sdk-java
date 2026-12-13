@@ -31,7 +31,7 @@ public class TagFilter extends AbstractModel {
     private String TagKey;
 
     /**
-    * 标签值
+    * <p>标签值。</p><p>标签值</p>
     */
     @SerializedName("TagValue")
     @Expose
@@ -54,16 +54,16 @@ public class TagFilter extends AbstractModel {
     }
 
     /**
-     * Get 标签值 
-     * @return TagValue 标签值
+     * Get <p>标签值。</p><p>标签值</p> 
+     * @return TagValue <p>标签值。</p><p>标签值</p>
      */
     public String [] getTagValue() {
         return this.TagValue;
     }
 
     /**
-     * Set 标签值
-     * @param TagValue 标签值
+     * Set <p>标签值。</p><p>标签值</p>
+     * @param TagValue <p>标签值。</p><p>标签值</p>
      */
     public void setTagValue(String [] TagValue) {
         this.TagValue = TagValue;

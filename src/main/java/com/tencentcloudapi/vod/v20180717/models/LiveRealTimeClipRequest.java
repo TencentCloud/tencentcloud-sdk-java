@@ -115,7 +115,7 @@ public class LiveRealTimeClipRequest extends AbstractModel {
     private LiveRealTimeClipStreamInfo StreamInfo;
 
     /**
-    * <p>系统保留字段，请勿填写。</p>
+    * <p>系统保留字段。</p>
     */
     @SerializedName("ExtInfo")
     @Expose
@@ -330,16 +330,16 @@ public class LiveRealTimeClipRequest extends AbstractModel {
     }
 
     /**
-     * Get <p>系统保留字段，请勿填写。</p> 
-     * @return ExtInfo <p>系统保留字段，请勿填写。</p>
+     * Get <p>系统保留字段。</p> 
+     * @return ExtInfo <p>系统保留字段。</p>
      */
     public String getExtInfo() {
         return this.ExtInfo;
     }
 
     /**
-     * Set <p>系统保留字段，请勿填写。</p>
-     * @param ExtInfo <p>系统保留字段，请勿填写。</p>
+     * Set <p>系统保留字段。</p>
+     * @param ExtInfo <p>系统保留字段。</p>
      */
     public void setExtInfo(String ExtInfo) {
         this.ExtInfo = ExtInfo;

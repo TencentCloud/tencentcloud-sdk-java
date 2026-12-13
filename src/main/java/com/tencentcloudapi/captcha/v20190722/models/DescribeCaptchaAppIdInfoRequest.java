@@ -24,23 +24,23 @@ import java.util.HashMap;
 public class DescribeCaptchaAppIdInfoRequest extends AbstractModel {
 
     /**
-    * 验证码应用注册APPID
+    * <p>验证码应用注册APPID</p>
     */
     @SerializedName("CaptchaAppId")
     @Expose
     private Long CaptchaAppId;
 
     /**
-     * Get 验证码应用注册APPID 
-     * @return CaptchaAppId 验证码应用注册APPID
+     * Get <p>验证码应用注册APPID</p> 
+     * @return CaptchaAppId <p>验证码应用注册APPID</p>
      */
     public Long getCaptchaAppId() {
         return this.CaptchaAppId;
     }
 
     /**
-     * Set 验证码应用注册APPID
-     * @param CaptchaAppId 验证码应用注册APPID
+     * Set <p>验证码应用注册APPID</p>
+     * @param CaptchaAppId <p>验证码应用注册APPID</p>
      */
     public void setCaptchaAppId(Long CaptchaAppId) {
         this.CaptchaAppId = CaptchaAppId;

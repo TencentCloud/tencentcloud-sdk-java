@@ -149,6 +149,17 @@ public class TdmqClient extends AbstractClient{
     }
 
     /**
+     *创建 RabbitMQ Prometheus 接入点，用于为实例开启 VPC 内的 Prometheus 监控数据采集端点。仅支持 VPC 网络类型。
+     * @param req CreateRabbitMQPrometheusEndpointRequest
+     * @return CreateRabbitMQPrometheusEndpointResponse
+     * @throws TencentCloudSDKException
+     */
+    public CreateRabbitMQPrometheusEndpointResponse CreateRabbitMQPrometheusEndpoint(CreateRabbitMQPrometheusEndpointRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "CreateRabbitMQPrometheusEndpoint", CreateRabbitMQPrometheusEndpointResponse.class);
+    }
+
+    /**
      *创建RabbitMQ的用户
      * @param req CreateRabbitMQUserRequest
      * @return CreateRabbitMQUserResponse
@@ -441,6 +452,17 @@ public class TdmqClient extends AbstractClient{
     public DeleteRabbitMQPermissionResponse DeleteRabbitMQPermission(DeleteRabbitMQPermissionRequest req) throws TencentCloudSDKException{
         req.setSkipSign(false);
         return this.internalRequest(req, "DeleteRabbitMQPermission", DeleteRabbitMQPermissionResponse.class);
+    }
+
+    /**
+     *删除 RabbitMQ Prometheus 接入点。
+     * @param req DeleteRabbitMQPrometheusEndpointRequest
+     * @return DeleteRabbitMQPrometheusEndpointResponse
+     * @throws TencentCloudSDKException
+     */
+    public DeleteRabbitMQPrometheusEndpointResponse DeleteRabbitMQPrometheusEndpoint(DeleteRabbitMQPrometheusEndpointRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DeleteRabbitMQPrometheusEndpoint", DeleteRabbitMQPrometheusEndpointResponse.class);
     }
 
     /**
@@ -890,6 +912,17 @@ public class TdmqClient extends AbstractClient{
     public DescribeRabbitMQPermissionResponse DescribeRabbitMQPermission(DescribeRabbitMQPermissionRequest req) throws TencentCloudSDKException{
         req.setSkipSign(false);
         return this.internalRequest(req, "DescribeRabbitMQPermission", DescribeRabbitMQPermissionResponse.class);
+    }
+
+    /**
+     *查询 RabbitMQ Prometheus 接入点状态与详情。
+     * @param req DescribeRabbitMQPrometheusEndpointRequest
+     * @return DescribeRabbitMQPrometheusEndpointResponse
+     * @throws TencentCloudSDKException
+     */
+    public DescribeRabbitMQPrometheusEndpointResponse DescribeRabbitMQPrometheusEndpoint(DescribeRabbitMQPrometheusEndpointRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DescribeRabbitMQPrometheusEndpoint", DescribeRabbitMQPrometheusEndpointResponse.class);
     }
 
     /**

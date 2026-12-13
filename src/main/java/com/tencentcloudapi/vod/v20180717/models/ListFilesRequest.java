@@ -45,7 +45,7 @@ public class ListFilesRequest extends AbstractModel {
     private String Delimiter;
 
     /**
-    * ys 	 单次返回最大的条目数量，默认值为100，最小为1，最大为100。
+    * <p>单次返回最大的条目数量，默认值为100，最小为1，最大为100。</p>
     */
     @SerializedName("MaxKeys")
     @Expose
@@ -114,16 +114,16 @@ public class ListFilesRequest extends AbstractModel {
     }
 
     /**
-     * Get ys 	 单次返回最大的条目数量，默认值为100，最小为1，最大为100。 
-     * @return MaxKeys ys 	 单次返回最大的条目数量，默认值为100，最小为1，最大为100。
+     * Get <p>单次返回最大的条目数量，默认值为100，最小为1，最大为100。</p> 
+     * @return MaxKeys <p>单次返回最大的条目数量，默认值为100，最小为1，最大为100。</p>
      */
     public Long getMaxKeys() {
         return this.MaxKeys;
     }
 
     /**
-     * Set ys 	 单次返回最大的条目数量，默认值为100，最小为1，最大为100。
-     * @param MaxKeys ys 	 单次返回最大的条目数量，默认值为100，最小为1，最大为100。
+     * Set <p>单次返回最大的条目数量，默认值为100，最小为1，最大为100。</p>
+     * @param MaxKeys <p>单次返回最大的条目数量，默认值为100，最小为1，最大为100。</p>
      */
     public void setMaxKeys(Long MaxKeys) {
         this.MaxKeys = MaxKeys;

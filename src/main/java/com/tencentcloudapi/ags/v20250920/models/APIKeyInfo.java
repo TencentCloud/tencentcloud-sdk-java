@@ -24,118 +24,141 @@ import java.util.HashMap;
 public class APIKeyInfo extends AbstractModel {
 
     /**
-    * API密钥名称
+    * <p>API密钥名称</p>
     */
     @SerializedName("Name")
     @Expose
     private String Name;
 
     /**
-    * API密钥ID
+    * <p>API密钥ID</p>
     */
     @SerializedName("KeyId")
     @Expose
     private String KeyId;
 
     /**
-    * 密钥状态。可以为API_KEY_STATUS_ACTIVE，或API_KEY_STATUS_INACTIVE
+    * <p>密钥状态。可以为API_KEY_STATUS_ACTIVE，或API_KEY_STATUS_INACTIVE</p>
     */
     @SerializedName("Status")
     @Expose
     private String Status;
 
     /**
-    * 隐藏部分字符的API密钥，方便用户辨认
+    * <p>隐藏部分字符的API密钥，方便用户辨认</p>
     */
     @SerializedName("MaskedKey")
     @Expose
     private String MaskedKey;
 
     /**
-    * API密钥创建时间
+    * <p>API密钥创建时间</p>
     */
     @SerializedName("CreatedAt")
     @Expose
     private String CreatedAt;
 
     /**
-     * Get API密钥名称 
-     * @return Name API密钥名称
+    * <p>API密钥最后使用时间</p><p>参数格式：遵循RFC3339规范的UTC时间格式，例如2025-09-12T09:05:00Z</p><p>密钥从未使用过时不返回该字段；使用时间异步聚合更新，存在分钟级延迟。</p>
+    */
+    @SerializedName("LastUsedAt")
+    @Expose
+    private String LastUsedAt;
+
+    /**
+     * Get <p>API密钥名称</p> 
+     * @return Name <p>API密钥名称</p>
      */
     public String getName() {
         return this.Name;
     }
 
     /**
-     * Set API密钥名称
-     * @param Name API密钥名称
+     * Set <p>API密钥名称</p>
+     * @param Name <p>API密钥名称</p>
      */
     public void setName(String Name) {
         this.Name = Name;
     }
 
     /**
-     * Get API密钥ID 
-     * @return KeyId API密钥ID
+     * Get <p>API密钥ID</p> 
+     * @return KeyId <p>API密钥ID</p>
      */
     public String getKeyId() {
         return this.KeyId;
     }
 
     /**
-     * Set API密钥ID
-     * @param KeyId API密钥ID
+     * Set <p>API密钥ID</p>
+     * @param KeyId <p>API密钥ID</p>
      */
     public void setKeyId(String KeyId) {
         this.KeyId = KeyId;
     }
 
     /**
-     * Get 密钥状态。可以为API_KEY_STATUS_ACTIVE，或API_KEY_STATUS_INACTIVE 
-     * @return Status 密钥状态。可以为API_KEY_STATUS_ACTIVE，或API_KEY_STATUS_INACTIVE
+     * Get <p>密钥状态。可以为API_KEY_STATUS_ACTIVE，或API_KEY_STATUS_INACTIVE</p> 
+     * @return Status <p>密钥状态。可以为API_KEY_STATUS_ACTIVE，或API_KEY_STATUS_INACTIVE</p>
      */
     public String getStatus() {
         return this.Status;
     }
 
     /**
-     * Set 密钥状态。可以为API_KEY_STATUS_ACTIVE，或API_KEY_STATUS_INACTIVE
-     * @param Status 密钥状态。可以为API_KEY_STATUS_ACTIVE，或API_KEY_STATUS_INACTIVE
+     * Set <p>密钥状态。可以为API_KEY_STATUS_ACTIVE，或API_KEY_STATUS_INACTIVE</p>
+     * @param Status <p>密钥状态。可以为API_KEY_STATUS_ACTIVE，或API_KEY_STATUS_INACTIVE</p>
      */
     public void setStatus(String Status) {
         this.Status = Status;
     }
 
     /**
-     * Get 隐藏部分字符的API密钥，方便用户辨认 
-     * @return MaskedKey 隐藏部分字符的API密钥，方便用户辨认
+     * Get <p>隐藏部分字符的API密钥，方便用户辨认</p> 
+     * @return MaskedKey <p>隐藏部分字符的API密钥，方便用户辨认</p>
      */
     public String getMaskedKey() {
         return this.MaskedKey;
     }
 
     /**
-     * Set 隐藏部分字符的API密钥，方便用户辨认
-     * @param MaskedKey 隐藏部分字符的API密钥，方便用户辨认
+     * Set <p>隐藏部分字符的API密钥，方便用户辨认</p>
+     * @param MaskedKey <p>隐藏部分字符的API密钥，方便用户辨认</p>
      */
     public void setMaskedKey(String MaskedKey) {
         this.MaskedKey = MaskedKey;
     }
 
     /**
-     * Get API密钥创建时间 
-     * @return CreatedAt API密钥创建时间
+     * Get <p>API密钥创建时间</p> 
+     * @return CreatedAt <p>API密钥创建时间</p>
      */
     public String getCreatedAt() {
         return this.CreatedAt;
     }
 
     /**
-     * Set API密钥创建时间
-     * @param CreatedAt API密钥创建时间
+     * Set <p>API密钥创建时间</p>
+     * @param CreatedAt <p>API密钥创建时间</p>
      */
     public void setCreatedAt(String CreatedAt) {
         this.CreatedAt = CreatedAt;
+    }
+
+    /**
+     * Get <p>API密钥最后使用时间</p><p>参数格式：遵循RFC3339规范的UTC时间格式，例如2025-09-12T09:05:00Z</p><p>密钥从未使用过时不返回该字段；使用时间异步聚合更新，存在分钟级延迟。</p> 
+     * @return LastUsedAt <p>API密钥最后使用时间</p><p>参数格式：遵循RFC3339规范的UTC时间格式，例如2025-09-12T09:05:00Z</p><p>密钥从未使用过时不返回该字段；使用时间异步聚合更新，存在分钟级延迟。</p>
+     */
+    public String getLastUsedAt() {
+        return this.LastUsedAt;
+    }
+
+    /**
+     * Set <p>API密钥最后使用时间</p><p>参数格式：遵循RFC3339规范的UTC时间格式，例如2025-09-12T09:05:00Z</p><p>密钥从未使用过时不返回该字段；使用时间异步聚合更新，存在分钟级延迟。</p>
+     * @param LastUsedAt <p>API密钥最后使用时间</p><p>参数格式：遵循RFC3339规范的UTC时间格式，例如2025-09-12T09:05:00Z</p><p>密钥从未使用过时不返回该字段；使用时间异步聚合更新，存在分钟级延迟。</p>
+     */
+    public void setLastUsedAt(String LastUsedAt) {
+        this.LastUsedAt = LastUsedAt;
     }
 
     public APIKeyInfo() {
@@ -161,6 +184,9 @@ public class APIKeyInfo extends AbstractModel {
         if (source.CreatedAt != null) {
             this.CreatedAt = new String(source.CreatedAt);
         }
+        if (source.LastUsedAt != null) {
+            this.LastUsedAt = new String(source.LastUsedAt);
+        }
     }
 
 
@@ -173,6 +199,7 @@ public class APIKeyInfo extends AbstractModel {
         this.setParamSimple(map, prefix + "Status", this.Status);
         this.setParamSimple(map, prefix + "MaskedKey", this.MaskedKey);
         this.setParamSimple(map, prefix + "CreatedAt", this.CreatedAt);
+        this.setParamSimple(map, prefix + "LastUsedAt", this.LastUsedAt);
 
     }
 }

@@ -82,6 +82,22 @@ public class DescribeRocketMQMsgResponse extends AbstractModel {
     private Long MessageTracksCount;
 
     /**
+    * <p>同 UniqKey/MsgId 命中的其它消息列表（不含主消息本身）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+    */
+    @SerializedName("DuplicateMessages")
+    @Expose
+    private DuplicateMsgItem [] DuplicateMessages;
+
+    /**
+    * <p>同 UniqKey/MsgId 命中的其它消息总条数，为 0 时表示没有重复消息</p>
+注意：此字段可能返回 null，表示取不到有效值。
+    */
+    @SerializedName("DuplicateMessagesCount")
+    @Expose
+    private Long DuplicateMessagesCount;
+
+    /**
     * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
     */
     @SerializedName("RequestId")
@@ -225,6 +241,46 @@ public class DescribeRocketMQMsgResponse extends AbstractModel {
     }
 
     /**
+     * Get <p>同 UniqKey/MsgId 命中的其它消息列表（不含主消息本身）</p>
+注意：此字段可能返回 null，表示取不到有效值。 
+     * @return DuplicateMessages <p>同 UniqKey/MsgId 命中的其它消息列表（不含主消息本身）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public DuplicateMsgItem [] getDuplicateMessages() {
+        return this.DuplicateMessages;
+    }
+
+    /**
+     * Set <p>同 UniqKey/MsgId 命中的其它消息列表（不含主消息本身）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     * @param DuplicateMessages <p>同 UniqKey/MsgId 命中的其它消息列表（不含主消息本身）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public void setDuplicateMessages(DuplicateMsgItem [] DuplicateMessages) {
+        this.DuplicateMessages = DuplicateMessages;
+    }
+
+    /**
+     * Get <p>同 UniqKey/MsgId 命中的其它消息总条数，为 0 时表示没有重复消息</p>
+注意：此字段可能返回 null，表示取不到有效值。 
+     * @return DuplicateMessagesCount <p>同 UniqKey/MsgId 命中的其它消息总条数，为 0 时表示没有重复消息</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public Long getDuplicateMessagesCount() {
+        return this.DuplicateMessagesCount;
+    }
+
+    /**
+     * Set <p>同 UniqKey/MsgId 命中的其它消息总条数，为 0 时表示没有重复消息</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     * @param DuplicateMessagesCount <p>同 UniqKey/MsgId 命中的其它消息总条数，为 0 时表示没有重复消息</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public void setDuplicateMessagesCount(Long DuplicateMessagesCount) {
+        this.DuplicateMessagesCount = DuplicateMessagesCount;
+    }
+
+    /**
      * Get 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。 
      * @return RequestId 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
      */
@@ -275,6 +331,15 @@ public class DescribeRocketMQMsgResponse extends AbstractModel {
         if (source.MessageTracksCount != null) {
             this.MessageTracksCount = new Long(source.MessageTracksCount);
         }
+        if (source.DuplicateMessages != null) {
+            this.DuplicateMessages = new DuplicateMsgItem[source.DuplicateMessages.length];
+            for (int i = 0; i < source.DuplicateMessages.length; i++) {
+                this.DuplicateMessages[i] = new DuplicateMsgItem(source.DuplicateMessages[i]);
+            }
+        }
+        if (source.DuplicateMessagesCount != null) {
+            this.DuplicateMessagesCount = new Long(source.DuplicateMessagesCount);
+        }
         if (source.RequestId != null) {
             this.RequestId = new String(source.RequestId);
         }
@@ -293,6 +358,8 @@ public class DescribeRocketMQMsgResponse extends AbstractModel {
         this.setParamArrayObj(map, prefix + "MessageTracks.", this.MessageTracks);
         this.setParamSimple(map, prefix + "ShowTopicName", this.ShowTopicName);
         this.setParamSimple(map, prefix + "MessageTracksCount", this.MessageTracksCount);
+        this.setParamArrayObj(map, prefix + "DuplicateMessages.", this.DuplicateMessages);
+        this.setParamSimple(map, prefix + "DuplicateMessagesCount", this.DuplicateMessagesCount);
         this.setParamSimple(map, prefix + "RequestId", this.RequestId);
 
     }

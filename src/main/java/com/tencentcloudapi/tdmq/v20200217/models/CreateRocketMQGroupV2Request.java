@@ -24,207 +24,207 @@ import java.util.HashMap;
 public class CreateRocketMQGroupV2Request extends AbstractModel {
 
     /**
-    * 消费组名称
+    * <p>消费组名称</p>
     */
     @SerializedName("GroupId")
     @Expose
     private String GroupId;
 
     /**
-    * 消费组所在的命名空间，4.x 通用集群命名空间固定为: tdmq_default
+    * <p>消费组所在的命名空间，4.x 通用集群命名空间固定为: tdmq_default</p>
     */
     @SerializedName("Namespace")
     @Expose
     private String Namespace;
 
     /**
-    * 是否开启消费
+    * <p>是否开启消费</p>
     */
     @SerializedName("ReadEnable")
     @Expose
     private Boolean ReadEnable;
 
     /**
-    * 是否开启广播消费
+    * <p>是否开启广播消费</p>
     */
     @SerializedName("BroadcastEnable")
     @Expose
     private Boolean BroadcastEnable;
 
     /**
-    * 集群ID
+    * <p>集群ID</p>
     */
     @SerializedName("ClusterId")
     @Expose
     private String ClusterId;
 
     /**
-    * 备注
+    * <p>备注</p>
     */
     @SerializedName("Remark")
     @Expose
     private String Remark;
 
     /**
-    * Group类型（TCP/HTTP）
+    * <p>Group类型（TCP/HTTP）</p>
     */
     @SerializedName("GroupType")
     @Expose
     private String GroupType;
 
     /**
-    * Group最大重试次数
+    * <p>Group最大重试次数</p>
     */
     @SerializedName("RetryMaxTimes")
     @Expose
     private Long RetryMaxTimes;
 
     /**
-    * 标签列表
+    * <p>标签列表</p>
     */
     @SerializedName("TagList")
     @Expose
     private Tag [] TagList;
 
     /**
-     * Get 消费组名称 
-     * @return GroupId 消费组名称
+     * Get <p>消费组名称</p> 
+     * @return GroupId <p>消费组名称</p>
      */
     public String getGroupId() {
         return this.GroupId;
     }
 
     /**
-     * Set 消费组名称
-     * @param GroupId 消费组名称
+     * Set <p>消费组名称</p>
+     * @param GroupId <p>消费组名称</p>
      */
     public void setGroupId(String GroupId) {
         this.GroupId = GroupId;
     }
 
     /**
-     * Get 消费组所在的命名空间，4.x 通用集群命名空间固定为: tdmq_default 
-     * @return Namespace 消费组所在的命名空间，4.x 通用集群命名空间固定为: tdmq_default
+     * Get <p>消费组所在的命名空间，4.x 通用集群命名空间固定为: tdmq_default</p> 
+     * @return Namespace <p>消费组所在的命名空间，4.x 通用集群命名空间固定为: tdmq_default</p>
      */
     public String getNamespace() {
         return this.Namespace;
     }
 
     /**
-     * Set 消费组所在的命名空间，4.x 通用集群命名空间固定为: tdmq_default
-     * @param Namespace 消费组所在的命名空间，4.x 通用集群命名空间固定为: tdmq_default
+     * Set <p>消费组所在的命名空间，4.x 通用集群命名空间固定为: tdmq_default</p>
+     * @param Namespace <p>消费组所在的命名空间，4.x 通用集群命名空间固定为: tdmq_default</p>
      */
     public void setNamespace(String Namespace) {
         this.Namespace = Namespace;
     }
 
     /**
-     * Get 是否开启消费 
-     * @return ReadEnable 是否开启消费
+     * Get <p>是否开启消费</p> 
+     * @return ReadEnable <p>是否开启消费</p>
      */
     public Boolean getReadEnable() {
         return this.ReadEnable;
     }
 
     /**
-     * Set 是否开启消费
-     * @param ReadEnable 是否开启消费
+     * Set <p>是否开启消费</p>
+     * @param ReadEnable <p>是否开启消费</p>
      */
     public void setReadEnable(Boolean ReadEnable) {
         this.ReadEnable = ReadEnable;
     }
 
     /**
-     * Get 是否开启广播消费 
-     * @return BroadcastEnable 是否开启广播消费
+     * Get <p>是否开启广播消费</p> 
+     * @return BroadcastEnable <p>是否开启广播消费</p>
      */
     public Boolean getBroadcastEnable() {
         return this.BroadcastEnable;
     }
 
     /**
-     * Set 是否开启广播消费
-     * @param BroadcastEnable 是否开启广播消费
+     * Set <p>是否开启广播消费</p>
+     * @param BroadcastEnable <p>是否开启广播消费</p>
      */
     public void setBroadcastEnable(Boolean BroadcastEnable) {
         this.BroadcastEnable = BroadcastEnable;
     }
 
     /**
-     * Get 集群ID 
-     * @return ClusterId 集群ID
+     * Get <p>集群ID</p> 
+     * @return ClusterId <p>集群ID</p>
      */
     public String getClusterId() {
         return this.ClusterId;
     }
 
     /**
-     * Set 集群ID
-     * @param ClusterId 集群ID
+     * Set <p>集群ID</p>
+     * @param ClusterId <p>集群ID</p>
      */
     public void setClusterId(String ClusterId) {
         this.ClusterId = ClusterId;
     }
 
     /**
-     * Get 备注 
-     * @return Remark 备注
+     * Get <p>备注</p> 
+     * @return Remark <p>备注</p>
      */
     public String getRemark() {
         return this.Remark;
     }
 
     /**
-     * Set 备注
-     * @param Remark 备注
+     * Set <p>备注</p>
+     * @param Remark <p>备注</p>
      */
     public void setRemark(String Remark) {
         this.Remark = Remark;
     }
 
     /**
-     * Get Group类型（TCP/HTTP） 
-     * @return GroupType Group类型（TCP/HTTP）
+     * Get <p>Group类型（TCP/HTTP）</p> 
+     * @return GroupType <p>Group类型（TCP/HTTP）</p>
      */
     public String getGroupType() {
         return this.GroupType;
     }
 
     /**
-     * Set Group类型（TCP/HTTP）
-     * @param GroupType Group类型（TCP/HTTP）
+     * Set <p>Group类型（TCP/HTTP）</p>
+     * @param GroupType <p>Group类型（TCP/HTTP）</p>
      */
     public void setGroupType(String GroupType) {
         this.GroupType = GroupType;
     }
 
     /**
-     * Get Group最大重试次数 
-     * @return RetryMaxTimes Group最大重试次数
+     * Get <p>Group最大重试次数</p> 
+     * @return RetryMaxTimes <p>Group最大重试次数</p>
      */
     public Long getRetryMaxTimes() {
         return this.RetryMaxTimes;
     }
 
     /**
-     * Set Group最大重试次数
-     * @param RetryMaxTimes Group最大重试次数
+     * Set <p>Group最大重试次数</p>
+     * @param RetryMaxTimes <p>Group最大重试次数</p>
      */
     public void setRetryMaxTimes(Long RetryMaxTimes) {
         this.RetryMaxTimes = RetryMaxTimes;
     }
 
     /**
-     * Get 标签列表 
-     * @return TagList 标签列表
+     * Get <p>标签列表</p> 
+     * @return TagList <p>标签列表</p>
      */
     public Tag [] getTagList() {
         return this.TagList;
     }
 
     /**
-     * Set 标签列表
-     * @param TagList 标签列表
+     * Set <p>标签列表</p>
+     * @param TagList <p>标签列表</p>
      */
     public void setTagList(Tag [] TagList) {
         this.TagList = TagList;

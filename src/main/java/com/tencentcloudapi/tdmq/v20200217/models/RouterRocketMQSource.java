@@ -104,6 +104,22 @@ public class RouterRocketMQSource extends AbstractModel {
     private Long SourceConsumeConcurrentThreadCount;
 
     /**
+    * <p>是否使用阿里云 5.x Serverless 接入</p>
+注意：此字段可能返回 null，表示取不到有效值。
+    */
+    @SerializedName("AliYunServerlessPublicEndpoint")
+    @Expose
+    private Boolean AliYunServerlessPublicEndpoint;
+
+    /**
+    * <p>消息体过滤与转换表达式</p>
+注意：此字段可能返回 null，表示取不到有效值。
+    */
+    @SerializedName("PayloadSql")
+    @Expose
+    private String PayloadSql;
+
+    /**
      * Get <p>access key</p>
 注意：此字段可能返回 null，表示取不到有效值。 
      * @return AccessKey <p>access key</p>
@@ -303,6 +319,46 @@ public class RouterRocketMQSource extends AbstractModel {
         this.SourceConsumeConcurrentThreadCount = SourceConsumeConcurrentThreadCount;
     }
 
+    /**
+     * Get <p>是否使用阿里云 5.x Serverless 接入</p>
+注意：此字段可能返回 null，表示取不到有效值。 
+     * @return AliYunServerlessPublicEndpoint <p>是否使用阿里云 5.x Serverless 接入</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public Boolean getAliYunServerlessPublicEndpoint() {
+        return this.AliYunServerlessPublicEndpoint;
+    }
+
+    /**
+     * Set <p>是否使用阿里云 5.x Serverless 接入</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     * @param AliYunServerlessPublicEndpoint <p>是否使用阿里云 5.x Serverless 接入</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public void setAliYunServerlessPublicEndpoint(Boolean AliYunServerlessPublicEndpoint) {
+        this.AliYunServerlessPublicEndpoint = AliYunServerlessPublicEndpoint;
+    }
+
+    /**
+     * Get <p>消息体过滤与转换表达式</p>
+注意：此字段可能返回 null，表示取不到有效值。 
+     * @return PayloadSql <p>消息体过滤与转换表达式</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public String getPayloadSql() {
+        return this.PayloadSql;
+    }
+
+    /**
+     * Set <p>消息体过滤与转换表达式</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     * @param PayloadSql <p>消息体过滤与转换表达式</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public void setPayloadSql(String PayloadSql) {
+        this.PayloadSql = PayloadSql;
+    }
+
     public RouterRocketMQSource() {
     }
 
@@ -341,6 +397,12 @@ public class RouterRocketMQSource extends AbstractModel {
         if (source.SourceConsumeConcurrentThreadCount != null) {
             this.SourceConsumeConcurrentThreadCount = new Long(source.SourceConsumeConcurrentThreadCount);
         }
+        if (source.AliYunServerlessPublicEndpoint != null) {
+            this.AliYunServerlessPublicEndpoint = new Boolean(source.AliYunServerlessPublicEndpoint);
+        }
+        if (source.PayloadSql != null) {
+            this.PayloadSql = new String(source.PayloadSql);
+        }
     }
 
 
@@ -358,6 +420,8 @@ public class RouterRocketMQSource extends AbstractModel {
         this.setParamSimple(map, prefix + "Topic", this.Topic);
         this.setParamSimple(map, prefix + "Namespace", this.Namespace);
         this.setParamSimple(map, prefix + "SourceConsumeConcurrentThreadCount", this.SourceConsumeConcurrentThreadCount);
+        this.setParamSimple(map, prefix + "AliYunServerlessPublicEndpoint", this.AliYunServerlessPublicEndpoint);
+        this.setParamSimple(map, prefix + "PayloadSql", this.PayloadSql);
 
     }
 }

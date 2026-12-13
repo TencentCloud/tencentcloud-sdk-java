@@ -24,138 +24,138 @@ import java.util.HashMap;
 public class LogServiceInfo extends AbstractModel {
 
     /**
-    * log名
+    * <p>log名</p>
     */
     @SerializedName("LogsetName")
     @Expose
     private String LogsetName;
 
     /**
-    * log-id
+    * <p>log-id</p>
     */
     @SerializedName("LogsetId")
     @Expose
     private String LogsetId;
 
     /**
-    * topic名
+    * <p>topic名</p>
     */
     @SerializedName("TopicName")
     @Expose
     private String TopicName;
 
     /**
-    * topic-id
+    * <p>topic-id</p>
     */
     @SerializedName("TopicId")
     @Expose
     private String TopicId;
 
     /**
-    * cls日志所属地域
+    * <p>cls日志所属地域</p>
     */
     @SerializedName("Region")
     @Expose
     private String Region;
 
     /**
-    * topic保存时长 默认7天
+    * <p>topic保存时长 默认7天</p>
     */
     @SerializedName("Period")
     @Expose
     private Long Period;
 
     /**
-     * Get log名 
-     * @return LogsetName log名
+     * Get <p>log名</p> 
+     * @return LogsetName <p>log名</p>
      */
     public String getLogsetName() {
         return this.LogsetName;
     }
 
     /**
-     * Set log名
-     * @param LogsetName log名
+     * Set <p>log名</p>
+     * @param LogsetName <p>log名</p>
      */
     public void setLogsetName(String LogsetName) {
         this.LogsetName = LogsetName;
     }
 
     /**
-     * Get log-id 
-     * @return LogsetId log-id
+     * Get <p>log-id</p> 
+     * @return LogsetId <p>log-id</p>
      */
     public String getLogsetId() {
         return this.LogsetId;
     }
 
     /**
-     * Set log-id
-     * @param LogsetId log-id
+     * Set <p>log-id</p>
+     * @param LogsetId <p>log-id</p>
      */
     public void setLogsetId(String LogsetId) {
         this.LogsetId = LogsetId;
     }
 
     /**
-     * Get topic名 
-     * @return TopicName topic名
+     * Get <p>topic名</p> 
+     * @return TopicName <p>topic名</p>
      */
     public String getTopicName() {
         return this.TopicName;
     }
 
     /**
-     * Set topic名
-     * @param TopicName topic名
+     * Set <p>topic名</p>
+     * @param TopicName <p>topic名</p>
      */
     public void setTopicName(String TopicName) {
         this.TopicName = TopicName;
     }
 
     /**
-     * Get topic-id 
-     * @return TopicId topic-id
+     * Get <p>topic-id</p> 
+     * @return TopicId <p>topic-id</p>
      */
     public String getTopicId() {
         return this.TopicId;
     }
 
     /**
-     * Set topic-id
-     * @param TopicId topic-id
+     * Set <p>topic-id</p>
+     * @param TopicId <p>topic-id</p>
      */
     public void setTopicId(String TopicId) {
         this.TopicId = TopicId;
     }
 
     /**
-     * Get cls日志所属地域 
-     * @return Region cls日志所属地域
+     * Get <p>cls日志所属地域</p> 
+     * @return Region <p>cls日志所属地域</p>
      */
     public String getRegion() {
         return this.Region;
     }
 
     /**
-     * Set cls日志所属地域
-     * @param Region cls日志所属地域
+     * Set <p>cls日志所属地域</p>
+     * @param Region <p>cls日志所属地域</p>
      */
     public void setRegion(String Region) {
         this.Region = Region;
     }
 
     /**
-     * Get topic保存时长 默认7天 
-     * @return Period topic保存时长 默认7天
+     * Get <p>topic保存时长 默认7天</p> 
+     * @return Period <p>topic保存时长 默认7天</p>
      */
     public Long getPeriod() {
         return this.Period;
     }
 
     /**
-     * Set topic保存时长 默认7天
-     * @param Period topic保存时长 默认7天
+     * Set <p>topic保存时长 默认7天</p>
+     * @param Period <p>topic保存时长 默认7天</p>
      */
     public void setPeriod(Long Period) {
         this.Period = Period;

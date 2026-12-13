@@ -24,137 +24,151 @@ import java.util.HashMap;
 public class DescribeRocketMQMsgTraceRequest extends AbstractModel {
 
     /**
-    * 集群id
+    * <p>集群id</p>
     */
     @SerializedName("ClusterId")
     @Expose
     private String ClusterId;
 
     /**
-    * 命名空间，4.x 通用集群命名空间固定为: tdmq_default
+    * <p>命名空间，4.x 通用集群命名空间固定为: tdmq_default</p>
     */
     @SerializedName("EnvironmentId")
     @Expose
     private String EnvironmentId;
 
     /**
-    * 主题，rocketmq查询死信时值为groupId
+    * <p>主题，rocketmq查询死信时值为groupId</p>
     */
     @SerializedName("TopicName")
     @Expose
     private String TopicName;
 
     /**
-    * 消息id
+    * <p>消息id</p>
     */
     @SerializedName("MsgId")
     @Expose
     private String MsgId;
 
     /**
-    * 消费组、订阅
+    * <p>消费组、订阅</p>
     */
     @SerializedName("GroupName")
     @Expose
     private String GroupName;
 
     /**
-    * 查询死信时该值为true
+    * <p>查询死信时该值为true</p>
     */
     @SerializedName("QueryDLQMsg")
     @Expose
     private Boolean QueryDLQMsg;
 
     /**
-    * 查询死信时该值为true
+    * <p>查询死信时该值为true</p>
     */
     @SerializedName("QueryDeadLetterMessage")
     @Expose
     private String QueryDeadLetterMessage;
 
     /**
-     * Get 集群id 
-     * @return ClusterId 集群id
+    * <p>是否在查询延迟消息的轨迹</p><p>枚举值：</p><ul><li>true： 查询延迟消息轨迹</li><li>false： 查询非延迟消息轨迹</li></ul>
+    */
+    @SerializedName("QueryDelayMessage")
+    @Expose
+    private Boolean QueryDelayMessage;
+
+    /**
+    * <p>是否为重试消息</p>
+    */
+    @SerializedName("QueryRetryMessage")
+    @Expose
+    private Boolean QueryRetryMessage;
+
+    /**
+     * Get <p>集群id</p> 
+     * @return ClusterId <p>集群id</p>
      */
     public String getClusterId() {
         return this.ClusterId;
     }
 
     /**
-     * Set 集群id
-     * @param ClusterId 集群id
+     * Set <p>集群id</p>
+     * @param ClusterId <p>集群id</p>
      */
     public void setClusterId(String ClusterId) {
         this.ClusterId = ClusterId;
     }
 
     /**
-     * Get 命名空间，4.x 通用集群命名空间固定为: tdmq_default 
-     * @return EnvironmentId 命名空间，4.x 通用集群命名空间固定为: tdmq_default
+     * Get <p>命名空间，4.x 通用集群命名空间固定为: tdmq_default</p> 
+     * @return EnvironmentId <p>命名空间，4.x 通用集群命名空间固定为: tdmq_default</p>
      */
     public String getEnvironmentId() {
         return this.EnvironmentId;
     }
 
     /**
-     * Set 命名空间，4.x 通用集群命名空间固定为: tdmq_default
-     * @param EnvironmentId 命名空间，4.x 通用集群命名空间固定为: tdmq_default
+     * Set <p>命名空间，4.x 通用集群命名空间固定为: tdmq_default</p>
+     * @param EnvironmentId <p>命名空间，4.x 通用集群命名空间固定为: tdmq_default</p>
      */
     public void setEnvironmentId(String EnvironmentId) {
         this.EnvironmentId = EnvironmentId;
     }
 
     /**
-     * Get 主题，rocketmq查询死信时值为groupId 
-     * @return TopicName 主题，rocketmq查询死信时值为groupId
+     * Get <p>主题，rocketmq查询死信时值为groupId</p> 
+     * @return TopicName <p>主题，rocketmq查询死信时值为groupId</p>
      */
     public String getTopicName() {
         return this.TopicName;
     }
 
     /**
-     * Set 主题，rocketmq查询死信时值为groupId
-     * @param TopicName 主题，rocketmq查询死信时值为groupId
+     * Set <p>主题，rocketmq查询死信时值为groupId</p>
+     * @param TopicName <p>主题，rocketmq查询死信时值为groupId</p>
      */
     public void setTopicName(String TopicName) {
         this.TopicName = TopicName;
     }
 
     /**
-     * Get 消息id 
-     * @return MsgId 消息id
+     * Get <p>消息id</p> 
+     * @return MsgId <p>消息id</p>
      */
     public String getMsgId() {
         return this.MsgId;
     }
 
     /**
-     * Set 消息id
-     * @param MsgId 消息id
+     * Set <p>消息id</p>
+     * @param MsgId <p>消息id</p>
      */
     public void setMsgId(String MsgId) {
         this.MsgId = MsgId;
     }
 
     /**
-     * Get 消费组、订阅 
-     * @return GroupName 消费组、订阅
+     * Get <p>消费组、订阅</p> 
+     * @return GroupName <p>消费组、订阅</p>
      */
     public String getGroupName() {
         return this.GroupName;
     }
 
     /**
-     * Set 消费组、订阅
-     * @param GroupName 消费组、订阅
+     * Set <p>消费组、订阅</p>
+     * @param GroupName <p>消费组、订阅</p>
      */
     public void setGroupName(String GroupName) {
         this.GroupName = GroupName;
     }
 
     /**
-     * Get 查询死信时该值为true 
-     * @return QueryDLQMsg 查询死信时该值为true
+     * Get <p>查询死信时该值为true</p> 
+     * @return QueryDLQMsg <p>查询死信时该值为true</p>
      * @deprecated
      */
     @Deprecated
@@ -163,8 +177,8 @@ public class DescribeRocketMQMsgTraceRequest extends AbstractModel {
     }
 
     /**
-     * Set 查询死信时该值为true
-     * @param QueryDLQMsg 查询死信时该值为true
+     * Set <p>查询死信时该值为true</p>
+     * @param QueryDLQMsg <p>查询死信时该值为true</p>
      * @deprecated
      */
     @Deprecated
@@ -173,19 +187,51 @@ public class DescribeRocketMQMsgTraceRequest extends AbstractModel {
     }
 
     /**
-     * Get 查询死信时该值为true 
-     * @return QueryDeadLetterMessage 查询死信时该值为true
+     * Get <p>查询死信时该值为true</p> 
+     * @return QueryDeadLetterMessage <p>查询死信时该值为true</p>
      */
     public String getQueryDeadLetterMessage() {
         return this.QueryDeadLetterMessage;
     }
 
     /**
-     * Set 查询死信时该值为true
-     * @param QueryDeadLetterMessage 查询死信时该值为true
+     * Set <p>查询死信时该值为true</p>
+     * @param QueryDeadLetterMessage <p>查询死信时该值为true</p>
      */
     public void setQueryDeadLetterMessage(String QueryDeadLetterMessage) {
         this.QueryDeadLetterMessage = QueryDeadLetterMessage;
+    }
+
+    /**
+     * Get <p>是否在查询延迟消息的轨迹</p><p>枚举值：</p><ul><li>true： 查询延迟消息轨迹</li><li>false： 查询非延迟消息轨迹</li></ul> 
+     * @return QueryDelayMessage <p>是否在查询延迟消息的轨迹</p><p>枚举值：</p><ul><li>true： 查询延迟消息轨迹</li><li>false： 查询非延迟消息轨迹</li></ul>
+     */
+    public Boolean getQueryDelayMessage() {
+        return this.QueryDelayMessage;
+    }
+
+    /**
+     * Set <p>是否在查询延迟消息的轨迹</p><p>枚举值：</p><ul><li>true： 查询延迟消息轨迹</li><li>false： 查询非延迟消息轨迹</li></ul>
+     * @param QueryDelayMessage <p>是否在查询延迟消息的轨迹</p><p>枚举值：</p><ul><li>true： 查询延迟消息轨迹</li><li>false： 查询非延迟消息轨迹</li></ul>
+     */
+    public void setQueryDelayMessage(Boolean QueryDelayMessage) {
+        this.QueryDelayMessage = QueryDelayMessage;
+    }
+
+    /**
+     * Get <p>是否为重试消息</p> 
+     * @return QueryRetryMessage <p>是否为重试消息</p>
+     */
+    public Boolean getQueryRetryMessage() {
+        return this.QueryRetryMessage;
+    }
+
+    /**
+     * Set <p>是否为重试消息</p>
+     * @param QueryRetryMessage <p>是否为重试消息</p>
+     */
+    public void setQueryRetryMessage(Boolean QueryRetryMessage) {
+        this.QueryRetryMessage = QueryRetryMessage;
     }
 
     public DescribeRocketMQMsgTraceRequest() {
@@ -217,6 +263,12 @@ public class DescribeRocketMQMsgTraceRequest extends AbstractModel {
         if (source.QueryDeadLetterMessage != null) {
             this.QueryDeadLetterMessage = new String(source.QueryDeadLetterMessage);
         }
+        if (source.QueryDelayMessage != null) {
+            this.QueryDelayMessage = new Boolean(source.QueryDelayMessage);
+        }
+        if (source.QueryRetryMessage != null) {
+            this.QueryRetryMessage = new Boolean(source.QueryRetryMessage);
+        }
     }
 
 
@@ -231,6 +283,8 @@ public class DescribeRocketMQMsgTraceRequest extends AbstractModel {
         this.setParamSimple(map, prefix + "GroupName", this.GroupName);
         this.setParamSimple(map, prefix + "QueryDLQMsg", this.QueryDLQMsg);
         this.setParamSimple(map, prefix + "QueryDeadLetterMessage", this.QueryDeadLetterMessage);
+        this.setParamSimple(map, prefix + "QueryDelayMessage", this.QueryDelayMessage);
+        this.setParamSimple(map, prefix + "QueryRetryMessage", this.QueryRetryMessage);
 
     }
 }

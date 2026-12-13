@@ -24,192 +24,233 @@ import java.util.HashMap;
 public class PullSmsSendStatus extends AbstractModel {
 
     /**
-    * 用户实际接收到短信的时间。
+    * <p>用户实际接收到短信的时间。</p>
     */
     @SerializedName("UserReceiveTime")
     @Expose
     private String UserReceiveTime;
 
     /**
-    * 用户实际接收到短信的时间，UNIX 时间戳（单位：秒）。
+    * <p>用户实际接收到短信的时间，UNIX 时间戳（单位：秒）。</p>
     */
     @SerializedName("UserReceiveUnixTime")
     @Expose
     private Long UserReceiveUnixTime;
 
     /**
-    * 国家（或地区）码。
+    * <p>国家（或地区）码。</p>
     */
     @SerializedName("NationCode")
     @Expose
     private String NationCode;
 
     /**
-    * 手机号码,e.164标准，+[国家或地区码][手机号] ，示例如：+8618501234444， 其中前面有一个+号 ，86为国家码，18501234444为手机号。
+    * <p>手机号码,e.164标准，+[国家或地区码][手机号] ，示例如：+8618501234444， 其中前面有一个+号 ，86为国家码，18501234444为手机号。</p>
     */
     @SerializedName("PurePhoneNumber")
     @Expose
     private String PurePhoneNumber;
 
     /**
-    * 手机号码，普通格式，示例如：18501234444。
+    * <p>手机号码，普通格式，示例如：18501234444。</p>
     */
     @SerializedName("PhoneNumber")
     @Expose
     private String PhoneNumber;
 
     /**
-    * 本次发送标识 ID。
+    * <p>本次发送标识 ID。</p>
     */
     @SerializedName("SerialNo")
     @Expose
     private String SerialNo;
 
     /**
-    * 实际是否收到的短信接收状态，SUCCESS（下发成功）、FAIL（下发失败）。
-注：仅当运营商有返回短信接收状态时回包中才会有状态数据。
+    * <p>实际是否收到的短信接收状态，SUCCESS（下发成功）、FAIL（下发失败）。<br>注：仅当运营商有返回短信接收状态时回包中才会有状态数据。</p>
     */
     @SerializedName("ReportStatus")
     @Expose
     private String ReportStatus;
 
     /**
-    * 用户接收短信状态描述。
+    * <p>用户接收短信状态描述。</p>
     */
     @SerializedName("Description")
     @Expose
     private String Description;
 
     /**
-     * Get 用户实际接收到短信的时间。 
-     * @return UserReceiveTime 用户实际接收到短信的时间。
+    * <p>子错误码，描述失败具体原因</p><p>参数格式：515</p>
+    */
+    @SerializedName("SubError")
+    @Expose
+    private String SubError;
+
+    /**
+    * <p>子错误码对应的失败原因描述</p>
+    */
+    @SerializedName("SubErrorDesc")
+    @Expose
+    private String SubErrorDesc;
+
+    /**
+     * Get <p>用户实际接收到短信的时间。</p> 
+     * @return UserReceiveTime <p>用户实际接收到短信的时间。</p>
      */
     public String getUserReceiveTime() {
         return this.UserReceiveTime;
     }
 
     /**
-     * Set 用户实际接收到短信的时间。
-     * @param UserReceiveTime 用户实际接收到短信的时间。
+     * Set <p>用户实际接收到短信的时间。</p>
+     * @param UserReceiveTime <p>用户实际接收到短信的时间。</p>
      */
     public void setUserReceiveTime(String UserReceiveTime) {
         this.UserReceiveTime = UserReceiveTime;
     }
 
     /**
-     * Get 用户实际接收到短信的时间，UNIX 时间戳（单位：秒）。 
-     * @return UserReceiveUnixTime 用户实际接收到短信的时间，UNIX 时间戳（单位：秒）。
+     * Get <p>用户实际接收到短信的时间，UNIX 时间戳（单位：秒）。</p> 
+     * @return UserReceiveUnixTime <p>用户实际接收到短信的时间，UNIX 时间戳（单位：秒）。</p>
      */
     public Long getUserReceiveUnixTime() {
         return this.UserReceiveUnixTime;
     }
 
     /**
-     * Set 用户实际接收到短信的时间，UNIX 时间戳（单位：秒）。
-     * @param UserReceiveUnixTime 用户实际接收到短信的时间，UNIX 时间戳（单位：秒）。
+     * Set <p>用户实际接收到短信的时间，UNIX 时间戳（单位：秒）。</p>
+     * @param UserReceiveUnixTime <p>用户实际接收到短信的时间，UNIX 时间戳（单位：秒）。</p>
      */
     public void setUserReceiveUnixTime(Long UserReceiveUnixTime) {
         this.UserReceiveUnixTime = UserReceiveUnixTime;
     }
 
     /**
-     * Get 国家（或地区）码。 
-     * @return NationCode 国家（或地区）码。
+     * Get <p>国家（或地区）码。</p> 
+     * @return NationCode <p>国家（或地区）码。</p>
      */
     public String getNationCode() {
         return this.NationCode;
     }
 
     /**
-     * Set 国家（或地区）码。
-     * @param NationCode 国家（或地区）码。
+     * Set <p>国家（或地区）码。</p>
+     * @param NationCode <p>国家（或地区）码。</p>
      */
     public void setNationCode(String NationCode) {
         this.NationCode = NationCode;
     }
 
     /**
-     * Get 手机号码,e.164标准，+[国家或地区码][手机号] ，示例如：+8618501234444， 其中前面有一个+号 ，86为国家码，18501234444为手机号。 
-     * @return PurePhoneNumber 手机号码,e.164标准，+[国家或地区码][手机号] ，示例如：+8618501234444， 其中前面有一个+号 ，86为国家码，18501234444为手机号。
+     * Get <p>手机号码,e.164标准，+[国家或地区码][手机号] ，示例如：+8618501234444， 其中前面有一个+号 ，86为国家码，18501234444为手机号。</p> 
+     * @return PurePhoneNumber <p>手机号码,e.164标准，+[国家或地区码][手机号] ，示例如：+8618501234444， 其中前面有一个+号 ，86为国家码，18501234444为手机号。</p>
      */
     public String getPurePhoneNumber() {
         return this.PurePhoneNumber;
     }
 
     /**
-     * Set 手机号码,e.164标准，+[国家或地区码][手机号] ，示例如：+8618501234444， 其中前面有一个+号 ，86为国家码，18501234444为手机号。
-     * @param PurePhoneNumber 手机号码,e.164标准，+[国家或地区码][手机号] ，示例如：+8618501234444， 其中前面有一个+号 ，86为国家码，18501234444为手机号。
+     * Set <p>手机号码,e.164标准，+[国家或地区码][手机号] ，示例如：+8618501234444， 其中前面有一个+号 ，86为国家码，18501234444为手机号。</p>
+     * @param PurePhoneNumber <p>手机号码,e.164标准，+[国家或地区码][手机号] ，示例如：+8618501234444， 其中前面有一个+号 ，86为国家码，18501234444为手机号。</p>
      */
     public void setPurePhoneNumber(String PurePhoneNumber) {
         this.PurePhoneNumber = PurePhoneNumber;
     }
 
     /**
-     * Get 手机号码，普通格式，示例如：18501234444。 
-     * @return PhoneNumber 手机号码，普通格式，示例如：18501234444。
+     * Get <p>手机号码，普通格式，示例如：18501234444。</p> 
+     * @return PhoneNumber <p>手机号码，普通格式，示例如：18501234444。</p>
      */
     public String getPhoneNumber() {
         return this.PhoneNumber;
     }
 
     /**
-     * Set 手机号码，普通格式，示例如：18501234444。
-     * @param PhoneNumber 手机号码，普通格式，示例如：18501234444。
+     * Set <p>手机号码，普通格式，示例如：18501234444。</p>
+     * @param PhoneNumber <p>手机号码，普通格式，示例如：18501234444。</p>
      */
     public void setPhoneNumber(String PhoneNumber) {
         this.PhoneNumber = PhoneNumber;
     }
 
     /**
-     * Get 本次发送标识 ID。 
-     * @return SerialNo 本次发送标识 ID。
+     * Get <p>本次发送标识 ID。</p> 
+     * @return SerialNo <p>本次发送标识 ID。</p>
      */
     public String getSerialNo() {
         return this.SerialNo;
     }
 
     /**
-     * Set 本次发送标识 ID。
-     * @param SerialNo 本次发送标识 ID。
+     * Set <p>本次发送标识 ID。</p>
+     * @param SerialNo <p>本次发送标识 ID。</p>
      */
     public void setSerialNo(String SerialNo) {
         this.SerialNo = SerialNo;
     }
 
     /**
-     * Get 实际是否收到的短信接收状态，SUCCESS（下发成功）、FAIL（下发失败）。
-注：仅当运营商有返回短信接收状态时回包中才会有状态数据。 
-     * @return ReportStatus 实际是否收到的短信接收状态，SUCCESS（下发成功）、FAIL（下发失败）。
-注：仅当运营商有返回短信接收状态时回包中才会有状态数据。
+     * Get <p>实际是否收到的短信接收状态，SUCCESS（下发成功）、FAIL（下发失败）。<br>注：仅当运营商有返回短信接收状态时回包中才会有状态数据。</p> 
+     * @return ReportStatus <p>实际是否收到的短信接收状态，SUCCESS（下发成功）、FAIL（下发失败）。<br>注：仅当运营商有返回短信接收状态时回包中才会有状态数据。</p>
      */
     public String getReportStatus() {
         return this.ReportStatus;
     }
 
     /**
-     * Set 实际是否收到的短信接收状态，SUCCESS（下发成功）、FAIL（下发失败）。
-注：仅当运营商有返回短信接收状态时回包中才会有状态数据。
-     * @param ReportStatus 实际是否收到的短信接收状态，SUCCESS（下发成功）、FAIL（下发失败）。
-注：仅当运营商有返回短信接收状态时回包中才会有状态数据。
+     * Set <p>实际是否收到的短信接收状态，SUCCESS（下发成功）、FAIL（下发失败）。<br>注：仅当运营商有返回短信接收状态时回包中才会有状态数据。</p>
+     * @param ReportStatus <p>实际是否收到的短信接收状态，SUCCESS（下发成功）、FAIL（下发失败）。<br>注：仅当运营商有返回短信接收状态时回包中才会有状态数据。</p>
      */
     public void setReportStatus(String ReportStatus) {
         this.ReportStatus = ReportStatus;
     }
 
     /**
-     * Get 用户接收短信状态描述。 
-     * @return Description 用户接收短信状态描述。
+     * Get <p>用户接收短信状态描述。</p> 
+     * @return Description <p>用户接收短信状态描述。</p>
      */
     public String getDescription() {
         return this.Description;
     }
 
     /**
-     * Set 用户接收短信状态描述。
-     * @param Description 用户接收短信状态描述。
+     * Set <p>用户接收短信状态描述。</p>
+     * @param Description <p>用户接收短信状态描述。</p>
      */
     public void setDescription(String Description) {
         this.Description = Description;
+    }
+
+    /**
+     * Get <p>子错误码，描述失败具体原因</p><p>参数格式：515</p> 
+     * @return SubError <p>子错误码，描述失败具体原因</p><p>参数格式：515</p>
+     */
+    public String getSubError() {
+        return this.SubError;
+    }
+
+    /**
+     * Set <p>子错误码，描述失败具体原因</p><p>参数格式：515</p>
+     * @param SubError <p>子错误码，描述失败具体原因</p><p>参数格式：515</p>
+     */
+    public void setSubError(String SubError) {
+        this.SubError = SubError;
+    }
+
+    /**
+     * Get <p>子错误码对应的失败原因描述</p> 
+     * @return SubErrorDesc <p>子错误码对应的失败原因描述</p>
+     */
+    public String getSubErrorDesc() {
+        return this.SubErrorDesc;
+    }
+
+    /**
+     * Set <p>子错误码对应的失败原因描述</p>
+     * @param SubErrorDesc <p>子错误码对应的失败原因描述</p>
+     */
+    public void setSubErrorDesc(String SubErrorDesc) {
+        this.SubErrorDesc = SubErrorDesc;
     }
 
     public PullSmsSendStatus() {
@@ -244,6 +285,12 @@ public class PullSmsSendStatus extends AbstractModel {
         if (source.Description != null) {
             this.Description = new String(source.Description);
         }
+        if (source.SubError != null) {
+            this.SubError = new String(source.SubError);
+        }
+        if (source.SubErrorDesc != null) {
+            this.SubErrorDesc = new String(source.SubErrorDesc);
+        }
     }
 
 
@@ -259,6 +306,8 @@ public class PullSmsSendStatus extends AbstractModel {
         this.setParamSimple(map, prefix + "SerialNo", this.SerialNo);
         this.setParamSimple(map, prefix + "ReportStatus", this.ReportStatus);
         this.setParamSimple(map, prefix + "Description", this.Description);
+        this.setParamSimple(map, prefix + "SubError", this.SubError);
+        this.setParamSimple(map, prefix + "SubErrorDesc", this.SubErrorDesc);
 
     }
 }

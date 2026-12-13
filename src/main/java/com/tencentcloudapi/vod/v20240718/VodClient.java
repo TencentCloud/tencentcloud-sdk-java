@@ -113,7 +113,7 @@ public class VodClient extends AbstractClient{
     }
 
     /**
-     *创建增量迁移策略。
+     *修改增量迁移策略。
      * @param req ModifyIncrementalMigrationStrategyRequest
      * @return ModifyIncrementalMigrationStrategyResponse
      * @throws TencentCloudSDKException

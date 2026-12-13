@@ -88,6 +88,14 @@ public class RouterTencentMQTTSource extends AbstractModel {
     private String Endpoint;
 
     /**
+    * <p>消息体过滤与转换表达式</p>
+注意：此字段可能返回 null，表示取不到有效值。
+    */
+    @SerializedName("PayloadSql")
+    @Expose
+    private String PayloadSql;
+
+    /**
      * Get <p>MQTT 集群ID</p>
 注意：此字段可能返回 null，表示取不到有效值。 
      * @return ClusterId <p>MQTT 集群ID</p>
@@ -247,6 +255,26 @@ public class RouterTencentMQTTSource extends AbstractModel {
         this.Endpoint = Endpoint;
     }
 
+    /**
+     * Get <p>消息体过滤与转换表达式</p>
+注意：此字段可能返回 null，表示取不到有效值。 
+     * @return PayloadSql <p>消息体过滤与转换表达式</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public String getPayloadSql() {
+        return this.PayloadSql;
+    }
+
+    /**
+     * Set <p>消息体过滤与转换表达式</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     * @param PayloadSql <p>消息体过滤与转换表达式</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public void setPayloadSql(String PayloadSql) {
+        this.PayloadSql = PayloadSql;
+    }
+
     public RouterTencentMQTTSource() {
     }
 
@@ -279,6 +307,9 @@ public class RouterTencentMQTTSource extends AbstractModel {
         if (source.Endpoint != null) {
             this.Endpoint = new String(source.Endpoint);
         }
+        if (source.PayloadSql != null) {
+            this.PayloadSql = new String(source.PayloadSql);
+        }
     }
 
 
@@ -294,6 +325,7 @@ public class RouterTencentMQTTSource extends AbstractModel {
         this.setParamSimple(map, prefix + "SourceConsumeConcurrentThreadCount", this.SourceConsumeConcurrentThreadCount);
         this.setParamSimple(map, prefix + "FilterFromTimestampMs", this.FilterFromTimestampMs);
         this.setParamSimple(map, prefix + "Endpoint", this.Endpoint);
+        this.setParamSimple(map, prefix + "PayloadSql", this.PayloadSql);
 
     }
 }

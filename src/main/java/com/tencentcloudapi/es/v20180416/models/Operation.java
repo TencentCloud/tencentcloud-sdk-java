@@ -102,6 +102,13 @@ public class Operation extends AbstractModel {
     private String SuspendedReason;
 
     /**
+    * <p>灰度升级详情</p>
+    */
+    @SerializedName("GrayUpgrade")
+    @Expose
+    private GrayUpgradeOperation GrayUpgrade;
+
+    /**
      * Get <p>操作唯一id</p> 
      * @return Id <p>操作唯一id</p>
      */
@@ -281,6 +288,22 @@ public class Operation extends AbstractModel {
         this.SuspendedReason = SuspendedReason;
     }
 
+    /**
+     * Get <p>灰度升级详情</p> 
+     * @return GrayUpgrade <p>灰度升级详情</p>
+     */
+    public GrayUpgradeOperation getGrayUpgrade() {
+        return this.GrayUpgrade;
+    }
+
+    /**
+     * Set <p>灰度升级详情</p>
+     * @param GrayUpgrade <p>灰度升级详情</p>
+     */
+    public void setGrayUpgrade(GrayUpgradeOperation GrayUpgrade) {
+        this.GrayUpgrade = GrayUpgrade;
+    }
+
     public Operation() {
     }
 
@@ -325,6 +348,9 @@ public class Operation extends AbstractModel {
         if (source.SuspendedReason != null) {
             this.SuspendedReason = new String(source.SuspendedReason);
         }
+        if (source.GrayUpgrade != null) {
+            this.GrayUpgrade = new GrayUpgradeOperation(source.GrayUpgrade);
+        }
     }
 
 
@@ -343,6 +369,7 @@ public class Operation extends AbstractModel {
         this.setParamSimple(map, prefix + "SubAccountUin", this.SubAccountUin);
         this.setParamSimple(map, prefix + "AutoScaleTag", this.AutoScaleTag);
         this.setParamSimple(map, prefix + "SuspendedReason", this.SuspendedReason);
+        this.setParamObj(map, prefix + "GrayUpgrade.", this.GrayUpgrade);
 
     }
 }
