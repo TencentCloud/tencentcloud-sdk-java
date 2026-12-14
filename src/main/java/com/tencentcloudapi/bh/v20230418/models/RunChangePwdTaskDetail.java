@@ -24,46 +24,46 @@ import java.util.HashMap;
 public class RunChangePwdTaskDetail extends AbstractModel {
 
     /**
-    * 资产id
+    * <p>资产id</p>
     */
     @SerializedName("DeviceId")
     @Expose
     private Long DeviceId;
 
     /**
-    * 资产账号
+    * <p>资产账号</p>
     */
     @SerializedName("Account")
     @Expose
     private String Account;
 
     /**
-     * Get 资产id 
-     * @return DeviceId 资产id
+     * Get <p>资产id</p> 
+     * @return DeviceId <p>资产id</p>
      */
     public Long getDeviceId() {
         return this.DeviceId;
     }
 
     /**
-     * Set 资产id
-     * @param DeviceId 资产id
+     * Set <p>资产id</p>
+     * @param DeviceId <p>资产id</p>
      */
     public void setDeviceId(Long DeviceId) {
         this.DeviceId = DeviceId;
     }
 
     /**
-     * Get 资产账号 
-     * @return Account 资产账号
+     * Get <p>资产账号</p> 
+     * @return Account <p>资产账号</p>
      */
     public String getAccount() {
         return this.Account;
     }
 
     /**
-     * Set 资产账号
-     * @param Account 资产账号
+     * Set <p>资产账号</p>
+     * @param Account <p>资产账号</p>
      */
     public void setAccount(String Account) {
         this.Account = Account;

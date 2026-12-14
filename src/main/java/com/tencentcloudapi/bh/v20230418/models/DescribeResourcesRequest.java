@@ -31,7 +31,7 @@ public class DescribeResourcesRequest extends AbstractModel {
     private String ApCode;
 
     /**
-    * <p>按照堡垒机开通的 VPC 实例ID查询</p>
+    * <p>堡垒机开通时指定的VPC ID</p>
     */
     @SerializedName("VpcId")
     @Expose
@@ -75,16 +75,16 @@ public class DescribeResourcesRequest extends AbstractModel {
     }
 
     /**
-     * Get <p>按照堡垒机开通的 VPC 实例ID查询</p> 
-     * @return VpcId <p>按照堡垒机开通的 VPC 实例ID查询</p>
+     * Get <p>堡垒机开通时指定的VPC ID</p> 
+     * @return VpcId <p>堡垒机开通时指定的VPC ID</p>
      */
     public String getVpcId() {
         return this.VpcId;
     }
 
     /**
-     * Set <p>按照堡垒机开通的 VPC 实例ID查询</p>
-     * @param VpcId <p>按照堡垒机开通的 VPC 实例ID查询</p>
+     * Set <p>堡垒机开通时指定的VPC ID</p>
+     * @param VpcId <p>堡垒机开通时指定的VPC ID</p>
      */
     public void setVpcId(String VpcId) {
         this.VpcId = VpcId;

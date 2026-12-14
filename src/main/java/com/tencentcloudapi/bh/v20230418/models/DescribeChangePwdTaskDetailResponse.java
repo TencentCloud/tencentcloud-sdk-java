@@ -24,14 +24,14 @@ import java.util.HashMap;
 public class DescribeChangePwdTaskDetailResponse extends AbstractModel {
 
     /**
-    * 总数
+    * <p>总数</p>
     */
     @SerializedName("TotalCount")
     @Expose
     private Long TotalCount;
 
     /**
-    * 任务详情
+    * <p>任务详情</p>
     */
     @SerializedName("Details")
     @Expose
@@ -45,32 +45,32 @@ public class DescribeChangePwdTaskDetailResponse extends AbstractModel {
     private String RequestId;
 
     /**
-     * Get 总数 
-     * @return TotalCount 总数
+     * Get <p>总数</p> 
+     * @return TotalCount <p>总数</p>
      */
     public Long getTotalCount() {
         return this.TotalCount;
     }
 
     /**
-     * Set 总数
-     * @param TotalCount 总数
+     * Set <p>总数</p>
+     * @param TotalCount <p>总数</p>
      */
     public void setTotalCount(Long TotalCount) {
         this.TotalCount = TotalCount;
     }
 
     /**
-     * Get 任务详情 
-     * @return Details 任务详情
+     * Get <p>任务详情</p> 
+     * @return Details <p>任务详情</p>
      */
     public ChangePwdTaskDetail [] getDetails() {
         return this.Details;
     }
 
     /**
-     * Set 任务详情
-     * @param Details 任务详情
+     * Set <p>任务详情</p>
+     * @param Details <p>任务详情</p>
      */
     public void setDetails(ChangePwdTaskDetail [] Details) {
         this.Details = Details;

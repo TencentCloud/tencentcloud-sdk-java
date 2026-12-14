@@ -24,7 +24,7 @@ import java.util.HashMap;
 public class SearchFileBySidRequest extends AbstractModel {
 
     /**
-    * <p>若入参为Id，则其他入参字段不作为搜索依据，仅按照Id来搜索会话</p>
+    * <p>会话Id</p><p>若该字段设置值，则其他入参字段不作为搜索依据，仅按照Id值作为唯一过滤条件搜索会话信息</p>
     */
     @SerializedName("Sid")
     @Expose
@@ -80,16 +80,16 @@ public class SearchFileBySidRequest extends AbstractModel {
     private SearchFileTypeFilter [] TypeFilters;
 
     /**
-     * Get <p>若入参为Id，则其他入参字段不作为搜索依据，仅按照Id来搜索会话</p> 
-     * @return Sid <p>若入参为Id，则其他入参字段不作为搜索依据，仅按照Id来搜索会话</p>
+     * Get <p>会话Id</p><p>若该字段设置值，则其他入参字段不作为搜索依据，仅按照Id值作为唯一过滤条件搜索会话信息</p> 
+     * @return Sid <p>会话Id</p><p>若该字段设置值，则其他入参字段不作为搜索依据，仅按照Id值作为唯一过滤条件搜索会话信息</p>
      */
     public String getSid() {
         return this.Sid;
     }
 
     /**
-     * Set <p>若入参为Id，则其他入参字段不作为搜索依据，仅按照Id来搜索会话</p>
-     * @param Sid <p>若入参为Id，则其他入参字段不作为搜索依据，仅按照Id来搜索会话</p>
+     * Set <p>会话Id</p><p>若该字段设置值，则其他入参字段不作为搜索依据，仅按照Id值作为唯一过滤条件搜索会话信息</p>
+     * @param Sid <p>会话Id</p><p>若该字段设置值，则其他入参字段不作为搜索依据，仅按照Id值作为唯一过滤条件搜索会话信息</p>
      */
     public void setSid(String Sid) {
         this.Sid = Sid;

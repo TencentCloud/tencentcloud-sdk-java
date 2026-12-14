@@ -338,6 +338,17 @@ public class HaiClient extends AbstractClient{
     }
 
     /**
+     *修改包年包月推理服务自动续费开关。POSTPAID 服务返回 ServiceNotPrepaid。
+     * @param req UpdateInferServiceRenewFlagRequest
+     * @return UpdateInferServiceRenewFlagResponse
+     * @throws TencentCloudSDKException
+     */
+    public UpdateInferServiceRenewFlagResponse UpdateInferServiceRenewFlag(UpdateInferServiceRenewFlagRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "UpdateInferServiceRenewFlag", UpdateInferServiceRenewFlagResponse.class);
+    }
+
+    /**
      *本接口(UpdateServiceConfigs)用于更新服务配置。
      * @param req UpdateServiceConfigsRequest
      * @return UpdateServiceConfigsResponse

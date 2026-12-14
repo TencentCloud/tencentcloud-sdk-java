@@ -525,6 +525,13 @@ public class NodeHardwareInfo extends AbstractModel {
     private Boolean AgentInstalled;
 
     /**
+    * <p>弹性伸缩组名称</p>
+    */
+    @SerializedName("AutoScaleGroupName")
+    @Expose
+    private String AutoScaleGroupName;
+
+    /**
      * Get <p>用户APPID</p> 
      * @return AppId <p>用户APPID</p>
      */
@@ -1676,6 +1683,22 @@ public class NodeHardwareInfo extends AbstractModel {
         this.AgentInstalled = AgentInstalled;
     }
 
+    /**
+     * Get <p>弹性伸缩组名称</p> 
+     * @return AutoScaleGroupName <p>弹性伸缩组名称</p>
+     */
+    public String getAutoScaleGroupName() {
+        return this.AutoScaleGroupName;
+    }
+
+    /**
+     * Set <p>弹性伸缩组名称</p>
+     * @param AutoScaleGroupName <p>弹性伸缩组名称</p>
+     */
+    public void setAutoScaleGroupName(String AutoScaleGroupName) {
+        this.AutoScaleGroupName = AutoScaleGroupName;
+    }
+
     public NodeHardwareInfo() {
     }
 
@@ -1909,6 +1932,9 @@ public class NodeHardwareInfo extends AbstractModel {
         if (source.AgentInstalled != null) {
             this.AgentInstalled = new Boolean(source.AgentInstalled);
         }
+        if (source.AutoScaleGroupName != null) {
+            this.AutoScaleGroupName = new String(source.AutoScaleGroupName);
+        }
     }
 
 
@@ -1987,6 +2013,7 @@ public class NodeHardwareInfo extends AbstractModel {
         this.setParamSimple(map, prefix + "CUDNNVersion", this.CUDNNVersion);
         this.setParamSimple(map, prefix + "InstanceType", this.InstanceType);
         this.setParamSimple(map, prefix + "AgentInstalled", this.AgentInstalled);
+        this.setParamSimple(map, prefix + "AutoScaleGroupName", this.AutoScaleGroupName);
 
     }
 }

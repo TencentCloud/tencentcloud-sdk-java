@@ -24,14 +24,14 @@ import java.util.HashMap;
 public class DescribeDomainsResponse extends AbstractModel {
 
     /**
-    * 网络域总数
+    * <p>网络域总数</p>
     */
     @SerializedName("TotalCount")
     @Expose
     private Long TotalCount;
 
     /**
-    * 网络域列表
+    * <p>网络域列表</p>
     */
     @SerializedName("DomainSet")
     @Expose
@@ -45,32 +45,32 @@ public class DescribeDomainsResponse extends AbstractModel {
     private String RequestId;
 
     /**
-     * Get 网络域总数 
-     * @return TotalCount 网络域总数
+     * Get <p>网络域总数</p> 
+     * @return TotalCount <p>网络域总数</p>
      */
     public Long getTotalCount() {
         return this.TotalCount;
     }
 
     /**
-     * Set 网络域总数
-     * @param TotalCount 网络域总数
+     * Set <p>网络域总数</p>
+     * @param TotalCount <p>网络域总数</p>
      */
     public void setTotalCount(Long TotalCount) {
         this.TotalCount = TotalCount;
     }
 
     /**
-     * Get 网络域列表 
-     * @return DomainSet 网络域列表
+     * Get <p>网络域列表</p> 
+     * @return DomainSet <p>网络域列表</p>
      */
     public Domain [] getDomainSet() {
         return this.DomainSet;
     }
 
     /**
-     * Set 网络域列表
-     * @param DomainSet 网络域列表
+     * Set <p>网络域列表</p>
+     * @param DomainSet <p>网络域列表</p>
      */
     public void setDomainSet(Domain [] DomainSet) {
         this.DomainSet = DomainSet;

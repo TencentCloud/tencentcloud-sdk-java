@@ -24,69 +24,69 @@ import java.util.HashMap;
 public class BindDeviceAccountKubeconfigRequest extends AbstractModel {
 
     /**
-    * 容器账号Id
+    * <p>容器账号Id</p>
     */
     @SerializedName("Id")
     @Expose
     private Long Id;
 
     /**
-    * 容器账号凭据
+    * <p>容器账号凭据</p>
     */
     @SerializedName("Kubeconfig")
     @Expose
     private String Kubeconfig;
 
     /**
-    * 托管维度。1-集群
+    * <p>托管维度（未使用）</p>
     */
     @SerializedName("ManageDimension")
     @Expose
     private Long ManageDimension;
 
     /**
-     * Get 容器账号Id 
-     * @return Id 容器账号Id
+     * Get <p>容器账号Id</p> 
+     * @return Id <p>容器账号Id</p>
      */
     public Long getId() {
         return this.Id;
     }
 
     /**
-     * Set 容器账号Id
-     * @param Id 容器账号Id
+     * Set <p>容器账号Id</p>
+     * @param Id <p>容器账号Id</p>
      */
     public void setId(Long Id) {
         this.Id = Id;
     }
 
     /**
-     * Get 容器账号凭据 
-     * @return Kubeconfig 容器账号凭据
+     * Get <p>容器账号凭据</p> 
+     * @return Kubeconfig <p>容器账号凭据</p>
      */
     public String getKubeconfig() {
         return this.Kubeconfig;
     }
 
     /**
-     * Set 容器账号凭据
-     * @param Kubeconfig 容器账号凭据
+     * Set <p>容器账号凭据</p>
+     * @param Kubeconfig <p>容器账号凭据</p>
      */
     public void setKubeconfig(String Kubeconfig) {
         this.Kubeconfig = Kubeconfig;
     }
 
     /**
-     * Get 托管维度。1-集群 
-     * @return ManageDimension 托管维度。1-集群
+     * Get <p>托管维度（未使用）</p> 
+     * @return ManageDimension <p>托管维度（未使用）</p>
      */
     public Long getManageDimension() {
         return this.ManageDimension;
     }
 
     /**
-     * Set 托管维度。1-集群
-     * @param ManageDimension 托管维度。1-集群
+     * Set <p>托管维度（未使用）</p>
+     * @param ManageDimension <p>托管维度（未使用）</p>
      */
     public void setManageDimension(Long ManageDimension) {
         this.ManageDimension = ManageDimension;

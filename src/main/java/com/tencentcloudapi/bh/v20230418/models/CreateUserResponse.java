@@ -24,7 +24,7 @@ import java.util.HashMap;
 public class CreateUserResponse extends AbstractModel {
 
     /**
-    * 新建用户的ID
+    * <p>新建用户的ID</p>
     */
     @SerializedName("Id")
     @Expose
@@ -38,16 +38,16 @@ public class CreateUserResponse extends AbstractModel {
     private String RequestId;
 
     /**
-     * Get 新建用户的ID 
-     * @return Id 新建用户的ID
+     * Get <p>新建用户的ID</p> 
+     * @return Id <p>新建用户的ID</p>
      */
     public Long getId() {
         return this.Id;
     }
 
     /**
-     * Set 新建用户的ID
-     * @param Id 新建用户的ID
+     * Set <p>新建用户的ID</p>
+     * @param Id <p>新建用户的ID</p>
      */
     public void setId(Long Id) {
         this.Id = Id;

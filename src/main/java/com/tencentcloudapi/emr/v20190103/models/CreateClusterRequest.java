@@ -234,6 +234,27 @@ public class CreateClusterRequest extends AbstractModel {
     private CustomMetaDBInfo [] MetaDBGroupInfo;
 
     /**
+    * <p>CFS信息</p>
+    */
+    @SerializedName("CFSVolumes")
+    @Expose
+    private CFSVolume [] CFSVolumes;
+
+    /**
+    * <p>kdc来源</p>
+    */
+    @SerializedName("KdcSource")
+    @Expose
+    private String KdcSource;
+
+    /**
+    * <p>外部kdc信息</p>
+    */
+    @SerializedName("ExternalKdcInfo")
+    @Expose
+    private ExternalKdcInfo ExternalKdcInfo;
+
+    /**
      * Get <p>EMR产品版本名称如EMR-V2.3.0 表示2.3.0版本的EMR， 当前支持产品版本名称查询：<a href="https://cloud.tencent.com/document/product/589/66338">产品版本名称</a></p> 
      * @return ProductVersion <p>EMR产品版本名称如EMR-V2.3.0 表示2.3.0版本的EMR， 当前支持产品版本名称查询：<a href="https://cloud.tencent.com/document/product/589/66338">产品版本名称</a></p>
      */
@@ -713,6 +734,54 @@ public class CreateClusterRequest extends AbstractModel {
         this.MetaDBGroupInfo = MetaDBGroupInfo;
     }
 
+    /**
+     * Get <p>CFS信息</p> 
+     * @return CFSVolumes <p>CFS信息</p>
+     */
+    public CFSVolume [] getCFSVolumes() {
+        return this.CFSVolumes;
+    }
+
+    /**
+     * Set <p>CFS信息</p>
+     * @param CFSVolumes <p>CFS信息</p>
+     */
+    public void setCFSVolumes(CFSVolume [] CFSVolumes) {
+        this.CFSVolumes = CFSVolumes;
+    }
+
+    /**
+     * Get <p>kdc来源</p> 
+     * @return KdcSource <p>kdc来源</p>
+     */
+    public String getKdcSource() {
+        return this.KdcSource;
+    }
+
+    /**
+     * Set <p>kdc来源</p>
+     * @param KdcSource <p>kdc来源</p>
+     */
+    public void setKdcSource(String KdcSource) {
+        this.KdcSource = KdcSource;
+    }
+
+    /**
+     * Get <p>外部kdc信息</p> 
+     * @return ExternalKdcInfo <p>外部kdc信息</p>
+     */
+    public ExternalKdcInfo getExternalKdcInfo() {
+        return this.ExternalKdcInfo;
+    }
+
+    /**
+     * Set <p>外部kdc信息</p>
+     * @param ExternalKdcInfo <p>外部kdc信息</p>
+     */
+    public void setExternalKdcInfo(ExternalKdcInfo ExternalKdcInfo) {
+        this.ExternalKdcInfo = ExternalKdcInfo;
+    }
+
     public CreateClusterRequest() {
     }
 
@@ -835,6 +904,18 @@ public class CreateClusterRequest extends AbstractModel {
                 this.MetaDBGroupInfo[i] = new CustomMetaDBInfo(source.MetaDBGroupInfo[i]);
             }
         }
+        if (source.CFSVolumes != null) {
+            this.CFSVolumes = new CFSVolume[source.CFSVolumes.length];
+            for (int i = 0; i < source.CFSVolumes.length; i++) {
+                this.CFSVolumes[i] = new CFSVolume(source.CFSVolumes[i]);
+            }
+        }
+        if (source.KdcSource != null) {
+            this.KdcSource = new String(source.KdcSource);
+        }
+        if (source.ExternalKdcInfo != null) {
+            this.ExternalKdcInfo = new ExternalKdcInfo(source.ExternalKdcInfo);
+        }
     }
 
 
@@ -872,6 +953,9 @@ public class CreateClusterRequest extends AbstractModel {
         this.setParamSimple(map, prefix + "WebUiVersion", this.WebUiVersion);
         this.setParamSimple(map, prefix + "EnableCbsSysEncryptFlag", this.EnableCbsSysEncryptFlag);
         this.setParamArrayObj(map, prefix + "MetaDBGroupInfo.", this.MetaDBGroupInfo);
+        this.setParamArrayObj(map, prefix + "CFSVolumes.", this.CFSVolumes);
+        this.setParamSimple(map, prefix + "KdcSource", this.KdcSource);
+        this.setParamObj(map, prefix + "ExternalKdcInfo.", this.ExternalKdcInfo);
 
     }
 }

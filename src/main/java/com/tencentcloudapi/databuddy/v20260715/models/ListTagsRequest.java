@@ -59,13 +59,6 @@ public class ListTagsRequest extends AbstractModel {
     private Long [] Types;
 
     /**
-    * <p>已废弃，请使用Keyword。关键词（可选，模糊查询标签名称，优先级高于TagNames）</p>
-    */
-    @SerializedName("KeyWord")
-    @Expose
-    private String KeyWord;
-
-    /**
     * <p>排序方式列表（可选），不传默认按 ID 降序；每项格式为 "字段名 方向"</p><p>支持字段：</p><ul><li>CreateTime：创建时间</li><li>Id：标签ID</li></ul><p>支持方向：asc（升序）、desc（降序），不区分大小写</p><p>⚠️ 字段名或方向非法时返回参数错误</p>
     */
     @SerializedName("OrderBy")
@@ -199,22 +192,6 @@ public class ListTagsRequest extends AbstractModel {
      */
     public void setTypes(Long [] Types) {
         this.Types = Types;
-    }
-
-    /**
-     * Get <p>已废弃，请使用Keyword。关键词（可选，模糊查询标签名称，优先级高于TagNames）</p> 
-     * @return KeyWord <p>已废弃，请使用Keyword。关键词（可选，模糊查询标签名称，优先级高于TagNames）</p>
-     */
-    public String getKeyWord() {
-        return this.KeyWord;
-    }
-
-    /**
-     * Set <p>已废弃，请使用Keyword。关键词（可选，模糊查询标签名称，优先级高于TagNames）</p>
-     * @param KeyWord <p>已废弃，请使用Keyword。关键词（可选，模糊查询标签名称，优先级高于TagNames）</p>
-     */
-    public void setKeyWord(String KeyWord) {
-        this.KeyWord = KeyWord;
     }
 
     /**
@@ -377,9 +354,6 @@ public class ListTagsRequest extends AbstractModel {
                 this.Types[i] = new Long(source.Types[i]);
             }
         }
-        if (source.KeyWord != null) {
-            this.KeyWord = new String(source.KeyWord);
-        }
         if (source.OrderBy != null) {
             this.OrderBy = new String[source.OrderBy.length];
             for (int i = 0; i < source.OrderBy.length; i++) {
@@ -425,7 +399,6 @@ public class ListTagsRequest extends AbstractModel {
         this.setParamArraySimple(map, prefix + "TagNames.", this.TagNames);
         this.setParamSimple(map, prefix + "Control", this.Control);
         this.setParamArraySimple(map, prefix + "Types.", this.Types);
-        this.setParamSimple(map, prefix + "KeyWord", this.KeyWord);
         this.setParamArraySimple(map, prefix + "OrderBy.", this.OrderBy);
         this.setParamArraySimple(map, prefix + "SourceTypes.", this.SourceTypes);
         this.setParamArraySimple(map, prefix + "SecurityTypes.", this.SecurityTypes);

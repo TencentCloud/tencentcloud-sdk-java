@@ -375,6 +375,41 @@ public class ClusterInstancesInfo extends AbstractModel {
     private CustomMetaDBInfo [] MetaDBGroupInfo;
 
     /**
+    * <p>是否开启实例保护</p>
+    */
+    @SerializedName("IsTerminateProtection")
+    @Expose
+    private Boolean IsTerminateProtection;
+
+    /**
+    * <p>CFS挂载信息</p>
+    */
+    @SerializedName("CFSVolumeList")
+    @Expose
+    private CFSVolumeInfo [] CFSVolumeList;
+
+    /**
+    * <p>集群是否支持多db场景</p>
+    */
+    @SerializedName("SupportMultiDB")
+    @Expose
+    private Boolean SupportMultiDB;
+
+    /**
+    * <p>元数据库信息</p>
+    */
+    @SerializedName("MetaDB")
+    @Expose
+    private String MetaDB;
+
+    /**
+    * <p>KDC来源</p>
+    */
+    @SerializedName("KdcSource")
+    @Expose
+    private String KdcSource;
+
+    /**
      * Get <p>ID号</p> 
      * @return Id <p>ID号</p>
      */
@@ -1198,6 +1233,86 @@ public class ClusterInstancesInfo extends AbstractModel {
         this.MetaDBGroupInfo = MetaDBGroupInfo;
     }
 
+    /**
+     * Get <p>是否开启实例保护</p> 
+     * @return IsTerminateProtection <p>是否开启实例保护</p>
+     */
+    public Boolean getIsTerminateProtection() {
+        return this.IsTerminateProtection;
+    }
+
+    /**
+     * Set <p>是否开启实例保护</p>
+     * @param IsTerminateProtection <p>是否开启实例保护</p>
+     */
+    public void setIsTerminateProtection(Boolean IsTerminateProtection) {
+        this.IsTerminateProtection = IsTerminateProtection;
+    }
+
+    /**
+     * Get <p>CFS挂载信息</p> 
+     * @return CFSVolumeList <p>CFS挂载信息</p>
+     */
+    public CFSVolumeInfo [] getCFSVolumeList() {
+        return this.CFSVolumeList;
+    }
+
+    /**
+     * Set <p>CFS挂载信息</p>
+     * @param CFSVolumeList <p>CFS挂载信息</p>
+     */
+    public void setCFSVolumeList(CFSVolumeInfo [] CFSVolumeList) {
+        this.CFSVolumeList = CFSVolumeList;
+    }
+
+    /**
+     * Get <p>集群是否支持多db场景</p> 
+     * @return SupportMultiDB <p>集群是否支持多db场景</p>
+     */
+    public Boolean getSupportMultiDB() {
+        return this.SupportMultiDB;
+    }
+
+    /**
+     * Set <p>集群是否支持多db场景</p>
+     * @param SupportMultiDB <p>集群是否支持多db场景</p>
+     */
+    public void setSupportMultiDB(Boolean SupportMultiDB) {
+        this.SupportMultiDB = SupportMultiDB;
+    }
+
+    /**
+     * Get <p>元数据库信息</p> 
+     * @return MetaDB <p>元数据库信息</p>
+     */
+    public String getMetaDB() {
+        return this.MetaDB;
+    }
+
+    /**
+     * Set <p>元数据库信息</p>
+     * @param MetaDB <p>元数据库信息</p>
+     */
+    public void setMetaDB(String MetaDB) {
+        this.MetaDB = MetaDB;
+    }
+
+    /**
+     * Get <p>KDC来源</p> 
+     * @return KdcSource <p>KDC来源</p>
+     */
+    public String getKdcSource() {
+        return this.KdcSource;
+    }
+
+    /**
+     * Set <p>KDC来源</p>
+     * @param KdcSource <p>KDC来源</p>
+     */
+    public void setKdcSource(String KdcSource) {
+        this.KdcSource = KdcSource;
+    }
+
     public ClusterInstancesInfo() {
     }
 
@@ -1368,6 +1483,24 @@ public class ClusterInstancesInfo extends AbstractModel {
                 this.MetaDBGroupInfo[i] = new CustomMetaDBInfo(source.MetaDBGroupInfo[i]);
             }
         }
+        if (source.IsTerminateProtection != null) {
+            this.IsTerminateProtection = new Boolean(source.IsTerminateProtection);
+        }
+        if (source.CFSVolumeList != null) {
+            this.CFSVolumeList = new CFSVolumeInfo[source.CFSVolumeList.length];
+            for (int i = 0; i < source.CFSVolumeList.length; i++) {
+                this.CFSVolumeList[i] = new CFSVolumeInfo(source.CFSVolumeList[i]);
+            }
+        }
+        if (source.SupportMultiDB != null) {
+            this.SupportMultiDB = new Boolean(source.SupportMultiDB);
+        }
+        if (source.MetaDB != null) {
+            this.MetaDB = new String(source.MetaDB);
+        }
+        if (source.KdcSource != null) {
+            this.KdcSource = new String(source.KdcSource);
+        }
     }
 
 
@@ -1424,6 +1557,11 @@ public class ClusterInstancesInfo extends AbstractModel {
         this.setParamSimple(map, prefix + "RedisId", this.RedisId);
         this.setParamSimple(map, prefix + "IsIOHungSelfRecovery", this.IsIOHungSelfRecovery);
         this.setParamArrayObj(map, prefix + "MetaDBGroupInfo.", this.MetaDBGroupInfo);
+        this.setParamSimple(map, prefix + "IsTerminateProtection", this.IsTerminateProtection);
+        this.setParamArrayObj(map, prefix + "CFSVolumeList.", this.CFSVolumeList);
+        this.setParamSimple(map, prefix + "SupportMultiDB", this.SupportMultiDB);
+        this.setParamSimple(map, prefix + "MetaDB", this.MetaDB);
+        this.setParamSimple(map, prefix + "KdcSource", this.KdcSource);
 
     }
 }

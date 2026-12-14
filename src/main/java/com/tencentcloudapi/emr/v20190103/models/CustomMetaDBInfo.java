@@ -80,6 +80,13 @@ public class CustomMetaDBInfo extends AbstractModel {
     private String LinkInstanceId;
 
     /**
+    * 
+    */
+    @SerializedName("Clustertype")
+    @Expose
+    private String Clustertype;
+
+    /**
      * Get <p>自定义MetaDB的JDBC连接，示例: jdbc:mysql://10.10.10.10:3306/dbname</p> 
      * @return MetaDataJdbcUrl <p>自定义MetaDB的JDBC连接，示例: jdbc:mysql://10.10.10.10:3306/dbname</p>
      */
@@ -207,6 +214,26 @@ public class CustomMetaDBInfo extends AbstractModel {
         this.LinkInstanceId = LinkInstanceId;
     }
 
+    /**
+     * Get  
+     * @return Clustertype 
+     * @deprecated
+     */
+    @Deprecated
+    public String getClustertype() {
+        return this.Clustertype;
+    }
+
+    /**
+     * Set 
+     * @param Clustertype 
+     * @deprecated
+     */
+    @Deprecated
+    public void setClustertype(String Clustertype) {
+        this.Clustertype = Clustertype;
+    }
+
     public CustomMetaDBInfo() {
     }
 
@@ -242,6 +269,9 @@ public class CustomMetaDBInfo extends AbstractModel {
         if (source.LinkInstanceId != null) {
             this.LinkInstanceId = new String(source.LinkInstanceId);
         }
+        if (source.Clustertype != null) {
+            this.Clustertype = new String(source.Clustertype);
+        }
     }
 
 
@@ -257,6 +287,7 @@ public class CustomMetaDBInfo extends AbstractModel {
         this.setParamArraySimple(map, prefix + "Components.", this.Components);
         this.setParamSimple(map, prefix + "DefaultMetaVersion", this.DefaultMetaVersion);
         this.setParamSimple(map, prefix + "LinkInstanceId", this.LinkInstanceId);
+        this.setParamSimple(map, prefix + "Clustertype", this.Clustertype);
 
     }
 }

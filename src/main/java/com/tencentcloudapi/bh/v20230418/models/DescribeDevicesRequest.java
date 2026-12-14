@@ -94,7 +94,7 @@ public class DescribeDevicesRequest extends AbstractModel {
     private Long [] KindSet;
 
     /**
-    * <p>资产是否包含托管账号。1，包含；0，不包含</p>
+    * <p>资产是否包含托管账号。1，包含；0，不包含</p><p>已废弃</p>
     */
     @SerializedName("ManagedAccount")
     @Expose
@@ -310,16 +310,16 @@ public class DescribeDevicesRequest extends AbstractModel {
     }
 
     /**
-     * Get <p>资产是否包含托管账号。1，包含；0，不包含</p> 
-     * @return ManagedAccount <p>资产是否包含托管账号。1，包含；0，不包含</p>
+     * Get <p>资产是否包含托管账号。1，包含；0，不包含</p><p>已废弃</p> 
+     * @return ManagedAccount <p>资产是否包含托管账号。1，包含；0，不包含</p><p>已废弃</p>
      */
     public String getManagedAccount() {
         return this.ManagedAccount;
     }
 
     /**
-     * Set <p>资产是否包含托管账号。1，包含；0，不包含</p>
-     * @param ManagedAccount <p>资产是否包含托管账号。1，包含；0，不包含</p>
+     * Set <p>资产是否包含托管账号。1，包含；0，不包含</p><p>已废弃</p>
+     * @param ManagedAccount <p>资产是否包含托管账号。1，包含；0，不包含</p><p>已废弃</p>
      */
     public void setManagedAccount(String ManagedAccount) {
         this.ManagedAccount = ManagedAccount;

@@ -115,6 +115,13 @@ public class CLSDeliverTaskInfo extends AbstractModel {
     private Long UpdateTime;
 
     /**
+    * <p>日志附加信息配置</p>
+    */
+    @SerializedName("AppendFieldConfig")
+    @Expose
+    private AppendFieldConfigInfo AppendFieldConfig;
+
+    /**
      * Get <p>任务id</p> 
      * @return TaskId <p>任务id</p>
      */
@@ -322,6 +329,22 @@ public class CLSDeliverTaskInfo extends AbstractModel {
         this.UpdateTime = UpdateTime;
     }
 
+    /**
+     * Get <p>日志附加信息配置</p> 
+     * @return AppendFieldConfig <p>日志附加信息配置</p>
+     */
+    public AppendFieldConfigInfo getAppendFieldConfig() {
+        return this.AppendFieldConfig;
+    }
+
+    /**
+     * Set <p>日志附加信息配置</p>
+     * @param AppendFieldConfig <p>日志附加信息配置</p>
+     */
+    public void setAppendFieldConfig(AppendFieldConfigInfo AppendFieldConfig) {
+        this.AppendFieldConfig = AppendFieldConfig;
+    }
+
     public CLSDeliverTaskInfo() {
     }
 
@@ -369,6 +392,9 @@ public class CLSDeliverTaskInfo extends AbstractModel {
         if (source.UpdateTime != null) {
             this.UpdateTime = new Long(source.UpdateTime);
         }
+        if (source.AppendFieldConfig != null) {
+            this.AppendFieldConfig = new AppendFieldConfigInfo(source.AppendFieldConfig);
+        }
     }
 
 
@@ -389,6 +415,7 @@ public class CLSDeliverTaskInfo extends AbstractModel {
         this.setParamSimple(map, prefix + "HasServicesLog", this.HasServicesLog);
         this.setParamSimple(map, prefix + "CreateTime", this.CreateTime);
         this.setParamSimple(map, prefix + "UpdateTime", this.UpdateTime);
+        this.setParamObj(map, prefix + "AppendFieldConfig.", this.AppendFieldConfig);
 
     }
 }

@@ -115,6 +115,13 @@ public class ImageInfoV2 extends AbstractModel {
     private String ImagePullPolicy;
 
     /**
+    * <p>用户名</p>
+    */
+    @SerializedName("UserName")
+    @Expose
+    private String UserName;
+
+    /**
      * Get <p>镜像类型</p><p>枚举值：</p><ul><li>official： 官方镜像</li><li>custom： 自定义镜像</li><li>imageUrl： 镜像地址</li></ul> 
      * @return ImageMode <p>镜像类型</p><p>枚举值：</p><ul><li>official： 官方镜像</li><li>custom： 自定义镜像</li><li>imageUrl： 镜像地址</li></ul>
      */
@@ -322,6 +329,22 @@ public class ImageInfoV2 extends AbstractModel {
         this.ImagePullPolicy = ImagePullPolicy;
     }
 
+    /**
+     * Get <p>用户名</p> 
+     * @return UserName <p>用户名</p>
+     */
+    public String getUserName() {
+        return this.UserName;
+    }
+
+    /**
+     * Set <p>用户名</p>
+     * @param UserName <p>用户名</p>
+     */
+    public void setUserName(String UserName) {
+        this.UserName = UserName;
+    }
+
     public ImageInfoV2() {
     }
 
@@ -369,6 +392,9 @@ public class ImageInfoV2 extends AbstractModel {
         if (source.ImagePullPolicy != null) {
             this.ImagePullPolicy = new String(source.ImagePullPolicy);
         }
+        if (source.UserName != null) {
+            this.UserName = new String(source.UserName);
+        }
     }
 
 
@@ -389,6 +415,7 @@ public class ImageInfoV2 extends AbstractModel {
         this.setParamSimple(map, prefix + "Password", this.Password);
         this.setParamObj(map, prefix + "ImagePullSecret.", this.ImagePullSecret);
         this.setParamSimple(map, prefix + "ImagePullPolicy", this.ImagePullPolicy);
+        this.setParamSimple(map, prefix + "UserName", this.UserName);
 
     }
 }

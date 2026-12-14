@@ -108,7 +108,7 @@ public class ModifyLDAPSettingRequest extends AbstractModel {
     private Boolean Overwrite;
 
     /**
-    * <p>同步周期，30～60000之间的整数</p>
+    * <p>同步周期</p><p>取值范围：[30, 60000]</p><p>单位：分</p>
     */
     @SerializedName("SyncPeriod")
     @Expose
@@ -363,16 +363,16 @@ public class ModifyLDAPSettingRequest extends AbstractModel {
     }
 
     /**
-     * Get <p>同步周期，30～60000之间的整数</p> 
-     * @return SyncPeriod <p>同步周期，30～60000之间的整数</p>
+     * Get <p>同步周期</p><p>取值范围：[30, 60000]</p><p>单位：分</p> 
+     * @return SyncPeriod <p>同步周期</p><p>取值范围：[30, 60000]</p><p>单位：分</p>
      */
     public Long getSyncPeriod() {
         return this.SyncPeriod;
     }
 
     /**
-     * Set <p>同步周期，30～60000之间的整数</p>
-     * @param SyncPeriod <p>同步周期，30～60000之间的整数</p>
+     * Set <p>同步周期</p><p>取值范围：[30, 60000]</p><p>单位：分</p>
+     * @param SyncPeriod <p>同步周期</p><p>取值范围：[30, 60000]</p><p>单位：分</p>
      */
     public void setSyncPeriod(Long SyncPeriod) {
         this.SyncPeriod = SyncPeriod;

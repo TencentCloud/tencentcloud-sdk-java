@@ -24,118 +24,164 @@ import java.util.HashMap;
 public class UserInfoForUserManager extends AbstractModel {
 
     /**
-    * 用户名
+    * <p>用户名</p>
     */
     @SerializedName("UserName")
     @Expose
     private String UserName;
 
     /**
-    * 用户所属的组
+    * <p>用户所属的组</p>
     */
     @SerializedName("UserGroup")
     @Expose
     private String UserGroup;
 
     /**
-    * 密码
+    * <p>密码</p>
     */
     @SerializedName("PassWord")
     @Expose
     private String PassWord;
 
     /**
-    * 备注
+    * <p>备注</p>
     */
     @SerializedName("ReMark")
     @Expose
     private String ReMark;
 
     /**
-    * 用户副组
+    * <p>用户副组</p>
     */
     @SerializedName("Groups")
     @Expose
     private String [] Groups;
 
     /**
-     * Get 用户名 
-     * @return UserName 用户名
+    * <p>密码</p>
+    */
+    @SerializedName("Password")
+    @Expose
+    private String Password;
+
+    /**
+    * <p>备注</p>
+    */
+    @SerializedName("Remark")
+    @Expose
+    private String Remark;
+
+    /**
+     * Get <p>用户名</p> 
+     * @return UserName <p>用户名</p>
      */
     public String getUserName() {
         return this.UserName;
     }
 
     /**
-     * Set 用户名
-     * @param UserName 用户名
+     * Set <p>用户名</p>
+     * @param UserName <p>用户名</p>
      */
     public void setUserName(String UserName) {
         this.UserName = UserName;
     }
 
     /**
-     * Get 用户所属的组 
-     * @return UserGroup 用户所属的组
+     * Get <p>用户所属的组</p> 
+     * @return UserGroup <p>用户所属的组</p>
      */
     public String getUserGroup() {
         return this.UserGroup;
     }
 
     /**
-     * Set 用户所属的组
-     * @param UserGroup 用户所属的组
+     * Set <p>用户所属的组</p>
+     * @param UserGroup <p>用户所属的组</p>
      */
     public void setUserGroup(String UserGroup) {
         this.UserGroup = UserGroup;
     }
 
     /**
-     * Get 密码 
-     * @return PassWord 密码
+     * Get <p>密码</p> 
+     * @return PassWord <p>密码</p>
      */
     public String getPassWord() {
         return this.PassWord;
     }
 
     /**
-     * Set 密码
-     * @param PassWord 密码
+     * Set <p>密码</p>
+     * @param PassWord <p>密码</p>
      */
     public void setPassWord(String PassWord) {
         this.PassWord = PassWord;
     }
 
     /**
-     * Get 备注 
-     * @return ReMark 备注
+     * Get <p>备注</p> 
+     * @return ReMark <p>备注</p>
      */
     public String getReMark() {
         return this.ReMark;
     }
 
     /**
-     * Set 备注
-     * @param ReMark 备注
+     * Set <p>备注</p>
+     * @param ReMark <p>备注</p>
      */
     public void setReMark(String ReMark) {
         this.ReMark = ReMark;
     }
 
     /**
-     * Get 用户副组 
-     * @return Groups 用户副组
+     * Get <p>用户副组</p> 
+     * @return Groups <p>用户副组</p>
      */
     public String [] getGroups() {
         return this.Groups;
     }
 
     /**
-     * Set 用户副组
-     * @param Groups 用户副组
+     * Set <p>用户副组</p>
+     * @param Groups <p>用户副组</p>
      */
     public void setGroups(String [] Groups) {
         this.Groups = Groups;
+    }
+
+    /**
+     * Get <p>密码</p> 
+     * @return Password <p>密码</p>
+     */
+    public String getPassword() {
+        return this.Password;
+    }
+
+    /**
+     * Set <p>密码</p>
+     * @param Password <p>密码</p>
+     */
+    public void setPassword(String Password) {
+        this.Password = Password;
+    }
+
+    /**
+     * Get <p>备注</p> 
+     * @return Remark <p>备注</p>
+     */
+    public String getRemark() {
+        return this.Remark;
+    }
+
+    /**
+     * Set <p>备注</p>
+     * @param Remark <p>备注</p>
+     */
+    public void setRemark(String Remark) {
+        this.Remark = Remark;
     }
 
     public UserInfoForUserManager() {
@@ -164,6 +210,12 @@ public class UserInfoForUserManager extends AbstractModel {
                 this.Groups[i] = new String(source.Groups[i]);
             }
         }
+        if (source.Password != null) {
+            this.Password = new String(source.Password);
+        }
+        if (source.Remark != null) {
+            this.Remark = new String(source.Remark);
+        }
     }
 
 
@@ -176,6 +228,8 @@ public class UserInfoForUserManager extends AbstractModel {
         this.setParamSimple(map, prefix + "PassWord", this.PassWord);
         this.setParamSimple(map, prefix + "ReMark", this.ReMark);
         this.setParamArraySimple(map, prefix + "Groups.", this.Groups);
+        this.setParamSimple(map, prefix + "Password", this.Password);
+        this.setParamSimple(map, prefix + "Remark", this.Remark);
 
     }
 }

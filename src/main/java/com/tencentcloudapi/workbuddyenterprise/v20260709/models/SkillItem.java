@@ -24,7 +24,7 @@ import java.util.HashMap;
 public class SkillItem extends AbstractModel {
 
     /**
-    * 技能来源：BUILTIN（内置）/ CUSTOM（自建）/ AUTHORIZED（企业授权）
+    * <p>技能来源：builtin、custom</p>
     */
     @SerializedName("Source")
     @Expose
@@ -88,30 +88,44 @@ public class SkillItem extends AbstractModel {
     private String SkillVersion;
 
     /**
-    * 创建时间，RFC3339 UTC 格式（如 2026-08-11T09:23:10Z）
+    * <p>创建时间</p><p>参数格式：YYYY-mm-dd HH:mm:ss</p>
     */
     @SerializedName("CreateTime")
     @Expose
     private String CreateTime;
 
     /**
-    * 更新时间，RFC3339 UTC 格式（如 2026-09-15T06:51:26Z）
+    * <p>更新时间</p><p>参数格式：YYYY-mm-dd HH:mm:ss</p>
     */
     @SerializedName("UpdateTime")
     @Expose
     private String UpdateTime;
 
     /**
-     * Get 技能来源：BUILTIN（内置）/ CUSTOM（自建）/ AUTHORIZED（企业授权） 
-     * @return Source 技能来源：BUILTIN（内置）/ CUSTOM（自建）/ AUTHORIZED（企业授权）
+    * <p>启停状态：enabled、disabled</p>
+    */
+    @SerializedName("Status")
+    @Expose
+    private String Status;
+
+    /**
+    * <p>扫描状态</p><p>枚举值：</p><ul><li>CHECKING： 检查中</li><li>INVALID： 失效</li><li>READY： 已准备</li></ul>
+    */
+    @SerializedName("ScanStatus")
+    @Expose
+    private String ScanStatus;
+
+    /**
+     * Get <p>技能来源：builtin、custom</p> 
+     * @return Source <p>技能来源：builtin、custom</p>
      */
     public String getSource() {
         return this.Source;
     }
 
     /**
-     * Set 技能来源：BUILTIN（内置）/ CUSTOM（自建）/ AUTHORIZED（企业授权）
-     * @param Source 技能来源：BUILTIN（内置）/ CUSTOM（自建）/ AUTHORIZED（企业授权）
+     * Set <p>技能来源：builtin、custom</p>
+     * @param Source <p>技能来源：builtin、custom</p>
      */
     public void setSource(String Source) {
         this.Source = Source;
@@ -250,35 +264,67 @@ public class SkillItem extends AbstractModel {
     }
 
     /**
-     * Get 创建时间，RFC3339 UTC 格式（如 2026-08-11T09:23:10Z） 
-     * @return CreateTime 创建时间，RFC3339 UTC 格式（如 2026-08-11T09:23:10Z）
+     * Get <p>创建时间</p><p>参数格式：YYYY-mm-dd HH:mm:ss</p> 
+     * @return CreateTime <p>创建时间</p><p>参数格式：YYYY-mm-dd HH:mm:ss</p>
      */
     public String getCreateTime() {
         return this.CreateTime;
     }
 
     /**
-     * Set 创建时间，RFC3339 UTC 格式（如 2026-08-11T09:23:10Z）
-     * @param CreateTime 创建时间，RFC3339 UTC 格式（如 2026-08-11T09:23:10Z）
+     * Set <p>创建时间</p><p>参数格式：YYYY-mm-dd HH:mm:ss</p>
+     * @param CreateTime <p>创建时间</p><p>参数格式：YYYY-mm-dd HH:mm:ss</p>
      */
     public void setCreateTime(String CreateTime) {
         this.CreateTime = CreateTime;
     }
 
     /**
-     * Get 更新时间，RFC3339 UTC 格式（如 2026-09-15T06:51:26Z） 
-     * @return UpdateTime 更新时间，RFC3339 UTC 格式（如 2026-09-15T06:51:26Z）
+     * Get <p>更新时间</p><p>参数格式：YYYY-mm-dd HH:mm:ss</p> 
+     * @return UpdateTime <p>更新时间</p><p>参数格式：YYYY-mm-dd HH:mm:ss</p>
      */
     public String getUpdateTime() {
         return this.UpdateTime;
     }
 
     /**
-     * Set 更新时间，RFC3339 UTC 格式（如 2026-09-15T06:51:26Z）
-     * @param UpdateTime 更新时间，RFC3339 UTC 格式（如 2026-09-15T06:51:26Z）
+     * Set <p>更新时间</p><p>参数格式：YYYY-mm-dd HH:mm:ss</p>
+     * @param UpdateTime <p>更新时间</p><p>参数格式：YYYY-mm-dd HH:mm:ss</p>
      */
     public void setUpdateTime(String UpdateTime) {
         this.UpdateTime = UpdateTime;
+    }
+
+    /**
+     * Get <p>启停状态：enabled、disabled</p> 
+     * @return Status <p>启停状态：enabled、disabled</p>
+     */
+    public String getStatus() {
+        return this.Status;
+    }
+
+    /**
+     * Set <p>启停状态：enabled、disabled</p>
+     * @param Status <p>启停状态：enabled、disabled</p>
+     */
+    public void setStatus(String Status) {
+        this.Status = Status;
+    }
+
+    /**
+     * Get <p>扫描状态</p><p>枚举值：</p><ul><li>CHECKING： 检查中</li><li>INVALID： 失效</li><li>READY： 已准备</li></ul> 
+     * @return ScanStatus <p>扫描状态</p><p>枚举值：</p><ul><li>CHECKING： 检查中</li><li>INVALID： 失效</li><li>READY： 已准备</li></ul>
+     */
+    public String getScanStatus() {
+        return this.ScanStatus;
+    }
+
+    /**
+     * Set <p>扫描状态</p><p>枚举值：</p><ul><li>CHECKING： 检查中</li><li>INVALID： 失效</li><li>READY： 已准备</li></ul>
+     * @param ScanStatus <p>扫描状态</p><p>枚举值：</p><ul><li>CHECKING： 检查中</li><li>INVALID： 失效</li><li>READY： 已准备</li></ul>
+     */
+    public void setScanStatus(String ScanStatus) {
+        this.ScanStatus = ScanStatus;
     }
 
     public SkillItem() {
@@ -322,6 +368,12 @@ public class SkillItem extends AbstractModel {
         if (source.UpdateTime != null) {
             this.UpdateTime = new String(source.UpdateTime);
         }
+        if (source.Status != null) {
+            this.Status = new String(source.Status);
+        }
+        if (source.ScanStatus != null) {
+            this.ScanStatus = new String(source.ScanStatus);
+        }
     }
 
 
@@ -340,6 +392,8 @@ public class SkillItem extends AbstractModel {
         this.setParamSimple(map, prefix + "SkillVersion", this.SkillVersion);
         this.setParamSimple(map, prefix + "CreateTime", this.CreateTime);
         this.setParamSimple(map, prefix + "UpdateTime", this.UpdateTime);
+        this.setParamSimple(map, prefix + "Status", this.Status);
+        this.setParamSimple(map, prefix + "ScanStatus", this.ScanStatus);
 
     }
 }

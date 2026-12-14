@@ -24,299 +24,299 @@ import java.util.HashMap;
 public class DescribeAclsRequest extends AbstractModel {
 
     /**
-    * 访问权限ID集合
+    * <p>访问权限ID集合</p>
     */
     @SerializedName("IdSet")
     @Expose
     private Long [] IdSet;
 
     /**
-    * 访问权限名称，模糊查询，最长64字符
+    * <p>访问权限名称，模糊查询，最长64字符</p>
     */
     @SerializedName("Name")
     @Expose
     private String Name;
 
     /**
-    * 分页偏移位置，默认值为0
+    * <p>分页偏移位置，默认值为0</p>
     */
     @SerializedName("Offset")
     @Expose
     private Long Offset;
 
     /**
-    * 每页条目数量，默认20，最大500
+    * <p>每页条目数量，默认20，最大500</p>
     */
     @SerializedName("Limit")
     @Expose
     private Long Limit;
 
     /**
-    * 是否根据Name进行精确查询，默认值false
+    * <p>是否根据Name进行精确查询，默认值false</p>
     */
     @SerializedName("Exact")
     @Expose
     private Boolean Exact;
 
     /**
-    * 有访问权限的用户ID集合
+    * <p>有访问权限的用户ID集合</p>
     */
     @SerializedName("AuthorizedUserIdSet")
     @Expose
     private Long [] AuthorizedUserIdSet;
 
     /**
-    * 有访问权限的资产ID集合
+    * <p>有访问权限的资产ID集合</p>
     */
     @SerializedName("AuthorizedDeviceIdSet")
     @Expose
     private Long [] AuthorizedDeviceIdSet;
 
     /**
-    * 有访问权限的应用资产ID集合
+    * <p>有访问权限的应用资产ID集合</p>
     */
     @SerializedName("AuthorizedAppAssetIdSet")
     @Expose
     private Long [] AuthorizedAppAssetIdSet;
 
     /**
-    * 访问权限状态，1 - 已生效，2 - 未生效，3 - 已过期
+    * <p>访问权限状态</p><p>枚举值：</p><ul><li>0： 所有状态</li><li>1： 已生效</li><li>2： 未生效</li><li>3： 已过期</li></ul><p>默认值：0</p>
     */
     @SerializedName("Status")
     @Expose
     private Long Status;
 
     /**
-    * 访问权限状态，1 - 已生效，2 - 未生效，3 - 已过期
+    * <p>访问权限状态，1 - 已生效，2 - 未生效，3 - 已过期</p>
     */
     @SerializedName("StatusSet")
     @Expose
     private Long [] StatusSet;
 
     /**
-    * 部门ID，用于过滤属于某个部门的访问权限
+    * <p>部门ID，用于过滤属于某个部门的访问权限</p>
     */
     @SerializedName("DepartmentId")
     @Expose
     private String DepartmentId;
 
     /**
-    * 是否根据AuthorizedDeviceIdSet,对资产账号进行精确匹配，默认false, 设置true时，确保AuthorizedDeviceIdSet只有一个元素
+    * <p>是否根据AuthorizedDeviceIdSet,对资产账号进行精确匹配，默认false, 设置true时，确保AuthorizedDeviceIdSet只有一个元素</p>
     */
     @SerializedName("ExactAccount")
     @Expose
     private Boolean ExactAccount;
 
     /**
-    * 过滤数组
+    * <p>过滤数组</p>
     */
     @SerializedName("Filters")
     @Expose
     private Filter [] Filters;
 
     /**
-     * Get 访问权限ID集合 
-     * @return IdSet 访问权限ID集合
+     * Get <p>访问权限ID集合</p> 
+     * @return IdSet <p>访问权限ID集合</p>
      */
     public Long [] getIdSet() {
         return this.IdSet;
     }
 
     /**
-     * Set 访问权限ID集合
-     * @param IdSet 访问权限ID集合
+     * Set <p>访问权限ID集合</p>
+     * @param IdSet <p>访问权限ID集合</p>
      */
     public void setIdSet(Long [] IdSet) {
         this.IdSet = IdSet;
     }
 
     /**
-     * Get 访问权限名称，模糊查询，最长64字符 
-     * @return Name 访问权限名称，模糊查询，最长64字符
+     * Get <p>访问权限名称，模糊查询，最长64字符</p> 
+     * @return Name <p>访问权限名称，模糊查询，最长64字符</p>
      */
     public String getName() {
         return this.Name;
     }
 
     /**
-     * Set 访问权限名称，模糊查询，最长64字符
-     * @param Name 访问权限名称，模糊查询，最长64字符
+     * Set <p>访问权限名称，模糊查询，最长64字符</p>
+     * @param Name <p>访问权限名称，模糊查询，最长64字符</p>
      */
     public void setName(String Name) {
         this.Name = Name;
     }
 
     /**
-     * Get 分页偏移位置，默认值为0 
-     * @return Offset 分页偏移位置，默认值为0
+     * Get <p>分页偏移位置，默认值为0</p> 
+     * @return Offset <p>分页偏移位置，默认值为0</p>
      */
     public Long getOffset() {
         return this.Offset;
     }
 
     /**
-     * Set 分页偏移位置，默认值为0
-     * @param Offset 分页偏移位置，默认值为0
+     * Set <p>分页偏移位置，默认值为0</p>
+     * @param Offset <p>分页偏移位置，默认值为0</p>
      */
     public void setOffset(Long Offset) {
         this.Offset = Offset;
     }
 
     /**
-     * Get 每页条目数量，默认20，最大500 
-     * @return Limit 每页条目数量，默认20，最大500
+     * Get <p>每页条目数量，默认20，最大500</p> 
+     * @return Limit <p>每页条目数量，默认20，最大500</p>
      */
     public Long getLimit() {
         return this.Limit;
     }
 
     /**
-     * Set 每页条目数量，默认20，最大500
-     * @param Limit 每页条目数量，默认20，最大500
+     * Set <p>每页条目数量，默认20，最大500</p>
+     * @param Limit <p>每页条目数量，默认20，最大500</p>
      */
     public void setLimit(Long Limit) {
         this.Limit = Limit;
     }
 
     /**
-     * Get 是否根据Name进行精确查询，默认值false 
-     * @return Exact 是否根据Name进行精确查询，默认值false
+     * Get <p>是否根据Name进行精确查询，默认值false</p> 
+     * @return Exact <p>是否根据Name进行精确查询，默认值false</p>
      */
     public Boolean getExact() {
         return this.Exact;
     }
 
     /**
-     * Set 是否根据Name进行精确查询，默认值false
-     * @param Exact 是否根据Name进行精确查询，默认值false
+     * Set <p>是否根据Name进行精确查询，默认值false</p>
+     * @param Exact <p>是否根据Name进行精确查询，默认值false</p>
      */
     public void setExact(Boolean Exact) {
         this.Exact = Exact;
     }
 
     /**
-     * Get 有访问权限的用户ID集合 
-     * @return AuthorizedUserIdSet 有访问权限的用户ID集合
+     * Get <p>有访问权限的用户ID集合</p> 
+     * @return AuthorizedUserIdSet <p>有访问权限的用户ID集合</p>
      */
     public Long [] getAuthorizedUserIdSet() {
         return this.AuthorizedUserIdSet;
     }
 
     /**
-     * Set 有访问权限的用户ID集合
-     * @param AuthorizedUserIdSet 有访问权限的用户ID集合
+     * Set <p>有访问权限的用户ID集合</p>
+     * @param AuthorizedUserIdSet <p>有访问权限的用户ID集合</p>
      */
     public void setAuthorizedUserIdSet(Long [] AuthorizedUserIdSet) {
         this.AuthorizedUserIdSet = AuthorizedUserIdSet;
     }
 
     /**
-     * Get 有访问权限的资产ID集合 
-     * @return AuthorizedDeviceIdSet 有访问权限的资产ID集合
+     * Get <p>有访问权限的资产ID集合</p> 
+     * @return AuthorizedDeviceIdSet <p>有访问权限的资产ID集合</p>
      */
     public Long [] getAuthorizedDeviceIdSet() {
         return this.AuthorizedDeviceIdSet;
     }
 
     /**
-     * Set 有访问权限的资产ID集合
-     * @param AuthorizedDeviceIdSet 有访问权限的资产ID集合
+     * Set <p>有访问权限的资产ID集合</p>
+     * @param AuthorizedDeviceIdSet <p>有访问权限的资产ID集合</p>
      */
     public void setAuthorizedDeviceIdSet(Long [] AuthorizedDeviceIdSet) {
         this.AuthorizedDeviceIdSet = AuthorizedDeviceIdSet;
     }
 
     /**
-     * Get 有访问权限的应用资产ID集合 
-     * @return AuthorizedAppAssetIdSet 有访问权限的应用资产ID集合
+     * Get <p>有访问权限的应用资产ID集合</p> 
+     * @return AuthorizedAppAssetIdSet <p>有访问权限的应用资产ID集合</p>
      */
     public Long [] getAuthorizedAppAssetIdSet() {
         return this.AuthorizedAppAssetIdSet;
     }
 
     /**
-     * Set 有访问权限的应用资产ID集合
-     * @param AuthorizedAppAssetIdSet 有访问权限的应用资产ID集合
+     * Set <p>有访问权限的应用资产ID集合</p>
+     * @param AuthorizedAppAssetIdSet <p>有访问权限的应用资产ID集合</p>
      */
     public void setAuthorizedAppAssetIdSet(Long [] AuthorizedAppAssetIdSet) {
         this.AuthorizedAppAssetIdSet = AuthorizedAppAssetIdSet;
     }
 
     /**
-     * Get 访问权限状态，1 - 已生效，2 - 未生效，3 - 已过期 
-     * @return Status 访问权限状态，1 - 已生效，2 - 未生效，3 - 已过期
+     * Get <p>访问权限状态</p><p>枚举值：</p><ul><li>0： 所有状态</li><li>1： 已生效</li><li>2： 未生效</li><li>3： 已过期</li></ul><p>默认值：0</p> 
+     * @return Status <p>访问权限状态</p><p>枚举值：</p><ul><li>0： 所有状态</li><li>1： 已生效</li><li>2： 未生效</li><li>3： 已过期</li></ul><p>默认值：0</p>
      */
     public Long getStatus() {
         return this.Status;
     }
 
     /**
-     * Set 访问权限状态，1 - 已生效，2 - 未生效，3 - 已过期
-     * @param Status 访问权限状态，1 - 已生效，2 - 未生效，3 - 已过期
+     * Set <p>访问权限状态</p><p>枚举值：</p><ul><li>0： 所有状态</li><li>1： 已生效</li><li>2： 未生效</li><li>3： 已过期</li></ul><p>默认值：0</p>
+     * @param Status <p>访问权限状态</p><p>枚举值：</p><ul><li>0： 所有状态</li><li>1： 已生效</li><li>2： 未生效</li><li>3： 已过期</li></ul><p>默认值：0</p>
      */
     public void setStatus(Long Status) {
         this.Status = Status;
     }
 
     /**
-     * Get 访问权限状态，1 - 已生效，2 - 未生效，3 - 已过期 
-     * @return StatusSet 访问权限状态，1 - 已生效，2 - 未生效，3 - 已过期
+     * Get <p>访问权限状态，1 - 已生效，2 - 未生效，3 - 已过期</p> 
+     * @return StatusSet <p>访问权限状态，1 - 已生效，2 - 未生效，3 - 已过期</p>
      */
     public Long [] getStatusSet() {
         return this.StatusSet;
     }
 
     /**
-     * Set 访问权限状态，1 - 已生效，2 - 未生效，3 - 已过期
-     * @param StatusSet 访问权限状态，1 - 已生效，2 - 未生效，3 - 已过期
+     * Set <p>访问权限状态，1 - 已生效，2 - 未生效，3 - 已过期</p>
+     * @param StatusSet <p>访问权限状态，1 - 已生效，2 - 未生效，3 - 已过期</p>
      */
     public void setStatusSet(Long [] StatusSet) {
         this.StatusSet = StatusSet;
     }
 
     /**
-     * Get 部门ID，用于过滤属于某个部门的访问权限 
-     * @return DepartmentId 部门ID，用于过滤属于某个部门的访问权限
+     * Get <p>部门ID，用于过滤属于某个部门的访问权限</p> 
+     * @return DepartmentId <p>部门ID，用于过滤属于某个部门的访问权限</p>
      */
     public String getDepartmentId() {
         return this.DepartmentId;
     }
 
     /**
-     * Set 部门ID，用于过滤属于某个部门的访问权限
-     * @param DepartmentId 部门ID，用于过滤属于某个部门的访问权限
+     * Set <p>部门ID，用于过滤属于某个部门的访问权限</p>
+     * @param DepartmentId <p>部门ID，用于过滤属于某个部门的访问权限</p>
      */
     public void setDepartmentId(String DepartmentId) {
         this.DepartmentId = DepartmentId;
     }
 
     /**
-     * Get 是否根据AuthorizedDeviceIdSet,对资产账号进行精确匹配，默认false, 设置true时，确保AuthorizedDeviceIdSet只有一个元素 
-     * @return ExactAccount 是否根据AuthorizedDeviceIdSet,对资产账号进行精确匹配，默认false, 设置true时，确保AuthorizedDeviceIdSet只有一个元素
+     * Get <p>是否根据AuthorizedDeviceIdSet,对资产账号进行精确匹配，默认false, 设置true时，确保AuthorizedDeviceIdSet只有一个元素</p> 
+     * @return ExactAccount <p>是否根据AuthorizedDeviceIdSet,对资产账号进行精确匹配，默认false, 设置true时，确保AuthorizedDeviceIdSet只有一个元素</p>
      */
     public Boolean getExactAccount() {
         return this.ExactAccount;
     }
 
     /**
-     * Set 是否根据AuthorizedDeviceIdSet,对资产账号进行精确匹配，默认false, 设置true时，确保AuthorizedDeviceIdSet只有一个元素
-     * @param ExactAccount 是否根据AuthorizedDeviceIdSet,对资产账号进行精确匹配，默认false, 设置true时，确保AuthorizedDeviceIdSet只有一个元素
+     * Set <p>是否根据AuthorizedDeviceIdSet,对资产账号进行精确匹配，默认false, 设置true时，确保AuthorizedDeviceIdSet只有一个元素</p>
+     * @param ExactAccount <p>是否根据AuthorizedDeviceIdSet,对资产账号进行精确匹配，默认false, 设置true时，确保AuthorizedDeviceIdSet只有一个元素</p>
      */
     public void setExactAccount(Boolean ExactAccount) {
         this.ExactAccount = ExactAccount;
     }
 
     /**
-     * Get 过滤数组 
-     * @return Filters 过滤数组
+     * Get <p>过滤数组</p> 
+     * @return Filters <p>过滤数组</p>
      */
     public Filter [] getFilters() {
         return this.Filters;
     }
 
     /**
-     * Set 过滤数组
-     * @param Filters 过滤数组
+     * Set <p>过滤数组</p>
+     * @param Filters <p>过滤数组</p>
      */
     public void setFilters(Filter [] Filters) {
         this.Filters = Filters;

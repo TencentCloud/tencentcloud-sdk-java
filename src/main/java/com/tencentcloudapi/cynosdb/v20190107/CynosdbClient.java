@@ -2217,6 +2217,17 @@ public class CynosdbClient extends AbstractClient{
     }
 
     /**
+     *更换SSL证书
+     * @param req ModifySSLRequest
+     * @return ModifySSLResponse
+     * @throws TencentCloudSDKException
+     */
+    public ModifySSLResponse ModifySSL(ModifySSLRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "ModifySSL", ModifySSLResponse.class);
+    }
+
+    /**
      *修改serverless策略
      * @param req ModifyServerlessStrategyRequest
      * @return ModifyServerlessStrategyResponse

@@ -24,437 +24,437 @@ import java.util.HashMap;
 public class SearchSessionRequest extends AbstractModel {
 
     /**
-    * 内部Ip
+    * <p>内部Ip</p>
     */
     @SerializedName("PrivateIp")
     @Expose
     private String PrivateIp;
 
     /**
-    * 外部Ip
+    * <p>外部Ip</p>
     */
     @SerializedName("PublicIp")
     @Expose
     private String PublicIp;
 
     /**
-    * 用户名，长度不超过20
+    * <p>用户名，长度不超过20</p>
     */
     @SerializedName("UserName")
     @Expose
     private String UserName;
 
     /**
-    * 账号，长度不超过64
+    * <p>账号，长度不超过64</p>
     */
     @SerializedName("Account")
     @Expose
     private String Account;
 
     /**
-    * 来源Ip
+    * <p>来源Ip</p>
     */
     @SerializedName("FromIp")
     @Expose
     private String FromIp;
 
     /**
-    * 搜索区间的开始时间。若入参是Id，则非必传，否则为必传。
+    * <p>搜索区间的开始时间。若入参是Id，则非必传，否则为必传。</p>
     */
     @SerializedName("StartTime")
     @Expose
     private String StartTime;
 
     /**
-    * 搜索区间的结束时间
+    * <p>搜索区间的结束时间</p>
     */
     @SerializedName("EndTime")
     @Expose
     private String EndTime;
 
     /**
-    * 会话协议类型，只能是1、2、3或4 对应关系为1-tui 2-gui 3-file 4-数据库。若入参是Id，则非必传，否则为必传。
+    * <p>会话协议类型，只能是1、2、3或4 对应关系为1-tui 2-gui 3-file 4-数据库。若入参是Id，则非必传，否则为必传。</p>
     */
     @SerializedName("Kind")
     @Expose
     private Long Kind;
 
     /**
-    * 偏移量
+    * <p>偏移量</p>
     */
     @SerializedName("Offset")
     @Expose
     private Long Offset;
 
     /**
-    * 分页的页内记录数，默认为20，最大200
+    * <p>分页的页内记录数，默认为20，最大200</p>
     */
     @SerializedName("Limit")
     @Expose
     private Long Limit;
 
     /**
-    * 姓名，长度不超过20
+    * <p>姓名，长度不超过20</p>
     */
     @SerializedName("RealName")
     @Expose
     private String RealName;
 
     /**
-    * 主机名，长度不超过64
+    * <p>主机名，长度不超过64</p>
     */
     @SerializedName("DeviceName")
     @Expose
     private String DeviceName;
 
     /**
-    * 状态，1为活跃，2为结束，3为强制离线，4为其他错误，5暂停会话
+    * <p>状态，1为活跃，2为结束，3为强制离线，4为其他错误，5暂停会话</p>
     */
     @SerializedName("Status")
     @Expose
     private Long Status;
 
     /**
-    * 状态，1为活跃，2为结束，3为强制离线
+    * <p>状态，1为活跃，2为结束，3为强制离线</p>
     */
     @SerializedName("StatusSet")
     @Expose
     private Long [] StatusSet;
 
     /**
-    * 若入参为Id，则其他入参字段不作为搜索依据，仅按照Id来搜索会话
+    * <p>会话Id</p><p>若该字段有设置值，则其他入参字段不作为搜索依据，仅按照入参Id作为过滤条件搜索会话</p>
     */
     @SerializedName("Id")
     @Expose
     private String Id;
 
     /**
-    * 应用资产类型, 1-web
+    * <p>应用资产类型, 1-web</p>
     */
     @SerializedName("AppAssetKindSet")
     @Expose
     private Long [] AppAssetKindSet;
 
     /**
-    * 应用资产Url
+    * <p>应用资产Url</p>
     */
     @SerializedName("AppAssetUrl")
     @Expose
     private String AppAssetUrl;
 
     /**
-    * 资产类型
+    * <p>资产类型</p>
     */
     @SerializedName("DeviceKind")
     @Expose
     private String DeviceKind;
 
     /**
-    * 资产类型 Linux, EKS,TKE
+    * <p>资产类型 Linux, EKS,TKE</p>
     */
     @SerializedName("DeviceKindSet")
     @Expose
     private String [] DeviceKindSet;
 
     /**
-     * Get 内部Ip 
-     * @return PrivateIp 内部Ip
+     * Get <p>内部Ip</p> 
+     * @return PrivateIp <p>内部Ip</p>
      */
     public String getPrivateIp() {
         return this.PrivateIp;
     }
 
     /**
-     * Set 内部Ip
-     * @param PrivateIp 内部Ip
+     * Set <p>内部Ip</p>
+     * @param PrivateIp <p>内部Ip</p>
      */
     public void setPrivateIp(String PrivateIp) {
         this.PrivateIp = PrivateIp;
     }
 
     /**
-     * Get 外部Ip 
-     * @return PublicIp 外部Ip
+     * Get <p>外部Ip</p> 
+     * @return PublicIp <p>外部Ip</p>
      */
     public String getPublicIp() {
         return this.PublicIp;
     }
 
     /**
-     * Set 外部Ip
-     * @param PublicIp 外部Ip
+     * Set <p>外部Ip</p>
+     * @param PublicIp <p>外部Ip</p>
      */
     public void setPublicIp(String PublicIp) {
         this.PublicIp = PublicIp;
     }
 
     /**
-     * Get 用户名，长度不超过20 
-     * @return UserName 用户名，长度不超过20
+     * Get <p>用户名，长度不超过20</p> 
+     * @return UserName <p>用户名，长度不超过20</p>
      */
     public String getUserName() {
         return this.UserName;
     }
 
     /**
-     * Set 用户名，长度不超过20
-     * @param UserName 用户名，长度不超过20
+     * Set <p>用户名，长度不超过20</p>
+     * @param UserName <p>用户名，长度不超过20</p>
      */
     public void setUserName(String UserName) {
         this.UserName = UserName;
     }
 
     /**
-     * Get 账号，长度不超过64 
-     * @return Account 账号，长度不超过64
+     * Get <p>账号，长度不超过64</p> 
+     * @return Account <p>账号，长度不超过64</p>
      */
     public String getAccount() {
         return this.Account;
     }
 
     /**
-     * Set 账号，长度不超过64
-     * @param Account 账号，长度不超过64
+     * Set <p>账号，长度不超过64</p>
+     * @param Account <p>账号，长度不超过64</p>
      */
     public void setAccount(String Account) {
         this.Account = Account;
     }
 
     /**
-     * Get 来源Ip 
-     * @return FromIp 来源Ip
+     * Get <p>来源Ip</p> 
+     * @return FromIp <p>来源Ip</p>
      */
     public String getFromIp() {
         return this.FromIp;
     }
 
     /**
-     * Set 来源Ip
-     * @param FromIp 来源Ip
+     * Set <p>来源Ip</p>
+     * @param FromIp <p>来源Ip</p>
      */
     public void setFromIp(String FromIp) {
         this.FromIp = FromIp;
     }
 
     /**
-     * Get 搜索区间的开始时间。若入参是Id，则非必传，否则为必传。 
-     * @return StartTime 搜索区间的开始时间。若入参是Id，则非必传，否则为必传。
+     * Get <p>搜索区间的开始时间。若入参是Id，则非必传，否则为必传。</p> 
+     * @return StartTime <p>搜索区间的开始时间。若入参是Id，则非必传，否则为必传。</p>
      */
     public String getStartTime() {
         return this.StartTime;
     }
 
     /**
-     * Set 搜索区间的开始时间。若入参是Id，则非必传，否则为必传。
-     * @param StartTime 搜索区间的开始时间。若入参是Id，则非必传，否则为必传。
+     * Set <p>搜索区间的开始时间。若入参是Id，则非必传，否则为必传。</p>
+     * @param StartTime <p>搜索区间的开始时间。若入参是Id，则非必传，否则为必传。</p>
      */
     public void setStartTime(String StartTime) {
         this.StartTime = StartTime;
     }
 
     /**
-     * Get 搜索区间的结束时间 
-     * @return EndTime 搜索区间的结束时间
+     * Get <p>搜索区间的结束时间</p> 
+     * @return EndTime <p>搜索区间的结束时间</p>
      */
     public String getEndTime() {
         return this.EndTime;
     }
 
     /**
-     * Set 搜索区间的结束时间
-     * @param EndTime 搜索区间的结束时间
+     * Set <p>搜索区间的结束时间</p>
+     * @param EndTime <p>搜索区间的结束时间</p>
      */
     public void setEndTime(String EndTime) {
         this.EndTime = EndTime;
     }
 
     /**
-     * Get 会话协议类型，只能是1、2、3或4 对应关系为1-tui 2-gui 3-file 4-数据库。若入参是Id，则非必传，否则为必传。 
-     * @return Kind 会话协议类型，只能是1、2、3或4 对应关系为1-tui 2-gui 3-file 4-数据库。若入参是Id，则非必传，否则为必传。
+     * Get <p>会话协议类型，只能是1、2、3或4 对应关系为1-tui 2-gui 3-file 4-数据库。若入参是Id，则非必传，否则为必传。</p> 
+     * @return Kind <p>会话协议类型，只能是1、2、3或4 对应关系为1-tui 2-gui 3-file 4-数据库。若入参是Id，则非必传，否则为必传。</p>
      */
     public Long getKind() {
         return this.Kind;
     }
 
     /**
-     * Set 会话协议类型，只能是1、2、3或4 对应关系为1-tui 2-gui 3-file 4-数据库。若入参是Id，则非必传，否则为必传。
-     * @param Kind 会话协议类型，只能是1、2、3或4 对应关系为1-tui 2-gui 3-file 4-数据库。若入参是Id，则非必传，否则为必传。
+     * Set <p>会话协议类型，只能是1、2、3或4 对应关系为1-tui 2-gui 3-file 4-数据库。若入参是Id，则非必传，否则为必传。</p>
+     * @param Kind <p>会话协议类型，只能是1、2、3或4 对应关系为1-tui 2-gui 3-file 4-数据库。若入参是Id，则非必传，否则为必传。</p>
      */
     public void setKind(Long Kind) {
         this.Kind = Kind;
     }
 
     /**
-     * Get 偏移量 
-     * @return Offset 偏移量
+     * Get <p>偏移量</p> 
+     * @return Offset <p>偏移量</p>
      */
     public Long getOffset() {
         return this.Offset;
     }
 
     /**
-     * Set 偏移量
-     * @param Offset 偏移量
+     * Set <p>偏移量</p>
+     * @param Offset <p>偏移量</p>
      */
     public void setOffset(Long Offset) {
         this.Offset = Offset;
     }
 
     /**
-     * Get 分页的页内记录数，默认为20，最大200 
-     * @return Limit 分页的页内记录数，默认为20，最大200
+     * Get <p>分页的页内记录数，默认为20，最大200</p> 
+     * @return Limit <p>分页的页内记录数，默认为20，最大200</p>
      */
     public Long getLimit() {
         return this.Limit;
     }
 
     /**
-     * Set 分页的页内记录数，默认为20，最大200
-     * @param Limit 分页的页内记录数，默认为20，最大200
+     * Set <p>分页的页内记录数，默认为20，最大200</p>
+     * @param Limit <p>分页的页内记录数，默认为20，最大200</p>
      */
     public void setLimit(Long Limit) {
         this.Limit = Limit;
     }
 
     /**
-     * Get 姓名，长度不超过20 
-     * @return RealName 姓名，长度不超过20
+     * Get <p>姓名，长度不超过20</p> 
+     * @return RealName <p>姓名，长度不超过20</p>
      */
     public String getRealName() {
         return this.RealName;
     }
 
     /**
-     * Set 姓名，长度不超过20
-     * @param RealName 姓名，长度不超过20
+     * Set <p>姓名，长度不超过20</p>
+     * @param RealName <p>姓名，长度不超过20</p>
      */
     public void setRealName(String RealName) {
         this.RealName = RealName;
     }
 
     /**
-     * Get 主机名，长度不超过64 
-     * @return DeviceName 主机名，长度不超过64
+     * Get <p>主机名，长度不超过64</p> 
+     * @return DeviceName <p>主机名，长度不超过64</p>
      */
     public String getDeviceName() {
         return this.DeviceName;
     }
 
     /**
-     * Set 主机名，长度不超过64
-     * @param DeviceName 主机名，长度不超过64
+     * Set <p>主机名，长度不超过64</p>
+     * @param DeviceName <p>主机名，长度不超过64</p>
      */
     public void setDeviceName(String DeviceName) {
         this.DeviceName = DeviceName;
     }
 
     /**
-     * Get 状态，1为活跃，2为结束，3为强制离线，4为其他错误，5暂停会话 
-     * @return Status 状态，1为活跃，2为结束，3为强制离线，4为其他错误，5暂停会话
+     * Get <p>状态，1为活跃，2为结束，3为强制离线，4为其他错误，5暂停会话</p> 
+     * @return Status <p>状态，1为活跃，2为结束，3为强制离线，4为其他错误，5暂停会话</p>
      */
     public Long getStatus() {
         return this.Status;
     }
 
     /**
-     * Set 状态，1为活跃，2为结束，3为强制离线，4为其他错误，5暂停会话
-     * @param Status 状态，1为活跃，2为结束，3为强制离线，4为其他错误，5暂停会话
+     * Set <p>状态，1为活跃，2为结束，3为强制离线，4为其他错误，5暂停会话</p>
+     * @param Status <p>状态，1为活跃，2为结束，3为强制离线，4为其他错误，5暂停会话</p>
      */
     public void setStatus(Long Status) {
         this.Status = Status;
     }
 
     /**
-     * Get 状态，1为活跃，2为结束，3为强制离线 
-     * @return StatusSet 状态，1为活跃，2为结束，3为强制离线
+     * Get <p>状态，1为活跃，2为结束，3为强制离线</p> 
+     * @return StatusSet <p>状态，1为活跃，2为结束，3为强制离线</p>
      */
     public Long [] getStatusSet() {
         return this.StatusSet;
     }
 
     /**
-     * Set 状态，1为活跃，2为结束，3为强制离线
-     * @param StatusSet 状态，1为活跃，2为结束，3为强制离线
+     * Set <p>状态，1为活跃，2为结束，3为强制离线</p>
+     * @param StatusSet <p>状态，1为活跃，2为结束，3为强制离线</p>
      */
     public void setStatusSet(Long [] StatusSet) {
         this.StatusSet = StatusSet;
     }
 
     /**
-     * Get 若入参为Id，则其他入参字段不作为搜索依据，仅按照Id来搜索会话 
-     * @return Id 若入参为Id，则其他入参字段不作为搜索依据，仅按照Id来搜索会话
+     * Get <p>会话Id</p><p>若该字段有设置值，则其他入参字段不作为搜索依据，仅按照入参Id作为过滤条件搜索会话</p> 
+     * @return Id <p>会话Id</p><p>若该字段有设置值，则其他入参字段不作为搜索依据，仅按照入参Id作为过滤条件搜索会话</p>
      */
     public String getId() {
         return this.Id;
     }
 
     /**
-     * Set 若入参为Id，则其他入参字段不作为搜索依据，仅按照Id来搜索会话
-     * @param Id 若入参为Id，则其他入参字段不作为搜索依据，仅按照Id来搜索会话
+     * Set <p>会话Id</p><p>若该字段有设置值，则其他入参字段不作为搜索依据，仅按照入参Id作为过滤条件搜索会话</p>
+     * @param Id <p>会话Id</p><p>若该字段有设置值，则其他入参字段不作为搜索依据，仅按照入参Id作为过滤条件搜索会话</p>
      */
     public void setId(String Id) {
         this.Id = Id;
     }
 
     /**
-     * Get 应用资产类型, 1-web 
-     * @return AppAssetKindSet 应用资产类型, 1-web
+     * Get <p>应用资产类型, 1-web</p> 
+     * @return AppAssetKindSet <p>应用资产类型, 1-web</p>
      */
     public Long [] getAppAssetKindSet() {
         return this.AppAssetKindSet;
     }
 
     /**
-     * Set 应用资产类型, 1-web
-     * @param AppAssetKindSet 应用资产类型, 1-web
+     * Set <p>应用资产类型, 1-web</p>
+     * @param AppAssetKindSet <p>应用资产类型, 1-web</p>
      */
     public void setAppAssetKindSet(Long [] AppAssetKindSet) {
         this.AppAssetKindSet = AppAssetKindSet;
     }
 
     /**
-     * Get 应用资产Url 
-     * @return AppAssetUrl 应用资产Url
+     * Get <p>应用资产Url</p> 
+     * @return AppAssetUrl <p>应用资产Url</p>
      */
     public String getAppAssetUrl() {
         return this.AppAssetUrl;
     }
 
     /**
-     * Set 应用资产Url
-     * @param AppAssetUrl 应用资产Url
+     * Set <p>应用资产Url</p>
+     * @param AppAssetUrl <p>应用资产Url</p>
      */
     public void setAppAssetUrl(String AppAssetUrl) {
         this.AppAssetUrl = AppAssetUrl;
     }
 
     /**
-     * Get 资产类型 
-     * @return DeviceKind 资产类型
+     * Get <p>资产类型</p> 
+     * @return DeviceKind <p>资产类型</p>
      */
     public String getDeviceKind() {
         return this.DeviceKind;
     }
 
     /**
-     * Set 资产类型
-     * @param DeviceKind 资产类型
+     * Set <p>资产类型</p>
+     * @param DeviceKind <p>资产类型</p>
      */
     public void setDeviceKind(String DeviceKind) {
         this.DeviceKind = DeviceKind;
     }
 
     /**
-     * Get 资产类型 Linux, EKS,TKE 
-     * @return DeviceKindSet 资产类型 Linux, EKS,TKE
+     * Get <p>资产类型 Linux, EKS,TKE</p> 
+     * @return DeviceKindSet <p>资产类型 Linux, EKS,TKE</p>
      */
     public String [] getDeviceKindSet() {
         return this.DeviceKindSet;
     }
 
     /**
-     * Set 资产类型 Linux, EKS,TKE
-     * @param DeviceKindSet 资产类型 Linux, EKS,TKE
+     * Set <p>资产类型 Linux, EKS,TKE</p>
+     * @param DeviceKindSet <p>资产类型 Linux, EKS,TKE</p>
      */
     public void setDeviceKindSet(String [] DeviceKindSet) {
         this.DeviceKindSet = DeviceKindSet;

@@ -129,7 +129,7 @@ public class SearchFileResult extends AbstractModel {
     private String Protocol;
 
     /**
-    * <p>文件大小</p>
+    * <p>文件大小</p><p>单位：Byte</p>
     */
     @SerializedName("Size")
     @Expose
@@ -418,16 +418,16 @@ public class SearchFileResult extends AbstractModel {
     }
 
     /**
-     * Get <p>文件大小</p> 
-     * @return Size <p>文件大小</p>
+     * Get <p>文件大小</p><p>单位：Byte</p> 
+     * @return Size <p>文件大小</p><p>单位：Byte</p>
      */
     public Long getSize() {
         return this.Size;
     }
 
     /**
-     * Set <p>文件大小</p>
-     * @param Size <p>文件大小</p>
+     * Set <p>文件大小</p><p>单位：Byte</p>
+     * @param Size <p>文件大小</p><p>单位：Byte</p>
      */
     public void setSize(Long Size) {
         this.Size = Size;

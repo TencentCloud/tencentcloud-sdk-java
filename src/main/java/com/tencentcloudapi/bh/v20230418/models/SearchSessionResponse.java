@@ -24,14 +24,14 @@ import java.util.HashMap;
 public class SearchSessionResponse extends AbstractModel {
 
     /**
-    * 记录数
+    * <p>记录数</p>
     */
     @SerializedName("TotalCount")
     @Expose
     private Long TotalCount;
 
     /**
-    * 会话信息列表
+    * <p>会话信息列表</p>
     */
     @SerializedName("SessionSet")
     @Expose
@@ -45,32 +45,32 @@ public class SearchSessionResponse extends AbstractModel {
     private String RequestId;
 
     /**
-     * Get 记录数 
-     * @return TotalCount 记录数
+     * Get <p>记录数</p> 
+     * @return TotalCount <p>记录数</p>
      */
     public Long getTotalCount() {
         return this.TotalCount;
     }
 
     /**
-     * Set 记录数
-     * @param TotalCount 记录数
+     * Set <p>记录数</p>
+     * @param TotalCount <p>记录数</p>
      */
     public void setTotalCount(Long TotalCount) {
         this.TotalCount = TotalCount;
     }
 
     /**
-     * Get 会话信息列表 
-     * @return SessionSet 会话信息列表
+     * Get <p>会话信息列表</p> 
+     * @return SessionSet <p>会话信息列表</p>
      */
     public SessionResult [] getSessionSet() {
         return this.SessionSet;
     }
 
     /**
-     * Set 会话信息列表
-     * @param SessionSet 会话信息列表
+     * Set <p>会话信息列表</p>
+     * @param SessionSet <p>会话信息列表</p>
      */
     public void setSessionSet(SessionResult [] SessionSet) {
         this.SessionSet = SessionSet;

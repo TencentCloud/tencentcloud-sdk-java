@@ -23,6 +23,29 @@ import java.util.HashMap;
 
 public class DescribeRabbitMQPrometheusEndpointRequest extends AbstractModel {
 
+    /**
+    * <p>RabbitMQ 实例 ID，形如 amqp-xxxxxxxx</p>
+    */
+    @SerializedName("InstanceId")
+    @Expose
+    private String InstanceId;
+
+    /**
+     * Get <p>RabbitMQ 实例 ID，形如 amqp-xxxxxxxx</p> 
+     * @return InstanceId <p>RabbitMQ 实例 ID，形如 amqp-xxxxxxxx</p>
+     */
+    public String getInstanceId() {
+        return this.InstanceId;
+    }
+
+    /**
+     * Set <p>RabbitMQ 实例 ID，形如 amqp-xxxxxxxx</p>
+     * @param InstanceId <p>RabbitMQ 实例 ID，形如 amqp-xxxxxxxx</p>
+     */
+    public void setInstanceId(String InstanceId) {
+        this.InstanceId = InstanceId;
+    }
+
     public DescribeRabbitMQPrometheusEndpointRequest() {
     }
 
@@ -31,6 +54,9 @@ public class DescribeRabbitMQPrometheusEndpointRequest extends AbstractModel {
      *       and any explicit key, i.e Foo, set via .setFoo("value") will be a deep copy.
      */
     public DescribeRabbitMQPrometheusEndpointRequest(DescribeRabbitMQPrometheusEndpointRequest source) {
+        if (source.InstanceId != null) {
+            this.InstanceId = new String(source.InstanceId);
+        }
     }
 
 
@@ -38,6 +64,7 @@ public class DescribeRabbitMQPrometheusEndpointRequest extends AbstractModel {
      * Internal implementation, normal users should not use it.
      */
     public void toMap(HashMap<String, String> map, String prefix) {
+        this.setParamSimple(map, prefix + "InstanceId", this.InstanceId);
 
     }
 }

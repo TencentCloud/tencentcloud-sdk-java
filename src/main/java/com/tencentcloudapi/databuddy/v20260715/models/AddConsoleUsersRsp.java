@@ -24,23 +24,23 @@ import java.util.HashMap;
 public class AddConsoleUsersRsp extends AbstractModel {
 
     /**
-    * 操作是否成功
+    * <p>操作是否成功</p>
     */
     @SerializedName("Status")
     @Expose
     private Boolean Status;
 
     /**
-     * Get 操作是否成功 
-     * @return Status 操作是否成功
+     * Get <p>操作是否成功</p> 
+     * @return Status <p>操作是否成功</p>
      */
     public Boolean getStatus() {
         return this.Status;
     }
 
     /**
-     * Set 操作是否成功
-     * @param Status 操作是否成功
+     * Set <p>操作是否成功</p>
+     * @param Status <p>操作是否成功</p>
      */
     public void setStatus(Boolean Status) {
         this.Status = Status;

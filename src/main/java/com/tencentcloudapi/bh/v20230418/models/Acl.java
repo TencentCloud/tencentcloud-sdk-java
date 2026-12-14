@@ -24,838 +24,828 @@ import java.util.HashMap;
 public class Acl extends AbstractModel {
 
     /**
-    * 访问权限ID
+    * <p>访问权限ID</p>
     */
     @SerializedName("Id")
     @Expose
     private Long Id;
 
     /**
-    * 访问权限名称
+    * <p>访问权限名称</p>
     */
     @SerializedName("Name")
     @Expose
     private String Name;
 
     /**
-    * 是否开启磁盘映射
+    * <p>是否开启磁盘映射</p>
     */
     @SerializedName("AllowDiskRedirect")
     @Expose
     private Boolean AllowDiskRedirect;
 
     /**
-    * 是否开启剪贴板文件上行
+    * <p>是否开启剪贴板文件上行</p>
     */
     @SerializedName("AllowClipFileUp")
     @Expose
     private Boolean AllowClipFileUp;
 
     /**
-    * 是否开启剪贴板文件下行
+    * <p>是否开启剪贴板文件下行</p>
     */
     @SerializedName("AllowClipFileDown")
     @Expose
     private Boolean AllowClipFileDown;
 
     /**
-    * 是否开启剪贴板文本（目前含图片）上行
+    * <p>是否开启剪贴板文本（目前含图片）上行</p>
     */
     @SerializedName("AllowClipTextUp")
     @Expose
     private Boolean AllowClipTextUp;
 
     /**
-    * 是否开启剪贴板文本（目前含图片）下行
+    * <p>是否开启剪贴板文本（目前含图片）下行</p>
     */
     @SerializedName("AllowClipTextDown")
     @Expose
     private Boolean AllowClipTextDown;
 
     /**
-    * 是否开启文件传输上传
+    * <p>是否开启文件传输上传</p>
     */
     @SerializedName("AllowFileUp")
     @Expose
     private Boolean AllowFileUp;
 
     /**
-    * 文件传输上传大小限制（预留参数，暂未启用）
+    * <p>文件传输上传大小限制（预留参数，暂未启用）</p><p>单位：Byte</p>
     */
     @SerializedName("MaxFileUpSize")
     @Expose
     private Long MaxFileUpSize;
 
     /**
-    * 是否开启文件传输下载
+    * <p>是否开启文件传输下载</p>
     */
     @SerializedName("AllowFileDown")
     @Expose
     private Boolean AllowFileDown;
 
     /**
-    * 文件传输下载大小限制（预留参数，暂未启用）
+    * <p>文件传输下载大小限制（预留参数，暂未启用）</p><p>单位：Byte</p>
     */
     @SerializedName("MaxFileDownSize")
     @Expose
     private Long MaxFileDownSize;
 
     /**
-    * 是否允许任意账号登录
+    * <p>是否允许任意账号登录</p>
     */
     @SerializedName("AllowAnyAccount")
     @Expose
     private Boolean AllowAnyAccount;
 
     /**
-    * 关联的用户列表
+    * <p>关联的用户列表</p>
     */
     @SerializedName("UserSet")
     @Expose
     private User [] UserSet;
 
     /**
-    * 关联的用户组列表
+    * <p>关联的用户组列表</p>
     */
     @SerializedName("UserGroupSet")
     @Expose
     private Group [] UserGroupSet;
 
     /**
-    * 关联的资产列表
+    * <p>关联的资产列表</p>
     */
     @SerializedName("DeviceSet")
     @Expose
     private Device [] DeviceSet;
 
     /**
-    * 关联的资产组列表
+    * <p>关联的资产组列表</p>
     */
     @SerializedName("DeviceGroupSet")
     @Expose
     private Group [] DeviceGroupSet;
 
     /**
-    * 关联的账号列表
+    * <p>关联的账号列表</p>
     */
     @SerializedName("AccountSet")
     @Expose
     private String [] AccountSet;
 
     /**
-    * 关联的高危命令模板列表
+    * <p>关联的高危命令模板列表</p>
     */
     @SerializedName("CmdTemplateSet")
     @Expose
     private CmdTemplate [] CmdTemplateSet;
 
     /**
-    * 是否开启 RDP 磁盘映射文件上传
+    * <p>是否开启 RDP 磁盘映射文件上传</p>
     */
     @SerializedName("AllowDiskFileUp")
     @Expose
     private Boolean AllowDiskFileUp;
 
     /**
-    * 是否开启 RDP 磁盘映射文件下载
+    * <p>是否开启 RDP 磁盘映射文件下载</p>
     */
     @SerializedName("AllowDiskFileDown")
     @Expose
     private Boolean AllowDiskFileDown;
 
     /**
-    * 是否开启 rz sz 文件上传
+    * <p>是否开启 rz sz 文件上传</p>
     */
     @SerializedName("AllowShellFileUp")
     @Expose
     private Boolean AllowShellFileUp;
 
     /**
-    * 是否开启 rz sz 文件下载
+    * <p>是否开启 rz sz 文件下载</p>
     */
     @SerializedName("AllowShellFileDown")
     @Expose
     private Boolean AllowShellFileDown;
 
     /**
-    * 是否开启 SFTP 文件删除
+    * <p>是否开启 SFTP 文件删除</p>
     */
     @SerializedName("AllowFileDel")
     @Expose
     private Boolean AllowFileDel;
 
     /**
-    * 访问权限生效时间，如:"2021-09-22T00:00:00+00:00"
-生效、失效时间不填则访问权限长期有效
+    * <p>访问权限生效时间，如:&quot;2021-09-22T00:00:00+00:00&quot;<br>生效、失效时间不填则访问权限长期有效</p>
     */
     @SerializedName("ValidateFrom")
     @Expose
     private String ValidateFrom;
 
     /**
-    * 访问权限失效时间，如:"2021-09-23T00:00:00+00:00"
-生效、失效时间不填则访问权限长期有效
+    * <p>访问权限失效时间，如:&quot;2021-09-23T00:00:00+00:00&quot;<br>生效、失效时间不填则访问权限长期有效</p>
     */
     @SerializedName("ValidateTo")
     @Expose
     private String ValidateTo;
 
     /**
-    * 访问权限状态，1 - 已生效，2 - 未生效，3 - 已过期
+    * <p>访问权限状态，1 - 已生效，2 - 未生效，3 - 已过期</p>
     */
     @SerializedName("Status")
     @Expose
     private Long Status;
 
     /**
-    * 所属部门的信息
+    * <p>所属部门的信息</p>
     */
     @SerializedName("Department")
     @Expose
     private Department Department;
 
     /**
-    * 是否允许使用访问串，默认允许
+    * <p>是否允许使用访问串，默认允许</p>
     */
     @SerializedName("AllowAccessCredential")
     @Expose
     private Boolean AllowAccessCredential;
 
     /**
-    * 关联的数据库高危命令列表
+    * <p>关联的数据库高危命令列表</p>
     */
     @SerializedName("ACTemplateSet")
     @Expose
     private ACTemplate [] ACTemplateSet;
 
     /**
-    * 关联的白命令命令
+    * <p>关联的白命令命令</p>
     */
     @SerializedName("WhiteCmds")
     @Expose
     private String [] WhiteCmds;
 
     /**
-    * 是否允许记录键盘
+    * <p>是否允许记录键盘</p>
     */
     @SerializedName("AllowKeyboardLogger")
     @Expose
     private Boolean AllowKeyboardLogger;
 
     /**
-    * 关联的应用资产列表
+    * <p>关联的应用资产列表</p>
     */
     @SerializedName("AppAssetSet")
     @Expose
     private AppAsset [] AppAssetSet;
 
     /**
-    * 权限类型 0-默认普通权限 1-工单权限,2-权限工单权限
+    * <p>权限类型 0-默认普通权限 1-工单权限,2-权限工单权限</p>
     */
     @SerializedName("AclType")
     @Expose
     private Long AclType;
 
     /**
-    * 权限所属工单id
+    * <p>权限所属工单id</p>
     */
     @SerializedName("TicketId")
     @Expose
     private String TicketId;
 
     /**
-    * 权限所属工单名称
+    * <p>权限所属工单名称</p>
     */
     @SerializedName("TicketName")
     @Expose
     private String TicketName;
 
     /**
-    * 访问串有效期最大时长，秒数，允许使用访问串时需大于0且必须为86400整数倍
+    * <p>访问串有效期最大时长，秒数，允许使用访问串时需大于0且必须为86400整数倍</p>
     */
     @SerializedName("MaxAccessCredentialDuration")
     @Expose
     private Long MaxAccessCredentialDuration;
 
     /**
-     * Get 访问权限ID 
-     * @return Id 访问权限ID
+     * Get <p>访问权限ID</p> 
+     * @return Id <p>访问权限ID</p>
      */
     public Long getId() {
         return this.Id;
     }
 
     /**
-     * Set 访问权限ID
-     * @param Id 访问权限ID
+     * Set <p>访问权限ID</p>
+     * @param Id <p>访问权限ID</p>
      */
     public void setId(Long Id) {
         this.Id = Id;
     }
 
     /**
-     * Get 访问权限名称 
-     * @return Name 访问权限名称
+     * Get <p>访问权限名称</p> 
+     * @return Name <p>访问权限名称</p>
      */
     public String getName() {
         return this.Name;
     }
 
     /**
-     * Set 访问权限名称
-     * @param Name 访问权限名称
+     * Set <p>访问权限名称</p>
+     * @param Name <p>访问权限名称</p>
      */
     public void setName(String Name) {
         this.Name = Name;
     }
 
     /**
-     * Get 是否开启磁盘映射 
-     * @return AllowDiskRedirect 是否开启磁盘映射
+     * Get <p>是否开启磁盘映射</p> 
+     * @return AllowDiskRedirect <p>是否开启磁盘映射</p>
      */
     public Boolean getAllowDiskRedirect() {
         return this.AllowDiskRedirect;
     }
 
     /**
-     * Set 是否开启磁盘映射
-     * @param AllowDiskRedirect 是否开启磁盘映射
+     * Set <p>是否开启磁盘映射</p>
+     * @param AllowDiskRedirect <p>是否开启磁盘映射</p>
      */
     public void setAllowDiskRedirect(Boolean AllowDiskRedirect) {
         this.AllowDiskRedirect = AllowDiskRedirect;
     }
 
     /**
-     * Get 是否开启剪贴板文件上行 
-     * @return AllowClipFileUp 是否开启剪贴板文件上行
+     * Get <p>是否开启剪贴板文件上行</p> 
+     * @return AllowClipFileUp <p>是否开启剪贴板文件上行</p>
      */
     public Boolean getAllowClipFileUp() {
         return this.AllowClipFileUp;
     }
 
     /**
-     * Set 是否开启剪贴板文件上行
-     * @param AllowClipFileUp 是否开启剪贴板文件上行
+     * Set <p>是否开启剪贴板文件上行</p>
+     * @param AllowClipFileUp <p>是否开启剪贴板文件上行</p>
      */
     public void setAllowClipFileUp(Boolean AllowClipFileUp) {
         this.AllowClipFileUp = AllowClipFileUp;
     }
 
     /**
-     * Get 是否开启剪贴板文件下行 
-     * @return AllowClipFileDown 是否开启剪贴板文件下行
+     * Get <p>是否开启剪贴板文件下行</p> 
+     * @return AllowClipFileDown <p>是否开启剪贴板文件下行</p>
      */
     public Boolean getAllowClipFileDown() {
         return this.AllowClipFileDown;
     }
 
     /**
-     * Set 是否开启剪贴板文件下行
-     * @param AllowClipFileDown 是否开启剪贴板文件下行
+     * Set <p>是否开启剪贴板文件下行</p>
+     * @param AllowClipFileDown <p>是否开启剪贴板文件下行</p>
      */
     public void setAllowClipFileDown(Boolean AllowClipFileDown) {
         this.AllowClipFileDown = AllowClipFileDown;
     }
 
     /**
-     * Get 是否开启剪贴板文本（目前含图片）上行 
-     * @return AllowClipTextUp 是否开启剪贴板文本（目前含图片）上行
+     * Get <p>是否开启剪贴板文本（目前含图片）上行</p> 
+     * @return AllowClipTextUp <p>是否开启剪贴板文本（目前含图片）上行</p>
      */
     public Boolean getAllowClipTextUp() {
         return this.AllowClipTextUp;
     }
 
     /**
-     * Set 是否开启剪贴板文本（目前含图片）上行
-     * @param AllowClipTextUp 是否开启剪贴板文本（目前含图片）上行
+     * Set <p>是否开启剪贴板文本（目前含图片）上行</p>
+     * @param AllowClipTextUp <p>是否开启剪贴板文本（目前含图片）上行</p>
      */
     public void setAllowClipTextUp(Boolean AllowClipTextUp) {
         this.AllowClipTextUp = AllowClipTextUp;
     }
 
     /**
-     * Get 是否开启剪贴板文本（目前含图片）下行 
-     * @return AllowClipTextDown 是否开启剪贴板文本（目前含图片）下行
+     * Get <p>是否开启剪贴板文本（目前含图片）下行</p> 
+     * @return AllowClipTextDown <p>是否开启剪贴板文本（目前含图片）下行</p>
      */
     public Boolean getAllowClipTextDown() {
         return this.AllowClipTextDown;
     }
 
     /**
-     * Set 是否开启剪贴板文本（目前含图片）下行
-     * @param AllowClipTextDown 是否开启剪贴板文本（目前含图片）下行
+     * Set <p>是否开启剪贴板文本（目前含图片）下行</p>
+     * @param AllowClipTextDown <p>是否开启剪贴板文本（目前含图片）下行</p>
      */
     public void setAllowClipTextDown(Boolean AllowClipTextDown) {
         this.AllowClipTextDown = AllowClipTextDown;
     }
 
     /**
-     * Get 是否开启文件传输上传 
-     * @return AllowFileUp 是否开启文件传输上传
+     * Get <p>是否开启文件传输上传</p> 
+     * @return AllowFileUp <p>是否开启文件传输上传</p>
      */
     public Boolean getAllowFileUp() {
         return this.AllowFileUp;
     }
 
     /**
-     * Set 是否开启文件传输上传
-     * @param AllowFileUp 是否开启文件传输上传
+     * Set <p>是否开启文件传输上传</p>
+     * @param AllowFileUp <p>是否开启文件传输上传</p>
      */
     public void setAllowFileUp(Boolean AllowFileUp) {
         this.AllowFileUp = AllowFileUp;
     }
 
     /**
-     * Get 文件传输上传大小限制（预留参数，暂未启用） 
-     * @return MaxFileUpSize 文件传输上传大小限制（预留参数，暂未启用）
+     * Get <p>文件传输上传大小限制（预留参数，暂未启用）</p><p>单位：Byte</p> 
+     * @return MaxFileUpSize <p>文件传输上传大小限制（预留参数，暂未启用）</p><p>单位：Byte</p>
      */
     public Long getMaxFileUpSize() {
         return this.MaxFileUpSize;
     }
 
     /**
-     * Set 文件传输上传大小限制（预留参数，暂未启用）
-     * @param MaxFileUpSize 文件传输上传大小限制（预留参数，暂未启用）
+     * Set <p>文件传输上传大小限制（预留参数，暂未启用）</p><p>单位：Byte</p>
+     * @param MaxFileUpSize <p>文件传输上传大小限制（预留参数，暂未启用）</p><p>单位：Byte</p>
      */
     public void setMaxFileUpSize(Long MaxFileUpSize) {
         this.MaxFileUpSize = MaxFileUpSize;
     }
 
     /**
-     * Get 是否开启文件传输下载 
-     * @return AllowFileDown 是否开启文件传输下载
+     * Get <p>是否开启文件传输下载</p> 
+     * @return AllowFileDown <p>是否开启文件传输下载</p>
      */
     public Boolean getAllowFileDown() {
         return this.AllowFileDown;
     }
 
     /**
-     * Set 是否开启文件传输下载
-     * @param AllowFileDown 是否开启文件传输下载
+     * Set <p>是否开启文件传输下载</p>
+     * @param AllowFileDown <p>是否开启文件传输下载</p>
      */
     public void setAllowFileDown(Boolean AllowFileDown) {
         this.AllowFileDown = AllowFileDown;
     }
 
     /**
-     * Get 文件传输下载大小限制（预留参数，暂未启用） 
-     * @return MaxFileDownSize 文件传输下载大小限制（预留参数，暂未启用）
+     * Get <p>文件传输下载大小限制（预留参数，暂未启用）</p><p>单位：Byte</p> 
+     * @return MaxFileDownSize <p>文件传输下载大小限制（预留参数，暂未启用）</p><p>单位：Byte</p>
      */
     public Long getMaxFileDownSize() {
         return this.MaxFileDownSize;
     }
 
     /**
-     * Set 文件传输下载大小限制（预留参数，暂未启用）
-     * @param MaxFileDownSize 文件传输下载大小限制（预留参数，暂未启用）
+     * Set <p>文件传输下载大小限制（预留参数，暂未启用）</p><p>单位：Byte</p>
+     * @param MaxFileDownSize <p>文件传输下载大小限制（预留参数，暂未启用）</p><p>单位：Byte</p>
      */
     public void setMaxFileDownSize(Long MaxFileDownSize) {
         this.MaxFileDownSize = MaxFileDownSize;
     }
 
     /**
-     * Get 是否允许任意账号登录 
-     * @return AllowAnyAccount 是否允许任意账号登录
+     * Get <p>是否允许任意账号登录</p> 
+     * @return AllowAnyAccount <p>是否允许任意账号登录</p>
      */
     public Boolean getAllowAnyAccount() {
         return this.AllowAnyAccount;
     }
 
     /**
-     * Set 是否允许任意账号登录
-     * @param AllowAnyAccount 是否允许任意账号登录
+     * Set <p>是否允许任意账号登录</p>
+     * @param AllowAnyAccount <p>是否允许任意账号登录</p>
      */
     public void setAllowAnyAccount(Boolean AllowAnyAccount) {
         this.AllowAnyAccount = AllowAnyAccount;
     }
 
     /**
-     * Get 关联的用户列表 
-     * @return UserSet 关联的用户列表
+     * Get <p>关联的用户列表</p> 
+     * @return UserSet <p>关联的用户列表</p>
      */
     public User [] getUserSet() {
         return this.UserSet;
     }
 
     /**
-     * Set 关联的用户列表
-     * @param UserSet 关联的用户列表
+     * Set <p>关联的用户列表</p>
+     * @param UserSet <p>关联的用户列表</p>
      */
     public void setUserSet(User [] UserSet) {
         this.UserSet = UserSet;
     }
 
     /**
-     * Get 关联的用户组列表 
-     * @return UserGroupSet 关联的用户组列表
+     * Get <p>关联的用户组列表</p> 
+     * @return UserGroupSet <p>关联的用户组列表</p>
      */
     public Group [] getUserGroupSet() {
         return this.UserGroupSet;
     }
 
     /**
-     * Set 关联的用户组列表
-     * @param UserGroupSet 关联的用户组列表
+     * Set <p>关联的用户组列表</p>
+     * @param UserGroupSet <p>关联的用户组列表</p>
      */
     public void setUserGroupSet(Group [] UserGroupSet) {
         this.UserGroupSet = UserGroupSet;
     }
 
     /**
-     * Get 关联的资产列表 
-     * @return DeviceSet 关联的资产列表
+     * Get <p>关联的资产列表</p> 
+     * @return DeviceSet <p>关联的资产列表</p>
      */
     public Device [] getDeviceSet() {
         return this.DeviceSet;
     }
 
     /**
-     * Set 关联的资产列表
-     * @param DeviceSet 关联的资产列表
+     * Set <p>关联的资产列表</p>
+     * @param DeviceSet <p>关联的资产列表</p>
      */
     public void setDeviceSet(Device [] DeviceSet) {
         this.DeviceSet = DeviceSet;
     }
 
     /**
-     * Get 关联的资产组列表 
-     * @return DeviceGroupSet 关联的资产组列表
+     * Get <p>关联的资产组列表</p> 
+     * @return DeviceGroupSet <p>关联的资产组列表</p>
      */
     public Group [] getDeviceGroupSet() {
         return this.DeviceGroupSet;
     }
 
     /**
-     * Set 关联的资产组列表
-     * @param DeviceGroupSet 关联的资产组列表
+     * Set <p>关联的资产组列表</p>
+     * @param DeviceGroupSet <p>关联的资产组列表</p>
      */
     public void setDeviceGroupSet(Group [] DeviceGroupSet) {
         this.DeviceGroupSet = DeviceGroupSet;
     }
 
     /**
-     * Get 关联的账号列表 
-     * @return AccountSet 关联的账号列表
+     * Get <p>关联的账号列表</p> 
+     * @return AccountSet <p>关联的账号列表</p>
      */
     public String [] getAccountSet() {
         return this.AccountSet;
     }
 
     /**
-     * Set 关联的账号列表
-     * @param AccountSet 关联的账号列表
+     * Set <p>关联的账号列表</p>
+     * @param AccountSet <p>关联的账号列表</p>
      */
     public void setAccountSet(String [] AccountSet) {
         this.AccountSet = AccountSet;
     }
 
     /**
-     * Get 关联的高危命令模板列表 
-     * @return CmdTemplateSet 关联的高危命令模板列表
+     * Get <p>关联的高危命令模板列表</p> 
+     * @return CmdTemplateSet <p>关联的高危命令模板列表</p>
      */
     public CmdTemplate [] getCmdTemplateSet() {
         return this.CmdTemplateSet;
     }
 
     /**
-     * Set 关联的高危命令模板列表
-     * @param CmdTemplateSet 关联的高危命令模板列表
+     * Set <p>关联的高危命令模板列表</p>
+     * @param CmdTemplateSet <p>关联的高危命令模板列表</p>
      */
     public void setCmdTemplateSet(CmdTemplate [] CmdTemplateSet) {
         this.CmdTemplateSet = CmdTemplateSet;
     }
 
     /**
-     * Get 是否开启 RDP 磁盘映射文件上传 
-     * @return AllowDiskFileUp 是否开启 RDP 磁盘映射文件上传
+     * Get <p>是否开启 RDP 磁盘映射文件上传</p> 
+     * @return AllowDiskFileUp <p>是否开启 RDP 磁盘映射文件上传</p>
      */
     public Boolean getAllowDiskFileUp() {
         return this.AllowDiskFileUp;
     }
 
     /**
-     * Set 是否开启 RDP 磁盘映射文件上传
-     * @param AllowDiskFileUp 是否开启 RDP 磁盘映射文件上传
+     * Set <p>是否开启 RDP 磁盘映射文件上传</p>
+     * @param AllowDiskFileUp <p>是否开启 RDP 磁盘映射文件上传</p>
      */
     public void setAllowDiskFileUp(Boolean AllowDiskFileUp) {
         this.AllowDiskFileUp = AllowDiskFileUp;
     }
 
     /**
-     * Get 是否开启 RDP 磁盘映射文件下载 
-     * @return AllowDiskFileDown 是否开启 RDP 磁盘映射文件下载
+     * Get <p>是否开启 RDP 磁盘映射文件下载</p> 
+     * @return AllowDiskFileDown <p>是否开启 RDP 磁盘映射文件下载</p>
      */
     public Boolean getAllowDiskFileDown() {
         return this.AllowDiskFileDown;
     }
 
     /**
-     * Set 是否开启 RDP 磁盘映射文件下载
-     * @param AllowDiskFileDown 是否开启 RDP 磁盘映射文件下载
+     * Set <p>是否开启 RDP 磁盘映射文件下载</p>
+     * @param AllowDiskFileDown <p>是否开启 RDP 磁盘映射文件下载</p>
      */
     public void setAllowDiskFileDown(Boolean AllowDiskFileDown) {
         this.AllowDiskFileDown = AllowDiskFileDown;
     }
 
     /**
-     * Get 是否开启 rz sz 文件上传 
-     * @return AllowShellFileUp 是否开启 rz sz 文件上传
+     * Get <p>是否开启 rz sz 文件上传</p> 
+     * @return AllowShellFileUp <p>是否开启 rz sz 文件上传</p>
      */
     public Boolean getAllowShellFileUp() {
         return this.AllowShellFileUp;
     }
 
     /**
-     * Set 是否开启 rz sz 文件上传
-     * @param AllowShellFileUp 是否开启 rz sz 文件上传
+     * Set <p>是否开启 rz sz 文件上传</p>
+     * @param AllowShellFileUp <p>是否开启 rz sz 文件上传</p>
      */
     public void setAllowShellFileUp(Boolean AllowShellFileUp) {
         this.AllowShellFileUp = AllowShellFileUp;
     }
 
     /**
-     * Get 是否开启 rz sz 文件下载 
-     * @return AllowShellFileDown 是否开启 rz sz 文件下载
+     * Get <p>是否开启 rz sz 文件下载</p> 
+     * @return AllowShellFileDown <p>是否开启 rz sz 文件下载</p>
      */
     public Boolean getAllowShellFileDown() {
         return this.AllowShellFileDown;
     }
 
     /**
-     * Set 是否开启 rz sz 文件下载
-     * @param AllowShellFileDown 是否开启 rz sz 文件下载
+     * Set <p>是否开启 rz sz 文件下载</p>
+     * @param AllowShellFileDown <p>是否开启 rz sz 文件下载</p>
      */
     public void setAllowShellFileDown(Boolean AllowShellFileDown) {
         this.AllowShellFileDown = AllowShellFileDown;
     }
 
     /**
-     * Get 是否开启 SFTP 文件删除 
-     * @return AllowFileDel 是否开启 SFTP 文件删除
+     * Get <p>是否开启 SFTP 文件删除</p> 
+     * @return AllowFileDel <p>是否开启 SFTP 文件删除</p>
      */
     public Boolean getAllowFileDel() {
         return this.AllowFileDel;
     }
 
     /**
-     * Set 是否开启 SFTP 文件删除
-     * @param AllowFileDel 是否开启 SFTP 文件删除
+     * Set <p>是否开启 SFTP 文件删除</p>
+     * @param AllowFileDel <p>是否开启 SFTP 文件删除</p>
      */
     public void setAllowFileDel(Boolean AllowFileDel) {
         this.AllowFileDel = AllowFileDel;
     }
 
     /**
-     * Get 访问权限生效时间，如:"2021-09-22T00:00:00+00:00"
-生效、失效时间不填则访问权限长期有效 
-     * @return ValidateFrom 访问权限生效时间，如:"2021-09-22T00:00:00+00:00"
-生效、失效时间不填则访问权限长期有效
+     * Get <p>访问权限生效时间，如:&quot;2021-09-22T00:00:00+00:00&quot;<br>生效、失效时间不填则访问权限长期有效</p> 
+     * @return ValidateFrom <p>访问权限生效时间，如:&quot;2021-09-22T00:00:00+00:00&quot;<br>生效、失效时间不填则访问权限长期有效</p>
      */
     public String getValidateFrom() {
         return this.ValidateFrom;
     }
 
     /**
-     * Set 访问权限生效时间，如:"2021-09-22T00:00:00+00:00"
-生效、失效时间不填则访问权限长期有效
-     * @param ValidateFrom 访问权限生效时间，如:"2021-09-22T00:00:00+00:00"
-生效、失效时间不填则访问权限长期有效
+     * Set <p>访问权限生效时间，如:&quot;2021-09-22T00:00:00+00:00&quot;<br>生效、失效时间不填则访问权限长期有效</p>
+     * @param ValidateFrom <p>访问权限生效时间，如:&quot;2021-09-22T00:00:00+00:00&quot;<br>生效、失效时间不填则访问权限长期有效</p>
      */
     public void setValidateFrom(String ValidateFrom) {
         this.ValidateFrom = ValidateFrom;
     }
 
     /**
-     * Get 访问权限失效时间，如:"2021-09-23T00:00:00+00:00"
-生效、失效时间不填则访问权限长期有效 
-     * @return ValidateTo 访问权限失效时间，如:"2021-09-23T00:00:00+00:00"
-生效、失效时间不填则访问权限长期有效
+     * Get <p>访问权限失效时间，如:&quot;2021-09-23T00:00:00+00:00&quot;<br>生效、失效时间不填则访问权限长期有效</p> 
+     * @return ValidateTo <p>访问权限失效时间，如:&quot;2021-09-23T00:00:00+00:00&quot;<br>生效、失效时间不填则访问权限长期有效</p>
      */
     public String getValidateTo() {
         return this.ValidateTo;
     }
 
     /**
-     * Set 访问权限失效时间，如:"2021-09-23T00:00:00+00:00"
-生效、失效时间不填则访问权限长期有效
-     * @param ValidateTo 访问权限失效时间，如:"2021-09-23T00:00:00+00:00"
-生效、失效时间不填则访问权限长期有效
+     * Set <p>访问权限失效时间，如:&quot;2021-09-23T00:00:00+00:00&quot;<br>生效、失效时间不填则访问权限长期有效</p>
+     * @param ValidateTo <p>访问权限失效时间，如:&quot;2021-09-23T00:00:00+00:00&quot;<br>生效、失效时间不填则访问权限长期有效</p>
      */
     public void setValidateTo(String ValidateTo) {
         this.ValidateTo = ValidateTo;
     }
 
     /**
-     * Get 访问权限状态，1 - 已生效，2 - 未生效，3 - 已过期 
-     * @return Status 访问权限状态，1 - 已生效，2 - 未生效，3 - 已过期
+     * Get <p>访问权限状态，1 - 已生效，2 - 未生效，3 - 已过期</p> 
+     * @return Status <p>访问权限状态，1 - 已生效，2 - 未生效，3 - 已过期</p>
      */
     public Long getStatus() {
         return this.Status;
     }
 
     /**
-     * Set 访问权限状态，1 - 已生效，2 - 未生效，3 - 已过期
-     * @param Status 访问权限状态，1 - 已生效，2 - 未生效，3 - 已过期
+     * Set <p>访问权限状态，1 - 已生效，2 - 未生效，3 - 已过期</p>
+     * @param Status <p>访问权限状态，1 - 已生效，2 - 未生效，3 - 已过期</p>
      */
     public void setStatus(Long Status) {
         this.Status = Status;
     }
 
     /**
-     * Get 所属部门的信息 
-     * @return Department 所属部门的信息
+     * Get <p>所属部门的信息</p> 
+     * @return Department <p>所属部门的信息</p>
      */
     public Department getDepartment() {
         return this.Department;
     }
 
     /**
-     * Set 所属部门的信息
-     * @param Department 所属部门的信息
+     * Set <p>所属部门的信息</p>
+     * @param Department <p>所属部门的信息</p>
      */
     public void setDepartment(Department Department) {
         this.Department = Department;
     }
 
     /**
-     * Get 是否允许使用访问串，默认允许 
-     * @return AllowAccessCredential 是否允许使用访问串，默认允许
+     * Get <p>是否允许使用访问串，默认允许</p> 
+     * @return AllowAccessCredential <p>是否允许使用访问串，默认允许</p>
      */
     public Boolean getAllowAccessCredential() {
         return this.AllowAccessCredential;
     }
 
     /**
-     * Set 是否允许使用访问串，默认允许
-     * @param AllowAccessCredential 是否允许使用访问串，默认允许
+     * Set <p>是否允许使用访问串，默认允许</p>
+     * @param AllowAccessCredential <p>是否允许使用访问串，默认允许</p>
      */
     public void setAllowAccessCredential(Boolean AllowAccessCredential) {
         this.AllowAccessCredential = AllowAccessCredential;
     }
 
     /**
-     * Get 关联的数据库高危命令列表 
-     * @return ACTemplateSet 关联的数据库高危命令列表
+     * Get <p>关联的数据库高危命令列表</p> 
+     * @return ACTemplateSet <p>关联的数据库高危命令列表</p>
      */
     public ACTemplate [] getACTemplateSet() {
         return this.ACTemplateSet;
     }
 
     /**
-     * Set 关联的数据库高危命令列表
-     * @param ACTemplateSet 关联的数据库高危命令列表
+     * Set <p>关联的数据库高危命令列表</p>
+     * @param ACTemplateSet <p>关联的数据库高危命令列表</p>
      */
     public void setACTemplateSet(ACTemplate [] ACTemplateSet) {
         this.ACTemplateSet = ACTemplateSet;
     }
 
     /**
-     * Get 关联的白命令命令 
-     * @return WhiteCmds 关联的白命令命令
+     * Get <p>关联的白命令命令</p> 
+     * @return WhiteCmds <p>关联的白命令命令</p>
      */
     public String [] getWhiteCmds() {
         return this.WhiteCmds;
     }
 
     /**
-     * Set 关联的白命令命令
-     * @param WhiteCmds 关联的白命令命令
+     * Set <p>关联的白命令命令</p>
+     * @param WhiteCmds <p>关联的白命令命令</p>
      */
     public void setWhiteCmds(String [] WhiteCmds) {
         this.WhiteCmds = WhiteCmds;
     }
 
     /**
-     * Get 是否允许记录键盘 
-     * @return AllowKeyboardLogger 是否允许记录键盘
+     * Get <p>是否允许记录键盘</p> 
+     * @return AllowKeyboardLogger <p>是否允许记录键盘</p>
      */
     public Boolean getAllowKeyboardLogger() {
         return this.AllowKeyboardLogger;
     }
 
     /**
-     * Set 是否允许记录键盘
-     * @param AllowKeyboardLogger 是否允许记录键盘
+     * Set <p>是否允许记录键盘</p>
+     * @param AllowKeyboardLogger <p>是否允许记录键盘</p>
      */
     public void setAllowKeyboardLogger(Boolean AllowKeyboardLogger) {
         this.AllowKeyboardLogger = AllowKeyboardLogger;
     }
 
     /**
-     * Get 关联的应用资产列表 
-     * @return AppAssetSet 关联的应用资产列表
+     * Get <p>关联的应用资产列表</p> 
+     * @return AppAssetSet <p>关联的应用资产列表</p>
      */
     public AppAsset [] getAppAssetSet() {
         return this.AppAssetSet;
     }
 
     /**
-     * Set 关联的应用资产列表
-     * @param AppAssetSet 关联的应用资产列表
+     * Set <p>关联的应用资产列表</p>
+     * @param AppAssetSet <p>关联的应用资产列表</p>
      */
     public void setAppAssetSet(AppAsset [] AppAssetSet) {
         this.AppAssetSet = AppAssetSet;
     }
 
     /**
-     * Get 权限类型 0-默认普通权限 1-工单权限,2-权限工单权限 
-     * @return AclType 权限类型 0-默认普通权限 1-工单权限,2-权限工单权限
+     * Get <p>权限类型 0-默认普通权限 1-工单权限,2-权限工单权限</p> 
+     * @return AclType <p>权限类型 0-默认普通权限 1-工单权限,2-权限工单权限</p>
      */
     public Long getAclType() {
         return this.AclType;
     }
 
     /**
-     * Set 权限类型 0-默认普通权限 1-工单权限,2-权限工单权限
-     * @param AclType 权限类型 0-默认普通权限 1-工单权限,2-权限工单权限
+     * Set <p>权限类型 0-默认普通权限 1-工单权限,2-权限工单权限</p>
+     * @param AclType <p>权限类型 0-默认普通权限 1-工单权限,2-权限工单权限</p>
      */
     public void setAclType(Long AclType) {
         this.AclType = AclType;
     }
 
     /**
-     * Get 权限所属工单id 
-     * @return TicketId 权限所属工单id
+     * Get <p>权限所属工单id</p> 
+     * @return TicketId <p>权限所属工单id</p>
      */
     public String getTicketId() {
         return this.TicketId;
     }
 
     /**
-     * Set 权限所属工单id
-     * @param TicketId 权限所属工单id
+     * Set <p>权限所属工单id</p>
+     * @param TicketId <p>权限所属工单id</p>
      */
     public void setTicketId(String TicketId) {
         this.TicketId = TicketId;
     }
 
     /**
-     * Get 权限所属工单名称 
-     * @return TicketName 权限所属工单名称
+     * Get <p>权限所属工单名称</p> 
+     * @return TicketName <p>权限所属工单名称</p>
      */
     public String getTicketName() {
         return this.TicketName;
     }
 
     /**
-     * Set 权限所属工单名称
-     * @param TicketName 权限所属工单名称
+     * Set <p>权限所属工单名称</p>
+     * @param TicketName <p>权限所属工单名称</p>
      */
     public void setTicketName(String TicketName) {
         this.TicketName = TicketName;
     }
 
     /**
-     * Get 访问串有效期最大时长，秒数，允许使用访问串时需大于0且必须为86400整数倍 
-     * @return MaxAccessCredentialDuration 访问串有效期最大时长，秒数，允许使用访问串时需大于0且必须为86400整数倍
+     * Get <p>访问串有效期最大时长，秒数，允许使用访问串时需大于0且必须为86400整数倍</p> 
+     * @return MaxAccessCredentialDuration <p>访问串有效期最大时长，秒数，允许使用访问串时需大于0且必须为86400整数倍</p>
      */
     public Long getMaxAccessCredentialDuration() {
         return this.MaxAccessCredentialDuration;
     }
 
     /**
-     * Set 访问串有效期最大时长，秒数，允许使用访问串时需大于0且必须为86400整数倍
-     * @param MaxAccessCredentialDuration 访问串有效期最大时长，秒数，允许使用访问串时需大于0且必须为86400整数倍
+     * Set <p>访问串有效期最大时长，秒数，允许使用访问串时需大于0且必须为86400整数倍</p>
+     * @param MaxAccessCredentialDuration <p>访问串有效期最大时长，秒数，允许使用访问串时需大于0且必须为86400整数倍</p>
      */
     public void setMaxAccessCredentialDuration(Long MaxAccessCredentialDuration) {
         this.MaxAccessCredentialDuration = MaxAccessCredentialDuration;

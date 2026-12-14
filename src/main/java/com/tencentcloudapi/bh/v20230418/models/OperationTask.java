@@ -24,207 +24,207 @@ import java.util.HashMap;
 public class OperationTask extends AbstractModel {
 
     /**
-    * 运维任务主键ID
+    * <p>运维任务主键ID</p>
     */
     @SerializedName("Id")
     @Expose
     private Long Id;
 
     /**
-    * 运维任务ID
+    * <p>运维任务ID</p>
     */
     @SerializedName("OperationId")
     @Expose
     private String OperationId;
 
     /**
-    * 运维任务名称
+    * <p>运维任务名称</p>
     */
     @SerializedName("Name")
     @Expose
     private String Name;
 
     /**
-    * 创建用户
+    * <p>创建用户</p>
     */
     @SerializedName("UserName")
     @Expose
     private String UserName;
 
     /**
-    * 运维人员姓名
+    * <p>运维人员姓名</p>
     */
     @SerializedName("RealName")
     @Expose
     private String RealName;
 
     /**
-    * 任务类型，1 - 手工执行任务， 2 - 周期性任务
+    * <p>任务类型，1 - 手工执行任务， 2 - 周期性任务</p>
     */
     @SerializedName("Type")
     @Expose
     private Long Type;
 
     /**
-    * 周期性任务执行间隔，单位天
+    * <p>周期性任务执行间隔时间</p><p>单位：天</p>
     */
     @SerializedName("Period")
     @Expose
     private Long Period;
 
     /**
-    * 执行账户
+    * <p>下次执行时间</p>
     */
     @SerializedName("NextTime")
     @Expose
     private String NextTime;
 
     /**
-    * 下一次执行时间
+    * <p>首次执行时间</p>
     */
     @SerializedName("FirstTime")
     @Expose
     private String FirstTime;
 
     /**
-     * Get 运维任务主键ID 
-     * @return Id 运维任务主键ID
+     * Get <p>运维任务主键ID</p> 
+     * @return Id <p>运维任务主键ID</p>
      */
     public Long getId() {
         return this.Id;
     }
 
     /**
-     * Set 运维任务主键ID
-     * @param Id 运维任务主键ID
+     * Set <p>运维任务主键ID</p>
+     * @param Id <p>运维任务主键ID</p>
      */
     public void setId(Long Id) {
         this.Id = Id;
     }
 
     /**
-     * Get 运维任务ID 
-     * @return OperationId 运维任务ID
+     * Get <p>运维任务ID</p> 
+     * @return OperationId <p>运维任务ID</p>
      */
     public String getOperationId() {
         return this.OperationId;
     }
 
     /**
-     * Set 运维任务ID
-     * @param OperationId 运维任务ID
+     * Set <p>运维任务ID</p>
+     * @param OperationId <p>运维任务ID</p>
      */
     public void setOperationId(String OperationId) {
         this.OperationId = OperationId;
     }
 
     /**
-     * Get 运维任务名称 
-     * @return Name 运维任务名称
+     * Get <p>运维任务名称</p> 
+     * @return Name <p>运维任务名称</p>
      */
     public String getName() {
         return this.Name;
     }
 
     /**
-     * Set 运维任务名称
-     * @param Name 运维任务名称
+     * Set <p>运维任务名称</p>
+     * @param Name <p>运维任务名称</p>
      */
     public void setName(String Name) {
         this.Name = Name;
     }
 
     /**
-     * Get 创建用户 
-     * @return UserName 创建用户
+     * Get <p>创建用户</p> 
+     * @return UserName <p>创建用户</p>
      */
     public String getUserName() {
         return this.UserName;
     }
 
     /**
-     * Set 创建用户
-     * @param UserName 创建用户
+     * Set <p>创建用户</p>
+     * @param UserName <p>创建用户</p>
      */
     public void setUserName(String UserName) {
         this.UserName = UserName;
     }
 
     /**
-     * Get 运维人员姓名 
-     * @return RealName 运维人员姓名
+     * Get <p>运维人员姓名</p> 
+     * @return RealName <p>运维人员姓名</p>
      */
     public String getRealName() {
         return this.RealName;
     }
 
     /**
-     * Set 运维人员姓名
-     * @param RealName 运维人员姓名
+     * Set <p>运维人员姓名</p>
+     * @param RealName <p>运维人员姓名</p>
      */
     public void setRealName(String RealName) {
         this.RealName = RealName;
     }
 
     /**
-     * Get 任务类型，1 - 手工执行任务， 2 - 周期性任务 
-     * @return Type 任务类型，1 - 手工执行任务， 2 - 周期性任务
+     * Get <p>任务类型，1 - 手工执行任务， 2 - 周期性任务</p> 
+     * @return Type <p>任务类型，1 - 手工执行任务， 2 - 周期性任务</p>
      */
     public Long getType() {
         return this.Type;
     }
 
     /**
-     * Set 任务类型，1 - 手工执行任务， 2 - 周期性任务
-     * @param Type 任务类型，1 - 手工执行任务， 2 - 周期性任务
+     * Set <p>任务类型，1 - 手工执行任务， 2 - 周期性任务</p>
+     * @param Type <p>任务类型，1 - 手工执行任务， 2 - 周期性任务</p>
      */
     public void setType(Long Type) {
         this.Type = Type;
     }
 
     /**
-     * Get 周期性任务执行间隔，单位天 
-     * @return Period 周期性任务执行间隔，单位天
+     * Get <p>周期性任务执行间隔时间</p><p>单位：天</p> 
+     * @return Period <p>周期性任务执行间隔时间</p><p>单位：天</p>
      */
     public Long getPeriod() {
         return this.Period;
     }
 
     /**
-     * Set 周期性任务执行间隔，单位天
-     * @param Period 周期性任务执行间隔，单位天
+     * Set <p>周期性任务执行间隔时间</p><p>单位：天</p>
+     * @param Period <p>周期性任务执行间隔时间</p><p>单位：天</p>
      */
     public void setPeriod(Long Period) {
         this.Period = Period;
     }
 
     /**
-     * Get 执行账户 
-     * @return NextTime 执行账户
+     * Get <p>下次执行时间</p> 
+     * @return NextTime <p>下次执行时间</p>
      */
     public String getNextTime() {
         return this.NextTime;
     }
 
     /**
-     * Set 执行账户
-     * @param NextTime 执行账户
+     * Set <p>下次执行时间</p>
+     * @param NextTime <p>下次执行时间</p>
      */
     public void setNextTime(String NextTime) {
         this.NextTime = NextTime;
     }
 
     /**
-     * Get 下一次执行时间 
-     * @return FirstTime 下一次执行时间
+     * Get <p>首次执行时间</p> 
+     * @return FirstTime <p>首次执行时间</p>
      */
     public String getFirstTime() {
         return this.FirstTime;
     }
 
     /**
-     * Set 下一次执行时间
-     * @param FirstTime 下一次执行时间
+     * Set <p>首次执行时间</p>
+     * @param FirstTime <p>首次执行时间</p>
      */
     public void setFirstTime(String FirstTime) {
         this.FirstTime = FirstTime;

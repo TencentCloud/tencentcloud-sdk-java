@@ -94,7 +94,7 @@ public class SearchFileBySidResult extends AbstractModel {
     private String FileNew;
 
     /**
-    * <p>method为上传文件、下载文件、删除文件时显示文件大小。其他情况为null</p>
+    * <p>文件大小</p><p>单位：Byte</p><p>仅method为上传文件、下载文件、删除文件时显示文件大小。其他情况为0</p>
     */
     @SerializedName("Size")
     @Expose
@@ -310,16 +310,16 @@ public class SearchFileBySidResult extends AbstractModel {
     }
 
     /**
-     * Get <p>method为上传文件、下载文件、删除文件时显示文件大小。其他情况为null</p> 
-     * @return Size <p>method为上传文件、下载文件、删除文件时显示文件大小。其他情况为null</p>
+     * Get <p>文件大小</p><p>单位：Byte</p><p>仅method为上传文件、下载文件、删除文件时显示文件大小。其他情况为0</p> 
+     * @return Size <p>文件大小</p><p>单位：Byte</p><p>仅method为上传文件、下载文件、删除文件时显示文件大小。其他情况为0</p>
      */
     public Long getSize() {
         return this.Size;
     }
 
     /**
-     * Set <p>method为上传文件、下载文件、删除文件时显示文件大小。其他情况为null</p>
-     * @param Size <p>method为上传文件、下载文件、删除文件时显示文件大小。其他情况为null</p>
+     * Set <p>文件大小</p><p>单位：Byte</p><p>仅method为上传文件、下载文件、删除文件时显示文件大小。其他情况为0</p>
+     * @param Size <p>文件大小</p><p>单位：Byte</p><p>仅method为上传文件、下载文件、删除文件时显示文件大小。其他情况为0</p>
      */
     public void setSize(Long Size) {
         this.Size = Size;

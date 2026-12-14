@@ -24,14 +24,14 @@ import java.util.HashMap;
 public class DescribeAclsResponse extends AbstractModel {
 
     /**
-    * 访问权限总数
+    * <p>访问权限总数</p>
     */
     @SerializedName("TotalCount")
     @Expose
     private Long TotalCount;
 
     /**
-    * 访问权限列表
+    * <p>访问权限列表</p>
     */
     @SerializedName("AclSet")
     @Expose
@@ -45,32 +45,32 @@ public class DescribeAclsResponse extends AbstractModel {
     private String RequestId;
 
     /**
-     * Get 访问权限总数 
-     * @return TotalCount 访问权限总数
+     * Get <p>访问权限总数</p> 
+     * @return TotalCount <p>访问权限总数</p>
      */
     public Long getTotalCount() {
         return this.TotalCount;
     }
 
     /**
-     * Set 访问权限总数
-     * @param TotalCount 访问权限总数
+     * Set <p>访问权限总数</p>
+     * @param TotalCount <p>访问权限总数</p>
      */
     public void setTotalCount(Long TotalCount) {
         this.TotalCount = TotalCount;
     }
 
     /**
-     * Get 访问权限列表 
-     * @return AclSet 访问权限列表
+     * Get <p>访问权限列表</p> 
+     * @return AclSet <p>访问权限列表</p>
      */
     public Acl [] getAclSet() {
         return this.AclSet;
     }
 
     /**
-     * Set 访问权限列表
-     * @param AclSet 访问权限列表
+     * Set <p>访问权限列表</p>
+     * @param AclSet <p>访问权限列表</p>
      */
     public void setAclSet(Acl [] AclSet) {
         this.AclSet = AclSet;

@@ -24,115 +24,115 @@ import java.util.HashMap;
 public class DescribeDeviceAccountsRequest extends AbstractModel {
 
     /**
-    * 主机账号ID集合，非必需，如果使用IdSet则忽略其他过滤参数
+    * <p>主机账号ID集合，非必需，如果使用IdSet则忽略其他过滤参数</p>
     */
     @SerializedName("IdSet")
     @Expose
     private Long [] IdSet;
 
     /**
-    * 主机账号名，模糊查询，不能单独出现，必须于DeviceId一起提交
+    * <p>主机账号名</p><p>模糊查询，不能单独出现，必须与入参 DeviceId 一起提交</p>
     */
     @SerializedName("Account")
     @Expose
     private String Account;
 
     /**
-    * 主机ID，未使用IdSet时必须携带
+    * <p>主机ID，未使用IdSet时必须携带</p>
     */
     @SerializedName("DeviceId")
     @Expose
     private Long DeviceId;
 
     /**
-    * 分页偏移位置，默认值为0
+    * <p>分页偏移位置，默认值为0</p>
     */
     @SerializedName("Offset")
     @Expose
     private Long Offset;
 
     /**
-    * 每页条目数量，默认20
+    * <p>每页条目数量，默认20</p>
     */
     @SerializedName("Limit")
     @Expose
     private Long Limit;
 
     /**
-     * Get 主机账号ID集合，非必需，如果使用IdSet则忽略其他过滤参数 
-     * @return IdSet 主机账号ID集合，非必需，如果使用IdSet则忽略其他过滤参数
+     * Get <p>主机账号ID集合，非必需，如果使用IdSet则忽略其他过滤参数</p> 
+     * @return IdSet <p>主机账号ID集合，非必需，如果使用IdSet则忽略其他过滤参数</p>
      */
     public Long [] getIdSet() {
         return this.IdSet;
     }
 
     /**
-     * Set 主机账号ID集合，非必需，如果使用IdSet则忽略其他过滤参数
-     * @param IdSet 主机账号ID集合，非必需，如果使用IdSet则忽略其他过滤参数
+     * Set <p>主机账号ID集合，非必需，如果使用IdSet则忽略其他过滤参数</p>
+     * @param IdSet <p>主机账号ID集合，非必需，如果使用IdSet则忽略其他过滤参数</p>
      */
     public void setIdSet(Long [] IdSet) {
         this.IdSet = IdSet;
     }
 
     /**
-     * Get 主机账号名，模糊查询，不能单独出现，必须于DeviceId一起提交 
-     * @return Account 主机账号名，模糊查询，不能单独出现，必须于DeviceId一起提交
+     * Get <p>主机账号名</p><p>模糊查询，不能单独出现，必须与入参 DeviceId 一起提交</p> 
+     * @return Account <p>主机账号名</p><p>模糊查询，不能单独出现，必须与入参 DeviceId 一起提交</p>
      */
     public String getAccount() {
         return this.Account;
     }
 
     /**
-     * Set 主机账号名，模糊查询，不能单独出现，必须于DeviceId一起提交
-     * @param Account 主机账号名，模糊查询，不能单独出现，必须于DeviceId一起提交
+     * Set <p>主机账号名</p><p>模糊查询，不能单独出现，必须与入参 DeviceId 一起提交</p>
+     * @param Account <p>主机账号名</p><p>模糊查询，不能单独出现，必须与入参 DeviceId 一起提交</p>
      */
     public void setAccount(String Account) {
         this.Account = Account;
     }
 
     /**
-     * Get 主机ID，未使用IdSet时必须携带 
-     * @return DeviceId 主机ID，未使用IdSet时必须携带
+     * Get <p>主机ID，未使用IdSet时必须携带</p> 
+     * @return DeviceId <p>主机ID，未使用IdSet时必须携带</p>
      */
     public Long getDeviceId() {
         return this.DeviceId;
     }
 
     /**
-     * Set 主机ID，未使用IdSet时必须携带
-     * @param DeviceId 主机ID，未使用IdSet时必须携带
+     * Set <p>主机ID，未使用IdSet时必须携带</p>
+     * @param DeviceId <p>主机ID，未使用IdSet时必须携带</p>
      */
     public void setDeviceId(Long DeviceId) {
         this.DeviceId = DeviceId;
     }
 
     /**
-     * Get 分页偏移位置，默认值为0 
-     * @return Offset 分页偏移位置，默认值为0
+     * Get <p>分页偏移位置，默认值为0</p> 
+     * @return Offset <p>分页偏移位置，默认值为0</p>
      */
     public Long getOffset() {
         return this.Offset;
     }
 
     /**
-     * Set 分页偏移位置，默认值为0
-     * @param Offset 分页偏移位置，默认值为0
+     * Set <p>分页偏移位置，默认值为0</p>
+     * @param Offset <p>分页偏移位置，默认值为0</p>
      */
     public void setOffset(Long Offset) {
         this.Offset = Offset;
     }
 
     /**
-     * Get 每页条目数量，默认20 
-     * @return Limit 每页条目数量，默认20
+     * Get <p>每页条目数量，默认20</p> 
+     * @return Limit <p>每页条目数量，默认20</p>
      */
     public Long getLimit() {
         return this.Limit;
     }
 
     /**
-     * Set 每页条目数量，默认20
-     * @param Limit 每页条目数量，默认20
+     * Set <p>每页条目数量，默认20</p>
+     * @param Limit <p>每页条目数量，默认20</p>
      */
     public void setLimit(Long Limit) {
         this.Limit = Limit;

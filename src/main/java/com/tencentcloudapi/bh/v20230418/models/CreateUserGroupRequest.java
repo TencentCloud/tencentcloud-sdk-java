@@ -24,46 +24,46 @@ import java.util.HashMap;
 public class CreateUserGroupRequest extends AbstractModel {
 
     /**
-    * 用户组名，最大长度32字符
+    * <p>用户组名，最大长度32字符</p>
     */
     @SerializedName("Name")
     @Expose
     private String Name;
 
     /**
-    * 用户组所属部门的ID，如：1.2.3
+    * <p>用户组所属部门的ID，如：1.2.3</p><p>若未开启部门管理，不用设置该字段。来源：API接口 DescribeDepartments 结果返回的部门ID</p>
     */
     @SerializedName("DepartmentId")
     @Expose
     private String DepartmentId;
 
     /**
-     * Get 用户组名，最大长度32字符 
-     * @return Name 用户组名，最大长度32字符
+     * Get <p>用户组名，最大长度32字符</p> 
+     * @return Name <p>用户组名，最大长度32字符</p>
      */
     public String getName() {
         return this.Name;
     }
 
     /**
-     * Set 用户组名，最大长度32字符
-     * @param Name 用户组名，最大长度32字符
+     * Set <p>用户组名，最大长度32字符</p>
+     * @param Name <p>用户组名，最大长度32字符</p>
      */
     public void setName(String Name) {
         this.Name = Name;
     }
 
     /**
-     * Get 用户组所属部门的ID，如：1.2.3 
-     * @return DepartmentId 用户组所属部门的ID，如：1.2.3
+     * Get <p>用户组所属部门的ID，如：1.2.3</p><p>若未开启部门管理，不用设置该字段。来源：API接口 DescribeDepartments 结果返回的部门ID</p> 
+     * @return DepartmentId <p>用户组所属部门的ID，如：1.2.3</p><p>若未开启部门管理，不用设置该字段。来源：API接口 DescribeDepartments 结果返回的部门ID</p>
      */
     public String getDepartmentId() {
         return this.DepartmentId;
     }
 
     /**
-     * Set 用户组所属部门的ID，如：1.2.3
-     * @param DepartmentId 用户组所属部门的ID，如：1.2.3
+     * Set <p>用户组所属部门的ID，如：1.2.3</p><p>若未开启部门管理，不用设置该字段。来源：API接口 DescribeDepartments 结果返回的部门ID</p>
+     * @param DepartmentId <p>用户组所属部门的ID，如：1.2.3</p><p>若未开启部门管理，不用设置该字段。来源：API接口 DescribeDepartments 结果返回的部门ID</p>
      */
     public void setDepartmentId(String DepartmentId) {
         this.DepartmentId = DepartmentId;

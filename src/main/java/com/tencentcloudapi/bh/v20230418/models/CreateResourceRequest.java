@@ -45,7 +45,7 @@ public class CreateResourceRequest extends AbstractModel {
     private String SubnetId;
 
     /**
-    * <p>资源类型。取值:standard/pro</p>
+    * <p>资源类型</p><p>枚举值：</p><ul><li>free： 免费版</li><li>standard： 标准版</li><li>pro： 专业版</li><li>gm： 国密版</li></ul>
     */
     @SerializedName("ResourceEdition")
     @Expose
@@ -177,16 +177,16 @@ public class CreateResourceRequest extends AbstractModel {
     }
 
     /**
-     * Get <p>资源类型。取值:standard/pro</p> 
-     * @return ResourceEdition <p>资源类型。取值:standard/pro</p>
+     * Get <p>资源类型</p><p>枚举值：</p><ul><li>free： 免费版</li><li>standard： 标准版</li><li>pro： 专业版</li><li>gm： 国密版</li></ul> 
+     * @return ResourceEdition <p>资源类型</p><p>枚举值：</p><ul><li>free： 免费版</li><li>standard： 标准版</li><li>pro： 专业版</li><li>gm： 国密版</li></ul>
      */
     public String getResourceEdition() {
         return this.ResourceEdition;
     }
 
     /**
-     * Set <p>资源类型。取值:standard/pro</p>
-     * @param ResourceEdition <p>资源类型。取值:standard/pro</p>
+     * Set <p>资源类型</p><p>枚举值：</p><ul><li>free： 免费版</li><li>standard： 标准版</li><li>pro： 专业版</li><li>gm： 国密版</li></ul>
+     * @param ResourceEdition <p>资源类型</p><p>枚举值：</p><ul><li>free： 免费版</li><li>standard： 标准版</li><li>pro： 专业版</li><li>gm： 国密版</li></ul>
      */
     public void setResourceEdition(String ResourceEdition) {
         this.ResourceEdition = ResourceEdition;

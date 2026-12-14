@@ -24,56 +24,56 @@ import java.util.HashMap;
 public class DataEngineInfo extends AbstractModel {
 
     /**
-    * DataEngine名称
+    * <p>DataEngine名称</p>
     */
     @SerializedName("DataEngineName")
     @Expose
     private String DataEngineName;
 
     /**
-    * 引擎类型 spark/presto
+    * <p>引擎类型 spark/presto</p>
     */
     @SerializedName("EngineType")
     @Expose
     private String EngineType;
 
     /**
-    * 集群资源类型 spark_private/presto_private/presto_cu/spark_cu
+    * <p>集群资源类型 spark_private/presto_private/presto_cu/spark_cu</p>
     */
     @SerializedName("ClusterType")
     @Expose
     private String ClusterType;
 
     /**
-    * 引用ID
+    * <p>引用ID</p>
     */
     @SerializedName("QuotaId")
     @Expose
     private String QuotaId;
 
     /**
-    * 数据引擎状态  -2已删除 -1失败 0初始化中 1挂起 2运行中 3准备删除 4删除中
+    * <p>数据引擎状态  -2已删除 -1失败 0初始化中 1挂起 2运行中 3准备删除 4删除中</p>
     */
     @SerializedName("State")
     @Expose
     private Long State;
 
     /**
-    * 创建时间
+    * <p>创建时间</p>
     */
     @SerializedName("CreateTime")
     @Expose
     private Long CreateTime;
 
     /**
-    * 更新时间
+    * <p>更新时间</p>
     */
     @SerializedName("UpdateTime")
     @Expose
     private Long UpdateTime;
 
     /**
-    * 集群规格
+    * <p>集群规格</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("Size")
@@ -81,14 +81,14 @@ public class DataEngineInfo extends AbstractModel {
     private Long Size;
 
     /**
-    * 计费模式 0共享模式 1按量计费 2包年包月
+    * <p>计费模式 0共享模式 1按量计费 2包年包月</p>
     */
     @SerializedName("Mode")
     @Expose
     private Long Mode;
 
     /**
-    * 最小集群数
+    * <p>最小集群数</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("MinClusters")
@@ -96,7 +96,7 @@ public class DataEngineInfo extends AbstractModel {
     private Long MinClusters;
 
     /**
-    * 最大集群数
+    * <p>最大集群数</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("MaxClusters")
@@ -104,7 +104,7 @@ public class DataEngineInfo extends AbstractModel {
     private Long MaxClusters;
 
     /**
-    * 是否自动恢复
+    * <p>是否自动恢复</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("AutoResume")
@@ -112,7 +112,7 @@ public class DataEngineInfo extends AbstractModel {
     private Boolean AutoResume;
 
     /**
-    * 自动恢复时间
+    * <p>自动恢复时间</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("SpendAfter")
@@ -120,7 +120,7 @@ public class DataEngineInfo extends AbstractModel {
     private Long SpendAfter;
 
     /**
-    * 集群网段
+    * <p>集群网段</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("CidrBlock")
@@ -128,7 +128,7 @@ public class DataEngineInfo extends AbstractModel {
     private String CidrBlock;
 
     /**
-    * 是否为默认引擎
+    * <p>是否为默认引擎</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("DefaultDataEngine")
@@ -136,7 +136,7 @@ public class DataEngineInfo extends AbstractModel {
     private Boolean DefaultDataEngine;
 
     /**
-    * 返回信息
+    * <p>返回信息</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("Message")
@@ -144,42 +144,42 @@ public class DataEngineInfo extends AbstractModel {
     private String Message;
 
     /**
-    * 引擎id
+    * <p>引擎id</p>
     */
     @SerializedName("DataEngineId")
     @Expose
     private String DataEngineId;
 
     /**
-    * 操作者
+    * <p>操作者</p>
     */
     @SerializedName("SubAccountUin")
     @Expose
     private String SubAccountUin;
 
     /**
-    * 到期时间
+    * <p>到期时间</p>
     */
     @SerializedName("ExpireTime")
     @Expose
     private String ExpireTime;
 
     /**
-    * 隔离时间
+    * <p>隔离时间</p>
     */
     @SerializedName("IsolatedTime")
     @Expose
     private String IsolatedTime;
 
     /**
-    * 冲正时间
+    * <p>冲正时间</p>
     */
     @SerializedName("ReversalTime")
     @Expose
     private String ReversalTime;
 
     /**
-    * 用户名称
+    * <p>用户名称</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("UserAlias")
@@ -187,7 +187,7 @@ public class DataEngineInfo extends AbstractModel {
     private String UserAlias;
 
     /**
-    * 标签对集合
+    * <p>标签对集合</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("TagList")
@@ -195,7 +195,7 @@ public class DataEngineInfo extends AbstractModel {
     private TagInfo [] TagList;
 
     /**
-    * 引擎拥有的权限
+    * <p>引擎拥有的权限</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("Permissions")
@@ -203,7 +203,7 @@ public class DataEngineInfo extends AbstractModel {
     private String [] Permissions;
 
     /**
-    * 是否自定挂起集群：false（默认）：不自动挂起、true：自动挂起
+    * <p>是否自定挂起集群：false（默认）：不自动挂起、true：自动挂起</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("AutoSuspend")
@@ -211,7 +211,7 @@ public class DataEngineInfo extends AbstractModel {
     private Boolean AutoSuspend;
 
     /**
-    * 定时启停集群策略：0（默认）：关闭定时策略、1：开启定时策略（注：定时启停策略与自动挂起策略互斥）
+    * <p>定时启停集群策略：0（默认）：关闭定时策略、1：开启定时策略（注：定时启停策略与自动挂起策略互斥）</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("CrontabResumeSuspend")
@@ -219,7 +219,7 @@ public class DataEngineInfo extends AbstractModel {
     private Long CrontabResumeSuspend;
 
     /**
-    * 定时启停策略，复杂类型：包含启停时间、挂起集群策略
+    * <p>定时启停策略，复杂类型：包含启停时间、挂起集群策略</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("CrontabResumeSuspendStrategy")
@@ -227,7 +227,7 @@ public class DataEngineInfo extends AbstractModel {
     private CrontabResumeSuspendStrategy CrontabResumeSuspendStrategy;
 
     /**
-    * 引擎执行任务类型，有效值：SQL/BATCH
+    * <p>引擎执行任务类型，有效值：SQL/BATCH</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("EngineExecType")
@@ -235,7 +235,7 @@ public class DataEngineInfo extends AbstractModel {
     private String EngineExecType;
 
     /**
-    * 自动续费标志，0，初始状态，默认不自动续费，若用户有预付费不停服特权，自动续费。1：自动续费。2：明确不自动续费
+    * <p>自动续费标志，0，初始状态，默认不自动续费，若用户有预付费不停服特权，自动续费。1：自动续费。2：明确不自动续费</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("RenewFlag")
@@ -243,7 +243,7 @@ public class DataEngineInfo extends AbstractModel {
     private Long RenewFlag;
 
     /**
-    * 集群自动挂起时间
+    * <p>集群自动挂起时间</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("AutoSuspendTime")
@@ -251,7 +251,7 @@ public class DataEngineInfo extends AbstractModel {
     private Long AutoSuspendTime;
 
     /**
-    * 网络连接配置
+    * <p>网络连接配置</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("NetworkConnectionSet")
@@ -259,7 +259,7 @@ public class DataEngineInfo extends AbstractModel {
     private NetworkConnection [] NetworkConnectionSet;
 
     /**
-    * ui的跳转地址
+    * <p>ui的跳转地址</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("UiURL")
@@ -267,7 +267,7 @@ public class DataEngineInfo extends AbstractModel {
     private String UiURL;
 
     /**
-    * 引擎的资源类型
+    * <p>引擎的资源类型</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("ResourceType")
@@ -275,7 +275,7 @@ public class DataEngineInfo extends AbstractModel {
     private String ResourceType;
 
     /**
-    * 集群镜像版本ID
+    * <p>集群镜像版本ID</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("ImageVersionId")
@@ -283,7 +283,7 @@ public class DataEngineInfo extends AbstractModel {
     private String ImageVersionId;
 
     /**
-    * 集群镜像小版本ID
+    * <p>集群镜像小版本ID</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("ChildImageVersionId")
@@ -291,7 +291,7 @@ public class DataEngineInfo extends AbstractModel {
     private String ChildImageVersionId;
 
     /**
-    * 集群镜像版本名字
+    * <p>集群镜像版本名字</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("ImageVersionName")
@@ -299,7 +299,7 @@ public class DataEngineInfo extends AbstractModel {
     private String ImageVersionName;
 
     /**
-    * 是否开启备集群
+    * <p>是否开启备集群</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("StartStandbyCluster")
@@ -307,7 +307,7 @@ public class DataEngineInfo extends AbstractModel {
     private Boolean StartStandbyCluster;
 
     /**
-    * spark jar 包年包月集群是否开启弹性
+    * <p>spark jar 包年包月集群是否开启弹性</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("ElasticSwitch")
@@ -315,7 +315,7 @@ public class DataEngineInfo extends AbstractModel {
     private Boolean ElasticSwitch;
 
     /**
-    * spark jar 包年包月集群弹性上限
+    * <p>spark jar 包年包月集群弹性上限</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("ElasticLimit")
@@ -323,7 +323,7 @@ public class DataEngineInfo extends AbstractModel {
     private Long ElasticLimit;
 
     /**
-    * 是否为默认引擎
+    * <p>是否为默认引擎</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("DefaultHouse")
@@ -331,7 +331,7 @@ public class DataEngineInfo extends AbstractModel {
     private Boolean DefaultHouse;
 
     /**
-    * 单个集群任务最大并发数
+    * <p>单个集群任务最大并发数</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("MaxConcurrency")
@@ -339,7 +339,7 @@ public class DataEngineInfo extends AbstractModel {
     private Long MaxConcurrency;
 
     /**
-    * 任务排队上限时间
+    * <p>任务排队上限时间</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("TolerableQueueTime")
@@ -347,7 +347,7 @@ public class DataEngineInfo extends AbstractModel {
     private Long TolerableQueueTime;
 
     /**
-    * 用户appid
+    * <p>用户appid</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("UserAppId")
@@ -355,7 +355,7 @@ public class DataEngineInfo extends AbstractModel {
     private Long UserAppId;
 
     /**
-    * 用户uin
+    * <p>用户uin</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("UserUin")
@@ -363,7 +363,7 @@ public class DataEngineInfo extends AbstractModel {
     private String UserUin;
 
     /**
-    * SessionResourceTemplate
+    * <p>SessionResourceTemplate</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("SessionResourceTemplate")
@@ -371,7 +371,7 @@ public class DataEngineInfo extends AbstractModel {
     private SessionResourceTemplate SessionResourceTemplate;
 
     /**
-    * 自动授权开关
+    * <p>自动授权开关</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("AutoAuthorization")
@@ -379,7 +379,7 @@ public class DataEngineInfo extends AbstractModel {
     private Boolean AutoAuthorization;
 
     /**
-    * 引擎版本，支持Native/SuperSQL
+    * <p>引擎版本，支持Native/SuperSQL</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("EngineGeneration")
@@ -387,7 +387,7 @@ public class DataEngineInfo extends AbstractModel {
     private String EngineGeneration;
 
     /**
-    * 引擎详细类型，支持：SparkSQL/SparkBatch/PrestoSQL/Kyuubi
+    * <p>引擎详细类型，支持：SparkSQL/SparkBatch/PrestoSQL/Kyuubi</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("EngineTypeDetail")
@@ -395,7 +395,7 @@ public class DataEngineInfo extends AbstractModel {
     private String EngineTypeDetail;
 
     /**
-    * 引擎网络ID
+    * <p>引擎网络ID</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("EngineNetworkId")
@@ -403,7 +403,7 @@ public class DataEngineInfo extends AbstractModel {
     private String EngineNetworkId;
 
     /**
-    * 标准引擎关联的资源组个数
+    * <p>标准引擎关联的资源组个数</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("EngineResourceGroupCount")
@@ -411,7 +411,7 @@ public class DataEngineInfo extends AbstractModel {
     private Long EngineResourceGroupCount;
 
     /**
-    * 引擎当前使用量（Cu）
+    * <p>引擎当前使用量（Cu）</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("EngineResourceUsedCU")
@@ -419,7 +419,7 @@ public class DataEngineInfo extends AbstractModel {
     private Long EngineResourceUsedCU;
 
     /**
-    * 引擎的访问信息
+    * <p>引擎的访问信息</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("AccessInfos")
@@ -427,7 +427,7 @@ public class DataEngineInfo extends AbstractModel {
     private AccessInfo [] AccessInfos;
 
     /**
-    * 引擎所在网络名称
+    * <p>引擎所在网络名称</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("EngineNetworkName")
@@ -435,7 +435,7 @@ public class DataEngineInfo extends AbstractModel {
     private String EngineNetworkName;
 
     /**
-    * 是否使用预留池
+    * <p>是否使用预留池</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("IsPoolMode")
@@ -443,7 +443,7 @@ public class DataEngineInfo extends AbstractModel {
     private String IsPoolMode;
 
     /**
-    * 是否支持AI，false: 不支持；true：支持
+    * <p>是否支持AI，false: 不支持；true：支持</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("IsSupportAI")
@@ -451,7 +451,7 @@ public class DataEngineInfo extends AbstractModel {
     private Boolean IsSupportAI;
 
     /**
-    * 网关id
+    * <p>网关id</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("GatewayId")
@@ -459,7 +459,7 @@ public class DataEngineInfo extends AbstractModel {
     private String GatewayId;
 
     /**
-    * 网关状态
+    * <p>网关状态</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("GatewayState")
@@ -467,7 +467,7 @@ public class DataEngineInfo extends AbstractModel {
     private Long GatewayState;
 
     /**
-    * 是否能执行AI任务
+    * <p>是否能执行AI任务</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("IsAIGateway")
@@ -475,7 +475,7 @@ public class DataEngineInfo extends AbstractModel {
     private Boolean IsAIGateway;
 
     /**
-    * 1:AI引擎，0:非AI引擎
+    * <p>1:AI引擎，0:非AI引擎</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("IsAIEngine")
@@ -483,177 +483,191 @@ public class DataEngineInfo extends AbstractModel {
     private Long IsAIEngine;
 
     /**
-    * 引擎资源弹性伸缩策略
+    * <p>引擎资源弹性伸缩策略</p>
     */
     @SerializedName("ScheduleElasticityConf")
     @Expose
     private ScheduleElasticityConf ScheduleElasticityConf;
 
     /**
-    * GPU 信息
+    * <p>GPU 信息</p>
     */
     @SerializedName("GPUInfo")
     @Expose
     private GPUInfo GPUInfo;
 
     /**
-    * GPU 使用量
+    * <p>GPU 使用量</p>
     */
     @SerializedName("EngineResourceUsedGPU")
     @Expose
     private Long EngineResourceUsedGPU;
 
     /**
-    * GPU 总规格
+    * <p>GPU 总规格</p>
     */
     @SerializedName("GPUTotalSize")
     @Expose
     private Long GPUTotalSize;
 
     /**
-    * GPU 机型
+    * <p>GPU 机型</p>
     */
     @SerializedName("InstanceModel")
     @Expose
     private String InstanceModel;
 
     /**
-    * 节点数量
+    * <p>节点数量</p>
     */
     @SerializedName("NodeNum")
     @Expose
     private Long NodeNum;
 
     /**
-    * 引擎规格，包含负载弹性或分时弹性
+    * <p>引擎规格，包含负载弹性或分时弹性</p>
     */
     @SerializedName("SizeWithElastic")
     @Expose
     private Long SizeWithElastic;
 
     /**
-    * 最大弹性值，包含负载弹性或分时弹性
+    * <p>最大弹性值，包含负载弹性或分时弹性</p>
     */
     @SerializedName("MaxElasticSize")
     @Expose
     private Long MaxElasticSize;
 
     /**
-     * Get DataEngine名称 
-     * @return DataEngineName DataEngine名称
+    * <p>当前查询身份及地域的租户类型</p><p>枚举值：</p><ul><li>0： Hybris</li><li>1： TCC单租</li><li>2： TCC多租</li></ul>
+    */
+    @SerializedName("EngineTenantType")
+    @Expose
+    private Long EngineTenantType;
+
+    /**
+    * <p>是否支持多租</p>
+    */
+    @SerializedName("SupportTccMultiTenant")
+    @Expose
+    private Boolean SupportTccMultiTenant;
+
+    /**
+     * Get <p>DataEngine名称</p> 
+     * @return DataEngineName <p>DataEngine名称</p>
      */
     public String getDataEngineName() {
         return this.DataEngineName;
     }
 
     /**
-     * Set DataEngine名称
-     * @param DataEngineName DataEngine名称
+     * Set <p>DataEngine名称</p>
+     * @param DataEngineName <p>DataEngine名称</p>
      */
     public void setDataEngineName(String DataEngineName) {
         this.DataEngineName = DataEngineName;
     }
 
     /**
-     * Get 引擎类型 spark/presto 
-     * @return EngineType 引擎类型 spark/presto
+     * Get <p>引擎类型 spark/presto</p> 
+     * @return EngineType <p>引擎类型 spark/presto</p>
      */
     public String getEngineType() {
         return this.EngineType;
     }
 
     /**
-     * Set 引擎类型 spark/presto
-     * @param EngineType 引擎类型 spark/presto
+     * Set <p>引擎类型 spark/presto</p>
+     * @param EngineType <p>引擎类型 spark/presto</p>
      */
     public void setEngineType(String EngineType) {
         this.EngineType = EngineType;
     }
 
     /**
-     * Get 集群资源类型 spark_private/presto_private/presto_cu/spark_cu 
-     * @return ClusterType 集群资源类型 spark_private/presto_private/presto_cu/spark_cu
+     * Get <p>集群资源类型 spark_private/presto_private/presto_cu/spark_cu</p> 
+     * @return ClusterType <p>集群资源类型 spark_private/presto_private/presto_cu/spark_cu</p>
      */
     public String getClusterType() {
         return this.ClusterType;
     }
 
     /**
-     * Set 集群资源类型 spark_private/presto_private/presto_cu/spark_cu
-     * @param ClusterType 集群资源类型 spark_private/presto_private/presto_cu/spark_cu
+     * Set <p>集群资源类型 spark_private/presto_private/presto_cu/spark_cu</p>
+     * @param ClusterType <p>集群资源类型 spark_private/presto_private/presto_cu/spark_cu</p>
      */
     public void setClusterType(String ClusterType) {
         this.ClusterType = ClusterType;
     }
 
     /**
-     * Get 引用ID 
-     * @return QuotaId 引用ID
+     * Get <p>引用ID</p> 
+     * @return QuotaId <p>引用ID</p>
      */
     public String getQuotaId() {
         return this.QuotaId;
     }
 
     /**
-     * Set 引用ID
-     * @param QuotaId 引用ID
+     * Set <p>引用ID</p>
+     * @param QuotaId <p>引用ID</p>
      */
     public void setQuotaId(String QuotaId) {
         this.QuotaId = QuotaId;
     }
 
     /**
-     * Get 数据引擎状态  -2已删除 -1失败 0初始化中 1挂起 2运行中 3准备删除 4删除中 
-     * @return State 数据引擎状态  -2已删除 -1失败 0初始化中 1挂起 2运行中 3准备删除 4删除中
+     * Get <p>数据引擎状态  -2已删除 -1失败 0初始化中 1挂起 2运行中 3准备删除 4删除中</p> 
+     * @return State <p>数据引擎状态  -2已删除 -1失败 0初始化中 1挂起 2运行中 3准备删除 4删除中</p>
      */
     public Long getState() {
         return this.State;
     }
 
     /**
-     * Set 数据引擎状态  -2已删除 -1失败 0初始化中 1挂起 2运行中 3准备删除 4删除中
-     * @param State 数据引擎状态  -2已删除 -1失败 0初始化中 1挂起 2运行中 3准备删除 4删除中
+     * Set <p>数据引擎状态  -2已删除 -1失败 0初始化中 1挂起 2运行中 3准备删除 4删除中</p>
+     * @param State <p>数据引擎状态  -2已删除 -1失败 0初始化中 1挂起 2运行中 3准备删除 4删除中</p>
      */
     public void setState(Long State) {
         this.State = State;
     }
 
     /**
-     * Get 创建时间 
-     * @return CreateTime 创建时间
+     * Get <p>创建时间</p> 
+     * @return CreateTime <p>创建时间</p>
      */
     public Long getCreateTime() {
         return this.CreateTime;
     }
 
     /**
-     * Set 创建时间
-     * @param CreateTime 创建时间
+     * Set <p>创建时间</p>
+     * @param CreateTime <p>创建时间</p>
      */
     public void setCreateTime(Long CreateTime) {
         this.CreateTime = CreateTime;
     }
 
     /**
-     * Get 更新时间 
-     * @return UpdateTime 更新时间
+     * Get <p>更新时间</p> 
+     * @return UpdateTime <p>更新时间</p>
      */
     public Long getUpdateTime() {
         return this.UpdateTime;
     }
 
     /**
-     * Set 更新时间
-     * @param UpdateTime 更新时间
+     * Set <p>更新时间</p>
+     * @param UpdateTime <p>更新时间</p>
      */
     public void setUpdateTime(Long UpdateTime) {
         this.UpdateTime = UpdateTime;
     }
 
     /**
-     * Get 集群规格
+     * Get <p>集群规格</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return Size 集群规格
+     * @return Size <p>集群规格</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public Long getSize() {
@@ -661,9 +675,9 @@ public class DataEngineInfo extends AbstractModel {
     }
 
     /**
-     * Set 集群规格
+     * Set <p>集群规格</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param Size 集群规格
+     * @param Size <p>集群规格</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setSize(Long Size) {
@@ -671,25 +685,25 @@ public class DataEngineInfo extends AbstractModel {
     }
 
     /**
-     * Get 计费模式 0共享模式 1按量计费 2包年包月 
-     * @return Mode 计费模式 0共享模式 1按量计费 2包年包月
+     * Get <p>计费模式 0共享模式 1按量计费 2包年包月</p> 
+     * @return Mode <p>计费模式 0共享模式 1按量计费 2包年包月</p>
      */
     public Long getMode() {
         return this.Mode;
     }
 
     /**
-     * Set 计费模式 0共享模式 1按量计费 2包年包月
-     * @param Mode 计费模式 0共享模式 1按量计费 2包年包月
+     * Set <p>计费模式 0共享模式 1按量计费 2包年包月</p>
+     * @param Mode <p>计费模式 0共享模式 1按量计费 2包年包月</p>
      */
     public void setMode(Long Mode) {
         this.Mode = Mode;
     }
 
     /**
-     * Get 最小集群数
+     * Get <p>最小集群数</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return MinClusters 最小集群数
+     * @return MinClusters <p>最小集群数</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public Long getMinClusters() {
@@ -697,9 +711,9 @@ public class DataEngineInfo extends AbstractModel {
     }
 
     /**
-     * Set 最小集群数
+     * Set <p>最小集群数</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param MinClusters 最小集群数
+     * @param MinClusters <p>最小集群数</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setMinClusters(Long MinClusters) {
@@ -707,9 +721,9 @@ public class DataEngineInfo extends AbstractModel {
     }
 
     /**
-     * Get 最大集群数
+     * Get <p>最大集群数</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return MaxClusters 最大集群数
+     * @return MaxClusters <p>最大集群数</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public Long getMaxClusters() {
@@ -717,9 +731,9 @@ public class DataEngineInfo extends AbstractModel {
     }
 
     /**
-     * Set 最大集群数
+     * Set <p>最大集群数</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param MaxClusters 最大集群数
+     * @param MaxClusters <p>最大集群数</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setMaxClusters(Long MaxClusters) {
@@ -727,9 +741,9 @@ public class DataEngineInfo extends AbstractModel {
     }
 
     /**
-     * Get 是否自动恢复
+     * Get <p>是否自动恢复</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return AutoResume 是否自动恢复
+     * @return AutoResume <p>是否自动恢复</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public Boolean getAutoResume() {
@@ -737,9 +751,9 @@ public class DataEngineInfo extends AbstractModel {
     }
 
     /**
-     * Set 是否自动恢复
+     * Set <p>是否自动恢复</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param AutoResume 是否自动恢复
+     * @param AutoResume <p>是否自动恢复</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setAutoResume(Boolean AutoResume) {
@@ -747,9 +761,9 @@ public class DataEngineInfo extends AbstractModel {
     }
 
     /**
-     * Get 自动恢复时间
+     * Get <p>自动恢复时间</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return SpendAfter 自动恢复时间
+     * @return SpendAfter <p>自动恢复时间</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public Long getSpendAfter() {
@@ -757,9 +771,9 @@ public class DataEngineInfo extends AbstractModel {
     }
 
     /**
-     * Set 自动恢复时间
+     * Set <p>自动恢复时间</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param SpendAfter 自动恢复时间
+     * @param SpendAfter <p>自动恢复时间</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setSpendAfter(Long SpendAfter) {
@@ -767,9 +781,9 @@ public class DataEngineInfo extends AbstractModel {
     }
 
     /**
-     * Get 集群网段
+     * Get <p>集群网段</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return CidrBlock 集群网段
+     * @return CidrBlock <p>集群网段</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public String getCidrBlock() {
@@ -777,9 +791,9 @@ public class DataEngineInfo extends AbstractModel {
     }
 
     /**
-     * Set 集群网段
+     * Set <p>集群网段</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param CidrBlock 集群网段
+     * @param CidrBlock <p>集群网段</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setCidrBlock(String CidrBlock) {
@@ -787,9 +801,9 @@ public class DataEngineInfo extends AbstractModel {
     }
 
     /**
-     * Get 是否为默认引擎
+     * Get <p>是否为默认引擎</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return DefaultDataEngine 是否为默认引擎
+     * @return DefaultDataEngine <p>是否为默认引擎</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public Boolean getDefaultDataEngine() {
@@ -797,9 +811,9 @@ public class DataEngineInfo extends AbstractModel {
     }
 
     /**
-     * Set 是否为默认引擎
+     * Set <p>是否为默认引擎</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param DefaultDataEngine 是否为默认引擎
+     * @param DefaultDataEngine <p>是否为默认引擎</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setDefaultDataEngine(Boolean DefaultDataEngine) {
@@ -807,9 +821,9 @@ public class DataEngineInfo extends AbstractModel {
     }
 
     /**
-     * Get 返回信息
+     * Get <p>返回信息</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return Message 返回信息
+     * @return Message <p>返回信息</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public String getMessage() {
@@ -817,9 +831,9 @@ public class DataEngineInfo extends AbstractModel {
     }
 
     /**
-     * Set 返回信息
+     * Set <p>返回信息</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param Message 返回信息
+     * @param Message <p>返回信息</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setMessage(String Message) {
@@ -827,89 +841,89 @@ public class DataEngineInfo extends AbstractModel {
     }
 
     /**
-     * Get 引擎id 
-     * @return DataEngineId 引擎id
+     * Get <p>引擎id</p> 
+     * @return DataEngineId <p>引擎id</p>
      */
     public String getDataEngineId() {
         return this.DataEngineId;
     }
 
     /**
-     * Set 引擎id
-     * @param DataEngineId 引擎id
+     * Set <p>引擎id</p>
+     * @param DataEngineId <p>引擎id</p>
      */
     public void setDataEngineId(String DataEngineId) {
         this.DataEngineId = DataEngineId;
     }
 
     /**
-     * Get 操作者 
-     * @return SubAccountUin 操作者
+     * Get <p>操作者</p> 
+     * @return SubAccountUin <p>操作者</p>
      */
     public String getSubAccountUin() {
         return this.SubAccountUin;
     }
 
     /**
-     * Set 操作者
-     * @param SubAccountUin 操作者
+     * Set <p>操作者</p>
+     * @param SubAccountUin <p>操作者</p>
      */
     public void setSubAccountUin(String SubAccountUin) {
         this.SubAccountUin = SubAccountUin;
     }
 
     /**
-     * Get 到期时间 
-     * @return ExpireTime 到期时间
+     * Get <p>到期时间</p> 
+     * @return ExpireTime <p>到期时间</p>
      */
     public String getExpireTime() {
         return this.ExpireTime;
     }
 
     /**
-     * Set 到期时间
-     * @param ExpireTime 到期时间
+     * Set <p>到期时间</p>
+     * @param ExpireTime <p>到期时间</p>
      */
     public void setExpireTime(String ExpireTime) {
         this.ExpireTime = ExpireTime;
     }
 
     /**
-     * Get 隔离时间 
-     * @return IsolatedTime 隔离时间
+     * Get <p>隔离时间</p> 
+     * @return IsolatedTime <p>隔离时间</p>
      */
     public String getIsolatedTime() {
         return this.IsolatedTime;
     }
 
     /**
-     * Set 隔离时间
-     * @param IsolatedTime 隔离时间
+     * Set <p>隔离时间</p>
+     * @param IsolatedTime <p>隔离时间</p>
      */
     public void setIsolatedTime(String IsolatedTime) {
         this.IsolatedTime = IsolatedTime;
     }
 
     /**
-     * Get 冲正时间 
-     * @return ReversalTime 冲正时间
+     * Get <p>冲正时间</p> 
+     * @return ReversalTime <p>冲正时间</p>
      */
     public String getReversalTime() {
         return this.ReversalTime;
     }
 
     /**
-     * Set 冲正时间
-     * @param ReversalTime 冲正时间
+     * Set <p>冲正时间</p>
+     * @param ReversalTime <p>冲正时间</p>
      */
     public void setReversalTime(String ReversalTime) {
         this.ReversalTime = ReversalTime;
     }
 
     /**
-     * Get 用户名称
+     * Get <p>用户名称</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return UserAlias 用户名称
+     * @return UserAlias <p>用户名称</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public String getUserAlias() {
@@ -917,9 +931,9 @@ public class DataEngineInfo extends AbstractModel {
     }
 
     /**
-     * Set 用户名称
+     * Set <p>用户名称</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param UserAlias 用户名称
+     * @param UserAlias <p>用户名称</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setUserAlias(String UserAlias) {
@@ -927,9 +941,9 @@ public class DataEngineInfo extends AbstractModel {
     }
 
     /**
-     * Get 标签对集合
+     * Get <p>标签对集合</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return TagList 标签对集合
+     * @return TagList <p>标签对集合</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public TagInfo [] getTagList() {
@@ -937,9 +951,9 @@ public class DataEngineInfo extends AbstractModel {
     }
 
     /**
-     * Set 标签对集合
+     * Set <p>标签对集合</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param TagList 标签对集合
+     * @param TagList <p>标签对集合</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setTagList(TagInfo [] TagList) {
@@ -947,9 +961,9 @@ public class DataEngineInfo extends AbstractModel {
     }
 
     /**
-     * Get 引擎拥有的权限
+     * Get <p>引擎拥有的权限</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return Permissions 引擎拥有的权限
+     * @return Permissions <p>引擎拥有的权限</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public String [] getPermissions() {
@@ -957,9 +971,9 @@ public class DataEngineInfo extends AbstractModel {
     }
 
     /**
-     * Set 引擎拥有的权限
+     * Set <p>引擎拥有的权限</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param Permissions 引擎拥有的权限
+     * @param Permissions <p>引擎拥有的权限</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setPermissions(String [] Permissions) {
@@ -967,9 +981,9 @@ public class DataEngineInfo extends AbstractModel {
     }
 
     /**
-     * Get 是否自定挂起集群：false（默认）：不自动挂起、true：自动挂起
+     * Get <p>是否自定挂起集群：false（默认）：不自动挂起、true：自动挂起</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return AutoSuspend 是否自定挂起集群：false（默认）：不自动挂起、true：自动挂起
+     * @return AutoSuspend <p>是否自定挂起集群：false（默认）：不自动挂起、true：自动挂起</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public Boolean getAutoSuspend() {
@@ -977,9 +991,9 @@ public class DataEngineInfo extends AbstractModel {
     }
 
     /**
-     * Set 是否自定挂起集群：false（默认）：不自动挂起、true：自动挂起
+     * Set <p>是否自定挂起集群：false（默认）：不自动挂起、true：自动挂起</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param AutoSuspend 是否自定挂起集群：false（默认）：不自动挂起、true：自动挂起
+     * @param AutoSuspend <p>是否自定挂起集群：false（默认）：不自动挂起、true：自动挂起</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setAutoSuspend(Boolean AutoSuspend) {
@@ -987,9 +1001,9 @@ public class DataEngineInfo extends AbstractModel {
     }
 
     /**
-     * Get 定时启停集群策略：0（默认）：关闭定时策略、1：开启定时策略（注：定时启停策略与自动挂起策略互斥）
+     * Get <p>定时启停集群策略：0（默认）：关闭定时策略、1：开启定时策略（注：定时启停策略与自动挂起策略互斥）</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return CrontabResumeSuspend 定时启停集群策略：0（默认）：关闭定时策略、1：开启定时策略（注：定时启停策略与自动挂起策略互斥）
+     * @return CrontabResumeSuspend <p>定时启停集群策略：0（默认）：关闭定时策略、1：开启定时策略（注：定时启停策略与自动挂起策略互斥）</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public Long getCrontabResumeSuspend() {
@@ -997,9 +1011,9 @@ public class DataEngineInfo extends AbstractModel {
     }
 
     /**
-     * Set 定时启停集群策略：0（默认）：关闭定时策略、1：开启定时策略（注：定时启停策略与自动挂起策略互斥）
+     * Set <p>定时启停集群策略：0（默认）：关闭定时策略、1：开启定时策略（注：定时启停策略与自动挂起策略互斥）</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param CrontabResumeSuspend 定时启停集群策略：0（默认）：关闭定时策略、1：开启定时策略（注：定时启停策略与自动挂起策略互斥）
+     * @param CrontabResumeSuspend <p>定时启停集群策略：0（默认）：关闭定时策略、1：开启定时策略（注：定时启停策略与自动挂起策略互斥）</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setCrontabResumeSuspend(Long CrontabResumeSuspend) {
@@ -1007,9 +1021,9 @@ public class DataEngineInfo extends AbstractModel {
     }
 
     /**
-     * Get 定时启停策略，复杂类型：包含启停时间、挂起集群策略
+     * Get <p>定时启停策略，复杂类型：包含启停时间、挂起集群策略</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return CrontabResumeSuspendStrategy 定时启停策略，复杂类型：包含启停时间、挂起集群策略
+     * @return CrontabResumeSuspendStrategy <p>定时启停策略，复杂类型：包含启停时间、挂起集群策略</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public CrontabResumeSuspendStrategy getCrontabResumeSuspendStrategy() {
@@ -1017,9 +1031,9 @@ public class DataEngineInfo extends AbstractModel {
     }
 
     /**
-     * Set 定时启停策略，复杂类型：包含启停时间、挂起集群策略
+     * Set <p>定时启停策略，复杂类型：包含启停时间、挂起集群策略</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param CrontabResumeSuspendStrategy 定时启停策略，复杂类型：包含启停时间、挂起集群策略
+     * @param CrontabResumeSuspendStrategy <p>定时启停策略，复杂类型：包含启停时间、挂起集群策略</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setCrontabResumeSuspendStrategy(CrontabResumeSuspendStrategy CrontabResumeSuspendStrategy) {
@@ -1027,9 +1041,9 @@ public class DataEngineInfo extends AbstractModel {
     }
 
     /**
-     * Get 引擎执行任务类型，有效值：SQL/BATCH
+     * Get <p>引擎执行任务类型，有效值：SQL/BATCH</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return EngineExecType 引擎执行任务类型，有效值：SQL/BATCH
+     * @return EngineExecType <p>引擎执行任务类型，有效值：SQL/BATCH</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public String getEngineExecType() {
@@ -1037,9 +1051,9 @@ public class DataEngineInfo extends AbstractModel {
     }
 
     /**
-     * Set 引擎执行任务类型，有效值：SQL/BATCH
+     * Set <p>引擎执行任务类型，有效值：SQL/BATCH</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param EngineExecType 引擎执行任务类型，有效值：SQL/BATCH
+     * @param EngineExecType <p>引擎执行任务类型，有效值：SQL/BATCH</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setEngineExecType(String EngineExecType) {
@@ -1047,9 +1061,9 @@ public class DataEngineInfo extends AbstractModel {
     }
 
     /**
-     * Get 自动续费标志，0，初始状态，默认不自动续费，若用户有预付费不停服特权，自动续费。1：自动续费。2：明确不自动续费
+     * Get <p>自动续费标志，0，初始状态，默认不自动续费，若用户有预付费不停服特权，自动续费。1：自动续费。2：明确不自动续费</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return RenewFlag 自动续费标志，0，初始状态，默认不自动续费，若用户有预付费不停服特权，自动续费。1：自动续费。2：明确不自动续费
+     * @return RenewFlag <p>自动续费标志，0，初始状态，默认不自动续费，若用户有预付费不停服特权，自动续费。1：自动续费。2：明确不自动续费</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public Long getRenewFlag() {
@@ -1057,9 +1071,9 @@ public class DataEngineInfo extends AbstractModel {
     }
 
     /**
-     * Set 自动续费标志，0，初始状态，默认不自动续费，若用户有预付费不停服特权，自动续费。1：自动续费。2：明确不自动续费
+     * Set <p>自动续费标志，0，初始状态，默认不自动续费，若用户有预付费不停服特权，自动续费。1：自动续费。2：明确不自动续费</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param RenewFlag 自动续费标志，0，初始状态，默认不自动续费，若用户有预付费不停服特权，自动续费。1：自动续费。2：明确不自动续费
+     * @param RenewFlag <p>自动续费标志，0，初始状态，默认不自动续费，若用户有预付费不停服特权，自动续费。1：自动续费。2：明确不自动续费</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setRenewFlag(Long RenewFlag) {
@@ -1067,9 +1081,9 @@ public class DataEngineInfo extends AbstractModel {
     }
 
     /**
-     * Get 集群自动挂起时间
+     * Get <p>集群自动挂起时间</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return AutoSuspendTime 集群自动挂起时间
+     * @return AutoSuspendTime <p>集群自动挂起时间</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public Long getAutoSuspendTime() {
@@ -1077,9 +1091,9 @@ public class DataEngineInfo extends AbstractModel {
     }
 
     /**
-     * Set 集群自动挂起时间
+     * Set <p>集群自动挂起时间</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param AutoSuspendTime 集群自动挂起时间
+     * @param AutoSuspendTime <p>集群自动挂起时间</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setAutoSuspendTime(Long AutoSuspendTime) {
@@ -1087,9 +1101,9 @@ public class DataEngineInfo extends AbstractModel {
     }
 
     /**
-     * Get 网络连接配置
+     * Get <p>网络连接配置</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return NetworkConnectionSet 网络连接配置
+     * @return NetworkConnectionSet <p>网络连接配置</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public NetworkConnection [] getNetworkConnectionSet() {
@@ -1097,9 +1111,9 @@ public class DataEngineInfo extends AbstractModel {
     }
 
     /**
-     * Set 网络连接配置
+     * Set <p>网络连接配置</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param NetworkConnectionSet 网络连接配置
+     * @param NetworkConnectionSet <p>网络连接配置</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setNetworkConnectionSet(NetworkConnection [] NetworkConnectionSet) {
@@ -1107,9 +1121,9 @@ public class DataEngineInfo extends AbstractModel {
     }
 
     /**
-     * Get ui的跳转地址
+     * Get <p>ui的跳转地址</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return UiURL ui的跳转地址
+     * @return UiURL <p>ui的跳转地址</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public String getUiURL() {
@@ -1117,9 +1131,9 @@ public class DataEngineInfo extends AbstractModel {
     }
 
     /**
-     * Set ui的跳转地址
+     * Set <p>ui的跳转地址</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param UiURL ui的跳转地址
+     * @param UiURL <p>ui的跳转地址</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setUiURL(String UiURL) {
@@ -1127,9 +1141,9 @@ public class DataEngineInfo extends AbstractModel {
     }
 
     /**
-     * Get 引擎的资源类型
+     * Get <p>引擎的资源类型</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return ResourceType 引擎的资源类型
+     * @return ResourceType <p>引擎的资源类型</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public String getResourceType() {
@@ -1137,9 +1151,9 @@ public class DataEngineInfo extends AbstractModel {
     }
 
     /**
-     * Set 引擎的资源类型
+     * Set <p>引擎的资源类型</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param ResourceType 引擎的资源类型
+     * @param ResourceType <p>引擎的资源类型</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setResourceType(String ResourceType) {
@@ -1147,9 +1161,9 @@ public class DataEngineInfo extends AbstractModel {
     }
 
     /**
-     * Get 集群镜像版本ID
+     * Get <p>集群镜像版本ID</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return ImageVersionId 集群镜像版本ID
+     * @return ImageVersionId <p>集群镜像版本ID</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public String getImageVersionId() {
@@ -1157,9 +1171,9 @@ public class DataEngineInfo extends AbstractModel {
     }
 
     /**
-     * Set 集群镜像版本ID
+     * Set <p>集群镜像版本ID</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param ImageVersionId 集群镜像版本ID
+     * @param ImageVersionId <p>集群镜像版本ID</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setImageVersionId(String ImageVersionId) {
@@ -1167,9 +1181,9 @@ public class DataEngineInfo extends AbstractModel {
     }
 
     /**
-     * Get 集群镜像小版本ID
+     * Get <p>集群镜像小版本ID</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return ChildImageVersionId 集群镜像小版本ID
+     * @return ChildImageVersionId <p>集群镜像小版本ID</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public String getChildImageVersionId() {
@@ -1177,9 +1191,9 @@ public class DataEngineInfo extends AbstractModel {
     }
 
     /**
-     * Set 集群镜像小版本ID
+     * Set <p>集群镜像小版本ID</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param ChildImageVersionId 集群镜像小版本ID
+     * @param ChildImageVersionId <p>集群镜像小版本ID</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setChildImageVersionId(String ChildImageVersionId) {
@@ -1187,9 +1201,9 @@ public class DataEngineInfo extends AbstractModel {
     }
 
     /**
-     * Get 集群镜像版本名字
+     * Get <p>集群镜像版本名字</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return ImageVersionName 集群镜像版本名字
+     * @return ImageVersionName <p>集群镜像版本名字</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public String getImageVersionName() {
@@ -1197,9 +1211,9 @@ public class DataEngineInfo extends AbstractModel {
     }
 
     /**
-     * Set 集群镜像版本名字
+     * Set <p>集群镜像版本名字</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param ImageVersionName 集群镜像版本名字
+     * @param ImageVersionName <p>集群镜像版本名字</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setImageVersionName(String ImageVersionName) {
@@ -1207,9 +1221,9 @@ public class DataEngineInfo extends AbstractModel {
     }
 
     /**
-     * Get 是否开启备集群
+     * Get <p>是否开启备集群</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return StartStandbyCluster 是否开启备集群
+     * @return StartStandbyCluster <p>是否开启备集群</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public Boolean getStartStandbyCluster() {
@@ -1217,9 +1231,9 @@ public class DataEngineInfo extends AbstractModel {
     }
 
     /**
-     * Set 是否开启备集群
+     * Set <p>是否开启备集群</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param StartStandbyCluster 是否开启备集群
+     * @param StartStandbyCluster <p>是否开启备集群</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setStartStandbyCluster(Boolean StartStandbyCluster) {
@@ -1227,9 +1241,9 @@ public class DataEngineInfo extends AbstractModel {
     }
 
     /**
-     * Get spark jar 包年包月集群是否开启弹性
+     * Get <p>spark jar 包年包月集群是否开启弹性</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return ElasticSwitch spark jar 包年包月集群是否开启弹性
+     * @return ElasticSwitch <p>spark jar 包年包月集群是否开启弹性</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public Boolean getElasticSwitch() {
@@ -1237,9 +1251,9 @@ public class DataEngineInfo extends AbstractModel {
     }
 
     /**
-     * Set spark jar 包年包月集群是否开启弹性
+     * Set <p>spark jar 包年包月集群是否开启弹性</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param ElasticSwitch spark jar 包年包月集群是否开启弹性
+     * @param ElasticSwitch <p>spark jar 包年包月集群是否开启弹性</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setElasticSwitch(Boolean ElasticSwitch) {
@@ -1247,9 +1261,9 @@ public class DataEngineInfo extends AbstractModel {
     }
 
     /**
-     * Get spark jar 包年包月集群弹性上限
+     * Get <p>spark jar 包年包月集群弹性上限</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return ElasticLimit spark jar 包年包月集群弹性上限
+     * @return ElasticLimit <p>spark jar 包年包月集群弹性上限</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public Long getElasticLimit() {
@@ -1257,9 +1271,9 @@ public class DataEngineInfo extends AbstractModel {
     }
 
     /**
-     * Set spark jar 包年包月集群弹性上限
+     * Set <p>spark jar 包年包月集群弹性上限</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param ElasticLimit spark jar 包年包月集群弹性上限
+     * @param ElasticLimit <p>spark jar 包年包月集群弹性上限</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setElasticLimit(Long ElasticLimit) {
@@ -1267,9 +1281,9 @@ public class DataEngineInfo extends AbstractModel {
     }
 
     /**
-     * Get 是否为默认引擎
+     * Get <p>是否为默认引擎</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return DefaultHouse 是否为默认引擎
+     * @return DefaultHouse <p>是否为默认引擎</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public Boolean getDefaultHouse() {
@@ -1277,9 +1291,9 @@ public class DataEngineInfo extends AbstractModel {
     }
 
     /**
-     * Set 是否为默认引擎
+     * Set <p>是否为默认引擎</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param DefaultHouse 是否为默认引擎
+     * @param DefaultHouse <p>是否为默认引擎</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setDefaultHouse(Boolean DefaultHouse) {
@@ -1287,9 +1301,9 @@ public class DataEngineInfo extends AbstractModel {
     }
 
     /**
-     * Get 单个集群任务最大并发数
+     * Get <p>单个集群任务最大并发数</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return MaxConcurrency 单个集群任务最大并发数
+     * @return MaxConcurrency <p>单个集群任务最大并发数</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public Long getMaxConcurrency() {
@@ -1297,9 +1311,9 @@ public class DataEngineInfo extends AbstractModel {
     }
 
     /**
-     * Set 单个集群任务最大并发数
+     * Set <p>单个集群任务最大并发数</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param MaxConcurrency 单个集群任务最大并发数
+     * @param MaxConcurrency <p>单个集群任务最大并发数</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setMaxConcurrency(Long MaxConcurrency) {
@@ -1307,9 +1321,9 @@ public class DataEngineInfo extends AbstractModel {
     }
 
     /**
-     * Get 任务排队上限时间
+     * Get <p>任务排队上限时间</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return TolerableQueueTime 任务排队上限时间
+     * @return TolerableQueueTime <p>任务排队上限时间</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public Long getTolerableQueueTime() {
@@ -1317,9 +1331,9 @@ public class DataEngineInfo extends AbstractModel {
     }
 
     /**
-     * Set 任务排队上限时间
+     * Set <p>任务排队上限时间</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param TolerableQueueTime 任务排队上限时间
+     * @param TolerableQueueTime <p>任务排队上限时间</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setTolerableQueueTime(Long TolerableQueueTime) {
@@ -1327,9 +1341,9 @@ public class DataEngineInfo extends AbstractModel {
     }
 
     /**
-     * Get 用户appid
+     * Get <p>用户appid</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return UserAppId 用户appid
+     * @return UserAppId <p>用户appid</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public Long getUserAppId() {
@@ -1337,9 +1351,9 @@ public class DataEngineInfo extends AbstractModel {
     }
 
     /**
-     * Set 用户appid
+     * Set <p>用户appid</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param UserAppId 用户appid
+     * @param UserAppId <p>用户appid</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setUserAppId(Long UserAppId) {
@@ -1347,9 +1361,9 @@ public class DataEngineInfo extends AbstractModel {
     }
 
     /**
-     * Get 用户uin
+     * Get <p>用户uin</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return UserUin 用户uin
+     * @return UserUin <p>用户uin</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public String getUserUin() {
@@ -1357,9 +1371,9 @@ public class DataEngineInfo extends AbstractModel {
     }
 
     /**
-     * Set 用户uin
+     * Set <p>用户uin</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param UserUin 用户uin
+     * @param UserUin <p>用户uin</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setUserUin(String UserUin) {
@@ -1367,9 +1381,9 @@ public class DataEngineInfo extends AbstractModel {
     }
 
     /**
-     * Get SessionResourceTemplate
+     * Get <p>SessionResourceTemplate</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return SessionResourceTemplate SessionResourceTemplate
+     * @return SessionResourceTemplate <p>SessionResourceTemplate</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public SessionResourceTemplate getSessionResourceTemplate() {
@@ -1377,9 +1391,9 @@ public class DataEngineInfo extends AbstractModel {
     }
 
     /**
-     * Set SessionResourceTemplate
+     * Set <p>SessionResourceTemplate</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param SessionResourceTemplate SessionResourceTemplate
+     * @param SessionResourceTemplate <p>SessionResourceTemplate</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setSessionResourceTemplate(SessionResourceTemplate SessionResourceTemplate) {
@@ -1387,9 +1401,9 @@ public class DataEngineInfo extends AbstractModel {
     }
 
     /**
-     * Get 自动授权开关
+     * Get <p>自动授权开关</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return AutoAuthorization 自动授权开关
+     * @return AutoAuthorization <p>自动授权开关</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public Boolean getAutoAuthorization() {
@@ -1397,9 +1411,9 @@ public class DataEngineInfo extends AbstractModel {
     }
 
     /**
-     * Set 自动授权开关
+     * Set <p>自动授权开关</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param AutoAuthorization 自动授权开关
+     * @param AutoAuthorization <p>自动授权开关</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setAutoAuthorization(Boolean AutoAuthorization) {
@@ -1407,9 +1421,9 @@ public class DataEngineInfo extends AbstractModel {
     }
 
     /**
-     * Get 引擎版本，支持Native/SuperSQL
+     * Get <p>引擎版本，支持Native/SuperSQL</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return EngineGeneration 引擎版本，支持Native/SuperSQL
+     * @return EngineGeneration <p>引擎版本，支持Native/SuperSQL</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public String getEngineGeneration() {
@@ -1417,9 +1431,9 @@ public class DataEngineInfo extends AbstractModel {
     }
 
     /**
-     * Set 引擎版本，支持Native/SuperSQL
+     * Set <p>引擎版本，支持Native/SuperSQL</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param EngineGeneration 引擎版本，支持Native/SuperSQL
+     * @param EngineGeneration <p>引擎版本，支持Native/SuperSQL</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setEngineGeneration(String EngineGeneration) {
@@ -1427,9 +1441,9 @@ public class DataEngineInfo extends AbstractModel {
     }
 
     /**
-     * Get 引擎详细类型，支持：SparkSQL/SparkBatch/PrestoSQL/Kyuubi
+     * Get <p>引擎详细类型，支持：SparkSQL/SparkBatch/PrestoSQL/Kyuubi</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return EngineTypeDetail 引擎详细类型，支持：SparkSQL/SparkBatch/PrestoSQL/Kyuubi
+     * @return EngineTypeDetail <p>引擎详细类型，支持：SparkSQL/SparkBatch/PrestoSQL/Kyuubi</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public String getEngineTypeDetail() {
@@ -1437,9 +1451,9 @@ public class DataEngineInfo extends AbstractModel {
     }
 
     /**
-     * Set 引擎详细类型，支持：SparkSQL/SparkBatch/PrestoSQL/Kyuubi
+     * Set <p>引擎详细类型，支持：SparkSQL/SparkBatch/PrestoSQL/Kyuubi</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param EngineTypeDetail 引擎详细类型，支持：SparkSQL/SparkBatch/PrestoSQL/Kyuubi
+     * @param EngineTypeDetail <p>引擎详细类型，支持：SparkSQL/SparkBatch/PrestoSQL/Kyuubi</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setEngineTypeDetail(String EngineTypeDetail) {
@@ -1447,9 +1461,9 @@ public class DataEngineInfo extends AbstractModel {
     }
 
     /**
-     * Get 引擎网络ID
+     * Get <p>引擎网络ID</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return EngineNetworkId 引擎网络ID
+     * @return EngineNetworkId <p>引擎网络ID</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public String getEngineNetworkId() {
@@ -1457,9 +1471,9 @@ public class DataEngineInfo extends AbstractModel {
     }
 
     /**
-     * Set 引擎网络ID
+     * Set <p>引擎网络ID</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param EngineNetworkId 引擎网络ID
+     * @param EngineNetworkId <p>引擎网络ID</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setEngineNetworkId(String EngineNetworkId) {
@@ -1467,9 +1481,9 @@ public class DataEngineInfo extends AbstractModel {
     }
 
     /**
-     * Get 标准引擎关联的资源组个数
+     * Get <p>标准引擎关联的资源组个数</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return EngineResourceGroupCount 标准引擎关联的资源组个数
+     * @return EngineResourceGroupCount <p>标准引擎关联的资源组个数</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public Long getEngineResourceGroupCount() {
@@ -1477,9 +1491,9 @@ public class DataEngineInfo extends AbstractModel {
     }
 
     /**
-     * Set 标准引擎关联的资源组个数
+     * Set <p>标准引擎关联的资源组个数</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param EngineResourceGroupCount 标准引擎关联的资源组个数
+     * @param EngineResourceGroupCount <p>标准引擎关联的资源组个数</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setEngineResourceGroupCount(Long EngineResourceGroupCount) {
@@ -1487,9 +1501,9 @@ public class DataEngineInfo extends AbstractModel {
     }
 
     /**
-     * Get 引擎当前使用量（Cu）
+     * Get <p>引擎当前使用量（Cu）</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return EngineResourceUsedCU 引擎当前使用量（Cu）
+     * @return EngineResourceUsedCU <p>引擎当前使用量（Cu）</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public Long getEngineResourceUsedCU() {
@@ -1497,9 +1511,9 @@ public class DataEngineInfo extends AbstractModel {
     }
 
     /**
-     * Set 引擎当前使用量（Cu）
+     * Set <p>引擎当前使用量（Cu）</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param EngineResourceUsedCU 引擎当前使用量（Cu）
+     * @param EngineResourceUsedCU <p>引擎当前使用量（Cu）</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setEngineResourceUsedCU(Long EngineResourceUsedCU) {
@@ -1507,9 +1521,9 @@ public class DataEngineInfo extends AbstractModel {
     }
 
     /**
-     * Get 引擎的访问信息
+     * Get <p>引擎的访问信息</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return AccessInfos 引擎的访问信息
+     * @return AccessInfos <p>引擎的访问信息</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public AccessInfo [] getAccessInfos() {
@@ -1517,9 +1531,9 @@ public class DataEngineInfo extends AbstractModel {
     }
 
     /**
-     * Set 引擎的访问信息
+     * Set <p>引擎的访问信息</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param AccessInfos 引擎的访问信息
+     * @param AccessInfos <p>引擎的访问信息</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setAccessInfos(AccessInfo [] AccessInfos) {
@@ -1527,9 +1541,9 @@ public class DataEngineInfo extends AbstractModel {
     }
 
     /**
-     * Get 引擎所在网络名称
+     * Get <p>引擎所在网络名称</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return EngineNetworkName 引擎所在网络名称
+     * @return EngineNetworkName <p>引擎所在网络名称</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public String getEngineNetworkName() {
@@ -1537,9 +1551,9 @@ public class DataEngineInfo extends AbstractModel {
     }
 
     /**
-     * Set 引擎所在网络名称
+     * Set <p>引擎所在网络名称</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param EngineNetworkName 引擎所在网络名称
+     * @param EngineNetworkName <p>引擎所在网络名称</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setEngineNetworkName(String EngineNetworkName) {
@@ -1547,9 +1561,9 @@ public class DataEngineInfo extends AbstractModel {
     }
 
     /**
-     * Get 是否使用预留池
+     * Get <p>是否使用预留池</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return IsPoolMode 是否使用预留池
+     * @return IsPoolMode <p>是否使用预留池</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public String getIsPoolMode() {
@@ -1557,9 +1571,9 @@ public class DataEngineInfo extends AbstractModel {
     }
 
     /**
-     * Set 是否使用预留池
+     * Set <p>是否使用预留池</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param IsPoolMode 是否使用预留池
+     * @param IsPoolMode <p>是否使用预留池</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setIsPoolMode(String IsPoolMode) {
@@ -1567,9 +1581,9 @@ public class DataEngineInfo extends AbstractModel {
     }
 
     /**
-     * Get 是否支持AI，false: 不支持；true：支持
+     * Get <p>是否支持AI，false: 不支持；true：支持</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return IsSupportAI 是否支持AI，false: 不支持；true：支持
+     * @return IsSupportAI <p>是否支持AI，false: 不支持；true：支持</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public Boolean getIsSupportAI() {
@@ -1577,9 +1591,9 @@ public class DataEngineInfo extends AbstractModel {
     }
 
     /**
-     * Set 是否支持AI，false: 不支持；true：支持
+     * Set <p>是否支持AI，false: 不支持；true：支持</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param IsSupportAI 是否支持AI，false: 不支持；true：支持
+     * @param IsSupportAI <p>是否支持AI，false: 不支持；true：支持</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setIsSupportAI(Boolean IsSupportAI) {
@@ -1587,9 +1601,9 @@ public class DataEngineInfo extends AbstractModel {
     }
 
     /**
-     * Get 网关id
+     * Get <p>网关id</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return GatewayId 网关id
+     * @return GatewayId <p>网关id</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public String getGatewayId() {
@@ -1597,9 +1611,9 @@ public class DataEngineInfo extends AbstractModel {
     }
 
     /**
-     * Set 网关id
+     * Set <p>网关id</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param GatewayId 网关id
+     * @param GatewayId <p>网关id</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setGatewayId(String GatewayId) {
@@ -1607,9 +1621,9 @@ public class DataEngineInfo extends AbstractModel {
     }
 
     /**
-     * Get 网关状态
+     * Get <p>网关状态</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return GatewayState 网关状态
+     * @return GatewayState <p>网关状态</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public Long getGatewayState() {
@@ -1617,9 +1631,9 @@ public class DataEngineInfo extends AbstractModel {
     }
 
     /**
-     * Set 网关状态
+     * Set <p>网关状态</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param GatewayState 网关状态
+     * @param GatewayState <p>网关状态</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setGatewayState(Long GatewayState) {
@@ -1627,9 +1641,9 @@ public class DataEngineInfo extends AbstractModel {
     }
 
     /**
-     * Get 是否能执行AI任务
+     * Get <p>是否能执行AI任务</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return IsAIGateway 是否能执行AI任务
+     * @return IsAIGateway <p>是否能执行AI任务</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public Boolean getIsAIGateway() {
@@ -1637,9 +1651,9 @@ public class DataEngineInfo extends AbstractModel {
     }
 
     /**
-     * Set 是否能执行AI任务
+     * Set <p>是否能执行AI任务</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param IsAIGateway 是否能执行AI任务
+     * @param IsAIGateway <p>是否能执行AI任务</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setIsAIGateway(Boolean IsAIGateway) {
@@ -1647,9 +1661,9 @@ public class DataEngineInfo extends AbstractModel {
     }
 
     /**
-     * Get 1:AI引擎，0:非AI引擎
+     * Get <p>1:AI引擎，0:非AI引擎</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return IsAIEngine 1:AI引擎，0:非AI引擎
+     * @return IsAIEngine <p>1:AI引擎，0:非AI引擎</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public Long getIsAIEngine() {
@@ -1657,9 +1671,9 @@ public class DataEngineInfo extends AbstractModel {
     }
 
     /**
-     * Set 1:AI引擎，0:非AI引擎
+     * Set <p>1:AI引擎，0:非AI引擎</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param IsAIEngine 1:AI引擎，0:非AI引擎
+     * @param IsAIEngine <p>1:AI引擎，0:非AI引擎</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setIsAIEngine(Long IsAIEngine) {
@@ -1667,131 +1681,163 @@ public class DataEngineInfo extends AbstractModel {
     }
 
     /**
-     * Get 引擎资源弹性伸缩策略 
-     * @return ScheduleElasticityConf 引擎资源弹性伸缩策略
+     * Get <p>引擎资源弹性伸缩策略</p> 
+     * @return ScheduleElasticityConf <p>引擎资源弹性伸缩策略</p>
      */
     public ScheduleElasticityConf getScheduleElasticityConf() {
         return this.ScheduleElasticityConf;
     }
 
     /**
-     * Set 引擎资源弹性伸缩策略
-     * @param ScheduleElasticityConf 引擎资源弹性伸缩策略
+     * Set <p>引擎资源弹性伸缩策略</p>
+     * @param ScheduleElasticityConf <p>引擎资源弹性伸缩策略</p>
      */
     public void setScheduleElasticityConf(ScheduleElasticityConf ScheduleElasticityConf) {
         this.ScheduleElasticityConf = ScheduleElasticityConf;
     }
 
     /**
-     * Get GPU 信息 
-     * @return GPUInfo GPU 信息
+     * Get <p>GPU 信息</p> 
+     * @return GPUInfo <p>GPU 信息</p>
      */
     public GPUInfo getGPUInfo() {
         return this.GPUInfo;
     }
 
     /**
-     * Set GPU 信息
-     * @param GPUInfo GPU 信息
+     * Set <p>GPU 信息</p>
+     * @param GPUInfo <p>GPU 信息</p>
      */
     public void setGPUInfo(GPUInfo GPUInfo) {
         this.GPUInfo = GPUInfo;
     }
 
     /**
-     * Get GPU 使用量 
-     * @return EngineResourceUsedGPU GPU 使用量
+     * Get <p>GPU 使用量</p> 
+     * @return EngineResourceUsedGPU <p>GPU 使用量</p>
      */
     public Long getEngineResourceUsedGPU() {
         return this.EngineResourceUsedGPU;
     }
 
     /**
-     * Set GPU 使用量
-     * @param EngineResourceUsedGPU GPU 使用量
+     * Set <p>GPU 使用量</p>
+     * @param EngineResourceUsedGPU <p>GPU 使用量</p>
      */
     public void setEngineResourceUsedGPU(Long EngineResourceUsedGPU) {
         this.EngineResourceUsedGPU = EngineResourceUsedGPU;
     }
 
     /**
-     * Get GPU 总规格 
-     * @return GPUTotalSize GPU 总规格
+     * Get <p>GPU 总规格</p> 
+     * @return GPUTotalSize <p>GPU 总规格</p>
      */
     public Long getGPUTotalSize() {
         return this.GPUTotalSize;
     }
 
     /**
-     * Set GPU 总规格
-     * @param GPUTotalSize GPU 总规格
+     * Set <p>GPU 总规格</p>
+     * @param GPUTotalSize <p>GPU 总规格</p>
      */
     public void setGPUTotalSize(Long GPUTotalSize) {
         this.GPUTotalSize = GPUTotalSize;
     }
 
     /**
-     * Get GPU 机型 
-     * @return InstanceModel GPU 机型
+     * Get <p>GPU 机型</p> 
+     * @return InstanceModel <p>GPU 机型</p>
      */
     public String getInstanceModel() {
         return this.InstanceModel;
     }
 
     /**
-     * Set GPU 机型
-     * @param InstanceModel GPU 机型
+     * Set <p>GPU 机型</p>
+     * @param InstanceModel <p>GPU 机型</p>
      */
     public void setInstanceModel(String InstanceModel) {
         this.InstanceModel = InstanceModel;
     }
 
     /**
-     * Get 节点数量 
-     * @return NodeNum 节点数量
+     * Get <p>节点数量</p> 
+     * @return NodeNum <p>节点数量</p>
      */
     public Long getNodeNum() {
         return this.NodeNum;
     }
 
     /**
-     * Set 节点数量
-     * @param NodeNum 节点数量
+     * Set <p>节点数量</p>
+     * @param NodeNum <p>节点数量</p>
      */
     public void setNodeNum(Long NodeNum) {
         this.NodeNum = NodeNum;
     }
 
     /**
-     * Get 引擎规格，包含负载弹性或分时弹性 
-     * @return SizeWithElastic 引擎规格，包含负载弹性或分时弹性
+     * Get <p>引擎规格，包含负载弹性或分时弹性</p> 
+     * @return SizeWithElastic <p>引擎规格，包含负载弹性或分时弹性</p>
      */
     public Long getSizeWithElastic() {
         return this.SizeWithElastic;
     }
 
     /**
-     * Set 引擎规格，包含负载弹性或分时弹性
-     * @param SizeWithElastic 引擎规格，包含负载弹性或分时弹性
+     * Set <p>引擎规格，包含负载弹性或分时弹性</p>
+     * @param SizeWithElastic <p>引擎规格，包含负载弹性或分时弹性</p>
      */
     public void setSizeWithElastic(Long SizeWithElastic) {
         this.SizeWithElastic = SizeWithElastic;
     }
 
     /**
-     * Get 最大弹性值，包含负载弹性或分时弹性 
-     * @return MaxElasticSize 最大弹性值，包含负载弹性或分时弹性
+     * Get <p>最大弹性值，包含负载弹性或分时弹性</p> 
+     * @return MaxElasticSize <p>最大弹性值，包含负载弹性或分时弹性</p>
      */
     public Long getMaxElasticSize() {
         return this.MaxElasticSize;
     }
 
     /**
-     * Set 最大弹性值，包含负载弹性或分时弹性
-     * @param MaxElasticSize 最大弹性值，包含负载弹性或分时弹性
+     * Set <p>最大弹性值，包含负载弹性或分时弹性</p>
+     * @param MaxElasticSize <p>最大弹性值，包含负载弹性或分时弹性</p>
      */
     public void setMaxElasticSize(Long MaxElasticSize) {
         this.MaxElasticSize = MaxElasticSize;
+    }
+
+    /**
+     * Get <p>当前查询身份及地域的租户类型</p><p>枚举值：</p><ul><li>0： Hybris</li><li>1： TCC单租</li><li>2： TCC多租</li></ul> 
+     * @return EngineTenantType <p>当前查询身份及地域的租户类型</p><p>枚举值：</p><ul><li>0： Hybris</li><li>1： TCC单租</li><li>2： TCC多租</li></ul>
+     */
+    public Long getEngineTenantType() {
+        return this.EngineTenantType;
+    }
+
+    /**
+     * Set <p>当前查询身份及地域的租户类型</p><p>枚举值：</p><ul><li>0： Hybris</li><li>1： TCC单租</li><li>2： TCC多租</li></ul>
+     * @param EngineTenantType <p>当前查询身份及地域的租户类型</p><p>枚举值：</p><ul><li>0： Hybris</li><li>1： TCC单租</li><li>2： TCC多租</li></ul>
+     */
+    public void setEngineTenantType(Long EngineTenantType) {
+        this.EngineTenantType = EngineTenantType;
+    }
+
+    /**
+     * Get <p>是否支持多租</p> 
+     * @return SupportTccMultiTenant <p>是否支持多租</p>
+     */
+    public Boolean getSupportTccMultiTenant() {
+        return this.SupportTccMultiTenant;
+    }
+
+    /**
+     * Set <p>是否支持多租</p>
+     * @param SupportTccMultiTenant <p>是否支持多租</p>
+     */
+    public void setSupportTccMultiTenant(Boolean SupportTccMultiTenant) {
+        this.SupportTccMultiTenant = SupportTccMultiTenant;
     }
 
     public DataEngineInfo() {
@@ -2015,6 +2061,12 @@ public class DataEngineInfo extends AbstractModel {
         if (source.MaxElasticSize != null) {
             this.MaxElasticSize = new Long(source.MaxElasticSize);
         }
+        if (source.EngineTenantType != null) {
+            this.EngineTenantType = new Long(source.EngineTenantType);
+        }
+        if (source.SupportTccMultiTenant != null) {
+            this.SupportTccMultiTenant = new Boolean(source.SupportTccMultiTenant);
+        }
     }
 
 
@@ -2089,6 +2141,8 @@ public class DataEngineInfo extends AbstractModel {
         this.setParamSimple(map, prefix + "NodeNum", this.NodeNum);
         this.setParamSimple(map, prefix + "SizeWithElastic", this.SizeWithElastic);
         this.setParamSimple(map, prefix + "MaxElasticSize", this.MaxElasticSize);
+        this.setParamSimple(map, prefix + "EngineTenantType", this.EngineTenantType);
+        this.setParamSimple(map, prefix + "SupportTccMultiTenant", this.SupportTccMultiTenant);
 
     }
 }

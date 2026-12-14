@@ -24,23 +24,23 @@ import java.util.HashMap;
 public class ModifyAccessWhiteListAutoStatusRequest extends AbstractModel {
 
     /**
-    * true：放开自动添加IP；false：不放开自动添加IP
+    * <p>是否放开自动添加IP</p><p>枚举值：</p><ul><li>true： 放开</li><li>false： 不放开</li></ul>
     */
     @SerializedName("AllowAuto")
     @Expose
     private Boolean AllowAuto;
 
     /**
-     * Get true：放开自动添加IP；false：不放开自动添加IP 
-     * @return AllowAuto true：放开自动添加IP；false：不放开自动添加IP
+     * Get <p>是否放开自动添加IP</p><p>枚举值：</p><ul><li>true： 放开</li><li>false： 不放开</li></ul> 
+     * @return AllowAuto <p>是否放开自动添加IP</p><p>枚举值：</p><ul><li>true： 放开</li><li>false： 不放开</li></ul>
      */
     public Boolean getAllowAuto() {
         return this.AllowAuto;
     }
 
     /**
-     * Set true：放开自动添加IP；false：不放开自动添加IP
-     * @param AllowAuto true：放开自动添加IP；false：不放开自动添加IP
+     * Set <p>是否放开自动添加IP</p><p>枚举值：</p><ul><li>true： 放开</li><li>false： 不放开</li></ul>
+     * @param AllowAuto <p>是否放开自动添加IP</p><p>枚举值：</p><ul><li>true： 放开</li><li>false： 不放开</li></ul>
      */
     public void setAllowAuto(Boolean AllowAuto) {
         this.AllowAuto = AllowAuto;

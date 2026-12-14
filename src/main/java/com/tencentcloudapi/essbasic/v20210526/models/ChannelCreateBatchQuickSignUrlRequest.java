@@ -136,7 +136,7 @@ public class ChannelCreateBatchQuickSignUrlRequest extends AbstractModel {
     private Long ExpiredOn;
 
     /**
-    * <p>批量签署场景下，是否跳过列表页，直接展示合同详情页。- true，跳过列表页- false (默认) 展示列表页</p>
+    * <p>批量签署场景下，是否跳过列表页，直接展示合同详情页。<br> <ul><li>false：(默认) 展示列表页 </li> <li>true : 跳过列表页。</li></ul></p>
     */
     @SerializedName("JumpToDetail")
     @Expose
@@ -399,16 +399,16 @@ public class ChannelCreateBatchQuickSignUrlRequest extends AbstractModel {
     }
 
     /**
-     * Get <p>批量签署场景下，是否跳过列表页，直接展示合同详情页。- true，跳过列表页- false (默认) 展示列表页</p> 
-     * @return JumpToDetail <p>批量签署场景下，是否跳过列表页，直接展示合同详情页。- true，跳过列表页- false (默认) 展示列表页</p>
+     * Get <p>批量签署场景下，是否跳过列表页，直接展示合同详情页。<br> <ul><li>false：(默认) 展示列表页 </li> <li>true : 跳过列表页。</li></ul></p> 
+     * @return JumpToDetail <p>批量签署场景下，是否跳过列表页，直接展示合同详情页。<br> <ul><li>false：(默认) 展示列表页 </li> <li>true : 跳过列表页。</li></ul></p>
      */
     public Boolean getJumpToDetail() {
         return this.JumpToDetail;
     }
 
     /**
-     * Set <p>批量签署场景下，是否跳过列表页，直接展示合同详情页。- true，跳过列表页- false (默认) 展示列表页</p>
-     * @param JumpToDetail <p>批量签署场景下，是否跳过列表页，直接展示合同详情页。- true，跳过列表页- false (默认) 展示列表页</p>
+     * Set <p>批量签署场景下，是否跳过列表页，直接展示合同详情页。<br> <ul><li>false：(默认) 展示列表页 </li> <li>true : 跳过列表页。</li></ul></p>
+     * @param JumpToDetail <p>批量签署场景下，是否跳过列表页，直接展示合同详情页。<br> <ul><li>false：(默认) 展示列表页 </li> <li>true : 跳过列表页。</li></ul></p>
      */
     public void setJumpToDetail(Boolean JumpToDetail) {
         this.JumpToDetail = JumpToDetail;

@@ -31,7 +31,7 @@ public class EnableIntranetAccessRequest extends AbstractModel {
     private String ResourceId;
 
     /**
-    * <p>开通内网访问的vpc id</p>
+    * <p>开通内网访问的vpc id</p><p>vpc id 通过 vpc 接口 DescribeVpcs 查询获取</p>
     */
     @SerializedName("VpcId")
     @Expose
@@ -96,16 +96,16 @@ public class EnableIntranetAccessRequest extends AbstractModel {
     }
 
     /**
-     * Get <p>开通内网访问的vpc id</p> 
-     * @return VpcId <p>开通内网访问的vpc id</p>
+     * Get <p>开通内网访问的vpc id</p><p>vpc id 通过 vpc 接口 DescribeVpcs 查询获取</p> 
+     * @return VpcId <p>开通内网访问的vpc id</p><p>vpc id 通过 vpc 接口 DescribeVpcs 查询获取</p>
      */
     public String getVpcId() {
         return this.VpcId;
     }
 
     /**
-     * Set <p>开通内网访问的vpc id</p>
-     * @param VpcId <p>开通内网访问的vpc id</p>
+     * Set <p>开通内网访问的vpc id</p><p>vpc id 通过 vpc 接口 DescribeVpcs 查询获取</p>
+     * @param VpcId <p>开通内网访问的vpc id</p><p>vpc id 通过 vpc 接口 DescribeVpcs 查询获取</p>
      */
     public void setVpcId(String VpcId) {
         this.VpcId = VpcId;

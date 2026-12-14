@@ -24,667 +24,667 @@ import java.util.HashMap;
 public class SessionResult extends AbstractModel {
 
     /**
-    * 用户名
+    * <p>用户名</p>
     */
     @SerializedName("UserName")
     @Expose
     private String UserName;
 
     /**
-    * 姓名
+    * <p>姓名</p>
     */
     @SerializedName("RealName")
     @Expose
     private String RealName;
 
     /**
-    * 主机账号
+    * <p>主机账号</p>
     */
     @SerializedName("Account")
     @Expose
     private String Account;
 
     /**
-    * 开始时间
+    * <p>开始时间</p>
     */
     @SerializedName("StartTime")
     @Expose
     private String StartTime;
 
     /**
-    * 结束时间
+    * <p>结束时间</p>
     */
     @SerializedName("EndTime")
     @Expose
     private String EndTime;
 
     /**
-    * 会话大小
+    * <p>会话大小</p><p>单位：Byte</p>
     */
     @SerializedName("Size")
     @Expose
     private Long Size;
 
     /**
-    * 设备ID
+    * <p>设备ID</p>
     */
     @SerializedName("InstanceId")
     @Expose
     private String InstanceId;
 
     /**
-    * 设备名
+    * <p>设备名</p>
     */
     @SerializedName("DeviceName")
     @Expose
     private String DeviceName;
 
     /**
-    * 内部Ip
+    * <p>内部Ip</p>
     */
     @SerializedName("PrivateIp")
     @Expose
     private String PrivateIp;
 
     /**
-    * 外部Ip
+    * <p>外部Ip</p>
     */
     @SerializedName("PublicIp")
     @Expose
     private String PublicIp;
 
     /**
-    * 来源Ip
+    * <p>来源Ip</p>
     */
     @SerializedName("FromIp")
     @Expose
     private String FromIp;
 
     /**
-    * 会话持续时长
+    * <p>会话持续时长</p><p>单位：秒</p>
     */
     @SerializedName("Duration")
     @Expose
     private Float Duration;
 
     /**
-    * 该会话内命令数量 ，搜索图形会话时该字段无意义
+    * <p>该会话内命令数量 ，搜索图形会话时该字段无意义</p>
     */
     @SerializedName("Count")
     @Expose
     private Long Count;
 
     /**
-    * 该会话内高危命令数，搜索图形时该字段无意义
+    * <p>该会话内高危命令数，搜索图形时该字段无意义</p>
     */
     @SerializedName("DangerCount")
     @Expose
     private Long DangerCount;
 
     /**
-    * 会话状态，如1会话活跃  2会话结束  3强制离线  4其他错误
+    * <p>会话状态，如1会话活跃  2会话结束  3强制离线  4其他错误</p>
     */
     @SerializedName("Status")
     @Expose
     private Long Status;
 
     /**
-    * 会话Id
+    * <p>会话Id</p>
     */
     @SerializedName("Id")
     @Expose
     private String Id;
 
     /**
-    * 设备所属的地域
+    * <p>设备所属的地域</p>
     */
     @SerializedName("ApCode")
     @Expose
     private String ApCode;
 
     /**
-    * 会话协议
+    * <p>会话协议</p>
     */
     @SerializedName("Protocol")
     @Expose
     private String Protocol;
 
     /**
-    * 应用资产类型：1-web
+    * <p>应用资产类型：1-web</p>
     */
     @SerializedName("AppAssetKind")
     @Expose
     private Long AppAssetKind;
 
     /**
-    * 应用资产url
+    * <p>应用资产url</p>
     */
     @SerializedName("AppAssetUrl")
     @Expose
     private String AppAssetUrl;
 
     /**
-    * 回放类型 默认0, 1-rfb 2-mp4 3-ssh
+    * <p>回放类型 默认0, 1-rfb 2-mp4 3-ssh</p>
     */
     @SerializedName("ReplayType")
     @Expose
     private Long ReplayType;
 
     /**
-    * 会话资产类型
+    * <p>会话资产类型</p>
     */
     @SerializedName("DeviceKind")
     @Expose
     private String DeviceKind;
 
     /**
-    * K8S集群命名空间
+    * <p>K8S集群命名空间</p>
     */
     @SerializedName("Namespace")
     @Expose
     private String Namespace;
 
     /**
-    * K8S集群工作负载
+    * <p>K8S集群工作负载</p>
     */
     @SerializedName("Workload")
     @Expose
     private String Workload;
 
     /**
-    * K8S集群容器名称
+    * <p>K8S集群容器名称</p>
     */
     @SerializedName("PodName")
     @Expose
     private String PodName;
 
     /**
-    * 访问方式 1-直链 2-客户端 3-web 大部分情况下是2
+    * <p>访问方式 1-直链 2-客户端 3-web 大部分情况下是2</p>
     */
     @SerializedName("Mode")
     @Expose
     private Long Mode;
 
     /**
-    * 是否禁用会话监控。0-不禁用；1-禁用会话，仅展示中断；2-禁用会话，不展示中断
+    * <p>是否禁用会话监控。0-不禁用；1-禁用会话，仅展示中断；2-禁用会话，不展示中断</p>
     */
     @SerializedName("DisableMonitor")
     @Expose
     private Long DisableMonitor;
 
     /**
-    * 实时入带宽，单位Mbps
+    * <p>实时入带宽，单位Mbps</p>
     */
     @SerializedName("RealTimeBandwidthIn")
     @Expose
     private Float RealTimeBandwidthIn;
 
     /**
-    * 实时出带宽，单位Mbps
+    * <p>实时出带宽，单位Mbps</p>
     */
     @SerializedName("RealTimeBandwidthOut")
     @Expose
     private Float RealTimeBandwidthOut;
 
     /**
-     * Get 用户名 
-     * @return UserName 用户名
+     * Get <p>用户名</p> 
+     * @return UserName <p>用户名</p>
      */
     public String getUserName() {
         return this.UserName;
     }
 
     /**
-     * Set 用户名
-     * @param UserName 用户名
+     * Set <p>用户名</p>
+     * @param UserName <p>用户名</p>
      */
     public void setUserName(String UserName) {
         this.UserName = UserName;
     }
 
     /**
-     * Get 姓名 
-     * @return RealName 姓名
+     * Get <p>姓名</p> 
+     * @return RealName <p>姓名</p>
      */
     public String getRealName() {
         return this.RealName;
     }
 
     /**
-     * Set 姓名
-     * @param RealName 姓名
+     * Set <p>姓名</p>
+     * @param RealName <p>姓名</p>
      */
     public void setRealName(String RealName) {
         this.RealName = RealName;
     }
 
     /**
-     * Get 主机账号 
-     * @return Account 主机账号
+     * Get <p>主机账号</p> 
+     * @return Account <p>主机账号</p>
      */
     public String getAccount() {
         return this.Account;
     }
 
     /**
-     * Set 主机账号
-     * @param Account 主机账号
+     * Set <p>主机账号</p>
+     * @param Account <p>主机账号</p>
      */
     public void setAccount(String Account) {
         this.Account = Account;
     }
 
     /**
-     * Get 开始时间 
-     * @return StartTime 开始时间
+     * Get <p>开始时间</p> 
+     * @return StartTime <p>开始时间</p>
      */
     public String getStartTime() {
         return this.StartTime;
     }
 
     /**
-     * Set 开始时间
-     * @param StartTime 开始时间
+     * Set <p>开始时间</p>
+     * @param StartTime <p>开始时间</p>
      */
     public void setStartTime(String StartTime) {
         this.StartTime = StartTime;
     }
 
     /**
-     * Get 结束时间 
-     * @return EndTime 结束时间
+     * Get <p>结束时间</p> 
+     * @return EndTime <p>结束时间</p>
      */
     public String getEndTime() {
         return this.EndTime;
     }
 
     /**
-     * Set 结束时间
-     * @param EndTime 结束时间
+     * Set <p>结束时间</p>
+     * @param EndTime <p>结束时间</p>
      */
     public void setEndTime(String EndTime) {
         this.EndTime = EndTime;
     }
 
     /**
-     * Get 会话大小 
-     * @return Size 会话大小
+     * Get <p>会话大小</p><p>单位：Byte</p> 
+     * @return Size <p>会话大小</p><p>单位：Byte</p>
      */
     public Long getSize() {
         return this.Size;
     }
 
     /**
-     * Set 会话大小
-     * @param Size 会话大小
+     * Set <p>会话大小</p><p>单位：Byte</p>
+     * @param Size <p>会话大小</p><p>单位：Byte</p>
      */
     public void setSize(Long Size) {
         this.Size = Size;
     }
 
     /**
-     * Get 设备ID 
-     * @return InstanceId 设备ID
+     * Get <p>设备ID</p> 
+     * @return InstanceId <p>设备ID</p>
      */
     public String getInstanceId() {
         return this.InstanceId;
     }
 
     /**
-     * Set 设备ID
-     * @param InstanceId 设备ID
+     * Set <p>设备ID</p>
+     * @param InstanceId <p>设备ID</p>
      */
     public void setInstanceId(String InstanceId) {
         this.InstanceId = InstanceId;
     }
 
     /**
-     * Get 设备名 
-     * @return DeviceName 设备名
+     * Get <p>设备名</p> 
+     * @return DeviceName <p>设备名</p>
      */
     public String getDeviceName() {
         return this.DeviceName;
     }
 
     /**
-     * Set 设备名
-     * @param DeviceName 设备名
+     * Set <p>设备名</p>
+     * @param DeviceName <p>设备名</p>
      */
     public void setDeviceName(String DeviceName) {
         this.DeviceName = DeviceName;
     }
 
     /**
-     * Get 内部Ip 
-     * @return PrivateIp 内部Ip
+     * Get <p>内部Ip</p> 
+     * @return PrivateIp <p>内部Ip</p>
      */
     public String getPrivateIp() {
         return this.PrivateIp;
     }
 
     /**
-     * Set 内部Ip
-     * @param PrivateIp 内部Ip
+     * Set <p>内部Ip</p>
+     * @param PrivateIp <p>内部Ip</p>
      */
     public void setPrivateIp(String PrivateIp) {
         this.PrivateIp = PrivateIp;
     }
 
     /**
-     * Get 外部Ip 
-     * @return PublicIp 外部Ip
+     * Get <p>外部Ip</p> 
+     * @return PublicIp <p>外部Ip</p>
      */
     public String getPublicIp() {
         return this.PublicIp;
     }
 
     /**
-     * Set 外部Ip
-     * @param PublicIp 外部Ip
+     * Set <p>外部Ip</p>
+     * @param PublicIp <p>外部Ip</p>
      */
     public void setPublicIp(String PublicIp) {
         this.PublicIp = PublicIp;
     }
 
     /**
-     * Get 来源Ip 
-     * @return FromIp 来源Ip
+     * Get <p>来源Ip</p> 
+     * @return FromIp <p>来源Ip</p>
      */
     public String getFromIp() {
         return this.FromIp;
     }
 
     /**
-     * Set 来源Ip
-     * @param FromIp 来源Ip
+     * Set <p>来源Ip</p>
+     * @param FromIp <p>来源Ip</p>
      */
     public void setFromIp(String FromIp) {
         this.FromIp = FromIp;
     }
 
     /**
-     * Get 会话持续时长 
-     * @return Duration 会话持续时长
+     * Get <p>会话持续时长</p><p>单位：秒</p> 
+     * @return Duration <p>会话持续时长</p><p>单位：秒</p>
      */
     public Float getDuration() {
         return this.Duration;
     }
 
     /**
-     * Set 会话持续时长
-     * @param Duration 会话持续时长
+     * Set <p>会话持续时长</p><p>单位：秒</p>
+     * @param Duration <p>会话持续时长</p><p>单位：秒</p>
      */
     public void setDuration(Float Duration) {
         this.Duration = Duration;
     }
 
     /**
-     * Get 该会话内命令数量 ，搜索图形会话时该字段无意义 
-     * @return Count 该会话内命令数量 ，搜索图形会话时该字段无意义
+     * Get <p>该会话内命令数量 ，搜索图形会话时该字段无意义</p> 
+     * @return Count <p>该会话内命令数量 ，搜索图形会话时该字段无意义</p>
      */
     public Long getCount() {
         return this.Count;
     }
 
     /**
-     * Set 该会话内命令数量 ，搜索图形会话时该字段无意义
-     * @param Count 该会话内命令数量 ，搜索图形会话时该字段无意义
+     * Set <p>该会话内命令数量 ，搜索图形会话时该字段无意义</p>
+     * @param Count <p>该会话内命令数量 ，搜索图形会话时该字段无意义</p>
      */
     public void setCount(Long Count) {
         this.Count = Count;
     }
 
     /**
-     * Get 该会话内高危命令数，搜索图形时该字段无意义 
-     * @return DangerCount 该会话内高危命令数，搜索图形时该字段无意义
+     * Get <p>该会话内高危命令数，搜索图形时该字段无意义</p> 
+     * @return DangerCount <p>该会话内高危命令数，搜索图形时该字段无意义</p>
      */
     public Long getDangerCount() {
         return this.DangerCount;
     }
 
     /**
-     * Set 该会话内高危命令数，搜索图形时该字段无意义
-     * @param DangerCount 该会话内高危命令数，搜索图形时该字段无意义
+     * Set <p>该会话内高危命令数，搜索图形时该字段无意义</p>
+     * @param DangerCount <p>该会话内高危命令数，搜索图形时该字段无意义</p>
      */
     public void setDangerCount(Long DangerCount) {
         this.DangerCount = DangerCount;
     }
 
     /**
-     * Get 会话状态，如1会话活跃  2会话结束  3强制离线  4其他错误 
-     * @return Status 会话状态，如1会话活跃  2会话结束  3强制离线  4其他错误
+     * Get <p>会话状态，如1会话活跃  2会话结束  3强制离线  4其他错误</p> 
+     * @return Status <p>会话状态，如1会话活跃  2会话结束  3强制离线  4其他错误</p>
      */
     public Long getStatus() {
         return this.Status;
     }
 
     /**
-     * Set 会话状态，如1会话活跃  2会话结束  3强制离线  4其他错误
-     * @param Status 会话状态，如1会话活跃  2会话结束  3强制离线  4其他错误
+     * Set <p>会话状态，如1会话活跃  2会话结束  3强制离线  4其他错误</p>
+     * @param Status <p>会话状态，如1会话活跃  2会话结束  3强制离线  4其他错误</p>
      */
     public void setStatus(Long Status) {
         this.Status = Status;
     }
 
     /**
-     * Get 会话Id 
-     * @return Id 会话Id
+     * Get <p>会话Id</p> 
+     * @return Id <p>会话Id</p>
      */
     public String getId() {
         return this.Id;
     }
 
     /**
-     * Set 会话Id
-     * @param Id 会话Id
+     * Set <p>会话Id</p>
+     * @param Id <p>会话Id</p>
      */
     public void setId(String Id) {
         this.Id = Id;
     }
 
     /**
-     * Get 设备所属的地域 
-     * @return ApCode 设备所属的地域
+     * Get <p>设备所属的地域</p> 
+     * @return ApCode <p>设备所属的地域</p>
      */
     public String getApCode() {
         return this.ApCode;
     }
 
     /**
-     * Set 设备所属的地域
-     * @param ApCode 设备所属的地域
+     * Set <p>设备所属的地域</p>
+     * @param ApCode <p>设备所属的地域</p>
      */
     public void setApCode(String ApCode) {
         this.ApCode = ApCode;
     }
 
     /**
-     * Get 会话协议 
-     * @return Protocol 会话协议
+     * Get <p>会话协议</p> 
+     * @return Protocol <p>会话协议</p>
      */
     public String getProtocol() {
         return this.Protocol;
     }
 
     /**
-     * Set 会话协议
-     * @param Protocol 会话协议
+     * Set <p>会话协议</p>
+     * @param Protocol <p>会话协议</p>
      */
     public void setProtocol(String Protocol) {
         this.Protocol = Protocol;
     }
 
     /**
-     * Get 应用资产类型：1-web 
-     * @return AppAssetKind 应用资产类型：1-web
+     * Get <p>应用资产类型：1-web</p> 
+     * @return AppAssetKind <p>应用资产类型：1-web</p>
      */
     public Long getAppAssetKind() {
         return this.AppAssetKind;
     }
 
     /**
-     * Set 应用资产类型：1-web
-     * @param AppAssetKind 应用资产类型：1-web
+     * Set <p>应用资产类型：1-web</p>
+     * @param AppAssetKind <p>应用资产类型：1-web</p>
      */
     public void setAppAssetKind(Long AppAssetKind) {
         this.AppAssetKind = AppAssetKind;
     }
 
     /**
-     * Get 应用资产url 
-     * @return AppAssetUrl 应用资产url
+     * Get <p>应用资产url</p> 
+     * @return AppAssetUrl <p>应用资产url</p>
      */
     public String getAppAssetUrl() {
         return this.AppAssetUrl;
     }
 
     /**
-     * Set 应用资产url
-     * @param AppAssetUrl 应用资产url
+     * Set <p>应用资产url</p>
+     * @param AppAssetUrl <p>应用资产url</p>
      */
     public void setAppAssetUrl(String AppAssetUrl) {
         this.AppAssetUrl = AppAssetUrl;
     }
 
     /**
-     * Get 回放类型 默认0, 1-rfb 2-mp4 3-ssh 
-     * @return ReplayType 回放类型 默认0, 1-rfb 2-mp4 3-ssh
+     * Get <p>回放类型 默认0, 1-rfb 2-mp4 3-ssh</p> 
+     * @return ReplayType <p>回放类型 默认0, 1-rfb 2-mp4 3-ssh</p>
      */
     public Long getReplayType() {
         return this.ReplayType;
     }
 
     /**
-     * Set 回放类型 默认0, 1-rfb 2-mp4 3-ssh
-     * @param ReplayType 回放类型 默认0, 1-rfb 2-mp4 3-ssh
+     * Set <p>回放类型 默认0, 1-rfb 2-mp4 3-ssh</p>
+     * @param ReplayType <p>回放类型 默认0, 1-rfb 2-mp4 3-ssh</p>
      */
     public void setReplayType(Long ReplayType) {
         this.ReplayType = ReplayType;
     }
 
     /**
-     * Get 会话资产类型 
-     * @return DeviceKind 会话资产类型
+     * Get <p>会话资产类型</p> 
+     * @return DeviceKind <p>会话资产类型</p>
      */
     public String getDeviceKind() {
         return this.DeviceKind;
     }
 
     /**
-     * Set 会话资产类型
-     * @param DeviceKind 会话资产类型
+     * Set <p>会话资产类型</p>
+     * @param DeviceKind <p>会话资产类型</p>
      */
     public void setDeviceKind(String DeviceKind) {
         this.DeviceKind = DeviceKind;
     }
 
     /**
-     * Get K8S集群命名空间 
-     * @return Namespace K8S集群命名空间
+     * Get <p>K8S集群命名空间</p> 
+     * @return Namespace <p>K8S集群命名空间</p>
      */
     public String getNamespace() {
         return this.Namespace;
     }
 
     /**
-     * Set K8S集群命名空间
-     * @param Namespace K8S集群命名空间
+     * Set <p>K8S集群命名空间</p>
+     * @param Namespace <p>K8S集群命名空间</p>
      */
     public void setNamespace(String Namespace) {
         this.Namespace = Namespace;
     }
 
     /**
-     * Get K8S集群工作负载 
-     * @return Workload K8S集群工作负载
+     * Get <p>K8S集群工作负载</p> 
+     * @return Workload <p>K8S集群工作负载</p>
      */
     public String getWorkload() {
         return this.Workload;
     }
 
     /**
-     * Set K8S集群工作负载
-     * @param Workload K8S集群工作负载
+     * Set <p>K8S集群工作负载</p>
+     * @param Workload <p>K8S集群工作负载</p>
      */
     public void setWorkload(String Workload) {
         this.Workload = Workload;
     }
 
     /**
-     * Get K8S集群容器名称 
-     * @return PodName K8S集群容器名称
+     * Get <p>K8S集群容器名称</p> 
+     * @return PodName <p>K8S集群容器名称</p>
      */
     public String getPodName() {
         return this.PodName;
     }
 
     /**
-     * Set K8S集群容器名称
-     * @param PodName K8S集群容器名称
+     * Set <p>K8S集群容器名称</p>
+     * @param PodName <p>K8S集群容器名称</p>
      */
     public void setPodName(String PodName) {
         this.PodName = PodName;
     }
 
     /**
-     * Get 访问方式 1-直链 2-客户端 3-web 大部分情况下是2 
-     * @return Mode 访问方式 1-直链 2-客户端 3-web 大部分情况下是2
+     * Get <p>访问方式 1-直链 2-客户端 3-web 大部分情况下是2</p> 
+     * @return Mode <p>访问方式 1-直链 2-客户端 3-web 大部分情况下是2</p>
      */
     public Long getMode() {
         return this.Mode;
     }
 
     /**
-     * Set 访问方式 1-直链 2-客户端 3-web 大部分情况下是2
-     * @param Mode 访问方式 1-直链 2-客户端 3-web 大部分情况下是2
+     * Set <p>访问方式 1-直链 2-客户端 3-web 大部分情况下是2</p>
+     * @param Mode <p>访问方式 1-直链 2-客户端 3-web 大部分情况下是2</p>
      */
     public void setMode(Long Mode) {
         this.Mode = Mode;
     }
 
     /**
-     * Get 是否禁用会话监控。0-不禁用；1-禁用会话，仅展示中断；2-禁用会话，不展示中断 
-     * @return DisableMonitor 是否禁用会话监控。0-不禁用；1-禁用会话，仅展示中断；2-禁用会话，不展示中断
+     * Get <p>是否禁用会话监控。0-不禁用；1-禁用会话，仅展示中断；2-禁用会话，不展示中断</p> 
+     * @return DisableMonitor <p>是否禁用会话监控。0-不禁用；1-禁用会话，仅展示中断；2-禁用会话，不展示中断</p>
      */
     public Long getDisableMonitor() {
         return this.DisableMonitor;
     }
 
     /**
-     * Set 是否禁用会话监控。0-不禁用；1-禁用会话，仅展示中断；2-禁用会话，不展示中断
-     * @param DisableMonitor 是否禁用会话监控。0-不禁用；1-禁用会话，仅展示中断；2-禁用会话，不展示中断
+     * Set <p>是否禁用会话监控。0-不禁用；1-禁用会话，仅展示中断；2-禁用会话，不展示中断</p>
+     * @param DisableMonitor <p>是否禁用会话监控。0-不禁用；1-禁用会话，仅展示中断；2-禁用会话，不展示中断</p>
      */
     public void setDisableMonitor(Long DisableMonitor) {
         this.DisableMonitor = DisableMonitor;
     }
 
     /**
-     * Get 实时入带宽，单位Mbps 
-     * @return RealTimeBandwidthIn 实时入带宽，单位Mbps
+     * Get <p>实时入带宽，单位Mbps</p> 
+     * @return RealTimeBandwidthIn <p>实时入带宽，单位Mbps</p>
      */
     public Float getRealTimeBandwidthIn() {
         return this.RealTimeBandwidthIn;
     }
 
     /**
-     * Set 实时入带宽，单位Mbps
-     * @param RealTimeBandwidthIn 实时入带宽，单位Mbps
+     * Set <p>实时入带宽，单位Mbps</p>
+     * @param RealTimeBandwidthIn <p>实时入带宽，单位Mbps</p>
      */
     public void setRealTimeBandwidthIn(Float RealTimeBandwidthIn) {
         this.RealTimeBandwidthIn = RealTimeBandwidthIn;
     }
 
     /**
-     * Get 实时出带宽，单位Mbps 
-     * @return RealTimeBandwidthOut 实时出带宽，单位Mbps
+     * Get <p>实时出带宽，单位Mbps</p> 
+     * @return RealTimeBandwidthOut <p>实时出带宽，单位Mbps</p>
      */
     public Float getRealTimeBandwidthOut() {
         return this.RealTimeBandwidthOut;
     }
 
     /**
-     * Set 实时出带宽，单位Mbps
-     * @param RealTimeBandwidthOut 实时出带宽，单位Mbps
+     * Set <p>实时出带宽，单位Mbps</p>
+     * @param RealTimeBandwidthOut <p>实时出带宽，单位Mbps</p>
      */
     public void setRealTimeBandwidthOut(Float RealTimeBandwidthOut) {
         this.RealTimeBandwidthOut = RealTimeBandwidthOut;

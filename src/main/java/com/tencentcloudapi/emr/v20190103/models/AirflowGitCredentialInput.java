@@ -38,6 +38,13 @@ public class AirflowGitCredentialInput extends AbstractModel {
     private String Token;
 
     /**
+    * <p>用户名</p>
+    */
+    @SerializedName("UserName")
+    @Expose
+    private String UserName;
+
+    /**
      * Get <p>用户名</p> 
      * @return Username <p>用户名</p>
      */
@@ -69,6 +76,22 @@ public class AirflowGitCredentialInput extends AbstractModel {
         this.Token = Token;
     }
 
+    /**
+     * Get <p>用户名</p> 
+     * @return UserName <p>用户名</p>
+     */
+    public String getUserName() {
+        return this.UserName;
+    }
+
+    /**
+     * Set <p>用户名</p>
+     * @param UserName <p>用户名</p>
+     */
+    public void setUserName(String UserName) {
+        this.UserName = UserName;
+    }
+
     public AirflowGitCredentialInput() {
     }
 
@@ -83,6 +106,9 @@ public class AirflowGitCredentialInput extends AbstractModel {
         if (source.Token != null) {
             this.Token = new String(source.Token);
         }
+        if (source.UserName != null) {
+            this.UserName = new String(source.UserName);
+        }
     }
 
 
@@ -92,6 +118,7 @@ public class AirflowGitCredentialInput extends AbstractModel {
     public void toMap(HashMap<String, String> map, String prefix) {
         this.setParamSimple(map, prefix + "Username", this.Username);
         this.setParamSimple(map, prefix + "Token", this.Token);
+        this.setParamSimple(map, prefix + "UserName", this.UserName);
 
     }
 }

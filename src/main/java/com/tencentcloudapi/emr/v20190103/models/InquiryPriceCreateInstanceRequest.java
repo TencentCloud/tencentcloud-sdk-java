@@ -164,6 +164,20 @@ public class InquiryPriceCreateInstanceRequest extends AbstractModel {
     private CustomMetaDBInfo [] MetaDBGroupInfo;
 
     /**
+    * <p>kdc来源</p>
+    */
+    @SerializedName("KdcSource")
+    @Expose
+    private String KdcSource;
+
+    /**
+    * <p>外部kdc信息</p>
+    */
+    @SerializedName("ExternalKdcInfo")
+    @Expose
+    private ExternalKdcInfo ExternalKdcInfo;
+
+    /**
      * Get <p>购买实例的时间单位。取值范围：</p><li>s：表示秒。PayMode取值为0时，TimeUnit只能取值为s。</li><li>m：表示月份。PayMode取值为1时，TimeUnit只能取值为m。</li> 
      * @return TimeUnit <p>购买实例的时间单位。取值范围：</p><li>s：表示秒。PayMode取值为0时，TimeUnit只能取值为s。</li><li>m：表示月份。PayMode取值为1时，TimeUnit只能取值为m。</li>
      */
@@ -483,6 +497,38 @@ public class InquiryPriceCreateInstanceRequest extends AbstractModel {
         this.MetaDBGroupInfo = MetaDBGroupInfo;
     }
 
+    /**
+     * Get <p>kdc来源</p> 
+     * @return KdcSource <p>kdc来源</p>
+     */
+    public String getKdcSource() {
+        return this.KdcSource;
+    }
+
+    /**
+     * Set <p>kdc来源</p>
+     * @param KdcSource <p>kdc来源</p>
+     */
+    public void setKdcSource(String KdcSource) {
+        this.KdcSource = KdcSource;
+    }
+
+    /**
+     * Get <p>外部kdc信息</p> 
+     * @return ExternalKdcInfo <p>外部kdc信息</p>
+     */
+    public ExternalKdcInfo getExternalKdcInfo() {
+        return this.ExternalKdcInfo;
+    }
+
+    /**
+     * Set <p>外部kdc信息</p>
+     * @param ExternalKdcInfo <p>外部kdc信息</p>
+     */
+    public void setExternalKdcInfo(ExternalKdcInfo ExternalKdcInfo) {
+        this.ExternalKdcInfo = ExternalKdcInfo;
+    }
+
     public InquiryPriceCreateInstanceRequest() {
     }
 
@@ -563,6 +609,12 @@ public class InquiryPriceCreateInstanceRequest extends AbstractModel {
                 this.MetaDBGroupInfo[i] = new CustomMetaDBInfo(source.MetaDBGroupInfo[i]);
             }
         }
+        if (source.KdcSource != null) {
+            this.KdcSource = new String(source.KdcSource);
+        }
+        if (source.ExternalKdcInfo != null) {
+            this.ExternalKdcInfo = new ExternalKdcInfo(source.ExternalKdcInfo);
+        }
     }
 
 
@@ -590,6 +642,8 @@ public class InquiryPriceCreateInstanceRequest extends AbstractModel {
         this.setParamSimple(map, prefix + "DefaultMetaVersion", this.DefaultMetaVersion);
         this.setParamSimple(map, prefix + "NeedCdbAudit", this.NeedCdbAudit);
         this.setParamArrayObj(map, prefix + "MetaDBGroupInfo.", this.MetaDBGroupInfo);
+        this.setParamSimple(map, prefix + "KdcSource", this.KdcSource);
+        this.setParamObj(map, prefix + "ExternalKdcInfo.", this.ExternalKdcInfo);
 
     }
 }

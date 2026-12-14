@@ -31,6 +31,13 @@ public class CloudAppFilter extends AbstractModel {
     private String [] ServiceNameList;
 
     /**
+    * <p>同时过滤多种类型资源</p>
+    */
+    @SerializedName("DeployTypes")
+    @Expose
+    private String [] DeployTypes;
+
+    /**
      * Get <p>云应用过滤列表</p> 
      * @return ServiceNameList <p>云应用过滤列表</p>
      */
@@ -44,6 +51,22 @@ public class CloudAppFilter extends AbstractModel {
      */
     public void setServiceNameList(String [] ServiceNameList) {
         this.ServiceNameList = ServiceNameList;
+    }
+
+    /**
+     * Get <p>同时过滤多种类型资源</p> 
+     * @return DeployTypes <p>同时过滤多种类型资源</p>
+     */
+    public String [] getDeployTypes() {
+        return this.DeployTypes;
+    }
+
+    /**
+     * Set <p>同时过滤多种类型资源</p>
+     * @param DeployTypes <p>同时过滤多种类型资源</p>
+     */
+    public void setDeployTypes(String [] DeployTypes) {
+        this.DeployTypes = DeployTypes;
     }
 
     public CloudAppFilter() {
@@ -60,6 +83,12 @@ public class CloudAppFilter extends AbstractModel {
                 this.ServiceNameList[i] = new String(source.ServiceNameList[i]);
             }
         }
+        if (source.DeployTypes != null) {
+            this.DeployTypes = new String[source.DeployTypes.length];
+            for (int i = 0; i < source.DeployTypes.length; i++) {
+                this.DeployTypes[i] = new String(source.DeployTypes[i]);
+            }
+        }
     }
 
 
@@ -68,6 +97,7 @@ public class CloudAppFilter extends AbstractModel {
      */
     public void toMap(HashMap<String, String> map, String prefix) {
         this.setParamArraySimple(map, prefix + "ServiceNameList.", this.ServiceNameList);
+        this.setParamArraySimple(map, prefix + "DeployTypes.", this.DeployTypes);
 
     }
 }

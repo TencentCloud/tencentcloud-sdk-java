@@ -66,6 +66,13 @@ public class CreateCLSDeliverTaskRequest extends AbstractModel {
     private Long HasServicesLog;
 
     /**
+    * <p>日志附加信息配置</p>
+    */
+    @SerializedName("AppendFieldConfig")
+    @Expose
+    private AppendFieldConfigInfo AppendFieldConfig;
+
+    /**
      * Get <p>任务名称</p><p>参数格式：<code>^[a-zA-Z0-9_-]{1,64}$</code></p> 
      * @return TaskName <p>任务名称</p><p>参数格式：<code>^[a-zA-Z0-9_-]{1,64}$</code></p>
      */
@@ -161,6 +168,22 @@ public class CreateCLSDeliverTaskRequest extends AbstractModel {
         this.HasServicesLog = HasServicesLog;
     }
 
+    /**
+     * Get <p>日志附加信息配置</p> 
+     * @return AppendFieldConfig <p>日志附加信息配置</p>
+     */
+    public AppendFieldConfigInfo getAppendFieldConfig() {
+        return this.AppendFieldConfig;
+    }
+
+    /**
+     * Set <p>日志附加信息配置</p>
+     * @param AppendFieldConfig <p>日志附加信息配置</p>
+     */
+    public void setAppendFieldConfig(AppendFieldConfigInfo AppendFieldConfig) {
+        this.AppendFieldConfig = AppendFieldConfig;
+    }
+
     public CreateCLSDeliverTaskRequest() {
     }
 
@@ -187,6 +210,9 @@ public class CreateCLSDeliverTaskRequest extends AbstractModel {
         if (source.HasServicesLog != null) {
             this.HasServicesLog = new Long(source.HasServicesLog);
         }
+        if (source.AppendFieldConfig != null) {
+            this.AppendFieldConfig = new AppendFieldConfigInfo(source.AppendFieldConfig);
+        }
     }
 
 
@@ -200,6 +226,7 @@ public class CreateCLSDeliverTaskRequest extends AbstractModel {
         this.setParamObj(map, prefix + "DeliverRule.", this.DeliverRule);
         this.setParamSimple(map, prefix + "Compliance", this.Compliance);
         this.setParamSimple(map, prefix + "HasServicesLog", this.HasServicesLog);
+        this.setParamObj(map, prefix + "AppendFieldConfig.", this.AppendFieldConfig);
 
     }
 }

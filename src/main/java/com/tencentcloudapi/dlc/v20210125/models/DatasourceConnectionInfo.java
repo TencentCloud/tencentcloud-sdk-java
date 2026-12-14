@@ -24,42 +24,42 @@ import java.util.HashMap;
 public class DatasourceConnectionInfo extends AbstractModel {
 
     /**
-    * 数据源数字Id
+    * <p>数据源数字Id</p>
     */
     @SerializedName("Id")
     @Expose
     private Long Id;
 
     /**
-    * 数据源字符串Id
+    * <p>数据源字符串Id</p>
     */
     @SerializedName("DatasourceConnectionId")
     @Expose
     private String DatasourceConnectionId;
 
     /**
-    * 数据源名称
+    * <p>数据源名称</p>
     */
     @SerializedName("DatasourceConnectionName")
     @Expose
     private String DatasourceConnectionName;
 
     /**
-    * 数据源描述
+    * <p>数据源描述</p>
     */
     @SerializedName("DatasourceConnectionDesc")
     @Expose
     private String DatasourceConnectionDesc;
 
     /**
-    * 数据源类型，支持DataLakeCatalog、IcebergCatalog、Result、Mysql、HiveCos、HiveHdfs
+    * <p>数据源类型，支持DataLakeCatalog、IcebergCatalog、Result、Mysql、HiveCos、HiveHdfs</p>
     */
     @SerializedName("DatasourceConnectionType")
     @Expose
     private String DatasourceConnectionType;
 
     /**
-    * 数据源属性
+    * <p>数据源属性</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("DatasourceConnectionConfig")
@@ -67,49 +67,49 @@ public class DatasourceConnectionInfo extends AbstractModel {
     private DatasourceConnectionConfig DatasourceConnectionConfig;
 
     /**
-    * 数据源状态：0（初始化）、1（成功）、-1（已删除）、-2（失败）、-3（删除中）
+    * <p>数据源状态：0（初始化）、1（成功）、-1（已删除）、-2（失败）、-3（删除中）</p>
     */
     @SerializedName("State")
     @Expose
     private Long State;
 
     /**
-    * 地域
+    * <p>地域</p>
     */
     @SerializedName("Region")
     @Expose
     private String Region;
 
     /**
-    * 用户AppId
+    * <p>用户AppId</p>
     */
     @SerializedName("AppId")
     @Expose
     private String AppId;
 
     /**
-    * 数据源创建时间
+    * <p>数据源创建时间</p>
     */
     @SerializedName("CreateTime")
     @Expose
     private String CreateTime;
 
     /**
-    * 数据源最近一次更新时间
+    * <p>数据源最近一次更新时间</p>
     */
     @SerializedName("UpdateTime")
     @Expose
     private String UpdateTime;
 
     /**
-    * 数据源同步失败原因
+    * <p>数据源同步失败原因</p>
     */
     @SerializedName("Message")
     @Expose
     private String Message;
 
     /**
-    * 数据源绑定的计算引擎信息
+    * <p>数据源绑定的计算引擎信息</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("DataEngines")
@@ -117,14 +117,14 @@ public class DatasourceConnectionInfo extends AbstractModel {
     private DataEngineInfo [] DataEngines;
 
     /**
-    * 创建人
+    * <p>创建人</p>
     */
     @SerializedName("UserAlias")
     @Expose
     private String UserAlias;
 
     /**
-    * 网络配置列表
+    * <p>网络配置列表</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("NetworkConnectionSet")
@@ -132,117 +132,131 @@ public class DatasourceConnectionInfo extends AbstractModel {
     private NetworkConnection [] NetworkConnectionSet;
 
     /**
-    * 连通性状态：0（未测试，默认）、1（正常）、2（失败）
+    * <p>连通性状态：0（未测试，默认）、1（正常）、2（失败）</p>
     */
     @SerializedName("ConnectivityState")
     @Expose
     private Long ConnectivityState;
 
     /**
-    * 连通性测试提示信息
+    * <p>连通性测试提示信息</p>
     */
     @SerializedName("ConnectivityTips")
     @Expose
     private String ConnectivityTips;
 
     /**
-    * 自定义参数
+    * <p>自定义参数</p>
     */
     @SerializedName("CustomConfig")
     @Expose
     private CustomConfig [] CustomConfig;
 
     /**
-    * 是否允许回退
+    * <p>是否允许回退</p>
     */
     @SerializedName("AllowRollback")
     @Expose
     private Boolean AllowRollback;
 
     /**
-     * Get 数据源数字Id 
-     * @return Id 数据源数字Id
+    * <p>当前 Catalog 场景的租户类型</p><p>枚举值：</p><ul><li>0： Hybris</li><li>1： TCC单租</li><li>2： TCC多租</li></ul>
+    */
+    @SerializedName("CatalogTenantType")
+    @Expose
+    private Long CatalogTenantType;
+
+    /**
+    * <p>是否支持多租</p>
+    */
+    @SerializedName("SupportTccMultiTenant")
+    @Expose
+    private Boolean SupportTccMultiTenant;
+
+    /**
+     * Get <p>数据源数字Id</p> 
+     * @return Id <p>数据源数字Id</p>
      */
     public Long getId() {
         return this.Id;
     }
 
     /**
-     * Set 数据源数字Id
-     * @param Id 数据源数字Id
+     * Set <p>数据源数字Id</p>
+     * @param Id <p>数据源数字Id</p>
      */
     public void setId(Long Id) {
         this.Id = Id;
     }
 
     /**
-     * Get 数据源字符串Id 
-     * @return DatasourceConnectionId 数据源字符串Id
+     * Get <p>数据源字符串Id</p> 
+     * @return DatasourceConnectionId <p>数据源字符串Id</p>
      */
     public String getDatasourceConnectionId() {
         return this.DatasourceConnectionId;
     }
 
     /**
-     * Set 数据源字符串Id
-     * @param DatasourceConnectionId 数据源字符串Id
+     * Set <p>数据源字符串Id</p>
+     * @param DatasourceConnectionId <p>数据源字符串Id</p>
      */
     public void setDatasourceConnectionId(String DatasourceConnectionId) {
         this.DatasourceConnectionId = DatasourceConnectionId;
     }
 
     /**
-     * Get 数据源名称 
-     * @return DatasourceConnectionName 数据源名称
+     * Get <p>数据源名称</p> 
+     * @return DatasourceConnectionName <p>数据源名称</p>
      */
     public String getDatasourceConnectionName() {
         return this.DatasourceConnectionName;
     }
 
     /**
-     * Set 数据源名称
-     * @param DatasourceConnectionName 数据源名称
+     * Set <p>数据源名称</p>
+     * @param DatasourceConnectionName <p>数据源名称</p>
      */
     public void setDatasourceConnectionName(String DatasourceConnectionName) {
         this.DatasourceConnectionName = DatasourceConnectionName;
     }
 
     /**
-     * Get 数据源描述 
-     * @return DatasourceConnectionDesc 数据源描述
+     * Get <p>数据源描述</p> 
+     * @return DatasourceConnectionDesc <p>数据源描述</p>
      */
     public String getDatasourceConnectionDesc() {
         return this.DatasourceConnectionDesc;
     }
 
     /**
-     * Set 数据源描述
-     * @param DatasourceConnectionDesc 数据源描述
+     * Set <p>数据源描述</p>
+     * @param DatasourceConnectionDesc <p>数据源描述</p>
      */
     public void setDatasourceConnectionDesc(String DatasourceConnectionDesc) {
         this.DatasourceConnectionDesc = DatasourceConnectionDesc;
     }
 
     /**
-     * Get 数据源类型，支持DataLakeCatalog、IcebergCatalog、Result、Mysql、HiveCos、HiveHdfs 
-     * @return DatasourceConnectionType 数据源类型，支持DataLakeCatalog、IcebergCatalog、Result、Mysql、HiveCos、HiveHdfs
+     * Get <p>数据源类型，支持DataLakeCatalog、IcebergCatalog、Result、Mysql、HiveCos、HiveHdfs</p> 
+     * @return DatasourceConnectionType <p>数据源类型，支持DataLakeCatalog、IcebergCatalog、Result、Mysql、HiveCos、HiveHdfs</p>
      */
     public String getDatasourceConnectionType() {
         return this.DatasourceConnectionType;
     }
 
     /**
-     * Set 数据源类型，支持DataLakeCatalog、IcebergCatalog、Result、Mysql、HiveCos、HiveHdfs
-     * @param DatasourceConnectionType 数据源类型，支持DataLakeCatalog、IcebergCatalog、Result、Mysql、HiveCos、HiveHdfs
+     * Set <p>数据源类型，支持DataLakeCatalog、IcebergCatalog、Result、Mysql、HiveCos、HiveHdfs</p>
+     * @param DatasourceConnectionType <p>数据源类型，支持DataLakeCatalog、IcebergCatalog、Result、Mysql、HiveCos、HiveHdfs</p>
      */
     public void setDatasourceConnectionType(String DatasourceConnectionType) {
         this.DatasourceConnectionType = DatasourceConnectionType;
     }
 
     /**
-     * Get 数据源属性
+     * Get <p>数据源属性</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return DatasourceConnectionConfig 数据源属性
+     * @return DatasourceConnectionConfig <p>数据源属性</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public DatasourceConnectionConfig getDatasourceConnectionConfig() {
@@ -250,9 +264,9 @@ public class DatasourceConnectionInfo extends AbstractModel {
     }
 
     /**
-     * Set 数据源属性
+     * Set <p>数据源属性</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param DatasourceConnectionConfig 数据源属性
+     * @param DatasourceConnectionConfig <p>数据源属性</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setDatasourceConnectionConfig(DatasourceConnectionConfig DatasourceConnectionConfig) {
@@ -260,105 +274,105 @@ public class DatasourceConnectionInfo extends AbstractModel {
     }
 
     /**
-     * Get 数据源状态：0（初始化）、1（成功）、-1（已删除）、-2（失败）、-3（删除中） 
-     * @return State 数据源状态：0（初始化）、1（成功）、-1（已删除）、-2（失败）、-3（删除中）
+     * Get <p>数据源状态：0（初始化）、1（成功）、-1（已删除）、-2（失败）、-3（删除中）</p> 
+     * @return State <p>数据源状态：0（初始化）、1（成功）、-1（已删除）、-2（失败）、-3（删除中）</p>
      */
     public Long getState() {
         return this.State;
     }
 
     /**
-     * Set 数据源状态：0（初始化）、1（成功）、-1（已删除）、-2（失败）、-3（删除中）
-     * @param State 数据源状态：0（初始化）、1（成功）、-1（已删除）、-2（失败）、-3（删除中）
+     * Set <p>数据源状态：0（初始化）、1（成功）、-1（已删除）、-2（失败）、-3（删除中）</p>
+     * @param State <p>数据源状态：0（初始化）、1（成功）、-1（已删除）、-2（失败）、-3（删除中）</p>
      */
     public void setState(Long State) {
         this.State = State;
     }
 
     /**
-     * Get 地域 
-     * @return Region 地域
+     * Get <p>地域</p> 
+     * @return Region <p>地域</p>
      */
     public String getRegion() {
         return this.Region;
     }
 
     /**
-     * Set 地域
-     * @param Region 地域
+     * Set <p>地域</p>
+     * @param Region <p>地域</p>
      */
     public void setRegion(String Region) {
         this.Region = Region;
     }
 
     /**
-     * Get 用户AppId 
-     * @return AppId 用户AppId
+     * Get <p>用户AppId</p> 
+     * @return AppId <p>用户AppId</p>
      */
     public String getAppId() {
         return this.AppId;
     }
 
     /**
-     * Set 用户AppId
-     * @param AppId 用户AppId
+     * Set <p>用户AppId</p>
+     * @param AppId <p>用户AppId</p>
      */
     public void setAppId(String AppId) {
         this.AppId = AppId;
     }
 
     /**
-     * Get 数据源创建时间 
-     * @return CreateTime 数据源创建时间
+     * Get <p>数据源创建时间</p> 
+     * @return CreateTime <p>数据源创建时间</p>
      */
     public String getCreateTime() {
         return this.CreateTime;
     }
 
     /**
-     * Set 数据源创建时间
-     * @param CreateTime 数据源创建时间
+     * Set <p>数据源创建时间</p>
+     * @param CreateTime <p>数据源创建时间</p>
      */
     public void setCreateTime(String CreateTime) {
         this.CreateTime = CreateTime;
     }
 
     /**
-     * Get 数据源最近一次更新时间 
-     * @return UpdateTime 数据源最近一次更新时间
+     * Get <p>数据源最近一次更新时间</p> 
+     * @return UpdateTime <p>数据源最近一次更新时间</p>
      */
     public String getUpdateTime() {
         return this.UpdateTime;
     }
 
     /**
-     * Set 数据源最近一次更新时间
-     * @param UpdateTime 数据源最近一次更新时间
+     * Set <p>数据源最近一次更新时间</p>
+     * @param UpdateTime <p>数据源最近一次更新时间</p>
      */
     public void setUpdateTime(String UpdateTime) {
         this.UpdateTime = UpdateTime;
     }
 
     /**
-     * Get 数据源同步失败原因 
-     * @return Message 数据源同步失败原因
+     * Get <p>数据源同步失败原因</p> 
+     * @return Message <p>数据源同步失败原因</p>
      */
     public String getMessage() {
         return this.Message;
     }
 
     /**
-     * Set 数据源同步失败原因
-     * @param Message 数据源同步失败原因
+     * Set <p>数据源同步失败原因</p>
+     * @param Message <p>数据源同步失败原因</p>
      */
     public void setMessage(String Message) {
         this.Message = Message;
     }
 
     /**
-     * Get 数据源绑定的计算引擎信息
+     * Get <p>数据源绑定的计算引擎信息</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return DataEngines 数据源绑定的计算引擎信息
+     * @return DataEngines <p>数据源绑定的计算引擎信息</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public DataEngineInfo [] getDataEngines() {
@@ -366,9 +380,9 @@ public class DatasourceConnectionInfo extends AbstractModel {
     }
 
     /**
-     * Set 数据源绑定的计算引擎信息
+     * Set <p>数据源绑定的计算引擎信息</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param DataEngines 数据源绑定的计算引擎信息
+     * @param DataEngines <p>数据源绑定的计算引擎信息</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setDataEngines(DataEngineInfo [] DataEngines) {
@@ -376,25 +390,25 @@ public class DatasourceConnectionInfo extends AbstractModel {
     }
 
     /**
-     * Get 创建人 
-     * @return UserAlias 创建人
+     * Get <p>创建人</p> 
+     * @return UserAlias <p>创建人</p>
      */
     public String getUserAlias() {
         return this.UserAlias;
     }
 
     /**
-     * Set 创建人
-     * @param UserAlias 创建人
+     * Set <p>创建人</p>
+     * @param UserAlias <p>创建人</p>
      */
     public void setUserAlias(String UserAlias) {
         this.UserAlias = UserAlias;
     }
 
     /**
-     * Get 网络配置列表
+     * Get <p>网络配置列表</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return NetworkConnectionSet 网络配置列表
+     * @return NetworkConnectionSet <p>网络配置列表</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public NetworkConnection [] getNetworkConnectionSet() {
@@ -402,9 +416,9 @@ public class DatasourceConnectionInfo extends AbstractModel {
     }
 
     /**
-     * Set 网络配置列表
+     * Set <p>网络配置列表</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param NetworkConnectionSet 网络配置列表
+     * @param NetworkConnectionSet <p>网络配置列表</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setNetworkConnectionSet(NetworkConnection [] NetworkConnectionSet) {
@@ -412,67 +426,99 @@ public class DatasourceConnectionInfo extends AbstractModel {
     }
 
     /**
-     * Get 连通性状态：0（未测试，默认）、1（正常）、2（失败） 
-     * @return ConnectivityState 连通性状态：0（未测试，默认）、1（正常）、2（失败）
+     * Get <p>连通性状态：0（未测试，默认）、1（正常）、2（失败）</p> 
+     * @return ConnectivityState <p>连通性状态：0（未测试，默认）、1（正常）、2（失败）</p>
      */
     public Long getConnectivityState() {
         return this.ConnectivityState;
     }
 
     /**
-     * Set 连通性状态：0（未测试，默认）、1（正常）、2（失败）
-     * @param ConnectivityState 连通性状态：0（未测试，默认）、1（正常）、2（失败）
+     * Set <p>连通性状态：0（未测试，默认）、1（正常）、2（失败）</p>
+     * @param ConnectivityState <p>连通性状态：0（未测试，默认）、1（正常）、2（失败）</p>
      */
     public void setConnectivityState(Long ConnectivityState) {
         this.ConnectivityState = ConnectivityState;
     }
 
     /**
-     * Get 连通性测试提示信息 
-     * @return ConnectivityTips 连通性测试提示信息
+     * Get <p>连通性测试提示信息</p> 
+     * @return ConnectivityTips <p>连通性测试提示信息</p>
      */
     public String getConnectivityTips() {
         return this.ConnectivityTips;
     }
 
     /**
-     * Set 连通性测试提示信息
-     * @param ConnectivityTips 连通性测试提示信息
+     * Set <p>连通性测试提示信息</p>
+     * @param ConnectivityTips <p>连通性测试提示信息</p>
      */
     public void setConnectivityTips(String ConnectivityTips) {
         this.ConnectivityTips = ConnectivityTips;
     }
 
     /**
-     * Get 自定义参数 
-     * @return CustomConfig 自定义参数
+     * Get <p>自定义参数</p> 
+     * @return CustomConfig <p>自定义参数</p>
      */
     public CustomConfig [] getCustomConfig() {
         return this.CustomConfig;
     }
 
     /**
-     * Set 自定义参数
-     * @param CustomConfig 自定义参数
+     * Set <p>自定义参数</p>
+     * @param CustomConfig <p>自定义参数</p>
      */
     public void setCustomConfig(CustomConfig [] CustomConfig) {
         this.CustomConfig = CustomConfig;
     }
 
     /**
-     * Get 是否允许回退 
-     * @return AllowRollback 是否允许回退
+     * Get <p>是否允许回退</p> 
+     * @return AllowRollback <p>是否允许回退</p>
      */
     public Boolean getAllowRollback() {
         return this.AllowRollback;
     }
 
     /**
-     * Set 是否允许回退
-     * @param AllowRollback 是否允许回退
+     * Set <p>是否允许回退</p>
+     * @param AllowRollback <p>是否允许回退</p>
      */
     public void setAllowRollback(Boolean AllowRollback) {
         this.AllowRollback = AllowRollback;
+    }
+
+    /**
+     * Get <p>当前 Catalog 场景的租户类型</p><p>枚举值：</p><ul><li>0： Hybris</li><li>1： TCC单租</li><li>2： TCC多租</li></ul> 
+     * @return CatalogTenantType <p>当前 Catalog 场景的租户类型</p><p>枚举值：</p><ul><li>0： Hybris</li><li>1： TCC单租</li><li>2： TCC多租</li></ul>
+     */
+    public Long getCatalogTenantType() {
+        return this.CatalogTenantType;
+    }
+
+    /**
+     * Set <p>当前 Catalog 场景的租户类型</p><p>枚举值：</p><ul><li>0： Hybris</li><li>1： TCC单租</li><li>2： TCC多租</li></ul>
+     * @param CatalogTenantType <p>当前 Catalog 场景的租户类型</p><p>枚举值：</p><ul><li>0： Hybris</li><li>1： TCC单租</li><li>2： TCC多租</li></ul>
+     */
+    public void setCatalogTenantType(Long CatalogTenantType) {
+        this.CatalogTenantType = CatalogTenantType;
+    }
+
+    /**
+     * Get <p>是否支持多租</p> 
+     * @return SupportTccMultiTenant <p>是否支持多租</p>
+     */
+    public Boolean getSupportTccMultiTenant() {
+        return this.SupportTccMultiTenant;
+    }
+
+    /**
+     * Set <p>是否支持多租</p>
+     * @param SupportTccMultiTenant <p>是否支持多租</p>
+     */
+    public void setSupportTccMultiTenant(Boolean SupportTccMultiTenant) {
+        this.SupportTccMultiTenant = SupportTccMultiTenant;
     }
 
     public DatasourceConnectionInfo() {
@@ -549,6 +595,12 @@ public class DatasourceConnectionInfo extends AbstractModel {
         if (source.AllowRollback != null) {
             this.AllowRollback = new Boolean(source.AllowRollback);
         }
+        if (source.CatalogTenantType != null) {
+            this.CatalogTenantType = new Long(source.CatalogTenantType);
+        }
+        if (source.SupportTccMultiTenant != null) {
+            this.SupportTccMultiTenant = new Boolean(source.SupportTccMultiTenant);
+        }
     }
 
 
@@ -575,6 +627,8 @@ public class DatasourceConnectionInfo extends AbstractModel {
         this.setParamSimple(map, prefix + "ConnectivityTips", this.ConnectivityTips);
         this.setParamArrayObj(map, prefix + "CustomConfig.", this.CustomConfig);
         this.setParamSimple(map, prefix + "AllowRollback", this.AllowRollback);
+        this.setParamSimple(map, prefix + "CatalogTenantType", this.CatalogTenantType);
+        this.setParamSimple(map, prefix + "SupportTccMultiTenant", this.SupportTccMultiTenant);
 
     }
 }

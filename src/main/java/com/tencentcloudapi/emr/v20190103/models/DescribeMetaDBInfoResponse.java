@@ -31,6 +31,13 @@ public class DescribeMetaDBInfoResponse extends AbstractModel {
     private CustomMetaDBInfo [] MetaDBGroupInfo;
 
     /**
+    * <p>TCQA元数据信息</p>
+    */
+    @SerializedName("TCQASoftwareList")
+    @Expose
+    private TCQASoftware [] TCQASoftwareList;
+
+    /**
     * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
     */
     @SerializedName("RequestId")
@@ -51,6 +58,22 @@ public class DescribeMetaDBInfoResponse extends AbstractModel {
      */
     public void setMetaDBGroupInfo(CustomMetaDBInfo [] MetaDBGroupInfo) {
         this.MetaDBGroupInfo = MetaDBGroupInfo;
+    }
+
+    /**
+     * Get <p>TCQA元数据信息</p> 
+     * @return TCQASoftwareList <p>TCQA元数据信息</p>
+     */
+    public TCQASoftware [] getTCQASoftwareList() {
+        return this.TCQASoftwareList;
+    }
+
+    /**
+     * Set <p>TCQA元数据信息</p>
+     * @param TCQASoftwareList <p>TCQA元数据信息</p>
+     */
+    public void setTCQASoftwareList(TCQASoftware [] TCQASoftwareList) {
+        this.TCQASoftwareList = TCQASoftwareList;
     }
 
     /**
@@ -83,6 +106,12 @@ public class DescribeMetaDBInfoResponse extends AbstractModel {
                 this.MetaDBGroupInfo[i] = new CustomMetaDBInfo(source.MetaDBGroupInfo[i]);
             }
         }
+        if (source.TCQASoftwareList != null) {
+            this.TCQASoftwareList = new TCQASoftware[source.TCQASoftwareList.length];
+            for (int i = 0; i < source.TCQASoftwareList.length; i++) {
+                this.TCQASoftwareList[i] = new TCQASoftware(source.TCQASoftwareList[i]);
+            }
+        }
         if (source.RequestId != null) {
             this.RequestId = new String(source.RequestId);
         }
@@ -94,6 +123,7 @@ public class DescribeMetaDBInfoResponse extends AbstractModel {
      */
     public void toMap(HashMap<String, String> map, String prefix) {
         this.setParamArrayObj(map, prefix + "MetaDBGroupInfo.", this.MetaDBGroupInfo);
+        this.setParamArrayObj(map, prefix + "TCQASoftwareList.", this.TCQASoftwareList);
         this.setParamSimple(map, prefix + "RequestId", this.RequestId);
 
     }

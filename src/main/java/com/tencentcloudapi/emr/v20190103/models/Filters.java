@@ -24,46 +24,46 @@ import java.util.HashMap;
 public class Filters extends AbstractModel {
 
     /**
-    * 字段名称
+    * <p>字段名称</p>
     */
     @SerializedName("Name")
     @Expose
     private String Name;
 
     /**
-    * 过滤字段值
+    * <p>过滤字段值</p>
     */
     @SerializedName("Values")
     @Expose
     private String [] Values;
 
     /**
-     * Get 字段名称 
-     * @return Name 字段名称
+     * Get <p>字段名称</p> 
+     * @return Name <p>字段名称</p>
      */
     public String getName() {
         return this.Name;
     }
 
     /**
-     * Set 字段名称
-     * @param Name 字段名称
+     * Set <p>字段名称</p>
+     * @param Name <p>字段名称</p>
      */
     public void setName(String Name) {
         this.Name = Name;
     }
 
     /**
-     * Get 过滤字段值 
-     * @return Values 过滤字段值
+     * Get <p>过滤字段值</p> 
+     * @return Values <p>过滤字段值</p>
      */
     public String [] getValues() {
         return this.Values;
     }
 
     /**
-     * Set 过滤字段值
-     * @param Values 过滤字段值
+     * Set <p>过滤字段值</p>
+     * @param Values <p>过滤字段值</p>
      */
     public void setValues(String [] Values) {
         this.Values = Values;

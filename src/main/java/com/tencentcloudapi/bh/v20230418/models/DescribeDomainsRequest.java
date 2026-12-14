@@ -24,69 +24,69 @@ import java.util.HashMap;
 public class DescribeDomainsRequest extends AbstractModel {
 
     /**
-    * 每页条目数量，默认20，最大500
+    * <p>每页条目数量，默认20，最大500</p>
     */
     @SerializedName("Limit")
     @Expose
     private Long Limit;
 
     /**
-    * 过滤数组
+    * <p>条件过滤</p>
     */
     @SerializedName("Filters")
     @Expose
     private Filter [] Filters;
 
     /**
-    * 分页偏移位置，默认值为0
+    * <p>分页偏移位置，默认值为0</p>
     */
     @SerializedName("Offset")
     @Expose
     private Long Offset;
 
     /**
-     * Get 每页条目数量，默认20，最大500 
-     * @return Limit 每页条目数量，默认20，最大500
+     * Get <p>每页条目数量，默认20，最大500</p> 
+     * @return Limit <p>每页条目数量，默认20，最大500</p>
      */
     public Long getLimit() {
         return this.Limit;
     }
 
     /**
-     * Set 每页条目数量，默认20，最大500
-     * @param Limit 每页条目数量，默认20，最大500
+     * Set <p>每页条目数量，默认20，最大500</p>
+     * @param Limit <p>每页条目数量，默认20，最大500</p>
      */
     public void setLimit(Long Limit) {
         this.Limit = Limit;
     }
 
     /**
-     * Get 过滤数组 
-     * @return Filters 过滤数组
+     * Get <p>条件过滤</p> 
+     * @return Filters <p>条件过滤</p>
      */
     public Filter [] getFilters() {
         return this.Filters;
     }
 
     /**
-     * Set 过滤数组
-     * @param Filters 过滤数组
+     * Set <p>条件过滤</p>
+     * @param Filters <p>条件过滤</p>
      */
     public void setFilters(Filter [] Filters) {
         this.Filters = Filters;
     }
 
     /**
-     * Get 分页偏移位置，默认值为0 
-     * @return Offset 分页偏移位置，默认值为0
+     * Get <p>分页偏移位置，默认值为0</p> 
+     * @return Offset <p>分页偏移位置，默认值为0</p>
      */
     public Long getOffset() {
         return this.Offset;
     }
 
     /**
-     * Set 分页偏移位置，默认值为0
-     * @param Offset 分页偏移位置，默认值为0
+     * Set <p>分页偏移位置，默认值为0</p>
+     * @param Offset <p>分页偏移位置，默认值为0</p>
      */
     public void setOffset(Long Offset) {
         this.Offset = Offset;

@@ -164,7 +164,7 @@ public class SearchCommandResult extends AbstractModel {
     private String DeviceDepartmentName;
 
     /**
-    * <p>会话大小</p>
+    * <p>会话大小</p><p>单位：Byte</p>
     */
     @SerializedName("Size")
     @Expose
@@ -505,16 +505,16 @@ public class SearchCommandResult extends AbstractModel {
     }
 
     /**
-     * Get <p>会话大小</p> 
-     * @return Size <p>会话大小</p>
+     * Get <p>会话大小</p><p>单位：Byte</p> 
+     * @return Size <p>会话大小</p><p>单位：Byte</p>
      */
     public Long getSize() {
         return this.Size;
     }
 
     /**
-     * Set <p>会话大小</p>
-     * @param Size <p>会话大小</p>
+     * Set <p>会话大小</p><p>单位：Byte</p>
+     * @param Size <p>会话大小</p><p>单位：Byte</p>
      */
     public void setSize(Long Size) {
         this.Size = Size;

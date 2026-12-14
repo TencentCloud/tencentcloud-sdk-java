@@ -24,49 +24,72 @@ import java.util.HashMap;
 public class FlowParamsDesc extends AbstractModel {
 
     /**
-    * 参数key
+    * <p>参数key</p>
     */
     @SerializedName("PKey")
     @Expose
     private String PKey;
 
     /**
-    * 参数value
+    * <p>参数value</p>
     */
     @SerializedName("PValue")
     @Expose
     private String PValue;
 
     /**
-     * Get 参数key 
-     * @return PKey 参数key
+    * <p>提示信息</p>
+    */
+    @SerializedName("Tips")
+    @Expose
+    private String Tips;
+
+    /**
+     * Get <p>参数key</p> 
+     * @return PKey <p>参数key</p>
      */
     public String getPKey() {
         return this.PKey;
     }
 
     /**
-     * Set 参数key
-     * @param PKey 参数key
+     * Set <p>参数key</p>
+     * @param PKey <p>参数key</p>
      */
     public void setPKey(String PKey) {
         this.PKey = PKey;
     }
 
     /**
-     * Get 参数value 
-     * @return PValue 参数value
+     * Get <p>参数value</p> 
+     * @return PValue <p>参数value</p>
      */
     public String getPValue() {
         return this.PValue;
     }
 
     /**
-     * Set 参数value
-     * @param PValue 参数value
+     * Set <p>参数value</p>
+     * @param PValue <p>参数value</p>
      */
     public void setPValue(String PValue) {
         this.PValue = PValue;
+    }
+
+    /**
+     * Get <p>提示信息</p> 
+     * @return Tips <p>提示信息</p>
+     */
+    public String getTips() {
+        return this.Tips;
+    }
+
+    /**
+     * Set <p>提示信息</p>
+     * @param Tips <p>提示信息</p>
+     */
+    public void setTips(String Tips) {
+        this.Tips = Tips;
     }
 
     public FlowParamsDesc() {
@@ -83,6 +106,9 @@ public class FlowParamsDesc extends AbstractModel {
         if (source.PValue != null) {
             this.PValue = new String(source.PValue);
         }
+        if (source.Tips != null) {
+            this.Tips = new String(source.Tips);
+        }
     }
 
 
@@ -92,6 +118,7 @@ public class FlowParamsDesc extends AbstractModel {
     public void toMap(HashMap<String, String> map, String prefix) {
         this.setParamSimple(map, prefix + "PKey", this.PKey);
         this.setParamSimple(map, prefix + "PValue", this.PValue);
+        this.setParamSimple(map, prefix + "Tips", this.Tips);
 
     }
 }

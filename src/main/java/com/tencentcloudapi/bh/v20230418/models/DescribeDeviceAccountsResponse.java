@@ -24,14 +24,14 @@ import java.util.HashMap;
 public class DescribeDeviceAccountsResponse extends AbstractModel {
 
     /**
-    * 记录总数
+    * <p>记录总数</p>
     */
     @SerializedName("TotalCount")
     @Expose
     private Long TotalCount;
 
     /**
-    * 账号信息列表
+    * <p>账号信息列表</p>
     */
     @SerializedName("DeviceAccountSet")
     @Expose
@@ -45,32 +45,32 @@ public class DescribeDeviceAccountsResponse extends AbstractModel {
     private String RequestId;
 
     /**
-     * Get 记录总数 
-     * @return TotalCount 记录总数
+     * Get <p>记录总数</p> 
+     * @return TotalCount <p>记录总数</p>
      */
     public Long getTotalCount() {
         return this.TotalCount;
     }
 
     /**
-     * Set 记录总数
-     * @param TotalCount 记录总数
+     * Set <p>记录总数</p>
+     * @param TotalCount <p>记录总数</p>
      */
     public void setTotalCount(Long TotalCount) {
         this.TotalCount = TotalCount;
     }
 
     /**
-     * Get 账号信息列表 
-     * @return DeviceAccountSet 账号信息列表
+     * Get <p>账号信息列表</p> 
+     * @return DeviceAccountSet <p>账号信息列表</p>
      */
     public DeviceAccount [] getDeviceAccountSet() {
         return this.DeviceAccountSet;
     }
 
     /**
-     * Set 账号信息列表
-     * @param DeviceAccountSet 账号信息列表
+     * Set <p>账号信息列表</p>
+     * @param DeviceAccountSet <p>账号信息列表</p>
      */
     public void setDeviceAccountSet(DeviceAccount [] DeviceAccountSet) {
         this.DeviceAccountSet = DeviceAccountSet;

@@ -24,7 +24,7 @@ import java.util.HashMap;
 public class CreateImageCacheResponse extends AbstractModel {
 
     /**
-    * 镜像缓存Id
+    * <p>镜像缓存Id</p>
     */
     @SerializedName("ImageCacheId")
     @Expose
@@ -38,16 +38,16 @@ public class CreateImageCacheResponse extends AbstractModel {
     private String RequestId;
 
     /**
-     * Get 镜像缓存Id 
-     * @return ImageCacheId 镜像缓存Id
+     * Get <p>镜像缓存Id</p> 
+     * @return ImageCacheId <p>镜像缓存Id</p>
      */
     public String getImageCacheId() {
         return this.ImageCacheId;
     }
 
     /**
-     * Set 镜像缓存Id
-     * @param ImageCacheId 镜像缓存Id
+     * Set <p>镜像缓存Id</p>
+     * @param ImageCacheId <p>镜像缓存Id</p>
      */
     public void setImageCacheId(String ImageCacheId) {
         this.ImageCacheId = ImageCacheId;

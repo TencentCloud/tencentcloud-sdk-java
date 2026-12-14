@@ -89,6 +89,20 @@ public class TaskStatus extends AbstractModel {
     private String SpeakerContextId;
 
     /**
+    * <p>本音频的语种（仅用于 16k_auto_lang）</p>
+    */
+    @SerializedName("LangType")
+    @Expose
+    private String LangType;
+
+    /**
+    * <p>本音频识别使用的引擎名（仅用于 16k_auto_lang）</p>
+    */
+    @SerializedName("EngineModelType")
+    @Expose
+    private String EngineModelType;
+
+    /**
      * Get <p>任务标识。注意：TaskId数据类型为uint64。</p> 
      * @return TaskId <p>任务标识。注意：TaskId数据类型为uint64。</p>
      */
@@ -240,6 +254,38 @@ public class TaskStatus extends AbstractModel {
         this.SpeakerContextId = SpeakerContextId;
     }
 
+    /**
+     * Get <p>本音频的语种（仅用于 16k_auto_lang）</p> 
+     * @return LangType <p>本音频的语种（仅用于 16k_auto_lang）</p>
+     */
+    public String getLangType() {
+        return this.LangType;
+    }
+
+    /**
+     * Set <p>本音频的语种（仅用于 16k_auto_lang）</p>
+     * @param LangType <p>本音频的语种（仅用于 16k_auto_lang）</p>
+     */
+    public void setLangType(String LangType) {
+        this.LangType = LangType;
+    }
+
+    /**
+     * Get <p>本音频识别使用的引擎名（仅用于 16k_auto_lang）</p> 
+     * @return EngineModelType <p>本音频识别使用的引擎名（仅用于 16k_auto_lang）</p>
+     */
+    public String getEngineModelType() {
+        return this.EngineModelType;
+    }
+
+    /**
+     * Set <p>本音频识别使用的引擎名（仅用于 16k_auto_lang）</p>
+     * @param EngineModelType <p>本音频识别使用的引擎名（仅用于 16k_auto_lang）</p>
+     */
+    public void setEngineModelType(String EngineModelType) {
+        this.EngineModelType = EngineModelType;
+    }
+
     public TaskStatus() {
     }
 
@@ -281,6 +327,12 @@ public class TaskStatus extends AbstractModel {
         if (source.SpeakerContextId != null) {
             this.SpeakerContextId = new String(source.SpeakerContextId);
         }
+        if (source.LangType != null) {
+            this.LangType = new String(source.LangType);
+        }
+        if (source.EngineModelType != null) {
+            this.EngineModelType = new String(source.EngineModelType);
+        }
     }
 
 
@@ -297,6 +349,8 @@ public class TaskStatus extends AbstractModel {
         this.setParamSimple(map, prefix + "AudioDuration", this.AudioDuration);
         this.setParamArrayObj(map, prefix + "LlmResults.", this.LlmResults);
         this.setParamSimple(map, prefix + "SpeakerContextId", this.SpeakerContextId);
+        this.setParamSimple(map, prefix + "LangType", this.LangType);
+        this.setParamSimple(map, prefix + "EngineModelType", this.EngineModelType);
 
     }
 }

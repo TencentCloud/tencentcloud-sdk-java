@@ -24,115 +24,115 @@ import java.util.HashMap;
 public class DescribeChangePwdTaskDetailRequest extends AbstractModel {
 
     /**
-    * 改密任务Id
+    * <p>改密任务Id</p>
     */
     @SerializedName("OperationId")
     @Expose
     private String OperationId;
 
     /**
-    * 所属部门ID，如：“1.2.3”
+    * <p>所属部门ID</p><p>若未开启部门管理，不用设置该字段。来源：API接口 DescribeDepartments 结果返回的部门ID</p>
     */
     @SerializedName("DepartmentId")
     @Expose
     private String DepartmentId;
 
     /**
-    * 过滤数组，支持：InstanceId 资产ID，DeviceName 资产名称，Ip 内外IP，Account 资产账号，LastChangeStatus 上次改密状态。
+    * <p>过滤数组，支持：InstanceId 资产ID，DeviceName 资产名称，Ip 内外IP，Account 资产账号，LastChangeStatus 上次改密状态。</p>
     */
     @SerializedName("Filters")
     @Expose
     private Filter [] Filters;
 
     /**
-    * 分页偏移位置，默认0
+    * <p>分页偏移位置，默认0</p>
     */
     @SerializedName("Offset")
     @Expose
     private Long Offset;
 
     /**
-    * 每页条目。默认20
+    * <p>每页条目。默认20</p>
     */
     @SerializedName("Limit")
     @Expose
     private Long Limit;
 
     /**
-     * Get 改密任务Id 
-     * @return OperationId 改密任务Id
+     * Get <p>改密任务Id</p> 
+     * @return OperationId <p>改密任务Id</p>
      */
     public String getOperationId() {
         return this.OperationId;
     }
 
     /**
-     * Set 改密任务Id
-     * @param OperationId 改密任务Id
+     * Set <p>改密任务Id</p>
+     * @param OperationId <p>改密任务Id</p>
      */
     public void setOperationId(String OperationId) {
         this.OperationId = OperationId;
     }
 
     /**
-     * Get 所属部门ID，如：“1.2.3” 
-     * @return DepartmentId 所属部门ID，如：“1.2.3”
+     * Get <p>所属部门ID</p><p>若未开启部门管理，不用设置该字段。来源：API接口 DescribeDepartments 结果返回的部门ID</p> 
+     * @return DepartmentId <p>所属部门ID</p><p>若未开启部门管理，不用设置该字段。来源：API接口 DescribeDepartments 结果返回的部门ID</p>
      */
     public String getDepartmentId() {
         return this.DepartmentId;
     }
 
     /**
-     * Set 所属部门ID，如：“1.2.3”
-     * @param DepartmentId 所属部门ID，如：“1.2.3”
+     * Set <p>所属部门ID</p><p>若未开启部门管理，不用设置该字段。来源：API接口 DescribeDepartments 结果返回的部门ID</p>
+     * @param DepartmentId <p>所属部门ID</p><p>若未开启部门管理，不用设置该字段。来源：API接口 DescribeDepartments 结果返回的部门ID</p>
      */
     public void setDepartmentId(String DepartmentId) {
         this.DepartmentId = DepartmentId;
     }
 
     /**
-     * Get 过滤数组，支持：InstanceId 资产ID，DeviceName 资产名称，Ip 内外IP，Account 资产账号，LastChangeStatus 上次改密状态。 
-     * @return Filters 过滤数组，支持：InstanceId 资产ID，DeviceName 资产名称，Ip 内外IP，Account 资产账号，LastChangeStatus 上次改密状态。
+     * Get <p>过滤数组，支持：InstanceId 资产ID，DeviceName 资产名称，Ip 内外IP，Account 资产账号，LastChangeStatus 上次改密状态。</p> 
+     * @return Filters <p>过滤数组，支持：InstanceId 资产ID，DeviceName 资产名称，Ip 内外IP，Account 资产账号，LastChangeStatus 上次改密状态。</p>
      */
     public Filter [] getFilters() {
         return this.Filters;
     }
 
     /**
-     * Set 过滤数组，支持：InstanceId 资产ID，DeviceName 资产名称，Ip 内外IP，Account 资产账号，LastChangeStatus 上次改密状态。
-     * @param Filters 过滤数组，支持：InstanceId 资产ID，DeviceName 资产名称，Ip 内外IP，Account 资产账号，LastChangeStatus 上次改密状态。
+     * Set <p>过滤数组，支持：InstanceId 资产ID，DeviceName 资产名称，Ip 内外IP，Account 资产账号，LastChangeStatus 上次改密状态。</p>
+     * @param Filters <p>过滤数组，支持：InstanceId 资产ID，DeviceName 资产名称，Ip 内外IP，Account 资产账号，LastChangeStatus 上次改密状态。</p>
      */
     public void setFilters(Filter [] Filters) {
         this.Filters = Filters;
     }
 
     /**
-     * Get 分页偏移位置，默认0 
-     * @return Offset 分页偏移位置，默认0
+     * Get <p>分页偏移位置，默认0</p> 
+     * @return Offset <p>分页偏移位置，默认0</p>
      */
     public Long getOffset() {
         return this.Offset;
     }
 
     /**
-     * Set 分页偏移位置，默认0
-     * @param Offset 分页偏移位置，默认0
+     * Set <p>分页偏移位置，默认0</p>
+     * @param Offset <p>分页偏移位置，默认0</p>
      */
     public void setOffset(Long Offset) {
         this.Offset = Offset;
     }
 
     /**
-     * Get 每页条目。默认20 
-     * @return Limit 每页条目。默认20
+     * Get <p>每页条目。默认20</p> 
+     * @return Limit <p>每页条目。默认20</p>
      */
     public Long getLimit() {
         return this.Limit;
     }
 
     /**
-     * Set 每页条目。默认20
-     * @param Limit 每页条目。默认20
+     * Set <p>每页条目。默认20</p>
+     * @param Limit <p>每页条目。默认20</p>
      */
     public void setLimit(Long Limit) {
         this.Limit = Limit;

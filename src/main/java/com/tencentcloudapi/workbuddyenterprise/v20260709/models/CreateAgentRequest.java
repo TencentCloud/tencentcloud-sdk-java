@@ -80,6 +80,13 @@ public class CreateAgentRequest extends AbstractModel {
     private Boolean MemoryEnabled;
 
     /**
+    * <p>能力介绍（Agent 级属性，不跟版本）。结构为有序块数组 {Blocks:[...]}；缺省 / null / Blocks 为空数组 = 未配置，读侧回退 Description。最多 8 块、图片块 ≤6、视频块 ≤1、序列化后 ≤32 KB；图片/视频地址必须是 DescribeUploadCredential（Kind=PUBLIC）返回的 PublicUrl 前缀下的 http(s) 地址，否则返回 InvalidParameter.CapabilityIntro</p>
+    */
+    @SerializedName("CapabilityIntro")
+    @Expose
+    private CapabilityIntro CapabilityIntro;
+
+    /**
      * Get <p>Agent 名称</p> 
      * @return AgentName <p>Agent 名称</p>
      */
@@ -207,6 +214,22 @@ public class CreateAgentRequest extends AbstractModel {
         this.MemoryEnabled = MemoryEnabled;
     }
 
+    /**
+     * Get <p>能力介绍（Agent 级属性，不跟版本）。结构为有序块数组 {Blocks:[...]}；缺省 / null / Blocks 为空数组 = 未配置，读侧回退 Description。最多 8 块、图片块 ≤6、视频块 ≤1、序列化后 ≤32 KB；图片/视频地址必须是 DescribeUploadCredential（Kind=PUBLIC）返回的 PublicUrl 前缀下的 http(s) 地址，否则返回 InvalidParameter.CapabilityIntro</p> 
+     * @return CapabilityIntro <p>能力介绍（Agent 级属性，不跟版本）。结构为有序块数组 {Blocks:[...]}；缺省 / null / Blocks 为空数组 = 未配置，读侧回退 Description。最多 8 块、图片块 ≤6、视频块 ≤1、序列化后 ≤32 KB；图片/视频地址必须是 DescribeUploadCredential（Kind=PUBLIC）返回的 PublicUrl 前缀下的 http(s) 地址，否则返回 InvalidParameter.CapabilityIntro</p>
+     */
+    public CapabilityIntro getCapabilityIntro() {
+        return this.CapabilityIntro;
+    }
+
+    /**
+     * Set <p>能力介绍（Agent 级属性，不跟版本）。结构为有序块数组 {Blocks:[...]}；缺省 / null / Blocks 为空数组 = 未配置，读侧回退 Description。最多 8 块、图片块 ≤6、视频块 ≤1、序列化后 ≤32 KB；图片/视频地址必须是 DescribeUploadCredential（Kind=PUBLIC）返回的 PublicUrl 前缀下的 http(s) 地址，否则返回 InvalidParameter.CapabilityIntro</p>
+     * @param CapabilityIntro <p>能力介绍（Agent 级属性，不跟版本）。结构为有序块数组 {Blocks:[...]}；缺省 / null / Blocks 为空数组 = 未配置，读侧回退 Description。最多 8 块、图片块 ≤6、视频块 ≤1、序列化后 ≤32 KB；图片/视频地址必须是 DescribeUploadCredential（Kind=PUBLIC）返回的 PublicUrl 前缀下的 http(s) 地址，否则返回 InvalidParameter.CapabilityIntro</p>
+     */
+    public void setCapabilityIntro(CapabilityIntro CapabilityIntro) {
+        this.CapabilityIntro = CapabilityIntro;
+    }
+
     public CreateAgentRequest() {
     }
 
@@ -242,6 +265,9 @@ public class CreateAgentRequest extends AbstractModel {
         if (source.MemoryEnabled != null) {
             this.MemoryEnabled = new Boolean(source.MemoryEnabled);
         }
+        if (source.CapabilityIntro != null) {
+            this.CapabilityIntro = new CapabilityIntro(source.CapabilityIntro);
+        }
     }
 
 
@@ -257,6 +283,7 @@ public class CreateAgentRequest extends AbstractModel {
         this.setParamArrayObj(map, prefix + "ConnectorSet.", this.ConnectorSet);
         this.setParamSimple(map, prefix + "AccountId", this.AccountId);
         this.setParamSimple(map, prefix + "MemoryEnabled", this.MemoryEnabled);
+        this.setParamObj(map, prefix + "CapabilityIntro.", this.CapabilityIntro);
 
     }
 }

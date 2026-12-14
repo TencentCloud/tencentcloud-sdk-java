@@ -59,6 +59,13 @@ public class ModifySLInstanceRequest extends AbstractModel {
     private Long DiskSize;
 
     /**
+    * <p>实例节点规格，可填写4C16G、8C32G、16C64G、32C128G，不区分大小写。</p>
+    */
+    @SerializedName("NodeType")
+    @Expose
+    private String NodeType;
+
+    /**
      * Get <p>实例唯一标识符（字符串表示）。</p> 
      * @return InstanceId <p>实例唯一标识符（字符串表示）。</p>
      */
@@ -138,6 +145,22 @@ public class ModifySLInstanceRequest extends AbstractModel {
         this.DiskSize = DiskSize;
     }
 
+    /**
+     * Get <p>实例节点规格，可填写4C16G、8C32G、16C64G、32C128G，不区分大小写。</p> 
+     * @return NodeType <p>实例节点规格，可填写4C16G、8C32G、16C64G、32C128G，不区分大小写。</p>
+     */
+    public String getNodeType() {
+        return this.NodeType;
+    }
+
+    /**
+     * Set <p>实例节点规格，可填写4C16G、8C32G、16C64G、32C128G，不区分大小写。</p>
+     * @param NodeType <p>实例节点规格，可填写4C16G、8C32G、16C64G、32C128G，不区分大小写。</p>
+     */
+    public void setNodeType(String NodeType) {
+        this.NodeType = NodeType;
+    }
+
     public ModifySLInstanceRequest() {
     }
 
@@ -161,6 +184,9 @@ public class ModifySLInstanceRequest extends AbstractModel {
         if (source.DiskSize != null) {
             this.DiskSize = new Long(source.DiskSize);
         }
+        if (source.NodeType != null) {
+            this.NodeType = new String(source.NodeType);
+        }
     }
 
 
@@ -173,6 +199,7 @@ public class ModifySLInstanceRequest extends AbstractModel {
         this.setParamSimple(map, prefix + "NodeNum", this.NodeNum);
         this.setParamSimple(map, prefix + "ClientToken", this.ClientToken);
         this.setParamSimple(map, prefix + "DiskSize", this.DiskSize);
+        this.setParamSimple(map, prefix + "NodeType", this.NodeType);
 
     }
 }

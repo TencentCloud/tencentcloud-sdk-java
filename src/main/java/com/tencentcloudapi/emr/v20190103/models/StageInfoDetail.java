@@ -24,63 +24,63 @@ import java.util.HashMap;
 public class StageInfoDetail extends AbstractModel {
 
     /**
-    * 步骤
+    * <p>步骤</p>
     */
     @SerializedName("Stage")
     @Expose
     private String Stage;
 
     /**
-    * 步骤名
+    * <p>步骤名</p>
     */
     @SerializedName("Name")
     @Expose
     private String Name;
 
     /**
-    * 是否展示
+    * <p>是否展示</p>
     */
     @SerializedName("IsShow")
     @Expose
     private Boolean IsShow;
 
     /**
-    * 是否子流程
+    * <p>是否子流程</p>
     */
     @SerializedName("IsSubFlow")
     @Expose
     private Boolean IsSubFlow;
 
     /**
-    * 子流程标签
+    * <p>子流程标签</p>
     */
     @SerializedName("SubFlowFlag")
     @Expose
     private String SubFlowFlag;
 
     /**
-    * 步骤运行状态：0:未开始 1:进行中 2:已完成 3:部分完成  -1:失败
+    * <p>步骤运行状态：0:未开始 1:进行中 2:已完成 3:部分完成  -1:失败</p>
     */
     @SerializedName("Status")
     @Expose
     private Long Status;
 
     /**
-    * 步骤运行状态描述
+    * <p>步骤运行状态描述</p>
     */
     @SerializedName("Desc")
     @Expose
     private String Desc;
 
     /**
-    * 运行进度
+    * <p>运行进度</p>
     */
     @SerializedName("Progress")
     @Expose
     private Float Progress;
 
     /**
-    * 开始时间
+    * <p>结束时间</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("Starttime")
@@ -88,7 +88,7 @@ public class StageInfoDetail extends AbstractModel {
     private String Starttime;
 
     /**
-    * 结束时间
+    * <p>开始时间</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("Endtime")
@@ -96,179 +96,193 @@ public class StageInfoDetail extends AbstractModel {
     private String Endtime;
 
     /**
-    * 是否有详情信息
+    * <p>是否有详情信息</p>
     */
     @SerializedName("HadWoodDetail")
     @Expose
     private Boolean HadWoodDetail;
 
     /**
-    * Wood子流程Id
+    * <p>Wood子流程Id</p>
     */
     @SerializedName("WoodJobId")
     @Expose
     private Long WoodJobId;
 
     /**
-    * 多语言版本Key
+    * <p>多语言版本Key</p>
     */
     @SerializedName("LanguageKey")
     @Expose
     private String LanguageKey;
 
     /**
-    * 如果stage失败，失败原因
+    * <p>如果stage失败，失败原因</p>
     */
     @SerializedName("FailedReason")
     @Expose
     private String FailedReason;
 
     /**
-    * 步骤耗时
+    * <p>步骤耗时</p>
     */
     @SerializedName("TimeConsuming")
     @Expose
     private String TimeConsuming;
 
     /**
-    * id，前端用
+    * <p>id，前端用</p>
     */
     @SerializedName("Id")
     @Expose
     private Long Id;
 
     /**
-     * Get 步骤 
-     * @return Stage 步骤
+    * <p>开始时间</p>
+    */
+    @SerializedName("EndTime")
+    @Expose
+    private String EndTime;
+
+    /**
+    * <p>结束时间</p>
+    */
+    @SerializedName("StartTime")
+    @Expose
+    private String StartTime;
+
+    /**
+     * Get <p>步骤</p> 
+     * @return Stage <p>步骤</p>
      */
     public String getStage() {
         return this.Stage;
     }
 
     /**
-     * Set 步骤
-     * @param Stage 步骤
+     * Set <p>步骤</p>
+     * @param Stage <p>步骤</p>
      */
     public void setStage(String Stage) {
         this.Stage = Stage;
     }
 
     /**
-     * Get 步骤名 
-     * @return Name 步骤名
+     * Get <p>步骤名</p> 
+     * @return Name <p>步骤名</p>
      */
     public String getName() {
         return this.Name;
     }
 
     /**
-     * Set 步骤名
-     * @param Name 步骤名
+     * Set <p>步骤名</p>
+     * @param Name <p>步骤名</p>
      */
     public void setName(String Name) {
         this.Name = Name;
     }
 
     /**
-     * Get 是否展示 
-     * @return IsShow 是否展示
+     * Get <p>是否展示</p> 
+     * @return IsShow <p>是否展示</p>
      */
     public Boolean getIsShow() {
         return this.IsShow;
     }
 
     /**
-     * Set 是否展示
-     * @param IsShow 是否展示
+     * Set <p>是否展示</p>
+     * @param IsShow <p>是否展示</p>
      */
     public void setIsShow(Boolean IsShow) {
         this.IsShow = IsShow;
     }
 
     /**
-     * Get 是否子流程 
-     * @return IsSubFlow 是否子流程
+     * Get <p>是否子流程</p> 
+     * @return IsSubFlow <p>是否子流程</p>
      */
     public Boolean getIsSubFlow() {
         return this.IsSubFlow;
     }
 
     /**
-     * Set 是否子流程
-     * @param IsSubFlow 是否子流程
+     * Set <p>是否子流程</p>
+     * @param IsSubFlow <p>是否子流程</p>
      */
     public void setIsSubFlow(Boolean IsSubFlow) {
         this.IsSubFlow = IsSubFlow;
     }
 
     /**
-     * Get 子流程标签 
-     * @return SubFlowFlag 子流程标签
+     * Get <p>子流程标签</p> 
+     * @return SubFlowFlag <p>子流程标签</p>
      */
     public String getSubFlowFlag() {
         return this.SubFlowFlag;
     }
 
     /**
-     * Set 子流程标签
-     * @param SubFlowFlag 子流程标签
+     * Set <p>子流程标签</p>
+     * @param SubFlowFlag <p>子流程标签</p>
      */
     public void setSubFlowFlag(String SubFlowFlag) {
         this.SubFlowFlag = SubFlowFlag;
     }
 
     /**
-     * Get 步骤运行状态：0:未开始 1:进行中 2:已完成 3:部分完成  -1:失败 
-     * @return Status 步骤运行状态：0:未开始 1:进行中 2:已完成 3:部分完成  -1:失败
+     * Get <p>步骤运行状态：0:未开始 1:进行中 2:已完成 3:部分完成  -1:失败</p> 
+     * @return Status <p>步骤运行状态：0:未开始 1:进行中 2:已完成 3:部分完成  -1:失败</p>
      */
     public Long getStatus() {
         return this.Status;
     }
 
     /**
-     * Set 步骤运行状态：0:未开始 1:进行中 2:已完成 3:部分完成  -1:失败
-     * @param Status 步骤运行状态：0:未开始 1:进行中 2:已完成 3:部分完成  -1:失败
+     * Set <p>步骤运行状态：0:未开始 1:进行中 2:已完成 3:部分完成  -1:失败</p>
+     * @param Status <p>步骤运行状态：0:未开始 1:进行中 2:已完成 3:部分完成  -1:失败</p>
      */
     public void setStatus(Long Status) {
         this.Status = Status;
     }
 
     /**
-     * Get 步骤运行状态描述 
-     * @return Desc 步骤运行状态描述
+     * Get <p>步骤运行状态描述</p> 
+     * @return Desc <p>步骤运行状态描述</p>
      */
     public String getDesc() {
         return this.Desc;
     }
 
     /**
-     * Set 步骤运行状态描述
-     * @param Desc 步骤运行状态描述
+     * Set <p>步骤运行状态描述</p>
+     * @param Desc <p>步骤运行状态描述</p>
      */
     public void setDesc(String Desc) {
         this.Desc = Desc;
     }
 
     /**
-     * Get 运行进度 
-     * @return Progress 运行进度
+     * Get <p>运行进度</p> 
+     * @return Progress <p>运行进度</p>
      */
     public Float getProgress() {
         return this.Progress;
     }
 
     /**
-     * Set 运行进度
-     * @param Progress 运行进度
+     * Set <p>运行进度</p>
+     * @param Progress <p>运行进度</p>
      */
     public void setProgress(Float Progress) {
         this.Progress = Progress;
     }
 
     /**
-     * Get 开始时间
+     * Get <p>结束时间</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return Starttime 开始时间
+     * @return Starttime <p>结束时间</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public String getStarttime() {
@@ -276,9 +290,9 @@ public class StageInfoDetail extends AbstractModel {
     }
 
     /**
-     * Set 开始时间
+     * Set <p>结束时间</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param Starttime 开始时间
+     * @param Starttime <p>结束时间</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setStarttime(String Starttime) {
@@ -286,9 +300,9 @@ public class StageInfoDetail extends AbstractModel {
     }
 
     /**
-     * Get 结束时间
+     * Get <p>开始时间</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return Endtime 结束时间
+     * @return Endtime <p>开始时间</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public String getEndtime() {
@@ -296,9 +310,9 @@ public class StageInfoDetail extends AbstractModel {
     }
 
     /**
-     * Set 结束时间
+     * Set <p>开始时间</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param Endtime 结束时间
+     * @param Endtime <p>开始时间</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setEndtime(String Endtime) {
@@ -306,99 +320,131 @@ public class StageInfoDetail extends AbstractModel {
     }
 
     /**
-     * Get 是否有详情信息 
-     * @return HadWoodDetail 是否有详情信息
+     * Get <p>是否有详情信息</p> 
+     * @return HadWoodDetail <p>是否有详情信息</p>
      */
     public Boolean getHadWoodDetail() {
         return this.HadWoodDetail;
     }
 
     /**
-     * Set 是否有详情信息
-     * @param HadWoodDetail 是否有详情信息
+     * Set <p>是否有详情信息</p>
+     * @param HadWoodDetail <p>是否有详情信息</p>
      */
     public void setHadWoodDetail(Boolean HadWoodDetail) {
         this.HadWoodDetail = HadWoodDetail;
     }
 
     /**
-     * Get Wood子流程Id 
-     * @return WoodJobId Wood子流程Id
+     * Get <p>Wood子流程Id</p> 
+     * @return WoodJobId <p>Wood子流程Id</p>
      */
     public Long getWoodJobId() {
         return this.WoodJobId;
     }
 
     /**
-     * Set Wood子流程Id
-     * @param WoodJobId Wood子流程Id
+     * Set <p>Wood子流程Id</p>
+     * @param WoodJobId <p>Wood子流程Id</p>
      */
     public void setWoodJobId(Long WoodJobId) {
         this.WoodJobId = WoodJobId;
     }
 
     /**
-     * Get 多语言版本Key 
-     * @return LanguageKey 多语言版本Key
+     * Get <p>多语言版本Key</p> 
+     * @return LanguageKey <p>多语言版本Key</p>
      */
     public String getLanguageKey() {
         return this.LanguageKey;
     }
 
     /**
-     * Set 多语言版本Key
-     * @param LanguageKey 多语言版本Key
+     * Set <p>多语言版本Key</p>
+     * @param LanguageKey <p>多语言版本Key</p>
      */
     public void setLanguageKey(String LanguageKey) {
         this.LanguageKey = LanguageKey;
     }
 
     /**
-     * Get 如果stage失败，失败原因 
-     * @return FailedReason 如果stage失败，失败原因
+     * Get <p>如果stage失败，失败原因</p> 
+     * @return FailedReason <p>如果stage失败，失败原因</p>
      */
     public String getFailedReason() {
         return this.FailedReason;
     }
 
     /**
-     * Set 如果stage失败，失败原因
-     * @param FailedReason 如果stage失败，失败原因
+     * Set <p>如果stage失败，失败原因</p>
+     * @param FailedReason <p>如果stage失败，失败原因</p>
      */
     public void setFailedReason(String FailedReason) {
         this.FailedReason = FailedReason;
     }
 
     /**
-     * Get 步骤耗时 
-     * @return TimeConsuming 步骤耗时
+     * Get <p>步骤耗时</p> 
+     * @return TimeConsuming <p>步骤耗时</p>
      */
     public String getTimeConsuming() {
         return this.TimeConsuming;
     }
 
     /**
-     * Set 步骤耗时
-     * @param TimeConsuming 步骤耗时
+     * Set <p>步骤耗时</p>
+     * @param TimeConsuming <p>步骤耗时</p>
      */
     public void setTimeConsuming(String TimeConsuming) {
         this.TimeConsuming = TimeConsuming;
     }
 
     /**
-     * Get id，前端用 
-     * @return Id id，前端用
+     * Get <p>id，前端用</p> 
+     * @return Id <p>id，前端用</p>
      */
     public Long getId() {
         return this.Id;
     }
 
     /**
-     * Set id，前端用
-     * @param Id id，前端用
+     * Set <p>id，前端用</p>
+     * @param Id <p>id，前端用</p>
      */
     public void setId(Long Id) {
         this.Id = Id;
+    }
+
+    /**
+     * Get <p>开始时间</p> 
+     * @return EndTime <p>开始时间</p>
+     */
+    public String getEndTime() {
+        return this.EndTime;
+    }
+
+    /**
+     * Set <p>开始时间</p>
+     * @param EndTime <p>开始时间</p>
+     */
+    public void setEndTime(String EndTime) {
+        this.EndTime = EndTime;
+    }
+
+    /**
+     * Get <p>结束时间</p> 
+     * @return StartTime <p>结束时间</p>
+     */
+    public String getStartTime() {
+        return this.StartTime;
+    }
+
+    /**
+     * Set <p>结束时间</p>
+     * @param StartTime <p>结束时间</p>
+     */
+    public void setStartTime(String StartTime) {
+        this.StartTime = StartTime;
     }
 
     public StageInfoDetail() {
@@ -457,6 +503,12 @@ public class StageInfoDetail extends AbstractModel {
         if (source.Id != null) {
             this.Id = new Long(source.Id);
         }
+        if (source.EndTime != null) {
+            this.EndTime = new String(source.EndTime);
+        }
+        if (source.StartTime != null) {
+            this.StartTime = new String(source.StartTime);
+        }
     }
 
 
@@ -480,6 +532,8 @@ public class StageInfoDetail extends AbstractModel {
         this.setParamSimple(map, prefix + "FailedReason", this.FailedReason);
         this.setParamSimple(map, prefix + "TimeConsuming", this.TimeConsuming);
         this.setParamSimple(map, prefix + "Id", this.Id);
+        this.setParamSimple(map, prefix + "EndTime", this.EndTime);
+        this.setParamSimple(map, prefix + "StartTime", this.StartTime);
 
     }
 }

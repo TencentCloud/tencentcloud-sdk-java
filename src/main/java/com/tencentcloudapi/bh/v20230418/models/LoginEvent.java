@@ -24,138 +24,138 @@ import java.util.HashMap;
 public class LoginEvent extends AbstractModel {
 
     /**
-    * 用户名
+    * <p>用户名</p>
     */
     @SerializedName("UserName")
     @Expose
     private String UserName;
 
     /**
-    * 姓名
+    * <p>姓名</p>
     */
     @SerializedName("RealName")
     @Expose
     private String RealName;
 
     /**
-    * 操作时间
+    * <p>操作时间</p>
     */
     @SerializedName("Time")
     @Expose
     private String Time;
 
     /**
-    * 来源IP
+    * <p>来源IP</p>
     */
     @SerializedName("SourceIp")
     @Expose
     private String SourceIp;
 
     /**
-    * 登录入口：1-字符界面,2-图形界面，3-web页面, 4-API
+    * <p>登录入口：1-字符界面,2-图形界面，3-web页面, 4-API</p>
     */
     @SerializedName("Entry")
     @Expose
     private Long Entry;
 
     /**
-    * 操作结果，1-成功，2-失败
+    * <p>操作结果</p><p>枚举值：</p><ul><li>1： 成功</li><li>2： 失败</li><li>3： 失败（账号已锁定）</li></ul>
     */
     @SerializedName("Result")
     @Expose
     private Long Result;
 
     /**
-     * Get 用户名 
-     * @return UserName 用户名
+     * Get <p>用户名</p> 
+     * @return UserName <p>用户名</p>
      */
     public String getUserName() {
         return this.UserName;
     }
 
     /**
-     * Set 用户名
-     * @param UserName 用户名
+     * Set <p>用户名</p>
+     * @param UserName <p>用户名</p>
      */
     public void setUserName(String UserName) {
         this.UserName = UserName;
     }
 
     /**
-     * Get 姓名 
-     * @return RealName 姓名
+     * Get <p>姓名</p> 
+     * @return RealName <p>姓名</p>
      */
     public String getRealName() {
         return this.RealName;
     }
 
     /**
-     * Set 姓名
-     * @param RealName 姓名
+     * Set <p>姓名</p>
+     * @param RealName <p>姓名</p>
      */
     public void setRealName(String RealName) {
         this.RealName = RealName;
     }
 
     /**
-     * Get 操作时间 
-     * @return Time 操作时间
+     * Get <p>操作时间</p> 
+     * @return Time <p>操作时间</p>
      */
     public String getTime() {
         return this.Time;
     }
 
     /**
-     * Set 操作时间
-     * @param Time 操作时间
+     * Set <p>操作时间</p>
+     * @param Time <p>操作时间</p>
      */
     public void setTime(String Time) {
         this.Time = Time;
     }
 
     /**
-     * Get 来源IP 
-     * @return SourceIp 来源IP
+     * Get <p>来源IP</p> 
+     * @return SourceIp <p>来源IP</p>
      */
     public String getSourceIp() {
         return this.SourceIp;
     }
 
     /**
-     * Set 来源IP
-     * @param SourceIp 来源IP
+     * Set <p>来源IP</p>
+     * @param SourceIp <p>来源IP</p>
      */
     public void setSourceIp(String SourceIp) {
         this.SourceIp = SourceIp;
     }
 
     /**
-     * Get 登录入口：1-字符界面,2-图形界面，3-web页面, 4-API 
-     * @return Entry 登录入口：1-字符界面,2-图形界面，3-web页面, 4-API
+     * Get <p>登录入口：1-字符界面,2-图形界面，3-web页面, 4-API</p> 
+     * @return Entry <p>登录入口：1-字符界面,2-图形界面，3-web页面, 4-API</p>
      */
     public Long getEntry() {
         return this.Entry;
     }
 
     /**
-     * Set 登录入口：1-字符界面,2-图形界面，3-web页面, 4-API
-     * @param Entry 登录入口：1-字符界面,2-图形界面，3-web页面, 4-API
+     * Set <p>登录入口：1-字符界面,2-图形界面，3-web页面, 4-API</p>
+     * @param Entry <p>登录入口：1-字符界面,2-图形界面，3-web页面, 4-API</p>
      */
     public void setEntry(Long Entry) {
         this.Entry = Entry;
     }
 
     /**
-     * Get 操作结果，1-成功，2-失败 
-     * @return Result 操作结果，1-成功，2-失败
+     * Get <p>操作结果</p><p>枚举值：</p><ul><li>1： 成功</li><li>2： 失败</li><li>3： 失败（账号已锁定）</li></ul> 
+     * @return Result <p>操作结果</p><p>枚举值：</p><ul><li>1： 成功</li><li>2： 失败</li><li>3： 失败（账号已锁定）</li></ul>
      */
     public Long getResult() {
         return this.Result;
     }
 
     /**
-     * Set 操作结果，1-成功，2-失败
-     * @param Result 操作结果，1-成功，2-失败
+     * Set <p>操作结果</p><p>枚举值：</p><ul><li>1： 成功</li><li>2： 失败</li><li>3： 失败（账号已锁定）</li></ul>
+     * @param Result <p>操作结果</p><p>枚举值：</p><ul><li>1： 成功</li><li>2： 失败</li><li>3： 失败（账号已锁定）</li></ul>
      */
     public void setResult(Long Result) {
         this.Result = Result;

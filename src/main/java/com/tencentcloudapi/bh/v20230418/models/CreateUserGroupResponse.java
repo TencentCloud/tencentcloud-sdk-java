@@ -24,7 +24,7 @@ import java.util.HashMap;
 public class CreateUserGroupResponse extends AbstractModel {
 
     /**
-    * 新建成功的用户组ID
+    * <p>新建成功的用户组ID</p>
     */
     @SerializedName("Id")
     @Expose
@@ -38,16 +38,16 @@ public class CreateUserGroupResponse extends AbstractModel {
     private String RequestId;
 
     /**
-     * Get 新建成功的用户组ID 
-     * @return Id 新建成功的用户组ID
+     * Get <p>新建成功的用户组ID</p> 
+     * @return Id <p>新建成功的用户组ID</p>
      */
     public Long getId() {
         return this.Id;
     }
 
     /**
-     * Set 新建成功的用户组ID
-     * @param Id 新建成功的用户组ID
+     * Set <p>新建成功的用户组ID</p>
+     * @param Id <p>新建成功的用户组ID</p>
      */
     public void setId(Long Id) {
         this.Id = Id;

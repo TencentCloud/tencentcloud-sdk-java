@@ -24,187 +24,210 @@ import java.util.HashMap;
 public class UpdateImageCacheRequest extends AbstractModel {
 
     /**
-    * 镜像缓存ID
+    * <p>镜像缓存ID</p>
     */
     @SerializedName("ImageCacheId")
     @Expose
     private String ImageCacheId;
 
     /**
-    * 镜像缓存名称
+    * <p>镜像缓存名称</p>
     */
     @SerializedName("ImageCacheName")
     @Expose
     private String ImageCacheName;
 
     /**
-    * 镜像仓库凭证数组
+    * <p>镜像仓库凭证数组</p>
     */
     @SerializedName("ImageRegistryCredentials")
     @Expose
     private ImageRegistryCredential [] ImageRegistryCredentials;
 
     /**
-    * 用于制作镜像缓存的容器镜像列表
+    * <p>用于制作镜像缓存的容器镜像列表</p>
     */
     @SerializedName("Images")
     @Expose
     private String [] Images;
 
     /**
-    * 镜像缓存的大小。默认为20 GiB。取值范围参考[云硬盘类型](https://cloud.tencent.com/document/product/362/2353)中的高性能云盘类型的大小限制。
+    * <p>镜像缓存的大小。默认为20 GiB。取值范围参考<a href="https://cloud.tencent.com/document/product/362/2353">云硬盘类型</a>中的高性能云盘类型的大小限制。</p>
     */
     @SerializedName("ImageCacheSize")
     @Expose
     private Long ImageCacheSize;
 
     /**
-    * 镜像缓存保留时间天数，过期将会自动清理，默认为0，永不过期。
+    * <p>镜像缓存保留时间天数，过期将会自动清理，默认为0，永不过期。</p>
     */
     @SerializedName("RetentionDays")
     @Expose
     private Long RetentionDays;
 
     /**
-    * 安全组Id
+    * <p>安全组Id</p>
     */
     @SerializedName("SecurityGroupIds")
     @Expose
     private String [] SecurityGroupIds;
 
     /**
-    * 腾讯云标签
+    * <p>腾讯云标签</p>
     */
     @SerializedName("Tags")
     @Expose
     private Tag [] Tags;
 
     /**
-     * Get 镜像缓存ID 
-     * @return ImageCacheId 镜像缓存ID
+    * <p>镜像缓存盘的动态容量区间</p>
+    */
+    @SerializedName("ImageCacheSizeRange")
+    @Expose
+    private ImageCacheSizeRange ImageCacheSizeRange;
+
+    /**
+     * Get <p>镜像缓存ID</p> 
+     * @return ImageCacheId <p>镜像缓存ID</p>
      */
     public String getImageCacheId() {
         return this.ImageCacheId;
     }
 
     /**
-     * Set 镜像缓存ID
-     * @param ImageCacheId 镜像缓存ID
+     * Set <p>镜像缓存ID</p>
+     * @param ImageCacheId <p>镜像缓存ID</p>
      */
     public void setImageCacheId(String ImageCacheId) {
         this.ImageCacheId = ImageCacheId;
     }
 
     /**
-     * Get 镜像缓存名称 
-     * @return ImageCacheName 镜像缓存名称
+     * Get <p>镜像缓存名称</p> 
+     * @return ImageCacheName <p>镜像缓存名称</p>
      */
     public String getImageCacheName() {
         return this.ImageCacheName;
     }
 
     /**
-     * Set 镜像缓存名称
-     * @param ImageCacheName 镜像缓存名称
+     * Set <p>镜像缓存名称</p>
+     * @param ImageCacheName <p>镜像缓存名称</p>
      */
     public void setImageCacheName(String ImageCacheName) {
         this.ImageCacheName = ImageCacheName;
     }
 
     /**
-     * Get 镜像仓库凭证数组 
-     * @return ImageRegistryCredentials 镜像仓库凭证数组
+     * Get <p>镜像仓库凭证数组</p> 
+     * @return ImageRegistryCredentials <p>镜像仓库凭证数组</p>
      */
     public ImageRegistryCredential [] getImageRegistryCredentials() {
         return this.ImageRegistryCredentials;
     }
 
     /**
-     * Set 镜像仓库凭证数组
-     * @param ImageRegistryCredentials 镜像仓库凭证数组
+     * Set <p>镜像仓库凭证数组</p>
+     * @param ImageRegistryCredentials <p>镜像仓库凭证数组</p>
      */
     public void setImageRegistryCredentials(ImageRegistryCredential [] ImageRegistryCredentials) {
         this.ImageRegistryCredentials = ImageRegistryCredentials;
     }
 
     /**
-     * Get 用于制作镜像缓存的容器镜像列表 
-     * @return Images 用于制作镜像缓存的容器镜像列表
+     * Get <p>用于制作镜像缓存的容器镜像列表</p> 
+     * @return Images <p>用于制作镜像缓存的容器镜像列表</p>
      */
     public String [] getImages() {
         return this.Images;
     }
 
     /**
-     * Set 用于制作镜像缓存的容器镜像列表
-     * @param Images 用于制作镜像缓存的容器镜像列表
+     * Set <p>用于制作镜像缓存的容器镜像列表</p>
+     * @param Images <p>用于制作镜像缓存的容器镜像列表</p>
      */
     public void setImages(String [] Images) {
         this.Images = Images;
     }
 
     /**
-     * Get 镜像缓存的大小。默认为20 GiB。取值范围参考[云硬盘类型](https://cloud.tencent.com/document/product/362/2353)中的高性能云盘类型的大小限制。 
-     * @return ImageCacheSize 镜像缓存的大小。默认为20 GiB。取值范围参考[云硬盘类型](https://cloud.tencent.com/document/product/362/2353)中的高性能云盘类型的大小限制。
+     * Get <p>镜像缓存的大小。默认为20 GiB。取值范围参考<a href="https://cloud.tencent.com/document/product/362/2353">云硬盘类型</a>中的高性能云盘类型的大小限制。</p> 
+     * @return ImageCacheSize <p>镜像缓存的大小。默认为20 GiB。取值范围参考<a href="https://cloud.tencent.com/document/product/362/2353">云硬盘类型</a>中的高性能云盘类型的大小限制。</p>
      */
     public Long getImageCacheSize() {
         return this.ImageCacheSize;
     }
 
     /**
-     * Set 镜像缓存的大小。默认为20 GiB。取值范围参考[云硬盘类型](https://cloud.tencent.com/document/product/362/2353)中的高性能云盘类型的大小限制。
-     * @param ImageCacheSize 镜像缓存的大小。默认为20 GiB。取值范围参考[云硬盘类型](https://cloud.tencent.com/document/product/362/2353)中的高性能云盘类型的大小限制。
+     * Set <p>镜像缓存的大小。默认为20 GiB。取值范围参考<a href="https://cloud.tencent.com/document/product/362/2353">云硬盘类型</a>中的高性能云盘类型的大小限制。</p>
+     * @param ImageCacheSize <p>镜像缓存的大小。默认为20 GiB。取值范围参考<a href="https://cloud.tencent.com/document/product/362/2353">云硬盘类型</a>中的高性能云盘类型的大小限制。</p>
      */
     public void setImageCacheSize(Long ImageCacheSize) {
         this.ImageCacheSize = ImageCacheSize;
     }
 
     /**
-     * Get 镜像缓存保留时间天数，过期将会自动清理，默认为0，永不过期。 
-     * @return RetentionDays 镜像缓存保留时间天数，过期将会自动清理，默认为0，永不过期。
+     * Get <p>镜像缓存保留时间天数，过期将会自动清理，默认为0，永不过期。</p> 
+     * @return RetentionDays <p>镜像缓存保留时间天数，过期将会自动清理，默认为0，永不过期。</p>
      */
     public Long getRetentionDays() {
         return this.RetentionDays;
     }
 
     /**
-     * Set 镜像缓存保留时间天数，过期将会自动清理，默认为0，永不过期。
-     * @param RetentionDays 镜像缓存保留时间天数，过期将会自动清理，默认为0，永不过期。
+     * Set <p>镜像缓存保留时间天数，过期将会自动清理，默认为0，永不过期。</p>
+     * @param RetentionDays <p>镜像缓存保留时间天数，过期将会自动清理，默认为0，永不过期。</p>
      */
     public void setRetentionDays(Long RetentionDays) {
         this.RetentionDays = RetentionDays;
     }
 
     /**
-     * Get 安全组Id 
-     * @return SecurityGroupIds 安全组Id
+     * Get <p>安全组Id</p> 
+     * @return SecurityGroupIds <p>安全组Id</p>
      */
     public String [] getSecurityGroupIds() {
         return this.SecurityGroupIds;
     }
 
     /**
-     * Set 安全组Id
-     * @param SecurityGroupIds 安全组Id
+     * Set <p>安全组Id</p>
+     * @param SecurityGroupIds <p>安全组Id</p>
      */
     public void setSecurityGroupIds(String [] SecurityGroupIds) {
         this.SecurityGroupIds = SecurityGroupIds;
     }
 
     /**
-     * Get 腾讯云标签 
-     * @return Tags 腾讯云标签
+     * Get <p>腾讯云标签</p> 
+     * @return Tags <p>腾讯云标签</p>
      */
     public Tag [] getTags() {
         return this.Tags;
     }
 
     /**
-     * Set 腾讯云标签
-     * @param Tags 腾讯云标签
+     * Set <p>腾讯云标签</p>
+     * @param Tags <p>腾讯云标签</p>
      */
     public void setTags(Tag [] Tags) {
         this.Tags = Tags;
+    }
+
+    /**
+     * Get <p>镜像缓存盘的动态容量区间</p> 
+     * @return ImageCacheSizeRange <p>镜像缓存盘的动态容量区间</p>
+     */
+    public ImageCacheSizeRange getImageCacheSizeRange() {
+        return this.ImageCacheSizeRange;
+    }
+
+    /**
+     * Set <p>镜像缓存盘的动态容量区间</p>
+     * @param ImageCacheSizeRange <p>镜像缓存盘的动态容量区间</p>
+     */
+    public void setImageCacheSizeRange(ImageCacheSizeRange ImageCacheSizeRange) {
+        this.ImageCacheSizeRange = ImageCacheSizeRange;
     }
 
     public UpdateImageCacheRequest() {
@@ -251,6 +274,9 @@ public class UpdateImageCacheRequest extends AbstractModel {
                 this.Tags[i] = new Tag(source.Tags[i]);
             }
         }
+        if (source.ImageCacheSizeRange != null) {
+            this.ImageCacheSizeRange = new ImageCacheSizeRange(source.ImageCacheSizeRange);
+        }
     }
 
 
@@ -266,6 +292,7 @@ public class UpdateImageCacheRequest extends AbstractModel {
         this.setParamSimple(map, prefix + "RetentionDays", this.RetentionDays);
         this.setParamArraySimple(map, prefix + "SecurityGroupIds.", this.SecurityGroupIds);
         this.setParamArrayObj(map, prefix + "Tags.", this.Tags);
+        this.setParamObj(map, prefix + "ImageCacheSizeRange.", this.ImageCacheSizeRange);
 
     }
 }

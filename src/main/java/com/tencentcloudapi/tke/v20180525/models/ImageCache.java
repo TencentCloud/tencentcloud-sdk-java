@@ -24,378 +24,417 @@ import java.util.HashMap;
 public class ImageCache extends AbstractModel {
 
     /**
-    * 镜像缓存Id
+    * <p>镜像缓存Id</p>
     */
     @SerializedName("ImageCacheId")
     @Expose
     private String ImageCacheId;
 
     /**
-    * 镜像缓存名称
+    * <p>镜像缓存名称</p>
     */
     @SerializedName("ImageCacheName")
     @Expose
     private String ImageCacheName;
 
     /**
-    * 镜像缓存大小。单位：GiB
+    * <p>镜像缓存大小。单位：GiB</p>
     */
     @SerializedName("ImageCacheSize")
     @Expose
     private Long ImageCacheSize;
 
     /**
-    * 镜像缓存包含的镜像列表
+    * <p>镜像缓存包含的镜像列表</p>
     */
     @SerializedName("Images")
     @Expose
     private String [] Images;
 
     /**
-    * 创建时间
+    * <p>创建时间</p>
     */
     @SerializedName("CreationTime")
     @Expose
     private String CreationTime;
 
     /**
-    * 到期时间
+    * <p>到期时间</p>
     */
     @SerializedName("ExpireDateTime")
     @Expose
     private String ExpireDateTime;
 
     /**
-    * 镜像缓存事件信息
+    * <p>镜像缓存事件信息</p>
     */
     @SerializedName("Events")
     @Expose
     private ImageCacheEvent [] Events;
 
     /**
-    * 最新一次匹配到镜像缓存的时间
+    * <p>最新一次匹配到镜像缓存的时间</p>
     */
     @SerializedName("LastMatchedTime")
     @Expose
     private String LastMatchedTime;
 
     /**
-    * 镜像缓存对应的快照Id
+    * <p>镜像缓存对应的快照Id</p>
     */
     @SerializedName("SnapshotId")
     @Expose
     private String SnapshotId;
 
     /**
-    * 镜像缓存状态，可能取值：
-Pending：创建中
-Ready：创建完成
-Failed：创建失败
-Updating：更新中
-UpdateFailed：更新失败
-只有状态为Ready时，才能正常使用镜像缓存
+    * <p>镜像缓存状态，可能取值：<br>Pending：创建中<br>Ready：创建完成<br>Failed：创建失败<br>Updating：更新中<br>UpdateFailed：更新失败<br>只有状态为Ready时，才能正常使用镜像缓存</p>
     */
     @SerializedName("Status")
     @Expose
     private String Status;
 
     /**
-    * 镜像缓存保留时间天数，过期将会自动清理，默认为0，永不过期。
+    * <p>镜像缓存保留时间天数，过期将会自动清理，默认为0，永不过期。</p>
     */
     @SerializedName("RetentionDays")
     @Expose
     private Long RetentionDays;
 
     /**
-    * 镜像拉取凭证
+    * <p>镜像拉取凭证</p>
     */
     @SerializedName("ImageRegistryCredentials")
     @Expose
     private ImageRegistryCredential [] ImageRegistryCredentials;
 
     /**
-    * 腾讯云标签
+    * <p>腾讯云标签</p>
     */
     @SerializedName("Tags")
     @Expose
     private Tag [] Tags;
 
     /**
-    * 镜像缓存类型
+    * <p>镜像缓存类型</p>
     */
     @SerializedName("ImageCacheType")
     @Expose
     private String ImageCacheType;
 
     /**
-    * 镜像缓存所属snapshotter类型
+    * <p>镜像缓存所属snapshotter类型</p>
     */
     @SerializedName("Snapshotter")
     @Expose
     private String Snapshotter;
 
     /**
-     * Get 镜像缓存Id 
-     * @return ImageCacheId 镜像缓存Id
+    * <p>镜像缓存盘的动态容量区间</p>
+    */
+    @SerializedName("ImageCacheSizeRange")
+    @Expose
+    private ImageCacheSizeRange ImageCacheSizeRange;
+
+    /**
+    * <p>SnapshotId 对应的源盘容量</p><p>单位：GiB</p>
+    */
+    @SerializedName("SnapshotDiskSize")
+    @Expose
+    private Long SnapshotDiskSize;
+
+    /**
+    * <p>SnapshotId 对应的快照实际占用量</p><p>单位：MiB</p>
+    */
+    @SerializedName("SnapshotUsedSizeMiB")
+    @Expose
+    private Long SnapshotUsedSizeMiB;
+
+    /**
+     * Get <p>镜像缓存Id</p> 
+     * @return ImageCacheId <p>镜像缓存Id</p>
      */
     public String getImageCacheId() {
         return this.ImageCacheId;
     }
 
     /**
-     * Set 镜像缓存Id
-     * @param ImageCacheId 镜像缓存Id
+     * Set <p>镜像缓存Id</p>
+     * @param ImageCacheId <p>镜像缓存Id</p>
      */
     public void setImageCacheId(String ImageCacheId) {
         this.ImageCacheId = ImageCacheId;
     }
 
     /**
-     * Get 镜像缓存名称 
-     * @return ImageCacheName 镜像缓存名称
+     * Get <p>镜像缓存名称</p> 
+     * @return ImageCacheName <p>镜像缓存名称</p>
      */
     public String getImageCacheName() {
         return this.ImageCacheName;
     }
 
     /**
-     * Set 镜像缓存名称
-     * @param ImageCacheName 镜像缓存名称
+     * Set <p>镜像缓存名称</p>
+     * @param ImageCacheName <p>镜像缓存名称</p>
      */
     public void setImageCacheName(String ImageCacheName) {
         this.ImageCacheName = ImageCacheName;
     }
 
     /**
-     * Get 镜像缓存大小。单位：GiB 
-     * @return ImageCacheSize 镜像缓存大小。单位：GiB
+     * Get <p>镜像缓存大小。单位：GiB</p> 
+     * @return ImageCacheSize <p>镜像缓存大小。单位：GiB</p>
      */
     public Long getImageCacheSize() {
         return this.ImageCacheSize;
     }
 
     /**
-     * Set 镜像缓存大小。单位：GiB
-     * @param ImageCacheSize 镜像缓存大小。单位：GiB
+     * Set <p>镜像缓存大小。单位：GiB</p>
+     * @param ImageCacheSize <p>镜像缓存大小。单位：GiB</p>
      */
     public void setImageCacheSize(Long ImageCacheSize) {
         this.ImageCacheSize = ImageCacheSize;
     }
 
     /**
-     * Get 镜像缓存包含的镜像列表 
-     * @return Images 镜像缓存包含的镜像列表
+     * Get <p>镜像缓存包含的镜像列表</p> 
+     * @return Images <p>镜像缓存包含的镜像列表</p>
      */
     public String [] getImages() {
         return this.Images;
     }
 
     /**
-     * Set 镜像缓存包含的镜像列表
-     * @param Images 镜像缓存包含的镜像列表
+     * Set <p>镜像缓存包含的镜像列表</p>
+     * @param Images <p>镜像缓存包含的镜像列表</p>
      */
     public void setImages(String [] Images) {
         this.Images = Images;
     }
 
     /**
-     * Get 创建时间 
-     * @return CreationTime 创建时间
+     * Get <p>创建时间</p> 
+     * @return CreationTime <p>创建时间</p>
      */
     public String getCreationTime() {
         return this.CreationTime;
     }
 
     /**
-     * Set 创建时间
-     * @param CreationTime 创建时间
+     * Set <p>创建时间</p>
+     * @param CreationTime <p>创建时间</p>
      */
     public void setCreationTime(String CreationTime) {
         this.CreationTime = CreationTime;
     }
 
     /**
-     * Get 到期时间 
-     * @return ExpireDateTime 到期时间
+     * Get <p>到期时间</p> 
+     * @return ExpireDateTime <p>到期时间</p>
      */
     public String getExpireDateTime() {
         return this.ExpireDateTime;
     }
 
     /**
-     * Set 到期时间
-     * @param ExpireDateTime 到期时间
+     * Set <p>到期时间</p>
+     * @param ExpireDateTime <p>到期时间</p>
      */
     public void setExpireDateTime(String ExpireDateTime) {
         this.ExpireDateTime = ExpireDateTime;
     }
 
     /**
-     * Get 镜像缓存事件信息 
-     * @return Events 镜像缓存事件信息
+     * Get <p>镜像缓存事件信息</p> 
+     * @return Events <p>镜像缓存事件信息</p>
      */
     public ImageCacheEvent [] getEvents() {
         return this.Events;
     }
 
     /**
-     * Set 镜像缓存事件信息
-     * @param Events 镜像缓存事件信息
+     * Set <p>镜像缓存事件信息</p>
+     * @param Events <p>镜像缓存事件信息</p>
      */
     public void setEvents(ImageCacheEvent [] Events) {
         this.Events = Events;
     }
 
     /**
-     * Get 最新一次匹配到镜像缓存的时间 
-     * @return LastMatchedTime 最新一次匹配到镜像缓存的时间
+     * Get <p>最新一次匹配到镜像缓存的时间</p> 
+     * @return LastMatchedTime <p>最新一次匹配到镜像缓存的时间</p>
      */
     public String getLastMatchedTime() {
         return this.LastMatchedTime;
     }
 
     /**
-     * Set 最新一次匹配到镜像缓存的时间
-     * @param LastMatchedTime 最新一次匹配到镜像缓存的时间
+     * Set <p>最新一次匹配到镜像缓存的时间</p>
+     * @param LastMatchedTime <p>最新一次匹配到镜像缓存的时间</p>
      */
     public void setLastMatchedTime(String LastMatchedTime) {
         this.LastMatchedTime = LastMatchedTime;
     }
 
     /**
-     * Get 镜像缓存对应的快照Id 
-     * @return SnapshotId 镜像缓存对应的快照Id
+     * Get <p>镜像缓存对应的快照Id</p> 
+     * @return SnapshotId <p>镜像缓存对应的快照Id</p>
      */
     public String getSnapshotId() {
         return this.SnapshotId;
     }
 
     /**
-     * Set 镜像缓存对应的快照Id
-     * @param SnapshotId 镜像缓存对应的快照Id
+     * Set <p>镜像缓存对应的快照Id</p>
+     * @param SnapshotId <p>镜像缓存对应的快照Id</p>
      */
     public void setSnapshotId(String SnapshotId) {
         this.SnapshotId = SnapshotId;
     }
 
     /**
-     * Get 镜像缓存状态，可能取值：
-Pending：创建中
-Ready：创建完成
-Failed：创建失败
-Updating：更新中
-UpdateFailed：更新失败
-只有状态为Ready时，才能正常使用镜像缓存 
-     * @return Status 镜像缓存状态，可能取值：
-Pending：创建中
-Ready：创建完成
-Failed：创建失败
-Updating：更新中
-UpdateFailed：更新失败
-只有状态为Ready时，才能正常使用镜像缓存
+     * Get <p>镜像缓存状态，可能取值：<br>Pending：创建中<br>Ready：创建完成<br>Failed：创建失败<br>Updating：更新中<br>UpdateFailed：更新失败<br>只有状态为Ready时，才能正常使用镜像缓存</p> 
+     * @return Status <p>镜像缓存状态，可能取值：<br>Pending：创建中<br>Ready：创建完成<br>Failed：创建失败<br>Updating：更新中<br>UpdateFailed：更新失败<br>只有状态为Ready时，才能正常使用镜像缓存</p>
      */
     public String getStatus() {
         return this.Status;
     }
 
     /**
-     * Set 镜像缓存状态，可能取值：
-Pending：创建中
-Ready：创建完成
-Failed：创建失败
-Updating：更新中
-UpdateFailed：更新失败
-只有状态为Ready时，才能正常使用镜像缓存
-     * @param Status 镜像缓存状态，可能取值：
-Pending：创建中
-Ready：创建完成
-Failed：创建失败
-Updating：更新中
-UpdateFailed：更新失败
-只有状态为Ready时，才能正常使用镜像缓存
+     * Set <p>镜像缓存状态，可能取值：<br>Pending：创建中<br>Ready：创建完成<br>Failed：创建失败<br>Updating：更新中<br>UpdateFailed：更新失败<br>只有状态为Ready时，才能正常使用镜像缓存</p>
+     * @param Status <p>镜像缓存状态，可能取值：<br>Pending：创建中<br>Ready：创建完成<br>Failed：创建失败<br>Updating：更新中<br>UpdateFailed：更新失败<br>只有状态为Ready时，才能正常使用镜像缓存</p>
      */
     public void setStatus(String Status) {
         this.Status = Status;
     }
 
     /**
-     * Get 镜像缓存保留时间天数，过期将会自动清理，默认为0，永不过期。 
-     * @return RetentionDays 镜像缓存保留时间天数，过期将会自动清理，默认为0，永不过期。
+     * Get <p>镜像缓存保留时间天数，过期将会自动清理，默认为0，永不过期。</p> 
+     * @return RetentionDays <p>镜像缓存保留时间天数，过期将会自动清理，默认为0，永不过期。</p>
      */
     public Long getRetentionDays() {
         return this.RetentionDays;
     }
 
     /**
-     * Set 镜像缓存保留时间天数，过期将会自动清理，默认为0，永不过期。
-     * @param RetentionDays 镜像缓存保留时间天数，过期将会自动清理，默认为0，永不过期。
+     * Set <p>镜像缓存保留时间天数，过期将会自动清理，默认为0，永不过期。</p>
+     * @param RetentionDays <p>镜像缓存保留时间天数，过期将会自动清理，默认为0，永不过期。</p>
      */
     public void setRetentionDays(Long RetentionDays) {
         this.RetentionDays = RetentionDays;
     }
 
     /**
-     * Get 镜像拉取凭证 
-     * @return ImageRegistryCredentials 镜像拉取凭证
+     * Get <p>镜像拉取凭证</p> 
+     * @return ImageRegistryCredentials <p>镜像拉取凭证</p>
      */
     public ImageRegistryCredential [] getImageRegistryCredentials() {
         return this.ImageRegistryCredentials;
     }
 
     /**
-     * Set 镜像拉取凭证
-     * @param ImageRegistryCredentials 镜像拉取凭证
+     * Set <p>镜像拉取凭证</p>
+     * @param ImageRegistryCredentials <p>镜像拉取凭证</p>
      */
     public void setImageRegistryCredentials(ImageRegistryCredential [] ImageRegistryCredentials) {
         this.ImageRegistryCredentials = ImageRegistryCredentials;
     }
 
     /**
-     * Get 腾讯云标签 
-     * @return Tags 腾讯云标签
+     * Get <p>腾讯云标签</p> 
+     * @return Tags <p>腾讯云标签</p>
      */
     public Tag [] getTags() {
         return this.Tags;
     }
 
     /**
-     * Set 腾讯云标签
-     * @param Tags 腾讯云标签
+     * Set <p>腾讯云标签</p>
+     * @param Tags <p>腾讯云标签</p>
      */
     public void setTags(Tag [] Tags) {
         this.Tags = Tags;
     }
 
     /**
-     * Get 镜像缓存类型 
-     * @return ImageCacheType 镜像缓存类型
+     * Get <p>镜像缓存类型</p> 
+     * @return ImageCacheType <p>镜像缓存类型</p>
      */
     public String getImageCacheType() {
         return this.ImageCacheType;
     }
 
     /**
-     * Set 镜像缓存类型
-     * @param ImageCacheType 镜像缓存类型
+     * Set <p>镜像缓存类型</p>
+     * @param ImageCacheType <p>镜像缓存类型</p>
      */
     public void setImageCacheType(String ImageCacheType) {
         this.ImageCacheType = ImageCacheType;
     }
 
     /**
-     * Get 镜像缓存所属snapshotter类型 
-     * @return Snapshotter 镜像缓存所属snapshotter类型
+     * Get <p>镜像缓存所属snapshotter类型</p> 
+     * @return Snapshotter <p>镜像缓存所属snapshotter类型</p>
      */
     public String getSnapshotter() {
         return this.Snapshotter;
     }
 
     /**
-     * Set 镜像缓存所属snapshotter类型
-     * @param Snapshotter 镜像缓存所属snapshotter类型
+     * Set <p>镜像缓存所属snapshotter类型</p>
+     * @param Snapshotter <p>镜像缓存所属snapshotter类型</p>
      */
     public void setSnapshotter(String Snapshotter) {
         this.Snapshotter = Snapshotter;
+    }
+
+    /**
+     * Get <p>镜像缓存盘的动态容量区间</p> 
+     * @return ImageCacheSizeRange <p>镜像缓存盘的动态容量区间</p>
+     */
+    public ImageCacheSizeRange getImageCacheSizeRange() {
+        return this.ImageCacheSizeRange;
+    }
+
+    /**
+     * Set <p>镜像缓存盘的动态容量区间</p>
+     * @param ImageCacheSizeRange <p>镜像缓存盘的动态容量区间</p>
+     */
+    public void setImageCacheSizeRange(ImageCacheSizeRange ImageCacheSizeRange) {
+        this.ImageCacheSizeRange = ImageCacheSizeRange;
+    }
+
+    /**
+     * Get <p>SnapshotId 对应的源盘容量</p><p>单位：GiB</p> 
+     * @return SnapshotDiskSize <p>SnapshotId 对应的源盘容量</p><p>单位：GiB</p>
+     */
+    public Long getSnapshotDiskSize() {
+        return this.SnapshotDiskSize;
+    }
+
+    /**
+     * Set <p>SnapshotId 对应的源盘容量</p><p>单位：GiB</p>
+     * @param SnapshotDiskSize <p>SnapshotId 对应的源盘容量</p><p>单位：GiB</p>
+     */
+    public void setSnapshotDiskSize(Long SnapshotDiskSize) {
+        this.SnapshotDiskSize = SnapshotDiskSize;
+    }
+
+    /**
+     * Get <p>SnapshotId 对应的快照实际占用量</p><p>单位：MiB</p> 
+     * @return SnapshotUsedSizeMiB <p>SnapshotId 对应的快照实际占用量</p><p>单位：MiB</p>
+     */
+    public Long getSnapshotUsedSizeMiB() {
+        return this.SnapshotUsedSizeMiB;
+    }
+
+    /**
+     * Set <p>SnapshotId 对应的快照实际占用量</p><p>单位：MiB</p>
+     * @param SnapshotUsedSizeMiB <p>SnapshotId 对应的快照实际占用量</p><p>单位：MiB</p>
+     */
+    public void setSnapshotUsedSizeMiB(Long SnapshotUsedSizeMiB) {
+        this.SnapshotUsedSizeMiB = SnapshotUsedSizeMiB;
     }
 
     public ImageCache() {
@@ -463,6 +502,15 @@ UpdateFailed：更新失败
         if (source.Snapshotter != null) {
             this.Snapshotter = new String(source.Snapshotter);
         }
+        if (source.ImageCacheSizeRange != null) {
+            this.ImageCacheSizeRange = new ImageCacheSizeRange(source.ImageCacheSizeRange);
+        }
+        if (source.SnapshotDiskSize != null) {
+            this.SnapshotDiskSize = new Long(source.SnapshotDiskSize);
+        }
+        if (source.SnapshotUsedSizeMiB != null) {
+            this.SnapshotUsedSizeMiB = new Long(source.SnapshotUsedSizeMiB);
+        }
     }
 
 
@@ -485,6 +533,9 @@ UpdateFailed：更新失败
         this.setParamArrayObj(map, prefix + "Tags.", this.Tags);
         this.setParamSimple(map, prefix + "ImageCacheType", this.ImageCacheType);
         this.setParamSimple(map, prefix + "Snapshotter", this.Snapshotter);
+        this.setParamObj(map, prefix + "ImageCacheSizeRange.", this.ImageCacheSizeRange);
+        this.setParamSimple(map, prefix + "SnapshotDiskSize", this.SnapshotDiskSize);
+        this.setParamSimple(map, prefix + "SnapshotUsedSizeMiB", this.SnapshotUsedSizeMiB);
 
     }
 }

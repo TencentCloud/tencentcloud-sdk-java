@@ -23,6 +23,75 @@ import java.util.HashMap;
 
 public class CreateRabbitMQPrometheusEndpointRequest extends AbstractModel {
 
+    /**
+    * <p>RabbitMQ 实例 ID，形如 amqp-xxxxxxxx</p>
+    */
+    @SerializedName("InstanceId")
+    @Expose
+    private String InstanceId;
+
+    /**
+    * <p>私有网络 VPC ID</p>
+    */
+    @SerializedName("VpcId")
+    @Expose
+    private String VpcId;
+
+    /**
+    * <p>子网 ID</p>
+    */
+    @SerializedName("SubnetId")
+    @Expose
+    private String SubnetId;
+
+    /**
+     * Get <p>RabbitMQ 实例 ID，形如 amqp-xxxxxxxx</p> 
+     * @return InstanceId <p>RabbitMQ 实例 ID，形如 amqp-xxxxxxxx</p>
+     */
+    public String getInstanceId() {
+        return this.InstanceId;
+    }
+
+    /**
+     * Set <p>RabbitMQ 实例 ID，形如 amqp-xxxxxxxx</p>
+     * @param InstanceId <p>RabbitMQ 实例 ID，形如 amqp-xxxxxxxx</p>
+     */
+    public void setInstanceId(String InstanceId) {
+        this.InstanceId = InstanceId;
+    }
+
+    /**
+     * Get <p>私有网络 VPC ID</p> 
+     * @return VpcId <p>私有网络 VPC ID</p>
+     */
+    public String getVpcId() {
+        return this.VpcId;
+    }
+
+    /**
+     * Set <p>私有网络 VPC ID</p>
+     * @param VpcId <p>私有网络 VPC ID</p>
+     */
+    public void setVpcId(String VpcId) {
+        this.VpcId = VpcId;
+    }
+
+    /**
+     * Get <p>子网 ID</p> 
+     * @return SubnetId <p>子网 ID</p>
+     */
+    public String getSubnetId() {
+        return this.SubnetId;
+    }
+
+    /**
+     * Set <p>子网 ID</p>
+     * @param SubnetId <p>子网 ID</p>
+     */
+    public void setSubnetId(String SubnetId) {
+        this.SubnetId = SubnetId;
+    }
+
     public CreateRabbitMQPrometheusEndpointRequest() {
     }
 
@@ -31,6 +100,15 @@ public class CreateRabbitMQPrometheusEndpointRequest extends AbstractModel {
      *       and any explicit key, i.e Foo, set via .setFoo("value") will be a deep copy.
      */
     public CreateRabbitMQPrometheusEndpointRequest(CreateRabbitMQPrometheusEndpointRequest source) {
+        if (source.InstanceId != null) {
+            this.InstanceId = new String(source.InstanceId);
+        }
+        if (source.VpcId != null) {
+            this.VpcId = new String(source.VpcId);
+        }
+        if (source.SubnetId != null) {
+            this.SubnetId = new String(source.SubnetId);
+        }
     }
 
 
@@ -38,6 +116,9 @@ public class CreateRabbitMQPrometheusEndpointRequest extends AbstractModel {
      * Internal implementation, normal users should not use it.
      */
     public void toMap(HashMap<String, String> map, String prefix) {
+        this.setParamSimple(map, prefix + "InstanceId", this.InstanceId);
+        this.setParamSimple(map, prefix + "VpcId", this.VpcId);
+        this.setParamSimple(map, prefix + "SubnetId", this.SubnetId);
 
     }
 }

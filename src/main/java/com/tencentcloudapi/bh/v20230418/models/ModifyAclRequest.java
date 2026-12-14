@@ -24,723 +24,713 @@ import java.util.HashMap;
 public class ModifyAclRequest extends AbstractModel {
 
     /**
-    * 访问权限名称，最大32字符，不能包含空白字符
+    * <p>访问权限名称，最大32字符，不能包含空白字符</p>
     */
     @SerializedName("Name")
     @Expose
     private String Name;
 
     /**
-    * 是否开启磁盘映射
+    * <p>是否开启磁盘映射</p>
     */
     @SerializedName("AllowDiskRedirect")
     @Expose
     private Boolean AllowDiskRedirect;
 
     /**
-    * 是否允许任意账号登录
+    * <p>是否允许任意账号登录</p>
     */
     @SerializedName("AllowAnyAccount")
     @Expose
     private Boolean AllowAnyAccount;
 
     /**
-    * 访问权限ID
+    * <p>访问权限ID</p>
     */
     @SerializedName("Id")
     @Expose
     private Long Id;
 
     /**
-    * 是否开启剪贴板文件上行，不传时默认为false
+    * <p>是否开启剪贴板文件上行，不传时默认为false</p>
     */
     @SerializedName("AllowClipFileUp")
     @Expose
     private Boolean AllowClipFileUp;
 
     /**
-    * 是否开启剪贴板文件下行，不传时默认为false
+    * <p>是否开启剪贴板文件下行，不传时默认为false</p>
     */
     @SerializedName("AllowClipFileDown")
     @Expose
     private Boolean AllowClipFileDown;
 
     /**
-    * 是否开启剪贴板文本（含图片）上行，不传时默认为false
+    * <p>是否开启剪贴板文本（含图片）上行，不传时默认为false</p>
     */
     @SerializedName("AllowClipTextUp")
     @Expose
     private Boolean AllowClipTextUp;
 
     /**
-    * 是否开启剪贴板文本（含图片）下行，不传时默认为false
+    * <p>是否开启剪贴板文本（含图片）下行，不传时默认为false</p>
     */
     @SerializedName("AllowClipTextDown")
     @Expose
     private Boolean AllowClipTextDown;
 
     /**
-    * 是否开启文件传输上传，不传时默认为false
+    * <p>是否开启文件传输上传，不传时默认为false</p>
     */
     @SerializedName("AllowFileUp")
     @Expose
     private Boolean AllowFileUp;
 
     /**
-    * 文件传输上传大小限制（预留参数，目前暂未使用），不传时默认为0
+    * <p>文件传输上传大小限制（预留参数，目前暂未使用），不传时默认为0</p><p>单位：Byte</p>
     */
     @SerializedName("MaxFileUpSize")
     @Expose
     private Long MaxFileUpSize;
 
     /**
-    * 是否开启文件传输下载，不传时默认为false
+    * <p>是否开启文件传输下载，不传时默认为false</p>
     */
     @SerializedName("AllowFileDown")
     @Expose
     private Boolean AllowFileDown;
 
     /**
-    * 文件传输下载大小限制（预留参数，目前暂未使用），不传时默认为0
+    * <p>文件传输下载大小限制（预留参数，目前暂未使用），不传时默认为0</p><p>单位：Byte</p>
     */
     @SerializedName("MaxFileDownSize")
     @Expose
     private Long MaxFileDownSize;
 
     /**
-    * 关联的用户ID
+    * <p>关联的用户ID</p>
     */
     @SerializedName("UserIdSet")
     @Expose
     private Long [] UserIdSet;
 
     /**
-    * 关联的用户组ID
+    * <p>关联的用户组ID</p>
     */
     @SerializedName("UserGroupIdSet")
     @Expose
     private Long [] UserGroupIdSet;
 
     /**
-    * 关联的资产ID
+    * <p>关联的资产ID</p>
     */
     @SerializedName("DeviceIdSet")
     @Expose
     private Long [] DeviceIdSet;
 
     /**
-    * 关联的应用资产ID集合，不传时表示不选择任何应用资产
+    * <p>关联的应用资产ID集合，不传时表示不选择任何应用资产</p>
     */
     @SerializedName("AppAssetIdSet")
     @Expose
     private Long [] AppAssetIdSet;
 
     /**
-    * 关联的资产组ID，不传时表示不选择任何资产组
+    * <p>关联的资产组ID，不传时表示不选择任何资产组</p>
     */
     @SerializedName("DeviceGroupIdSet")
     @Expose
     private Long [] DeviceGroupIdSet;
 
     /**
-    * 关联的资产账号，不传时表示不选择任何资产账号
+    * <p>关联的资产账号，不传时表示不选择任何资产账号</p>
     */
     @SerializedName("AccountSet")
     @Expose
     private String [] AccountSet;
 
     /**
-    * 关联的高危命令模板ID，不传时表示不选择任何模板
+    * <p>关联的高危命令模板ID，不传时表示不选择任何模板</p>
     */
     @SerializedName("CmdTemplateIdSet")
     @Expose
     private Long [] CmdTemplateIdSet;
 
     /**
-    * 关联高危DB模板ID，不传时表示不选择任何模板
+    * <p>关联高危DB模板ID，不传时表示不选择任何模板</p>
     */
     @SerializedName("ACTemplateIdSet")
     @Expose
     private String [] ACTemplateIdSet;
 
     /**
-    * 是否开启 RDP 磁盘映射文件上传，不传时默认为false
+    * <p>是否开启 RDP 磁盘映射文件上传，不传时默认为false</p>
     */
     @SerializedName("AllowDiskFileUp")
     @Expose
     private Boolean AllowDiskFileUp;
 
     /**
-    * 是否开启 RDP 磁盘映射文件下载，不传时默认为false
+    * <p>是否开启 RDP 磁盘映射文件下载，不传时默认为false</p>
     */
     @SerializedName("AllowDiskFileDown")
     @Expose
     private Boolean AllowDiskFileDown;
 
     /**
-    * 是否开启rz sz文件上传，不传时默认为false
+    * <p>是否开启rz sz文件上传，不传时默认为false</p>
     */
     @SerializedName("AllowShellFileUp")
     @Expose
     private Boolean AllowShellFileUp;
 
     /**
-    * 是否开启rz sz文件下载，不传时默认为false
+    * <p>是否开启rz sz文件下载，不传时默认为false</p>
     */
     @SerializedName("AllowShellFileDown")
     @Expose
     private Boolean AllowShellFileDown;
 
     /**
-    * 是否开启 SFTP 文件删除，不传时默认为false
+    * <p>是否开启 SFTP 文件删除，不传时默认为false</p>
     */
     @SerializedName("AllowFileDel")
     @Expose
     private Boolean AllowFileDel;
 
     /**
-    * 访问权限生效时间，如:"2021-09-22T00:00:00+00:00"
-生效、失效时间不填则访问权限长期有效
+    * <p>访问权限生效时间，如:&quot;2021-09-22T00:00:00+00:00&quot;<br>生效、失效时间不填则访问权限长期有效</p>
     */
     @SerializedName("ValidateFrom")
     @Expose
     private String ValidateFrom;
 
     /**
-    * 访问权限失效时间，如:"2021-09-23T00:00:00+00:00"
-生效、失效时间不填则访问权限长期有效
+    * <p>访问权限失效时间，如:&quot;2021-09-23T00:00:00+00:00&quot;<br>生效、失效时间不填则访问权限长期有效</p>
     */
     @SerializedName("ValidateTo")
     @Expose
     private String ValidateTo;
 
     /**
-    * 权限所属部门的ID，如：1.2.3
+    * <p>权限所属部门的ID，如：1.2.3</p>
     */
     @SerializedName("DepartmentId")
     @Expose
     private String DepartmentId;
 
     /**
-    * 是否允许使用访问串，不传时默认为true
+    * <p>是否允许使用访问串，不传时默认为true</p>
     */
     @SerializedName("AllowAccessCredential")
     @Expose
     private Boolean AllowAccessCredential;
 
     /**
-    * 是否允许键盘记录，不传时默认为false
+    * <p>是否允许键盘记录，不传时默认为false</p>
     */
     @SerializedName("AllowKeyboardLogger")
     @Expose
     private Boolean AllowKeyboardLogger;
 
     /**
-    * 访问串有效期最大时长，秒数，允许使用访问串时需大于0且必须为86400整数倍，不传时默认为9999天对应的秒数
+    * <p>访问串有效期最大时长，秒数，允许使用访问串时需大于0且必须为86400整数倍，不传时默认为9999天对应的秒数</p>
     */
     @SerializedName("MaxAccessCredentialDuration")
     @Expose
     private Long MaxAccessCredentialDuration;
 
     /**
-     * Get 访问权限名称，最大32字符，不能包含空白字符 
-     * @return Name 访问权限名称，最大32字符，不能包含空白字符
+     * Get <p>访问权限名称，最大32字符，不能包含空白字符</p> 
+     * @return Name <p>访问权限名称，最大32字符，不能包含空白字符</p>
      */
     public String getName() {
         return this.Name;
     }
 
     /**
-     * Set 访问权限名称，最大32字符，不能包含空白字符
-     * @param Name 访问权限名称，最大32字符，不能包含空白字符
+     * Set <p>访问权限名称，最大32字符，不能包含空白字符</p>
+     * @param Name <p>访问权限名称，最大32字符，不能包含空白字符</p>
      */
     public void setName(String Name) {
         this.Name = Name;
     }
 
     /**
-     * Get 是否开启磁盘映射 
-     * @return AllowDiskRedirect 是否开启磁盘映射
+     * Get <p>是否开启磁盘映射</p> 
+     * @return AllowDiskRedirect <p>是否开启磁盘映射</p>
      */
     public Boolean getAllowDiskRedirect() {
         return this.AllowDiskRedirect;
     }
 
     /**
-     * Set 是否开启磁盘映射
-     * @param AllowDiskRedirect 是否开启磁盘映射
+     * Set <p>是否开启磁盘映射</p>
+     * @param AllowDiskRedirect <p>是否开启磁盘映射</p>
      */
     public void setAllowDiskRedirect(Boolean AllowDiskRedirect) {
         this.AllowDiskRedirect = AllowDiskRedirect;
     }
 
     /**
-     * Get 是否允许任意账号登录 
-     * @return AllowAnyAccount 是否允许任意账号登录
+     * Get <p>是否允许任意账号登录</p> 
+     * @return AllowAnyAccount <p>是否允许任意账号登录</p>
      */
     public Boolean getAllowAnyAccount() {
         return this.AllowAnyAccount;
     }
 
     /**
-     * Set 是否允许任意账号登录
-     * @param AllowAnyAccount 是否允许任意账号登录
+     * Set <p>是否允许任意账号登录</p>
+     * @param AllowAnyAccount <p>是否允许任意账号登录</p>
      */
     public void setAllowAnyAccount(Boolean AllowAnyAccount) {
         this.AllowAnyAccount = AllowAnyAccount;
     }
 
     /**
-     * Get 访问权限ID 
-     * @return Id 访问权限ID
+     * Get <p>访问权限ID</p> 
+     * @return Id <p>访问权限ID</p>
      */
     public Long getId() {
         return this.Id;
     }
 
     /**
-     * Set 访问权限ID
-     * @param Id 访问权限ID
+     * Set <p>访问权限ID</p>
+     * @param Id <p>访问权限ID</p>
      */
     public void setId(Long Id) {
         this.Id = Id;
     }
 
     /**
-     * Get 是否开启剪贴板文件上行，不传时默认为false 
-     * @return AllowClipFileUp 是否开启剪贴板文件上行，不传时默认为false
+     * Get <p>是否开启剪贴板文件上行，不传时默认为false</p> 
+     * @return AllowClipFileUp <p>是否开启剪贴板文件上行，不传时默认为false</p>
      */
     public Boolean getAllowClipFileUp() {
         return this.AllowClipFileUp;
     }
 
     /**
-     * Set 是否开启剪贴板文件上行，不传时默认为false
-     * @param AllowClipFileUp 是否开启剪贴板文件上行，不传时默认为false
+     * Set <p>是否开启剪贴板文件上行，不传时默认为false</p>
+     * @param AllowClipFileUp <p>是否开启剪贴板文件上行，不传时默认为false</p>
      */
     public void setAllowClipFileUp(Boolean AllowClipFileUp) {
         this.AllowClipFileUp = AllowClipFileUp;
     }
 
     /**
-     * Get 是否开启剪贴板文件下行，不传时默认为false 
-     * @return AllowClipFileDown 是否开启剪贴板文件下行，不传时默认为false
+     * Get <p>是否开启剪贴板文件下行，不传时默认为false</p> 
+     * @return AllowClipFileDown <p>是否开启剪贴板文件下行，不传时默认为false</p>
      */
     public Boolean getAllowClipFileDown() {
         return this.AllowClipFileDown;
     }
 
     /**
-     * Set 是否开启剪贴板文件下行，不传时默认为false
-     * @param AllowClipFileDown 是否开启剪贴板文件下行，不传时默认为false
+     * Set <p>是否开启剪贴板文件下行，不传时默认为false</p>
+     * @param AllowClipFileDown <p>是否开启剪贴板文件下行，不传时默认为false</p>
      */
     public void setAllowClipFileDown(Boolean AllowClipFileDown) {
         this.AllowClipFileDown = AllowClipFileDown;
     }
 
     /**
-     * Get 是否开启剪贴板文本（含图片）上行，不传时默认为false 
-     * @return AllowClipTextUp 是否开启剪贴板文本（含图片）上行，不传时默认为false
+     * Get <p>是否开启剪贴板文本（含图片）上行，不传时默认为false</p> 
+     * @return AllowClipTextUp <p>是否开启剪贴板文本（含图片）上行，不传时默认为false</p>
      */
     public Boolean getAllowClipTextUp() {
         return this.AllowClipTextUp;
     }
 
     /**
-     * Set 是否开启剪贴板文本（含图片）上行，不传时默认为false
-     * @param AllowClipTextUp 是否开启剪贴板文本（含图片）上行，不传时默认为false
+     * Set <p>是否开启剪贴板文本（含图片）上行，不传时默认为false</p>
+     * @param AllowClipTextUp <p>是否开启剪贴板文本（含图片）上行，不传时默认为false</p>
      */
     public void setAllowClipTextUp(Boolean AllowClipTextUp) {
         this.AllowClipTextUp = AllowClipTextUp;
     }
 
     /**
-     * Get 是否开启剪贴板文本（含图片）下行，不传时默认为false 
-     * @return AllowClipTextDown 是否开启剪贴板文本（含图片）下行，不传时默认为false
+     * Get <p>是否开启剪贴板文本（含图片）下行，不传时默认为false</p> 
+     * @return AllowClipTextDown <p>是否开启剪贴板文本（含图片）下行，不传时默认为false</p>
      */
     public Boolean getAllowClipTextDown() {
         return this.AllowClipTextDown;
     }
 
     /**
-     * Set 是否开启剪贴板文本（含图片）下行，不传时默认为false
-     * @param AllowClipTextDown 是否开启剪贴板文本（含图片）下行，不传时默认为false
+     * Set <p>是否开启剪贴板文本（含图片）下行，不传时默认为false</p>
+     * @param AllowClipTextDown <p>是否开启剪贴板文本（含图片）下行，不传时默认为false</p>
      */
     public void setAllowClipTextDown(Boolean AllowClipTextDown) {
         this.AllowClipTextDown = AllowClipTextDown;
     }
 
     /**
-     * Get 是否开启文件传输上传，不传时默认为false 
-     * @return AllowFileUp 是否开启文件传输上传，不传时默认为false
+     * Get <p>是否开启文件传输上传，不传时默认为false</p> 
+     * @return AllowFileUp <p>是否开启文件传输上传，不传时默认为false</p>
      */
     public Boolean getAllowFileUp() {
         return this.AllowFileUp;
     }
 
     /**
-     * Set 是否开启文件传输上传，不传时默认为false
-     * @param AllowFileUp 是否开启文件传输上传，不传时默认为false
+     * Set <p>是否开启文件传输上传，不传时默认为false</p>
+     * @param AllowFileUp <p>是否开启文件传输上传，不传时默认为false</p>
      */
     public void setAllowFileUp(Boolean AllowFileUp) {
         this.AllowFileUp = AllowFileUp;
     }
 
     /**
-     * Get 文件传输上传大小限制（预留参数，目前暂未使用），不传时默认为0 
-     * @return MaxFileUpSize 文件传输上传大小限制（预留参数，目前暂未使用），不传时默认为0
+     * Get <p>文件传输上传大小限制（预留参数，目前暂未使用），不传时默认为0</p><p>单位：Byte</p> 
+     * @return MaxFileUpSize <p>文件传输上传大小限制（预留参数，目前暂未使用），不传时默认为0</p><p>单位：Byte</p>
      */
     public Long getMaxFileUpSize() {
         return this.MaxFileUpSize;
     }
 
     /**
-     * Set 文件传输上传大小限制（预留参数，目前暂未使用），不传时默认为0
-     * @param MaxFileUpSize 文件传输上传大小限制（预留参数，目前暂未使用），不传时默认为0
+     * Set <p>文件传输上传大小限制（预留参数，目前暂未使用），不传时默认为0</p><p>单位：Byte</p>
+     * @param MaxFileUpSize <p>文件传输上传大小限制（预留参数，目前暂未使用），不传时默认为0</p><p>单位：Byte</p>
      */
     public void setMaxFileUpSize(Long MaxFileUpSize) {
         this.MaxFileUpSize = MaxFileUpSize;
     }
 
     /**
-     * Get 是否开启文件传输下载，不传时默认为false 
-     * @return AllowFileDown 是否开启文件传输下载，不传时默认为false
+     * Get <p>是否开启文件传输下载，不传时默认为false</p> 
+     * @return AllowFileDown <p>是否开启文件传输下载，不传时默认为false</p>
      */
     public Boolean getAllowFileDown() {
         return this.AllowFileDown;
     }
 
     /**
-     * Set 是否开启文件传输下载，不传时默认为false
-     * @param AllowFileDown 是否开启文件传输下载，不传时默认为false
+     * Set <p>是否开启文件传输下载，不传时默认为false</p>
+     * @param AllowFileDown <p>是否开启文件传输下载，不传时默认为false</p>
      */
     public void setAllowFileDown(Boolean AllowFileDown) {
         this.AllowFileDown = AllowFileDown;
     }
 
     /**
-     * Get 文件传输下载大小限制（预留参数，目前暂未使用），不传时默认为0 
-     * @return MaxFileDownSize 文件传输下载大小限制（预留参数，目前暂未使用），不传时默认为0
+     * Get <p>文件传输下载大小限制（预留参数，目前暂未使用），不传时默认为0</p><p>单位：Byte</p> 
+     * @return MaxFileDownSize <p>文件传输下载大小限制（预留参数，目前暂未使用），不传时默认为0</p><p>单位：Byte</p>
      */
     public Long getMaxFileDownSize() {
         return this.MaxFileDownSize;
     }
 
     /**
-     * Set 文件传输下载大小限制（预留参数，目前暂未使用），不传时默认为0
-     * @param MaxFileDownSize 文件传输下载大小限制（预留参数，目前暂未使用），不传时默认为0
+     * Set <p>文件传输下载大小限制（预留参数，目前暂未使用），不传时默认为0</p><p>单位：Byte</p>
+     * @param MaxFileDownSize <p>文件传输下载大小限制（预留参数，目前暂未使用），不传时默认为0</p><p>单位：Byte</p>
      */
     public void setMaxFileDownSize(Long MaxFileDownSize) {
         this.MaxFileDownSize = MaxFileDownSize;
     }
 
     /**
-     * Get 关联的用户ID 
-     * @return UserIdSet 关联的用户ID
+     * Get <p>关联的用户ID</p> 
+     * @return UserIdSet <p>关联的用户ID</p>
      */
     public Long [] getUserIdSet() {
         return this.UserIdSet;
     }
 
     /**
-     * Set 关联的用户ID
-     * @param UserIdSet 关联的用户ID
+     * Set <p>关联的用户ID</p>
+     * @param UserIdSet <p>关联的用户ID</p>
      */
     public void setUserIdSet(Long [] UserIdSet) {
         this.UserIdSet = UserIdSet;
     }
 
     /**
-     * Get 关联的用户组ID 
-     * @return UserGroupIdSet 关联的用户组ID
+     * Get <p>关联的用户组ID</p> 
+     * @return UserGroupIdSet <p>关联的用户组ID</p>
      */
     public Long [] getUserGroupIdSet() {
         return this.UserGroupIdSet;
     }
 
     /**
-     * Set 关联的用户组ID
-     * @param UserGroupIdSet 关联的用户组ID
+     * Set <p>关联的用户组ID</p>
+     * @param UserGroupIdSet <p>关联的用户组ID</p>
      */
     public void setUserGroupIdSet(Long [] UserGroupIdSet) {
         this.UserGroupIdSet = UserGroupIdSet;
     }
 
     /**
-     * Get 关联的资产ID 
-     * @return DeviceIdSet 关联的资产ID
+     * Get <p>关联的资产ID</p> 
+     * @return DeviceIdSet <p>关联的资产ID</p>
      */
     public Long [] getDeviceIdSet() {
         return this.DeviceIdSet;
     }
 
     /**
-     * Set 关联的资产ID
-     * @param DeviceIdSet 关联的资产ID
+     * Set <p>关联的资产ID</p>
+     * @param DeviceIdSet <p>关联的资产ID</p>
      */
     public void setDeviceIdSet(Long [] DeviceIdSet) {
         this.DeviceIdSet = DeviceIdSet;
     }
 
     /**
-     * Get 关联的应用资产ID集合，不传时表示不选择任何应用资产 
-     * @return AppAssetIdSet 关联的应用资产ID集合，不传时表示不选择任何应用资产
+     * Get <p>关联的应用资产ID集合，不传时表示不选择任何应用资产</p> 
+     * @return AppAssetIdSet <p>关联的应用资产ID集合，不传时表示不选择任何应用资产</p>
      */
     public Long [] getAppAssetIdSet() {
         return this.AppAssetIdSet;
     }
 
     /**
-     * Set 关联的应用资产ID集合，不传时表示不选择任何应用资产
-     * @param AppAssetIdSet 关联的应用资产ID集合，不传时表示不选择任何应用资产
+     * Set <p>关联的应用资产ID集合，不传时表示不选择任何应用资产</p>
+     * @param AppAssetIdSet <p>关联的应用资产ID集合，不传时表示不选择任何应用资产</p>
      */
     public void setAppAssetIdSet(Long [] AppAssetIdSet) {
         this.AppAssetIdSet = AppAssetIdSet;
     }
 
     /**
-     * Get 关联的资产组ID，不传时表示不选择任何资产组 
-     * @return DeviceGroupIdSet 关联的资产组ID，不传时表示不选择任何资产组
+     * Get <p>关联的资产组ID，不传时表示不选择任何资产组</p> 
+     * @return DeviceGroupIdSet <p>关联的资产组ID，不传时表示不选择任何资产组</p>
      */
     public Long [] getDeviceGroupIdSet() {
         return this.DeviceGroupIdSet;
     }
 
     /**
-     * Set 关联的资产组ID，不传时表示不选择任何资产组
-     * @param DeviceGroupIdSet 关联的资产组ID，不传时表示不选择任何资产组
+     * Set <p>关联的资产组ID，不传时表示不选择任何资产组</p>
+     * @param DeviceGroupIdSet <p>关联的资产组ID，不传时表示不选择任何资产组</p>
      */
     public void setDeviceGroupIdSet(Long [] DeviceGroupIdSet) {
         this.DeviceGroupIdSet = DeviceGroupIdSet;
     }
 
     /**
-     * Get 关联的资产账号，不传时表示不选择任何资产账号 
-     * @return AccountSet 关联的资产账号，不传时表示不选择任何资产账号
+     * Get <p>关联的资产账号，不传时表示不选择任何资产账号</p> 
+     * @return AccountSet <p>关联的资产账号，不传时表示不选择任何资产账号</p>
      */
     public String [] getAccountSet() {
         return this.AccountSet;
     }
 
     /**
-     * Set 关联的资产账号，不传时表示不选择任何资产账号
-     * @param AccountSet 关联的资产账号，不传时表示不选择任何资产账号
+     * Set <p>关联的资产账号，不传时表示不选择任何资产账号</p>
+     * @param AccountSet <p>关联的资产账号，不传时表示不选择任何资产账号</p>
      */
     public void setAccountSet(String [] AccountSet) {
         this.AccountSet = AccountSet;
     }
 
     /**
-     * Get 关联的高危命令模板ID，不传时表示不选择任何模板 
-     * @return CmdTemplateIdSet 关联的高危命令模板ID，不传时表示不选择任何模板
+     * Get <p>关联的高危命令模板ID，不传时表示不选择任何模板</p> 
+     * @return CmdTemplateIdSet <p>关联的高危命令模板ID，不传时表示不选择任何模板</p>
      */
     public Long [] getCmdTemplateIdSet() {
         return this.CmdTemplateIdSet;
     }
 
     /**
-     * Set 关联的高危命令模板ID，不传时表示不选择任何模板
-     * @param CmdTemplateIdSet 关联的高危命令模板ID，不传时表示不选择任何模板
+     * Set <p>关联的高危命令模板ID，不传时表示不选择任何模板</p>
+     * @param CmdTemplateIdSet <p>关联的高危命令模板ID，不传时表示不选择任何模板</p>
      */
     public void setCmdTemplateIdSet(Long [] CmdTemplateIdSet) {
         this.CmdTemplateIdSet = CmdTemplateIdSet;
     }
 
     /**
-     * Get 关联高危DB模板ID，不传时表示不选择任何模板 
-     * @return ACTemplateIdSet 关联高危DB模板ID，不传时表示不选择任何模板
+     * Get <p>关联高危DB模板ID，不传时表示不选择任何模板</p> 
+     * @return ACTemplateIdSet <p>关联高危DB模板ID，不传时表示不选择任何模板</p>
      */
     public String [] getACTemplateIdSet() {
         return this.ACTemplateIdSet;
     }
 
     /**
-     * Set 关联高危DB模板ID，不传时表示不选择任何模板
-     * @param ACTemplateIdSet 关联高危DB模板ID，不传时表示不选择任何模板
+     * Set <p>关联高危DB模板ID，不传时表示不选择任何模板</p>
+     * @param ACTemplateIdSet <p>关联高危DB模板ID，不传时表示不选择任何模板</p>
      */
     public void setACTemplateIdSet(String [] ACTemplateIdSet) {
         this.ACTemplateIdSet = ACTemplateIdSet;
     }
 
     /**
-     * Get 是否开启 RDP 磁盘映射文件上传，不传时默认为false 
-     * @return AllowDiskFileUp 是否开启 RDP 磁盘映射文件上传，不传时默认为false
+     * Get <p>是否开启 RDP 磁盘映射文件上传，不传时默认为false</p> 
+     * @return AllowDiskFileUp <p>是否开启 RDP 磁盘映射文件上传，不传时默认为false</p>
      */
     public Boolean getAllowDiskFileUp() {
         return this.AllowDiskFileUp;
     }
 
     /**
-     * Set 是否开启 RDP 磁盘映射文件上传，不传时默认为false
-     * @param AllowDiskFileUp 是否开启 RDP 磁盘映射文件上传，不传时默认为false
+     * Set <p>是否开启 RDP 磁盘映射文件上传，不传时默认为false</p>
+     * @param AllowDiskFileUp <p>是否开启 RDP 磁盘映射文件上传，不传时默认为false</p>
      */
     public void setAllowDiskFileUp(Boolean AllowDiskFileUp) {
         this.AllowDiskFileUp = AllowDiskFileUp;
     }
 
     /**
-     * Get 是否开启 RDP 磁盘映射文件下载，不传时默认为false 
-     * @return AllowDiskFileDown 是否开启 RDP 磁盘映射文件下载，不传时默认为false
+     * Get <p>是否开启 RDP 磁盘映射文件下载，不传时默认为false</p> 
+     * @return AllowDiskFileDown <p>是否开启 RDP 磁盘映射文件下载，不传时默认为false</p>
      */
     public Boolean getAllowDiskFileDown() {
         return this.AllowDiskFileDown;
     }
 
     /**
-     * Set 是否开启 RDP 磁盘映射文件下载，不传时默认为false
-     * @param AllowDiskFileDown 是否开启 RDP 磁盘映射文件下载，不传时默认为false
+     * Set <p>是否开启 RDP 磁盘映射文件下载，不传时默认为false</p>
+     * @param AllowDiskFileDown <p>是否开启 RDP 磁盘映射文件下载，不传时默认为false</p>
      */
     public void setAllowDiskFileDown(Boolean AllowDiskFileDown) {
         this.AllowDiskFileDown = AllowDiskFileDown;
     }
 
     /**
-     * Get 是否开启rz sz文件上传，不传时默认为false 
-     * @return AllowShellFileUp 是否开启rz sz文件上传，不传时默认为false
+     * Get <p>是否开启rz sz文件上传，不传时默认为false</p> 
+     * @return AllowShellFileUp <p>是否开启rz sz文件上传，不传时默认为false</p>
      */
     public Boolean getAllowShellFileUp() {
         return this.AllowShellFileUp;
     }
 
     /**
-     * Set 是否开启rz sz文件上传，不传时默认为false
-     * @param AllowShellFileUp 是否开启rz sz文件上传，不传时默认为false
+     * Set <p>是否开启rz sz文件上传，不传时默认为false</p>
+     * @param AllowShellFileUp <p>是否开启rz sz文件上传，不传时默认为false</p>
      */
     public void setAllowShellFileUp(Boolean AllowShellFileUp) {
         this.AllowShellFileUp = AllowShellFileUp;
     }
 
     /**
-     * Get 是否开启rz sz文件下载，不传时默认为false 
-     * @return AllowShellFileDown 是否开启rz sz文件下载，不传时默认为false
+     * Get <p>是否开启rz sz文件下载，不传时默认为false</p> 
+     * @return AllowShellFileDown <p>是否开启rz sz文件下载，不传时默认为false</p>
      */
     public Boolean getAllowShellFileDown() {
         return this.AllowShellFileDown;
     }
 
     /**
-     * Set 是否开启rz sz文件下载，不传时默认为false
-     * @param AllowShellFileDown 是否开启rz sz文件下载，不传时默认为false
+     * Set <p>是否开启rz sz文件下载，不传时默认为false</p>
+     * @param AllowShellFileDown <p>是否开启rz sz文件下载，不传时默认为false</p>
      */
     public void setAllowShellFileDown(Boolean AllowShellFileDown) {
         this.AllowShellFileDown = AllowShellFileDown;
     }
 
     /**
-     * Get 是否开启 SFTP 文件删除，不传时默认为false 
-     * @return AllowFileDel 是否开启 SFTP 文件删除，不传时默认为false
+     * Get <p>是否开启 SFTP 文件删除，不传时默认为false</p> 
+     * @return AllowFileDel <p>是否开启 SFTP 文件删除，不传时默认为false</p>
      */
     public Boolean getAllowFileDel() {
         return this.AllowFileDel;
     }
 
     /**
-     * Set 是否开启 SFTP 文件删除，不传时默认为false
-     * @param AllowFileDel 是否开启 SFTP 文件删除，不传时默认为false
+     * Set <p>是否开启 SFTP 文件删除，不传时默认为false</p>
+     * @param AllowFileDel <p>是否开启 SFTP 文件删除，不传时默认为false</p>
      */
     public void setAllowFileDel(Boolean AllowFileDel) {
         this.AllowFileDel = AllowFileDel;
     }
 
     /**
-     * Get 访问权限生效时间，如:"2021-09-22T00:00:00+00:00"
-生效、失效时间不填则访问权限长期有效 
-     * @return ValidateFrom 访问权限生效时间，如:"2021-09-22T00:00:00+00:00"
-生效、失效时间不填则访问权限长期有效
+     * Get <p>访问权限生效时间，如:&quot;2021-09-22T00:00:00+00:00&quot;<br>生效、失效时间不填则访问权限长期有效</p> 
+     * @return ValidateFrom <p>访问权限生效时间，如:&quot;2021-09-22T00:00:00+00:00&quot;<br>生效、失效时间不填则访问权限长期有效</p>
      */
     public String getValidateFrom() {
         return this.ValidateFrom;
     }
 
     /**
-     * Set 访问权限生效时间，如:"2021-09-22T00:00:00+00:00"
-生效、失效时间不填则访问权限长期有效
-     * @param ValidateFrom 访问权限生效时间，如:"2021-09-22T00:00:00+00:00"
-生效、失效时间不填则访问权限长期有效
+     * Set <p>访问权限生效时间，如:&quot;2021-09-22T00:00:00+00:00&quot;<br>生效、失效时间不填则访问权限长期有效</p>
+     * @param ValidateFrom <p>访问权限生效时间，如:&quot;2021-09-22T00:00:00+00:00&quot;<br>生效、失效时间不填则访问权限长期有效</p>
      */
     public void setValidateFrom(String ValidateFrom) {
         this.ValidateFrom = ValidateFrom;
     }
 
     /**
-     * Get 访问权限失效时间，如:"2021-09-23T00:00:00+00:00"
-生效、失效时间不填则访问权限长期有效 
-     * @return ValidateTo 访问权限失效时间，如:"2021-09-23T00:00:00+00:00"
-生效、失效时间不填则访问权限长期有效
+     * Get <p>访问权限失效时间，如:&quot;2021-09-23T00:00:00+00:00&quot;<br>生效、失效时间不填则访问权限长期有效</p> 
+     * @return ValidateTo <p>访问权限失效时间，如:&quot;2021-09-23T00:00:00+00:00&quot;<br>生效、失效时间不填则访问权限长期有效</p>
      */
     public String getValidateTo() {
         return this.ValidateTo;
     }
 
     /**
-     * Set 访问权限失效时间，如:"2021-09-23T00:00:00+00:00"
-生效、失效时间不填则访问权限长期有效
-     * @param ValidateTo 访问权限失效时间，如:"2021-09-23T00:00:00+00:00"
-生效、失效时间不填则访问权限长期有效
+     * Set <p>访问权限失效时间，如:&quot;2021-09-23T00:00:00+00:00&quot;<br>生效、失效时间不填则访问权限长期有效</p>
+     * @param ValidateTo <p>访问权限失效时间，如:&quot;2021-09-23T00:00:00+00:00&quot;<br>生效、失效时间不填则访问权限长期有效</p>
      */
     public void setValidateTo(String ValidateTo) {
         this.ValidateTo = ValidateTo;
     }
 
     /**
-     * Get 权限所属部门的ID，如：1.2.3 
-     * @return DepartmentId 权限所属部门的ID，如：1.2.3
+     * Get <p>权限所属部门的ID，如：1.2.3</p> 
+     * @return DepartmentId <p>权限所属部门的ID，如：1.2.3</p>
      */
     public String getDepartmentId() {
         return this.DepartmentId;
     }
 
     /**
-     * Set 权限所属部门的ID，如：1.2.3
-     * @param DepartmentId 权限所属部门的ID，如：1.2.3
+     * Set <p>权限所属部门的ID，如：1.2.3</p>
+     * @param DepartmentId <p>权限所属部门的ID，如：1.2.3</p>
      */
     public void setDepartmentId(String DepartmentId) {
         this.DepartmentId = DepartmentId;
     }
 
     /**
-     * Get 是否允许使用访问串，不传时默认为true 
-     * @return AllowAccessCredential 是否允许使用访问串，不传时默认为true
+     * Get <p>是否允许使用访问串，不传时默认为true</p> 
+     * @return AllowAccessCredential <p>是否允许使用访问串，不传时默认为true</p>
      */
     public Boolean getAllowAccessCredential() {
         return this.AllowAccessCredential;
     }
 
     /**
-     * Set 是否允许使用访问串，不传时默认为true
-     * @param AllowAccessCredential 是否允许使用访问串，不传时默认为true
+     * Set <p>是否允许使用访问串，不传时默认为true</p>
+     * @param AllowAccessCredential <p>是否允许使用访问串，不传时默认为true</p>
      */
     public void setAllowAccessCredential(Boolean AllowAccessCredential) {
         this.AllowAccessCredential = AllowAccessCredential;
     }
 
     /**
-     * Get 是否允许键盘记录，不传时默认为false 
-     * @return AllowKeyboardLogger 是否允许键盘记录，不传时默认为false
+     * Get <p>是否允许键盘记录，不传时默认为false</p> 
+     * @return AllowKeyboardLogger <p>是否允许键盘记录，不传时默认为false</p>
      */
     public Boolean getAllowKeyboardLogger() {
         return this.AllowKeyboardLogger;
     }
 
     /**
-     * Set 是否允许键盘记录，不传时默认为false
-     * @param AllowKeyboardLogger 是否允许键盘记录，不传时默认为false
+     * Set <p>是否允许键盘记录，不传时默认为false</p>
+     * @param AllowKeyboardLogger <p>是否允许键盘记录，不传时默认为false</p>
      */
     public void setAllowKeyboardLogger(Boolean AllowKeyboardLogger) {
         this.AllowKeyboardLogger = AllowKeyboardLogger;
     }
 
     /**
-     * Get 访问串有效期最大时长，秒数，允许使用访问串时需大于0且必须为86400整数倍，不传时默认为9999天对应的秒数 
-     * @return MaxAccessCredentialDuration 访问串有效期最大时长，秒数，允许使用访问串时需大于0且必须为86400整数倍，不传时默认为9999天对应的秒数
+     * Get <p>访问串有效期最大时长，秒数，允许使用访问串时需大于0且必须为86400整数倍，不传时默认为9999天对应的秒数</p> 
+     * @return MaxAccessCredentialDuration <p>访问串有效期最大时长，秒数，允许使用访问串时需大于0且必须为86400整数倍，不传时默认为9999天对应的秒数</p>
      */
     public Long getMaxAccessCredentialDuration() {
         return this.MaxAccessCredentialDuration;
     }
 
     /**
-     * Set 访问串有效期最大时长，秒数，允许使用访问串时需大于0且必须为86400整数倍，不传时默认为9999天对应的秒数
-     * @param MaxAccessCredentialDuration 访问串有效期最大时长，秒数，允许使用访问串时需大于0且必须为86400整数倍，不传时默认为9999天对应的秒数
+     * Set <p>访问串有效期最大时长，秒数，允许使用访问串时需大于0且必须为86400整数倍，不传时默认为9999天对应的秒数</p>
+     * @param MaxAccessCredentialDuration <p>访问串有效期最大时长，秒数，允许使用访问串时需大于0且必须为86400整数倍，不传时默认为9999天对应的秒数</p>
      */
     public void setMaxAccessCredentialDuration(Long MaxAccessCredentialDuration) {
         this.MaxAccessCredentialDuration = MaxAccessCredentialDuration;
