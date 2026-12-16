@@ -24,42 +24,42 @@ import java.util.HashMap;
 public class TrainingData extends AbstractModel {
 
     /**
-    * Catalog名称
+    * Catalog名称（必填，三段式第一部分），可通过 ListCatalogs 接口获取（返回 Items[].Name）
     */
     @SerializedName("Catalog")
     @Expose
     private String Catalog;
 
     /**
-    * Schema名称
+    * Schema名称（必填，三段式第二部分），可通过 ListSchemas 接口获取（返回 Items[].Name）
     */
     @SerializedName("Schema")
     @Expose
     private String Schema;
 
     /**
-    * Table名称
+    * Table名称（必填，三段式第三部分），可通过 ListTables 接口获取（返回 Items[].Name）
     */
     @SerializedName("Table")
     @Expose
     private String Table;
 
     /**
-    * 目标标签列
+    * 目标标签列（必填），列名可通过 GetTable 接口获取（返回 Table.Columns[].Name）；分类为结果列、回归为标签列、时序预测为预测目标列
     */
     @SerializedName("TargetLabel")
     @Expose
     private Label TargetLabel;
 
     /**
-    * 忽略的列
+    * 忽略的列（可选），列名可通过 GetTable 接口获取（返回 Table.Columns[].Name）
     */
     @SerializedName("DiscardedLabels")
     @Expose
     private Label [] DiscardedLabels;
 
     /**
-    * 预测列
+    * 时序预测 时间列（可选，仅预测类型需要），列名可通过 GetTable 接口获取（返回 Table.Columns[].Name）
     */
     @SerializedName("PredictionLabel")
     @Expose
@@ -80,28 +80,28 @@ public class TrainingData extends AbstractModel {
     private Long ForecastHorizon;
 
     /**
-    * 结果集Catalog名称
+    * 结果集Catalog名称（可选，三段式第一部分），可通过 ListCatalogs 接口获取（返回 Items[].Name）
     */
     @SerializedName("StorageCatalog")
     @Expose
     private String StorageCatalog;
 
     /**
-    * 结果集Schema名称
+    * 结果集Schema名称（可选，三段式第二部分），可通过 ListSchemas 接口获取（返回 Items[].Name）
     */
     @SerializedName("StorageSchema")
     @Expose
     private String StorageSchema;
 
     /**
-    * 结果集Table名称
+    * 结果集Table名称（可选，三段式第三部分），可通过 ListTables 接口获取（返回 Items[].Name）
     */
     @SerializedName("StorageTable")
     @Expose
     private String StorageTable;
 
     /**
-    * 选中的列
+    * 选中的列（可选），列名可通过 GetTable 接口获取（返回 Table.Columns[].Name）
     */
     @SerializedName("SelectedLabels")
     @Expose
@@ -115,96 +115,96 @@ public class TrainingData extends AbstractModel {
     private FeatureLookup [] FeatureLookup;
 
     /**
-     * Get Catalog名称 
-     * @return Catalog Catalog名称
+     * Get Catalog名称（必填，三段式第一部分），可通过 ListCatalogs 接口获取（返回 Items[].Name） 
+     * @return Catalog Catalog名称（必填，三段式第一部分），可通过 ListCatalogs 接口获取（返回 Items[].Name）
      */
     public String getCatalog() {
         return this.Catalog;
     }
 
     /**
-     * Set Catalog名称
-     * @param Catalog Catalog名称
+     * Set Catalog名称（必填，三段式第一部分），可通过 ListCatalogs 接口获取（返回 Items[].Name）
+     * @param Catalog Catalog名称（必填，三段式第一部分），可通过 ListCatalogs 接口获取（返回 Items[].Name）
      */
     public void setCatalog(String Catalog) {
         this.Catalog = Catalog;
     }
 
     /**
-     * Get Schema名称 
-     * @return Schema Schema名称
+     * Get Schema名称（必填，三段式第二部分），可通过 ListSchemas 接口获取（返回 Items[].Name） 
+     * @return Schema Schema名称（必填，三段式第二部分），可通过 ListSchemas 接口获取（返回 Items[].Name）
      */
     public String getSchema() {
         return this.Schema;
     }
 
     /**
-     * Set Schema名称
-     * @param Schema Schema名称
+     * Set Schema名称（必填，三段式第二部分），可通过 ListSchemas 接口获取（返回 Items[].Name）
+     * @param Schema Schema名称（必填，三段式第二部分），可通过 ListSchemas 接口获取（返回 Items[].Name）
      */
     public void setSchema(String Schema) {
         this.Schema = Schema;
     }
 
     /**
-     * Get Table名称 
-     * @return Table Table名称
+     * Get Table名称（必填，三段式第三部分），可通过 ListTables 接口获取（返回 Items[].Name） 
+     * @return Table Table名称（必填，三段式第三部分），可通过 ListTables 接口获取（返回 Items[].Name）
      */
     public String getTable() {
         return this.Table;
     }
 
     /**
-     * Set Table名称
-     * @param Table Table名称
+     * Set Table名称（必填，三段式第三部分），可通过 ListTables 接口获取（返回 Items[].Name）
+     * @param Table Table名称（必填，三段式第三部分），可通过 ListTables 接口获取（返回 Items[].Name）
      */
     public void setTable(String Table) {
         this.Table = Table;
     }
 
     /**
-     * Get 目标标签列 
-     * @return TargetLabel 目标标签列
+     * Get 目标标签列（必填），列名可通过 GetTable 接口获取（返回 Table.Columns[].Name）；分类为结果列、回归为标签列、时序预测为预测目标列 
+     * @return TargetLabel 目标标签列（必填），列名可通过 GetTable 接口获取（返回 Table.Columns[].Name）；分类为结果列、回归为标签列、时序预测为预测目标列
      */
     public Label getTargetLabel() {
         return this.TargetLabel;
     }
 
     /**
-     * Set 目标标签列
-     * @param TargetLabel 目标标签列
+     * Set 目标标签列（必填），列名可通过 GetTable 接口获取（返回 Table.Columns[].Name）；分类为结果列、回归为标签列、时序预测为预测目标列
+     * @param TargetLabel 目标标签列（必填），列名可通过 GetTable 接口获取（返回 Table.Columns[].Name）；分类为结果列、回归为标签列、时序预测为预测目标列
      */
     public void setTargetLabel(Label TargetLabel) {
         this.TargetLabel = TargetLabel;
     }
 
     /**
-     * Get 忽略的列 
-     * @return DiscardedLabels 忽略的列
+     * Get 忽略的列（可选），列名可通过 GetTable 接口获取（返回 Table.Columns[].Name） 
+     * @return DiscardedLabels 忽略的列（可选），列名可通过 GetTable 接口获取（返回 Table.Columns[].Name）
      */
     public Label [] getDiscardedLabels() {
         return this.DiscardedLabels;
     }
 
     /**
-     * Set 忽略的列
-     * @param DiscardedLabels 忽略的列
+     * Set 忽略的列（可选），列名可通过 GetTable 接口获取（返回 Table.Columns[].Name）
+     * @param DiscardedLabels 忽略的列（可选），列名可通过 GetTable 接口获取（返回 Table.Columns[].Name）
      */
     public void setDiscardedLabels(Label [] DiscardedLabels) {
         this.DiscardedLabels = DiscardedLabels;
     }
 
     /**
-     * Get 预测列 
-     * @return PredictionLabel 预测列
+     * Get 时序预测 时间列（可选，仅预测类型需要），列名可通过 GetTable 接口获取（返回 Table.Columns[].Name） 
+     * @return PredictionLabel 时序预测 时间列（可选，仅预测类型需要），列名可通过 GetTable 接口获取（返回 Table.Columns[].Name）
      */
     public Label getPredictionLabel() {
         return this.PredictionLabel;
     }
 
     /**
-     * Set 预测列
-     * @param PredictionLabel 预测列
+     * Set 时序预测 时间列（可选，仅预测类型需要），列名可通过 GetTable 接口获取（返回 Table.Columns[].Name）
+     * @param PredictionLabel 时序预测 时间列（可选，仅预测类型需要），列名可通过 GetTable 接口获取（返回 Table.Columns[].Name）
      */
     public void setPredictionLabel(Label PredictionLabel) {
         this.PredictionLabel = PredictionLabel;
@@ -243,64 +243,64 @@ public class TrainingData extends AbstractModel {
     }
 
     /**
-     * Get 结果集Catalog名称 
-     * @return StorageCatalog 结果集Catalog名称
+     * Get 结果集Catalog名称（可选，三段式第一部分），可通过 ListCatalogs 接口获取（返回 Items[].Name） 
+     * @return StorageCatalog 结果集Catalog名称（可选，三段式第一部分），可通过 ListCatalogs 接口获取（返回 Items[].Name）
      */
     public String getStorageCatalog() {
         return this.StorageCatalog;
     }
 
     /**
-     * Set 结果集Catalog名称
-     * @param StorageCatalog 结果集Catalog名称
+     * Set 结果集Catalog名称（可选，三段式第一部分），可通过 ListCatalogs 接口获取（返回 Items[].Name）
+     * @param StorageCatalog 结果集Catalog名称（可选，三段式第一部分），可通过 ListCatalogs 接口获取（返回 Items[].Name）
      */
     public void setStorageCatalog(String StorageCatalog) {
         this.StorageCatalog = StorageCatalog;
     }
 
     /**
-     * Get 结果集Schema名称 
-     * @return StorageSchema 结果集Schema名称
+     * Get 结果集Schema名称（可选，三段式第二部分），可通过 ListSchemas 接口获取（返回 Items[].Name） 
+     * @return StorageSchema 结果集Schema名称（可选，三段式第二部分），可通过 ListSchemas 接口获取（返回 Items[].Name）
      */
     public String getStorageSchema() {
         return this.StorageSchema;
     }
 
     /**
-     * Set 结果集Schema名称
-     * @param StorageSchema 结果集Schema名称
+     * Set 结果集Schema名称（可选，三段式第二部分），可通过 ListSchemas 接口获取（返回 Items[].Name）
+     * @param StorageSchema 结果集Schema名称（可选，三段式第二部分），可通过 ListSchemas 接口获取（返回 Items[].Name）
      */
     public void setStorageSchema(String StorageSchema) {
         this.StorageSchema = StorageSchema;
     }
 
     /**
-     * Get 结果集Table名称 
-     * @return StorageTable 结果集Table名称
+     * Get 结果集Table名称（可选，三段式第三部分），可通过 ListTables 接口获取（返回 Items[].Name） 
+     * @return StorageTable 结果集Table名称（可选，三段式第三部分），可通过 ListTables 接口获取（返回 Items[].Name）
      */
     public String getStorageTable() {
         return this.StorageTable;
     }
 
     /**
-     * Set 结果集Table名称
-     * @param StorageTable 结果集Table名称
+     * Set 结果集Table名称（可选，三段式第三部分），可通过 ListTables 接口获取（返回 Items[].Name）
+     * @param StorageTable 结果集Table名称（可选，三段式第三部分），可通过 ListTables 接口获取（返回 Items[].Name）
      */
     public void setStorageTable(String StorageTable) {
         this.StorageTable = StorageTable;
     }
 
     /**
-     * Get 选中的列 
-     * @return SelectedLabels 选中的列
+     * Get 选中的列（可选），列名可通过 GetTable 接口获取（返回 Table.Columns[].Name） 
+     * @return SelectedLabels 选中的列（可选），列名可通过 GetTable 接口获取（返回 Table.Columns[].Name）
      */
     public Label [] getSelectedLabels() {
         return this.SelectedLabels;
     }
 
     /**
-     * Set 选中的列
-     * @param SelectedLabels 选中的列
+     * Set 选中的列（可选），列名可通过 GetTable 接口获取（返回 Table.Columns[].Name）
+     * @param SelectedLabels 选中的列（可选），列名可通过 GetTable 接口获取（返回 Table.Columns[].Name）
      */
     public void setSelectedLabels(Label [] SelectedLabels) {
         this.SelectedLabels = SelectedLabels;

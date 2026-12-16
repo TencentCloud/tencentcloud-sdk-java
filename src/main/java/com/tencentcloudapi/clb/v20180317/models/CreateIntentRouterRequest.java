@@ -59,6 +59,13 @@ public class CreateIntentRouterRequest extends AbstractModel {
     private IntentRouterDecisionModelConfig DecisionModelConfig;
 
     /**
+    * <p>兜底置信度阈值，范围 [0, 1]。</p><p>取值范围：[0, 1]</p>
+    */
+    @SerializedName("DecisionThreshold")
+    @Expose
+    private Float DecisionThreshold;
+
+    /**
      * Get <p>模型路由实例ID。</p> 
      * @return ModelRouterId <p>模型路由实例ID。</p>
      */
@@ -138,6 +145,22 @@ public class CreateIntentRouterRequest extends AbstractModel {
         this.DecisionModelConfig = DecisionModelConfig;
     }
 
+    /**
+     * Get <p>兜底置信度阈值，范围 [0, 1]。</p><p>取值范围：[0, 1]</p> 
+     * @return DecisionThreshold <p>兜底置信度阈值，范围 [0, 1]。</p><p>取值范围：[0, 1]</p>
+     */
+    public Float getDecisionThreshold() {
+        return this.DecisionThreshold;
+    }
+
+    /**
+     * Set <p>兜底置信度阈值，范围 [0, 1]。</p><p>取值范围：[0, 1]</p>
+     * @param DecisionThreshold <p>兜底置信度阈值，范围 [0, 1]。</p><p>取值范围：[0, 1]</p>
+     */
+    public void setDecisionThreshold(Float DecisionThreshold) {
+        this.DecisionThreshold = DecisionThreshold;
+    }
+
     public CreateIntentRouterRequest() {
     }
 
@@ -164,6 +187,9 @@ public class CreateIntentRouterRequest extends AbstractModel {
         if (source.DecisionModelConfig != null) {
             this.DecisionModelConfig = new IntentRouterDecisionModelConfig(source.DecisionModelConfig);
         }
+        if (source.DecisionThreshold != null) {
+            this.DecisionThreshold = new Float(source.DecisionThreshold);
+        }
     }
 
 
@@ -176,6 +202,7 @@ public class CreateIntentRouterRequest extends AbstractModel {
         this.setParamArrayObj(map, prefix + "Tiers.", this.Tiers);
         this.setParamSimple(map, prefix + "RouterDescribe", this.RouterDescribe);
         this.setParamObj(map, prefix + "DecisionModelConfig.", this.DecisionModelConfig);
+        this.setParamSimple(map, prefix + "DecisionThreshold", this.DecisionThreshold);
 
     }
 }

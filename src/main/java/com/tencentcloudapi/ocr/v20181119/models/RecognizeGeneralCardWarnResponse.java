@@ -101,7 +101,7 @@ public class RecognizeGeneralCardWarnResponse extends AbstractModel {
     private GeneralCardWarnInfo Watermark;
 
     /**
-    * <p>是否电子证照（目前仅支持电子身份证、电子营业执照识别</p>
+    * <p>是否电子证照（目前仅支持电子身份证、电子营业执照识别、电子行驶证、电子驾驶证）</p>
     */
     @SerializedName("Electron")
     @Expose
@@ -291,16 +291,16 @@ public class RecognizeGeneralCardWarnResponse extends AbstractModel {
     }
 
     /**
-     * Get <p>是否电子证照（目前仅支持电子身份证、电子营业执照识别</p> 
-     * @return Electron <p>是否电子证照（目前仅支持电子身份证、电子营业执照识别</p>
+     * Get <p>是否电子证照（目前仅支持电子身份证、电子营业执照识别、电子行驶证、电子驾驶证）</p> 
+     * @return Electron <p>是否电子证照（目前仅支持电子身份证、电子营业执照识别、电子行驶证、电子驾驶证）</p>
      */
     public GeneralCardWarnInfo getElectron() {
         return this.Electron;
     }
 
     /**
-     * Set <p>是否电子证照（目前仅支持电子身份证、电子营业执照识别</p>
-     * @param Electron <p>是否电子证照（目前仅支持电子身份证、电子营业执照识别</p>
+     * Set <p>是否电子证照（目前仅支持电子身份证、电子营业执照识别、电子行驶证、电子驾驶证）</p>
+     * @param Electron <p>是否电子证照（目前仅支持电子身份证、电子营业执照识别、电子行驶证、电子驾驶证）</p>
      */
     public void setElectron(GeneralCardWarnInfo Electron) {
         this.Electron = Electron;

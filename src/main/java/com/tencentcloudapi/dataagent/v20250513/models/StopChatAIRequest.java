@@ -24,49 +24,95 @@ import java.util.HashMap;
 public class StopChatAIRequest extends AbstractModel {
 
     /**
-    * 会话ID
+    * <p>会话ID</p>
     */
     @SerializedName("SessionId")
     @Expose
     private String SessionId;
 
     /**
-    * 实例ID
+    * <p>实例ID</p>
     */
     @SerializedName("InstanceId")
     @Expose
     private String InstanceId;
 
     /**
-     * Get 会话ID 
-     * @return SessionId 会话ID
+    * <p>项目id</p>
+    */
+    @SerializedName("ProjectId")
+    @Expose
+    private String ProjectId;
+
+    /**
+    * <p>指定停止某个 Run；省略时停止当前活动 Run</p>
+    */
+    @SerializedName("RunId")
+    @Expose
+    private String RunId;
+
+    /**
+     * Get <p>会话ID</p> 
+     * @return SessionId <p>会话ID</p>
      */
     public String getSessionId() {
         return this.SessionId;
     }
 
     /**
-     * Set 会话ID
-     * @param SessionId 会话ID
+     * Set <p>会话ID</p>
+     * @param SessionId <p>会话ID</p>
      */
     public void setSessionId(String SessionId) {
         this.SessionId = SessionId;
     }
 
     /**
-     * Get 实例ID 
-     * @return InstanceId 实例ID
+     * Get <p>实例ID</p> 
+     * @return InstanceId <p>实例ID</p>
      */
     public String getInstanceId() {
         return this.InstanceId;
     }
 
     /**
-     * Set 实例ID
-     * @param InstanceId 实例ID
+     * Set <p>实例ID</p>
+     * @param InstanceId <p>实例ID</p>
      */
     public void setInstanceId(String InstanceId) {
         this.InstanceId = InstanceId;
+    }
+
+    /**
+     * Get <p>项目id</p> 
+     * @return ProjectId <p>项目id</p>
+     */
+    public String getProjectId() {
+        return this.ProjectId;
+    }
+
+    /**
+     * Set <p>项目id</p>
+     * @param ProjectId <p>项目id</p>
+     */
+    public void setProjectId(String ProjectId) {
+        this.ProjectId = ProjectId;
+    }
+
+    /**
+     * Get <p>指定停止某个 Run；省略时停止当前活动 Run</p> 
+     * @return RunId <p>指定停止某个 Run；省略时停止当前活动 Run</p>
+     */
+    public String getRunId() {
+        return this.RunId;
+    }
+
+    /**
+     * Set <p>指定停止某个 Run；省略时停止当前活动 Run</p>
+     * @param RunId <p>指定停止某个 Run；省略时停止当前活动 Run</p>
+     */
+    public void setRunId(String RunId) {
+        this.RunId = RunId;
     }
 
     public StopChatAIRequest() {
@@ -83,6 +129,12 @@ public class StopChatAIRequest extends AbstractModel {
         if (source.InstanceId != null) {
             this.InstanceId = new String(source.InstanceId);
         }
+        if (source.ProjectId != null) {
+            this.ProjectId = new String(source.ProjectId);
+        }
+        if (source.RunId != null) {
+            this.RunId = new String(source.RunId);
+        }
     }
 
 
@@ -92,6 +144,8 @@ public class StopChatAIRequest extends AbstractModel {
     public void toMap(HashMap<String, String> map, String prefix) {
         this.setParamSimple(map, prefix + "SessionId", this.SessionId);
         this.setParamSimple(map, prefix + "InstanceId", this.InstanceId);
+        this.setParamSimple(map, prefix + "ProjectId", this.ProjectId);
+        this.setParamSimple(map, prefix + "RunId", this.RunId);
 
     }
 }

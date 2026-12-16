@@ -24,7 +24,7 @@ import java.util.HashMap;
 public class DescribeBatchCustomRuleListResponse extends AbstractModel {
 
     /**
-    * 操作成功
+    * 批量自定义规则列表数据
     */
     @SerializedName("Data")
     @Expose
@@ -38,16 +38,16 @@ public class DescribeBatchCustomRuleListResponse extends AbstractModel {
     private String RequestId;
 
     /**
-     * Get 操作成功 
-     * @return Data 操作成功
+     * Get 批量自定义规则列表数据 
+     * @return Data 批量自定义规则列表数据
      */
     public BatchCustomRuleListData getData() {
         return this.Data;
     }
 
     /**
-     * Set 操作成功
-     * @param Data 操作成功
+     * Set 批量自定义规则列表数据
+     * @param Data 批量自定义规则列表数据
      */
     public void setData(BatchCustomRuleListData Data) {
         this.Data = Data;

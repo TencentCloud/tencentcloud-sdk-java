@@ -24,168 +24,138 @@ import java.util.HashMap;
 public class RulePayloadItem extends AbstractModel {
 
     /**
-    * 字段Key
-注意：此字段可能返回 null，表示取不到有效值。
+    * <p>条件字段名，须为该接口条件字段声明中已注册的 Key；与 Option、Value 组成叶子条件，Groups 为空时生效，未注册会返回字段未注册错误</p>
     */
     @SerializedName("FieldKey")
     @Expose
     private String FieldKey;
 
     /**
-    * 选项（eq:等于,neq:不等于,like,nlike,gt:大于,lt:小于,egt:大于等于,elt:小于等于）
-注意：此字段可能返回 null，表示取不到有效值。
+    * <p>条件操作符。通用取值：eq、neq、like、nlike、ilike（包含文本，不区分大小写）、nilike、gt、lt、egt、elt、any（数组列）；like/ilike 按字面子串匹配，% 与 _ 会转义。具体字段可用操作符以该接口条件字段声明的子集为准，未声明的操作符会被拒绝</p>
     */
     @SerializedName("Option")
     @Expose
     private String Option;
 
     /**
-    * 值
-注意：此字段可能返回 null，表示取不到有效值。
+    * <p>条件值列表，同一条件多个值之间按 OR 连接（等价 IN 语义）；为空时该条件被跳过；模糊匹配时自动包裹 % 并转义通配符</p>
     */
     @SerializedName("Value")
     @Expose
     private String [] Value;
 
     /**
-    * 嵌套条件组
-注意：此字段可能返回 null，表示取不到有效值。
+    * <p>嵌套条件组，递归引用本结构；非空时本节点为分组节点，组内条件由本节点的 RelateOption 连接，叶子节点传空数组</p>
     */
     @SerializedName("Groups")
     @Expose
     private RulePayloadItem [] Groups;
 
     /**
-    * RelateOption 关系操作符（and/or），用于根级别条件关系
-注意：此字段可能返回 null，表示取不到有效值。
+    * <p>组内条件关系操作符，取值 and 或 or，用于当前节点下多个子条件（含嵌套组）的连接；子条件多于 1 个时必须显式指定</p>
     */
     @SerializedName("RelateOption")
     @Expose
     private String RelateOption;
 
     /**
-    * 值类型
-注意：此字段可能返回 null，表示取不到有效值。
+    * <p>条件值类型，取值 string、int、float、bool、json；用于条件值的校验与转换</p>
     */
     @SerializedName("ValueType")
     @Expose
     private String ValueType;
 
     /**
-     * Get 字段Key
-注意：此字段可能返回 null，表示取不到有效值。 
-     * @return FieldKey 字段Key
-注意：此字段可能返回 null，表示取不到有效值。
+     * Get <p>条件字段名，须为该接口条件字段声明中已注册的 Key；与 Option、Value 组成叶子条件，Groups 为空时生效，未注册会返回字段未注册错误</p> 
+     * @return FieldKey <p>条件字段名，须为该接口条件字段声明中已注册的 Key；与 Option、Value 组成叶子条件，Groups 为空时生效，未注册会返回字段未注册错误</p>
      */
     public String getFieldKey() {
         return this.FieldKey;
     }
 
     /**
-     * Set 字段Key
-注意：此字段可能返回 null，表示取不到有效值。
-     * @param FieldKey 字段Key
-注意：此字段可能返回 null，表示取不到有效值。
+     * Set <p>条件字段名，须为该接口条件字段声明中已注册的 Key；与 Option、Value 组成叶子条件，Groups 为空时生效，未注册会返回字段未注册错误</p>
+     * @param FieldKey <p>条件字段名，须为该接口条件字段声明中已注册的 Key；与 Option、Value 组成叶子条件，Groups 为空时生效，未注册会返回字段未注册错误</p>
      */
     public void setFieldKey(String FieldKey) {
         this.FieldKey = FieldKey;
     }
 
     /**
-     * Get 选项（eq:等于,neq:不等于,like,nlike,gt:大于,lt:小于,egt:大于等于,elt:小于等于）
-注意：此字段可能返回 null，表示取不到有效值。 
-     * @return Option 选项（eq:等于,neq:不等于,like,nlike,gt:大于,lt:小于,egt:大于等于,elt:小于等于）
-注意：此字段可能返回 null，表示取不到有效值。
+     * Get <p>条件操作符。通用取值：eq、neq、like、nlike、ilike（包含文本，不区分大小写）、nilike、gt、lt、egt、elt、any（数组列）；like/ilike 按字面子串匹配，% 与 _ 会转义。具体字段可用操作符以该接口条件字段声明的子集为准，未声明的操作符会被拒绝</p> 
+     * @return Option <p>条件操作符。通用取值：eq、neq、like、nlike、ilike（包含文本，不区分大小写）、nilike、gt、lt、egt、elt、any（数组列）；like/ilike 按字面子串匹配，% 与 _ 会转义。具体字段可用操作符以该接口条件字段声明的子集为准，未声明的操作符会被拒绝</p>
      */
     public String getOption() {
         return this.Option;
     }
 
     /**
-     * Set 选项（eq:等于,neq:不等于,like,nlike,gt:大于,lt:小于,egt:大于等于,elt:小于等于）
-注意：此字段可能返回 null，表示取不到有效值。
-     * @param Option 选项（eq:等于,neq:不等于,like,nlike,gt:大于,lt:小于,egt:大于等于,elt:小于等于）
-注意：此字段可能返回 null，表示取不到有效值。
+     * Set <p>条件操作符。通用取值：eq、neq、like、nlike、ilike（包含文本，不区分大小写）、nilike、gt、lt、egt、elt、any（数组列）；like/ilike 按字面子串匹配，% 与 _ 会转义。具体字段可用操作符以该接口条件字段声明的子集为准，未声明的操作符会被拒绝</p>
+     * @param Option <p>条件操作符。通用取值：eq、neq、like、nlike、ilike（包含文本，不区分大小写）、nilike、gt、lt、egt、elt、any（数组列）；like/ilike 按字面子串匹配，% 与 _ 会转义。具体字段可用操作符以该接口条件字段声明的子集为准，未声明的操作符会被拒绝</p>
      */
     public void setOption(String Option) {
         this.Option = Option;
     }
 
     /**
-     * Get 值
-注意：此字段可能返回 null，表示取不到有效值。 
-     * @return Value 值
-注意：此字段可能返回 null，表示取不到有效值。
+     * Get <p>条件值列表，同一条件多个值之间按 OR 连接（等价 IN 语义）；为空时该条件被跳过；模糊匹配时自动包裹 % 并转义通配符</p> 
+     * @return Value <p>条件值列表，同一条件多个值之间按 OR 连接（等价 IN 语义）；为空时该条件被跳过；模糊匹配时自动包裹 % 并转义通配符</p>
      */
     public String [] getValue() {
         return this.Value;
     }
 
     /**
-     * Set 值
-注意：此字段可能返回 null，表示取不到有效值。
-     * @param Value 值
-注意：此字段可能返回 null，表示取不到有效值。
+     * Set <p>条件值列表，同一条件多个值之间按 OR 连接（等价 IN 语义）；为空时该条件被跳过；模糊匹配时自动包裹 % 并转义通配符</p>
+     * @param Value <p>条件值列表，同一条件多个值之间按 OR 连接（等价 IN 语义）；为空时该条件被跳过；模糊匹配时自动包裹 % 并转义通配符</p>
      */
     public void setValue(String [] Value) {
         this.Value = Value;
     }
 
     /**
-     * Get 嵌套条件组
-注意：此字段可能返回 null，表示取不到有效值。 
-     * @return Groups 嵌套条件组
-注意：此字段可能返回 null，表示取不到有效值。
+     * Get <p>嵌套条件组，递归引用本结构；非空时本节点为分组节点，组内条件由本节点的 RelateOption 连接，叶子节点传空数组</p> 
+     * @return Groups <p>嵌套条件组，递归引用本结构；非空时本节点为分组节点，组内条件由本节点的 RelateOption 连接，叶子节点传空数组</p>
      */
     public RulePayloadItem [] getGroups() {
         return this.Groups;
     }
 
     /**
-     * Set 嵌套条件组
-注意：此字段可能返回 null，表示取不到有效值。
-     * @param Groups 嵌套条件组
-注意：此字段可能返回 null，表示取不到有效值。
+     * Set <p>嵌套条件组，递归引用本结构；非空时本节点为分组节点，组内条件由本节点的 RelateOption 连接，叶子节点传空数组</p>
+     * @param Groups <p>嵌套条件组，递归引用本结构；非空时本节点为分组节点，组内条件由本节点的 RelateOption 连接，叶子节点传空数组</p>
      */
     public void setGroups(RulePayloadItem [] Groups) {
         this.Groups = Groups;
     }
 
     /**
-     * Get RelateOption 关系操作符（and/or），用于根级别条件关系
-注意：此字段可能返回 null，表示取不到有效值。 
-     * @return RelateOption RelateOption 关系操作符（and/or），用于根级别条件关系
-注意：此字段可能返回 null，表示取不到有效值。
+     * Get <p>组内条件关系操作符，取值 and 或 or，用于当前节点下多个子条件（含嵌套组）的连接；子条件多于 1 个时必须显式指定</p> 
+     * @return RelateOption <p>组内条件关系操作符，取值 and 或 or，用于当前节点下多个子条件（含嵌套组）的连接；子条件多于 1 个时必须显式指定</p>
      */
     public String getRelateOption() {
         return this.RelateOption;
     }
 
     /**
-     * Set RelateOption 关系操作符（and/or），用于根级别条件关系
-注意：此字段可能返回 null，表示取不到有效值。
-     * @param RelateOption RelateOption 关系操作符（and/or），用于根级别条件关系
-注意：此字段可能返回 null，表示取不到有效值。
+     * Set <p>组内条件关系操作符，取值 and 或 or，用于当前节点下多个子条件（含嵌套组）的连接；子条件多于 1 个时必须显式指定</p>
+     * @param RelateOption <p>组内条件关系操作符，取值 and 或 or，用于当前节点下多个子条件（含嵌套组）的连接；子条件多于 1 个时必须显式指定</p>
      */
     public void setRelateOption(String RelateOption) {
         this.RelateOption = RelateOption;
     }
 
     /**
-     * Get 值类型
-注意：此字段可能返回 null，表示取不到有效值。 
-     * @return ValueType 值类型
-注意：此字段可能返回 null，表示取不到有效值。
+     * Get <p>条件值类型，取值 string、int、float、bool、json；用于条件值的校验与转换</p> 
+     * @return ValueType <p>条件值类型，取值 string、int、float、bool、json；用于条件值的校验与转换</p>
      */
     public String getValueType() {
         return this.ValueType;
     }
 
     /**
-     * Set 值类型
-注意：此字段可能返回 null，表示取不到有效值。
-     * @param ValueType 值类型
-注意：此字段可能返回 null，表示取不到有效值。
+     * Set <p>条件值类型，取值 string、int、float、bool、json；用于条件值的校验与转换</p>
+     * @param ValueType <p>条件值类型，取值 string、int、float、bool、json；用于条件值的校验与转换</p>
      */
     public void setValueType(String ValueType) {
         this.ValueType = ValueType;

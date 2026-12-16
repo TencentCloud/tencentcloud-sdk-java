@@ -94,6 +94,27 @@ public class CustomConfiguration extends AbstractModel {
     private SecurityContext SecurityContext;
 
     /**
+    * <p>业务容器运行期间的存活探针</p><p>入参限制：仅支持 HTTP GET，必须指定 HttpGet 的路径和端口。</p><p>启动实例时，省略此项会继承工具配置，指定此项会整体替换工具的存活探针。更新工具仅影响后续新启动的实例。重启策略为 Never 时仅保存配置。</p>
+    */
+    @SerializedName("LivenessProbe")
+    @Expose
+    private LivenessProbeConfiguration LivenessProbe;
+
+    /**
+    * <p>业务容器重启策略</p><p>枚举值：</p><ul><li>Always： 存活探测连续失败达到阈值时，按重启配置自动重启业务容器。</li><li>Never： 不自动重启业务容器。当前仅保存存活探针配置，不执行业务存活探测。</li></ul><p>启动实例时，实例指定的策略优先，未指定时沿用工具策略。合并后若已指定 LivenessProbe 或 RestartConfig 且未指定策略，按 Always 处理。三项均未设置时沿用原有规则。</p>
+    */
+    @SerializedName("RestartPolicy")
+    @Expose
+    private String RestartPolicy;
+
+    /**
+    * <p>业务容器自动重启的次数限制和退避配置</p><p>启动实例时，未指定的字段沿用工具配置。自动重启需要有效的存活探针。重启策略为 Never 时仅保存配置。</p>
+    */
+    @SerializedName("RestartConfig")
+    @Expose
+    private RestartConfiguration RestartConfig;
+
+    /**
      * Get <p>镜像地址</p> 
      * @return Image <p>镜像地址</p>
      */
@@ -253,6 +274,54 @@ public class CustomConfiguration extends AbstractModel {
         this.SecurityContext = SecurityContext;
     }
 
+    /**
+     * Get <p>业务容器运行期间的存活探针</p><p>入参限制：仅支持 HTTP GET，必须指定 HttpGet 的路径和端口。</p><p>启动实例时，省略此项会继承工具配置，指定此项会整体替换工具的存活探针。更新工具仅影响后续新启动的实例。重启策略为 Never 时仅保存配置。</p> 
+     * @return LivenessProbe <p>业务容器运行期间的存活探针</p><p>入参限制：仅支持 HTTP GET，必须指定 HttpGet 的路径和端口。</p><p>启动实例时，省略此项会继承工具配置，指定此项会整体替换工具的存活探针。更新工具仅影响后续新启动的实例。重启策略为 Never 时仅保存配置。</p>
+     */
+    public LivenessProbeConfiguration getLivenessProbe() {
+        return this.LivenessProbe;
+    }
+
+    /**
+     * Set <p>业务容器运行期间的存活探针</p><p>入参限制：仅支持 HTTP GET，必须指定 HttpGet 的路径和端口。</p><p>启动实例时，省略此项会继承工具配置，指定此项会整体替换工具的存活探针。更新工具仅影响后续新启动的实例。重启策略为 Never 时仅保存配置。</p>
+     * @param LivenessProbe <p>业务容器运行期间的存活探针</p><p>入参限制：仅支持 HTTP GET，必须指定 HttpGet 的路径和端口。</p><p>启动实例时，省略此项会继承工具配置，指定此项会整体替换工具的存活探针。更新工具仅影响后续新启动的实例。重启策略为 Never 时仅保存配置。</p>
+     */
+    public void setLivenessProbe(LivenessProbeConfiguration LivenessProbe) {
+        this.LivenessProbe = LivenessProbe;
+    }
+
+    /**
+     * Get <p>业务容器重启策略</p><p>枚举值：</p><ul><li>Always： 存活探测连续失败达到阈值时，按重启配置自动重启业务容器。</li><li>Never： 不自动重启业务容器。当前仅保存存活探针配置，不执行业务存活探测。</li></ul><p>启动实例时，实例指定的策略优先，未指定时沿用工具策略。合并后若已指定 LivenessProbe 或 RestartConfig 且未指定策略，按 Always 处理。三项均未设置时沿用原有规则。</p> 
+     * @return RestartPolicy <p>业务容器重启策略</p><p>枚举值：</p><ul><li>Always： 存活探测连续失败达到阈值时，按重启配置自动重启业务容器。</li><li>Never： 不自动重启业务容器。当前仅保存存活探针配置，不执行业务存活探测。</li></ul><p>启动实例时，实例指定的策略优先，未指定时沿用工具策略。合并后若已指定 LivenessProbe 或 RestartConfig 且未指定策略，按 Always 处理。三项均未设置时沿用原有规则。</p>
+     */
+    public String getRestartPolicy() {
+        return this.RestartPolicy;
+    }
+
+    /**
+     * Set <p>业务容器重启策略</p><p>枚举值：</p><ul><li>Always： 存活探测连续失败达到阈值时，按重启配置自动重启业务容器。</li><li>Never： 不自动重启业务容器。当前仅保存存活探针配置，不执行业务存活探测。</li></ul><p>启动实例时，实例指定的策略优先，未指定时沿用工具策略。合并后若已指定 LivenessProbe 或 RestartConfig 且未指定策略，按 Always 处理。三项均未设置时沿用原有规则。</p>
+     * @param RestartPolicy <p>业务容器重启策略</p><p>枚举值：</p><ul><li>Always： 存活探测连续失败达到阈值时，按重启配置自动重启业务容器。</li><li>Never： 不自动重启业务容器。当前仅保存存活探针配置，不执行业务存活探测。</li></ul><p>启动实例时，实例指定的策略优先，未指定时沿用工具策略。合并后若已指定 LivenessProbe 或 RestartConfig 且未指定策略，按 Always 处理。三项均未设置时沿用原有规则。</p>
+     */
+    public void setRestartPolicy(String RestartPolicy) {
+        this.RestartPolicy = RestartPolicy;
+    }
+
+    /**
+     * Get <p>业务容器自动重启的次数限制和退避配置</p><p>启动实例时，未指定的字段沿用工具配置。自动重启需要有效的存活探针。重启策略为 Never 时仅保存配置。</p> 
+     * @return RestartConfig <p>业务容器自动重启的次数限制和退避配置</p><p>启动实例时，未指定的字段沿用工具配置。自动重启需要有效的存活探针。重启策略为 Never 时仅保存配置。</p>
+     */
+    public RestartConfiguration getRestartConfig() {
+        return this.RestartConfig;
+    }
+
+    /**
+     * Set <p>业务容器自动重启的次数限制和退避配置</p><p>启动实例时，未指定的字段沿用工具配置。自动重启需要有效的存活探针。重启策略为 Never 时仅保存配置。</p>
+     * @param RestartConfig <p>业务容器自动重启的次数限制和退避配置</p><p>启动实例时，未指定的字段沿用工具配置。自动重启需要有效的存活探针。重启策略为 Never 时仅保存配置。</p>
+     */
+    public void setRestartConfig(RestartConfiguration RestartConfig) {
+        this.RestartConfig = RestartConfig;
+    }
+
     public CustomConfiguration() {
     }
 
@@ -303,6 +372,15 @@ public class CustomConfiguration extends AbstractModel {
         if (source.SecurityContext != null) {
             this.SecurityContext = new SecurityContext(source.SecurityContext);
         }
+        if (source.LivenessProbe != null) {
+            this.LivenessProbe = new LivenessProbeConfiguration(source.LivenessProbe);
+        }
+        if (source.RestartPolicy != null) {
+            this.RestartPolicy = new String(source.RestartPolicy);
+        }
+        if (source.RestartConfig != null) {
+            this.RestartConfig = new RestartConfiguration(source.RestartConfig);
+        }
     }
 
 
@@ -320,6 +398,9 @@ public class CustomConfiguration extends AbstractModel {
         this.setParamObj(map, prefix + "Probe.", this.Probe);
         this.setParamObj(map, prefix + "DNSConfig.", this.DNSConfig);
         this.setParamObj(map, prefix + "SecurityContext.", this.SecurityContext);
+        this.setParamObj(map, prefix + "LivenessProbe.", this.LivenessProbe);
+        this.setParamSimple(map, prefix + "RestartPolicy", this.RestartPolicy);
+        this.setParamObj(map, prefix + "RestartConfig.", this.RestartConfig);
 
     }
 }

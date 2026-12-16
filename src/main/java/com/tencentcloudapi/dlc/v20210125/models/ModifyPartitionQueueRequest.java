@@ -24,49 +24,49 @@ import java.util.HashMap;
 public class ModifyPartitionQueueRequest extends AbstractModel {
 
     /**
-    * <p>资源队列ID</p>
+    * 资源队列ID
     */
     @SerializedName("Id")
     @Expose
     private Long Id;
 
     /**
-    * <p>分区编码</p>
+    * 分区编码
     */
     @SerializedName("PartitionCode")
     @Expose
     private String PartitionCode;
 
     /**
-    * <p>队列编码（不可变 code）：可选。传入时作为与 Id 定位记录的一致性校验键，传入值必须与队列当前 QueueName 一致，不参与更新；携带混合弹性参数（HybridElasticEnabled 或 MaxElasticCu）时必传，否则返回 InvalidParameterValue.QueueNameRequiredForHybridElastic</p>
+    * 队列编码（不可变 code）：可选。传入时作为与 Id 定位记录的一致性校验键，传入值必须与队列当前 QueueName 一致，不参与更新；携带混合弹性参数（HybridElasticEnabled 或 MaxElasticCu）时必传，否则返回 InvalidParameterValue.QueueNameRequiredForHybridElastic
     */
     @SerializedName("QueueName")
     @Expose
     private String QueueName;
 
     /**
-    * <p>队列别名（显示名）：透传时更新，未透传时保持不变。可与其它队列重复</p>
+    * 队列别名（显示名）：透传时更新，未透传时保持不变。可与其它队列重复
     */
     @SerializedName("Alias")
     @Expose
     private String Alias;
 
     /**
-    * <p>队列描述</p>
+    * 队列描述
     */
     @SerializedName("Description")
     @Expose
     private String Description;
 
     /**
-    * <p>资源规格列表，定义队列的资源类型及大小范围。条件必填：修改配额或队列类型时必传；仅修改弹性上限（只传 MaxElasticCu）时可省略</p>
+    * 资源规格列表，定义队列的资源类型及大小范围。条件必填：修改配额或队列类型时必传；仅修改弹性上限（只传 MaxElasticCu）时可省略
     */
     @SerializedName("ResourceUsages")
     @Expose
     private ResourceUsage [] ResourceUsages;
 
     /**
-    * <p>队列类型：1-独占型，2-共享型。条件必填：修改配额或队列类型时必传；仅修改弹性上限（只传 MaxElasticCu）时可省略</p>
+    * 队列类型：1-独占型，2-共享型。条件必填：修改配额或队列类型时必传；仅修改弹性上限（只传 MaxElasticCu）时可省略
     */
     @SerializedName("QueueType")
     @Expose
@@ -87,112 +87,112 @@ public class ModifyPartitionQueueRequest extends AbstractModel {
     private Boolean HybridElasticEnabled;
 
     /**
-     * Get <p>资源队列ID</p> 
-     * @return Id <p>资源队列ID</p>
+     * Get 资源队列ID 
+     * @return Id 资源队列ID
      */
     public Long getId() {
         return this.Id;
     }
 
     /**
-     * Set <p>资源队列ID</p>
-     * @param Id <p>资源队列ID</p>
+     * Set 资源队列ID
+     * @param Id 资源队列ID
      */
     public void setId(Long Id) {
         this.Id = Id;
     }
 
     /**
-     * Get <p>分区编码</p> 
-     * @return PartitionCode <p>分区编码</p>
+     * Get 分区编码 
+     * @return PartitionCode 分区编码
      */
     public String getPartitionCode() {
         return this.PartitionCode;
     }
 
     /**
-     * Set <p>分区编码</p>
-     * @param PartitionCode <p>分区编码</p>
+     * Set 分区编码
+     * @param PartitionCode 分区编码
      */
     public void setPartitionCode(String PartitionCode) {
         this.PartitionCode = PartitionCode;
     }
 
     /**
-     * Get <p>队列编码（不可变 code）：可选。传入时作为与 Id 定位记录的一致性校验键，传入值必须与队列当前 QueueName 一致，不参与更新；携带混合弹性参数（HybridElasticEnabled 或 MaxElasticCu）时必传，否则返回 InvalidParameterValue.QueueNameRequiredForHybridElastic</p> 
-     * @return QueueName <p>队列编码（不可变 code）：可选。传入时作为与 Id 定位记录的一致性校验键，传入值必须与队列当前 QueueName 一致，不参与更新；携带混合弹性参数（HybridElasticEnabled 或 MaxElasticCu）时必传，否则返回 InvalidParameterValue.QueueNameRequiredForHybridElastic</p>
+     * Get 队列编码（不可变 code）：可选。传入时作为与 Id 定位记录的一致性校验键，传入值必须与队列当前 QueueName 一致，不参与更新；携带混合弹性参数（HybridElasticEnabled 或 MaxElasticCu）时必传，否则返回 InvalidParameterValue.QueueNameRequiredForHybridElastic 
+     * @return QueueName 队列编码（不可变 code）：可选。传入时作为与 Id 定位记录的一致性校验键，传入值必须与队列当前 QueueName 一致，不参与更新；携带混合弹性参数（HybridElasticEnabled 或 MaxElasticCu）时必传，否则返回 InvalidParameterValue.QueueNameRequiredForHybridElastic
      */
     public String getQueueName() {
         return this.QueueName;
     }
 
     /**
-     * Set <p>队列编码（不可变 code）：可选。传入时作为与 Id 定位记录的一致性校验键，传入值必须与队列当前 QueueName 一致，不参与更新；携带混合弹性参数（HybridElasticEnabled 或 MaxElasticCu）时必传，否则返回 InvalidParameterValue.QueueNameRequiredForHybridElastic</p>
-     * @param QueueName <p>队列编码（不可变 code）：可选。传入时作为与 Id 定位记录的一致性校验键，传入值必须与队列当前 QueueName 一致，不参与更新；携带混合弹性参数（HybridElasticEnabled 或 MaxElasticCu）时必传，否则返回 InvalidParameterValue.QueueNameRequiredForHybridElastic</p>
+     * Set 队列编码（不可变 code）：可选。传入时作为与 Id 定位记录的一致性校验键，传入值必须与队列当前 QueueName 一致，不参与更新；携带混合弹性参数（HybridElasticEnabled 或 MaxElasticCu）时必传，否则返回 InvalidParameterValue.QueueNameRequiredForHybridElastic
+     * @param QueueName 队列编码（不可变 code）：可选。传入时作为与 Id 定位记录的一致性校验键，传入值必须与队列当前 QueueName 一致，不参与更新；携带混合弹性参数（HybridElasticEnabled 或 MaxElasticCu）时必传，否则返回 InvalidParameterValue.QueueNameRequiredForHybridElastic
      */
     public void setQueueName(String QueueName) {
         this.QueueName = QueueName;
     }
 
     /**
-     * Get <p>队列别名（显示名）：透传时更新，未透传时保持不变。可与其它队列重复</p> 
-     * @return Alias <p>队列别名（显示名）：透传时更新，未透传时保持不变。可与其它队列重复</p>
+     * Get 队列别名（显示名）：透传时更新，未透传时保持不变。可与其它队列重复 
+     * @return Alias 队列别名（显示名）：透传时更新，未透传时保持不变。可与其它队列重复
      */
     public String getAlias() {
         return this.Alias;
     }
 
     /**
-     * Set <p>队列别名（显示名）：透传时更新，未透传时保持不变。可与其它队列重复</p>
-     * @param Alias <p>队列别名（显示名）：透传时更新，未透传时保持不变。可与其它队列重复</p>
+     * Set 队列别名（显示名）：透传时更新，未透传时保持不变。可与其它队列重复
+     * @param Alias 队列别名（显示名）：透传时更新，未透传时保持不变。可与其它队列重复
      */
     public void setAlias(String Alias) {
         this.Alias = Alias;
     }
 
     /**
-     * Get <p>队列描述</p> 
-     * @return Description <p>队列描述</p>
+     * Get 队列描述 
+     * @return Description 队列描述
      */
     public String getDescription() {
         return this.Description;
     }
 
     /**
-     * Set <p>队列描述</p>
-     * @param Description <p>队列描述</p>
+     * Set 队列描述
+     * @param Description 队列描述
      */
     public void setDescription(String Description) {
         this.Description = Description;
     }
 
     /**
-     * Get <p>资源规格列表，定义队列的资源类型及大小范围。条件必填：修改配额或队列类型时必传；仅修改弹性上限（只传 MaxElasticCu）时可省略</p> 
-     * @return ResourceUsages <p>资源规格列表，定义队列的资源类型及大小范围。条件必填：修改配额或队列类型时必传；仅修改弹性上限（只传 MaxElasticCu）时可省略</p>
+     * Get 资源规格列表，定义队列的资源类型及大小范围。条件必填：修改配额或队列类型时必传；仅修改弹性上限（只传 MaxElasticCu）时可省略 
+     * @return ResourceUsages 资源规格列表，定义队列的资源类型及大小范围。条件必填：修改配额或队列类型时必传；仅修改弹性上限（只传 MaxElasticCu）时可省略
      */
     public ResourceUsage [] getResourceUsages() {
         return this.ResourceUsages;
     }
 
     /**
-     * Set <p>资源规格列表，定义队列的资源类型及大小范围。条件必填：修改配额或队列类型时必传；仅修改弹性上限（只传 MaxElasticCu）时可省略</p>
-     * @param ResourceUsages <p>资源规格列表，定义队列的资源类型及大小范围。条件必填：修改配额或队列类型时必传；仅修改弹性上限（只传 MaxElasticCu）时可省略</p>
+     * Set 资源规格列表，定义队列的资源类型及大小范围。条件必填：修改配额或队列类型时必传；仅修改弹性上限（只传 MaxElasticCu）时可省略
+     * @param ResourceUsages 资源规格列表，定义队列的资源类型及大小范围。条件必填：修改配额或队列类型时必传；仅修改弹性上限（只传 MaxElasticCu）时可省略
      */
     public void setResourceUsages(ResourceUsage [] ResourceUsages) {
         this.ResourceUsages = ResourceUsages;
     }
 
     /**
-     * Get <p>队列类型：1-独占型，2-共享型。条件必填：修改配额或队列类型时必传；仅修改弹性上限（只传 MaxElasticCu）时可省略</p> 
-     * @return QueueType <p>队列类型：1-独占型，2-共享型。条件必填：修改配额或队列类型时必传；仅修改弹性上限（只传 MaxElasticCu）时可省略</p>
+     * Get 队列类型：1-独占型，2-共享型。条件必填：修改配额或队列类型时必传；仅修改弹性上限（只传 MaxElasticCu）时可省略 
+     * @return QueueType 队列类型：1-独占型，2-共享型。条件必填：修改配额或队列类型时必传；仅修改弹性上限（只传 MaxElasticCu）时可省略
      */
     public Long getQueueType() {
         return this.QueueType;
     }
 
     /**
-     * Set <p>队列类型：1-独占型，2-共享型。条件必填：修改配额或队列类型时必传；仅修改弹性上限（只传 MaxElasticCu）时可省略</p>
-     * @param QueueType <p>队列类型：1-独占型，2-共享型。条件必填：修改配额或队列类型时必传；仅修改弹性上限（只传 MaxElasticCu）时可省略</p>
+     * Set 队列类型：1-独占型，2-共享型。条件必填：修改配额或队列类型时必传；仅修改弹性上限（只传 MaxElasticCu）时可省略
+     * @param QueueType 队列类型：1-独占型，2-共享型。条件必填：修改配额或队列类型时必传；仅修改弹性上限（只传 MaxElasticCu）时可省略
      */
     public void setQueueType(Long QueueType) {
         this.QueueType = QueueType;

@@ -74,7 +74,7 @@ public class ModifyIpAccessControlRequest extends AbstractModel {
     private String Edition;
 
     /**
-    * 是否为批量防护IP黑白名单，当为批量防护IP黑白名单时，取值为batch，否则为空
+    * 数据来源，batch表示批量防护IP黑白名单，custom或空表示单域名自定义IP黑白名单
     */
     @SerializedName("SourceType")
     @Expose
@@ -222,16 +222,16 @@ public class ModifyIpAccessControlRequest extends AbstractModel {
     }
 
     /**
-     * Get 是否为批量防护IP黑白名单，当为批量防护IP黑白名单时，取值为batch，否则为空 
-     * @return SourceType 是否为批量防护IP黑白名单，当为批量防护IP黑白名单时，取值为batch，否则为空
+     * Get 数据来源，batch表示批量防护IP黑白名单，custom或空表示单域名自定义IP黑白名单 
+     * @return SourceType 数据来源，batch表示批量防护IP黑白名单，custom或空表示单域名自定义IP黑白名单
      */
     public String getSourceType() {
         return this.SourceType;
     }
 
     /**
-     * Set 是否为批量防护IP黑白名单，当为批量防护IP黑白名单时，取值为batch，否则为空
-     * @param SourceType 是否为批量防护IP黑白名单，当为批量防护IP黑白名单时，取值为batch，否则为空
+     * Set 数据来源，batch表示批量防护IP黑白名单，custom或空表示单域名自定义IP黑白名单
+     * @param SourceType 数据来源，batch表示批量防护IP黑白名单，custom或空表示单域名自定义IP黑白名单
      */
     public void setSourceType(String SourceType) {
         this.SourceType = SourceType;

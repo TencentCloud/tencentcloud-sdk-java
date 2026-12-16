@@ -24,46 +24,46 @@ import java.util.HashMap;
 public class ExperimentTag extends AbstractModel {
 
     /**
-    * 标签键
+    * 标签键（调用方自定义，系统保留 key 会被忽略）
     */
     @SerializedName("Key")
     @Expose
     private String Key;
 
     /**
-    * 标签值
+    * 标签值（调用方自定义）
     */
     @SerializedName("Value")
     @Expose
     private String Value;
 
     /**
-     * Get 标签键 
-     * @return Key 标签键
+     * Get 标签键（调用方自定义，系统保留 key 会被忽略） 
+     * @return Key 标签键（调用方自定义，系统保留 key 会被忽略）
      */
     public String getKey() {
         return this.Key;
     }
 
     /**
-     * Set 标签键
-     * @param Key 标签键
+     * Set 标签键（调用方自定义，系统保留 key 会被忽略）
+     * @param Key 标签键（调用方自定义，系统保留 key 会被忽略）
      */
     public void setKey(String Key) {
         this.Key = Key;
     }
 
     /**
-     * Get 标签值 
-     * @return Value 标签值
+     * Get 标签值（调用方自定义） 
+     * @return Value 标签值（调用方自定义）
      */
     public String getValue() {
         return this.Value;
     }
 
     /**
-     * Set 标签值
-     * @param Value 标签值
+     * Set 标签值（调用方自定义）
+     * @param Value 标签值（调用方自定义）
      */
     public void setValue(String Value) {
         this.Value = Value;

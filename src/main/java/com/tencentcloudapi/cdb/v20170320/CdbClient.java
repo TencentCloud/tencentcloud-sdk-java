@@ -1336,6 +1336,17 @@ public class CdbClient extends AbstractClient{
     }
 
     /**
+     *本接口（LockAccount）用于锁定云数据库MySQL账号。锁定后账号无法登录，并自动断开主实例所有存量连接。然后尝试依次断开RO、DR的存量链接。仅本地盘实例（MySQL 5.7/8.0/8.4）支持。
+     * @param req LockAccountRequest
+     * @return LockAccountResponse
+     * @throws TencentCloudSDKException
+     */
+    public LockAccountResponse LockAccount(LockAccountRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "LockAccount", LockAccountResponse.class);
+    }
+
+    /**
      *本接口(ModifyAccountDescription)用于修改云数据库账户的备注信息。
      * @param req ModifyAccountDescriptionRequest
      * @return ModifyAccountDescriptionResponse
@@ -2022,6 +2033,17 @@ public class CdbClient extends AbstractClient{
     public SwitchForUpgradeResponse SwitchForUpgrade(SwitchForUpgradeRequest req) throws TencentCloudSDKException{
         req.setSkipSign(false);
         return this.internalRequest(req, "SwitchForUpgrade", SwitchForUpgradeResponse.class);
+    }
+
+    /**
+     *本接口（UnlockAccount）用于解锁云数据库MySQL账号。解锁后账号恢复正常登录。仅本地盘实例（MySQL 5.7/8.0/8.4）支持
+     * @param req UnlockAccountRequest
+     * @return UnlockAccountResponse
+     * @throws TencentCloudSDKException
+     */
+    public UnlockAccountResponse UnlockAccount(UnlockAccountRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "UnlockAccount", UnlockAccountResponse.class);
     }
 
     /**

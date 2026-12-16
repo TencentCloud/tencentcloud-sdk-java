@@ -101,6 +101,27 @@ public class CustomConfigurationDetail extends AbstractModel {
     private SecurityContext SecurityContext;
 
     /**
+    * <p>已保存的业务容器 HTTP 存活探针配置</p><p>未声明时省略此字段。重启策略为 Never 时，返回配置不代表正在执行存活探测。</p>
+    */
+    @SerializedName("LivenessProbe")
+    @Expose
+    private LivenessProbeConfiguration LivenessProbe;
+
+    /**
+    * <p>已保存的业务容器重启策略</p><p>枚举值：</p><ul><li>Always： 存活探测连续失败达到阈值时，按重启配置自动重启业务容器。</li><li>Never： 不自动重启业务容器。当前仅保存存活探针配置，不执行业务存活探测。</li></ul><p>未声明策略时可省略此字段。</p>
+    */
+    @SerializedName("RestartPolicy")
+    @Expose
+    private String RestartPolicy;
+
+    /**
+    * <p>已保存的业务容器自动重启配置</p><p>未指定的子字段不返回。MaxRestarts 为 0 表示重启次数不限。</p>
+    */
+    @SerializedName("RestartConfig")
+    @Expose
+    private RestartConfiguration RestartConfig;
+
+    /**
      * Get <p>镜像地址</p> 
      * @return Image <p>镜像地址</p>
      */
@@ -276,6 +297,54 @@ public class CustomConfigurationDetail extends AbstractModel {
         this.SecurityContext = SecurityContext;
     }
 
+    /**
+     * Get <p>已保存的业务容器 HTTP 存活探针配置</p><p>未声明时省略此字段。重启策略为 Never 时，返回配置不代表正在执行存活探测。</p> 
+     * @return LivenessProbe <p>已保存的业务容器 HTTP 存活探针配置</p><p>未声明时省略此字段。重启策略为 Never 时，返回配置不代表正在执行存活探测。</p>
+     */
+    public LivenessProbeConfiguration getLivenessProbe() {
+        return this.LivenessProbe;
+    }
+
+    /**
+     * Set <p>已保存的业务容器 HTTP 存活探针配置</p><p>未声明时省略此字段。重启策略为 Never 时，返回配置不代表正在执行存活探测。</p>
+     * @param LivenessProbe <p>已保存的业务容器 HTTP 存活探针配置</p><p>未声明时省略此字段。重启策略为 Never 时，返回配置不代表正在执行存活探测。</p>
+     */
+    public void setLivenessProbe(LivenessProbeConfiguration LivenessProbe) {
+        this.LivenessProbe = LivenessProbe;
+    }
+
+    /**
+     * Get <p>已保存的业务容器重启策略</p><p>枚举值：</p><ul><li>Always： 存活探测连续失败达到阈值时，按重启配置自动重启业务容器。</li><li>Never： 不自动重启业务容器。当前仅保存存活探针配置，不执行业务存活探测。</li></ul><p>未声明策略时可省略此字段。</p> 
+     * @return RestartPolicy <p>已保存的业务容器重启策略</p><p>枚举值：</p><ul><li>Always： 存活探测连续失败达到阈值时，按重启配置自动重启业务容器。</li><li>Never： 不自动重启业务容器。当前仅保存存活探针配置，不执行业务存活探测。</li></ul><p>未声明策略时可省略此字段。</p>
+     */
+    public String getRestartPolicy() {
+        return this.RestartPolicy;
+    }
+
+    /**
+     * Set <p>已保存的业务容器重启策略</p><p>枚举值：</p><ul><li>Always： 存活探测连续失败达到阈值时，按重启配置自动重启业务容器。</li><li>Never： 不自动重启业务容器。当前仅保存存活探针配置，不执行业务存活探测。</li></ul><p>未声明策略时可省略此字段。</p>
+     * @param RestartPolicy <p>已保存的业务容器重启策略</p><p>枚举值：</p><ul><li>Always： 存活探测连续失败达到阈值时，按重启配置自动重启业务容器。</li><li>Never： 不自动重启业务容器。当前仅保存存活探针配置，不执行业务存活探测。</li></ul><p>未声明策略时可省略此字段。</p>
+     */
+    public void setRestartPolicy(String RestartPolicy) {
+        this.RestartPolicy = RestartPolicy;
+    }
+
+    /**
+     * Get <p>已保存的业务容器自动重启配置</p><p>未指定的子字段不返回。MaxRestarts 为 0 表示重启次数不限。</p> 
+     * @return RestartConfig <p>已保存的业务容器自动重启配置</p><p>未指定的子字段不返回。MaxRestarts 为 0 表示重启次数不限。</p>
+     */
+    public RestartConfiguration getRestartConfig() {
+        return this.RestartConfig;
+    }
+
+    /**
+     * Set <p>已保存的业务容器自动重启配置</p><p>未指定的子字段不返回。MaxRestarts 为 0 表示重启次数不限。</p>
+     * @param RestartConfig <p>已保存的业务容器自动重启配置</p><p>未指定的子字段不返回。MaxRestarts 为 0 表示重启次数不限。</p>
+     */
+    public void setRestartConfig(RestartConfiguration RestartConfig) {
+        this.RestartConfig = RestartConfig;
+    }
+
     public CustomConfigurationDetail() {
     }
 
@@ -329,6 +398,15 @@ public class CustomConfigurationDetail extends AbstractModel {
         if (source.SecurityContext != null) {
             this.SecurityContext = new SecurityContext(source.SecurityContext);
         }
+        if (source.LivenessProbe != null) {
+            this.LivenessProbe = new LivenessProbeConfiguration(source.LivenessProbe);
+        }
+        if (source.RestartPolicy != null) {
+            this.RestartPolicy = new String(source.RestartPolicy);
+        }
+        if (source.RestartConfig != null) {
+            this.RestartConfig = new RestartConfiguration(source.RestartConfig);
+        }
     }
 
 
@@ -347,6 +425,9 @@ public class CustomConfigurationDetail extends AbstractModel {
         this.setParamObj(map, prefix + "Probe.", this.Probe);
         this.setParamObj(map, prefix + "DNSConfig.", this.DNSConfig);
         this.setParamObj(map, prefix + "SecurityContext.", this.SecurityContext);
+        this.setParamObj(map, prefix + "LivenessProbe.", this.LivenessProbe);
+        this.setParamSimple(map, prefix + "RestartPolicy", this.RestartPolicy);
+        this.setParamObj(map, prefix + "RestartConfig.", this.RestartConfig);
 
     }
 }

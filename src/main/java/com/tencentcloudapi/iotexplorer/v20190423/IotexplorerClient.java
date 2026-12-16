@@ -660,6 +660,17 @@ public class IotexplorerClient extends AbstractClient{
     }
 
     /**
+     *删除云存视频
+     * @param req DeleteCloudStorageVideoRequest
+     * @return DeleteCloudStorageVideoResponse
+     * @throws TencentCloudSDKException
+     */
+    public DeleteCloudStorageVideoResponse DeleteCloudStorageVideo(DeleteCloudStorageVideoRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DeleteCloudStorageVideo", DeleteCloudStorageVideoResponse.class);
+    }
+
+    /**
      *删除设备
      * @param req DeleteDeviceRequest
      * @return DeleteDeviceResponse

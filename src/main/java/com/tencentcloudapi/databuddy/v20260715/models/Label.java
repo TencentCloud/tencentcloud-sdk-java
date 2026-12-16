@@ -24,7 +24,7 @@ import java.util.HashMap;
 public class Label extends AbstractModel {
 
     /**
-    * 列名
+    * 列名，可通过 GetTable 接口获取（返回 Table.Columns[].Name）
     */
     @SerializedName("ColumnName")
     @Expose
@@ -45,16 +45,16 @@ public class Label extends AbstractModel {
     private String Format;
 
     /**
-     * Get 列名 
-     * @return ColumnName 列名
+     * Get 列名，可通过 GetTable 接口获取（返回 Table.Columns[].Name） 
+     * @return ColumnName 列名，可通过 GetTable 接口获取（返回 Table.Columns[].Name）
      */
     public String getColumnName() {
         return this.ColumnName;
     }
 
     /**
-     * Set 列名
-     * @param ColumnName 列名
+     * Set 列名，可通过 GetTable 接口获取（返回 Table.Columns[].Name）
+     * @param ColumnName 列名，可通过 GetTable 接口获取（返回 Table.Columns[].Name）
      */
     public void setColumnName(String ColumnName) {
         this.ColumnName = ColumnName;

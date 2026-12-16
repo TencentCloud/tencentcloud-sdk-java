@@ -80,6 +80,13 @@ public class AccountInfo extends AbstractModel {
     private Boolean OpenCam;
 
     /**
+    * <p>账号锁定状态</p><p>枚举值：</p><ul><li>locked： 账号已锁定</li><li>normal： 账号正常</li><li>not_supported： 此实例的账号不支持锁定</li></ul><p>MySQL5.7版本及以上支持此功能</p>
+    */
+    @SerializedName("AccountLockStatus")
+    @Expose
+    private String AccountLockStatus;
+
+    /**
      * Get <p>账号备注信息</p> 
      * @return Notes <p>账号备注信息</p>
      */
@@ -211,6 +218,22 @@ public class AccountInfo extends AbstractModel {
         this.OpenCam = OpenCam;
     }
 
+    /**
+     * Get <p>账号锁定状态</p><p>枚举值：</p><ul><li>locked： 账号已锁定</li><li>normal： 账号正常</li><li>not_supported： 此实例的账号不支持锁定</li></ul><p>MySQL5.7版本及以上支持此功能</p> 
+     * @return AccountLockStatus <p>账号锁定状态</p><p>枚举值：</p><ul><li>locked： 账号已锁定</li><li>normal： 账号正常</li><li>not_supported： 此实例的账号不支持锁定</li></ul><p>MySQL5.7版本及以上支持此功能</p>
+     */
+    public String getAccountLockStatus() {
+        return this.AccountLockStatus;
+    }
+
+    /**
+     * Set <p>账号锁定状态</p><p>枚举值：</p><ul><li>locked： 账号已锁定</li><li>normal： 账号正常</li><li>not_supported： 此实例的账号不支持锁定</li></ul><p>MySQL5.7版本及以上支持此功能</p>
+     * @param AccountLockStatus <p>账号锁定状态</p><p>枚举值：</p><ul><li>locked： 账号已锁定</li><li>normal： 账号正常</li><li>not_supported： 此实例的账号不支持锁定</li></ul><p>MySQL5.7版本及以上支持此功能</p>
+     */
+    public void setAccountLockStatus(String AccountLockStatus) {
+        this.AccountLockStatus = AccountLockStatus;
+    }
+
     public AccountInfo() {
     }
 
@@ -243,6 +266,9 @@ public class AccountInfo extends AbstractModel {
         if (source.OpenCam != null) {
             this.OpenCam = new Boolean(source.OpenCam);
         }
+        if (source.AccountLockStatus != null) {
+            this.AccountLockStatus = new String(source.AccountLockStatus);
+        }
     }
 
 
@@ -258,6 +284,7 @@ public class AccountInfo extends AbstractModel {
         this.setParamSimple(map, prefix + "CreateTime", this.CreateTime);
         this.setParamSimple(map, prefix + "MaxUserConnections", this.MaxUserConnections);
         this.setParamSimple(map, prefix + "OpenCam", this.OpenCam);
+        this.setParamSimple(map, prefix + "AccountLockStatus", this.AccountLockStatus);
 
     }
 }

@@ -1009,6 +1009,17 @@ public class EsClient extends AbstractClient{
     }
 
     /**
+     *更新serverless数据接入
+     * @param req UpdateServerlessDiRequest
+     * @return UpdateServerlessDiResponse
+     * @throws TencentCloudSDKException
+     */
+    public UpdateServerlessDiResponse UpdateServerlessDi(UpdateServerlessDiRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "UpdateServerlessDi", UpdateServerlessDiResponse.class);
+    }
+
+    /**
      *更新Serverless索引
      * @param req UpdateServerlessInstanceRequest
      * @return UpdateServerlessInstanceResponse

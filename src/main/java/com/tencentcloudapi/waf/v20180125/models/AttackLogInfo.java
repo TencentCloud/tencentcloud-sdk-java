@@ -24,92 +24,92 @@ import java.util.HashMap;
 public class AttackLogInfo extends AbstractModel {
 
     /**
-    * 攻击日志的详情内容
+    * <p>攻击日志的详情内容</p>
     */
     @SerializedName("Content")
     @Expose
     private String Content;
 
     /**
-    * CLS返回内容
+    * <p>日志文件名称</p>
     */
     @SerializedName("FileName")
     @Expose
     private String FileName;
 
     /**
-    * CLS返回内容
+    * <p>日志来源</p>
     */
     @SerializedName("Source")
     @Expose
     private String Source;
 
     /**
-    * CLS返回内容
+    * <p>日志时间</p>
     */
     @SerializedName("TimeStamp")
     @Expose
     private String TimeStamp;
 
     /**
-     * Get 攻击日志的详情内容 
-     * @return Content 攻击日志的详情内容
+     * Get <p>攻击日志的详情内容</p> 
+     * @return Content <p>攻击日志的详情内容</p>
      */
     public String getContent() {
         return this.Content;
     }
 
     /**
-     * Set 攻击日志的详情内容
-     * @param Content 攻击日志的详情内容
+     * Set <p>攻击日志的详情内容</p>
+     * @param Content <p>攻击日志的详情内容</p>
      */
     public void setContent(String Content) {
         this.Content = Content;
     }
 
     /**
-     * Get CLS返回内容 
-     * @return FileName CLS返回内容
+     * Get <p>日志文件名称</p> 
+     * @return FileName <p>日志文件名称</p>
      */
     public String getFileName() {
         return this.FileName;
     }
 
     /**
-     * Set CLS返回内容
-     * @param FileName CLS返回内容
+     * Set <p>日志文件名称</p>
+     * @param FileName <p>日志文件名称</p>
      */
     public void setFileName(String FileName) {
         this.FileName = FileName;
     }
 
     /**
-     * Get CLS返回内容 
-     * @return Source CLS返回内容
+     * Get <p>日志来源</p> 
+     * @return Source <p>日志来源</p>
      */
     public String getSource() {
         return this.Source;
     }
 
     /**
-     * Set CLS返回内容
-     * @param Source CLS返回内容
+     * Set <p>日志来源</p>
+     * @param Source <p>日志来源</p>
      */
     public void setSource(String Source) {
         this.Source = Source;
     }
 
     /**
-     * Get CLS返回内容 
-     * @return TimeStamp CLS返回内容
+     * Get <p>日志时间</p> 
+     * @return TimeStamp <p>日志时间</p>
      */
     public String getTimeStamp() {
         return this.TimeStamp;
     }
 
     /**
-     * Set CLS返回内容
-     * @param TimeStamp CLS返回内容
+     * Set <p>日志时间</p>
+     * @param TimeStamp <p>日志时间</p>
      */
     public void setTimeStamp(String TimeStamp) {
         this.TimeStamp = TimeStamp;

@@ -122,6 +122,27 @@ public class TagItem extends AbstractModel {
     private TagMaskPolicyBrief MaskPolicy;
 
     /**
+    * 是否已软删进回收站（v3.5 新增）；ListTags 恒返回 false（回收站不通过 OpenAPI 暴露）
+    */
+    @SerializedName("IsDeleted")
+    @Expose
+    private Boolean IsDeleted;
+
+    /**
+    * 删除人 UIN（仅 IsDeleted=true 时有值）
+    */
+    @SerializedName("DeletedBy")
+    @Expose
+    private String DeletedBy;
+
+    /**
+    * 删除时间（13 位毫秒时间戳，仅 IsDeleted=true 时有值；0 表示未知）
+    */
+    @SerializedName("DeletedTime")
+    @Expose
+    private String DeletedTime;
+
+    /**
      * Get 标签主键ID 
      * @return TagId 标签主键ID
      */
@@ -345,6 +366,54 @@ public class TagItem extends AbstractModel {
         this.MaskPolicy = MaskPolicy;
     }
 
+    /**
+     * Get 是否已软删进回收站（v3.5 新增）；ListTags 恒返回 false（回收站不通过 OpenAPI 暴露） 
+     * @return IsDeleted 是否已软删进回收站（v3.5 新增）；ListTags 恒返回 false（回收站不通过 OpenAPI 暴露）
+     */
+    public Boolean getIsDeleted() {
+        return this.IsDeleted;
+    }
+
+    /**
+     * Set 是否已软删进回收站（v3.5 新增）；ListTags 恒返回 false（回收站不通过 OpenAPI 暴露）
+     * @param IsDeleted 是否已软删进回收站（v3.5 新增）；ListTags 恒返回 false（回收站不通过 OpenAPI 暴露）
+     */
+    public void setIsDeleted(Boolean IsDeleted) {
+        this.IsDeleted = IsDeleted;
+    }
+
+    /**
+     * Get 删除人 UIN（仅 IsDeleted=true 时有值） 
+     * @return DeletedBy 删除人 UIN（仅 IsDeleted=true 时有值）
+     */
+    public String getDeletedBy() {
+        return this.DeletedBy;
+    }
+
+    /**
+     * Set 删除人 UIN（仅 IsDeleted=true 时有值）
+     * @param DeletedBy 删除人 UIN（仅 IsDeleted=true 时有值）
+     */
+    public void setDeletedBy(String DeletedBy) {
+        this.DeletedBy = DeletedBy;
+    }
+
+    /**
+     * Get 删除时间（13 位毫秒时间戳，仅 IsDeleted=true 时有值；0 表示未知） 
+     * @return DeletedTime 删除时间（13 位毫秒时间戳，仅 IsDeleted=true 时有值；0 表示未知）
+     */
+    public String getDeletedTime() {
+        return this.DeletedTime;
+    }
+
+    /**
+     * Set 删除时间（13 位毫秒时间戳，仅 IsDeleted=true 时有值；0 表示未知）
+     * @param DeletedTime 删除时间（13 位毫秒时间戳，仅 IsDeleted=true 时有值；0 表示未知）
+     */
+    public void setDeletedTime(String DeletedTime) {
+        this.DeletedTime = DeletedTime;
+    }
+
     public TagItem() {
     }
 
@@ -401,6 +470,15 @@ public class TagItem extends AbstractModel {
         if (source.MaskPolicy != null) {
             this.MaskPolicy = new TagMaskPolicyBrief(source.MaskPolicy);
         }
+        if (source.IsDeleted != null) {
+            this.IsDeleted = new Boolean(source.IsDeleted);
+        }
+        if (source.DeletedBy != null) {
+            this.DeletedBy = new String(source.DeletedBy);
+        }
+        if (source.DeletedTime != null) {
+            this.DeletedTime = new String(source.DeletedTime);
+        }
     }
 
 
@@ -422,6 +500,9 @@ public class TagItem extends AbstractModel {
         this.setParamSimple(map, prefix + "SourceType", this.SourceType);
         this.setParamArraySimple(map, prefix + "SecurityTypes.", this.SecurityTypes);
         this.setParamObj(map, prefix + "MaskPolicy.", this.MaskPolicy);
+        this.setParamSimple(map, prefix + "IsDeleted", this.IsDeleted);
+        this.setParamSimple(map, prefix + "DeletedBy", this.DeletedBy);
+        this.setParamSimple(map, prefix + "DeletedTime", this.DeletedTime);
 
     }
 }

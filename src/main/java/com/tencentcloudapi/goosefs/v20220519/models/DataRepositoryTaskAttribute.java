@@ -204,6 +204,20 @@ public class DataRepositoryTaskAttribute extends AbstractModel {
     private String CustomSrcPath;
 
     /**
+    * <p>每秒完成文件数（非实时速率）</p><p>单位：Count</p>
+    */
+    @SerializedName("FilePerSec")
+    @Expose
+    private Long FilePerSec;
+
+    /**
+    * <p>每秒完成字节数（非实时速率）</p><p>单位：B/s</p>
+    */
+    @SerializedName("BytesPerSec")
+    @Expose
+    private Long BytesPerSec;
+
+    /**
      * Get <p>数据流通任务类型, FS_TO_COS(文件系统到COS Bucket),或者Bucket到文件系统(COS_TO_FS)</p> 
      * @return TaskType <p>数据流通任务类型, FS_TO_COS(文件系统到COS Bucket),或者Bucket到文件系统(COS_TO_FS)</p>
      */
@@ -631,6 +645,38 @@ public class DataRepositoryTaskAttribute extends AbstractModel {
         this.CustomSrcPath = CustomSrcPath;
     }
 
+    /**
+     * Get <p>每秒完成文件数（非实时速率）</p><p>单位：Count</p> 
+     * @return FilePerSec <p>每秒完成文件数（非实时速率）</p><p>单位：Count</p>
+     */
+    public Long getFilePerSec() {
+        return this.FilePerSec;
+    }
+
+    /**
+     * Set <p>每秒完成文件数（非实时速率）</p><p>单位：Count</p>
+     * @param FilePerSec <p>每秒完成文件数（非实时速率）</p><p>单位：Count</p>
+     */
+    public void setFilePerSec(Long FilePerSec) {
+        this.FilePerSec = FilePerSec;
+    }
+
+    /**
+     * Get <p>每秒完成字节数（非实时速率）</p><p>单位：B/s</p> 
+     * @return BytesPerSec <p>每秒完成字节数（非实时速率）</p><p>单位：B/s</p>
+     */
+    public Long getBytesPerSec() {
+        return this.BytesPerSec;
+    }
+
+    /**
+     * Set <p>每秒完成字节数（非实时速率）</p><p>单位：B/s</p>
+     * @param BytesPerSec <p>每秒完成字节数（非实时速率）</p><p>单位：B/s</p>
+     */
+    public void setBytesPerSec(Long BytesPerSec) {
+        this.BytesPerSec = BytesPerSec;
+    }
+
     public DataRepositoryTaskAttribute() {
     }
 
@@ -714,6 +760,12 @@ public class DataRepositoryTaskAttribute extends AbstractModel {
         if (source.CustomSrcPath != null) {
             this.CustomSrcPath = new String(source.CustomSrcPath);
         }
+        if (source.FilePerSec != null) {
+            this.FilePerSec = new Long(source.FilePerSec);
+        }
+        if (source.BytesPerSec != null) {
+            this.BytesPerSec = new Long(source.BytesPerSec);
+        }
     }
 
 
@@ -746,6 +798,8 @@ public class DataRepositoryTaskAttribute extends AbstractModel {
         this.setParamSimple(map, prefix + "OutputPrefix", this.OutputPrefix);
         this.setParamSimple(map, prefix + "EnableCustomSrcPath", this.EnableCustomSrcPath);
         this.setParamSimple(map, prefix + "CustomSrcPath", this.CustomSrcPath);
+        this.setParamSimple(map, prefix + "FilePerSec", this.FilePerSec);
+        this.setParamSimple(map, prefix + "BytesPerSec", this.BytesPerSec);
 
     }
 }

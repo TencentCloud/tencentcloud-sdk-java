@@ -24,118 +24,141 @@ import java.util.HashMap;
 public class DescribeRecordPlaybackUrlRequest extends AbstractModel {
 
     /**
-    * 设备通道ID
+    * <p>设备通道ID</p>
     */
     @SerializedName("ChannelId")
     @Expose
     private String ChannelId;
 
     /**
-    * 回放开始时间，UTC秒数，例如：1662114146，开始和结束时间段最长为一天，且不能跨天
+    * <p>回放开始时间，UTC秒数，例如：1662114146，开始和结束时间段最长为一天，且不能跨天</p>
     */
     @SerializedName("StartTime")
     @Expose
     private Long StartTime;
 
     /**
-    * 回放结束时间，UTC秒数，例如：1662114246，开始和结束时间段最长为一天，且不能跨天
+    * <p>回放结束时间，UTC秒数，例如：1662114246，开始和结束时间段最长为一天，且不能跨天</p>
     */
     @SerializedName("EndTime")
     @Expose
     private Long EndTime;
 
     /**
-    * 是否获取内网地址
+    * <p>是否获取内网地址</p>
     */
     @SerializedName("IsInternal")
     @Expose
     private Boolean IsInternal;
 
     /**
-    * 云录像回放时，是否需要开启时间戳矫正，主要解决时间戳反转、回退等问题导致无法播放
+    * <p>云录像回放时，是否需要开启时间戳矫正，主要解决时间戳反转、回退等问题导致无法播放</p>
     */
     @SerializedName("CorrectTimestamp")
     @Expose
     private Boolean CorrectTimestamp;
 
     /**
-     * Get 设备通道ID 
-     * @return ChannelId 设备通道ID
+    * <p>播放倍速，仅对 flv 地址生效。可选值：0.25、0.5、1、2、4、8。不带默认是 1 倍速</p><p>默认值：1</p>
+    */
+    @SerializedName("Scale")
+    @Expose
+    private Float Scale;
+
+    /**
+     * Get <p>设备通道ID</p> 
+     * @return ChannelId <p>设备通道ID</p>
      */
     public String getChannelId() {
         return this.ChannelId;
     }
 
     /**
-     * Set 设备通道ID
-     * @param ChannelId 设备通道ID
+     * Set <p>设备通道ID</p>
+     * @param ChannelId <p>设备通道ID</p>
      */
     public void setChannelId(String ChannelId) {
         this.ChannelId = ChannelId;
     }
 
     /**
-     * Get 回放开始时间，UTC秒数，例如：1662114146，开始和结束时间段最长为一天，且不能跨天 
-     * @return StartTime 回放开始时间，UTC秒数，例如：1662114146，开始和结束时间段最长为一天，且不能跨天
+     * Get <p>回放开始时间，UTC秒数，例如：1662114146，开始和结束时间段最长为一天，且不能跨天</p> 
+     * @return StartTime <p>回放开始时间，UTC秒数，例如：1662114146，开始和结束时间段最长为一天，且不能跨天</p>
      */
     public Long getStartTime() {
         return this.StartTime;
     }
 
     /**
-     * Set 回放开始时间，UTC秒数，例如：1662114146，开始和结束时间段最长为一天，且不能跨天
-     * @param StartTime 回放开始时间，UTC秒数，例如：1662114146，开始和结束时间段最长为一天，且不能跨天
+     * Set <p>回放开始时间，UTC秒数，例如：1662114146，开始和结束时间段最长为一天，且不能跨天</p>
+     * @param StartTime <p>回放开始时间，UTC秒数，例如：1662114146，开始和结束时间段最长为一天，且不能跨天</p>
      */
     public void setStartTime(Long StartTime) {
         this.StartTime = StartTime;
     }
 
     /**
-     * Get 回放结束时间，UTC秒数，例如：1662114246，开始和结束时间段最长为一天，且不能跨天 
-     * @return EndTime 回放结束时间，UTC秒数，例如：1662114246，开始和结束时间段最长为一天，且不能跨天
+     * Get <p>回放结束时间，UTC秒数，例如：1662114246，开始和结束时间段最长为一天，且不能跨天</p> 
+     * @return EndTime <p>回放结束时间，UTC秒数，例如：1662114246，开始和结束时间段最长为一天，且不能跨天</p>
      */
     public Long getEndTime() {
         return this.EndTime;
     }
 
     /**
-     * Set 回放结束时间，UTC秒数，例如：1662114246，开始和结束时间段最长为一天，且不能跨天
-     * @param EndTime 回放结束时间，UTC秒数，例如：1662114246，开始和结束时间段最长为一天，且不能跨天
+     * Set <p>回放结束时间，UTC秒数，例如：1662114246，开始和结束时间段最长为一天，且不能跨天</p>
+     * @param EndTime <p>回放结束时间，UTC秒数，例如：1662114246，开始和结束时间段最长为一天，且不能跨天</p>
      */
     public void setEndTime(Long EndTime) {
         this.EndTime = EndTime;
     }
 
     /**
-     * Get 是否获取内网地址 
-     * @return IsInternal 是否获取内网地址
+     * Get <p>是否获取内网地址</p> 
+     * @return IsInternal <p>是否获取内网地址</p>
      */
     public Boolean getIsInternal() {
         return this.IsInternal;
     }
 
     /**
-     * Set 是否获取内网地址
-     * @param IsInternal 是否获取内网地址
+     * Set <p>是否获取内网地址</p>
+     * @param IsInternal <p>是否获取内网地址</p>
      */
     public void setIsInternal(Boolean IsInternal) {
         this.IsInternal = IsInternal;
     }
 
     /**
-     * Get 云录像回放时，是否需要开启时间戳矫正，主要解决时间戳反转、回退等问题导致无法播放 
-     * @return CorrectTimestamp 云录像回放时，是否需要开启时间戳矫正，主要解决时间戳反转、回退等问题导致无法播放
+     * Get <p>云录像回放时，是否需要开启时间戳矫正，主要解决时间戳反转、回退等问题导致无法播放</p> 
+     * @return CorrectTimestamp <p>云录像回放时，是否需要开启时间戳矫正，主要解决时间戳反转、回退等问题导致无法播放</p>
      */
     public Boolean getCorrectTimestamp() {
         return this.CorrectTimestamp;
     }
 
     /**
-     * Set 云录像回放时，是否需要开启时间戳矫正，主要解决时间戳反转、回退等问题导致无法播放
-     * @param CorrectTimestamp 云录像回放时，是否需要开启时间戳矫正，主要解决时间戳反转、回退等问题导致无法播放
+     * Set <p>云录像回放时，是否需要开启时间戳矫正，主要解决时间戳反转、回退等问题导致无法播放</p>
+     * @param CorrectTimestamp <p>云录像回放时，是否需要开启时间戳矫正，主要解决时间戳反转、回退等问题导致无法播放</p>
      */
     public void setCorrectTimestamp(Boolean CorrectTimestamp) {
         this.CorrectTimestamp = CorrectTimestamp;
+    }
+
+    /**
+     * Get <p>播放倍速，仅对 flv 地址生效。可选值：0.25、0.5、1、2、4、8。不带默认是 1 倍速</p><p>默认值：1</p> 
+     * @return Scale <p>播放倍速，仅对 flv 地址生效。可选值：0.25、0.5、1、2、4、8。不带默认是 1 倍速</p><p>默认值：1</p>
+     */
+    public Float getScale() {
+        return this.Scale;
+    }
+
+    /**
+     * Set <p>播放倍速，仅对 flv 地址生效。可选值：0.25、0.5、1、2、4、8。不带默认是 1 倍速</p><p>默认值：1</p>
+     * @param Scale <p>播放倍速，仅对 flv 地址生效。可选值：0.25、0.5、1、2、4、8。不带默认是 1 倍速</p><p>默认值：1</p>
+     */
+    public void setScale(Float Scale) {
+        this.Scale = Scale;
     }
 
     public DescribeRecordPlaybackUrlRequest() {
@@ -161,6 +184,9 @@ public class DescribeRecordPlaybackUrlRequest extends AbstractModel {
         if (source.CorrectTimestamp != null) {
             this.CorrectTimestamp = new Boolean(source.CorrectTimestamp);
         }
+        if (source.Scale != null) {
+            this.Scale = new Float(source.Scale);
+        }
     }
 
 
@@ -173,6 +199,7 @@ public class DescribeRecordPlaybackUrlRequest extends AbstractModel {
         this.setParamSimple(map, prefix + "EndTime", this.EndTime);
         this.setParamSimple(map, prefix + "IsInternal", this.IsInternal);
         this.setParamSimple(map, prefix + "CorrectTimestamp", this.CorrectTimestamp);
+        this.setParamSimple(map, prefix + "Scale", this.Scale);
 
     }
 }

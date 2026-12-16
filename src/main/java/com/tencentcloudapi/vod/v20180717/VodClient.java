@@ -3091,6 +3091,17 @@ public class VodClient extends AbstractClient{
     }
 
     /**
+     *该接口用于视频重制，接口调用会产生实际费用。
+     * @param req VideoCharacterSwapRequest
+     * @return VideoCharacterSwapResponse
+     * @throws TencentCloudSDKException
+     */
+    public VideoCharacterSwapResponse VideoCharacterSwap(VideoCharacterSwapRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "VideoCharacterSwap", VideoCharacterSwapResponse.class);
+    }
+
+    /**
      *视频深度估计接口。输入视频，输出灰度深度视频，白色为近、黑色为远。深度值为单视频内归一化的相对深度。输出存储由 OutputConfig 控制，默认临时存储 7 天后过期。任务提交成功后返回任务 ID，可通过 DescribeTaskDetail 查询结果
      * @param req VideoDepthEstimationRequest
      * @return VideoDepthEstimationResponse
@@ -3099,6 +3110,17 @@ public class VodClient extends AbstractClient{
     public VideoDepthEstimationResponse VideoDepthEstimation(VideoDepthEstimationRequest req) throws TencentCloudSDKException{
         req.setSkipSign(false);
         return this.internalRequest(req, "VideoDepthEstimation", VideoDepthEstimationResponse.class);
+    }
+
+    /**
+     *该接口用于视频形象重制，接口调用会产生实际费用。
+     * @param req VideoFaceSwapRequest
+     * @return VideoFaceSwapResponse
+     * @throws TencentCloudSDKException
+     */
+    public VideoFaceSwapResponse VideoFaceSwap(VideoFaceSwapRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "VideoFaceSwap", VideoFaceSwapResponse.class);
     }
 
     /**

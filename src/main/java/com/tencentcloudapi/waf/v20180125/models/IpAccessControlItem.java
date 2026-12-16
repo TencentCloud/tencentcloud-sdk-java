@@ -80,7 +80,7 @@ public class IpAccessControlItem extends AbstractModel {
     private Long ValidStatus;
 
     /**
-    * 55000001
+    * 黑白名单规则ID
     */
     @SerializedName("RuleId")
     @Expose
@@ -250,16 +250,16 @@ public class IpAccessControlItem extends AbstractModel {
     }
 
     /**
-     * Get 55000001 
-     * @return RuleId 55000001
+     * Get 黑白名单规则ID 
+     * @return RuleId 黑白名单规则ID
      */
     public Long getRuleId() {
         return this.RuleId;
     }
 
     /**
-     * Set 55000001
-     * @param RuleId 55000001
+     * Set 黑白名单规则ID
+     * @param RuleId 黑白名单规则ID
      */
     public void setRuleId(Long RuleId) {
         this.RuleId = RuleId;

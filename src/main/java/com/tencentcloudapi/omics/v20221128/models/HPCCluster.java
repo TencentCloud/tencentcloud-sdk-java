@@ -143,6 +143,13 @@ public class HPCCluster extends AbstractModel {
     private String Message;
 
     /**
+    * <p>是否开启删除保护</p>
+    */
+    @SerializedName("DeleteProtected")
+    @Expose
+    private Boolean DeleteProtected;
+
+    /**
      * Get <p>集群ID</p> 
      * @return ClusterId <p>集群ID</p>
      */
@@ -414,6 +421,22 @@ public class HPCCluster extends AbstractModel {
         this.Message = Message;
     }
 
+    /**
+     * Get <p>是否开启删除保护</p> 
+     * @return DeleteProtected <p>是否开启删除保护</p>
+     */
+    public Boolean getDeleteProtected() {
+        return this.DeleteProtected;
+    }
+
+    /**
+     * Set <p>是否开启删除保护</p>
+     * @param DeleteProtected <p>是否开启删除保护</p>
+     */
+    public void setDeleteProtected(Boolean DeleteProtected) {
+        this.DeleteProtected = DeleteProtected;
+    }
+
     public HPCCluster() {
     }
 
@@ -476,6 +499,9 @@ public class HPCCluster extends AbstractModel {
         if (source.Message != null) {
             this.Message = new String(source.Message);
         }
+        if (source.DeleteProtected != null) {
+            this.DeleteProtected = new Boolean(source.DeleteProtected);
+        }
     }
 
 
@@ -500,6 +526,7 @@ public class HPCCluster extends AbstractModel {
         this.setParamSimple(map, prefix + "StatusReason", this.StatusReason);
         this.setParamSimple(map, prefix + "IsolateTime", this.IsolateTime);
         this.setParamSimple(map, prefix + "Message", this.Message);
+        this.setParamSimple(map, prefix + "DeleteProtected", this.DeleteProtected);
 
     }
 }

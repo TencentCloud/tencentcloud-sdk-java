@@ -24,7 +24,7 @@ import java.util.HashMap;
 public class SqlServerSpaceObjectItem extends AbstractModel {
 
     /**
-    * <p>数据库名。</p>
+    * 数据库名。
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("TableSchema")
@@ -32,7 +32,7 @@ public class SqlServerSpaceObjectItem extends AbstractModel {
     private String TableSchema;
 
     /**
-    * <p>表名（库内限定名 schema.table，如 dbo.users）。</p>
+    * 表名（Level=TABLE 时返回），库内限定名 schema.table。
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("TableName")
@@ -40,7 +40,7 @@ public class SqlServerSpaceObjectItem extends AbstractModel {
     private String TableName;
 
     /**
-    * <p>存储引擎标识，固定为 SqlServer。</p>
+    * 存储引擎标识（Level=TABLE 时返回），固定为 SqlServer。
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("Engine")
@@ -48,7 +48,7 @@ public class SqlServerSpaceObjectItem extends AbstractModel {
     private String Engine;
 
     /**
-    * <p>表状态（仅单表查询 DescribeTableSpaceDataV2 返回；取值：-1 表示库表最新一次采集不到或实例超限不拉取，0 正在拉取，1 拉取完成；该字段仅针对实例级别）。</p>
+    * 表状态（仅单表查询返回；取值：-1 库表最新一次采集不到或实例超限不拉取，0 正在拉取，1 拉取完成；该字段仅针对实例级别）。
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("TableStatus")
@@ -56,7 +56,7 @@ public class SqlServerSpaceObjectItem extends AbstractModel {
     private Long TableStatus;
 
     /**
-    * <p>行数。</p>
+    * 行数。
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("TableRows")
@@ -64,7 +64,7 @@ public class SqlServerSpaceObjectItem extends AbstractModel {
     private Long TableRows;
 
     /**
-    * <p>总使用空间（MB）。</p>
+    * 总使用空间（MB）。
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("TotalLength")
@@ -72,7 +72,7 @@ public class SqlServerSpaceObjectItem extends AbstractModel {
     private Float TotalLength;
 
     /**
-    * <p>数据空间（MB）。</p>
+    * 数据空间（MB）。
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("DataLength")
@@ -80,7 +80,7 @@ public class SqlServerSpaceObjectItem extends AbstractModel {
     private Float DataLength;
 
     /**
-    * <p>索引空间（MB）。</p>
+    * 索引空间（MB）。
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("IndexLength")
@@ -88,7 +88,15 @@ public class SqlServerSpaceObjectItem extends AbstractModel {
     private Float IndexLength;
 
     /**
-    * <p>碎片空间（MB），对应保留空洞 reserved-used。</p>
+    * 日志空间（MB），SQL Server 库级查询独有指标；恒等式：DataLength + LogLength = TotalLength。
+注意：此字段可能返回 null，表示取不到有效值。
+    */
+    @SerializedName("LogLength")
+    @Expose
+    private Float LogLength;
+
+    /**
+    * 碎片空间（MB），对应保留空洞 reserved-used。
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("DataFree")
@@ -96,9 +104,9 @@ public class SqlServerSpaceObjectItem extends AbstractModel {
     private Float DataFree;
 
     /**
-     * Get <p>数据库名。</p>
+     * Get 数据库名。
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return TableSchema <p>数据库名。</p>
+     * @return TableSchema 数据库名。
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public String getTableSchema() {
@@ -106,9 +114,9 @@ public class SqlServerSpaceObjectItem extends AbstractModel {
     }
 
     /**
-     * Set <p>数据库名。</p>
+     * Set 数据库名。
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param TableSchema <p>数据库名。</p>
+     * @param TableSchema 数据库名。
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setTableSchema(String TableSchema) {
@@ -116,9 +124,9 @@ public class SqlServerSpaceObjectItem extends AbstractModel {
     }
 
     /**
-     * Get <p>表名（库内限定名 schema.table，如 dbo.users）。</p>
+     * Get 表名（Level=TABLE 时返回），库内限定名 schema.table。
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return TableName <p>表名（库内限定名 schema.table，如 dbo.users）。</p>
+     * @return TableName 表名（Level=TABLE 时返回），库内限定名 schema.table。
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public String getTableName() {
@@ -126,9 +134,9 @@ public class SqlServerSpaceObjectItem extends AbstractModel {
     }
 
     /**
-     * Set <p>表名（库内限定名 schema.table，如 dbo.users）。</p>
+     * Set 表名（Level=TABLE 时返回），库内限定名 schema.table。
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param TableName <p>表名（库内限定名 schema.table，如 dbo.users）。</p>
+     * @param TableName 表名（Level=TABLE 时返回），库内限定名 schema.table。
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setTableName(String TableName) {
@@ -136,9 +144,9 @@ public class SqlServerSpaceObjectItem extends AbstractModel {
     }
 
     /**
-     * Get <p>存储引擎标识，固定为 SqlServer。</p>
+     * Get 存储引擎标识（Level=TABLE 时返回），固定为 SqlServer。
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return Engine <p>存储引擎标识，固定为 SqlServer。</p>
+     * @return Engine 存储引擎标识（Level=TABLE 时返回），固定为 SqlServer。
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public String getEngine() {
@@ -146,9 +154,9 @@ public class SqlServerSpaceObjectItem extends AbstractModel {
     }
 
     /**
-     * Set <p>存储引擎标识，固定为 SqlServer。</p>
+     * Set 存储引擎标识（Level=TABLE 时返回），固定为 SqlServer。
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param Engine <p>存储引擎标识，固定为 SqlServer。</p>
+     * @param Engine 存储引擎标识（Level=TABLE 时返回），固定为 SqlServer。
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setEngine(String Engine) {
@@ -156,9 +164,9 @@ public class SqlServerSpaceObjectItem extends AbstractModel {
     }
 
     /**
-     * Get <p>表状态（仅单表查询 DescribeTableSpaceDataV2 返回；取值：-1 表示库表最新一次采集不到或实例超限不拉取，0 正在拉取，1 拉取完成；该字段仅针对实例级别）。</p>
+     * Get 表状态（仅单表查询返回；取值：-1 库表最新一次采集不到或实例超限不拉取，0 正在拉取，1 拉取完成；该字段仅针对实例级别）。
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return TableStatus <p>表状态（仅单表查询 DescribeTableSpaceDataV2 返回；取值：-1 表示库表最新一次采集不到或实例超限不拉取，0 正在拉取，1 拉取完成；该字段仅针对实例级别）。</p>
+     * @return TableStatus 表状态（仅单表查询返回；取值：-1 库表最新一次采集不到或实例超限不拉取，0 正在拉取，1 拉取完成；该字段仅针对实例级别）。
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public Long getTableStatus() {
@@ -166,9 +174,9 @@ public class SqlServerSpaceObjectItem extends AbstractModel {
     }
 
     /**
-     * Set <p>表状态（仅单表查询 DescribeTableSpaceDataV2 返回；取值：-1 表示库表最新一次采集不到或实例超限不拉取，0 正在拉取，1 拉取完成；该字段仅针对实例级别）。</p>
+     * Set 表状态（仅单表查询返回；取值：-1 库表最新一次采集不到或实例超限不拉取，0 正在拉取，1 拉取完成；该字段仅针对实例级别）。
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param TableStatus <p>表状态（仅单表查询 DescribeTableSpaceDataV2 返回；取值：-1 表示库表最新一次采集不到或实例超限不拉取，0 正在拉取，1 拉取完成；该字段仅针对实例级别）。</p>
+     * @param TableStatus 表状态（仅单表查询返回；取值：-1 库表最新一次采集不到或实例超限不拉取，0 正在拉取，1 拉取完成；该字段仅针对实例级别）。
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setTableStatus(Long TableStatus) {
@@ -176,9 +184,9 @@ public class SqlServerSpaceObjectItem extends AbstractModel {
     }
 
     /**
-     * Get <p>行数。</p>
+     * Get 行数。
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return TableRows <p>行数。</p>
+     * @return TableRows 行数。
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public Long getTableRows() {
@@ -186,9 +194,9 @@ public class SqlServerSpaceObjectItem extends AbstractModel {
     }
 
     /**
-     * Set <p>行数。</p>
+     * Set 行数。
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param TableRows <p>行数。</p>
+     * @param TableRows 行数。
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setTableRows(Long TableRows) {
@@ -196,9 +204,9 @@ public class SqlServerSpaceObjectItem extends AbstractModel {
     }
 
     /**
-     * Get <p>总使用空间（MB）。</p>
+     * Get 总使用空间（MB）。
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return TotalLength <p>总使用空间（MB）。</p>
+     * @return TotalLength 总使用空间（MB）。
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public Float getTotalLength() {
@@ -206,9 +214,9 @@ public class SqlServerSpaceObjectItem extends AbstractModel {
     }
 
     /**
-     * Set <p>总使用空间（MB）。</p>
+     * Set 总使用空间（MB）。
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param TotalLength <p>总使用空间（MB）。</p>
+     * @param TotalLength 总使用空间（MB）。
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setTotalLength(Float TotalLength) {
@@ -216,9 +224,9 @@ public class SqlServerSpaceObjectItem extends AbstractModel {
     }
 
     /**
-     * Get <p>数据空间（MB）。</p>
+     * Get 数据空间（MB）。
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return DataLength <p>数据空间（MB）。</p>
+     * @return DataLength 数据空间（MB）。
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public Float getDataLength() {
@@ -226,9 +234,9 @@ public class SqlServerSpaceObjectItem extends AbstractModel {
     }
 
     /**
-     * Set <p>数据空间（MB）。</p>
+     * Set 数据空间（MB）。
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param DataLength <p>数据空间（MB）。</p>
+     * @param DataLength 数据空间（MB）。
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setDataLength(Float DataLength) {
@@ -236,9 +244,9 @@ public class SqlServerSpaceObjectItem extends AbstractModel {
     }
 
     /**
-     * Get <p>索引空间（MB）。</p>
+     * Get 索引空间（MB）。
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return IndexLength <p>索引空间（MB）。</p>
+     * @return IndexLength 索引空间（MB）。
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public Float getIndexLength() {
@@ -246,9 +254,9 @@ public class SqlServerSpaceObjectItem extends AbstractModel {
     }
 
     /**
-     * Set <p>索引空间（MB）。</p>
+     * Set 索引空间（MB）。
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param IndexLength <p>索引空间（MB）。</p>
+     * @param IndexLength 索引空间（MB）。
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setIndexLength(Float IndexLength) {
@@ -256,9 +264,29 @@ public class SqlServerSpaceObjectItem extends AbstractModel {
     }
 
     /**
-     * Get <p>碎片空间（MB），对应保留空洞 reserved-used。</p>
+     * Get 日志空间（MB），SQL Server 库级查询独有指标；恒等式：DataLength + LogLength = TotalLength。
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return DataFree <p>碎片空间（MB），对应保留空洞 reserved-used。</p>
+     * @return LogLength 日志空间（MB），SQL Server 库级查询独有指标；恒等式：DataLength + LogLength = TotalLength。
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public Float getLogLength() {
+        return this.LogLength;
+    }
+
+    /**
+     * Set 日志空间（MB），SQL Server 库级查询独有指标；恒等式：DataLength + LogLength = TotalLength。
+注意：此字段可能返回 null，表示取不到有效值。
+     * @param LogLength 日志空间（MB），SQL Server 库级查询独有指标；恒等式：DataLength + LogLength = TotalLength。
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public void setLogLength(Float LogLength) {
+        this.LogLength = LogLength;
+    }
+
+    /**
+     * Get 碎片空间（MB），对应保留空洞 reserved-used。
+注意：此字段可能返回 null，表示取不到有效值。 
+     * @return DataFree 碎片空间（MB），对应保留空洞 reserved-used。
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public Float getDataFree() {
@@ -266,9 +294,9 @@ public class SqlServerSpaceObjectItem extends AbstractModel {
     }
 
     /**
-     * Set <p>碎片空间（MB），对应保留空洞 reserved-used。</p>
+     * Set 碎片空间（MB），对应保留空洞 reserved-used。
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param DataFree <p>碎片空间（MB），对应保留空洞 reserved-used。</p>
+     * @param DataFree 碎片空间（MB），对应保留空洞 reserved-used。
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setDataFree(Float DataFree) {
@@ -307,6 +335,9 @@ public class SqlServerSpaceObjectItem extends AbstractModel {
         if (source.IndexLength != null) {
             this.IndexLength = new Float(source.IndexLength);
         }
+        if (source.LogLength != null) {
+            this.LogLength = new Float(source.LogLength);
+        }
         if (source.DataFree != null) {
             this.DataFree = new Float(source.DataFree);
         }
@@ -325,6 +356,7 @@ public class SqlServerSpaceObjectItem extends AbstractModel {
         this.setParamSimple(map, prefix + "TotalLength", this.TotalLength);
         this.setParamSimple(map, prefix + "DataLength", this.DataLength);
         this.setParamSimple(map, prefix + "IndexLength", this.IndexLength);
+        this.setParamSimple(map, prefix + "LogLength", this.LogLength);
         this.setParamSimple(map, prefix + "DataFree", this.DataFree);
 
     }

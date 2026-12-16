@@ -31,7 +31,7 @@ public class PGConfig extends AbstractModel {
     private String PGSpec;
 
     /**
-    * <p>磁盘大小</p><p>单位：GB</p>
+    * <p>磁盘大小；取值必须大于或等于20且为10的倍数。</p><p>单位：GB</p>
     */
     @SerializedName("PGStorage")
     @Expose
@@ -61,16 +61,16 @@ public class PGConfig extends AbstractModel {
     }
 
     /**
-     * Get <p>磁盘大小</p><p>单位：GB</p> 
-     * @return PGStorage <p>磁盘大小</p><p>单位：GB</p>
+     * Get <p>磁盘大小；取值必须大于或等于20且为10的倍数。</p><p>单位：GB</p> 
+     * @return PGStorage <p>磁盘大小；取值必须大于或等于20且为10的倍数。</p><p>单位：GB</p>
      */
     public Long getPGStorage() {
         return this.PGStorage;
     }
 
     /**
-     * Set <p>磁盘大小</p><p>单位：GB</p>
-     * @param PGStorage <p>磁盘大小</p><p>单位：GB</p>
+     * Set <p>磁盘大小；取值必须大于或等于20且为10的倍数。</p><p>单位：GB</p>
+     * @param PGStorage <p>磁盘大小；取值必须大于或等于20且为10的倍数。</p><p>单位：GB</p>
      */
     public void setPGStorage(Long PGStorage) {
         this.PGStorage = PGStorage;

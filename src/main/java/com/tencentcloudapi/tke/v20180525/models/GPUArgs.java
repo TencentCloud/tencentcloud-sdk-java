@@ -24,115 +24,115 @@ import java.util.HashMap;
 public class GPUArgs extends AbstractModel {
 
     /**
-    * CUDA版本信息
+    * <p>CUDA版本信息</p>
     */
     @SerializedName("CUDA")
     @Expose
     private DriverVersion CUDA;
 
     /**
-    * cuDNN版本信息
+    * <p>cuDNN版本信息</p>
     */
     @SerializedName("CUDNN")
     @Expose
     private CUDNN CUDNN;
 
     /**
-    * 自定义GPU驱动信息
+    * <p>自定义GPU驱动信息</p>
     */
     @SerializedName("CustomDriver")
     @Expose
     private CustomDriver CustomDriver;
 
     /**
-    * GPU驱动版本信息
+    * <p>GPU驱动版本信息</p>
     */
     @SerializedName("Driver")
     @Expose
     private DriverVersion Driver;
 
     /**
-    * 是否启用MIG特性
+    * <p>是否启用MIG特性</p>
     */
     @SerializedName("MIGEnable")
     @Expose
     private Boolean MIGEnable;
 
     /**
-     * Get CUDA版本信息 
-     * @return CUDA CUDA版本信息
+     * Get <p>CUDA版本信息</p> 
+     * @return CUDA <p>CUDA版本信息</p>
      */
     public DriverVersion getCUDA() {
         return this.CUDA;
     }
 
     /**
-     * Set CUDA版本信息
-     * @param CUDA CUDA版本信息
+     * Set <p>CUDA版本信息</p>
+     * @param CUDA <p>CUDA版本信息</p>
      */
     public void setCUDA(DriverVersion CUDA) {
         this.CUDA = CUDA;
     }
 
     /**
-     * Get cuDNN版本信息 
-     * @return CUDNN cuDNN版本信息
+     * Get <p>cuDNN版本信息</p> 
+     * @return CUDNN <p>cuDNN版本信息</p>
      */
     public CUDNN getCUDNN() {
         return this.CUDNN;
     }
 
     /**
-     * Set cuDNN版本信息
-     * @param CUDNN cuDNN版本信息
+     * Set <p>cuDNN版本信息</p>
+     * @param CUDNN <p>cuDNN版本信息</p>
      */
     public void setCUDNN(CUDNN CUDNN) {
         this.CUDNN = CUDNN;
     }
 
     /**
-     * Get 自定义GPU驱动信息 
-     * @return CustomDriver 自定义GPU驱动信息
+     * Get <p>自定义GPU驱动信息</p> 
+     * @return CustomDriver <p>自定义GPU驱动信息</p>
      */
     public CustomDriver getCustomDriver() {
         return this.CustomDriver;
     }
 
     /**
-     * Set 自定义GPU驱动信息
-     * @param CustomDriver 自定义GPU驱动信息
+     * Set <p>自定义GPU驱动信息</p>
+     * @param CustomDriver <p>自定义GPU驱动信息</p>
      */
     public void setCustomDriver(CustomDriver CustomDriver) {
         this.CustomDriver = CustomDriver;
     }
 
     /**
-     * Get GPU驱动版本信息 
-     * @return Driver GPU驱动版本信息
+     * Get <p>GPU驱动版本信息</p> 
+     * @return Driver <p>GPU驱动版本信息</p>
      */
     public DriverVersion getDriver() {
         return this.Driver;
     }
 
     /**
-     * Set GPU驱动版本信息
-     * @param Driver GPU驱动版本信息
+     * Set <p>GPU驱动版本信息</p>
+     * @param Driver <p>GPU驱动版本信息</p>
      */
     public void setDriver(DriverVersion Driver) {
         this.Driver = Driver;
     }
 
     /**
-     * Get 是否启用MIG特性 
-     * @return MIGEnable 是否启用MIG特性
+     * Get <p>是否启用MIG特性</p> 
+     * @return MIGEnable <p>是否启用MIG特性</p>
      */
     public Boolean getMIGEnable() {
         return this.MIGEnable;
     }
 
     /**
-     * Set 是否启用MIG特性
-     * @param MIGEnable 是否启用MIG特性
+     * Set <p>是否启用MIG特性</p>
+     * @param MIGEnable <p>是否启用MIG特性</p>
      */
     public void setMIGEnable(Boolean MIGEnable) {
         this.MIGEnable = MIGEnable;

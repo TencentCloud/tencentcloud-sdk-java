@@ -155,6 +155,34 @@ public class GetAnalysisSpaceRsp extends AbstractModel {
     private String Avatar;
 
     /**
+    * 健康度汇总（2026-11）；HealthStatus=UNCHECKED 表示从未成功检查过或结果已过期。
+    */
+    @SerializedName("Health")
+    @Expose
+    private AnalysisAgentHealth Health;
+
+    /**
+    * <p>数据资产准备状态：READY（就绪）/ PREPARING（准备中，不能对话、不能再次编辑资源）/ FAILED（准备失败，资源已回滚到提交前）</p>
+    */
+    @SerializedName("PrepareStatus")
+    @Expose
+    private String PrepareStatus;
+
+    /**
+    * <p>最近一次准备失败的原因，仅 FAILED 时有值</p>
+    */
+    @SerializedName("PrepareError")
+    @Expose
+    private String PrepareError;
+
+    /**
+    * <p>分析报告偏好：TRACEABLE=分析溯源，PRESENTATION=汇报与分享。</p>
+    */
+    @SerializedName("ReportStyle")
+    @Expose
+    private String ReportStyle;
+
+    /**
      * Get <p>分析空间唯一标识。由 CreateAnalysisSpace 创建成功后返回；也可从 ListAnalysisSpaces 列表项或 GetAnalysisSpace 返回值获取。</p> 
      * @return AnalysisSpaceId <p>分析空间唯一标识。由 CreateAnalysisSpace 创建成功后返回；也可从 ListAnalysisSpaces 列表项或 GetAnalysisSpace 返回值获取。</p>
      */
@@ -462,6 +490,70 @@ public class GetAnalysisSpaceRsp extends AbstractModel {
         this.Avatar = Avatar;
     }
 
+    /**
+     * Get 健康度汇总（2026-11）；HealthStatus=UNCHECKED 表示从未成功检查过或结果已过期。 
+     * @return Health 健康度汇总（2026-11）；HealthStatus=UNCHECKED 表示从未成功检查过或结果已过期。
+     */
+    public AnalysisAgentHealth getHealth() {
+        return this.Health;
+    }
+
+    /**
+     * Set 健康度汇总（2026-11）；HealthStatus=UNCHECKED 表示从未成功检查过或结果已过期。
+     * @param Health 健康度汇总（2026-11）；HealthStatus=UNCHECKED 表示从未成功检查过或结果已过期。
+     */
+    public void setHealth(AnalysisAgentHealth Health) {
+        this.Health = Health;
+    }
+
+    /**
+     * Get <p>数据资产准备状态：READY（就绪）/ PREPARING（准备中，不能对话、不能再次编辑资源）/ FAILED（准备失败，资源已回滚到提交前）</p> 
+     * @return PrepareStatus <p>数据资产准备状态：READY（就绪）/ PREPARING（准备中，不能对话、不能再次编辑资源）/ FAILED（准备失败，资源已回滚到提交前）</p>
+     */
+    public String getPrepareStatus() {
+        return this.PrepareStatus;
+    }
+
+    /**
+     * Set <p>数据资产准备状态：READY（就绪）/ PREPARING（准备中，不能对话、不能再次编辑资源）/ FAILED（准备失败，资源已回滚到提交前）</p>
+     * @param PrepareStatus <p>数据资产准备状态：READY（就绪）/ PREPARING（准备中，不能对话、不能再次编辑资源）/ FAILED（准备失败，资源已回滚到提交前）</p>
+     */
+    public void setPrepareStatus(String PrepareStatus) {
+        this.PrepareStatus = PrepareStatus;
+    }
+
+    /**
+     * Get <p>最近一次准备失败的原因，仅 FAILED 时有值</p> 
+     * @return PrepareError <p>最近一次准备失败的原因，仅 FAILED 时有值</p>
+     */
+    public String getPrepareError() {
+        return this.PrepareError;
+    }
+
+    /**
+     * Set <p>最近一次准备失败的原因，仅 FAILED 时有值</p>
+     * @param PrepareError <p>最近一次准备失败的原因，仅 FAILED 时有值</p>
+     */
+    public void setPrepareError(String PrepareError) {
+        this.PrepareError = PrepareError;
+    }
+
+    /**
+     * Get <p>分析报告偏好：TRACEABLE=分析溯源，PRESENTATION=汇报与分享。</p> 
+     * @return ReportStyle <p>分析报告偏好：TRACEABLE=分析溯源，PRESENTATION=汇报与分享。</p>
+     */
+    public String getReportStyle() {
+        return this.ReportStyle;
+    }
+
+    /**
+     * Set <p>分析报告偏好：TRACEABLE=分析溯源，PRESENTATION=汇报与分享。</p>
+     * @param ReportStyle <p>分析报告偏好：TRACEABLE=分析溯源，PRESENTATION=汇报与分享。</p>
+     */
+    public void setReportStyle(String ReportStyle) {
+        this.ReportStyle = ReportStyle;
+    }
+
     public GetAnalysisSpaceRsp() {
     }
 
@@ -527,6 +619,18 @@ public class GetAnalysisSpaceRsp extends AbstractModel {
         if (source.Avatar != null) {
             this.Avatar = new String(source.Avatar);
         }
+        if (source.Health != null) {
+            this.Health = new AnalysisAgentHealth(source.Health);
+        }
+        if (source.PrepareStatus != null) {
+            this.PrepareStatus = new String(source.PrepareStatus);
+        }
+        if (source.PrepareError != null) {
+            this.PrepareError = new String(source.PrepareError);
+        }
+        if (source.ReportStyle != null) {
+            this.ReportStyle = new String(source.ReportStyle);
+        }
     }
 
 
@@ -552,6 +656,10 @@ public class GetAnalysisSpaceRsp extends AbstractModel {
         this.setParamSimple(map, prefix + "ShowSql", this.ShowSql);
         this.setParamSimple(map, prefix + "OwnerName", this.OwnerName);
         this.setParamSimple(map, prefix + "Avatar", this.Avatar);
+        this.setParamObj(map, prefix + "Health.", this.Health);
+        this.setParamSimple(map, prefix + "PrepareStatus", this.PrepareStatus);
+        this.setParamSimple(map, prefix + "PrepareError", this.PrepareError);
+        this.setParamSimple(map, prefix + "ReportStyle", this.ReportStyle);
 
     }
 }

@@ -80,6 +80,13 @@ public class DescribeCurveDataResponse extends AbstractModel {
     private String Statistics;
 
     /**
+    * <p>批量返回的资源的监控曲线列表</p>
+    */
+    @SerializedName("CurveDataList")
+    @Expose
+    private CurveDataItem [] CurveDataList;
+
+    /**
     * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
     */
     @SerializedName("RequestId")
@@ -215,6 +222,22 @@ public class DescribeCurveDataResponse extends AbstractModel {
     }
 
     /**
+     * Get <p>批量返回的资源的监控曲线列表</p> 
+     * @return CurveDataList <p>批量返回的资源的监控曲线列表</p>
+     */
+    public CurveDataItem [] getCurveDataList() {
+        return this.CurveDataList;
+    }
+
+    /**
+     * Set <p>批量返回的资源的监控曲线列表</p>
+     * @param CurveDataList <p>批量返回的资源的监控曲线列表</p>
+     */
+    public void setCurveDataList(CurveDataItem [] CurveDataList) {
+        this.CurveDataList = CurveDataList;
+    }
+
+    /**
      * Get 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。 
      * @return RequestId 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
      */
@@ -271,6 +294,12 @@ public class DescribeCurveDataResponse extends AbstractModel {
         if (source.Statistics != null) {
             this.Statistics = new String(source.Statistics);
         }
+        if (source.CurveDataList != null) {
+            this.CurveDataList = new CurveDataItem[source.CurveDataList.length];
+            for (int i = 0; i < source.CurveDataList.length; i++) {
+                this.CurveDataList[i] = new CurveDataItem(source.CurveDataList[i]);
+            }
+        }
         if (source.RequestId != null) {
             this.RequestId = new String(source.RequestId);
         }
@@ -289,6 +318,7 @@ public class DescribeCurveDataResponse extends AbstractModel {
         this.setParamArraySimple(map, prefix + "Time.", this.Time);
         this.setParamArraySimple(map, prefix + "NewValues.", this.NewValues);
         this.setParamSimple(map, prefix + "Statistics", this.Statistics);
+        this.setParamArrayObj(map, prefix + "CurveDataList.", this.CurveDataList);
         this.setParamSimple(map, prefix + "RequestId", this.RequestId);
 
     }

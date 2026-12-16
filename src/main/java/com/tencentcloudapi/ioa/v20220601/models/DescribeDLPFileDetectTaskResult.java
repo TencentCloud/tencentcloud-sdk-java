@@ -45,32 +45,7 @@ public class DescribeDLPFileDetectTaskResult extends AbstractModel {
     private Long Status;
 
     /**
-    *     FileAbstract:文件摘要
-    FileAttr:文件属性
-    FileCategory:命中分级分类 array
-    FileContent:命中信息json(array)
-	            RuleId:规则Id
-				RuleName:规则名称
-				RuleLevel:规则等级
-				Hits：命中词库内容
-				    LibraryId：词库Id
-					LibraryType:词库类型
-					LibraryName:词库名称
-					Attribute: 命中属性 doc.Content文件内容|doc.FileSize文件大小|doc.Name文件名|doc.Type文件类型
-					String  待匹配内容
-					Content 命中内容
-                HitsTotal 规则命中次数
-    FileMd5 文件ND5
-    FileName 文件名
-    FileSize 文件大小
-    FileType 文件后缀
-    FileTypeName 文件类型名称
-    FinalDataLevel 命中最高等级
-    NodeId 节点唯一Id
-    NodeIp 节点IP
-    NodeName 节点名称
-    OperateTime 文件操作时间
-    Url 文件下载Url
+    * <p>FileAbstract:文件摘要<br>    FileAttr:文件属性<br>    FileCategory:命中分级分类 array<br>    FileContent:命中信息json(array)<br>                RuleId:规则Id<br>                RuleName:规则名称<br>                RuleLevel:规则等级<br>                Hits：命中词库内容<br>                    LibraryId：词库Id<br>                    LibraryType:词库类型<br>                    LibraryName:词库名称<br>                    Attribute: 命中属性 doc.Content文件内容|doc.FileSize文件大小|doc.Name文件名|doc.Type文件类型<br>                    String  待匹配内容<br>                    Content 命中内容<br>                HitsTotal 规则命中次数<br>    FileMd5 文件MD5<br>    FileName 文件名<br>    FileSize 文件大小<br>    FileType 文件后缀<br>    FileTypeName 文件类型名称<br>    FinalDataLevel 命中最高等级<br>    NodeId 节点唯一Id<br>    NodeIp 节点IP<br>    NodeName 节点名称<br>    OperateTime 文件操作时间<br>    Url 文件下载Url</p>
     */
     @SerializedName("DetectResult")
     @Expose
@@ -132,116 +107,16 @@ public class DescribeDLPFileDetectTaskResult extends AbstractModel {
     }
 
     /**
-     * Get     FileAbstract:文件摘要
-    FileAttr:文件属性
-    FileCategory:命中分级分类 array
-    FileContent:命中信息json(array)
-	            RuleId:规则Id
-				RuleName:规则名称
-				RuleLevel:规则等级
-				Hits：命中词库内容
-				    LibraryId：词库Id
-					LibraryType:词库类型
-					LibraryName:词库名称
-					Attribute: 命中属性 doc.Content文件内容|doc.FileSize文件大小|doc.Name文件名|doc.Type文件类型
-					String  待匹配内容
-					Content 命中内容
-                HitsTotal 规则命中次数
-    FileMd5 文件ND5
-    FileName 文件名
-    FileSize 文件大小
-    FileType 文件后缀
-    FileTypeName 文件类型名称
-    FinalDataLevel 命中最高等级
-    NodeId 节点唯一Id
-    NodeIp 节点IP
-    NodeName 节点名称
-    OperateTime 文件操作时间
-    Url 文件下载Url 
-     * @return DetectResult     FileAbstract:文件摘要
-    FileAttr:文件属性
-    FileCategory:命中分级分类 array
-    FileContent:命中信息json(array)
-	            RuleId:规则Id
-				RuleName:规则名称
-				RuleLevel:规则等级
-				Hits：命中词库内容
-				    LibraryId：词库Id
-					LibraryType:词库类型
-					LibraryName:词库名称
-					Attribute: 命中属性 doc.Content文件内容|doc.FileSize文件大小|doc.Name文件名|doc.Type文件类型
-					String  待匹配内容
-					Content 命中内容
-                HitsTotal 规则命中次数
-    FileMd5 文件ND5
-    FileName 文件名
-    FileSize 文件大小
-    FileType 文件后缀
-    FileTypeName 文件类型名称
-    FinalDataLevel 命中最高等级
-    NodeId 节点唯一Id
-    NodeIp 节点IP
-    NodeName 节点名称
-    OperateTime 文件操作时间
-    Url 文件下载Url
+     * Get <p>FileAbstract:文件摘要<br>    FileAttr:文件属性<br>    FileCategory:命中分级分类 array<br>    FileContent:命中信息json(array)<br>                RuleId:规则Id<br>                RuleName:规则名称<br>                RuleLevel:规则等级<br>                Hits：命中词库内容<br>                    LibraryId：词库Id<br>                    LibraryType:词库类型<br>                    LibraryName:词库名称<br>                    Attribute: 命中属性 doc.Content文件内容|doc.FileSize文件大小|doc.Name文件名|doc.Type文件类型<br>                    String  待匹配内容<br>                    Content 命中内容<br>                HitsTotal 规则命中次数<br>    FileMd5 文件MD5<br>    FileName 文件名<br>    FileSize 文件大小<br>    FileType 文件后缀<br>    FileTypeName 文件类型名称<br>    FinalDataLevel 命中最高等级<br>    NodeId 节点唯一Id<br>    NodeIp 节点IP<br>    NodeName 节点名称<br>    OperateTime 文件操作时间<br>    Url 文件下载Url</p> 
+     * @return DetectResult <p>FileAbstract:文件摘要<br>    FileAttr:文件属性<br>    FileCategory:命中分级分类 array<br>    FileContent:命中信息json(array)<br>                RuleId:规则Id<br>                RuleName:规则名称<br>                RuleLevel:规则等级<br>                Hits：命中词库内容<br>                    LibraryId：词库Id<br>                    LibraryType:词库类型<br>                    LibraryName:词库名称<br>                    Attribute: 命中属性 doc.Content文件内容|doc.FileSize文件大小|doc.Name文件名|doc.Type文件类型<br>                    String  待匹配内容<br>                    Content 命中内容<br>                HitsTotal 规则命中次数<br>    FileMd5 文件MD5<br>    FileName 文件名<br>    FileSize 文件大小<br>    FileType 文件后缀<br>    FileTypeName 文件类型名称<br>    FinalDataLevel 命中最高等级<br>    NodeId 节点唯一Id<br>    NodeIp 节点IP<br>    NodeName 节点名称<br>    OperateTime 文件操作时间<br>    Url 文件下载Url</p>
      */
     public String getDetectResult() {
         return this.DetectResult;
     }
 
     /**
-     * Set     FileAbstract:文件摘要
-    FileAttr:文件属性
-    FileCategory:命中分级分类 array
-    FileContent:命中信息json(array)
-	            RuleId:规则Id
-				RuleName:规则名称
-				RuleLevel:规则等级
-				Hits：命中词库内容
-				    LibraryId：词库Id
-					LibraryType:词库类型
-					LibraryName:词库名称
-					Attribute: 命中属性 doc.Content文件内容|doc.FileSize文件大小|doc.Name文件名|doc.Type文件类型
-					String  待匹配内容
-					Content 命中内容
-                HitsTotal 规则命中次数
-    FileMd5 文件ND5
-    FileName 文件名
-    FileSize 文件大小
-    FileType 文件后缀
-    FileTypeName 文件类型名称
-    FinalDataLevel 命中最高等级
-    NodeId 节点唯一Id
-    NodeIp 节点IP
-    NodeName 节点名称
-    OperateTime 文件操作时间
-    Url 文件下载Url
-     * @param DetectResult     FileAbstract:文件摘要
-    FileAttr:文件属性
-    FileCategory:命中分级分类 array
-    FileContent:命中信息json(array)
-	            RuleId:规则Id
-				RuleName:规则名称
-				RuleLevel:规则等级
-				Hits：命中词库内容
-				    LibraryId：词库Id
-					LibraryType:词库类型
-					LibraryName:词库名称
-					Attribute: 命中属性 doc.Content文件内容|doc.FileSize文件大小|doc.Name文件名|doc.Type文件类型
-					String  待匹配内容
-					Content 命中内容
-                HitsTotal 规则命中次数
-    FileMd5 文件ND5
-    FileName 文件名
-    FileSize 文件大小
-    FileType 文件后缀
-    FileTypeName 文件类型名称
-    FinalDataLevel 命中最高等级
-    NodeId 节点唯一Id
-    NodeIp 节点IP
-    NodeName 节点名称
-    OperateTime 文件操作时间
-    Url 文件下载Url
+     * Set <p>FileAbstract:文件摘要<br>    FileAttr:文件属性<br>    FileCategory:命中分级分类 array<br>    FileContent:命中信息json(array)<br>                RuleId:规则Id<br>                RuleName:规则名称<br>                RuleLevel:规则等级<br>                Hits：命中词库内容<br>                    LibraryId：词库Id<br>                    LibraryType:词库类型<br>                    LibraryName:词库名称<br>                    Attribute: 命中属性 doc.Content文件内容|doc.FileSize文件大小|doc.Name文件名|doc.Type文件类型<br>                    String  待匹配内容<br>                    Content 命中内容<br>                HitsTotal 规则命中次数<br>    FileMd5 文件MD5<br>    FileName 文件名<br>    FileSize 文件大小<br>    FileType 文件后缀<br>    FileTypeName 文件类型名称<br>    FinalDataLevel 命中最高等级<br>    NodeId 节点唯一Id<br>    NodeIp 节点IP<br>    NodeName 节点名称<br>    OperateTime 文件操作时间<br>    Url 文件下载Url</p>
+     * @param DetectResult <p>FileAbstract:文件摘要<br>    FileAttr:文件属性<br>    FileCategory:命中分级分类 array<br>    FileContent:命中信息json(array)<br>                RuleId:规则Id<br>                RuleName:规则名称<br>                RuleLevel:规则等级<br>                Hits：命中词库内容<br>                    LibraryId：词库Id<br>                    LibraryType:词库类型<br>                    LibraryName:词库名称<br>                    Attribute: 命中属性 doc.Content文件内容|doc.FileSize文件大小|doc.Name文件名|doc.Type文件类型<br>                    String  待匹配内容<br>                    Content 命中内容<br>                HitsTotal 规则命中次数<br>    FileMd5 文件MD5<br>    FileName 文件名<br>    FileSize 文件大小<br>    FileType 文件后缀<br>    FileTypeName 文件类型名称<br>    FinalDataLevel 命中最高等级<br>    NodeId 节点唯一Id<br>    NodeIp 节点IP<br>    NodeName 节点名称<br>    OperateTime 文件操作时间<br>    Url 文件下载Url</p>
      */
     public void setDetectResult(String DetectResult) {
         this.DetectResult = DetectResult;

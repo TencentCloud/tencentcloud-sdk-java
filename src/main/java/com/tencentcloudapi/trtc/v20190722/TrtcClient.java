@@ -163,6 +163,17 @@ public class TrtcClient extends AbstractClient{
     }
 
     /**
+     *图片同步内容理解接口
+     * @param req CreateImageModerationSyncRequest
+     * @return CreateImageModerationSyncResponse
+     * @throws TencentCloudSDKException
+     */
+    public CreateImageModerationSyncResponse CreateImageModerationSync(CreateImageModerationSyncRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "CreateImageModerationSync", CreateImageModerationSyncResponse.class);
+    }
+
+    /**
      *启动一路直播流审核。服务端异步拉流、定频截帧、音频切片、送审，通过回调返回结果。一次一个任务（一路流）。您可以通过此接口实现如下目标：
 ●指定内容参数（LiveModerationParams）来指定内容理解需要的详细参数。
 ●指定存储参数（LiveModerationStorageParams）将命中的切片文件指定上传到您希望的云存储，目前支持腾讯云（对象存储COS）以及第三方AWS（S3）和阿里云（OSS）

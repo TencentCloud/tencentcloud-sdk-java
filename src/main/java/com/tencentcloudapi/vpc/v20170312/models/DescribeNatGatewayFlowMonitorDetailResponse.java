@@ -24,14 +24,14 @@ import java.util.HashMap;
 public class DescribeNatGatewayFlowMonitorDetailResponse extends AbstractModel {
 
     /**
-    * 符合条件的对象数。
+    * <p>符合条件的对象数。</p>
     */
     @SerializedName("TotalCount")
     @Expose
     private Long TotalCount;
 
     /**
-    * 网关流量监控明细。
+    * <p>网关流量监控明细。</p>
     */
     @SerializedName("NatGatewayFlowMonitorDetailSet")
     @Expose
@@ -45,32 +45,32 @@ public class DescribeNatGatewayFlowMonitorDetailResponse extends AbstractModel {
     private String RequestId;
 
     /**
-     * Get 符合条件的对象数。 
-     * @return TotalCount 符合条件的对象数。
+     * Get <p>符合条件的对象数。</p> 
+     * @return TotalCount <p>符合条件的对象数。</p>
      */
     public Long getTotalCount() {
         return this.TotalCount;
     }
 
     /**
-     * Set 符合条件的对象数。
-     * @param TotalCount 符合条件的对象数。
+     * Set <p>符合条件的对象数。</p>
+     * @param TotalCount <p>符合条件的对象数。</p>
      */
     public void setTotalCount(Long TotalCount) {
         this.TotalCount = TotalCount;
     }
 
     /**
-     * Get 网关流量监控明细。 
-     * @return NatGatewayFlowMonitorDetailSet 网关流量监控明细。
+     * Get <p>网关流量监控明细。</p> 
+     * @return NatGatewayFlowMonitorDetailSet <p>网关流量监控明细。</p>
      */
     public NatGatewayFlowMonitorDetail [] getNatGatewayFlowMonitorDetailSet() {
         return this.NatGatewayFlowMonitorDetailSet;
     }
 
     /**
-     * Set 网关流量监控明细。
-     * @param NatGatewayFlowMonitorDetailSet 网关流量监控明细。
+     * Set <p>网关流量监控明细。</p>
+     * @param NatGatewayFlowMonitorDetailSet <p>网关流量监控明细。</p>
      */
     public void setNatGatewayFlowMonitorDetailSet(NatGatewayFlowMonitorDetail [] NatGatewayFlowMonitorDetailSet) {
         this.NatGatewayFlowMonitorDetailSet = NatGatewayFlowMonitorDetailSet;

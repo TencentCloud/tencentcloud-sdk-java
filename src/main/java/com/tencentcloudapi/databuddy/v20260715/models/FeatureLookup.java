@@ -24,92 +24,92 @@ import java.util.HashMap;
 public class FeatureLookup extends AbstractModel {
 
     /**
-    * 特征表全名
+    * 特征表全名（必填，三段式：catalog.schema.table_name），可通过 ListCatalogs、ListSchemas、ListTables 接口获取
     */
     @SerializedName("TableName")
     @Expose
     private String TableName;
 
     /**
-    * 关联键
+    * 关联键（必填），列名可通过 GetTable 接口获取（返回 Table.Columns[].Name）；事实表中用于 join 特征表 primary key 的列名；事实表与特征表 PK 列名一致时填一个，不一致时数量需与特征表 PK 一致
     */
     @SerializedName("LookupKey")
     @Expose
     private String [] LookupKey;
 
     /**
-    * 时间戳关联键
+    * 时间戳关联键（可选，TimeSeries 特征表 / point-in-time join 时必填），列名可通过 GetTable 接口获取（返回 Table.Columns[].Name）；时序预测场景下若不指定，运行时默认使用事实表的 TimestampColumn
     */
     @SerializedName("TimestampLookupKey")
     @Expose
     private String TimestampLookupKey;
 
     /**
-    * 特征列名列表
+    * 特征列名列表，列名可通过 GetTable 接口获取（返回 Table.Columns[].Name）
     */
     @SerializedName("FeatureNames")
     @Expose
     private String [] FeatureNames;
 
     /**
-     * Get 特征表全名 
-     * @return TableName 特征表全名
+     * Get 特征表全名（必填，三段式：catalog.schema.table_name），可通过 ListCatalogs、ListSchemas、ListTables 接口获取 
+     * @return TableName 特征表全名（必填，三段式：catalog.schema.table_name），可通过 ListCatalogs、ListSchemas、ListTables 接口获取
      */
     public String getTableName() {
         return this.TableName;
     }
 
     /**
-     * Set 特征表全名
-     * @param TableName 特征表全名
+     * Set 特征表全名（必填，三段式：catalog.schema.table_name），可通过 ListCatalogs、ListSchemas、ListTables 接口获取
+     * @param TableName 特征表全名（必填，三段式：catalog.schema.table_name），可通过 ListCatalogs、ListSchemas、ListTables 接口获取
      */
     public void setTableName(String TableName) {
         this.TableName = TableName;
     }
 
     /**
-     * Get 关联键 
-     * @return LookupKey 关联键
+     * Get 关联键（必填），列名可通过 GetTable 接口获取（返回 Table.Columns[].Name）；事实表中用于 join 特征表 primary key 的列名；事实表与特征表 PK 列名一致时填一个，不一致时数量需与特征表 PK 一致 
+     * @return LookupKey 关联键（必填），列名可通过 GetTable 接口获取（返回 Table.Columns[].Name）；事实表中用于 join 特征表 primary key 的列名；事实表与特征表 PK 列名一致时填一个，不一致时数量需与特征表 PK 一致
      */
     public String [] getLookupKey() {
         return this.LookupKey;
     }
 
     /**
-     * Set 关联键
-     * @param LookupKey 关联键
+     * Set 关联键（必填），列名可通过 GetTable 接口获取（返回 Table.Columns[].Name）；事实表中用于 join 特征表 primary key 的列名；事实表与特征表 PK 列名一致时填一个，不一致时数量需与特征表 PK 一致
+     * @param LookupKey 关联键（必填），列名可通过 GetTable 接口获取（返回 Table.Columns[].Name）；事实表中用于 join 特征表 primary key 的列名；事实表与特征表 PK 列名一致时填一个，不一致时数量需与特征表 PK 一致
      */
     public void setLookupKey(String [] LookupKey) {
         this.LookupKey = LookupKey;
     }
 
     /**
-     * Get 时间戳关联键 
-     * @return TimestampLookupKey 时间戳关联键
+     * Get 时间戳关联键（可选，TimeSeries 特征表 / point-in-time join 时必填），列名可通过 GetTable 接口获取（返回 Table.Columns[].Name）；时序预测场景下若不指定，运行时默认使用事实表的 TimestampColumn 
+     * @return TimestampLookupKey 时间戳关联键（可选，TimeSeries 特征表 / point-in-time join 时必填），列名可通过 GetTable 接口获取（返回 Table.Columns[].Name）；时序预测场景下若不指定，运行时默认使用事实表的 TimestampColumn
      */
     public String getTimestampLookupKey() {
         return this.TimestampLookupKey;
     }
 
     /**
-     * Set 时间戳关联键
-     * @param TimestampLookupKey 时间戳关联键
+     * Set 时间戳关联键（可选，TimeSeries 特征表 / point-in-time join 时必填），列名可通过 GetTable 接口获取（返回 Table.Columns[].Name）；时序预测场景下若不指定，运行时默认使用事实表的 TimestampColumn
+     * @param TimestampLookupKey 时间戳关联键（可选，TimeSeries 特征表 / point-in-time join 时必填），列名可通过 GetTable 接口获取（返回 Table.Columns[].Name）；时序预测场景下若不指定，运行时默认使用事实表的 TimestampColumn
      */
     public void setTimestampLookupKey(String TimestampLookupKey) {
         this.TimestampLookupKey = TimestampLookupKey;
     }
 
     /**
-     * Get 特征列名列表 
-     * @return FeatureNames 特征列名列表
+     * Get 特征列名列表，列名可通过 GetTable 接口获取（返回 Table.Columns[].Name） 
+     * @return FeatureNames 特征列名列表，列名可通过 GetTable 接口获取（返回 Table.Columns[].Name）
      */
     public String [] getFeatureNames() {
         return this.FeatureNames;
     }
 
     /**
-     * Set 特征列名列表
-     * @param FeatureNames 特征列名列表
+     * Set 特征列名列表，列名可通过 GetTable 接口获取（返回 Table.Columns[].Name）
+     * @param FeatureNames 特征列名列表，列名可通过 GetTable 接口获取（返回 Table.Columns[].Name）
      */
     public void setFeatureNames(String [] FeatureNames) {
         this.FeatureNames = FeatureNames;

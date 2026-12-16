@@ -120,7 +120,7 @@ public class DescribeAccountResourcesItems extends AbstractModel {
     private Long Id;
 
     /**
-    * 资源名称
+    * <p>所属资源组名称</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("AreaName")
@@ -368,9 +368,9 @@ public class DescribeAccountResourcesItems extends AbstractModel {
     }
 
     /**
-     * Get 资源名称
+     * Get <p>所属资源组名称</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return AreaName 资源名称
+     * @return AreaName <p>所属资源组名称</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public String getAreaName() {
@@ -378,9 +378,9 @@ public class DescribeAccountResourcesItems extends AbstractModel {
     }
 
     /**
-     * Set 资源名称
+     * Set <p>所属资源组名称</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param AreaName 资源名称
+     * @param AreaName <p>所属资源组名称</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setAreaName(String AreaName) {

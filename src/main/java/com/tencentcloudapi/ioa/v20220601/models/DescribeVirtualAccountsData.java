@@ -64,7 +64,7 @@ public class DescribeVirtualAccountsData extends AbstractModel {
     private String GroupName;
 
     /**
-    * <p>关联服务器名称(只支持32位)</p>
+    * <p>账户 ID（只支持 32 位）</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("AccountId")
@@ -244,9 +244,9 @@ public class DescribeVirtualAccountsData extends AbstractModel {
     }
 
     /**
-     * Get <p>关联服务器名称(只支持32位)</p>
+     * Get <p>账户 ID（只支持 32 位）</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return AccountId <p>关联服务器名称(只支持32位)</p>
+     * @return AccountId <p>账户 ID（只支持 32 位）</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public Long getAccountId() {
@@ -254,9 +254,9 @@ public class DescribeVirtualAccountsData extends AbstractModel {
     }
 
     /**
-     * Set <p>关联服务器名称(只支持32位)</p>
+     * Set <p>账户 ID（只支持 32 位）</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param AccountId <p>关联服务器名称(只支持32位)</p>
+     * @param AccountId <p>账户 ID（只支持 32 位）</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setAccountId(Long AccountId) {

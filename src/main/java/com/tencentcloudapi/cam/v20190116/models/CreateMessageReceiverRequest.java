@@ -31,18 +31,18 @@ public class CreateMessageReceiverRequest extends AbstractModel {
     private String Name;
 
     /**
-    * <p>手机号国际区号，国内为86</p>
-    */
-    @SerializedName("CountryCode")
-    @Expose
-    private String CountryCode;
-
-    /**
     * <p>邮箱，例如：57<strong>*</strong>@qq.com</p>
     */
     @SerializedName("Email")
     @Expose
     private String Email;
+
+    /**
+    * <p>手机号国际区号，国内为86</p>
+    */
+    @SerializedName("CountryCode")
+    @Expose
+    private String CountryCode;
 
     /**
     * <p>手机号码, 例如：132****2492</p>
@@ -75,22 +75,6 @@ public class CreateMessageReceiverRequest extends AbstractModel {
     }
 
     /**
-     * Get <p>手机号国际区号，国内为86</p> 
-     * @return CountryCode <p>手机号国际区号，国内为86</p>
-     */
-    public String getCountryCode() {
-        return this.CountryCode;
-    }
-
-    /**
-     * Set <p>手机号国际区号，国内为86</p>
-     * @param CountryCode <p>手机号国际区号，国内为86</p>
-     */
-    public void setCountryCode(String CountryCode) {
-        this.CountryCode = CountryCode;
-    }
-
-    /**
      * Get <p>邮箱，例如：57<strong>*</strong>@qq.com</p> 
      * @return Email <p>邮箱，例如：57<strong>*</strong>@qq.com</p>
      */
@@ -104,6 +88,22 @@ public class CreateMessageReceiverRequest extends AbstractModel {
      */
     public void setEmail(String Email) {
         this.Email = Email;
+    }
+
+    /**
+     * Get <p>手机号国际区号，国内为86</p> 
+     * @return CountryCode <p>手机号国际区号，国内为86</p>
+     */
+    public String getCountryCode() {
+        return this.CountryCode;
+    }
+
+    /**
+     * Set <p>手机号国际区号，国内为86</p>
+     * @param CountryCode <p>手机号国际区号，国内为86</p>
+     */
+    public void setCountryCode(String CountryCode) {
+        this.CountryCode = CountryCode;
     }
 
     /**
@@ -149,11 +149,11 @@ public class CreateMessageReceiverRequest extends AbstractModel {
         if (source.Name != null) {
             this.Name = new String(source.Name);
         }
-        if (source.CountryCode != null) {
-            this.CountryCode = new String(source.CountryCode);
-        }
         if (source.Email != null) {
             this.Email = new String(source.Email);
+        }
+        if (source.CountryCode != null) {
+            this.CountryCode = new String(source.CountryCode);
         }
         if (source.PhoneNumber != null) {
             this.PhoneNumber = new String(source.PhoneNumber);
@@ -169,8 +169,8 @@ public class CreateMessageReceiverRequest extends AbstractModel {
      */
     public void toMap(HashMap<String, String> map, String prefix) {
         this.setParamSimple(map, prefix + "Name", this.Name);
-        this.setParamSimple(map, prefix + "CountryCode", this.CountryCode);
         this.setParamSimple(map, prefix + "Email", this.Email);
+        this.setParamSimple(map, prefix + "CountryCode", this.CountryCode);
         this.setParamSimple(map, prefix + "PhoneNumber", this.PhoneNumber);
         this.setParamSimple(map, prefix + "Remark", this.Remark);
 

@@ -24,69 +24,69 @@ import java.util.HashMap;
 public class DescribeDataRepositoryTasksRequest extends AbstractModel {
 
     /**
-    * 文件系统ID
+    * <p>文件系统ID</p>
     */
     @SerializedName("FileSystemId")
     @Expose
     private String FileSystemId;
 
     /**
-    * 偏移量
+    * <p>偏移量</p>
     */
     @SerializedName("Offset")
     @Expose
     private Long Offset;
 
     /**
-    * 最大返回数量
+    * <p>最大返回数量</p>
     */
     @SerializedName("Limit")
     @Expose
     private Long Limit;
 
     /**
-     * Get 文件系统ID 
-     * @return FileSystemId 文件系统ID
+     * Get <p>文件系统ID</p> 
+     * @return FileSystemId <p>文件系统ID</p>
      */
     public String getFileSystemId() {
         return this.FileSystemId;
     }
 
     /**
-     * Set 文件系统ID
-     * @param FileSystemId 文件系统ID
+     * Set <p>文件系统ID</p>
+     * @param FileSystemId <p>文件系统ID</p>
      */
     public void setFileSystemId(String FileSystemId) {
         this.FileSystemId = FileSystemId;
     }
 
     /**
-     * Get 偏移量 
-     * @return Offset 偏移量
+     * Get <p>偏移量</p> 
+     * @return Offset <p>偏移量</p>
      */
     public Long getOffset() {
         return this.Offset;
     }
 
     /**
-     * Set 偏移量
-     * @param Offset 偏移量
+     * Set <p>偏移量</p>
+     * @param Offset <p>偏移量</p>
      */
     public void setOffset(Long Offset) {
         this.Offset = Offset;
     }
 
     /**
-     * Get 最大返回数量 
-     * @return Limit 最大返回数量
+     * Get <p>最大返回数量</p> 
+     * @return Limit <p>最大返回数量</p>
      */
     public Long getLimit() {
         return this.Limit;
     }
 
     /**
-     * Set 最大返回数量
-     * @param Limit 最大返回数量
+     * Set <p>最大返回数量</p>
+     * @param Limit <p>最大返回数量</p>
      */
     public void setLimit(Long Limit) {
         this.Limit = Limit;

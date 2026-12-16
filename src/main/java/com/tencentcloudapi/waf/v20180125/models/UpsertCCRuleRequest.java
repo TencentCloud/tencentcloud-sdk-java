@@ -199,21 +199,21 @@ public class UpsertCCRuleRequest extends AbstractModel {
     private String Source;
 
     /**
-    * forever
+    * 定时任务类型：forever（永久生效）、TimedJob（定时执行）、CronJob（周期执行）
     */
     @SerializedName("JobType")
     @Expose
     private String JobType;
 
     /**
-    * 无
+    * 定时或周期任务时间配置
     */
     @SerializedName("JobDateTime")
     @Expose
     private JobDateTime JobDateTime;
 
     /**
-    * 0
+    * 规则过期时间（秒级Unix时间戳），0表示永不过期
     */
     @SerializedName("ExpireTime")
     @Expose
@@ -627,48 +627,48 @@ public class UpsertCCRuleRequest extends AbstractModel {
     }
 
     /**
-     * Get forever 
-     * @return JobType forever
+     * Get 定时任务类型：forever（永久生效）、TimedJob（定时执行）、CronJob（周期执行） 
+     * @return JobType 定时任务类型：forever（永久生效）、TimedJob（定时执行）、CronJob（周期执行）
      */
     public String getJobType() {
         return this.JobType;
     }
 
     /**
-     * Set forever
-     * @param JobType forever
+     * Set 定时任务类型：forever（永久生效）、TimedJob（定时执行）、CronJob（周期执行）
+     * @param JobType 定时任务类型：forever（永久生效）、TimedJob（定时执行）、CronJob（周期执行）
      */
     public void setJobType(String JobType) {
         this.JobType = JobType;
     }
 
     /**
-     * Get 无 
-     * @return JobDateTime 无
+     * Get 定时或周期任务时间配置 
+     * @return JobDateTime 定时或周期任务时间配置
      */
     public JobDateTime getJobDateTime() {
         return this.JobDateTime;
     }
 
     /**
-     * Set 无
-     * @param JobDateTime 无
+     * Set 定时或周期任务时间配置
+     * @param JobDateTime 定时或周期任务时间配置
      */
     public void setJobDateTime(JobDateTime JobDateTime) {
         this.JobDateTime = JobDateTime;
     }
 
     /**
-     * Get 0 
-     * @return ExpireTime 0
+     * Get 规则过期时间（秒级Unix时间戳），0表示永不过期 
+     * @return ExpireTime 规则过期时间（秒级Unix时间戳），0表示永不过期
      */
     public Long getExpireTime() {
         return this.ExpireTime;
     }
 
     /**
-     * Set 0
-     * @param ExpireTime 0
+     * Set 规则过期时间（秒级Unix时间戳），0表示永不过期
+     * @param ExpireTime 规则过期时间（秒级Unix时间戳），0表示永不过期
      */
     public void setExpireTime(Long ExpireTime) {
         this.ExpireTime = ExpireTime;

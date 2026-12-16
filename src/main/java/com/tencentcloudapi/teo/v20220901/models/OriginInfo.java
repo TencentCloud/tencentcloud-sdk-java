@@ -24,278 +24,181 @@ import java.util.HashMap;
 public class OriginInfo extends AbstractModel {
 
     /**
-    * 源站类型，取值有：
-<li>IP_DOMAIN：IPV4、IPV6 或域名类型源站；</li>
-<li>COS：腾讯云 COS 对象存储源站；</li>
-<li>AWS_S3：AWS S3 对象存储源站；</li>
-<li>ORIGIN_GROUP：源站组类型源站；</li>
-<li>VOD：云点播；</li>
-<li>SPACE：源站卸载，当前仅白名单开放；</li>
-<li>LB：负载均衡，当前仅白名单开放。</li>
+    * <p>源站类型，取值有：</p><li>IP_DOMAIN：IPV4、IPV6 或域名类型源站；</li><li>COS：腾讯云 COS 对象存储源站；</li><li>AWS_S3：AWS S3 对象存储源站；</li><li>ORIGIN_GROUP：源站组类型源站；</li><li>VOD：云点播；</li><li>SPACE：源站卸载，当前仅白名单开放；</li><li>LB：负载均衡，当前仅白名单开放。</li>
     */
     @SerializedName("OriginType")
     @Expose
     private String OriginType;
 
     /**
-    * 源站地址，根据 OriginType 的取值分为以下情况：
-<li>当 OriginType = IP_DOMAIN 时，该参数为 IPv4、IPv6 地址或域名；</li>
-<li>当 OriginType = COS 时，该参数为 COS 桶的访问域名；</li>
-<li>当 OriginType = AWS_S3，该参数为 S3 桶的访问域名；</li>
-<li>当 OriginType = ORIGIN_GROUP 时，该参数为源站组 ID；如果引用了其它站点的源站组，格式为{源站组 ID}@{ZoneID}。例如：og-testorigin@zone-38moq1z10wwwy；</li>
-<li>当 OriginType = VOD 时，该参数为云点播应用 ID；</li>
-<li>当 OriginType = LB 时，该参数为负载均衡实例 ID，该功能当前仅白名单开放；如果引用了其它站点的负载均衡，格式为{负载均衡 ID}@{ZoneID}。例如：lb-2rxpamcyqfzg@zone-38moq1z10wwwy；</li>
-<li>当 OriginType = SPACE 时，该参数为源站卸载空间 ID，该功能当前仅白名单开放。</li>
+    * <p>源站地址，根据 OriginType 的取值分为以下情况：</p><li>当 OriginType = IP_DOMAIN 时，该参数为 IPv4、IPv6 地址或域名；</li><li>当 OriginType = COS 时，该参数为 COS 桶的访问域名；</li><li>当 OriginType = AWS_S3，该参数为 S3 桶的访问域名；</li><li>当 OriginType = ORIGIN_GROUP 时，该参数为源站组 ID；支持跨站点引用其他站点的源站组 ID</li><li>当 OriginType = VOD 时，该参数为云点播应用 ID；</li><li>当 OriginType = LB 时，该参数为负载均衡实例 ID，该功能当前仅白名单开放；支持跨站点引用其他站点的负载均衡实例 ID；</li><li>当 OriginType = SPACE 时，该参数为源站卸载空间 ID，该功能当前仅白名单开放。</li>
     */
     @SerializedName("Origin")
     @Expose
     private String Origin;
 
     /**
-    * 备用源站组 ID，该参数仅在 OriginType = ORIGIN_GROUP 时生效，该字段为旧版能力，调用后控制台无法进行配置修改，如需使用请提交工单咨询。
+    * <p>备用源站组 ID，该参数仅在 OriginType = ORIGIN_GROUP 时生效，该字段为旧版能力，调用后控制台无法进行配置修改，如需使用请提交工单咨询。</p>
     */
     @SerializedName("BackupOrigin")
     @Expose
     private String BackupOrigin;
 
     /**
-    * 指定是否允许访问私有对象存储源站，该参数仅当源站类型 OriginType = COS 或 AWS_S3 时会生效，取值有：
-<li>on：使用私有鉴权；</li>
-<li>off：不使用私有鉴权。</li>不填写时，默认值为off。
+    * <p>指定是否允许访问私有对象存储源站，该参数仅当源站类型 OriginType = COS 或 AWS_S3 时会生效，取值有：</p><li>on：使用私有鉴权；</li><li>off：不使用私有鉴权。</li>不填写时，默认值为off。
     */
     @SerializedName("PrivateAccess")
     @Expose
     private String PrivateAccess;
 
     /**
-    * 私有鉴权使用参数，该参数仅当源站类型 PrivateAccess = on 时会生效。
+    * <p>私有鉴权使用参数，该参数仅当源站类型 PrivateAccess = on 时会生效。</p>
     */
     @SerializedName("PrivateParameters")
     @Expose
     private PrivateParameter [] PrivateParameters;
 
     /**
-    * 自定义回源 HOST 头，该参数仅当 OriginType = IP_DOMAIN 时生效。当 OriginType 是其它类型源站时，不需要传入该参数，否则会报错。
-当 OriginType = COS 或 AWS_S3 时，回源 HOST 头将与源站域名保持一致。
-当 OriginType = ORIGIN_GROUP 时，回源 HOST 头遵循源站组内配置，如果没有配置则默认为加速域名。
-当 OriginType = VOD 或 SPACE 时，无需配置该头部，按对应的回源域名生效。
+    * <p>自定义回源 HOST 头，该参数仅当 OriginType = IP_DOMAIN 时生效。当 OriginType 是其它类型源站时，不需要传入该参数，否则会报错。<br>当 OriginType = COS 或 AWS_S3 时，回源 HOST 头将与源站域名保持一致。<br>当 OriginType = ORIGIN_GROUP 时，回源 HOST 头遵循源站组内配置，如果没有配置则默认为加速域名。<br>当 OriginType = VOD 或 SPACE 时，无需配置该头部，按对应的回源域名生效。</p>
     */
     @SerializedName("HostHeader")
     @Expose
     private String HostHeader;
 
     /**
-    * VODEO 子应用 ID。该参数当 OriginType = VODEO 时必填。
+    * <p>VODEO 子应用 ID。该参数当 OriginType = VODEO 时必填。</p>
     */
     @SerializedName("VodeoSubAppId")
     @Expose
     private Long VodeoSubAppId;
 
     /**
-    * VODEO 分发范围，该参数当 OriginType = VODEO 时必填。取值有： 
-<li>All：当前应用下所有存储桶；</li> 
-<li>Bucket：指定的某一个存储桶。</li>
+    * <p>VODEO 分发范围，该参数当 OriginType = VODEO 时必填。取值有： </p><li>All：当前应用下所有存储桶；</li> <li>Bucket：指定的某一个存储桶。</li>
     */
     @SerializedName("VodeoDistributionRange")
     @Expose
     private String VodeoDistributionRange;
 
     /**
-    * VODEO 存储桶 ID，该参数当 OriginType = VODEO 且 VodeoDistributionRange = Bucket 时必填。
+    * <p>VODEO 存储桶 ID，该参数当 OriginType = VODEO 且 VodeoDistributionRange = Bucket 时必填。</p>
     */
     @SerializedName("VodeoBucketId")
     @Expose
     private String VodeoBucketId;
 
     /**
-    * 云点播回源范围，该参数当 OriginType = VOD 时生效。取值有：<li>all：当前源站对应的云点播应用内所有文件；</li><li>bucket：当前源站对应的云点播应用下指定某一个存储桶内的文件，通过参数 VodBucketId 来指定存储桶。</li>不填写时，默认值为 all。
+    * <p>云点播回源范围，该参数当 OriginType = VOD 时生效。取值有：<li>all：当前源站对应的云点播应用内所有文件；</li><li>bucket：当前源站对应的云点播应用下指定某一个存储桶内的文件，通过参数 VodBucketId 来指定存储桶。</li>不填写时，默认值为 all。</p>
     */
     @SerializedName("VodOriginScope")
     @Expose
     private String VodOriginScope;
 
     /**
-    * VOD 存储桶 ID，该参数当 OriginType = VOD 且 VodOriginScope = bucket 时必填。数据来源：云点播专业版应用下存储桶的存储 ID 。
+    * <p>VOD 存储桶 ID，该参数当 OriginType = VOD 且 VodOriginScope = bucket 时必填。数据来源：云点播专业版应用下存储桶的存储 ID 。</p>
     */
     @SerializedName("VodBucketId")
     @Expose
     private String VodBucketId;
 
     /**
-     * Get 源站类型，取值有：
-<li>IP_DOMAIN：IPV4、IPV6 或域名类型源站；</li>
-<li>COS：腾讯云 COS 对象存储源站；</li>
-<li>AWS_S3：AWS S3 对象存储源站；</li>
-<li>ORIGIN_GROUP：源站组类型源站；</li>
-<li>VOD：云点播；</li>
-<li>SPACE：源站卸载，当前仅白名单开放；</li>
-<li>LB：负载均衡，当前仅白名单开放。</li> 
-     * @return OriginType 源站类型，取值有：
-<li>IP_DOMAIN：IPV4、IPV6 或域名类型源站；</li>
-<li>COS：腾讯云 COS 对象存储源站；</li>
-<li>AWS_S3：AWS S3 对象存储源站；</li>
-<li>ORIGIN_GROUP：源站组类型源站；</li>
-<li>VOD：云点播；</li>
-<li>SPACE：源站卸载，当前仅白名单开放；</li>
-<li>LB：负载均衡，当前仅白名单开放。</li>
+     * Get <p>源站类型，取值有：</p><li>IP_DOMAIN：IPV4、IPV6 或域名类型源站；</li><li>COS：腾讯云 COS 对象存储源站；</li><li>AWS_S3：AWS S3 对象存储源站；</li><li>ORIGIN_GROUP：源站组类型源站；</li><li>VOD：云点播；</li><li>SPACE：源站卸载，当前仅白名单开放；</li><li>LB：负载均衡，当前仅白名单开放。</li> 
+     * @return OriginType <p>源站类型，取值有：</p><li>IP_DOMAIN：IPV4、IPV6 或域名类型源站；</li><li>COS：腾讯云 COS 对象存储源站；</li><li>AWS_S3：AWS S3 对象存储源站；</li><li>ORIGIN_GROUP：源站组类型源站；</li><li>VOD：云点播；</li><li>SPACE：源站卸载，当前仅白名单开放；</li><li>LB：负载均衡，当前仅白名单开放。</li>
      */
     public String getOriginType() {
         return this.OriginType;
     }
 
     /**
-     * Set 源站类型，取值有：
-<li>IP_DOMAIN：IPV4、IPV6 或域名类型源站；</li>
-<li>COS：腾讯云 COS 对象存储源站；</li>
-<li>AWS_S3：AWS S3 对象存储源站；</li>
-<li>ORIGIN_GROUP：源站组类型源站；</li>
-<li>VOD：云点播；</li>
-<li>SPACE：源站卸载，当前仅白名单开放；</li>
-<li>LB：负载均衡，当前仅白名单开放。</li>
-     * @param OriginType 源站类型，取值有：
-<li>IP_DOMAIN：IPV4、IPV6 或域名类型源站；</li>
-<li>COS：腾讯云 COS 对象存储源站；</li>
-<li>AWS_S3：AWS S3 对象存储源站；</li>
-<li>ORIGIN_GROUP：源站组类型源站；</li>
-<li>VOD：云点播；</li>
-<li>SPACE：源站卸载，当前仅白名单开放；</li>
-<li>LB：负载均衡，当前仅白名单开放。</li>
+     * Set <p>源站类型，取值有：</p><li>IP_DOMAIN：IPV4、IPV6 或域名类型源站；</li><li>COS：腾讯云 COS 对象存储源站；</li><li>AWS_S3：AWS S3 对象存储源站；</li><li>ORIGIN_GROUP：源站组类型源站；</li><li>VOD：云点播；</li><li>SPACE：源站卸载，当前仅白名单开放；</li><li>LB：负载均衡，当前仅白名单开放。</li>
+     * @param OriginType <p>源站类型，取值有：</p><li>IP_DOMAIN：IPV4、IPV6 或域名类型源站；</li><li>COS：腾讯云 COS 对象存储源站；</li><li>AWS_S3：AWS S3 对象存储源站；</li><li>ORIGIN_GROUP：源站组类型源站；</li><li>VOD：云点播；</li><li>SPACE：源站卸载，当前仅白名单开放；</li><li>LB：负载均衡，当前仅白名单开放。</li>
      */
     public void setOriginType(String OriginType) {
         this.OriginType = OriginType;
     }
 
     /**
-     * Get 源站地址，根据 OriginType 的取值分为以下情况：
-<li>当 OriginType = IP_DOMAIN 时，该参数为 IPv4、IPv6 地址或域名；</li>
-<li>当 OriginType = COS 时，该参数为 COS 桶的访问域名；</li>
-<li>当 OriginType = AWS_S3，该参数为 S3 桶的访问域名；</li>
-<li>当 OriginType = ORIGIN_GROUP 时，该参数为源站组 ID；如果引用了其它站点的源站组，格式为{源站组 ID}@{ZoneID}。例如：og-testorigin@zone-38moq1z10wwwy；</li>
-<li>当 OriginType = VOD 时，该参数为云点播应用 ID；</li>
-<li>当 OriginType = LB 时，该参数为负载均衡实例 ID，该功能当前仅白名单开放；如果引用了其它站点的负载均衡，格式为{负载均衡 ID}@{ZoneID}。例如：lb-2rxpamcyqfzg@zone-38moq1z10wwwy；</li>
-<li>当 OriginType = SPACE 时，该参数为源站卸载空间 ID，该功能当前仅白名单开放。</li> 
-     * @return Origin 源站地址，根据 OriginType 的取值分为以下情况：
-<li>当 OriginType = IP_DOMAIN 时，该参数为 IPv4、IPv6 地址或域名；</li>
-<li>当 OriginType = COS 时，该参数为 COS 桶的访问域名；</li>
-<li>当 OriginType = AWS_S3，该参数为 S3 桶的访问域名；</li>
-<li>当 OriginType = ORIGIN_GROUP 时，该参数为源站组 ID；如果引用了其它站点的源站组，格式为{源站组 ID}@{ZoneID}。例如：og-testorigin@zone-38moq1z10wwwy；</li>
-<li>当 OriginType = VOD 时，该参数为云点播应用 ID；</li>
-<li>当 OriginType = LB 时，该参数为负载均衡实例 ID，该功能当前仅白名单开放；如果引用了其它站点的负载均衡，格式为{负载均衡 ID}@{ZoneID}。例如：lb-2rxpamcyqfzg@zone-38moq1z10wwwy；</li>
-<li>当 OriginType = SPACE 时，该参数为源站卸载空间 ID，该功能当前仅白名单开放。</li>
+     * Get <p>源站地址，根据 OriginType 的取值分为以下情况：</p><li>当 OriginType = IP_DOMAIN 时，该参数为 IPv4、IPv6 地址或域名；</li><li>当 OriginType = COS 时，该参数为 COS 桶的访问域名；</li><li>当 OriginType = AWS_S3，该参数为 S3 桶的访问域名；</li><li>当 OriginType = ORIGIN_GROUP 时，该参数为源站组 ID；支持跨站点引用其他站点的源站组 ID</li><li>当 OriginType = VOD 时，该参数为云点播应用 ID；</li><li>当 OriginType = LB 时，该参数为负载均衡实例 ID，该功能当前仅白名单开放；支持跨站点引用其他站点的负载均衡实例 ID；</li><li>当 OriginType = SPACE 时，该参数为源站卸载空间 ID，该功能当前仅白名单开放。</li> 
+     * @return Origin <p>源站地址，根据 OriginType 的取值分为以下情况：</p><li>当 OriginType = IP_DOMAIN 时，该参数为 IPv4、IPv6 地址或域名；</li><li>当 OriginType = COS 时，该参数为 COS 桶的访问域名；</li><li>当 OriginType = AWS_S3，该参数为 S3 桶的访问域名；</li><li>当 OriginType = ORIGIN_GROUP 时，该参数为源站组 ID；支持跨站点引用其他站点的源站组 ID</li><li>当 OriginType = VOD 时，该参数为云点播应用 ID；</li><li>当 OriginType = LB 时，该参数为负载均衡实例 ID，该功能当前仅白名单开放；支持跨站点引用其他站点的负载均衡实例 ID；</li><li>当 OriginType = SPACE 时，该参数为源站卸载空间 ID，该功能当前仅白名单开放。</li>
      */
     public String getOrigin() {
         return this.Origin;
     }
 
     /**
-     * Set 源站地址，根据 OriginType 的取值分为以下情况：
-<li>当 OriginType = IP_DOMAIN 时，该参数为 IPv4、IPv6 地址或域名；</li>
-<li>当 OriginType = COS 时，该参数为 COS 桶的访问域名；</li>
-<li>当 OriginType = AWS_S3，该参数为 S3 桶的访问域名；</li>
-<li>当 OriginType = ORIGIN_GROUP 时，该参数为源站组 ID；如果引用了其它站点的源站组，格式为{源站组 ID}@{ZoneID}。例如：og-testorigin@zone-38moq1z10wwwy；</li>
-<li>当 OriginType = VOD 时，该参数为云点播应用 ID；</li>
-<li>当 OriginType = LB 时，该参数为负载均衡实例 ID，该功能当前仅白名单开放；如果引用了其它站点的负载均衡，格式为{负载均衡 ID}@{ZoneID}。例如：lb-2rxpamcyqfzg@zone-38moq1z10wwwy；</li>
-<li>当 OriginType = SPACE 时，该参数为源站卸载空间 ID，该功能当前仅白名单开放。</li>
-     * @param Origin 源站地址，根据 OriginType 的取值分为以下情况：
-<li>当 OriginType = IP_DOMAIN 时，该参数为 IPv4、IPv6 地址或域名；</li>
-<li>当 OriginType = COS 时，该参数为 COS 桶的访问域名；</li>
-<li>当 OriginType = AWS_S3，该参数为 S3 桶的访问域名；</li>
-<li>当 OriginType = ORIGIN_GROUP 时，该参数为源站组 ID；如果引用了其它站点的源站组，格式为{源站组 ID}@{ZoneID}。例如：og-testorigin@zone-38moq1z10wwwy；</li>
-<li>当 OriginType = VOD 时，该参数为云点播应用 ID；</li>
-<li>当 OriginType = LB 时，该参数为负载均衡实例 ID，该功能当前仅白名单开放；如果引用了其它站点的负载均衡，格式为{负载均衡 ID}@{ZoneID}。例如：lb-2rxpamcyqfzg@zone-38moq1z10wwwy；</li>
-<li>当 OriginType = SPACE 时，该参数为源站卸载空间 ID，该功能当前仅白名单开放。</li>
+     * Set <p>源站地址，根据 OriginType 的取值分为以下情况：</p><li>当 OriginType = IP_DOMAIN 时，该参数为 IPv4、IPv6 地址或域名；</li><li>当 OriginType = COS 时，该参数为 COS 桶的访问域名；</li><li>当 OriginType = AWS_S3，该参数为 S3 桶的访问域名；</li><li>当 OriginType = ORIGIN_GROUP 时，该参数为源站组 ID；支持跨站点引用其他站点的源站组 ID</li><li>当 OriginType = VOD 时，该参数为云点播应用 ID；</li><li>当 OriginType = LB 时，该参数为负载均衡实例 ID，该功能当前仅白名单开放；支持跨站点引用其他站点的负载均衡实例 ID；</li><li>当 OriginType = SPACE 时，该参数为源站卸载空间 ID，该功能当前仅白名单开放。</li>
+     * @param Origin <p>源站地址，根据 OriginType 的取值分为以下情况：</p><li>当 OriginType = IP_DOMAIN 时，该参数为 IPv4、IPv6 地址或域名；</li><li>当 OriginType = COS 时，该参数为 COS 桶的访问域名；</li><li>当 OriginType = AWS_S3，该参数为 S3 桶的访问域名；</li><li>当 OriginType = ORIGIN_GROUP 时，该参数为源站组 ID；支持跨站点引用其他站点的源站组 ID</li><li>当 OriginType = VOD 时，该参数为云点播应用 ID；</li><li>当 OriginType = LB 时，该参数为负载均衡实例 ID，该功能当前仅白名单开放；支持跨站点引用其他站点的负载均衡实例 ID；</li><li>当 OriginType = SPACE 时，该参数为源站卸载空间 ID，该功能当前仅白名单开放。</li>
      */
     public void setOrigin(String Origin) {
         this.Origin = Origin;
     }
 
     /**
-     * Get 备用源站组 ID，该参数仅在 OriginType = ORIGIN_GROUP 时生效，该字段为旧版能力，调用后控制台无法进行配置修改，如需使用请提交工单咨询。 
-     * @return BackupOrigin 备用源站组 ID，该参数仅在 OriginType = ORIGIN_GROUP 时生效，该字段为旧版能力，调用后控制台无法进行配置修改，如需使用请提交工单咨询。
+     * Get <p>备用源站组 ID，该参数仅在 OriginType = ORIGIN_GROUP 时生效，该字段为旧版能力，调用后控制台无法进行配置修改，如需使用请提交工单咨询。</p> 
+     * @return BackupOrigin <p>备用源站组 ID，该参数仅在 OriginType = ORIGIN_GROUP 时生效，该字段为旧版能力，调用后控制台无法进行配置修改，如需使用请提交工单咨询。</p>
      */
     public String getBackupOrigin() {
         return this.BackupOrigin;
     }
 
     /**
-     * Set 备用源站组 ID，该参数仅在 OriginType = ORIGIN_GROUP 时生效，该字段为旧版能力，调用后控制台无法进行配置修改，如需使用请提交工单咨询。
-     * @param BackupOrigin 备用源站组 ID，该参数仅在 OriginType = ORIGIN_GROUP 时生效，该字段为旧版能力，调用后控制台无法进行配置修改，如需使用请提交工单咨询。
+     * Set <p>备用源站组 ID，该参数仅在 OriginType = ORIGIN_GROUP 时生效，该字段为旧版能力，调用后控制台无法进行配置修改，如需使用请提交工单咨询。</p>
+     * @param BackupOrigin <p>备用源站组 ID，该参数仅在 OriginType = ORIGIN_GROUP 时生效，该字段为旧版能力，调用后控制台无法进行配置修改，如需使用请提交工单咨询。</p>
      */
     public void setBackupOrigin(String BackupOrigin) {
         this.BackupOrigin = BackupOrigin;
     }
 
     /**
-     * Get 指定是否允许访问私有对象存储源站，该参数仅当源站类型 OriginType = COS 或 AWS_S3 时会生效，取值有：
-<li>on：使用私有鉴权；</li>
-<li>off：不使用私有鉴权。</li>不填写时，默认值为off。 
-     * @return PrivateAccess 指定是否允许访问私有对象存储源站，该参数仅当源站类型 OriginType = COS 或 AWS_S3 时会生效，取值有：
-<li>on：使用私有鉴权；</li>
-<li>off：不使用私有鉴权。</li>不填写时，默认值为off。
+     * Get <p>指定是否允许访问私有对象存储源站，该参数仅当源站类型 OriginType = COS 或 AWS_S3 时会生效，取值有：</p><li>on：使用私有鉴权；</li><li>off：不使用私有鉴权。</li>不填写时，默认值为off。 
+     * @return PrivateAccess <p>指定是否允许访问私有对象存储源站，该参数仅当源站类型 OriginType = COS 或 AWS_S3 时会生效，取值有：</p><li>on：使用私有鉴权；</li><li>off：不使用私有鉴权。</li>不填写时，默认值为off。
      */
     public String getPrivateAccess() {
         return this.PrivateAccess;
     }
 
     /**
-     * Set 指定是否允许访问私有对象存储源站，该参数仅当源站类型 OriginType = COS 或 AWS_S3 时会生效，取值有：
-<li>on：使用私有鉴权；</li>
-<li>off：不使用私有鉴权。</li>不填写时，默认值为off。
-     * @param PrivateAccess 指定是否允许访问私有对象存储源站，该参数仅当源站类型 OriginType = COS 或 AWS_S3 时会生效，取值有：
-<li>on：使用私有鉴权；</li>
-<li>off：不使用私有鉴权。</li>不填写时，默认值为off。
+     * Set <p>指定是否允许访问私有对象存储源站，该参数仅当源站类型 OriginType = COS 或 AWS_S3 时会生效，取值有：</p><li>on：使用私有鉴权；</li><li>off：不使用私有鉴权。</li>不填写时，默认值为off。
+     * @param PrivateAccess <p>指定是否允许访问私有对象存储源站，该参数仅当源站类型 OriginType = COS 或 AWS_S3 时会生效，取值有：</p><li>on：使用私有鉴权；</li><li>off：不使用私有鉴权。</li>不填写时，默认值为off。
      */
     public void setPrivateAccess(String PrivateAccess) {
         this.PrivateAccess = PrivateAccess;
     }
 
     /**
-     * Get 私有鉴权使用参数，该参数仅当源站类型 PrivateAccess = on 时会生效。 
-     * @return PrivateParameters 私有鉴权使用参数，该参数仅当源站类型 PrivateAccess = on 时会生效。
+     * Get <p>私有鉴权使用参数，该参数仅当源站类型 PrivateAccess = on 时会生效。</p> 
+     * @return PrivateParameters <p>私有鉴权使用参数，该参数仅当源站类型 PrivateAccess = on 时会生效。</p>
      */
     public PrivateParameter [] getPrivateParameters() {
         return this.PrivateParameters;
     }
 
     /**
-     * Set 私有鉴权使用参数，该参数仅当源站类型 PrivateAccess = on 时会生效。
-     * @param PrivateParameters 私有鉴权使用参数，该参数仅当源站类型 PrivateAccess = on 时会生效。
+     * Set <p>私有鉴权使用参数，该参数仅当源站类型 PrivateAccess = on 时会生效。</p>
+     * @param PrivateParameters <p>私有鉴权使用参数，该参数仅当源站类型 PrivateAccess = on 时会生效。</p>
      */
     public void setPrivateParameters(PrivateParameter [] PrivateParameters) {
         this.PrivateParameters = PrivateParameters;
     }
 
     /**
-     * Get 自定义回源 HOST 头，该参数仅当 OriginType = IP_DOMAIN 时生效。当 OriginType 是其它类型源站时，不需要传入该参数，否则会报错。
-当 OriginType = COS 或 AWS_S3 时，回源 HOST 头将与源站域名保持一致。
-当 OriginType = ORIGIN_GROUP 时，回源 HOST 头遵循源站组内配置，如果没有配置则默认为加速域名。
-当 OriginType = VOD 或 SPACE 时，无需配置该头部，按对应的回源域名生效。 
-     * @return HostHeader 自定义回源 HOST 头，该参数仅当 OriginType = IP_DOMAIN 时生效。当 OriginType 是其它类型源站时，不需要传入该参数，否则会报错。
-当 OriginType = COS 或 AWS_S3 时，回源 HOST 头将与源站域名保持一致。
-当 OriginType = ORIGIN_GROUP 时，回源 HOST 头遵循源站组内配置，如果没有配置则默认为加速域名。
-当 OriginType = VOD 或 SPACE 时，无需配置该头部，按对应的回源域名生效。
+     * Get <p>自定义回源 HOST 头，该参数仅当 OriginType = IP_DOMAIN 时生效。当 OriginType 是其它类型源站时，不需要传入该参数，否则会报错。<br>当 OriginType = COS 或 AWS_S3 时，回源 HOST 头将与源站域名保持一致。<br>当 OriginType = ORIGIN_GROUP 时，回源 HOST 头遵循源站组内配置，如果没有配置则默认为加速域名。<br>当 OriginType = VOD 或 SPACE 时，无需配置该头部，按对应的回源域名生效。</p> 
+     * @return HostHeader <p>自定义回源 HOST 头，该参数仅当 OriginType = IP_DOMAIN 时生效。当 OriginType 是其它类型源站时，不需要传入该参数，否则会报错。<br>当 OriginType = COS 或 AWS_S3 时，回源 HOST 头将与源站域名保持一致。<br>当 OriginType = ORIGIN_GROUP 时，回源 HOST 头遵循源站组内配置，如果没有配置则默认为加速域名。<br>当 OriginType = VOD 或 SPACE 时，无需配置该头部，按对应的回源域名生效。</p>
      */
     public String getHostHeader() {
         return this.HostHeader;
     }
 
     /**
-     * Set 自定义回源 HOST 头，该参数仅当 OriginType = IP_DOMAIN 时生效。当 OriginType 是其它类型源站时，不需要传入该参数，否则会报错。
-当 OriginType = COS 或 AWS_S3 时，回源 HOST 头将与源站域名保持一致。
-当 OriginType = ORIGIN_GROUP 时，回源 HOST 头遵循源站组内配置，如果没有配置则默认为加速域名。
-当 OriginType = VOD 或 SPACE 时，无需配置该头部，按对应的回源域名生效。
-     * @param HostHeader 自定义回源 HOST 头，该参数仅当 OriginType = IP_DOMAIN 时生效。当 OriginType 是其它类型源站时，不需要传入该参数，否则会报错。
-当 OriginType = COS 或 AWS_S3 时，回源 HOST 头将与源站域名保持一致。
-当 OriginType = ORIGIN_GROUP 时，回源 HOST 头遵循源站组内配置，如果没有配置则默认为加速域名。
-当 OriginType = VOD 或 SPACE 时，无需配置该头部，按对应的回源域名生效。
+     * Set <p>自定义回源 HOST 头，该参数仅当 OriginType = IP_DOMAIN 时生效。当 OriginType 是其它类型源站时，不需要传入该参数，否则会报错。<br>当 OriginType = COS 或 AWS_S3 时，回源 HOST 头将与源站域名保持一致。<br>当 OriginType = ORIGIN_GROUP 时，回源 HOST 头遵循源站组内配置，如果没有配置则默认为加速域名。<br>当 OriginType = VOD 或 SPACE 时，无需配置该头部，按对应的回源域名生效。</p>
+     * @param HostHeader <p>自定义回源 HOST 头，该参数仅当 OriginType = IP_DOMAIN 时生效。当 OriginType 是其它类型源站时，不需要传入该参数，否则会报错。<br>当 OriginType = COS 或 AWS_S3 时，回源 HOST 头将与源站域名保持一致。<br>当 OriginType = ORIGIN_GROUP 时，回源 HOST 头遵循源站组内配置，如果没有配置则默认为加速域名。<br>当 OriginType = VOD 或 SPACE 时，无需配置该头部，按对应的回源域名生效。</p>
      */
     public void setHostHeader(String HostHeader) {
         this.HostHeader = HostHeader;
     }
 
     /**
-     * Get VODEO 子应用 ID。该参数当 OriginType = VODEO 时必填。 
-     * @return VodeoSubAppId VODEO 子应用 ID。该参数当 OriginType = VODEO 时必填。
+     * Get <p>VODEO 子应用 ID。该参数当 OriginType = VODEO 时必填。</p> 
+     * @return VodeoSubAppId <p>VODEO 子应用 ID。该参数当 OriginType = VODEO 时必填。</p>
      * @deprecated
      */
     @Deprecated
@@ -304,8 +207,8 @@ public class OriginInfo extends AbstractModel {
     }
 
     /**
-     * Set VODEO 子应用 ID。该参数当 OriginType = VODEO 时必填。
-     * @param VodeoSubAppId VODEO 子应用 ID。该参数当 OriginType = VODEO 时必填。
+     * Set <p>VODEO 子应用 ID。该参数当 OriginType = VODEO 时必填。</p>
+     * @param VodeoSubAppId <p>VODEO 子应用 ID。该参数当 OriginType = VODEO 时必填。</p>
      * @deprecated
      */
     @Deprecated
@@ -314,12 +217,8 @@ public class OriginInfo extends AbstractModel {
     }
 
     /**
-     * Get VODEO 分发范围，该参数当 OriginType = VODEO 时必填。取值有： 
-<li>All：当前应用下所有存储桶；</li> 
-<li>Bucket：指定的某一个存储桶。</li> 
-     * @return VodeoDistributionRange VODEO 分发范围，该参数当 OriginType = VODEO 时必填。取值有： 
-<li>All：当前应用下所有存储桶；</li> 
-<li>Bucket：指定的某一个存储桶。</li>
+     * Get <p>VODEO 分发范围，该参数当 OriginType = VODEO 时必填。取值有： </p><li>All：当前应用下所有存储桶；</li> <li>Bucket：指定的某一个存储桶。</li> 
+     * @return VodeoDistributionRange <p>VODEO 分发范围，该参数当 OriginType = VODEO 时必填。取值有： </p><li>All：当前应用下所有存储桶；</li> <li>Bucket：指定的某一个存储桶。</li>
      * @deprecated
      */
     @Deprecated
@@ -328,12 +227,8 @@ public class OriginInfo extends AbstractModel {
     }
 
     /**
-     * Set VODEO 分发范围，该参数当 OriginType = VODEO 时必填。取值有： 
-<li>All：当前应用下所有存储桶；</li> 
-<li>Bucket：指定的某一个存储桶。</li>
-     * @param VodeoDistributionRange VODEO 分发范围，该参数当 OriginType = VODEO 时必填。取值有： 
-<li>All：当前应用下所有存储桶；</li> 
-<li>Bucket：指定的某一个存储桶。</li>
+     * Set <p>VODEO 分发范围，该参数当 OriginType = VODEO 时必填。取值有： </p><li>All：当前应用下所有存储桶；</li> <li>Bucket：指定的某一个存储桶。</li>
+     * @param VodeoDistributionRange <p>VODEO 分发范围，该参数当 OriginType = VODEO 时必填。取值有： </p><li>All：当前应用下所有存储桶；</li> <li>Bucket：指定的某一个存储桶。</li>
      * @deprecated
      */
     @Deprecated
@@ -342,8 +237,8 @@ public class OriginInfo extends AbstractModel {
     }
 
     /**
-     * Get VODEO 存储桶 ID，该参数当 OriginType = VODEO 且 VodeoDistributionRange = Bucket 时必填。 
-     * @return VodeoBucketId VODEO 存储桶 ID，该参数当 OriginType = VODEO 且 VodeoDistributionRange = Bucket 时必填。
+     * Get <p>VODEO 存储桶 ID，该参数当 OriginType = VODEO 且 VodeoDistributionRange = Bucket 时必填。</p> 
+     * @return VodeoBucketId <p>VODEO 存储桶 ID，该参数当 OriginType = VODEO 且 VodeoDistributionRange = Bucket 时必填。</p>
      * @deprecated
      */
     @Deprecated
@@ -352,8 +247,8 @@ public class OriginInfo extends AbstractModel {
     }
 
     /**
-     * Set VODEO 存储桶 ID，该参数当 OriginType = VODEO 且 VodeoDistributionRange = Bucket 时必填。
-     * @param VodeoBucketId VODEO 存储桶 ID，该参数当 OriginType = VODEO 且 VodeoDistributionRange = Bucket 时必填。
+     * Set <p>VODEO 存储桶 ID，该参数当 OriginType = VODEO 且 VodeoDistributionRange = Bucket 时必填。</p>
+     * @param VodeoBucketId <p>VODEO 存储桶 ID，该参数当 OriginType = VODEO 且 VodeoDistributionRange = Bucket 时必填。</p>
      * @deprecated
      */
     @Deprecated
@@ -362,32 +257,32 @@ public class OriginInfo extends AbstractModel {
     }
 
     /**
-     * Get 云点播回源范围，该参数当 OriginType = VOD 时生效。取值有：<li>all：当前源站对应的云点播应用内所有文件；</li><li>bucket：当前源站对应的云点播应用下指定某一个存储桶内的文件，通过参数 VodBucketId 来指定存储桶。</li>不填写时，默认值为 all。 
-     * @return VodOriginScope 云点播回源范围，该参数当 OriginType = VOD 时生效。取值有：<li>all：当前源站对应的云点播应用内所有文件；</li><li>bucket：当前源站对应的云点播应用下指定某一个存储桶内的文件，通过参数 VodBucketId 来指定存储桶。</li>不填写时，默认值为 all。
+     * Get <p>云点播回源范围，该参数当 OriginType = VOD 时生效。取值有：<li>all：当前源站对应的云点播应用内所有文件；</li><li>bucket：当前源站对应的云点播应用下指定某一个存储桶内的文件，通过参数 VodBucketId 来指定存储桶。</li>不填写时，默认值为 all。</p> 
+     * @return VodOriginScope <p>云点播回源范围，该参数当 OriginType = VOD 时生效。取值有：<li>all：当前源站对应的云点播应用内所有文件；</li><li>bucket：当前源站对应的云点播应用下指定某一个存储桶内的文件，通过参数 VodBucketId 来指定存储桶。</li>不填写时，默认值为 all。</p>
      */
     public String getVodOriginScope() {
         return this.VodOriginScope;
     }
 
     /**
-     * Set 云点播回源范围，该参数当 OriginType = VOD 时生效。取值有：<li>all：当前源站对应的云点播应用内所有文件；</li><li>bucket：当前源站对应的云点播应用下指定某一个存储桶内的文件，通过参数 VodBucketId 来指定存储桶。</li>不填写时，默认值为 all。
-     * @param VodOriginScope 云点播回源范围，该参数当 OriginType = VOD 时生效。取值有：<li>all：当前源站对应的云点播应用内所有文件；</li><li>bucket：当前源站对应的云点播应用下指定某一个存储桶内的文件，通过参数 VodBucketId 来指定存储桶。</li>不填写时，默认值为 all。
+     * Set <p>云点播回源范围，该参数当 OriginType = VOD 时生效。取值有：<li>all：当前源站对应的云点播应用内所有文件；</li><li>bucket：当前源站对应的云点播应用下指定某一个存储桶内的文件，通过参数 VodBucketId 来指定存储桶。</li>不填写时，默认值为 all。</p>
+     * @param VodOriginScope <p>云点播回源范围，该参数当 OriginType = VOD 时生效。取值有：<li>all：当前源站对应的云点播应用内所有文件；</li><li>bucket：当前源站对应的云点播应用下指定某一个存储桶内的文件，通过参数 VodBucketId 来指定存储桶。</li>不填写时，默认值为 all。</p>
      */
     public void setVodOriginScope(String VodOriginScope) {
         this.VodOriginScope = VodOriginScope;
     }
 
     /**
-     * Get VOD 存储桶 ID，该参数当 OriginType = VOD 且 VodOriginScope = bucket 时必填。数据来源：云点播专业版应用下存储桶的存储 ID 。 
-     * @return VodBucketId VOD 存储桶 ID，该参数当 OriginType = VOD 且 VodOriginScope = bucket 时必填。数据来源：云点播专业版应用下存储桶的存储 ID 。
+     * Get <p>VOD 存储桶 ID，该参数当 OriginType = VOD 且 VodOriginScope = bucket 时必填。数据来源：云点播专业版应用下存储桶的存储 ID 。</p> 
+     * @return VodBucketId <p>VOD 存储桶 ID，该参数当 OriginType = VOD 且 VodOriginScope = bucket 时必填。数据来源：云点播专业版应用下存储桶的存储 ID 。</p>
      */
     public String getVodBucketId() {
         return this.VodBucketId;
     }
 
     /**
-     * Set VOD 存储桶 ID，该参数当 OriginType = VOD 且 VodOriginScope = bucket 时必填。数据来源：云点播专业版应用下存储桶的存储 ID 。
-     * @param VodBucketId VOD 存储桶 ID，该参数当 OriginType = VOD 且 VodOriginScope = bucket 时必填。数据来源：云点播专业版应用下存储桶的存储 ID 。
+     * Set <p>VOD 存储桶 ID，该参数当 OriginType = VOD 且 VodOriginScope = bucket 时必填。数据来源：云点播专业版应用下存储桶的存储 ID 。</p>
+     * @param VodBucketId <p>VOD 存储桶 ID，该参数当 OriginType = VOD 且 VodOriginScope = bucket 时必填。数据来源：云点播专业版应用下存储桶的存储 ID 。</p>
      */
     public void setVodBucketId(String VodBucketId) {
         this.VodBucketId = VodBucketId;

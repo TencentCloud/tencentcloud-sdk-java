@@ -24,23 +24,23 @@ import java.util.HashMap;
 public class DeleteBatchIpAccessControlRequest extends AbstractModel {
 
     /**
-    * 规则ID列表，支持批量删除
+    * 规则ID列表，支持批量删除，可通过查询批量IP黑白名单接口（DescribeBatchIpAccessControl）获取或在控制台查看
     */
     @SerializedName("Ids")
     @Expose
     private Long [] Ids;
 
     /**
-     * Get 规则ID列表，支持批量删除 
-     * @return Ids 规则ID列表，支持批量删除
+     * Get 规则ID列表，支持批量删除，可通过查询批量IP黑白名单接口（DescribeBatchIpAccessControl）获取或在控制台查看 
+     * @return Ids 规则ID列表，支持批量删除，可通过查询批量IP黑白名单接口（DescribeBatchIpAccessControl）获取或在控制台查看
      */
     public Long [] getIds() {
         return this.Ids;
     }
 
     /**
-     * Set 规则ID列表，支持批量删除
-     * @param Ids 规则ID列表，支持批量删除
+     * Set 规则ID列表，支持批量删除，可通过查询批量IP黑白名单接口（DescribeBatchIpAccessControl）获取或在控制台查看
+     * @param Ids 规则ID列表，支持批量删除，可通过查询批量IP黑白名单接口（DescribeBatchIpAccessControl）获取或在控制台查看
      */
     public void setIds(Long [] Ids) {
         this.Ids = Ids;

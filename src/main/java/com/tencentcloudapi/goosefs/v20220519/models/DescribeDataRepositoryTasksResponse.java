@@ -24,14 +24,14 @@ import java.util.HashMap;
 public class DescribeDataRepositoryTasksResponse extends AbstractModel {
 
     /**
-    * 数据流通任务列表
+    * <p>数据流动任务列表</p>
     */
     @SerializedName("DataRepositoryTaskList")
     @Expose
     private DataRepositoryTaskAttribute [] DataRepositoryTaskList;
 
     /**
-    * 任务总数
+    * <p>任务总数</p>
     */
     @SerializedName("TotalCount")
     @Expose
@@ -45,32 +45,32 @@ public class DescribeDataRepositoryTasksResponse extends AbstractModel {
     private String RequestId;
 
     /**
-     * Get 数据流通任务列表 
-     * @return DataRepositoryTaskList 数据流通任务列表
+     * Get <p>数据流动任务列表</p> 
+     * @return DataRepositoryTaskList <p>数据流动任务列表</p>
      */
     public DataRepositoryTaskAttribute [] getDataRepositoryTaskList() {
         return this.DataRepositoryTaskList;
     }
 
     /**
-     * Set 数据流通任务列表
-     * @param DataRepositoryTaskList 数据流通任务列表
+     * Set <p>数据流动任务列表</p>
+     * @param DataRepositoryTaskList <p>数据流动任务列表</p>
      */
     public void setDataRepositoryTaskList(DataRepositoryTaskAttribute [] DataRepositoryTaskList) {
         this.DataRepositoryTaskList = DataRepositoryTaskList;
     }
 
     /**
-     * Get 任务总数 
-     * @return TotalCount 任务总数
+     * Get <p>任务总数</p> 
+     * @return TotalCount <p>任务总数</p>
      */
     public Long getTotalCount() {
         return this.TotalCount;
     }
 
     /**
-     * Set 任务总数
-     * @param TotalCount 任务总数
+     * Set <p>任务总数</p>
+     * @param TotalCount <p>任务总数</p>
      */
     public void setTotalCount(Long TotalCount) {
         this.TotalCount = TotalCount;

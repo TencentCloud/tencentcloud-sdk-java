@@ -24,42 +24,42 @@ import java.util.HashMap;
 public class TopicInfo extends AbstractModel {
 
     /**
-    * 日志集ID
+    * <p>日志集ID</p>
     */
     @SerializedName("LogsetId")
     @Expose
     private String LogsetId;
 
     /**
-    * 主题ID
+    * <p>主题ID</p>
     */
     @SerializedName("TopicId")
     @Expose
     private String TopicId;
 
     /**
-    * 主题名称
+    * <p>主题名称</p>
     */
     @SerializedName("TopicName")
     @Expose
     private String TopicName;
 
     /**
-    * 主题分区个数
+    * <p>主题分区个数</p>
     */
     @SerializedName("PartitionCount")
     @Expose
     private Long PartitionCount;
 
     /**
-    * 主题是否开启索引（主题类型需为日志主题）
+    * <p>主题是否开启索引（主题类型需为日志主题）</p>
     */
     @SerializedName("Index")
     @Expose
     private Boolean Index;
 
     /**
-    * 云产品标识，主题由其它云产品创建时，该字段会显示云产品名称，例如CDN、TKE
+    * <p>云产品标识，主题由其它云产品创建时，该字段会显示云产品名称，例如CDN、TKE</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("AssumerName")
@@ -67,23 +67,21 @@ public class TopicInfo extends AbstractModel {
     private String AssumerName;
 
     /**
-    * 创建时间
+    * <p>创建时间</p>
     */
     @SerializedName("CreateTime")
     @Expose
     private String CreateTime;
 
     /**
-    * 主题是否开启采集，true：开启采集；false：关闭采集。
-创建日志主题时默认开启，可通过SDK调用ModifyTopic修改此字段。
-控制台目前不支持修改此参数。
+    * <p>主题是否开启采集，true：开启采集；false：关闭采集。<br>创建日志主题时默认开启，可通过SDK调用ModifyTopic修改此字段。<br>控制台目前不支持修改此参数。</p>
     */
     @SerializedName("Status")
     @Expose
     private Boolean Status;
 
     /**
-    * 主题绑定的标签信息
+    * <p>主题绑定的标签信息</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("Tags")
@@ -91,7 +89,7 @@ public class TopicInfo extends AbstractModel {
     private Tag [] Tags;
 
     /**
-    * 该主题是否开启自动分裂
+    * <p>该主题是否开启自动分裂</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("AutoSplit")
@@ -99,7 +97,7 @@ public class TopicInfo extends AbstractModel {
     private Boolean AutoSplit;
 
     /**
-    * 若开启自动分裂的话，该主题能够允许的最大分区数
+    * <p>若开启自动分裂的话，该主题能够允许的最大分区数</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("MaxSplitPartitions")
@@ -107,7 +105,7 @@ public class TopicInfo extends AbstractModel {
     private Long MaxSplitPartitions;
 
     /**
-    * 主题的存储类型
+    * <p>主题的存储类型</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("StorageType")
@@ -115,7 +113,7 @@ public class TopicInfo extends AbstractModel {
     private String StorageType;
 
     /**
-    * 生命周期，单位天，可取值范围1~3600。取值为3640时代表永久保存
+    * <p>生命周期，单位天，可取值范围1~3600。取值为3640时代表永久保存</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("Period")
@@ -123,7 +121,7 @@ public class TopicInfo extends AbstractModel {
     private Long Period;
 
     /**
-    * 云产品二级标识，日志主题由其它云产品创建时，该字段会显示云产品名称及其日志类型的二级分类，例如TKE-Audit、TKE-Event。部分云产品仅有云产品标识(AssumerName)，无该字段。
+    * <p>云产品二级标识，日志主题由其它云产品创建时，该字段会显示云产品名称及其日志类型的二级分类，例如TKE-Audit、TKE-Event。部分云产品仅有云产品标识(AssumerName)，无该字段。</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("SubAssumerName")
@@ -131,7 +129,7 @@ public class TopicInfo extends AbstractModel {
     private String SubAssumerName;
 
     /**
-    * 主题描述
+    * <p>主题描述</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("Describes")
@@ -139,9 +137,7 @@ public class TopicInfo extends AbstractModel {
     private String Describes;
 
     /**
-    * 开启日志沉降，标准存储的生命周期， hotPeriod < Period。
-标准存储为 hotPeriod, 低频存储则为 Period-hotPeriod。（主题类型需为日志主题）
-HotPeriod=0为没有开启日志沉降。
+    * <p>开启日志沉降，标准存储的生命周期， hotPeriod &lt; Period。<br>标准存储为 hotPeriod, 低频存储则为 Period-hotPeriod。（主题类型需为日志主题）<br>HotPeriod=0为没有开启日志沉降。</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("HotPeriod")
@@ -149,9 +145,7 @@ HotPeriod=0为没有开启日志沉降。
     private Long HotPeriod;
 
     /**
-    * 主题类型。
-- 0: 日志主题 
-- 1: 指标主题
+    * <p>主题类型。</p><ul><li>0: 日志主题 </li><li>1: 指标主题</li></ul>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("BizType")
@@ -159,8 +153,7 @@ HotPeriod=0为没有开启日志沉降。
     private Long BizType;
 
     /**
-    * 免鉴权开关。 false：关闭； true：开启。
-开启后将支持指定操作匿名访问该日志主题。详情请参见[日志主题](https://cloud.tencent.com/document/product/614/41035)。
+    * <p>免鉴权开关。 false：关闭； true：开启。<br>开启后将支持指定操作匿名访问该日志主题。详情请参见<a href="https://cloud.tencent.com/document/product/614/41035">日志主题</a>。</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("IsWebTracking")
@@ -168,7 +161,7 @@ HotPeriod=0为没有开启日志沉降。
     private Boolean IsWebTracking;
 
     /**
-    * 日志主题扩展信息
+    * <p>日志主题扩展信息</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("Extends")
@@ -176,7 +169,7 @@ HotPeriod=0为没有开启日志沉降。
     private TopicExtendInfo Extends;
 
     /**
-    * 异步迁移任务ID
+    * <p>异步迁移任务ID</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("TopicAsyncTaskID")
@@ -184,7 +177,7 @@ HotPeriod=0为没有开启日志沉降。
     private String TopicAsyncTaskID;
 
     /**
-    * 异步迁移状态
+    * <p>异步迁移状态</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("MigrationStatus")
@@ -192,7 +185,7 @@ HotPeriod=0为没有开启日志沉降。
     private Long MigrationStatus;
 
     /**
-    * 异步迁移完成后，预计生效日期
+    * <p>异步迁移完成后，预计生效日期</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("EffectiveDate")
@@ -200,89 +193,89 @@ HotPeriod=0为没有开启日志沉降。
     private String EffectiveDate;
 
     /**
-     * Get 日志集ID 
-     * @return LogsetId 日志集ID
+     * Get <p>日志集ID</p> 
+     * @return LogsetId <p>日志集ID</p>
      */
     public String getLogsetId() {
         return this.LogsetId;
     }
 
     /**
-     * Set 日志集ID
-     * @param LogsetId 日志集ID
+     * Set <p>日志集ID</p>
+     * @param LogsetId <p>日志集ID</p>
      */
     public void setLogsetId(String LogsetId) {
         this.LogsetId = LogsetId;
     }
 
     /**
-     * Get 主题ID 
-     * @return TopicId 主题ID
+     * Get <p>主题ID</p> 
+     * @return TopicId <p>主题ID</p>
      */
     public String getTopicId() {
         return this.TopicId;
     }
 
     /**
-     * Set 主题ID
-     * @param TopicId 主题ID
+     * Set <p>主题ID</p>
+     * @param TopicId <p>主题ID</p>
      */
     public void setTopicId(String TopicId) {
         this.TopicId = TopicId;
     }
 
     /**
-     * Get 主题名称 
-     * @return TopicName 主题名称
+     * Get <p>主题名称</p> 
+     * @return TopicName <p>主题名称</p>
      */
     public String getTopicName() {
         return this.TopicName;
     }
 
     /**
-     * Set 主题名称
-     * @param TopicName 主题名称
+     * Set <p>主题名称</p>
+     * @param TopicName <p>主题名称</p>
      */
     public void setTopicName(String TopicName) {
         this.TopicName = TopicName;
     }
 
     /**
-     * Get 主题分区个数 
-     * @return PartitionCount 主题分区个数
+     * Get <p>主题分区个数</p> 
+     * @return PartitionCount <p>主题分区个数</p>
      */
     public Long getPartitionCount() {
         return this.PartitionCount;
     }
 
     /**
-     * Set 主题分区个数
-     * @param PartitionCount 主题分区个数
+     * Set <p>主题分区个数</p>
+     * @param PartitionCount <p>主题分区个数</p>
      */
     public void setPartitionCount(Long PartitionCount) {
         this.PartitionCount = PartitionCount;
     }
 
     /**
-     * Get 主题是否开启索引（主题类型需为日志主题） 
-     * @return Index 主题是否开启索引（主题类型需为日志主题）
+     * Get <p>主题是否开启索引（主题类型需为日志主题）</p> 
+     * @return Index <p>主题是否开启索引（主题类型需为日志主题）</p>
      */
     public Boolean getIndex() {
         return this.Index;
     }
 
     /**
-     * Set 主题是否开启索引（主题类型需为日志主题）
-     * @param Index 主题是否开启索引（主题类型需为日志主题）
+     * Set <p>主题是否开启索引（主题类型需为日志主题）</p>
+     * @param Index <p>主题是否开启索引（主题类型需为日志主题）</p>
      */
     public void setIndex(Boolean Index) {
         this.Index = Index;
     }
 
     /**
-     * Get 云产品标识，主题由其它云产品创建时，该字段会显示云产品名称，例如CDN、TKE
+     * Get <p>云产品标识，主题由其它云产品创建时，该字段会显示云产品名称，例如CDN、TKE</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return AssumerName 云产品标识，主题由其它云产品创建时，该字段会显示云产品名称，例如CDN、TKE
+     * @return AssumerName <p>云产品标识，主题由其它云产品创建时，该字段会显示云产品名称，例如CDN、TKE</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public String getAssumerName() {
@@ -290,9 +283,9 @@ HotPeriod=0为没有开启日志沉降。
     }
 
     /**
-     * Set 云产品标识，主题由其它云产品创建时，该字段会显示云产品名称，例如CDN、TKE
+     * Set <p>云产品标识，主题由其它云产品创建时，该字段会显示云产品名称，例如CDN、TKE</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param AssumerName 云产品标识，主题由其它云产品创建时，该字段会显示云产品名称，例如CDN、TKE
+     * @param AssumerName <p>云产品标识，主题由其它云产品创建时，该字段会显示云产品名称，例如CDN、TKE</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setAssumerName(String AssumerName) {
@@ -300,49 +293,41 @@ HotPeriod=0为没有开启日志沉降。
     }
 
     /**
-     * Get 创建时间 
-     * @return CreateTime 创建时间
+     * Get <p>创建时间</p> 
+     * @return CreateTime <p>创建时间</p>
      */
     public String getCreateTime() {
         return this.CreateTime;
     }
 
     /**
-     * Set 创建时间
-     * @param CreateTime 创建时间
+     * Set <p>创建时间</p>
+     * @param CreateTime <p>创建时间</p>
      */
     public void setCreateTime(String CreateTime) {
         this.CreateTime = CreateTime;
     }
 
     /**
-     * Get 主题是否开启采集，true：开启采集；false：关闭采集。
-创建日志主题时默认开启，可通过SDK调用ModifyTopic修改此字段。
-控制台目前不支持修改此参数。 
-     * @return Status 主题是否开启采集，true：开启采集；false：关闭采集。
-创建日志主题时默认开启，可通过SDK调用ModifyTopic修改此字段。
-控制台目前不支持修改此参数。
+     * Get <p>主题是否开启采集，true：开启采集；false：关闭采集。<br>创建日志主题时默认开启，可通过SDK调用ModifyTopic修改此字段。<br>控制台目前不支持修改此参数。</p> 
+     * @return Status <p>主题是否开启采集，true：开启采集；false：关闭采集。<br>创建日志主题时默认开启，可通过SDK调用ModifyTopic修改此字段。<br>控制台目前不支持修改此参数。</p>
      */
     public Boolean getStatus() {
         return this.Status;
     }
 
     /**
-     * Set 主题是否开启采集，true：开启采集；false：关闭采集。
-创建日志主题时默认开启，可通过SDK调用ModifyTopic修改此字段。
-控制台目前不支持修改此参数。
-     * @param Status 主题是否开启采集，true：开启采集；false：关闭采集。
-创建日志主题时默认开启，可通过SDK调用ModifyTopic修改此字段。
-控制台目前不支持修改此参数。
+     * Set <p>主题是否开启采集，true：开启采集；false：关闭采集。<br>创建日志主题时默认开启，可通过SDK调用ModifyTopic修改此字段。<br>控制台目前不支持修改此参数。</p>
+     * @param Status <p>主题是否开启采集，true：开启采集；false：关闭采集。<br>创建日志主题时默认开启，可通过SDK调用ModifyTopic修改此字段。<br>控制台目前不支持修改此参数。</p>
      */
     public void setStatus(Boolean Status) {
         this.Status = Status;
     }
 
     /**
-     * Get 主题绑定的标签信息
+     * Get <p>主题绑定的标签信息</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return Tags 主题绑定的标签信息
+     * @return Tags <p>主题绑定的标签信息</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public Tag [] getTags() {
@@ -350,9 +335,9 @@ HotPeriod=0为没有开启日志沉降。
     }
 
     /**
-     * Set 主题绑定的标签信息
+     * Set <p>主题绑定的标签信息</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param Tags 主题绑定的标签信息
+     * @param Tags <p>主题绑定的标签信息</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setTags(Tag [] Tags) {
@@ -360,9 +345,9 @@ HotPeriod=0为没有开启日志沉降。
     }
 
     /**
-     * Get 该主题是否开启自动分裂
+     * Get <p>该主题是否开启自动分裂</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return AutoSplit 该主题是否开启自动分裂
+     * @return AutoSplit <p>该主题是否开启自动分裂</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public Boolean getAutoSplit() {
@@ -370,9 +355,9 @@ HotPeriod=0为没有开启日志沉降。
     }
 
     /**
-     * Set 该主题是否开启自动分裂
+     * Set <p>该主题是否开启自动分裂</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param AutoSplit 该主题是否开启自动分裂
+     * @param AutoSplit <p>该主题是否开启自动分裂</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setAutoSplit(Boolean AutoSplit) {
@@ -380,9 +365,9 @@ HotPeriod=0为没有开启日志沉降。
     }
 
     /**
-     * Get 若开启自动分裂的话，该主题能够允许的最大分区数
+     * Get <p>若开启自动分裂的话，该主题能够允许的最大分区数</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return MaxSplitPartitions 若开启自动分裂的话，该主题能够允许的最大分区数
+     * @return MaxSplitPartitions <p>若开启自动分裂的话，该主题能够允许的最大分区数</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public Long getMaxSplitPartitions() {
@@ -390,9 +375,9 @@ HotPeriod=0为没有开启日志沉降。
     }
 
     /**
-     * Set 若开启自动分裂的话，该主题能够允许的最大分区数
+     * Set <p>若开启自动分裂的话，该主题能够允许的最大分区数</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param MaxSplitPartitions 若开启自动分裂的话，该主题能够允许的最大分区数
+     * @param MaxSplitPartitions <p>若开启自动分裂的话，该主题能够允许的最大分区数</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setMaxSplitPartitions(Long MaxSplitPartitions) {
@@ -400,9 +385,9 @@ HotPeriod=0为没有开启日志沉降。
     }
 
     /**
-     * Get 主题的存储类型
+     * Get <p>主题的存储类型</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return StorageType 主题的存储类型
+     * @return StorageType <p>主题的存储类型</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public String getStorageType() {
@@ -410,9 +395,9 @@ HotPeriod=0为没有开启日志沉降。
     }
 
     /**
-     * Set 主题的存储类型
+     * Set <p>主题的存储类型</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param StorageType 主题的存储类型
+     * @param StorageType <p>主题的存储类型</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setStorageType(String StorageType) {
@@ -420,9 +405,9 @@ HotPeriod=0为没有开启日志沉降。
     }
 
     /**
-     * Get 生命周期，单位天，可取值范围1~3600。取值为3640时代表永久保存
+     * Get <p>生命周期，单位天，可取值范围1~3600。取值为3640时代表永久保存</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return Period 生命周期，单位天，可取值范围1~3600。取值为3640时代表永久保存
+     * @return Period <p>生命周期，单位天，可取值范围1~3600。取值为3640时代表永久保存</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public Long getPeriod() {
@@ -430,9 +415,9 @@ HotPeriod=0为没有开启日志沉降。
     }
 
     /**
-     * Set 生命周期，单位天，可取值范围1~3600。取值为3640时代表永久保存
+     * Set <p>生命周期，单位天，可取值范围1~3600。取值为3640时代表永久保存</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param Period 生命周期，单位天，可取值范围1~3600。取值为3640时代表永久保存
+     * @param Period <p>生命周期，单位天，可取值范围1~3600。取值为3640时代表永久保存</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setPeriod(Long Period) {
@@ -440,9 +425,9 @@ HotPeriod=0为没有开启日志沉降。
     }
 
     /**
-     * Get 云产品二级标识，日志主题由其它云产品创建时，该字段会显示云产品名称及其日志类型的二级分类，例如TKE-Audit、TKE-Event。部分云产品仅有云产品标识(AssumerName)，无该字段。
+     * Get <p>云产品二级标识，日志主题由其它云产品创建时，该字段会显示云产品名称及其日志类型的二级分类，例如TKE-Audit、TKE-Event。部分云产品仅有云产品标识(AssumerName)，无该字段。</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return SubAssumerName 云产品二级标识，日志主题由其它云产品创建时，该字段会显示云产品名称及其日志类型的二级分类，例如TKE-Audit、TKE-Event。部分云产品仅有云产品标识(AssumerName)，无该字段。
+     * @return SubAssumerName <p>云产品二级标识，日志主题由其它云产品创建时，该字段会显示云产品名称及其日志类型的二级分类，例如TKE-Audit、TKE-Event。部分云产品仅有云产品标识(AssumerName)，无该字段。</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public String getSubAssumerName() {
@@ -450,9 +435,9 @@ HotPeriod=0为没有开启日志沉降。
     }
 
     /**
-     * Set 云产品二级标识，日志主题由其它云产品创建时，该字段会显示云产品名称及其日志类型的二级分类，例如TKE-Audit、TKE-Event。部分云产品仅有云产品标识(AssumerName)，无该字段。
+     * Set <p>云产品二级标识，日志主题由其它云产品创建时，该字段会显示云产品名称及其日志类型的二级分类，例如TKE-Audit、TKE-Event。部分云产品仅有云产品标识(AssumerName)，无该字段。</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param SubAssumerName 云产品二级标识，日志主题由其它云产品创建时，该字段会显示云产品名称及其日志类型的二级分类，例如TKE-Audit、TKE-Event。部分云产品仅有云产品标识(AssumerName)，无该字段。
+     * @param SubAssumerName <p>云产品二级标识，日志主题由其它云产品创建时，该字段会显示云产品名称及其日志类型的二级分类，例如TKE-Audit、TKE-Event。部分云产品仅有云产品标识(AssumerName)，无该字段。</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setSubAssumerName(String SubAssumerName) {
@@ -460,9 +445,9 @@ HotPeriod=0为没有开启日志沉降。
     }
 
     /**
-     * Get 主题描述
+     * Get <p>主题描述</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return Describes 主题描述
+     * @return Describes <p>主题描述</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public String getDescribes() {
@@ -470,9 +455,9 @@ HotPeriod=0为没有开启日志沉降。
     }
 
     /**
-     * Set 主题描述
+     * Set <p>主题描述</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param Describes 主题描述
+     * @param Describes <p>主题描述</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setDescribes(String Describes) {
@@ -480,13 +465,9 @@ HotPeriod=0为没有开启日志沉降。
     }
 
     /**
-     * Get 开启日志沉降，标准存储的生命周期， hotPeriod < Period。
-标准存储为 hotPeriod, 低频存储则为 Period-hotPeriod。（主题类型需为日志主题）
-HotPeriod=0为没有开启日志沉降。
+     * Get <p>开启日志沉降，标准存储的生命周期， hotPeriod &lt; Period。<br>标准存储为 hotPeriod, 低频存储则为 Period-hotPeriod。（主题类型需为日志主题）<br>HotPeriod=0为没有开启日志沉降。</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return HotPeriod 开启日志沉降，标准存储的生命周期， hotPeriod < Period。
-标准存储为 hotPeriod, 低频存储则为 Period-hotPeriod。（主题类型需为日志主题）
-HotPeriod=0为没有开启日志沉降。
+     * @return HotPeriod <p>开启日志沉降，标准存储的生命周期， hotPeriod &lt; Period。<br>标准存储为 hotPeriod, 低频存储则为 Period-hotPeriod。（主题类型需为日志主题）<br>HotPeriod=0为没有开启日志沉降。</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public Long getHotPeriod() {
@@ -494,13 +475,9 @@ HotPeriod=0为没有开启日志沉降。
     }
 
     /**
-     * Set 开启日志沉降，标准存储的生命周期， hotPeriod < Period。
-标准存储为 hotPeriod, 低频存储则为 Period-hotPeriod。（主题类型需为日志主题）
-HotPeriod=0为没有开启日志沉降。
+     * Set <p>开启日志沉降，标准存储的生命周期， hotPeriod &lt; Period。<br>标准存储为 hotPeriod, 低频存储则为 Period-hotPeriod。（主题类型需为日志主题）<br>HotPeriod=0为没有开启日志沉降。</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param HotPeriod 开启日志沉降，标准存储的生命周期， hotPeriod < Period。
-标准存储为 hotPeriod, 低频存储则为 Period-hotPeriod。（主题类型需为日志主题）
-HotPeriod=0为没有开启日志沉降。
+     * @param HotPeriod <p>开启日志沉降，标准存储的生命周期， hotPeriod &lt; Period。<br>标准存储为 hotPeriod, 低频存储则为 Period-hotPeriod。（主题类型需为日志主题）<br>HotPeriod=0为没有开启日志沉降。</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setHotPeriod(Long HotPeriod) {
@@ -508,13 +485,9 @@ HotPeriod=0为没有开启日志沉降。
     }
 
     /**
-     * Get 主题类型。
-- 0: 日志主题 
-- 1: 指标主题
+     * Get <p>主题类型。</p><ul><li>0: 日志主题 </li><li>1: 指标主题</li></ul>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return BizType 主题类型。
-- 0: 日志主题 
-- 1: 指标主题
+     * @return BizType <p>主题类型。</p><ul><li>0: 日志主题 </li><li>1: 指标主题</li></ul>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public Long getBizType() {
@@ -522,13 +495,9 @@ HotPeriod=0为没有开启日志沉降。
     }
 
     /**
-     * Set 主题类型。
-- 0: 日志主题 
-- 1: 指标主题
+     * Set <p>主题类型。</p><ul><li>0: 日志主题 </li><li>1: 指标主题</li></ul>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param BizType 主题类型。
-- 0: 日志主题 
-- 1: 指标主题
+     * @param BizType <p>主题类型。</p><ul><li>0: 日志主题 </li><li>1: 指标主题</li></ul>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setBizType(Long BizType) {
@@ -536,11 +505,9 @@ HotPeriod=0为没有开启日志沉降。
     }
 
     /**
-     * Get 免鉴权开关。 false：关闭； true：开启。
-开启后将支持指定操作匿名访问该日志主题。详情请参见[日志主题](https://cloud.tencent.com/document/product/614/41035)。
+     * Get <p>免鉴权开关。 false：关闭； true：开启。<br>开启后将支持指定操作匿名访问该日志主题。详情请参见<a href="https://cloud.tencent.com/document/product/614/41035">日志主题</a>。</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return IsWebTracking 免鉴权开关。 false：关闭； true：开启。
-开启后将支持指定操作匿名访问该日志主题。详情请参见[日志主题](https://cloud.tencent.com/document/product/614/41035)。
+     * @return IsWebTracking <p>免鉴权开关。 false：关闭； true：开启。<br>开启后将支持指定操作匿名访问该日志主题。详情请参见<a href="https://cloud.tencent.com/document/product/614/41035">日志主题</a>。</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public Boolean getIsWebTracking() {
@@ -548,11 +515,9 @@ HotPeriod=0为没有开启日志沉降。
     }
 
     /**
-     * Set 免鉴权开关。 false：关闭； true：开启。
-开启后将支持指定操作匿名访问该日志主题。详情请参见[日志主题](https://cloud.tencent.com/document/product/614/41035)。
+     * Set <p>免鉴权开关。 false：关闭； true：开启。<br>开启后将支持指定操作匿名访问该日志主题。详情请参见<a href="https://cloud.tencent.com/document/product/614/41035">日志主题</a>。</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param IsWebTracking 免鉴权开关。 false：关闭； true：开启。
-开启后将支持指定操作匿名访问该日志主题。详情请参见[日志主题](https://cloud.tencent.com/document/product/614/41035)。
+     * @param IsWebTracking <p>免鉴权开关。 false：关闭； true：开启。<br>开启后将支持指定操作匿名访问该日志主题。详情请参见<a href="https://cloud.tencent.com/document/product/614/41035">日志主题</a>。</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setIsWebTracking(Boolean IsWebTracking) {
@@ -560,9 +525,9 @@ HotPeriod=0为没有开启日志沉降。
     }
 
     /**
-     * Get 日志主题扩展信息
+     * Get <p>日志主题扩展信息</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return Extends 日志主题扩展信息
+     * @return Extends <p>日志主题扩展信息</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public TopicExtendInfo getExtends() {
@@ -570,9 +535,9 @@ HotPeriod=0为没有开启日志沉降。
     }
 
     /**
-     * Set 日志主题扩展信息
+     * Set <p>日志主题扩展信息</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param Extends 日志主题扩展信息
+     * @param Extends <p>日志主题扩展信息</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setExtends(TopicExtendInfo Extends) {
@@ -580,9 +545,9 @@ HotPeriod=0为没有开启日志沉降。
     }
 
     /**
-     * Get 异步迁移任务ID
+     * Get <p>异步迁移任务ID</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return TopicAsyncTaskID 异步迁移任务ID
+     * @return TopicAsyncTaskID <p>异步迁移任务ID</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public String getTopicAsyncTaskID() {
@@ -590,9 +555,9 @@ HotPeriod=0为没有开启日志沉降。
     }
 
     /**
-     * Set 异步迁移任务ID
+     * Set <p>异步迁移任务ID</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param TopicAsyncTaskID 异步迁移任务ID
+     * @param TopicAsyncTaskID <p>异步迁移任务ID</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setTopicAsyncTaskID(String TopicAsyncTaskID) {
@@ -600,9 +565,9 @@ HotPeriod=0为没有开启日志沉降。
     }
 
     /**
-     * Get 异步迁移状态
+     * Get <p>异步迁移状态</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return MigrationStatus 异步迁移状态
+     * @return MigrationStatus <p>异步迁移状态</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public Long getMigrationStatus() {
@@ -610,9 +575,9 @@ HotPeriod=0为没有开启日志沉降。
     }
 
     /**
-     * Set 异步迁移状态
+     * Set <p>异步迁移状态</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param MigrationStatus 异步迁移状态
+     * @param MigrationStatus <p>异步迁移状态</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setMigrationStatus(Long MigrationStatus) {
@@ -620,9 +585,9 @@ HotPeriod=0为没有开启日志沉降。
     }
 
     /**
-     * Get 异步迁移完成后，预计生效日期
+     * Get <p>异步迁移完成后，预计生效日期</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return EffectiveDate 异步迁移完成后，预计生效日期
+     * @return EffectiveDate <p>异步迁移完成后，预计生效日期</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public String getEffectiveDate() {
@@ -630,9 +595,9 @@ HotPeriod=0为没有开启日志沉降。
     }
 
     /**
-     * Set 异步迁移完成后，预计生效日期
+     * Set <p>异步迁移完成后，预计生效日期</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param EffectiveDate 异步迁移完成后，预计生效日期
+     * @param EffectiveDate <p>异步迁移完成后，预计生效日期</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setEffectiveDate(String EffectiveDate) {

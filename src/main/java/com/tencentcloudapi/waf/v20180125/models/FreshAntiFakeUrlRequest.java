@@ -31,7 +31,7 @@ public class FreshAntiFakeUrlRequest extends AbstractModel {
     private String Domain;
 
     /**
-    * Id
+    * 防篡改配置记录 ID，可通过查询防篡改规则列表接口（DescribeAntiFakeRules）获取或在控制台查看
     */
     @SerializedName("Id")
     @Expose
@@ -54,16 +54,16 @@ public class FreshAntiFakeUrlRequest extends AbstractModel {
     }
 
     /**
-     * Get Id 
-     * @return Id Id
+     * Get 防篡改配置记录 ID，可通过查询防篡改规则列表接口（DescribeAntiFakeRules）获取或在控制台查看 
+     * @return Id 防篡改配置记录 ID，可通过查询防篡改规则列表接口（DescribeAntiFakeRules）获取或在控制台查看
      */
     public Long getId() {
         return this.Id;
     }
 
     /**
-     * Set Id
-     * @param Id Id
+     * Set 防篡改配置记录 ID，可通过查询防篡改规则列表接口（DescribeAntiFakeRules）获取或在控制台查看
+     * @param Id 防篡改配置记录 ID，可通过查询防篡改规则列表接口（DescribeAntiFakeRules）获取或在控制台查看
      */
     public void setId(Long Id) {
         this.Id = Id;

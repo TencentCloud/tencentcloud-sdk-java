@@ -314,7 +314,7 @@ public class GoosefsClient extends AbstractClient{
     }
 
     /**
-     *列出所有的数据流通任务
+     *列出所有的数据流动任务
      * @param req DescribeDataRepositoryTasksRequest
      * @return DescribeDataRepositoryTasksResponse
      * @throws TencentCloudSDKException

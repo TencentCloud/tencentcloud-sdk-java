@@ -31,7 +31,7 @@ public class ModifyAntiFakeUrlStatusRequest extends AbstractModel {
     private String Domain;
 
     /**
-    * 防篡改规则状态，0表示关闭，1表示开启
+    * 防篡改规则状态，0或2表示关闭，1或3表示开启
     */
     @SerializedName("Status")
     @Expose
@@ -61,16 +61,16 @@ public class ModifyAntiFakeUrlStatusRequest extends AbstractModel {
     }
 
     /**
-     * Get 防篡改规则状态，0表示关闭，1表示开启 
-     * @return Status 防篡改规则状态，0表示关闭，1表示开启
+     * Get 防篡改规则状态，0或2表示关闭，1或3表示开启 
+     * @return Status 防篡改规则状态，0或2表示关闭，1或3表示开启
      */
     public Long getStatus() {
         return this.Status;
     }
 
     /**
-     * Set 防篡改规则状态，0表示关闭，1表示开启
-     * @param Status 防篡改规则状态，0表示关闭，1表示开启
+     * Set 防篡改规则状态，0或2表示关闭，1或3表示开启
+     * @param Status 防篡改规则状态，0或2表示关闭，1或3表示开启
      */
     public void setStatus(Long Status) {
         this.Status = Status;

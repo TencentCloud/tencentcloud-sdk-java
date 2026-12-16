@@ -1497,6 +1497,17 @@ DomainName+AppName+StreamName+TemplateId唯一标识单个转码规则，如需�
     }
 
     /**
+     *获取播放域名，ip 访问控制，黑白名单信息。
+     * @param req DescribeDomainBlackWhiteIpListRequest
+     * @return DescribeDomainBlackWhiteIpListResponse
+     * @throws TencentCloudSDKException
+     */
+    public DescribeDomainBlackWhiteIpListResponse DescribeDomainBlackWhiteIpList(DescribeDomainBlackWhiteIpListRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DescribeDomainBlackWhiteIpList", DescribeDomainBlackWhiteIpListResponse.class);
+    }
+
+    /**
      *该接口为监控数据接口，数据采集及统计方式与计费数据不同，仅供运营分析使用，不能用于计费对账参考。
 查询按省份和运营商分组的下行播放数据。
      * @param req DescribeGroupProIspPlayInfoListRequest

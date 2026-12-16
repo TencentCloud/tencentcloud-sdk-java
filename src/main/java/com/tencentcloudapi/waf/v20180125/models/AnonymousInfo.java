@@ -24,46 +24,46 @@ import java.util.HashMap;
 public class AnonymousInfo extends AbstractModel {
 
     /**
-    * 操作列表，支持trackLog(JS/HTTP上传日志  )和realtimeProducer(kafka协议上传日志)
+    * <p>操作列表，支持trackLog(JS/HTTP上传日志  )和realtimeProducer(kafka协议上传日志)</p>
     */
     @SerializedName("Operations")
     @Expose
     private String [] Operations;
 
     /**
-    * 条件列表
+    * <p>条件列表</p>
     */
     @SerializedName("Conditions")
     @Expose
     private ConditionInfo [] Conditions;
 
     /**
-     * Get 操作列表，支持trackLog(JS/HTTP上传日志  )和realtimeProducer(kafka协议上传日志) 
-     * @return Operations 操作列表，支持trackLog(JS/HTTP上传日志  )和realtimeProducer(kafka协议上传日志)
+     * Get <p>操作列表，支持trackLog(JS/HTTP上传日志  )和realtimeProducer(kafka协议上传日志)</p> 
+     * @return Operations <p>操作列表，支持trackLog(JS/HTTP上传日志  )和realtimeProducer(kafka协议上传日志)</p>
      */
     public String [] getOperations() {
         return this.Operations;
     }
 
     /**
-     * Set 操作列表，支持trackLog(JS/HTTP上传日志  )和realtimeProducer(kafka协议上传日志)
-     * @param Operations 操作列表，支持trackLog(JS/HTTP上传日志  )和realtimeProducer(kafka协议上传日志)
+     * Set <p>操作列表，支持trackLog(JS/HTTP上传日志  )和realtimeProducer(kafka协议上传日志)</p>
+     * @param Operations <p>操作列表，支持trackLog(JS/HTTP上传日志  )和realtimeProducer(kafka协议上传日志)</p>
      */
     public void setOperations(String [] Operations) {
         this.Operations = Operations;
     }
 
     /**
-     * Get 条件列表 
-     * @return Conditions 条件列表
+     * Get <p>条件列表</p> 
+     * @return Conditions <p>条件列表</p>
      */
     public ConditionInfo [] getConditions() {
         return this.Conditions;
     }
 
     /**
-     * Set 条件列表
-     * @param Conditions 条件列表
+     * Set <p>条件列表</p>
+     * @param Conditions <p>条件列表</p>
      */
     public void setConditions(ConditionInfo [] Conditions) {
         this.Conditions = Conditions;

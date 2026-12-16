@@ -39,7 +39,7 @@ public class IoaClient extends AbstractClient{
     }
 
     /**
-     *saas版本，创建/修改业务资源后，调用绑定连接器接口,私有化调用path为：capi/GatewayResource/BindBusinessResourceConnectorGroup
+     *saas版本，创建/修改业务资源后，调用绑定连接器接口，私有化调用path为：capi/GatewayResource/BindBusinessResourceConnectorGroup
      * @param req BindBusinessResourceConnectorGroupRequest
      * @return BindBusinessResourceConnectorGroupResponse
      * @throws TencentCloudSDKException

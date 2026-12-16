@@ -38,7 +38,7 @@ public class UpsertCCAutoStatusRequest extends AbstractModel {
     private Long Value;
 
     /**
-    * 版本：clb-waf, spart-waf
+    * 版本：clb-waf, sparta-waf
     */
     @SerializedName("Edition")
     @Expose
@@ -77,16 +77,16 @@ public class UpsertCCAutoStatusRequest extends AbstractModel {
     }
 
     /**
-     * Get 版本：clb-waf, spart-waf 
-     * @return Edition 版本：clb-waf, spart-waf
+     * Get 版本：clb-waf, sparta-waf 
+     * @return Edition 版本：clb-waf, sparta-waf
      */
     public String getEdition() {
         return this.Edition;
     }
 
     /**
-     * Set 版本：clb-waf, spart-waf
-     * @param Edition 版本：clb-waf, spart-waf
+     * Set 版本：clb-waf, sparta-waf
+     * @param Edition 版本：clb-waf, sparta-waf
      */
     public void setEdition(String Edition) {
         this.Edition = Edition;

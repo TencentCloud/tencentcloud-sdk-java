@@ -24,21 +24,21 @@ import java.util.HashMap;
 public class CompareObject extends AbstractModel {
 
     /**
-    * 对象模式 整实例-all,部分对象-partial
+    * <p>对象模式 整实例-all,部分对象-partial</p>
     */
     @SerializedName("ObjectMode")
     @Expose
     private String ObjectMode;
 
     /**
-    * 对象列表
+    * <p>对象列表</p>
     */
     @SerializedName("ObjectItems")
     @Expose
     private CompareObjectItem [] ObjectItems;
 
     /**
-    * 高级对象类型，目前只支持mongodb链路。如index(索引),shardkey(片键),schema(库表)
+    * <p>高级对象类型，目前只支持mongodb链路。如index(索引),shardkey(片键),schema(库表)</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("AdvancedObjects")
@@ -46,41 +46,48 @@ public class CompareObject extends AbstractModel {
     private String [] AdvancedObjects;
 
     /**
-     * Get 对象模式 整实例-all,部分对象-partial 
-     * @return ObjectMode 对象模式 整实例-all,部分对象-partial
+    * <p>透传额外参数，支持redis链路在一致性校验时可设置迁移过滤规则的子集。透传示例：<br>{<br>    &quot;Key&quot;: &quot;ComparePrefixCollect&quot;,    //需要校验的key前缀，集合元素必须小于等于配置迁移任务中PrefixCollect元素，若不传默认为PrefixCollect<br>    &quot;Value&quot;: &quot;["prefix-1","prefix-2"]&quot;    //key前缀值，值为array字符串<br>},<br>{<br>    &quot;Key&quot;: &quot;ComparePrefixFilter&quot;,    //校验时需要过滤的key前缀，集合元素必须大于等于配置迁移任务中PrefixFilter元素，若不传默认为PrefixFilter<br>    &quot;Value&quot;: &quot;["prefix-1","prefix-2","prefix-3","prefix-4"]&quot;    //key前缀值，值为array字符串<br>}</p>
+    */
+    @SerializedName("ExtraAttr")
+    @Expose
+    private CompareKeyValuePairOpt [] ExtraAttr;
+
+    /**
+     * Get <p>对象模式 整实例-all,部分对象-partial</p> 
+     * @return ObjectMode <p>对象模式 整实例-all,部分对象-partial</p>
      */
     public String getObjectMode() {
         return this.ObjectMode;
     }
 
     /**
-     * Set 对象模式 整实例-all,部分对象-partial
-     * @param ObjectMode 对象模式 整实例-all,部分对象-partial
+     * Set <p>对象模式 整实例-all,部分对象-partial</p>
+     * @param ObjectMode <p>对象模式 整实例-all,部分对象-partial</p>
      */
     public void setObjectMode(String ObjectMode) {
         this.ObjectMode = ObjectMode;
     }
 
     /**
-     * Get 对象列表 
-     * @return ObjectItems 对象列表
+     * Get <p>对象列表</p> 
+     * @return ObjectItems <p>对象列表</p>
      */
     public CompareObjectItem [] getObjectItems() {
         return this.ObjectItems;
     }
 
     /**
-     * Set 对象列表
-     * @param ObjectItems 对象列表
+     * Set <p>对象列表</p>
+     * @param ObjectItems <p>对象列表</p>
      */
     public void setObjectItems(CompareObjectItem [] ObjectItems) {
         this.ObjectItems = ObjectItems;
     }
 
     /**
-     * Get 高级对象类型，目前只支持mongodb链路。如index(索引),shardkey(片键),schema(库表)
+     * Get <p>高级对象类型，目前只支持mongodb链路。如index(索引),shardkey(片键),schema(库表)</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return AdvancedObjects 高级对象类型，目前只支持mongodb链路。如index(索引),shardkey(片键),schema(库表)
+     * @return AdvancedObjects <p>高级对象类型，目前只支持mongodb链路。如index(索引),shardkey(片键),schema(库表)</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public String [] getAdvancedObjects() {
@@ -88,13 +95,29 @@ public class CompareObject extends AbstractModel {
     }
 
     /**
-     * Set 高级对象类型，目前只支持mongodb链路。如index(索引),shardkey(片键),schema(库表)
+     * Set <p>高级对象类型，目前只支持mongodb链路。如index(索引),shardkey(片键),schema(库表)</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param AdvancedObjects 高级对象类型，目前只支持mongodb链路。如index(索引),shardkey(片键),schema(库表)
+     * @param AdvancedObjects <p>高级对象类型，目前只支持mongodb链路。如index(索引),shardkey(片键),schema(库表)</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setAdvancedObjects(String [] AdvancedObjects) {
         this.AdvancedObjects = AdvancedObjects;
+    }
+
+    /**
+     * Get <p>透传额外参数，支持redis链路在一致性校验时可设置迁移过滤规则的子集。透传示例：<br>{<br>    &quot;Key&quot;: &quot;ComparePrefixCollect&quot;,    //需要校验的key前缀，集合元素必须小于等于配置迁移任务中PrefixCollect元素，若不传默认为PrefixCollect<br>    &quot;Value&quot;: &quot;["prefix-1","prefix-2"]&quot;    //key前缀值，值为array字符串<br>},<br>{<br>    &quot;Key&quot;: &quot;ComparePrefixFilter&quot;,    //校验时需要过滤的key前缀，集合元素必须大于等于配置迁移任务中PrefixFilter元素，若不传默认为PrefixFilter<br>    &quot;Value&quot;: &quot;["prefix-1","prefix-2","prefix-3","prefix-4"]&quot;    //key前缀值，值为array字符串<br>}</p> 
+     * @return ExtraAttr <p>透传额外参数，支持redis链路在一致性校验时可设置迁移过滤规则的子集。透传示例：<br>{<br>    &quot;Key&quot;: &quot;ComparePrefixCollect&quot;,    //需要校验的key前缀，集合元素必须小于等于配置迁移任务中PrefixCollect元素，若不传默认为PrefixCollect<br>    &quot;Value&quot;: &quot;["prefix-1","prefix-2"]&quot;    //key前缀值，值为array字符串<br>},<br>{<br>    &quot;Key&quot;: &quot;ComparePrefixFilter&quot;,    //校验时需要过滤的key前缀，集合元素必须大于等于配置迁移任务中PrefixFilter元素，若不传默认为PrefixFilter<br>    &quot;Value&quot;: &quot;["prefix-1","prefix-2","prefix-3","prefix-4"]&quot;    //key前缀值，值为array字符串<br>}</p>
+     */
+    public CompareKeyValuePairOpt [] getExtraAttr() {
+        return this.ExtraAttr;
+    }
+
+    /**
+     * Set <p>透传额外参数，支持redis链路在一致性校验时可设置迁移过滤规则的子集。透传示例：<br>{<br>    &quot;Key&quot;: &quot;ComparePrefixCollect&quot;,    //需要校验的key前缀，集合元素必须小于等于配置迁移任务中PrefixCollect元素，若不传默认为PrefixCollect<br>    &quot;Value&quot;: &quot;["prefix-1","prefix-2"]&quot;    //key前缀值，值为array字符串<br>},<br>{<br>    &quot;Key&quot;: &quot;ComparePrefixFilter&quot;,    //校验时需要过滤的key前缀，集合元素必须大于等于配置迁移任务中PrefixFilter元素，若不传默认为PrefixFilter<br>    &quot;Value&quot;: &quot;["prefix-1","prefix-2","prefix-3","prefix-4"]&quot;    //key前缀值，值为array字符串<br>}</p>
+     * @param ExtraAttr <p>透传额外参数，支持redis链路在一致性校验时可设置迁移过滤规则的子集。透传示例：<br>{<br>    &quot;Key&quot;: &quot;ComparePrefixCollect&quot;,    //需要校验的key前缀，集合元素必须小于等于配置迁移任务中PrefixCollect元素，若不传默认为PrefixCollect<br>    &quot;Value&quot;: &quot;["prefix-1","prefix-2"]&quot;    //key前缀值，值为array字符串<br>},<br>{<br>    &quot;Key&quot;: &quot;ComparePrefixFilter&quot;,    //校验时需要过滤的key前缀，集合元素必须大于等于配置迁移任务中PrefixFilter元素，若不传默认为PrefixFilter<br>    &quot;Value&quot;: &quot;["prefix-1","prefix-2","prefix-3","prefix-4"]&quot;    //key前缀值，值为array字符串<br>}</p>
+     */
+    public void setExtraAttr(CompareKeyValuePairOpt [] ExtraAttr) {
+        this.ExtraAttr = ExtraAttr;
     }
 
     public CompareObject() {
@@ -120,6 +143,12 @@ public class CompareObject extends AbstractModel {
                 this.AdvancedObjects[i] = new String(source.AdvancedObjects[i]);
             }
         }
+        if (source.ExtraAttr != null) {
+            this.ExtraAttr = new CompareKeyValuePairOpt[source.ExtraAttr.length];
+            for (int i = 0; i < source.ExtraAttr.length; i++) {
+                this.ExtraAttr[i] = new CompareKeyValuePairOpt(source.ExtraAttr[i]);
+            }
+        }
     }
 
 
@@ -130,6 +159,7 @@ public class CompareObject extends AbstractModel {
         this.setParamSimple(map, prefix + "ObjectMode", this.ObjectMode);
         this.setParamArrayObj(map, prefix + "ObjectItems.", this.ObjectItems);
         this.setParamArraySimple(map, prefix + "AdvancedObjects.", this.AdvancedObjects);
+        this.setParamArrayObj(map, prefix + "ExtraAttr.", this.ExtraAttr);
 
     }
 }

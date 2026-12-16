@@ -24,7 +24,7 @@ import java.util.HashMap;
 public class ModifyAttackWhiteRuleResponse extends AbstractModel {
 
     /**
-    * 规则总数
+    * 被修改的规则ID
     */
     @SerializedName("RuleId")
     @Expose
@@ -38,16 +38,16 @@ public class ModifyAttackWhiteRuleResponse extends AbstractModel {
     private String RequestId;
 
     /**
-     * Get 规则总数 
-     * @return RuleId 规则总数
+     * Get 被修改的规则ID 
+     * @return RuleId 被修改的规则ID
      */
     public Long getRuleId() {
         return this.RuleId;
     }
 
     /**
-     * Set 规则总数
-     * @param RuleId 规则总数
+     * Set 被修改的规则ID
+     * @param RuleId 被修改的规则ID
      */
     public void setRuleId(Long RuleId) {
         this.RuleId = RuleId;

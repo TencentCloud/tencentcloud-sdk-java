@@ -227,6 +227,13 @@ public class TopicInfo extends AbstractModel {
     private Long NewBillingMode;
 
     /**
+    * <p>是否开启查询记录日志</p>
+    */
+    @SerializedName("EnableClsAuditLog")
+    @Expose
+    private Boolean EnableClsAuditLog;
+
+    /**
      * Get <p>日志集ID</p> 
      * @return LogsetId <p>日志集ID</p>
      */
@@ -690,6 +697,22 @@ public class TopicInfo extends AbstractModel {
         this.NewBillingMode = NewBillingMode;
     }
 
+    /**
+     * Get <p>是否开启查询记录日志</p> 
+     * @return EnableClsAuditLog <p>是否开启查询记录日志</p>
+     */
+    public Boolean getEnableClsAuditLog() {
+        return this.EnableClsAuditLog;
+    }
+
+    /**
+     * Set <p>是否开启查询记录日志</p>
+     * @param EnableClsAuditLog <p>是否开启查询记录日志</p>
+     */
+    public void setEnableClsAuditLog(Boolean EnableClsAuditLog) {
+        this.EnableClsAuditLog = EnableClsAuditLog;
+    }
+
     public TopicInfo() {
     }
 
@@ -788,6 +811,9 @@ public class TopicInfo extends AbstractModel {
         if (source.NewBillingMode != null) {
             this.NewBillingMode = new Long(source.NewBillingMode);
         }
+        if (source.EnableClsAuditLog != null) {
+            this.EnableClsAuditLog = new Boolean(source.EnableClsAuditLog);
+        }
     }
 
 
@@ -824,6 +850,7 @@ public class TopicInfo extends AbstractModel {
         this.setParamSimple(map, prefix + "IsSourceFrom", this.IsSourceFrom);
         this.setParamSimple(map, prefix + "BillingMode", this.BillingMode);
         this.setParamSimple(map, prefix + "NewBillingMode", this.NewBillingMode);
+        this.setParamSimple(map, prefix + "EnableClsAuditLog", this.EnableClsAuditLog);
 
     }
 }

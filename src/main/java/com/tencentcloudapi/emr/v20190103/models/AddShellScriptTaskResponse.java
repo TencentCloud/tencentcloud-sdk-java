@@ -31,6 +31,13 @@ public class AddShellScriptTaskResponse extends AbstractModel {
     private Long FlowId;
 
     /**
+    * <p>周期任务id</p>
+    */
+    @SerializedName("ScheduleId")
+    @Expose
+    private String ScheduleId;
+
+    /**
     * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
     */
     @SerializedName("RequestId")
@@ -51,6 +58,22 @@ public class AddShellScriptTaskResponse extends AbstractModel {
      */
     public void setFlowId(Long FlowId) {
         this.FlowId = FlowId;
+    }
+
+    /**
+     * Get <p>周期任务id</p> 
+     * @return ScheduleId <p>周期任务id</p>
+     */
+    public String getScheduleId() {
+        return this.ScheduleId;
+    }
+
+    /**
+     * Set <p>周期任务id</p>
+     * @param ScheduleId <p>周期任务id</p>
+     */
+    public void setScheduleId(String ScheduleId) {
+        this.ScheduleId = ScheduleId;
     }
 
     /**
@@ -80,6 +103,9 @@ public class AddShellScriptTaskResponse extends AbstractModel {
         if (source.FlowId != null) {
             this.FlowId = new Long(source.FlowId);
         }
+        if (source.ScheduleId != null) {
+            this.ScheduleId = new String(source.ScheduleId);
+        }
         if (source.RequestId != null) {
             this.RequestId = new String(source.RequestId);
         }
@@ -91,6 +117,7 @@ public class AddShellScriptTaskResponse extends AbstractModel {
      */
     public void toMap(HashMap<String, String> map, String prefix) {
         this.setParamSimple(map, prefix + "FlowId", this.FlowId);
+        this.setParamSimple(map, prefix + "ScheduleId", this.ScheduleId);
         this.setParamSimple(map, prefix + "RequestId", this.RequestId);
 
     }

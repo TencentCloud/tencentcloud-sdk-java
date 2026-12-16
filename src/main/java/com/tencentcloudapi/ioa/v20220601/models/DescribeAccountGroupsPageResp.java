@@ -24,7 +24,7 @@ import java.util.HashMap;
 public class DescribeAccountGroupsPageResp extends AbstractModel {
 
     /**
-    * 账户分响应对象集合
+    * <p>账户分组响应对象集合</p>
     */
     @SerializedName("Items")
     @Expose
@@ -38,16 +38,16 @@ public class DescribeAccountGroupsPageResp extends AbstractModel {
     private Paging Page;
 
     /**
-     * Get 账户分响应对象集合 
-     * @return Items 账户分响应对象集合
+     * Get <p>账户分组响应对象集合</p> 
+     * @return Items <p>账户分组响应对象集合</p>
      */
     public DescribeAccountGroupsData [] getItems() {
         return this.Items;
     }
 
     /**
-     * Set 账户分响应对象集合
-     * @param Items 账户分响应对象集合
+     * Set <p>账户分组响应对象集合</p>
+     * @param Items <p>账户分组响应对象集合</p>
      */
     public void setItems(DescribeAccountGroupsData [] Items) {
         this.Items = Items;

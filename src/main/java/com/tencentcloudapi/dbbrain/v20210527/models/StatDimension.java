@@ -24,71 +24,46 @@ import java.util.HashMap;
 public class StatDimension extends AbstractModel {
 
     /**
-    * 维度名称，目前仅支持：SqlTag。
+    * <p>维度名称，目前仅支持：SqlTag。</p>
     */
     @SerializedName("Dimension")
     @Expose
     private String Dimension;
 
     /**
-    * SQL 标签过滤与统计信息
-示例：
-
-示例 1：[p=position] 统计包含 p=position 标签的 SQL 会话。
-示例 2：[p] 统计包含 p 标签的 SQL 会话。
-示例 3：[p=position, c=idCard] 统计同时包含 p=position 标签和 c=idCard 标签的 SQL 会话。
+    * <p>SQL 标签过滤与统计信息。示例：[&quot;p=position&quot;,&quot;c=idCard&quot;]。</p>
     */
     @SerializedName("Data")
     @Expose
     private String [] Data;
 
     /**
-     * Get 维度名称，目前仅支持：SqlTag。 
-     * @return Dimension 维度名称，目前仅支持：SqlTag。
+     * Get <p>维度名称，目前仅支持：SqlTag。</p> 
+     * @return Dimension <p>维度名称，目前仅支持：SqlTag。</p>
      */
     public String getDimension() {
         return this.Dimension;
     }
 
     /**
-     * Set 维度名称，目前仅支持：SqlTag。
-     * @param Dimension 维度名称，目前仅支持：SqlTag。
+     * Set <p>维度名称，目前仅支持：SqlTag。</p>
+     * @param Dimension <p>维度名称，目前仅支持：SqlTag。</p>
      */
     public void setDimension(String Dimension) {
         this.Dimension = Dimension;
     }
 
     /**
-     * Get SQL 标签过滤与统计信息
-示例：
-
-示例 1：[p=position] 统计包含 p=position 标签的 SQL 会话。
-示例 2：[p] 统计包含 p 标签的 SQL 会话。
-示例 3：[p=position, c=idCard] 统计同时包含 p=position 标签和 c=idCard 标签的 SQL 会话。 
-     * @return Data SQL 标签过滤与统计信息
-示例：
-
-示例 1：[p=position] 统计包含 p=position 标签的 SQL 会话。
-示例 2：[p] 统计包含 p 标签的 SQL 会话。
-示例 3：[p=position, c=idCard] 统计同时包含 p=position 标签和 c=idCard 标签的 SQL 会话。
+     * Get <p>SQL 标签过滤与统计信息。示例：[&quot;p=position&quot;,&quot;c=idCard&quot;]。</p> 
+     * @return Data <p>SQL 标签过滤与统计信息。示例：[&quot;p=position&quot;,&quot;c=idCard&quot;]。</p>
      */
     public String [] getData() {
         return this.Data;
     }
 
     /**
-     * Set SQL 标签过滤与统计信息
-示例：
-
-示例 1：[p=position] 统计包含 p=position 标签的 SQL 会话。
-示例 2：[p] 统计包含 p 标签的 SQL 会话。
-示例 3：[p=position, c=idCard] 统计同时包含 p=position 标签和 c=idCard 标签的 SQL 会话。
-     * @param Data SQL 标签过滤与统计信息
-示例：
-
-示例 1：[p=position] 统计包含 p=position 标签的 SQL 会话。
-示例 2：[p] 统计包含 p 标签的 SQL 会话。
-示例 3：[p=position, c=idCard] 统计同时包含 p=position 标签和 c=idCard 标签的 SQL 会话。
+     * Set <p>SQL 标签过滤与统计信息。示例：[&quot;p=position&quot;,&quot;c=idCard&quot;]。</p>
+     * @param Data <p>SQL 标签过滤与统计信息。示例：[&quot;p=position&quot;,&quot;c=idCard&quot;]。</p>
      */
     public void setData(String [] Data) {
         this.Data = Data;

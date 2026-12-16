@@ -24,7 +24,7 @@ import java.util.HashMap;
 public class StopChatAIResponse extends AbstractModel {
 
     /**
-    * 会话
+    * <p>会话</p>
     */
     @SerializedName("SessionId")
     @Expose
@@ -38,16 +38,16 @@ public class StopChatAIResponse extends AbstractModel {
     private String RequestId;
 
     /**
-     * Get 会话 
-     * @return SessionId 会话
+     * Get <p>会话</p> 
+     * @return SessionId <p>会话</p>
      */
     public String getSessionId() {
         return this.SessionId;
     }
 
     /**
-     * Set 会话
-     * @param SessionId 会话
+     * Set <p>会话</p>
+     * @param SessionId <p>会话</p>
      */
     public void setSessionId(String SessionId) {
         this.SessionId = SessionId;

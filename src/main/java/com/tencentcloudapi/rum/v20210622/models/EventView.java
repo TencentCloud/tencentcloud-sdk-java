@@ -309,6 +309,13 @@ public class EventView extends AbstractModel {
     private StringKeyValue [] Tags;
 
     /**
+    * <p>原始URL</p>
+    */
+    @SerializedName("RawResourceUrl")
+    @Expose
+    private String RawResourceUrl;
+
+    /**
      * Get <p>应用 ID</p> 
      * @return AppId <p>应用 ID</p>
      */
@@ -968,6 +975,22 @@ public class EventView extends AbstractModel {
         this.Tags = Tags;
     }
 
+    /**
+     * Get <p>原始URL</p> 
+     * @return RawResourceUrl <p>原始URL</p>
+     */
+    public String getRawResourceUrl() {
+        return this.RawResourceUrl;
+    }
+
+    /**
+     * Set <p>原始URL</p>
+     * @param RawResourceUrl <p>原始URL</p>
+     */
+    public void setRawResourceUrl(String RawResourceUrl) {
+        this.RawResourceUrl = RawResourceUrl;
+    }
+
     public EventView() {
     }
 
@@ -1111,6 +1134,9 @@ public class EventView extends AbstractModel {
                 this.Tags[i] = new StringKeyValue(source.Tags[i]);
             }
         }
+        if (source.RawResourceUrl != null) {
+            this.RawResourceUrl = new String(source.RawResourceUrl);
+        }
     }
 
 
@@ -1158,6 +1184,7 @@ public class EventView extends AbstractModel {
         this.setParamSimple(map, prefix + "Environment", this.Environment);
         this.setParamArrayObj(map, prefix + "Measurements.", this.Measurements);
         this.setParamArrayObj(map, prefix + "Tags.", this.Tags);
+        this.setParamSimple(map, prefix + "RawResourceUrl", this.RawResourceUrl);
 
     }
 }

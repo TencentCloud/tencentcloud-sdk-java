@@ -24,7 +24,7 @@ import java.util.HashMap;
 public class DeleteDomainWhiteRulesResponse extends AbstractModel {
 
     /**
-    * 出参
+    * 删除结果信息，正常情况下为null
     */
     @SerializedName("Data")
     @Expose
@@ -38,16 +38,16 @@ public class DeleteDomainWhiteRulesResponse extends AbstractModel {
     private String RequestId;
 
     /**
-     * Get 出参 
-     * @return Data 出参
+     * Get 删除结果信息，正常情况下为null 
+     * @return Data 删除结果信息，正常情况下为null
      */
     public String getData() {
         return this.Data;
     }
 
     /**
-     * Set 出参
-     * @param Data 出参
+     * Set 删除结果信息，正常情况下为null
+     * @param Data 删除结果信息，正常情况下为null
      */
     public void setData(String Data) {
         this.Data = Data;

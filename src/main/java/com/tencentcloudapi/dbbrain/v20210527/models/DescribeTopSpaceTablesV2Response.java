@@ -48,6 +48,14 @@ public class DescribeTopSpaceTablesV2Response extends AbstractModel {
     private MongoDBTableSpaceItem [] MongodbObjects;
 
     /**
+    * <p>SQL Server 产品表级空间对象列表。当产品为 sqlserver 时返回。字段结构与 MysqlSpaceObjectItem 同构（TableName 为库内限定名 schema.table）。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+    */
+    @SerializedName("SqlServerObjects")
+    @Expose
+    private SqlServerSpaceObjectItem [] SqlServerObjects;
+
+    /**
     * <p>数据采集时间戳（秒）。</p>
     */
     @SerializedName("Timestamp")
@@ -122,6 +130,26 @@ public class DescribeTopSpaceTablesV2Response extends AbstractModel {
     }
 
     /**
+     * Get <p>SQL Server 产品表级空间对象列表。当产品为 sqlserver 时返回。字段结构与 MysqlSpaceObjectItem 同构（TableName 为库内限定名 schema.table）。</p>
+注意：此字段可能返回 null，表示取不到有效值。 
+     * @return SqlServerObjects <p>SQL Server 产品表级空间对象列表。当产品为 sqlserver 时返回。字段结构与 MysqlSpaceObjectItem 同构（TableName 为库内限定名 schema.table）。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public SqlServerSpaceObjectItem [] getSqlServerObjects() {
+        return this.SqlServerObjects;
+    }
+
+    /**
+     * Set <p>SQL Server 产品表级空间对象列表。当产品为 sqlserver 时返回。字段结构与 MysqlSpaceObjectItem 同构（TableName 为库内限定名 schema.table）。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     * @param SqlServerObjects <p>SQL Server 产品表级空间对象列表。当产品为 sqlserver 时返回。字段结构与 MysqlSpaceObjectItem 同构（TableName 为库内限定名 schema.table）。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public void setSqlServerObjects(SqlServerSpaceObjectItem [] SqlServerObjects) {
+        this.SqlServerObjects = SqlServerObjects;
+    }
+
+    /**
      * Get <p>数据采集时间戳（秒）。</p> 
      * @return Timestamp <p>数据采集时间戳（秒）。</p>
      */
@@ -179,6 +207,12 @@ public class DescribeTopSpaceTablesV2Response extends AbstractModel {
                 this.MongodbObjects[i] = new MongoDBTableSpaceItem(source.MongodbObjects[i]);
             }
         }
+        if (source.SqlServerObjects != null) {
+            this.SqlServerObjects = new SqlServerSpaceObjectItem[source.SqlServerObjects.length];
+            for (int i = 0; i < source.SqlServerObjects.length; i++) {
+                this.SqlServerObjects[i] = new SqlServerSpaceObjectItem(source.SqlServerObjects[i]);
+            }
+        }
         if (source.Timestamp != null) {
             this.Timestamp = new Long(source.Timestamp);
         }
@@ -195,6 +229,7 @@ public class DescribeTopSpaceTablesV2Response extends AbstractModel {
         this.setParamArrayObj(map, prefix + "MysqlObjects.", this.MysqlObjects);
         this.setParamArrayObj(map, prefix + "PostgresObjects.", this.PostgresObjects);
         this.setParamArrayObj(map, prefix + "MongodbObjects.", this.MongodbObjects);
+        this.setParamArrayObj(map, prefix + "SqlServerObjects.", this.SqlServerObjects);
         this.setParamSimple(map, prefix + "Timestamp", this.Timestamp);
         this.setParamSimple(map, prefix + "RequestId", this.RequestId);
 

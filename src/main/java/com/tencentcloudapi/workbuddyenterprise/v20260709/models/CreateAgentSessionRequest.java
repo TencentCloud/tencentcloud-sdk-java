@@ -45,6 +45,13 @@ public class CreateAgentSessionRequest extends AbstractModel {
     private String MetricEntry;
 
     /**
+    * 会话级临时配置（可选），六类：Skills / Experts / Mcp / SystemPrompt / Model / Envs；只叠加到当前会话，不改 Agent 发布版本、不影响其他会话。
+    */
+    @SerializedName("SessionConfig")
+    @Expose
+    private SessionConfig SessionConfig;
+
+    /**
      * Get <p>Agent 业务 ID</p> 
      * @return AgentId <p>Agent 业务 ID</p>
      */
@@ -92,6 +99,22 @@ public class CreateAgentSessionRequest extends AbstractModel {
         this.MetricEntry = MetricEntry;
     }
 
+    /**
+     * Get 会话级临时配置（可选），六类：Skills / Experts / Mcp / SystemPrompt / Model / Envs；只叠加到当前会话，不改 Agent 发布版本、不影响其他会话。 
+     * @return SessionConfig 会话级临时配置（可选），六类：Skills / Experts / Mcp / SystemPrompt / Model / Envs；只叠加到当前会话，不改 Agent 发布版本、不影响其他会话。
+     */
+    public SessionConfig getSessionConfig() {
+        return this.SessionConfig;
+    }
+
+    /**
+     * Set 会话级临时配置（可选），六类：Skills / Experts / Mcp / SystemPrompt / Model / Envs；只叠加到当前会话，不改 Agent 发布版本、不影响其他会话。
+     * @param SessionConfig 会话级临时配置（可选），六类：Skills / Experts / Mcp / SystemPrompt / Model / Envs；只叠加到当前会话，不改 Agent 发布版本、不影响其他会话。
+     */
+    public void setSessionConfig(SessionConfig SessionConfig) {
+        this.SessionConfig = SessionConfig;
+    }
+
     public CreateAgentSessionRequest() {
     }
 
@@ -109,6 +132,9 @@ public class CreateAgentSessionRequest extends AbstractModel {
         if (source.MetricEntry != null) {
             this.MetricEntry = new String(source.MetricEntry);
         }
+        if (source.SessionConfig != null) {
+            this.SessionConfig = new SessionConfig(source.SessionConfig);
+        }
     }
 
 
@@ -119,6 +145,7 @@ public class CreateAgentSessionRequest extends AbstractModel {
         this.setParamSimple(map, prefix + "AgentId", this.AgentId);
         this.setParamSimple(map, prefix + "VersionId", this.VersionId);
         this.setParamSimple(map, prefix + "MetricEntry", this.MetricEntry);
+        this.setParamObj(map, prefix + "SessionConfig.", this.SessionConfig);
 
     }
 }

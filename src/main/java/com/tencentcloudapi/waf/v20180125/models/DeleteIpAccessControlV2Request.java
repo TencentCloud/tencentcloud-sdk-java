@@ -45,7 +45,7 @@ public class DeleteIpAccessControlV2Request extends AbstractModel {
     private Boolean DeleteAll;
 
     /**
-    * 数据来源，'batch'表示批量黑白名单规则，空/不传表示单域名黑白名单规则
+    * 数据来源，'batch'表示批量黑白名单规则，'custom'或空/不传表示单域名黑白名单规则
     */
     @SerializedName("SourceType")
     @Expose
@@ -107,16 +107,16 @@ public class DeleteIpAccessControlV2Request extends AbstractModel {
     }
 
     /**
-     * Get 数据来源，'batch'表示批量黑白名单规则，空/不传表示单域名黑白名单规则 
-     * @return SourceType 数据来源，'batch'表示批量黑白名单规则，空/不传表示单域名黑白名单规则
+     * Get 数据来源，'batch'表示批量黑白名单规则，'custom'或空/不传表示单域名黑白名单规则 
+     * @return SourceType 数据来源，'batch'表示批量黑白名单规则，'custom'或空/不传表示单域名黑白名单规则
      */
     public String getSourceType() {
         return this.SourceType;
     }
 
     /**
-     * Set 数据来源，'batch'表示批量黑白名单规则，空/不传表示单域名黑白名单规则
-     * @param SourceType 数据来源，'batch'表示批量黑白名单规则，空/不传表示单域名黑白名单规则
+     * Set 数据来源，'batch'表示批量黑白名单规则，'custom'或空/不传表示单域名黑白名单规则
+     * @param SourceType 数据来源，'batch'表示批量黑白名单规则，'custom'或空/不传表示单域名黑白名单规则
      */
     public void setSourceType(String SourceType) {
         this.SourceType = SourceType;

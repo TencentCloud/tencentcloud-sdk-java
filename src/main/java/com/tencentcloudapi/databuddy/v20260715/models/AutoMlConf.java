@@ -24,14 +24,14 @@ import java.util.HashMap;
 public class AutoMlConf extends AbstractModel {
 
     /**
-    * 评估指标：acc/auc/f1/mse/mae/rmse
+    * 评估指标（必填）。取值范围随实验类型不同：CLASSIFICATION：auto/f1/log_loss/precision/accuracy/roc_auc/rmse/mae（默认 auto，等价 log_loss）；REGRESSION：auto/deviance/rmse/mae/r2/mse（默认 auto，等价 deviance）；FORECASTING：smape/mse/rmse/mae/mdape（默认 smape）
     */
     @SerializedName("EvaluationMetric")
     @Expose
     private String EvaluationMetric;
 
     /**
-    * 搜索空间列表
+    * 搜索空间算法框架列表（必填）。取值范围随实验类型不同：CLASSIFICATION、REGRESSION：sklearn/xgboost/lightgbm；FORECASTING：Prophet/ARIMA/Deep-AR。未传或为空时默认使用该实验类型支持的全部算法
     */
     @SerializedName("SearchSpace")
     @Expose
@@ -59,32 +59,32 @@ public class AutoMlConf extends AbstractModel {
     private Long MaxConcurrency;
 
     /**
-     * Get 评估指标：acc/auc/f1/mse/mae/rmse 
-     * @return EvaluationMetric 评估指标：acc/auc/f1/mse/mae/rmse
+     * Get 评估指标（必填）。取值范围随实验类型不同：CLASSIFICATION：auto/f1/log_loss/precision/accuracy/roc_auc/rmse/mae（默认 auto，等价 log_loss）；REGRESSION：auto/deviance/rmse/mae/r2/mse（默认 auto，等价 deviance）；FORECASTING：smape/mse/rmse/mae/mdape（默认 smape） 
+     * @return EvaluationMetric 评估指标（必填）。取值范围随实验类型不同：CLASSIFICATION：auto/f1/log_loss/precision/accuracy/roc_auc/rmse/mae（默认 auto，等价 log_loss）；REGRESSION：auto/deviance/rmse/mae/r2/mse（默认 auto，等价 deviance）；FORECASTING：smape/mse/rmse/mae/mdape（默认 smape）
      */
     public String getEvaluationMetric() {
         return this.EvaluationMetric;
     }
 
     /**
-     * Set 评估指标：acc/auc/f1/mse/mae/rmse
-     * @param EvaluationMetric 评估指标：acc/auc/f1/mse/mae/rmse
+     * Set 评估指标（必填）。取值范围随实验类型不同：CLASSIFICATION：auto/f1/log_loss/precision/accuracy/roc_auc/rmse/mae（默认 auto，等价 log_loss）；REGRESSION：auto/deviance/rmse/mae/r2/mse（默认 auto，等价 deviance）；FORECASTING：smape/mse/rmse/mae/mdape（默认 smape）
+     * @param EvaluationMetric 评估指标（必填）。取值范围随实验类型不同：CLASSIFICATION：auto/f1/log_loss/precision/accuracy/roc_auc/rmse/mae（默认 auto，等价 log_loss）；REGRESSION：auto/deviance/rmse/mae/r2/mse（默认 auto，等价 deviance）；FORECASTING：smape/mse/rmse/mae/mdape（默认 smape）
      */
     public void setEvaluationMetric(String EvaluationMetric) {
         this.EvaluationMetric = EvaluationMetric;
     }
 
     /**
-     * Get 搜索空间列表 
-     * @return SearchSpace 搜索空间列表
+     * Get 搜索空间算法框架列表（必填）。取值范围随实验类型不同：CLASSIFICATION、REGRESSION：sklearn/xgboost/lightgbm；FORECASTING：Prophet/ARIMA/Deep-AR。未传或为空时默认使用该实验类型支持的全部算法 
+     * @return SearchSpace 搜索空间算法框架列表（必填）。取值范围随实验类型不同：CLASSIFICATION、REGRESSION：sklearn/xgboost/lightgbm；FORECASTING：Prophet/ARIMA/Deep-AR。未传或为空时默认使用该实验类型支持的全部算法
      */
     public String [] getSearchSpace() {
         return this.SearchSpace;
     }
 
     /**
-     * Set 搜索空间列表
-     * @param SearchSpace 搜索空间列表
+     * Set 搜索空间算法框架列表（必填）。取值范围随实验类型不同：CLASSIFICATION、REGRESSION：sklearn/xgboost/lightgbm；FORECASTING：Prophet/ARIMA/Deep-AR。未传或为空时默认使用该实验类型支持的全部算法
+     * @param SearchSpace 搜索空间算法框架列表（必填）。取值范围随实验类型不同：CLASSIFICATION、REGRESSION：sklearn/xgboost/lightgbm；FORECASTING：Prophet/ARIMA/Deep-AR。未传或为空时默认使用该实验类型支持的全部算法
      */
     public void setSearchSpace(String [] SearchSpace) {
         this.SearchSpace = SearchSpace;

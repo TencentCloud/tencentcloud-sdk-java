@@ -31,7 +31,7 @@ public class DeleteSessionRequest extends AbstractModel {
     private String Domain;
 
     /**
-    * clb-waf 或者 sprta-waf
+    * clb-waf 或者 sparta-waf
     */
     @SerializedName("Edition")
     @Expose
@@ -61,16 +61,16 @@ public class DeleteSessionRequest extends AbstractModel {
     }
 
     /**
-     * Get clb-waf 或者 sprta-waf 
-     * @return Edition clb-waf 或者 sprta-waf
+     * Get clb-waf 或者 sparta-waf 
+     * @return Edition clb-waf 或者 sparta-waf
      */
     public String getEdition() {
         return this.Edition;
     }
 
     /**
-     * Set clb-waf 或者 sprta-waf
-     * @param Edition clb-waf 或者 sprta-waf
+     * Set clb-waf 或者 sparta-waf
+     * @param Edition clb-waf 或者 sparta-waf
      */
     public void setEdition(String Edition) {
         this.Edition = Edition;

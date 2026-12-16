@@ -80,6 +80,13 @@ public class IntentRouterItem extends AbstractModel {
     private String UpdatedTime;
 
     /**
+    * <p>兜底置信度阈值，范围 [0, 1]。</p><p>取值范围：[0, 1]</p>
+    */
+    @SerializedName("DecisionThreshold")
+    @Expose
+    private Float DecisionThreshold;
+
+    /**
      * Get <p>创建时间（ISO 8601格式）。</p> 
      * @return CreatedTime <p>创建时间（ISO 8601格式）。</p>
      */
@@ -207,6 +214,22 @@ public class IntentRouterItem extends AbstractModel {
         this.UpdatedTime = UpdatedTime;
     }
 
+    /**
+     * Get <p>兜底置信度阈值，范围 [0, 1]。</p><p>取值范围：[0, 1]</p> 
+     * @return DecisionThreshold <p>兜底置信度阈值，范围 [0, 1]。</p><p>取值范围：[0, 1]</p>
+     */
+    public Float getDecisionThreshold() {
+        return this.DecisionThreshold;
+    }
+
+    /**
+     * Set <p>兜底置信度阈值，范围 [0, 1]。</p><p>取值范围：[0, 1]</p>
+     * @param DecisionThreshold <p>兜底置信度阈值，范围 [0, 1]。</p><p>取值范围：[0, 1]</p>
+     */
+    public void setDecisionThreshold(Float DecisionThreshold) {
+        this.DecisionThreshold = DecisionThreshold;
+    }
+
     public IntentRouterItem() {
     }
 
@@ -242,6 +265,9 @@ public class IntentRouterItem extends AbstractModel {
         if (source.UpdatedTime != null) {
             this.UpdatedTime = new String(source.UpdatedTime);
         }
+        if (source.DecisionThreshold != null) {
+            this.DecisionThreshold = new Float(source.DecisionThreshold);
+        }
     }
 
 
@@ -257,6 +283,7 @@ public class IntentRouterItem extends AbstractModel {
         this.setParamArrayObj(map, prefix + "Tiers.", this.Tiers);
         this.setParamObj(map, prefix + "DecisionModelConfig.", this.DecisionModelConfig);
         this.setParamSimple(map, prefix + "UpdatedTime", this.UpdatedTime);
+        this.setParamSimple(map, prefix + "DecisionThreshold", this.DecisionThreshold);
 
     }
 }

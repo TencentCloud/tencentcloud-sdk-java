@@ -101,6 +101,34 @@ public class ChatAIRequest extends AbstractModel {
     private String ArchVersion;
 
     /**
+    * <p>新增。提交幂等键：前端生成并持久化，断线重试必须保持原值；不填时后台自动生成，但重试将无法命中幂等（可能重复提交）。冲突时后台返回 409</p>
+    */
+    @SerializedName("ClientRequestId")
+    @Expose
+    private String ClientRequestId;
+
+    /**
+    * <p>队列操作</p><p>枚举值：</p><ul><li>submit： 默认，发消息/运行中自动入队</li><li>run_now： 立即执行排队消息</li></ul>
+    */
+    @SerializedName("Operation")
+    @Expose
+    private String Operation;
+
+    /**
+    * <p>目标排队消息 ID，run_now 必填</p>
+    */
+    @SerializedName("QueueId")
+    @Expose
+    private String QueueId;
+
+    /**
+    * <p>立即执行幂等键，重试保持不变，run_now 必填</p>
+    */
+    @SerializedName("CommandId")
+    @Expose
+    private String CommandId;
+
+    /**
      * Get <p>会话ID</p> 
      * @return SessionId <p>会话ID</p>
      */
@@ -276,6 +304,70 @@ public class ChatAIRequest extends AbstractModel {
         this.ArchVersion = ArchVersion;
     }
 
+    /**
+     * Get <p>新增。提交幂等键：前端生成并持久化，断线重试必须保持原值；不填时后台自动生成，但重试将无法命中幂等（可能重复提交）。冲突时后台返回 409</p> 
+     * @return ClientRequestId <p>新增。提交幂等键：前端生成并持久化，断线重试必须保持原值；不填时后台自动生成，但重试将无法命中幂等（可能重复提交）。冲突时后台返回 409</p>
+     */
+    public String getClientRequestId() {
+        return this.ClientRequestId;
+    }
+
+    /**
+     * Set <p>新增。提交幂等键：前端生成并持久化，断线重试必须保持原值；不填时后台自动生成，但重试将无法命中幂等（可能重复提交）。冲突时后台返回 409</p>
+     * @param ClientRequestId <p>新增。提交幂等键：前端生成并持久化，断线重试必须保持原值；不填时后台自动生成，但重试将无法命中幂等（可能重复提交）。冲突时后台返回 409</p>
+     */
+    public void setClientRequestId(String ClientRequestId) {
+        this.ClientRequestId = ClientRequestId;
+    }
+
+    /**
+     * Get <p>队列操作</p><p>枚举值：</p><ul><li>submit： 默认，发消息/运行中自动入队</li><li>run_now： 立即执行排队消息</li></ul> 
+     * @return Operation <p>队列操作</p><p>枚举值：</p><ul><li>submit： 默认，发消息/运行中自动入队</li><li>run_now： 立即执行排队消息</li></ul>
+     */
+    public String getOperation() {
+        return this.Operation;
+    }
+
+    /**
+     * Set <p>队列操作</p><p>枚举值：</p><ul><li>submit： 默认，发消息/运行中自动入队</li><li>run_now： 立即执行排队消息</li></ul>
+     * @param Operation <p>队列操作</p><p>枚举值：</p><ul><li>submit： 默认，发消息/运行中自动入队</li><li>run_now： 立即执行排队消息</li></ul>
+     */
+    public void setOperation(String Operation) {
+        this.Operation = Operation;
+    }
+
+    /**
+     * Get <p>目标排队消息 ID，run_now 必填</p> 
+     * @return QueueId <p>目标排队消息 ID，run_now 必填</p>
+     */
+    public String getQueueId() {
+        return this.QueueId;
+    }
+
+    /**
+     * Set <p>目标排队消息 ID，run_now 必填</p>
+     * @param QueueId <p>目标排队消息 ID，run_now 必填</p>
+     */
+    public void setQueueId(String QueueId) {
+        this.QueueId = QueueId;
+    }
+
+    /**
+     * Get <p>立即执行幂等键，重试保持不变，run_now 必填</p> 
+     * @return CommandId <p>立即执行幂等键，重试保持不变，run_now 必填</p>
+     */
+    public String getCommandId() {
+        return this.CommandId;
+    }
+
+    /**
+     * Set <p>立即执行幂等键，重试保持不变，run_now 必填</p>
+     * @param CommandId <p>立即执行幂等键，重试保持不变，run_now 必填</p>
+     */
+    public void setCommandId(String CommandId) {
+        this.CommandId = CommandId;
+    }
+
     public ChatAIRequest() {
     }
 
@@ -323,6 +415,18 @@ public class ChatAIRequest extends AbstractModel {
         if (source.ArchVersion != null) {
             this.ArchVersion = new String(source.ArchVersion);
         }
+        if (source.ClientRequestId != null) {
+            this.ClientRequestId = new String(source.ClientRequestId);
+        }
+        if (source.Operation != null) {
+            this.Operation = new String(source.Operation);
+        }
+        if (source.QueueId != null) {
+            this.QueueId = new String(source.QueueId);
+        }
+        if (source.CommandId != null) {
+            this.CommandId = new String(source.CommandId);
+        }
     }
 
 
@@ -341,6 +445,10 @@ public class ChatAIRequest extends AbstractModel {
         this.setParamSimple(map, prefix + "OldRecordId", this.OldRecordId);
         this.setParamArraySimple(map, prefix + "KnowledgeBaseIds.", this.KnowledgeBaseIds);
         this.setParamSimple(map, prefix + "ArchVersion", this.ArchVersion);
+        this.setParamSimple(map, prefix + "ClientRequestId", this.ClientRequestId);
+        this.setParamSimple(map, prefix + "Operation", this.Operation);
+        this.setParamSimple(map, prefix + "QueueId", this.QueueId);
+        this.setParamSimple(map, prefix + "CommandId", this.CommandId);
 
     }
 }

@@ -24,164 +24,210 @@ import java.util.HashMap;
 public class NatGatewayFlowMonitorDetail extends AbstractModel {
 
     /**
-    * 来源`IP`。
+    * <p>来源<code>IP</code>。</p>
     */
     @SerializedName("PrivateIpAddress")
     @Expose
     private String PrivateIpAddress;
 
     /**
-    * 入包量。
+    * <p>入包量。</p>
     */
     @SerializedName("InPkg")
     @Expose
     private Long InPkg;
 
     /**
-    * 出包量。
+    * <p>出包量。</p>
     */
     @SerializedName("OutPkg")
     @Expose
     private Long OutPkg;
 
     /**
-    * 入流量，单位：`Byte`。
+    * <p>入流量，单位：<code>Byte</code>。</p>
     */
     @SerializedName("InTraffic")
     @Expose
     private Long InTraffic;
 
     /**
-    * 出流量，单位：`Byte`。
+    * <p>出流量，单位：<code>Byte</code>。</p>
     */
     @SerializedName("OutTraffic")
     @Expose
     private Long OutTraffic;
 
     /**
-    * 并发连接数。仅标准型nat支持此参数。
+    * <p>并发连接数。仅标准型nat支持此参数。</p>
     */
     @SerializedName("ConcurrentConnectionCount")
     @Expose
     private Long ConcurrentConnectionCount;
 
     /**
-    * 新建连接速率。仅标准型nat支持此参数。
+    * <p>新建连接速率。仅标准型nat支持此参数。</p>
     */
     @SerializedName("NewConnectionRate")
     @Expose
     private Long NewConnectionRate;
 
     /**
-     * Get 来源`IP`。 
-     * @return PrivateIpAddress 来源`IP`。
+    * <p>入方向带宽限速值。当值为 -1 时，表示未限速；当值大于等于 0 时，表示入方向带宽限速上限。</p><p>单位：Mbps</p><p>默认值：-1</p>
+    */
+    @SerializedName("InBandwidthLimit")
+    @Expose
+    private Float InBandwidthLimit;
+
+    /**
+    * <p>出方向带宽限速值。当值为 -1 时，表示未限速；当值大于等于 0 时，表示出方向带宽限速上限。</p><p>单位：Mbps</p><p>默认值：-1</p>
+    */
+    @SerializedName("OutBandwidthLimit")
+    @Expose
+    private Float OutBandwidthLimit;
+
+    /**
+     * Get <p>来源<code>IP</code>。</p> 
+     * @return PrivateIpAddress <p>来源<code>IP</code>。</p>
      */
     public String getPrivateIpAddress() {
         return this.PrivateIpAddress;
     }
 
     /**
-     * Set 来源`IP`。
-     * @param PrivateIpAddress 来源`IP`。
+     * Set <p>来源<code>IP</code>。</p>
+     * @param PrivateIpAddress <p>来源<code>IP</code>。</p>
      */
     public void setPrivateIpAddress(String PrivateIpAddress) {
         this.PrivateIpAddress = PrivateIpAddress;
     }
 
     /**
-     * Get 入包量。 
-     * @return InPkg 入包量。
+     * Get <p>入包量。</p> 
+     * @return InPkg <p>入包量。</p>
      */
     public Long getInPkg() {
         return this.InPkg;
     }
 
     /**
-     * Set 入包量。
-     * @param InPkg 入包量。
+     * Set <p>入包量。</p>
+     * @param InPkg <p>入包量。</p>
      */
     public void setInPkg(Long InPkg) {
         this.InPkg = InPkg;
     }
 
     /**
-     * Get 出包量。 
-     * @return OutPkg 出包量。
+     * Get <p>出包量。</p> 
+     * @return OutPkg <p>出包量。</p>
      */
     public Long getOutPkg() {
         return this.OutPkg;
     }
 
     /**
-     * Set 出包量。
-     * @param OutPkg 出包量。
+     * Set <p>出包量。</p>
+     * @param OutPkg <p>出包量。</p>
      */
     public void setOutPkg(Long OutPkg) {
         this.OutPkg = OutPkg;
     }
 
     /**
-     * Get 入流量，单位：`Byte`。 
-     * @return InTraffic 入流量，单位：`Byte`。
+     * Get <p>入流量，单位：<code>Byte</code>。</p> 
+     * @return InTraffic <p>入流量，单位：<code>Byte</code>。</p>
      */
     public Long getInTraffic() {
         return this.InTraffic;
     }
 
     /**
-     * Set 入流量，单位：`Byte`。
-     * @param InTraffic 入流量，单位：`Byte`。
+     * Set <p>入流量，单位：<code>Byte</code>。</p>
+     * @param InTraffic <p>入流量，单位：<code>Byte</code>。</p>
      */
     public void setInTraffic(Long InTraffic) {
         this.InTraffic = InTraffic;
     }
 
     /**
-     * Get 出流量，单位：`Byte`。 
-     * @return OutTraffic 出流量，单位：`Byte`。
+     * Get <p>出流量，单位：<code>Byte</code>。</p> 
+     * @return OutTraffic <p>出流量，单位：<code>Byte</code>。</p>
      */
     public Long getOutTraffic() {
         return this.OutTraffic;
     }
 
     /**
-     * Set 出流量，单位：`Byte`。
-     * @param OutTraffic 出流量，单位：`Byte`。
+     * Set <p>出流量，单位：<code>Byte</code>。</p>
+     * @param OutTraffic <p>出流量，单位：<code>Byte</code>。</p>
      */
     public void setOutTraffic(Long OutTraffic) {
         this.OutTraffic = OutTraffic;
     }
 
     /**
-     * Get 并发连接数。仅标准型nat支持此参数。 
-     * @return ConcurrentConnectionCount 并发连接数。仅标准型nat支持此参数。
+     * Get <p>并发连接数。仅标准型nat支持此参数。</p> 
+     * @return ConcurrentConnectionCount <p>并发连接数。仅标准型nat支持此参数。</p>
      */
     public Long getConcurrentConnectionCount() {
         return this.ConcurrentConnectionCount;
     }
 
     /**
-     * Set 并发连接数。仅标准型nat支持此参数。
-     * @param ConcurrentConnectionCount 并发连接数。仅标准型nat支持此参数。
+     * Set <p>并发连接数。仅标准型nat支持此参数。</p>
+     * @param ConcurrentConnectionCount <p>并发连接数。仅标准型nat支持此参数。</p>
      */
     public void setConcurrentConnectionCount(Long ConcurrentConnectionCount) {
         this.ConcurrentConnectionCount = ConcurrentConnectionCount;
     }
 
     /**
-     * Get 新建连接速率。仅标准型nat支持此参数。 
-     * @return NewConnectionRate 新建连接速率。仅标准型nat支持此参数。
+     * Get <p>新建连接速率。仅标准型nat支持此参数。</p> 
+     * @return NewConnectionRate <p>新建连接速率。仅标准型nat支持此参数。</p>
      */
     public Long getNewConnectionRate() {
         return this.NewConnectionRate;
     }
 
     /**
-     * Set 新建连接速率。仅标准型nat支持此参数。
-     * @param NewConnectionRate 新建连接速率。仅标准型nat支持此参数。
+     * Set <p>新建连接速率。仅标准型nat支持此参数。</p>
+     * @param NewConnectionRate <p>新建连接速率。仅标准型nat支持此参数。</p>
      */
     public void setNewConnectionRate(Long NewConnectionRate) {
         this.NewConnectionRate = NewConnectionRate;
+    }
+
+    /**
+     * Get <p>入方向带宽限速值。当值为 -1 时，表示未限速；当值大于等于 0 时，表示入方向带宽限速上限。</p><p>单位：Mbps</p><p>默认值：-1</p> 
+     * @return InBandwidthLimit <p>入方向带宽限速值。当值为 -1 时，表示未限速；当值大于等于 0 时，表示入方向带宽限速上限。</p><p>单位：Mbps</p><p>默认值：-1</p>
+     */
+    public Float getInBandwidthLimit() {
+        return this.InBandwidthLimit;
+    }
+
+    /**
+     * Set <p>入方向带宽限速值。当值为 -1 时，表示未限速；当值大于等于 0 时，表示入方向带宽限速上限。</p><p>单位：Mbps</p><p>默认值：-1</p>
+     * @param InBandwidthLimit <p>入方向带宽限速值。当值为 -1 时，表示未限速；当值大于等于 0 时，表示入方向带宽限速上限。</p><p>单位：Mbps</p><p>默认值：-1</p>
+     */
+    public void setInBandwidthLimit(Float InBandwidthLimit) {
+        this.InBandwidthLimit = InBandwidthLimit;
+    }
+
+    /**
+     * Get <p>出方向带宽限速值。当值为 -1 时，表示未限速；当值大于等于 0 时，表示出方向带宽限速上限。</p><p>单位：Mbps</p><p>默认值：-1</p> 
+     * @return OutBandwidthLimit <p>出方向带宽限速值。当值为 -1 时，表示未限速；当值大于等于 0 时，表示出方向带宽限速上限。</p><p>单位：Mbps</p><p>默认值：-1</p>
+     */
+    public Float getOutBandwidthLimit() {
+        return this.OutBandwidthLimit;
+    }
+
+    /**
+     * Set <p>出方向带宽限速值。当值为 -1 时，表示未限速；当值大于等于 0 时，表示出方向带宽限速上限。</p><p>单位：Mbps</p><p>默认值：-1</p>
+     * @param OutBandwidthLimit <p>出方向带宽限速值。当值为 -1 时，表示未限速；当值大于等于 0 时，表示出方向带宽限速上限。</p><p>单位：Mbps</p><p>默认值：-1</p>
+     */
+    public void setOutBandwidthLimit(Float OutBandwidthLimit) {
+        this.OutBandwidthLimit = OutBandwidthLimit;
     }
 
     public NatGatewayFlowMonitorDetail() {
@@ -213,6 +259,12 @@ public class NatGatewayFlowMonitorDetail extends AbstractModel {
         if (source.NewConnectionRate != null) {
             this.NewConnectionRate = new Long(source.NewConnectionRate);
         }
+        if (source.InBandwidthLimit != null) {
+            this.InBandwidthLimit = new Float(source.InBandwidthLimit);
+        }
+        if (source.OutBandwidthLimit != null) {
+            this.OutBandwidthLimit = new Float(source.OutBandwidthLimit);
+        }
     }
 
 
@@ -227,6 +279,8 @@ public class NatGatewayFlowMonitorDetail extends AbstractModel {
         this.setParamSimple(map, prefix + "OutTraffic", this.OutTraffic);
         this.setParamSimple(map, prefix + "ConcurrentConnectionCount", this.ConcurrentConnectionCount);
         this.setParamSimple(map, prefix + "NewConnectionRate", this.NewConnectionRate);
+        this.setParamSimple(map, prefix + "InBandwidthLimit", this.InBandwidthLimit);
+        this.setParamSimple(map, prefix + "OutBandwidthLimit", this.OutBandwidthLimit);
 
     }
 }

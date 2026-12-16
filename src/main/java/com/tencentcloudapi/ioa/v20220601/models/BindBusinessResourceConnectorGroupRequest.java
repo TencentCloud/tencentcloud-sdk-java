@@ -24,46 +24,46 @@ import java.util.HashMap;
 public class BindBusinessResourceConnectorGroupRequest extends AbstractModel {
 
     /**
-    * 要绑定连接器的业务资源id，创建时候响应会返回，修改调用端自己获取传递
+    * <p>要绑定连接器的业务资源id，创建时候响应会返回，修改调用端自己获取传递</p>
     */
     @SerializedName("ServiceId")
     @Expose
     private Long ServiceId;
 
     /**
-    * 业务资源要绑定的连接器id
+    * <p>业务资源要绑定的连接器 ID，可通过查询连接器分组列表接口获取，或在控制台查看</p>
     */
     @SerializedName("ConnectorGroupId")
     @Expose
     private String ConnectorGroupId;
 
     /**
-     * Get 要绑定连接器的业务资源id，创建时候响应会返回，修改调用端自己获取传递 
-     * @return ServiceId 要绑定连接器的业务资源id，创建时候响应会返回，修改调用端自己获取传递
+     * Get <p>要绑定连接器的业务资源id，创建时候响应会返回，修改调用端自己获取传递</p> 
+     * @return ServiceId <p>要绑定连接器的业务资源id，创建时候响应会返回，修改调用端自己获取传递</p>
      */
     public Long getServiceId() {
         return this.ServiceId;
     }
 
     /**
-     * Set 要绑定连接器的业务资源id，创建时候响应会返回，修改调用端自己获取传递
-     * @param ServiceId 要绑定连接器的业务资源id，创建时候响应会返回，修改调用端自己获取传递
+     * Set <p>要绑定连接器的业务资源id，创建时候响应会返回，修改调用端自己获取传递</p>
+     * @param ServiceId <p>要绑定连接器的业务资源id，创建时候响应会返回，修改调用端自己获取传递</p>
      */
     public void setServiceId(Long ServiceId) {
         this.ServiceId = ServiceId;
     }
 
     /**
-     * Get 业务资源要绑定的连接器id 
-     * @return ConnectorGroupId 业务资源要绑定的连接器id
+     * Get <p>业务资源要绑定的连接器 ID，可通过查询连接器分组列表接口获取，或在控制台查看</p> 
+     * @return ConnectorGroupId <p>业务资源要绑定的连接器 ID，可通过查询连接器分组列表接口获取，或在控制台查看</p>
      */
     public String getConnectorGroupId() {
         return this.ConnectorGroupId;
     }
 
     /**
-     * Set 业务资源要绑定的连接器id
-     * @param ConnectorGroupId 业务资源要绑定的连接器id
+     * Set <p>业务资源要绑定的连接器 ID，可通过查询连接器分组列表接口获取，或在控制台查看</p>
+     * @param ConnectorGroupId <p>业务资源要绑定的连接器 ID，可通过查询连接器分组列表接口获取，或在控制台查看</p>
      */
     public void setConnectorGroupId(String ConnectorGroupId) {
         this.ConnectorGroupId = ConnectorGroupId;

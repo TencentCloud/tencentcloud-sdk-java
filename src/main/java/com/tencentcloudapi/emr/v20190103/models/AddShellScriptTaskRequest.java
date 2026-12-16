@@ -59,6 +59,34 @@ public class AddShellScriptTaskRequest extends AbstractModel {
     private Long TimeOut;
 
     /**
+    * <p>周期任务设置</p>
+    */
+    @SerializedName("Cycle")
+    @Expose
+    private Cycle Cycle;
+
+    /**
+    * <p>周期开始时间</p>
+    */
+    @SerializedName("StartDate")
+    @Expose
+    private String StartDate;
+
+    /**
+    * <p>周期结束时间</p>
+    */
+    @SerializedName("EndDate")
+    @Expose
+    private String EndDate;
+
+    /**
+    * <p>周期任务/单次任务</p><p>枚举值：</p><ul><li>0： 单次任务</li><li>1： 周期任务</li></ul>
+    */
+    @SerializedName("ExecuteType")
+    @Expose
+    private Long ExecuteType;
+
+    /**
      * Get <p>集群实例ID</p> 
      * @return InstanceId <p>集群实例ID</p>
      */
@@ -138,6 +166,70 @@ public class AddShellScriptTaskRequest extends AbstractModel {
         this.TimeOut = TimeOut;
     }
 
+    /**
+     * Get <p>周期任务设置</p> 
+     * @return Cycle <p>周期任务设置</p>
+     */
+    public Cycle getCycle() {
+        return this.Cycle;
+    }
+
+    /**
+     * Set <p>周期任务设置</p>
+     * @param Cycle <p>周期任务设置</p>
+     */
+    public void setCycle(Cycle Cycle) {
+        this.Cycle = Cycle;
+    }
+
+    /**
+     * Get <p>周期开始时间</p> 
+     * @return StartDate <p>周期开始时间</p>
+     */
+    public String getStartDate() {
+        return this.StartDate;
+    }
+
+    /**
+     * Set <p>周期开始时间</p>
+     * @param StartDate <p>周期开始时间</p>
+     */
+    public void setStartDate(String StartDate) {
+        this.StartDate = StartDate;
+    }
+
+    /**
+     * Get <p>周期结束时间</p> 
+     * @return EndDate <p>周期结束时间</p>
+     */
+    public String getEndDate() {
+        return this.EndDate;
+    }
+
+    /**
+     * Set <p>周期结束时间</p>
+     * @param EndDate <p>周期结束时间</p>
+     */
+    public void setEndDate(String EndDate) {
+        this.EndDate = EndDate;
+    }
+
+    /**
+     * Get <p>周期任务/单次任务</p><p>枚举值：</p><ul><li>0： 单次任务</li><li>1： 周期任务</li></ul> 
+     * @return ExecuteType <p>周期任务/单次任务</p><p>枚举值：</p><ul><li>0： 单次任务</li><li>1： 周期任务</li></ul>
+     */
+    public Long getExecuteType() {
+        return this.ExecuteType;
+    }
+
+    /**
+     * Set <p>周期任务/单次任务</p><p>枚举值：</p><ul><li>0： 单次任务</li><li>1： 周期任务</li></ul>
+     * @param ExecuteType <p>周期任务/单次任务</p><p>枚举值：</p><ul><li>0： 单次任务</li><li>1： 周期任务</li></ul>
+     */
+    public void setExecuteType(Long ExecuteType) {
+        this.ExecuteType = ExecuteType;
+    }
+
     public AddShellScriptTaskRequest() {
     }
 
@@ -167,6 +259,18 @@ public class AddShellScriptTaskRequest extends AbstractModel {
         if (source.TimeOut != null) {
             this.TimeOut = new Long(source.TimeOut);
         }
+        if (source.Cycle != null) {
+            this.Cycle = new Cycle(source.Cycle);
+        }
+        if (source.StartDate != null) {
+            this.StartDate = new String(source.StartDate);
+        }
+        if (source.EndDate != null) {
+            this.EndDate = new String(source.EndDate);
+        }
+        if (source.ExecuteType != null) {
+            this.ExecuteType = new Long(source.ExecuteType);
+        }
     }
 
 
@@ -179,6 +283,10 @@ public class AddShellScriptTaskRequest extends AbstractModel {
         this.setParamSimple(map, prefix + "CustomTaskName", this.CustomTaskName);
         this.setParamArrayObj(map, prefix + "ShellFileList.", this.ShellFileList);
         this.setParamSimple(map, prefix + "TimeOut", this.TimeOut);
+        this.setParamObj(map, prefix + "Cycle.", this.Cycle);
+        this.setParamSimple(map, prefix + "StartDate", this.StartDate);
+        this.setParamSimple(map, prefix + "EndDate", this.EndDate);
+        this.setParamSimple(map, prefix + "ExecuteType", this.ExecuteType);
 
     }
 }

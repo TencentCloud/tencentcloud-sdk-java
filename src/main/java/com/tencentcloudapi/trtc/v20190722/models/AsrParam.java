@@ -31,6 +31,13 @@ public class AsrParam extends AbstractModel {
     private String Lang;
 
     /**
+    * <p>ASR模型类型。ASR模型高级参数，使用请联系我们技术人员。</p>
+    */
+    @SerializedName("ModelType")
+    @Expose
+    private String ModelType;
+
+    /**
     * <p>语音识别vad的时间，范围为240-2000，默认为1000，单位为ms。更小的值会让语音识别分句更快。<br>示例值：1000</p>
     */
     @SerializedName("VadSilenceTime")
@@ -80,6 +87,13 @@ public class AsrParam extends AbstractModel {
     private Long FilterPunc;
 
     /**
+    * <p>ASR模型扩展参数。</p>
+    */
+    @SerializedName("AsrExtendParams")
+    @Expose
+    private String AsrExtendParams;
+
+    /**
      * Get <p>转录服务使用的模型类型。示例值&quot;bigmodel-zh&quot;。语音转文本不同套餐版本支持的语言如下：</p><ol><li>V2版本(优先推荐)</li></ol><p>&quot;bigmodel-xxx&quot; ：大模型引擎，推荐使用。&quot;xxx&quot;填写具体语言，例如&quot;bigmodel-zh&quot;。&quot;xxx&quot;可以填写中文 (&quot;zh&quot;)，英语 (&quot;en&quot;)，粤语 (&quot;yue&quot;)，阿拉伯语 (&quot;ar&quot;)，德语 (&quot;de&quot;)，法语 (&quot;fr&quot;)，西班牙语 (&quot;es&quot;)，葡萄牙语 (&quot;pt&quot;)，印度尼西亚语 (&quot;id&quot;)，意大利语 (&quot;it&quot;)，韩语 (&quot;ko&quot;)，俄语 (&quot;ru&quot;)，泰语 (&quot;th&quot;)，越南语 (&quot;vi&quot;)，日语 (&quot;ja&quot;)，土耳其语 (&quot;tr&quot;)，印地语 (&quot;hi&quot;)，马来语 (&quot;ms&quot;)，荷兰语 (&quot;nl&quot;)，瑞典语 (&quot;sv&quot;)，丹麦语 (&quot;da&quot;)，芬兰语 (&quot;fi&quot;)，波兰语 (&quot;pl&quot;)，捷克语 (&quot;cs&quot;)，菲律宾语 (&quot;fil&quot;)，波斯语 (&quot;fa&quot;)，希腊语 (&quot;el&quot;)，匈牙利语 (&quot;hu&quot;)，马其顿语 (&quot;mk&quot;)，罗马尼亚语 (&quot;ro&quot;)。</p><ol start="2"><li>V1版本(旧版)</li></ol><p>标准语言引擎：</p><ul><li>&quot;16k_zh_large&quot;: 16k 大模型引擎，同时支持中文、英文、多种中文方言口音等语言的识别。</li><li>&quot;16k_zh_en&quot;: 最新 16k 中英大模型引擎，同时支持中文、英语、多种中文方言口音的识别，对中英混说场景识别更优。</li></ul><p>高级语言引擎：</p><ul><li>&quot;zh-yue&quot;: 中文粤语</li><li>&quot;vi&quot;: 越南语</li><li>&quot;ja&quot;: 日语</li><li>&quot;ko&quot;: 韩语</li><li>&quot;id&quot;: 印度尼西亚语</li><li>&quot;th&quot;: 泰语</li><li>&quot;pt&quot;: 葡萄牙语</li><li>&quot;tr&quot;: 土耳其语</li><li>&quot;ar&quot;: 阿拉伯语</li><li>&quot;es&quot;: 西班牙语</li><li>&quot;hi&quot;: 印地语</li><li>&quot;fr&quot;: 法语</li><li>&quot;ms&quot;: 马来语</li><li>&quot;fil&quot;: 菲律宾语</li><li>&quot;de&quot;: 德语</li><li>&quot;it&quot;: 意大利语</li><li>&quot;ru&quot;: 俄语</li><li>&quot;sv&quot;: 瑞典语</li><li>&quot;da&quot;: 丹麦语</li><li>&quot;no&quot;: 挪威语</li></ul><p>注意：<br>如果缺少满足您需求的语言，请联系我们技术人员。</p> 
      * @return Lang <p>转录服务使用的模型类型。示例值&quot;bigmodel-zh&quot;。语音转文本不同套餐版本支持的语言如下：</p><ol><li>V2版本(优先推荐)</li></ol><p>&quot;bigmodel-xxx&quot; ：大模型引擎，推荐使用。&quot;xxx&quot;填写具体语言，例如&quot;bigmodel-zh&quot;。&quot;xxx&quot;可以填写中文 (&quot;zh&quot;)，英语 (&quot;en&quot;)，粤语 (&quot;yue&quot;)，阿拉伯语 (&quot;ar&quot;)，德语 (&quot;de&quot;)，法语 (&quot;fr&quot;)，西班牙语 (&quot;es&quot;)，葡萄牙语 (&quot;pt&quot;)，印度尼西亚语 (&quot;id&quot;)，意大利语 (&quot;it&quot;)，韩语 (&quot;ko&quot;)，俄语 (&quot;ru&quot;)，泰语 (&quot;th&quot;)，越南语 (&quot;vi&quot;)，日语 (&quot;ja&quot;)，土耳其语 (&quot;tr&quot;)，印地语 (&quot;hi&quot;)，马来语 (&quot;ms&quot;)，荷兰语 (&quot;nl&quot;)，瑞典语 (&quot;sv&quot;)，丹麦语 (&quot;da&quot;)，芬兰语 (&quot;fi&quot;)，波兰语 (&quot;pl&quot;)，捷克语 (&quot;cs&quot;)，菲律宾语 (&quot;fil&quot;)，波斯语 (&quot;fa&quot;)，希腊语 (&quot;el&quot;)，匈牙利语 (&quot;hu&quot;)，马其顿语 (&quot;mk&quot;)，罗马尼亚语 (&quot;ro&quot;)。</p><ol start="2"><li>V1版本(旧版)</li></ol><p>标准语言引擎：</p><ul><li>&quot;16k_zh_large&quot;: 16k 大模型引擎，同时支持中文、英文、多种中文方言口音等语言的识别。</li><li>&quot;16k_zh_en&quot;: 最新 16k 中英大模型引擎，同时支持中文、英语、多种中文方言口音的识别，对中英混说场景识别更优。</li></ul><p>高级语言引擎：</p><ul><li>&quot;zh-yue&quot;: 中文粤语</li><li>&quot;vi&quot;: 越南语</li><li>&quot;ja&quot;: 日语</li><li>&quot;ko&quot;: 韩语</li><li>&quot;id&quot;: 印度尼西亚语</li><li>&quot;th&quot;: 泰语</li><li>&quot;pt&quot;: 葡萄牙语</li><li>&quot;tr&quot;: 土耳其语</li><li>&quot;ar&quot;: 阿拉伯语</li><li>&quot;es&quot;: 西班牙语</li><li>&quot;hi&quot;: 印地语</li><li>&quot;fr&quot;: 法语</li><li>&quot;ms&quot;: 马来语</li><li>&quot;fil&quot;: 菲律宾语</li><li>&quot;de&quot;: 德语</li><li>&quot;it&quot;: 意大利语</li><li>&quot;ru&quot;: 俄语</li><li>&quot;sv&quot;: 瑞典语</li><li>&quot;da&quot;: 丹麦语</li><li>&quot;no&quot;: 挪威语</li></ul><p>注意：<br>如果缺少满足您需求的语言，请联系我们技术人员。</p>
      */
@@ -93,6 +107,22 @@ public class AsrParam extends AbstractModel {
      */
     public void setLang(String Lang) {
         this.Lang = Lang;
+    }
+
+    /**
+     * Get <p>ASR模型类型。ASR模型高级参数，使用请联系我们技术人员。</p> 
+     * @return ModelType <p>ASR模型类型。ASR模型高级参数，使用请联系我们技术人员。</p>
+     */
+    public String getModelType() {
+        return this.ModelType;
+    }
+
+    /**
+     * Set <p>ASR模型类型。ASR模型高级参数，使用请联系我们技术人员。</p>
+     * @param ModelType <p>ASR模型类型。ASR模型高级参数，使用请联系我们技术人员。</p>
+     */
+    public void setModelType(String ModelType) {
+        this.ModelType = ModelType;
     }
 
     /**
@@ -207,6 +237,22 @@ public class AsrParam extends AbstractModel {
         this.FilterPunc = FilterPunc;
     }
 
+    /**
+     * Get <p>ASR模型扩展参数。</p> 
+     * @return AsrExtendParams <p>ASR模型扩展参数。</p>
+     */
+    public String getAsrExtendParams() {
+        return this.AsrExtendParams;
+    }
+
+    /**
+     * Set <p>ASR模型扩展参数。</p>
+     * @param AsrExtendParams <p>ASR模型扩展参数。</p>
+     */
+    public void setAsrExtendParams(String AsrExtendParams) {
+        this.AsrExtendParams = AsrExtendParams;
+    }
+
     public AsrParam() {
     }
 
@@ -217,6 +263,9 @@ public class AsrParam extends AbstractModel {
     public AsrParam(AsrParam source) {
         if (source.Lang != null) {
             this.Lang = new String(source.Lang);
+        }
+        if (source.ModelType != null) {
+            this.ModelType = new String(source.ModelType);
         }
         if (source.VadSilenceTime != null) {
             this.VadSilenceTime = new Long(source.VadSilenceTime);
@@ -242,6 +291,9 @@ public class AsrParam extends AbstractModel {
         if (source.FilterPunc != null) {
             this.FilterPunc = new Long(source.FilterPunc);
         }
+        if (source.AsrExtendParams != null) {
+            this.AsrExtendParams = new String(source.AsrExtendParams);
+        }
     }
 
 
@@ -250,6 +302,7 @@ public class AsrParam extends AbstractModel {
      */
     public void toMap(HashMap<String, String> map, String prefix) {
         this.setParamSimple(map, prefix + "Lang", this.Lang);
+        this.setParamSimple(map, prefix + "ModelType", this.ModelType);
         this.setParamSimple(map, prefix + "VadSilenceTime", this.VadSilenceTime);
         this.setParamSimple(map, prefix + "HotWordList", this.HotWordList);
         this.setParamArraySimple(map, prefix + "AlternativeLanguage.", this.AlternativeLanguage);
@@ -257,6 +310,7 @@ public class AsrParam extends AbstractModel {
         this.setParamSimple(map, prefix + "FilterDirty", this.FilterDirty);
         this.setParamSimple(map, prefix + "FilterModal", this.FilterModal);
         this.setParamSimple(map, prefix + "FilterPunc", this.FilterPunc);
+        this.setParamSimple(map, prefix + "AsrExtendParams", this.AsrExtendParams);
 
     }
 }

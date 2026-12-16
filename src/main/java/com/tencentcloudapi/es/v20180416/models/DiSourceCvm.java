@@ -24,69 +24,69 @@ import java.util.HashMap;
 public class DiSourceCvm extends AbstractModel {
 
     /**
-    * 数据源所属vpc id，创建后不允许修改
+    * <p>数据源所属vpc id，创建后不允许修改</p>
     */
     @SerializedName("VpcId")
     @Expose
     private String VpcId;
 
     /**
-    * cvm列表
+    * <p>cvm列表</p>
     */
     @SerializedName("CvmIds")
     @Expose
     private String [] CvmIds;
 
     /**
-    * 采集路径列表，支持通配符
+    * <p>采集路径列表，支持通配符</p>
     */
     @SerializedName("LogPaths")
     @Expose
     private String [] LogPaths;
 
     /**
-     * Get 数据源所属vpc id，创建后不允许修改 
-     * @return VpcId 数据源所属vpc id，创建后不允许修改
+     * Get <p>数据源所属vpc id，创建后不允许修改</p> 
+     * @return VpcId <p>数据源所属vpc id，创建后不允许修改</p>
      */
     public String getVpcId() {
         return this.VpcId;
     }
 
     /**
-     * Set 数据源所属vpc id，创建后不允许修改
-     * @param VpcId 数据源所属vpc id，创建后不允许修改
+     * Set <p>数据源所属vpc id，创建后不允许修改</p>
+     * @param VpcId <p>数据源所属vpc id，创建后不允许修改</p>
      */
     public void setVpcId(String VpcId) {
         this.VpcId = VpcId;
     }
 
     /**
-     * Get cvm列表 
-     * @return CvmIds cvm列表
+     * Get <p>cvm列表</p> 
+     * @return CvmIds <p>cvm列表</p>
      */
     public String [] getCvmIds() {
         return this.CvmIds;
     }
 
     /**
-     * Set cvm列表
-     * @param CvmIds cvm列表
+     * Set <p>cvm列表</p>
+     * @param CvmIds <p>cvm列表</p>
      */
     public void setCvmIds(String [] CvmIds) {
         this.CvmIds = CvmIds;
     }
 
     /**
-     * Get 采集路径列表，支持通配符 
-     * @return LogPaths 采集路径列表，支持通配符
+     * Get <p>采集路径列表，支持通配符</p> 
+     * @return LogPaths <p>采集路径列表，支持通配符</p>
      */
     public String [] getLogPaths() {
         return this.LogPaths;
     }
 
     /**
-     * Set 采集路径列表，支持通配符
-     * @param LogPaths 采集路径列表，支持通配符
+     * Set <p>采集路径列表，支持通配符</p>
+     * @param LogPaths <p>采集路径列表，支持通配符</p>
      */
     public void setLogPaths(String [] LogPaths) {
         this.LogPaths = LogPaths;
