@@ -24,7 +24,7 @@ import java.util.HashMap;
 public class AddOrganizationMemberEmailResponse extends AbstractModel {
 
     /**
-    * 绑定Id
+    * <p>绑定Id</p>
     */
     @SerializedName("BindId")
     @Expose
@@ -38,16 +38,16 @@ public class AddOrganizationMemberEmailResponse extends AbstractModel {
     private String RequestId;
 
     /**
-     * Get 绑定Id 
-     * @return BindId 绑定Id
+     * Get <p>绑定Id</p> 
+     * @return BindId <p>绑定Id</p>
      */
     public Long getBindId() {
         return this.BindId;
     }
 
     /**
-     * Set 绑定Id
-     * @param BindId 绑定Id
+     * Set <p>绑定Id</p>
+     * @param BindId <p>绑定Id</p>
      */
     public void setBindId(Long BindId) {
         this.BindId = BindId;

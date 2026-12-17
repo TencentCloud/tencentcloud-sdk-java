@@ -24,23 +24,23 @@ import java.util.HashMap;
 public class DestroyInstancesRequest extends AbstractModel {
 
     /**
-    * <p>待销毁的实例ID列表，至少 1 个。不存在的实例当前会被静默跳过，建议调用后按实例ID查询状态确认</p>
+    * <p>待销毁的实例ID列表，至少 1 个。不存在的实例会被静默跳过，建议调用后按实例ID查询状态确认</p>
     */
     @SerializedName("InstanceIds")
     @Expose
     private String [] InstanceIds;
 
     /**
-     * Get <p>待销毁的实例ID列表，至少 1 个。不存在的实例当前会被静默跳过，建议调用后按实例ID查询状态确认</p> 
-     * @return InstanceIds <p>待销毁的实例ID列表，至少 1 个。不存在的实例当前会被静默跳过，建议调用后按实例ID查询状态确认</p>
+     * Get <p>待销毁的实例ID列表，至少 1 个。不存在的实例会被静默跳过，建议调用后按实例ID查询状态确认</p> 
+     * @return InstanceIds <p>待销毁的实例ID列表，至少 1 个。不存在的实例会被静默跳过，建议调用后按实例ID查询状态确认</p>
      */
     public String [] getInstanceIds() {
         return this.InstanceIds;
     }
 
     /**
-     * Set <p>待销毁的实例ID列表，至少 1 个。不存在的实例当前会被静默跳过，建议调用后按实例ID查询状态确认</p>
-     * @param InstanceIds <p>待销毁的实例ID列表，至少 1 个。不存在的实例当前会被静默跳过，建议调用后按实例ID查询状态确认</p>
+     * Set <p>待销毁的实例ID列表，至少 1 个。不存在的实例会被静默跳过，建议调用后按实例ID查询状态确认</p>
+     * @param InstanceIds <p>待销毁的实例ID列表，至少 1 个。不存在的实例会被静默跳过，建议调用后按实例ID查询状态确认</p>
      */
     public void setInstanceIds(String [] InstanceIds) {
         this.InstanceIds = InstanceIds;

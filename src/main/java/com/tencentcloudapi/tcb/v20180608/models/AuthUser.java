@@ -80,6 +80,27 @@ public class AuthUser extends AbstractModel {
     private String ConfirmedAt;
 
     /**
+    * <p>上次确认邮件发送时间(RFC3339, UTC+0, 格式 YYYY-MM-DDTHH:mm:ssZ)</p>
+    */
+    @SerializedName("ConfirmationSentAt")
+    @Expose
+    private String ConfirmationSentAt;
+
+    /**
+    * <p>上次恢复邮件发送时间(RFC3339, UTC+0, 格式 YYYY-MM-DDTHH:mm:ssZ)</p>
+    */
+    @SerializedName("RecoverySentAt")
+    @Expose
+    private String RecoverySentAt;
+
+    /**
+    * <p>上次邮箱变更邮件发送时间(RFC3339, UTC+0, 格式 YYYY-MM-DDTHH:mm:ssZ)</p>
+    */
+    @SerializedName("EmailChangeSentAt")
+    @Expose
+    private String EmailChangeSentAt;
+
+    /**
     * <p>管理员维度metadata(用户不可改)。因云API不支持对象类型，此处传 JSON 字符串，如 {&quot;role&quot;:&quot;admin&quot;}</p>
     */
     @SerializedName("AppMetadata")
@@ -94,6 +115,27 @@ public class AuthUser extends AbstractModel {
     private String UserMetadata;
 
     /**
+    * <p>封禁截止时间(RFC3339, UTC+0, 格式 YYYY-MM-DDTHH:mm:ssZ)</p>
+    */
+    @SerializedName("BannedUntil")
+    @Expose
+    private String BannedUntil;
+
+    /**
+    * <p>是否匿名用户</p>
+    */
+    @SerializedName("IsAnonymous")
+    @Expose
+    private Boolean IsAnonymous;
+
+    /**
+    * <p>是否SSO用户</p>
+    */
+    @SerializedName("IsSsoUser")
+    @Expose
+    private Boolean IsSsoUser;
+
+    /**
     * <p>创建时间(RFC3339, UTC+0, 格式 YYYY-MM-DDTHH:mm:ssZ)</p>
     */
     @SerializedName("CreatedAt")
@@ -106,6 +148,20 @@ public class AuthUser extends AbstractModel {
     @SerializedName("UpdatedAt")
     @Expose
     private String UpdatedAt;
+
+    /**
+    * <p>最近登录时间(RFC3339, UTC+0, 格式 YYYY-MM-DDTHH:mm:ssZ)</p>
+    */
+    @SerializedName("LastSignInAt")
+    @Expose
+    private String LastSignInAt;
+
+    /**
+    * <p>软删除时间(RFC3339, UTC+0, 格式 YYYY-MM-DDTHH:mm:ssZ)</p>
+    */
+    @SerializedName("DeletedAt")
+    @Expose
+    private String DeletedAt;
 
     /**
     * <p>用户的身份（登录方式）列表，一个用户可绑定多个 identity。</p>
@@ -243,6 +299,54 @@ public class AuthUser extends AbstractModel {
     }
 
     /**
+     * Get <p>上次确认邮件发送时间(RFC3339, UTC+0, 格式 YYYY-MM-DDTHH:mm:ssZ)</p> 
+     * @return ConfirmationSentAt <p>上次确认邮件发送时间(RFC3339, UTC+0, 格式 YYYY-MM-DDTHH:mm:ssZ)</p>
+     */
+    public String getConfirmationSentAt() {
+        return this.ConfirmationSentAt;
+    }
+
+    /**
+     * Set <p>上次确认邮件发送时间(RFC3339, UTC+0, 格式 YYYY-MM-DDTHH:mm:ssZ)</p>
+     * @param ConfirmationSentAt <p>上次确认邮件发送时间(RFC3339, UTC+0, 格式 YYYY-MM-DDTHH:mm:ssZ)</p>
+     */
+    public void setConfirmationSentAt(String ConfirmationSentAt) {
+        this.ConfirmationSentAt = ConfirmationSentAt;
+    }
+
+    /**
+     * Get <p>上次恢复邮件发送时间(RFC3339, UTC+0, 格式 YYYY-MM-DDTHH:mm:ssZ)</p> 
+     * @return RecoverySentAt <p>上次恢复邮件发送时间(RFC3339, UTC+0, 格式 YYYY-MM-DDTHH:mm:ssZ)</p>
+     */
+    public String getRecoverySentAt() {
+        return this.RecoverySentAt;
+    }
+
+    /**
+     * Set <p>上次恢复邮件发送时间(RFC3339, UTC+0, 格式 YYYY-MM-DDTHH:mm:ssZ)</p>
+     * @param RecoverySentAt <p>上次恢复邮件发送时间(RFC3339, UTC+0, 格式 YYYY-MM-DDTHH:mm:ssZ)</p>
+     */
+    public void setRecoverySentAt(String RecoverySentAt) {
+        this.RecoverySentAt = RecoverySentAt;
+    }
+
+    /**
+     * Get <p>上次邮箱变更邮件发送时间(RFC3339, UTC+0, 格式 YYYY-MM-DDTHH:mm:ssZ)</p> 
+     * @return EmailChangeSentAt <p>上次邮箱变更邮件发送时间(RFC3339, UTC+0, 格式 YYYY-MM-DDTHH:mm:ssZ)</p>
+     */
+    public String getEmailChangeSentAt() {
+        return this.EmailChangeSentAt;
+    }
+
+    /**
+     * Set <p>上次邮箱变更邮件发送时间(RFC3339, UTC+0, 格式 YYYY-MM-DDTHH:mm:ssZ)</p>
+     * @param EmailChangeSentAt <p>上次邮箱变更邮件发送时间(RFC3339, UTC+0, 格式 YYYY-MM-DDTHH:mm:ssZ)</p>
+     */
+    public void setEmailChangeSentAt(String EmailChangeSentAt) {
+        this.EmailChangeSentAt = EmailChangeSentAt;
+    }
+
+    /**
      * Get <p>管理员维度metadata(用户不可改)。因云API不支持对象类型，此处传 JSON 字符串，如 {&quot;role&quot;:&quot;admin&quot;}</p> 
      * @return AppMetadata <p>管理员维度metadata(用户不可改)。因云API不支持对象类型，此处传 JSON 字符串，如 {&quot;role&quot;:&quot;admin&quot;}</p>
      */
@@ -275,6 +379,54 @@ public class AuthUser extends AbstractModel {
     }
 
     /**
+     * Get <p>封禁截止时间(RFC3339, UTC+0, 格式 YYYY-MM-DDTHH:mm:ssZ)</p> 
+     * @return BannedUntil <p>封禁截止时间(RFC3339, UTC+0, 格式 YYYY-MM-DDTHH:mm:ssZ)</p>
+     */
+    public String getBannedUntil() {
+        return this.BannedUntil;
+    }
+
+    /**
+     * Set <p>封禁截止时间(RFC3339, UTC+0, 格式 YYYY-MM-DDTHH:mm:ssZ)</p>
+     * @param BannedUntil <p>封禁截止时间(RFC3339, UTC+0, 格式 YYYY-MM-DDTHH:mm:ssZ)</p>
+     */
+    public void setBannedUntil(String BannedUntil) {
+        this.BannedUntil = BannedUntil;
+    }
+
+    /**
+     * Get <p>是否匿名用户</p> 
+     * @return IsAnonymous <p>是否匿名用户</p>
+     */
+    public Boolean getIsAnonymous() {
+        return this.IsAnonymous;
+    }
+
+    /**
+     * Set <p>是否匿名用户</p>
+     * @param IsAnonymous <p>是否匿名用户</p>
+     */
+    public void setIsAnonymous(Boolean IsAnonymous) {
+        this.IsAnonymous = IsAnonymous;
+    }
+
+    /**
+     * Get <p>是否SSO用户</p> 
+     * @return IsSsoUser <p>是否SSO用户</p>
+     */
+    public Boolean getIsSsoUser() {
+        return this.IsSsoUser;
+    }
+
+    /**
+     * Set <p>是否SSO用户</p>
+     * @param IsSsoUser <p>是否SSO用户</p>
+     */
+    public void setIsSsoUser(Boolean IsSsoUser) {
+        this.IsSsoUser = IsSsoUser;
+    }
+
+    /**
      * Get <p>创建时间(RFC3339, UTC+0, 格式 YYYY-MM-DDTHH:mm:ssZ)</p> 
      * @return CreatedAt <p>创建时间(RFC3339, UTC+0, 格式 YYYY-MM-DDTHH:mm:ssZ)</p>
      */
@@ -304,6 +456,38 @@ public class AuthUser extends AbstractModel {
      */
     public void setUpdatedAt(String UpdatedAt) {
         this.UpdatedAt = UpdatedAt;
+    }
+
+    /**
+     * Get <p>最近登录时间(RFC3339, UTC+0, 格式 YYYY-MM-DDTHH:mm:ssZ)</p> 
+     * @return LastSignInAt <p>最近登录时间(RFC3339, UTC+0, 格式 YYYY-MM-DDTHH:mm:ssZ)</p>
+     */
+    public String getLastSignInAt() {
+        return this.LastSignInAt;
+    }
+
+    /**
+     * Set <p>最近登录时间(RFC3339, UTC+0, 格式 YYYY-MM-DDTHH:mm:ssZ)</p>
+     * @param LastSignInAt <p>最近登录时间(RFC3339, UTC+0, 格式 YYYY-MM-DDTHH:mm:ssZ)</p>
+     */
+    public void setLastSignInAt(String LastSignInAt) {
+        this.LastSignInAt = LastSignInAt;
+    }
+
+    /**
+     * Get <p>软删除时间(RFC3339, UTC+0, 格式 YYYY-MM-DDTHH:mm:ssZ)</p> 
+     * @return DeletedAt <p>软删除时间(RFC3339, UTC+0, 格式 YYYY-MM-DDTHH:mm:ssZ)</p>
+     */
+    public String getDeletedAt() {
+        return this.DeletedAt;
+    }
+
+    /**
+     * Set <p>软删除时间(RFC3339, UTC+0, 格式 YYYY-MM-DDTHH:mm:ssZ)</p>
+     * @param DeletedAt <p>软删除时间(RFC3339, UTC+0, 格式 YYYY-MM-DDTHH:mm:ssZ)</p>
+     */
+    public void setDeletedAt(String DeletedAt) {
+        this.DeletedAt = DeletedAt;
     }
 
     /**
@@ -354,17 +538,41 @@ public class AuthUser extends AbstractModel {
         if (source.ConfirmedAt != null) {
             this.ConfirmedAt = new String(source.ConfirmedAt);
         }
+        if (source.ConfirmationSentAt != null) {
+            this.ConfirmationSentAt = new String(source.ConfirmationSentAt);
+        }
+        if (source.RecoverySentAt != null) {
+            this.RecoverySentAt = new String(source.RecoverySentAt);
+        }
+        if (source.EmailChangeSentAt != null) {
+            this.EmailChangeSentAt = new String(source.EmailChangeSentAt);
+        }
         if (source.AppMetadata != null) {
             this.AppMetadata = new String(source.AppMetadata);
         }
         if (source.UserMetadata != null) {
             this.UserMetadata = new String(source.UserMetadata);
         }
+        if (source.BannedUntil != null) {
+            this.BannedUntil = new String(source.BannedUntil);
+        }
+        if (source.IsAnonymous != null) {
+            this.IsAnonymous = new Boolean(source.IsAnonymous);
+        }
+        if (source.IsSsoUser != null) {
+            this.IsSsoUser = new Boolean(source.IsSsoUser);
+        }
         if (source.CreatedAt != null) {
             this.CreatedAt = new String(source.CreatedAt);
         }
         if (source.UpdatedAt != null) {
             this.UpdatedAt = new String(source.UpdatedAt);
+        }
+        if (source.LastSignInAt != null) {
+            this.LastSignInAt = new String(source.LastSignInAt);
+        }
+        if (source.DeletedAt != null) {
+            this.DeletedAt = new String(source.DeletedAt);
         }
         if (source.Identities != null) {
             this.Identities = new AuthIdentity[source.Identities.length];
@@ -387,10 +595,18 @@ public class AuthUser extends AbstractModel {
         this.setParamSimple(map, prefix + "Phone", this.Phone);
         this.setParamSimple(map, prefix + "PhoneConfirmedAt", this.PhoneConfirmedAt);
         this.setParamSimple(map, prefix + "ConfirmedAt", this.ConfirmedAt);
+        this.setParamSimple(map, prefix + "ConfirmationSentAt", this.ConfirmationSentAt);
+        this.setParamSimple(map, prefix + "RecoverySentAt", this.RecoverySentAt);
+        this.setParamSimple(map, prefix + "EmailChangeSentAt", this.EmailChangeSentAt);
         this.setParamSimple(map, prefix + "AppMetadata", this.AppMetadata);
         this.setParamSimple(map, prefix + "UserMetadata", this.UserMetadata);
+        this.setParamSimple(map, prefix + "BannedUntil", this.BannedUntil);
+        this.setParamSimple(map, prefix + "IsAnonymous", this.IsAnonymous);
+        this.setParamSimple(map, prefix + "IsSsoUser", this.IsSsoUser);
         this.setParamSimple(map, prefix + "CreatedAt", this.CreatedAt);
         this.setParamSimple(map, prefix + "UpdatedAt", this.UpdatedAt);
+        this.setParamSimple(map, prefix + "LastSignInAt", this.LastSignInAt);
+        this.setParamSimple(map, prefix + "DeletedAt", this.DeletedAt);
         this.setParamArrayObj(map, prefix + "Identities.", this.Identities);
 
     }

@@ -24,7 +24,7 @@ import java.util.HashMap;
 public class EndpointConfigurations extends AbstractModel {
 
     /**
-    * <p>域名类型。可选值&#39;Domain&#39;, &#39;PublicIp&#39;。</p>
+    * <p>终端节点服务类型</p><p>枚举值：</p><ul><li>CustomDomain： 自定义域名</li><li>CustomPublicIp： 自定义公网IP</li><li>VpcPrivateIp： 自定义私网IP</li><li>CVM： CVM实例。</li><li>ENI： 弹性网卡</li><li>CLB： 负载均衡</li><li>COS： 对象存储</li></ul>
     */
     @SerializedName("EndpointType")
     @Expose
@@ -52,16 +52,16 @@ public class EndpointConfigurations extends AbstractModel {
     private String HealthCheckStatus;
 
     /**
-     * Get <p>域名类型。可选值&#39;Domain&#39;, &#39;PublicIp&#39;。</p> 
-     * @return EndpointType <p>域名类型。可选值&#39;Domain&#39;, &#39;PublicIp&#39;。</p>
+     * Get <p>终端节点服务类型</p><p>枚举值：</p><ul><li>CustomDomain： 自定义域名</li><li>CustomPublicIp： 自定义公网IP</li><li>VpcPrivateIp： 自定义私网IP</li><li>CVM： CVM实例。</li><li>ENI： 弹性网卡</li><li>CLB： 负载均衡</li><li>COS： 对象存储</li></ul> 
+     * @return EndpointType <p>终端节点服务类型</p><p>枚举值：</p><ul><li>CustomDomain： 自定义域名</li><li>CustomPublicIp： 自定义公网IP</li><li>VpcPrivateIp： 自定义私网IP</li><li>CVM： CVM实例。</li><li>ENI： 弹性网卡</li><li>CLB： 负载均衡</li><li>COS： 对象存储</li></ul>
      */
     public String getEndpointType() {
         return this.EndpointType;
     }
 
     /**
-     * Set <p>域名类型。可选值&#39;Domain&#39;, &#39;PublicIp&#39;。</p>
-     * @param EndpointType <p>域名类型。可选值&#39;Domain&#39;, &#39;PublicIp&#39;。</p>
+     * Set <p>终端节点服务类型</p><p>枚举值：</p><ul><li>CustomDomain： 自定义域名</li><li>CustomPublicIp： 自定义公网IP</li><li>VpcPrivateIp： 自定义私网IP</li><li>CVM： CVM实例。</li><li>ENI： 弹性网卡</li><li>CLB： 负载均衡</li><li>COS： 对象存储</li></ul>
+     * @param EndpointType <p>终端节点服务类型</p><p>枚举值：</p><ul><li>CustomDomain： 自定义域名</li><li>CustomPublicIp： 自定义公网IP</li><li>VpcPrivateIp： 自定义私网IP</li><li>CVM： CVM实例。</li><li>ENI： 弹性网卡</li><li>CLB： 负载均衡</li><li>COS： 对象存储</li></ul>
      */
     public void setEndpointType(String EndpointType) {
         this.EndpointType = EndpointType;

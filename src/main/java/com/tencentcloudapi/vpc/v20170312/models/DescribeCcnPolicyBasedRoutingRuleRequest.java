@@ -24,69 +24,92 @@ import java.util.HashMap;
 public class DescribeCcnPolicyBasedRoutingRuleRequest extends AbstractModel {
 
     /**
-    * 云联网 ID
+    * <p>云联网 ID</p>
     */
     @SerializedName("CcnId")
     @Expose
     private String CcnId;
 
     /**
-    * 偏移量
+    * <p>过滤条件</p>
+    */
+    @SerializedName("Filters")
+    @Expose
+    private Filter [] Filters;
+
+    /**
+    * <p>偏移量</p>
     */
     @SerializedName("Offset")
     @Expose
     private Long Offset;
 
     /**
-    * 返回数量
+    * <p>返回数量</p>
     */
     @SerializedName("Limit")
     @Expose
     private Long Limit;
 
     /**
-     * Get 云联网 ID 
-     * @return CcnId 云联网 ID
+     * Get <p>云联网 ID</p> 
+     * @return CcnId <p>云联网 ID</p>
      */
     public String getCcnId() {
         return this.CcnId;
     }
 
     /**
-     * Set 云联网 ID
-     * @param CcnId 云联网 ID
+     * Set <p>云联网 ID</p>
+     * @param CcnId <p>云联网 ID</p>
      */
     public void setCcnId(String CcnId) {
         this.CcnId = CcnId;
     }
 
     /**
-     * Get 偏移量 
-     * @return Offset 偏移量
+     * Get <p>过滤条件</p> 
+     * @return Filters <p>过滤条件</p>
+     */
+    public Filter [] getFilters() {
+        return this.Filters;
+    }
+
+    /**
+     * Set <p>过滤条件</p>
+     * @param Filters <p>过滤条件</p>
+     */
+    public void setFilters(Filter [] Filters) {
+        this.Filters = Filters;
+    }
+
+    /**
+     * Get <p>偏移量</p> 
+     * @return Offset <p>偏移量</p>
      */
     public Long getOffset() {
         return this.Offset;
     }
 
     /**
-     * Set 偏移量
-     * @param Offset 偏移量
+     * Set <p>偏移量</p>
+     * @param Offset <p>偏移量</p>
      */
     public void setOffset(Long Offset) {
         this.Offset = Offset;
     }
 
     /**
-     * Get 返回数量 
-     * @return Limit 返回数量
+     * Get <p>返回数量</p> 
+     * @return Limit <p>返回数量</p>
      */
     public Long getLimit() {
         return this.Limit;
     }
 
     /**
-     * Set 返回数量
-     * @param Limit 返回数量
+     * Set <p>返回数量</p>
+     * @param Limit <p>返回数量</p>
      */
     public void setLimit(Long Limit) {
         this.Limit = Limit;
@@ -103,6 +126,12 @@ public class DescribeCcnPolicyBasedRoutingRuleRequest extends AbstractModel {
         if (source.CcnId != null) {
             this.CcnId = new String(source.CcnId);
         }
+        if (source.Filters != null) {
+            this.Filters = new Filter[source.Filters.length];
+            for (int i = 0; i < source.Filters.length; i++) {
+                this.Filters[i] = new Filter(source.Filters[i]);
+            }
+        }
         if (source.Offset != null) {
             this.Offset = new Long(source.Offset);
         }
@@ -117,6 +146,7 @@ public class DescribeCcnPolicyBasedRoutingRuleRequest extends AbstractModel {
      */
     public void toMap(HashMap<String, String> map, String prefix) {
         this.setParamSimple(map, prefix + "CcnId", this.CcnId);
+        this.setParamArrayObj(map, prefix + "Filters.", this.Filters);
         this.setParamSimple(map, prefix + "Offset", this.Offset);
         this.setParamSimple(map, prefix + "Limit", this.Limit);
 

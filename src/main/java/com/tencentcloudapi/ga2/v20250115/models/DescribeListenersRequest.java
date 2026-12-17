@@ -31,7 +31,7 @@ public class DescribeListenersRequest extends AbstractModel {
     private String GlobalAcceleratorId;
 
     /**
-    * <p>偏移量，默认为0。</p>
+    * <p>偏移量</p><p>默认值：0</p>
     */
     @SerializedName("Offset")
     @Expose
@@ -68,16 +68,16 @@ public class DescribeListenersRequest extends AbstractModel {
     }
 
     /**
-     * Get <p>偏移量，默认为0。</p> 
-     * @return Offset <p>偏移量，默认为0。</p>
+     * Get <p>偏移量</p><p>默认值：0</p> 
+     * @return Offset <p>偏移量</p><p>默认值：0</p>
      */
     public Long getOffset() {
         return this.Offset;
     }
 
     /**
-     * Set <p>偏移量，默认为0。</p>
-     * @param Offset <p>偏移量，默认为0。</p>
+     * Set <p>偏移量</p><p>默认值：0</p>
+     * @param Offset <p>偏移量</p><p>默认值：0</p>
      */
     public void setOffset(Long Offset) {
         this.Offset = Offset;

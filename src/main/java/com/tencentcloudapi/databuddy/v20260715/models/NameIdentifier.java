@@ -55,7 +55,7 @@ public class NameIdentifier extends AbstractModel {
     private String Status;
 
     /**
-    * 数据源连接ID（仅 CONNECTION 来源时返回）
+    * <p>数据源连接ID（仅 CONNECTION 来源时返回）</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("ConnectionId")
@@ -63,12 +63,19 @@ public class NameIdentifier extends AbstractModel {
     private String ConnectionId;
 
     /**
-    * 数据源连接名称（仅CatalogSource=CONNECTION）
+    * <p>数据源连接名称（仅CatalogSource=CONNECTION）</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("ConnectionName")
     @Expose
     private String ConnectionName;
+
+    /**
+    * <p>数据源类型（仅 CONNECTION 来源时返回）</p>
+    */
+    @SerializedName("ConnectionType")
+    @Expose
+    private String ConnectionType;
 
     /**
      * Get <p>名称</p>
@@ -147,9 +154,9 @@ public class NameIdentifier extends AbstractModel {
     }
 
     /**
-     * Get 数据源连接ID（仅 CONNECTION 来源时返回）
+     * Get <p>数据源连接ID（仅 CONNECTION 来源时返回）</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return ConnectionId 数据源连接ID（仅 CONNECTION 来源时返回）
+     * @return ConnectionId <p>数据源连接ID（仅 CONNECTION 来源时返回）</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public String getConnectionId() {
@@ -157,9 +164,9 @@ public class NameIdentifier extends AbstractModel {
     }
 
     /**
-     * Set 数据源连接ID（仅 CONNECTION 来源时返回）
+     * Set <p>数据源连接ID（仅 CONNECTION 来源时返回）</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param ConnectionId 数据源连接ID（仅 CONNECTION 来源时返回）
+     * @param ConnectionId <p>数据源连接ID（仅 CONNECTION 来源时返回）</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setConnectionId(String ConnectionId) {
@@ -167,9 +174,9 @@ public class NameIdentifier extends AbstractModel {
     }
 
     /**
-     * Get 数据源连接名称（仅CatalogSource=CONNECTION）
+     * Get <p>数据源连接名称（仅CatalogSource=CONNECTION）</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return ConnectionName 数据源连接名称（仅CatalogSource=CONNECTION）
+     * @return ConnectionName <p>数据源连接名称（仅CatalogSource=CONNECTION）</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public String getConnectionName() {
@@ -177,13 +184,29 @@ public class NameIdentifier extends AbstractModel {
     }
 
     /**
-     * Set 数据源连接名称（仅CatalogSource=CONNECTION）
+     * Set <p>数据源连接名称（仅CatalogSource=CONNECTION）</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param ConnectionName 数据源连接名称（仅CatalogSource=CONNECTION）
+     * @param ConnectionName <p>数据源连接名称（仅CatalogSource=CONNECTION）</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setConnectionName(String ConnectionName) {
         this.ConnectionName = ConnectionName;
+    }
+
+    /**
+     * Get <p>数据源类型（仅 CONNECTION 来源时返回）</p> 
+     * @return ConnectionType <p>数据源类型（仅 CONNECTION 来源时返回）</p>
+     */
+    public String getConnectionType() {
+        return this.ConnectionType;
+    }
+
+    /**
+     * Set <p>数据源类型（仅 CONNECTION 来源时返回）</p>
+     * @param ConnectionType <p>数据源类型（仅 CONNECTION 来源时返回）</p>
+     */
+    public void setConnectionType(String ConnectionType) {
+        this.ConnectionType = ConnectionType;
     }
 
     public NameIdentifier() {
@@ -215,6 +238,9 @@ public class NameIdentifier extends AbstractModel {
         if (source.ConnectionName != null) {
             this.ConnectionName = new String(source.ConnectionName);
         }
+        if (source.ConnectionType != null) {
+            this.ConnectionType = new String(source.ConnectionType);
+        }
     }
 
 
@@ -228,6 +254,7 @@ public class NameIdentifier extends AbstractModel {
         this.setParamSimple(map, prefix + "Status", this.Status);
         this.setParamSimple(map, prefix + "ConnectionId", this.ConnectionId);
         this.setParamSimple(map, prefix + "ConnectionName", this.ConnectionName);
+        this.setParamSimple(map, prefix + "ConnectionType", this.ConnectionType);
 
     }
 }

@@ -52,7 +52,7 @@ public class ForwardingRuleSet extends AbstractModel {
     private String OriginSni;
 
     /**
-    * <p>回源Herder信息。</p>
+    * <p>回源Header信息。</p>
     */
     @SerializedName("OriginHeaders")
     @Expose
@@ -94,14 +94,14 @@ public class ForwardingRuleSet extends AbstractModel {
     private String ForwardingRuleId;
 
     /**
-    * <p>源站响应头</p>
+    * <p>删除源站响应头</p>
     */
     @SerializedName("HideResponseHeaders")
     @Expose
     private HideResponseHeaders [] HideResponseHeaders;
 
     /**
-    * <p>删除源站响应头</p>
+    * <p>源站响应头</p>
     */
     @SerializedName("ResponseHeaders")
     @Expose
@@ -172,16 +172,16 @@ public class ForwardingRuleSet extends AbstractModel {
     }
 
     /**
-     * Get <p>回源Herder信息。</p> 
-     * @return OriginHeaders <p>回源Herder信息。</p>
+     * Get <p>回源Header信息。</p> 
+     * @return OriginHeaders <p>回源Header信息。</p>
      */
     public OriginHeader [] getOriginHeaders() {
         return this.OriginHeaders;
     }
 
     /**
-     * Set <p>回源Herder信息。</p>
-     * @param OriginHeaders <p>回源Herder信息。</p>
+     * Set <p>回源Header信息。</p>
+     * @param OriginHeaders <p>回源Header信息。</p>
      */
     public void setOriginHeaders(OriginHeader [] OriginHeaders) {
         this.OriginHeaders = OriginHeaders;
@@ -268,32 +268,32 @@ public class ForwardingRuleSet extends AbstractModel {
     }
 
     /**
-     * Get <p>源站响应头</p> 
-     * @return HideResponseHeaders <p>源站响应头</p>
+     * Get <p>删除源站响应头</p> 
+     * @return HideResponseHeaders <p>删除源站响应头</p>
      */
     public HideResponseHeaders [] getHideResponseHeaders() {
         return this.HideResponseHeaders;
     }
 
     /**
-     * Set <p>源站响应头</p>
-     * @param HideResponseHeaders <p>源站响应头</p>
+     * Set <p>删除源站响应头</p>
+     * @param HideResponseHeaders <p>删除源站响应头</p>
      */
     public void setHideResponseHeaders(HideResponseHeaders [] HideResponseHeaders) {
         this.HideResponseHeaders = HideResponseHeaders;
     }
 
     /**
-     * Get <p>删除源站响应头</p> 
-     * @return ResponseHeaders <p>删除源站响应头</p>
+     * Get <p>源站响应头</p> 
+     * @return ResponseHeaders <p>源站响应头</p>
      */
     public ResponseHeaders [] getResponseHeaders() {
         return this.ResponseHeaders;
     }
 
     /**
-     * Set <p>删除源站响应头</p>
-     * @param ResponseHeaders <p>删除源站响应头</p>
+     * Set <p>源站响应头</p>
+     * @param ResponseHeaders <p>源站响应头</p>
      */
     public void setResponseHeaders(ResponseHeaders [] ResponseHeaders) {
         this.ResponseHeaders = ResponseHeaders;

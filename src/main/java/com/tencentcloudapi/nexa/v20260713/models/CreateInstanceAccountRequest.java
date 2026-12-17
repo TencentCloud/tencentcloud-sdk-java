@@ -31,7 +31,7 @@ public class CreateInstanceAccountRequest extends AbstractModel {
     private String InstanceId;
 
     /**
-    * <p>账号名，长度 1-32 个字符</p>
+    * <p>账号名，长度 1-32 个字符。同一实例下同名同可登录主机的账号不允许重复创建，重复时返回 InvalidParameterValue.AccountExists</p>
     */
     @SerializedName("Name")
     @Expose
@@ -68,16 +68,16 @@ public class CreateInstanceAccountRequest extends AbstractModel {
     }
 
     /**
-     * Get <p>账号名，长度 1-32 个字符</p> 
-     * @return Name <p>账号名，长度 1-32 个字符</p>
+     * Get <p>账号名，长度 1-32 个字符。同一实例下同名同可登录主机的账号不允许重复创建，重复时返回 InvalidParameterValue.AccountExists</p> 
+     * @return Name <p>账号名，长度 1-32 个字符。同一实例下同名同可登录主机的账号不允许重复创建，重复时返回 InvalidParameterValue.AccountExists</p>
      */
     public String getName() {
         return this.Name;
     }
 
     /**
-     * Set <p>账号名，长度 1-32 个字符</p>
-     * @param Name <p>账号名，长度 1-32 个字符</p>
+     * Set <p>账号名，长度 1-32 个字符。同一实例下同名同可登录主机的账号不允许重复创建，重复时返回 InvalidParameterValue.AccountExists</p>
+     * @param Name <p>账号名，长度 1-32 个字符。同一实例下同名同可登录主机的账号不允许重复创建，重复时返回 InvalidParameterValue.AccountExists</p>
      */
     public void setName(String Name) {
         this.Name = Name;

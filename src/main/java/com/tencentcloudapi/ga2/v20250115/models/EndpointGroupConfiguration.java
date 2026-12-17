@@ -42,7 +42,7 @@ public class EndpointGroupConfiguration extends AbstractModel {
     */
     @SerializedName("EndpointConfigurations")
     @Expose
-    private EndpointConfigurations [] EndpointConfigurations;
+    private EndpointConfigurationInfo [] EndpointConfigurations;
 
     /**
     * <p>检查协议。支持配置&#39;TCP&#39;, &#39;HTTP&#39;, &#39;PING&#39;, &#39;CUSTOM&#39;。</p><p>枚举值：</p><ul><li>TCP： 当终端节点组所在监听器协议是TCP时，可以选择检查协议为TCP。</li><li>HTTP： 当终端节点组所在监听器协议是HTTP或HTTPS时，可以选择检查协议为HTTP。</li><li>PING： 当终端节点组所在监听器协议是UDP时，可以选择检查协议为PING。</li><li>CUSTOM： 当终端节点组所在监听器协议是UDP或TCP时，可以选择检查协议为CUSTOM。</li><li>HTTPS： 当终端节点组所在监听器协议是HTTPS时，可以选择检查协议为HTTPS。</li></ul><p>当开启健康检查时此字段必传。</p>
@@ -220,7 +220,7 @@ public class EndpointGroupConfiguration extends AbstractModel {
      * Get <p>终端节点配置。</p> 
      * @return EndpointConfigurations <p>终端节点配置。</p>
      */
-    public EndpointConfigurations [] getEndpointConfigurations() {
+    public EndpointConfigurationInfo [] getEndpointConfigurations() {
         return this.EndpointConfigurations;
     }
 
@@ -228,7 +228,7 @@ public class EndpointGroupConfiguration extends AbstractModel {
      * Set <p>终端节点配置。</p>
      * @param EndpointConfigurations <p>终端节点配置。</p>
      */
-    public void setEndpointConfigurations(EndpointConfigurations [] EndpointConfigurations) {
+    public void setEndpointConfigurations(EndpointConfigurationInfo [] EndpointConfigurations) {
         this.EndpointConfigurations = EndpointConfigurations;
     }
 
@@ -567,9 +567,9 @@ public class EndpointGroupConfiguration extends AbstractModel {
             this.EndpointGroupRegion = new String(source.EndpointGroupRegion);
         }
         if (source.EndpointConfigurations != null) {
-            this.EndpointConfigurations = new EndpointConfigurations[source.EndpointConfigurations.length];
+            this.EndpointConfigurations = new EndpointConfigurationInfo[source.EndpointConfigurations.length];
             for (int i = 0; i < source.EndpointConfigurations.length; i++) {
-                this.EndpointConfigurations[i] = new EndpointConfigurations(source.EndpointConfigurations[i]);
+                this.EndpointConfigurations[i] = new EndpointConfigurationInfo(source.EndpointConfigurations[i]);
             }
         }
         if (source.CheckType != null) {

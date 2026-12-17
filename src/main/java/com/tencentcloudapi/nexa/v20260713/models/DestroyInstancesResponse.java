@@ -24,7 +24,7 @@ import java.util.HashMap;
 public class DestroyInstancesResponse extends AbstractModel {
 
     /**
-    * <p>异步任务流ID，格式为 {InstanceId}-destroy-instance-{唯一后缀}。批量销毁时按请求中第一个实例ID生成，仅用于日志追踪，不代表整批任务的进度</p>
+    * <p>异步任务流ID，为第一个实际启动成功的销毁流程ID，格式为 {InstanceId}-destroy-instance-{唯一后缀}；不存在或未启动任何流程时为空字符串。仅用于日志追踪，不代表整批任务的进度</p>
     */
     @SerializedName("FlowId")
     @Expose
@@ -38,16 +38,16 @@ public class DestroyInstancesResponse extends AbstractModel {
     private String RequestId;
 
     /**
-     * Get <p>异步任务流ID，格式为 {InstanceId}-destroy-instance-{唯一后缀}。批量销毁时按请求中第一个实例ID生成，仅用于日志追踪，不代表整批任务的进度</p> 
-     * @return FlowId <p>异步任务流ID，格式为 {InstanceId}-destroy-instance-{唯一后缀}。批量销毁时按请求中第一个实例ID生成，仅用于日志追踪，不代表整批任务的进度</p>
+     * Get <p>异步任务流ID，为第一个实际启动成功的销毁流程ID，格式为 {InstanceId}-destroy-instance-{唯一后缀}；不存在或未启动任何流程时为空字符串。仅用于日志追踪，不代表整批任务的进度</p> 
+     * @return FlowId <p>异步任务流ID，为第一个实际启动成功的销毁流程ID，格式为 {InstanceId}-destroy-instance-{唯一后缀}；不存在或未启动任何流程时为空字符串。仅用于日志追踪，不代表整批任务的进度</p>
      */
     public String getFlowId() {
         return this.FlowId;
     }
 
     /**
-     * Set <p>异步任务流ID，格式为 {InstanceId}-destroy-instance-{唯一后缀}。批量销毁时按请求中第一个实例ID生成，仅用于日志追踪，不代表整批任务的进度</p>
-     * @param FlowId <p>异步任务流ID，格式为 {InstanceId}-destroy-instance-{唯一后缀}。批量销毁时按请求中第一个实例ID生成，仅用于日志追踪，不代表整批任务的进度</p>
+     * Set <p>异步任务流ID，为第一个实际启动成功的销毁流程ID，格式为 {InstanceId}-destroy-instance-{唯一后缀}；不存在或未启动任何流程时为空字符串。仅用于日志追踪，不代表整批任务的进度</p>
+     * @param FlowId <p>异步任务流ID，为第一个实际启动成功的销毁流程ID，格式为 {InstanceId}-destroy-instance-{唯一后缀}；不存在或未启动任何流程时为空字符串。仅用于日志追踪，不代表整批任务的进度</p>
      */
     public void setFlowId(String FlowId) {
         this.FlowId = FlowId;

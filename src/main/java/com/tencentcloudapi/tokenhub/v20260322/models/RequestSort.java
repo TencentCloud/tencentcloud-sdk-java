@@ -24,46 +24,46 @@ import java.util.HashMap;
 public class RequestSort extends AbstractModel {
 
     /**
-    * 排序字段名称。
+    * <p>排序字段名称。</p>
     */
     @SerializedName("Name")
     @Expose
     private String Name;
 
     /**
-    * 排序方向。取值：ASC（升序）、DESC（降序）。
+    * <p>排序方向。取值：ASC（升序）、DESC（降序）。</p>
     */
     @SerializedName("Order")
     @Expose
     private String Order;
 
     /**
-     * Get 排序字段名称。 
-     * @return Name 排序字段名称。
+     * Get <p>排序字段名称。</p> 
+     * @return Name <p>排序字段名称。</p>
      */
     public String getName() {
         return this.Name;
     }
 
     /**
-     * Set 排序字段名称。
-     * @param Name 排序字段名称。
+     * Set <p>排序字段名称。</p>
+     * @param Name <p>排序字段名称。</p>
      */
     public void setName(String Name) {
         this.Name = Name;
     }
 
     /**
-     * Get 排序方向。取值：ASC（升序）、DESC（降序）。 
-     * @return Order 排序方向。取值：ASC（升序）、DESC（降序）。
+     * Get <p>排序方向。取值：ASC（升序）、DESC（降序）。</p> 
+     * @return Order <p>排序方向。取值：ASC（升序）、DESC（降序）。</p>
      */
     public String getOrder() {
         return this.Order;
     }
 
     /**
-     * Set 排序方向。取值：ASC（升序）、DESC（降序）。
-     * @param Order 排序方向。取值：ASC（升序）、DESC（降序）。
+     * Set <p>排序方向。取值：ASC（升序）、DESC（降序）。</p>
+     * @param Order <p>排序方向。取值：ASC（升序）、DESC（降序）。</p>
      */
     public void setOrder(String Order) {
         this.Order = Order;

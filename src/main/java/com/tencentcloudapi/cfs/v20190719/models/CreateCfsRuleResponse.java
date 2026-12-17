@@ -24,46 +24,53 @@ import java.util.HashMap;
 public class CreateCfsRuleResponse extends AbstractModel {
 
     /**
-    * 规则 ID
+    * <p>规则 ID</p>
     */
     @SerializedName("RuleId")
     @Expose
     private String RuleId;
 
     /**
-    * 权限组 ID
+    * <p>权限组 ID</p>
     */
     @SerializedName("PGroupId")
     @Expose
     private String PGroupId;
 
     /**
-    * 客户端 IP
+    * <p>客户端 IP</p>
     */
     @SerializedName("AuthClientIp")
     @Expose
     private String AuthClientIp;
 
     /**
-    * 读写权限
+    * <p>读写权限</p>
     */
     @SerializedName("RWPermission")
     @Expose
     private String RWPermission;
 
     /**
-    * 用户权限
+    * <p>用户权限</p>
     */
     @SerializedName("UserPermission")
     @Expose
     private String UserPermission;
 
     /**
-    * 优先级
+    * <p>优先级</p>
     */
     @SerializedName("Priority")
     @Expose
     private Long Priority;
+
+    /**
+    * <p>权限组规则备注描述</p>
+    */
+    @SerializedName("RuleDescription")
+    @Expose
+    private String RuleDescription;
 
     /**
     * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
@@ -73,99 +80,115 @@ public class CreateCfsRuleResponse extends AbstractModel {
     private String RequestId;
 
     /**
-     * Get 规则 ID 
-     * @return RuleId 规则 ID
+     * Get <p>规则 ID</p> 
+     * @return RuleId <p>规则 ID</p>
      */
     public String getRuleId() {
         return this.RuleId;
     }
 
     /**
-     * Set 规则 ID
-     * @param RuleId 规则 ID
+     * Set <p>规则 ID</p>
+     * @param RuleId <p>规则 ID</p>
      */
     public void setRuleId(String RuleId) {
         this.RuleId = RuleId;
     }
 
     /**
-     * Get 权限组 ID 
-     * @return PGroupId 权限组 ID
+     * Get <p>权限组 ID</p> 
+     * @return PGroupId <p>权限组 ID</p>
      */
     public String getPGroupId() {
         return this.PGroupId;
     }
 
     /**
-     * Set 权限组 ID
-     * @param PGroupId 权限组 ID
+     * Set <p>权限组 ID</p>
+     * @param PGroupId <p>权限组 ID</p>
      */
     public void setPGroupId(String PGroupId) {
         this.PGroupId = PGroupId;
     }
 
     /**
-     * Get 客户端 IP 
-     * @return AuthClientIp 客户端 IP
+     * Get <p>客户端 IP</p> 
+     * @return AuthClientIp <p>客户端 IP</p>
      */
     public String getAuthClientIp() {
         return this.AuthClientIp;
     }
 
     /**
-     * Set 客户端 IP
-     * @param AuthClientIp 客户端 IP
+     * Set <p>客户端 IP</p>
+     * @param AuthClientIp <p>客户端 IP</p>
      */
     public void setAuthClientIp(String AuthClientIp) {
         this.AuthClientIp = AuthClientIp;
     }
 
     /**
-     * Get 读写权限 
-     * @return RWPermission 读写权限
+     * Get <p>读写权限</p> 
+     * @return RWPermission <p>读写权限</p>
      */
     public String getRWPermission() {
         return this.RWPermission;
     }
 
     /**
-     * Set 读写权限
-     * @param RWPermission 读写权限
+     * Set <p>读写权限</p>
+     * @param RWPermission <p>读写权限</p>
      */
     public void setRWPermission(String RWPermission) {
         this.RWPermission = RWPermission;
     }
 
     /**
-     * Get 用户权限 
-     * @return UserPermission 用户权限
+     * Get <p>用户权限</p> 
+     * @return UserPermission <p>用户权限</p>
      */
     public String getUserPermission() {
         return this.UserPermission;
     }
 
     /**
-     * Set 用户权限
-     * @param UserPermission 用户权限
+     * Set <p>用户权限</p>
+     * @param UserPermission <p>用户权限</p>
      */
     public void setUserPermission(String UserPermission) {
         this.UserPermission = UserPermission;
     }
 
     /**
-     * Get 优先级 
-     * @return Priority 优先级
+     * Get <p>优先级</p> 
+     * @return Priority <p>优先级</p>
      */
     public Long getPriority() {
         return this.Priority;
     }
 
     /**
-     * Set 优先级
-     * @param Priority 优先级
+     * Set <p>优先级</p>
+     * @param Priority <p>优先级</p>
      */
     public void setPriority(Long Priority) {
         this.Priority = Priority;
+    }
+
+    /**
+     * Get <p>权限组规则备注描述</p> 
+     * @return RuleDescription <p>权限组规则备注描述</p>
+     */
+    public String getRuleDescription() {
+        return this.RuleDescription;
+    }
+
+    /**
+     * Set <p>权限组规则备注描述</p>
+     * @param RuleDescription <p>权限组规则备注描述</p>
+     */
+    public void setRuleDescription(String RuleDescription) {
+        this.RuleDescription = RuleDescription;
     }
 
     /**
@@ -210,6 +233,9 @@ public class CreateCfsRuleResponse extends AbstractModel {
         if (source.Priority != null) {
             this.Priority = new Long(source.Priority);
         }
+        if (source.RuleDescription != null) {
+            this.RuleDescription = new String(source.RuleDescription);
+        }
         if (source.RequestId != null) {
             this.RequestId = new String(source.RequestId);
         }
@@ -226,6 +252,7 @@ public class CreateCfsRuleResponse extends AbstractModel {
         this.setParamSimple(map, prefix + "RWPermission", this.RWPermission);
         this.setParamSimple(map, prefix + "UserPermission", this.UserPermission);
         this.setParamSimple(map, prefix + "Priority", this.Priority);
+        this.setParamSimple(map, prefix + "RuleDescription", this.RuleDescription);
         this.setParamSimple(map, prefix + "RequestId", this.RequestId);
 
     }

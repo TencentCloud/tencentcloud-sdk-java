@@ -66,14 +66,14 @@ public class CreateForwardingRuleRequest extends AbstractModel {
     private OriginHeader [] OriginHeaders;
 
     /**
-    * <p>是否开启回源sni。</p><p>默认值：False</p><p>当RuleActions.RuleActionType是ForwardGroup时，此字段必传。</p>
+    * <p>是否开启回源sni。</p><p>默认值：True</p>
     */
     @SerializedName("EnableOriginSni")
     @Expose
     private Boolean EnableOriginSni;
 
     /**
-    * <p>回源sni。</p><p>入参限制：长度不能超过80。</p><p>当EnableOriginSni为True时，此字段必传。当RuleActions.RuleActionType是ForwardGroup时，此字段必传。</p>
+    * <p>回源sni。长度不能超过80。</p><p>默认值：$host</p>
     */
     @SerializedName("OriginSni")
     @Expose
@@ -197,32 +197,32 @@ public class CreateForwardingRuleRequest extends AbstractModel {
     }
 
     /**
-     * Get <p>是否开启回源sni。</p><p>默认值：False</p><p>当RuleActions.RuleActionType是ForwardGroup时，此字段必传。</p> 
-     * @return EnableOriginSni <p>是否开启回源sni。</p><p>默认值：False</p><p>当RuleActions.RuleActionType是ForwardGroup时，此字段必传。</p>
+     * Get <p>是否开启回源sni。</p><p>默认值：True</p> 
+     * @return EnableOriginSni <p>是否开启回源sni。</p><p>默认值：True</p>
      */
     public Boolean getEnableOriginSni() {
         return this.EnableOriginSni;
     }
 
     /**
-     * Set <p>是否开启回源sni。</p><p>默认值：False</p><p>当RuleActions.RuleActionType是ForwardGroup时，此字段必传。</p>
-     * @param EnableOriginSni <p>是否开启回源sni。</p><p>默认值：False</p><p>当RuleActions.RuleActionType是ForwardGroup时，此字段必传。</p>
+     * Set <p>是否开启回源sni。</p><p>默认值：True</p>
+     * @param EnableOriginSni <p>是否开启回源sni。</p><p>默认值：True</p>
      */
     public void setEnableOriginSni(Boolean EnableOriginSni) {
         this.EnableOriginSni = EnableOriginSni;
     }
 
     /**
-     * Get <p>回源sni。</p><p>入参限制：长度不能超过80。</p><p>当EnableOriginSni为True时，此字段必传。当RuleActions.RuleActionType是ForwardGroup时，此字段必传。</p> 
-     * @return OriginSni <p>回源sni。</p><p>入参限制：长度不能超过80。</p><p>当EnableOriginSni为True时，此字段必传。当RuleActions.RuleActionType是ForwardGroup时，此字段必传。</p>
+     * Get <p>回源sni。长度不能超过80。</p><p>默认值：$host</p> 
+     * @return OriginSni <p>回源sni。长度不能超过80。</p><p>默认值：$host</p>
      */
     public String getOriginSni() {
         return this.OriginSni;
     }
 
     /**
-     * Set <p>回源sni。</p><p>入参限制：长度不能超过80。</p><p>当EnableOriginSni为True时，此字段必传。当RuleActions.RuleActionType是ForwardGroup时，此字段必传。</p>
-     * @param OriginSni <p>回源sni。</p><p>入参限制：长度不能超过80。</p><p>当EnableOriginSni为True时，此字段必传。当RuleActions.RuleActionType是ForwardGroup时，此字段必传。</p>
+     * Set <p>回源sni。长度不能超过80。</p><p>默认值：$host</p>
+     * @param OriginSni <p>回源sni。长度不能超过80。</p><p>默认值：$host</p>
      */
     public void setOriginSni(String OriginSni) {
         this.OriginSni = OriginSni;

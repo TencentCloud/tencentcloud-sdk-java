@@ -105,6 +105,17 @@ public class DatabuddyClient extends AbstractClient{
     }
 
     /**
+     *创建计算资源
+     * @param req CreateComputeRequest
+     * @return CreateComputeResponse
+     * @throws TencentCloudSDKException
+     */
+    public CreateComputeResponse CreateCompute(CreateComputeRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "CreateCompute", CreateComputeResponse.class);
+    }
+
+    /**
      *创建控制台用户组，该接口为控制台级接口，仅支持在中心地域调用：国内站请传入 ap-guangzhou，国际站请传入 ap-singapore；其他地域调用将返回 UnsupportedRegion。
      * @param req CreateConsoleGroupRequest
      * @return CreateConsoleGroupResponse
@@ -570,6 +581,17 @@ public class DatabuddyClient extends AbstractClient{
     public GetCatalogResponse GetCatalog(GetCatalogRequest req) throws TencentCloudSDKException{
         req.setSkipSign(false);
         return this.internalRequest(req, "GetCatalog", GetCatalogResponse.class);
+    }
+
+    /**
+     *查询计算资源详情
+     * @param req GetComputeRequest
+     * @return GetComputeResponse
+     * @throws TencentCloudSDKException
+     */
+    public GetComputeResponse GetCompute(GetComputeRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "GetCompute", GetComputeResponse.class);
     }
 
     /**
@@ -1386,6 +1408,17 @@ public class DatabuddyClient extends AbstractClient{
     public UpdateCatalogResponse UpdateCatalog(UpdateCatalogRequest req) throws TencentCloudSDKException{
         req.setSkipSign(false);
         return this.internalRequest(req, "UpdateCatalog", UpdateCatalogResponse.class);
+    }
+
+    /**
+     *更新计算资源
+     * @param req UpdateComputeRequest
+     * @return UpdateComputeResponse
+     * @throws TencentCloudSDKException
+     */
+    public UpdateComputeResponse UpdateCompute(UpdateComputeRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "UpdateCompute", UpdateComputeResponse.class);
     }
 
     /**

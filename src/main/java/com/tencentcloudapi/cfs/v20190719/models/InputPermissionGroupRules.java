@@ -24,95 +24,118 @@ import java.util.HashMap;
 public class InputPermissionGroupRules extends AbstractModel {
 
     /**
-    * 允许访问的客户端IP
+    * <p>允许访问的客户端IP</p>
     */
     @SerializedName("AuthClientIp")
     @Expose
     private String AuthClientIp;
 
     /**
-    * 读写权限, ro为只读，rw为读写
+    * <p>读写权限, ro为只读，rw为读写</p>
     */
     @SerializedName("RWPermission")
     @Expose
     private String RWPermission;
 
     /**
-    * 用户权限。其中all_squash为所有访问用户都会被映射为匿名用户或用户组；no_all_squash为访问用户会先与本机用户匹配，匹配失败后再映射为匿名用户或用户组；root_squash为将来访的root用户映射为匿名用户或用户组；no_root_squash为来访的root用户保持root帐号权限。
+    * <p>用户权限。其中all_squash为所有访问用户都会被映射为匿名用户或用户组；no_all_squash为访问用户会先与本机用户匹配，匹配失败后再映射为匿名用户或用户组；root_squash为将来访的root用户映射为匿名用户或用户组；no_root_squash为来访的root用户保持root帐号权限。</p>
     */
     @SerializedName("UserPermission")
     @Expose
     private String UserPermission;
 
     /**
-    * 规则优先级，1-100。 其中 1 为最高，100为最低
+    * <p>规则优先级，1-100。 其中 1 为最高，100为最低</p>
     */
     @SerializedName("Priority")
     @Expose
     private Long Priority;
 
     /**
-     * Get 允许访问的客户端IP 
-     * @return AuthClientIp 允许访问的客户端IP
+    * <p>权限组规则备注</p><p>入参限制：1-255个字符</p>
+    */
+    @SerializedName("RuleDescription")
+    @Expose
+    private String RuleDescription;
+
+    /**
+     * Get <p>允许访问的客户端IP</p> 
+     * @return AuthClientIp <p>允许访问的客户端IP</p>
      */
     public String getAuthClientIp() {
         return this.AuthClientIp;
     }
 
     /**
-     * Set 允许访问的客户端IP
-     * @param AuthClientIp 允许访问的客户端IP
+     * Set <p>允许访问的客户端IP</p>
+     * @param AuthClientIp <p>允许访问的客户端IP</p>
      */
     public void setAuthClientIp(String AuthClientIp) {
         this.AuthClientIp = AuthClientIp;
     }
 
     /**
-     * Get 读写权限, ro为只读，rw为读写 
-     * @return RWPermission 读写权限, ro为只读，rw为读写
+     * Get <p>读写权限, ro为只读，rw为读写</p> 
+     * @return RWPermission <p>读写权限, ro为只读，rw为读写</p>
      */
     public String getRWPermission() {
         return this.RWPermission;
     }
 
     /**
-     * Set 读写权限, ro为只读，rw为读写
-     * @param RWPermission 读写权限, ro为只读，rw为读写
+     * Set <p>读写权限, ro为只读，rw为读写</p>
+     * @param RWPermission <p>读写权限, ro为只读，rw为读写</p>
      */
     public void setRWPermission(String RWPermission) {
         this.RWPermission = RWPermission;
     }
 
     /**
-     * Get 用户权限。其中all_squash为所有访问用户都会被映射为匿名用户或用户组；no_all_squash为访问用户会先与本机用户匹配，匹配失败后再映射为匿名用户或用户组；root_squash为将来访的root用户映射为匿名用户或用户组；no_root_squash为来访的root用户保持root帐号权限。 
-     * @return UserPermission 用户权限。其中all_squash为所有访问用户都会被映射为匿名用户或用户组；no_all_squash为访问用户会先与本机用户匹配，匹配失败后再映射为匿名用户或用户组；root_squash为将来访的root用户映射为匿名用户或用户组；no_root_squash为来访的root用户保持root帐号权限。
+     * Get <p>用户权限。其中all_squash为所有访问用户都会被映射为匿名用户或用户组；no_all_squash为访问用户会先与本机用户匹配，匹配失败后再映射为匿名用户或用户组；root_squash为将来访的root用户映射为匿名用户或用户组；no_root_squash为来访的root用户保持root帐号权限。</p> 
+     * @return UserPermission <p>用户权限。其中all_squash为所有访问用户都会被映射为匿名用户或用户组；no_all_squash为访问用户会先与本机用户匹配，匹配失败后再映射为匿名用户或用户组；root_squash为将来访的root用户映射为匿名用户或用户组；no_root_squash为来访的root用户保持root帐号权限。</p>
      */
     public String getUserPermission() {
         return this.UserPermission;
     }
 
     /**
-     * Set 用户权限。其中all_squash为所有访问用户都会被映射为匿名用户或用户组；no_all_squash为访问用户会先与本机用户匹配，匹配失败后再映射为匿名用户或用户组；root_squash为将来访的root用户映射为匿名用户或用户组；no_root_squash为来访的root用户保持root帐号权限。
-     * @param UserPermission 用户权限。其中all_squash为所有访问用户都会被映射为匿名用户或用户组；no_all_squash为访问用户会先与本机用户匹配，匹配失败后再映射为匿名用户或用户组；root_squash为将来访的root用户映射为匿名用户或用户组；no_root_squash为来访的root用户保持root帐号权限。
+     * Set <p>用户权限。其中all_squash为所有访问用户都会被映射为匿名用户或用户组；no_all_squash为访问用户会先与本机用户匹配，匹配失败后再映射为匿名用户或用户组；root_squash为将来访的root用户映射为匿名用户或用户组；no_root_squash为来访的root用户保持root帐号权限。</p>
+     * @param UserPermission <p>用户权限。其中all_squash为所有访问用户都会被映射为匿名用户或用户组；no_all_squash为访问用户会先与本机用户匹配，匹配失败后再映射为匿名用户或用户组；root_squash为将来访的root用户映射为匿名用户或用户组；no_root_squash为来访的root用户保持root帐号权限。</p>
      */
     public void setUserPermission(String UserPermission) {
         this.UserPermission = UserPermission;
     }
 
     /**
-     * Get 规则优先级，1-100。 其中 1 为最高，100为最低 
-     * @return Priority 规则优先级，1-100。 其中 1 为最高，100为最低
+     * Get <p>规则优先级，1-100。 其中 1 为最高，100为最低</p> 
+     * @return Priority <p>规则优先级，1-100。 其中 1 为最高，100为最低</p>
      */
     public Long getPriority() {
         return this.Priority;
     }
 
     /**
-     * Set 规则优先级，1-100。 其中 1 为最高，100为最低
-     * @param Priority 规则优先级，1-100。 其中 1 为最高，100为最低
+     * Set <p>规则优先级，1-100。 其中 1 为最高，100为最低</p>
+     * @param Priority <p>规则优先级，1-100。 其中 1 为最高，100为最低</p>
      */
     public void setPriority(Long Priority) {
         this.Priority = Priority;
+    }
+
+    /**
+     * Get <p>权限组规则备注</p><p>入参限制：1-255个字符</p> 
+     * @return RuleDescription <p>权限组规则备注</p><p>入参限制：1-255个字符</p>
+     */
+    public String getRuleDescription() {
+        return this.RuleDescription;
+    }
+
+    /**
+     * Set <p>权限组规则备注</p><p>入参限制：1-255个字符</p>
+     * @param RuleDescription <p>权限组规则备注</p><p>入参限制：1-255个字符</p>
+     */
+    public void setRuleDescription(String RuleDescription) {
+        this.RuleDescription = RuleDescription;
     }
 
     public InputPermissionGroupRules() {
@@ -135,6 +158,9 @@ public class InputPermissionGroupRules extends AbstractModel {
         if (source.Priority != null) {
             this.Priority = new Long(source.Priority);
         }
+        if (source.RuleDescription != null) {
+            this.RuleDescription = new String(source.RuleDescription);
+        }
     }
 
 
@@ -146,6 +172,7 @@ public class InputPermissionGroupRules extends AbstractModel {
         this.setParamSimple(map, prefix + "RWPermission", this.RWPermission);
         this.setParamSimple(map, prefix + "UserPermission", this.UserPermission);
         this.setParamSimple(map, prefix + "Priority", this.Priority);
+        this.setParamSimple(map, prefix + "RuleDescription", this.RuleDescription);
 
     }
 }

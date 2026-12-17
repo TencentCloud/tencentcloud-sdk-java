@@ -24,14 +24,14 @@ import java.util.HashMap;
 public class DescribeCcnPolicyBasedRoutingRuleResponse extends AbstractModel {
 
     /**
-    * 云联网策略路由下一跳信息
+    * <p>云联网策略路由下一跳信息</p>
     */
     @SerializedName("CcnPolicyBasedRoutingRuleSet")
     @Expose
     private CcnPolicyBasedRoutingRule [] CcnPolicyBasedRoutingRuleSet;
 
     /**
-    * 符合条件的对象数
+    * <p>符合条件的对象数</p>
     */
     @SerializedName("TotalCount")
     @Expose
@@ -45,32 +45,32 @@ public class DescribeCcnPolicyBasedRoutingRuleResponse extends AbstractModel {
     private String RequestId;
 
     /**
-     * Get 云联网策略路由下一跳信息 
-     * @return CcnPolicyBasedRoutingRuleSet 云联网策略路由下一跳信息
+     * Get <p>云联网策略路由下一跳信息</p> 
+     * @return CcnPolicyBasedRoutingRuleSet <p>云联网策略路由下一跳信息</p>
      */
     public CcnPolicyBasedRoutingRule [] getCcnPolicyBasedRoutingRuleSet() {
         return this.CcnPolicyBasedRoutingRuleSet;
     }
 
     /**
-     * Set 云联网策略路由下一跳信息
-     * @param CcnPolicyBasedRoutingRuleSet 云联网策略路由下一跳信息
+     * Set <p>云联网策略路由下一跳信息</p>
+     * @param CcnPolicyBasedRoutingRuleSet <p>云联网策略路由下一跳信息</p>
      */
     public void setCcnPolicyBasedRoutingRuleSet(CcnPolicyBasedRoutingRule [] CcnPolicyBasedRoutingRuleSet) {
         this.CcnPolicyBasedRoutingRuleSet = CcnPolicyBasedRoutingRuleSet;
     }
 
     /**
-     * Get 符合条件的对象数 
-     * @return TotalCount 符合条件的对象数
+     * Get <p>符合条件的对象数</p> 
+     * @return TotalCount <p>符合条件的对象数</p>
      */
     public Long getTotalCount() {
         return this.TotalCount;
     }
 
     /**
-     * Set 符合条件的对象数
-     * @param TotalCount 符合条件的对象数
+     * Set <p>符合条件的对象数</p>
+     * @param TotalCount <p>符合条件的对象数</p>
      */
     public void setTotalCount(Long TotalCount) {
         this.TotalCount = TotalCount;

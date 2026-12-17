@@ -87,11 +87,46 @@ public class AuthConfig extends AbstractModel {
     private Boolean ExternalEmailMagicLinkEnabled;
 
     /**
+    * <p>github OAuth client id</p>
+    */
+    @SerializedName("ExternalGithubClientId")
+    @Expose
+    private String ExternalGithubClientId;
+
+    /**
+    * <p>github 启用开关</p>
+    */
+    @SerializedName("ExternalGithubEnabled")
+    @Expose
+    private Boolean ExternalGithubEnabled;
+
+    /**
+    * <p>github OAuth client secret(敏感)</p>
+    */
+    @SerializedName("ExternalGithubSecret")
+    @Expose
+    private String ExternalGithubSecret;
+
+    /**
     * <p>启用手机号登录</p>
     */
     @SerializedName("ExternalPhoneEnabled")
     @Expose
     private Boolean ExternalPhoneEnabled;
+
+    /**
+    * <p>OAuth默认回调URL</p>
+    */
+    @SerializedName("ExternalRedirectUrl")
+    @Expose
+    private String ExternalRedirectUrl;
+
+    /**
+    * <p>JWT过期时间(秒)</p>
+    */
+    @SerializedName("JwtExp")
+    @Expose
+    private Long JwtExp;
 
     /**
     * <p>允许未验证邮箱登录</p>
@@ -127,6 +162,279 @@ public class AuthConfig extends AbstractModel {
     @SerializedName("MailerSecureEmailChangeEnabled")
     @Expose
     private Boolean MailerSecureEmailChangeEnabled;
+
+    /**
+    * <p>确认邮件主题</p>
+    */
+    @SerializedName("MailerSubjectsConfirmation")
+    @Expose
+    private String MailerSubjectsConfirmation;
+
+    /**
+    * <p>邮箱变更邮件主题</p>
+    */
+    @SerializedName("MailerSubjectsEmailChange")
+    @Expose
+    private String MailerSubjectsEmailChange;
+
+    /**
+    * <p>邀请邮件主题</p>
+    */
+    @SerializedName("MailerSubjectsInvite")
+    @Expose
+    private String MailerSubjectsInvite;
+
+    /**
+    * <p>魔法链接邮件主题</p>
+    */
+    @SerializedName("MailerSubjectsMagicLink")
+    @Expose
+    private String MailerSubjectsMagicLink;
+
+    /**
+    * <p>重认证邮件主题</p>
+    */
+    @SerializedName("MailerSubjectsREAUTHENTICATION")
+    @Expose
+    private String MailerSubjectsREAUTHENTICATION;
+
+    /**
+    * <p>密码恢复邮件主题</p>
+    */
+    @SerializedName("MailerSubjectsRecovery")
+    @Expose
+    private String MailerSubjectsRecovery;
+
+    /**
+    * <p>密码已变更通知邮件主题</p>
+    */
+    @SerializedName("MailerSubjectsPasswordChangedNotification")
+    @Expose
+    private String MailerSubjectsPasswordChangedNotification;
+
+    /**
+    * <p>邮箱已变更通知邮件主题</p>
+    */
+    @SerializedName("MailerSubjectsEmailChangedNotification")
+    @Expose
+    private String MailerSubjectsEmailChangedNotification;
+
+    /**
+    * <p>手机号已变更通知邮件主题</p>
+    */
+    @SerializedName("MailerSubjectsPhoneChangedNotification")
+    @Expose
+    private String MailerSubjectsPhoneChangedNotification;
+
+    /**
+    * <p>身份已绑定通知邮件主题</p>
+    */
+    @SerializedName("MailerSubjectsIdentityLinkedNotification")
+    @Expose
+    private String MailerSubjectsIdentityLinkedNotification;
+
+    /**
+    * <p>身份已解绑通知邮件主题</p>
+    */
+    @SerializedName("MailerSubjectsIdentityUnLinkedNotification")
+    @Expose
+    private String MailerSubjectsIdentityUnLinkedNotification;
+
+    /**
+    * <p>MFA因子已绑定通知邮件主题</p>
+    */
+    @SerializedName("MailerSubjectsMfaFactorEnrolledNotification")
+    @Expose
+    private String MailerSubjectsMfaFactorEnrolledNotification;
+
+    /**
+    * <p>MFA因子已解绑通知邮件主题</p>
+    */
+    @SerializedName("MailerSubjectsMfaFactorUnEnrolledNotification")
+    @Expose
+    private String MailerSubjectsMfaFactorUnEnrolledNotification;
+
+    /**
+    * <p>确认邮件模板正文(内联HTML,对齐Supabase Management API的MAILER_TEMPLATES_CONFIRMATION_CONTENT;非空时直接作邮件正文)</p>
+    */
+    @SerializedName("MailerTemplatesConfirmationContent")
+    @Expose
+    private String MailerTemplatesConfirmationContent;
+
+    /**
+    * <p>邮箱变更邮件模板正文(内联HTML,对齐Supabase Management API的MAILER_TEMPLATES_EMAIL_CHANGE_CONTENT;非空时直接作邮件正文)</p>
+    */
+    @SerializedName("MailerTemplatesEmailChangeContent")
+    @Expose
+    private String MailerTemplatesEmailChangeContent;
+
+    /**
+    * <p>邀请邮件模板正文(内联HTML,对齐Supabase Management API的MAILER_TEMPLATES_INVITE_CONTENT;非空时直接作邮件正文)</p>
+    */
+    @SerializedName("MailerTemplatesInviteContent")
+    @Expose
+    private String MailerTemplatesInviteContent;
+
+    /**
+    * <p>魔法链接邮件模板正文(内联HTML,对齐Supabase Management API的MAILER_TEMPLATES_MAGIC_LINK_CONTENT;非空时直接作邮件正文)</p>
+    */
+    @SerializedName("MailerTemplatesMagicLinkContent")
+    @Expose
+    private String MailerTemplatesMagicLinkContent;
+
+    /**
+    * <p>重认证邮件模板正文(内联HTML,对齐Supabase Management API的MAILER_TEMPLATES_REAUTHENTICATION_CONTENT;非空时直接作邮件正文)</p>
+    */
+    @SerializedName("MailerTemplatesREAUTHENTICATIONContent")
+    @Expose
+    private String MailerTemplatesREAUTHENTICATIONContent;
+
+    /**
+    * <p>密码恢复邮件模板正文(内联HTML,对齐Supabase Management API的MAILER_TEMPLATES_RECOVERY_CONTENT;非空时直接作邮件正文)</p>
+    */
+    @SerializedName("MailerTemplatesRecoveryContent")
+    @Expose
+    private String MailerTemplatesRecoveryContent;
+
+    /**
+    * <p>密码已变更通知邮件正文(内联HTML,对齐Supabase Management API的MAILER_TEMPLATES_PASSWORD_CHANGED_NOTIFICATION_CONTENT;非空时直接作邮件正文)</p>
+    */
+    @SerializedName("MailerTemplatesPasswordChangedNotificationContent")
+    @Expose
+    private String MailerTemplatesPasswordChangedNotificationContent;
+
+    /**
+    * <p>邮箱已变更通知邮件正文(内联HTML,对齐Supabase Management API的MAILER_TEMPLATES_EMAIL_CHANGED_NOTIFICATION_CONTENT;非空时直接作邮件正文)</p>
+    */
+    @SerializedName("MailerTemplatesEmailChangedNotificationContent")
+    @Expose
+    private String MailerTemplatesEmailChangedNotificationContent;
+
+    /**
+    * <p>手机号已变更通知邮件正文(内联HTML,对齐Supabase Management API的MAILER_TEMPLATES_PHONE_CHANGED_NOTIFICATION_CONTENT;非空时直接作邮件正文)</p>
+    */
+    @SerializedName("MailerTemplatesPhoneChangedNotificationContent")
+    @Expose
+    private String MailerTemplatesPhoneChangedNotificationContent;
+
+    /**
+    * <p>身份已绑定通知邮件正文(内联HTML,对齐Supabase Management API的MAILER_TEMPLATES_IDENTITY_LINKED_NOTIFICATION_CONTENT;非空时直接作邮件正文)</p>
+    */
+    @SerializedName("MailerTemplatesIdentityLinkedNotificationContent")
+    @Expose
+    private String MailerTemplatesIdentityLinkedNotificationContent;
+
+    /**
+    * <p>身份已解绑通知邮件正文(内联HTML,对齐Supabase Management API的MAILER_TEMPLATES_IDENTITY_UNLINKED_NOTIFICATION_CONTENT;非空时直接作邮件正文)</p>
+    */
+    @SerializedName("MailerTemplatesIdentityUnLinkedNotificationContent")
+    @Expose
+    private String MailerTemplatesIdentityUnLinkedNotificationContent;
+
+    /**
+    * <p>MFA因子已绑定通知邮件正文(内联HTML,对齐Supabase Management API的MAILER_TEMPLATES_MFA_FACTOR_ENROLLED_NOTIFICATION_CONTENT;非空时直接作邮件正文)</p>
+    */
+    @SerializedName("MailerTemplatesMfaFactorEnrolledNotificationContent")
+    @Expose
+    private String MailerTemplatesMfaFactorEnrolledNotificationContent;
+
+    /**
+    * <p>MFA因子已解绑通知邮件正文(内联HTML,对齐Supabase Management API的MAILER_TEMPLATES_MFA_FACTOR_UNENROLLED_NOTIFICATION_CONTENT;非空时直接作邮件正文)</p>
+    */
+    @SerializedName("MailerTemplatesMfaFactorUnEnrolledNotificationContent")
+    @Expose
+    private String MailerTemplatesMfaFactorUnEnrolledNotificationContent;
+
+    /**
+    * <p>启用密码已变更通知邮件(对齐Supabase MAILER_NOTIFICATIONS_PASSWORD_CHANGED_ENABLED)</p>
+    */
+    @SerializedName("MailerNotificationsPasswordChangedEnabled")
+    @Expose
+    private Boolean MailerNotificationsPasswordChangedEnabled;
+
+    /**
+    * <p>启用邮箱已变更通知邮件(对齐Supabase MAILER_NOTIFICATIONS_EMAIL_CHANGED_ENABLED)</p>
+    */
+    @SerializedName("MailerNotificationsEmailChangedEnabled")
+    @Expose
+    private Boolean MailerNotificationsEmailChangedEnabled;
+
+    /**
+    * <p>启用手机号已变更通知邮件(对齐Supabase MAILER_NOTIFICATIONS_PHONE_CHANGED_ENABLED)</p>
+    */
+    @SerializedName("MailerNotificationsPhoneChangedEnabled")
+    @Expose
+    private Boolean MailerNotificationsPhoneChangedEnabled;
+
+    /**
+    * <p>启用身份已绑定通知邮件(对齐Supabase MAILER_NOTIFICATIONS_IDENTITY_LINKED_ENABLED)</p>
+    */
+    @SerializedName("MailerNotificationsIdentityLinkedEnabled")
+    @Expose
+    private Boolean MailerNotificationsIdentityLinkedEnabled;
+
+    /**
+    * <p>启用身份已解绑通知邮件(对齐Supabase MAILER_NOTIFICATIONS_IDENTITY_UNLINKED_ENABLED)</p>
+    */
+    @SerializedName("MailerNotificationsIdentityUnLinkedEnabled")
+    @Expose
+    private Boolean MailerNotificationsIdentityUnLinkedEnabled;
+
+    /**
+    * <p>启用MFA因子已绑定通知邮件(对齐Supabase MAILER_NOTIFICATIONS_MFA_FACTOR_ENROLLED_ENABLED)</p>
+    */
+    @SerializedName("MailerNotificationsMfaFactorEnrolledEnabled")
+    @Expose
+    private Boolean MailerNotificationsMfaFactorEnrolledEnabled;
+
+    /**
+    * <p>启用MFA因子已解绑通知邮件(对齐Supabase MAILER_NOTIFICATIONS_MFA_FACTOR_UNENROLLED_ENABLED)</p>
+    */
+    @SerializedName("MailerNotificationsMfaFactorUnEnrolledEnabled")
+    @Expose
+    private Boolean MailerNotificationsMfaFactorUnEnrolledEnabled;
+
+    /**
+    * <p>确认邮件回跳URL相对路径</p>
+    */
+    @SerializedName("MailerUrlPathsConfirmation")
+    @Expose
+    private String MailerUrlPathsConfirmation;
+
+    /**
+    * <p>邮箱变更邮件回跳URL相对路径</p>
+    */
+    @SerializedName("MailerUrlPathsEmailChange")
+    @Expose
+    private String MailerUrlPathsEmailChange;
+
+    /**
+    * <p>邀请邮件回跳URL相对路径</p>
+    */
+    @SerializedName("MailerUrlPathsInvite")
+    @Expose
+    private String MailerUrlPathsInvite;
+
+    /**
+    * <p>密码恢复邮件回跳URL相对路径</p>
+    */
+    @SerializedName("MailerUrlPathsRecovery")
+    @Expose
+    private String MailerUrlPathsRecovery;
+
+    /**
+    * <p>密码最短长度</p>
+    */
+    @SerializedName("PasswordMinLength")
+    @Expose
+    private Long PasswordMinLength;
+
+    /**
+    * <p>密码必需字符类别</p>
+    */
+    @SerializedName("PasswordRequiredCharacters")
+    @Expose
+    private String PasswordRequiredCharacters;
 
     /**
     * <p>匿名用户请求上限</p>
@@ -171,11 +479,88 @@ public class AuthConfig extends AbstractModel {
     private Long RateLimitVerify;
 
     /**
+    * <p>允许加密断言</p>
+    */
+    @SerializedName("SamlAllowEncryptedAssertions")
+    @Expose
+    private Boolean SamlAllowEncryptedAssertions;
+
+    /**
+    * <p>启用SAML</p>
+    */
+    @SerializedName("SamlEnabled")
+    @Expose
+    private Boolean SamlEnabled;
+
+    /**
+    * <p>SAML对外URL</p>
+    */
+    @SerializedName("SamlExternalUrl")
+    @Expose
+    private String SamlExternalUrl;
+
+    /**
+    * <p>启用CAPTCHA</p>
+    */
+    @SerializedName("SecurityCaptchaEnabled")
+    @Expose
+    private Boolean SecurityCaptchaEnabled;
+
+    /**
+    * <p>CAPTCHA提供商(hcaptcha/turnstile)</p>
+    */
+    @SerializedName("SecurityCaptchaProvider")
+    @Expose
+    private String SecurityCaptchaProvider;
+
+    /**
+    * <p>CAPTCHA密钥(敏感)</p>
+    */
+    @SerializedName("SecurityCaptchaSecret")
+    @Expose
+    private String SecurityCaptchaSecret;
+
+    /**
+    * <p>允许手动绑定identity</p>
+    */
+    @SerializedName("SecurityManualLinkingEnabled")
+    @Expose
+    private Boolean SecurityManualLinkingEnabled;
+
+    /**
+    * <p>refresh token复用窗口(秒)</p>
+    */
+    @SerializedName("SecurityRefreshTokenReuseInterval")
+    @Expose
+    private Long SecurityRefreshTokenReuseInterval;
+
+    /**
+    * <p>SecurityUpdatePwdReAuth</p>
+    */
+    @SerializedName("SecurityUpdatePwdReAuth")
+    @Expose
+    private Boolean SecurityUpdatePwdReAuth;
+
+    /**
+    * <p>主站URL</p>
+    */
+    @SerializedName("SiteUrl")
+    @Expose
+    private String SiteUrl;
+
+    /**
     * <p>是否免短信验证直接确认手机号</p>
     */
     @SerializedName("SmsAUTOCONFIRM")
     @Expose
     private Boolean SmsAUTOCONFIRM;
+
+    /**
+    * <p>同一手机号最短发信间隔(秒)</p>
+    */
+    @SerializedName("SmsMaxFrequency")
+    @Expose
+    private Long SmsMaxFrequency;
 
     /**
     * <p>短信OTP过期时间(秒)</p>
@@ -553,6 +938,54 @@ public class AuthConfig extends AbstractModel {
     }
 
     /**
+     * Get <p>github OAuth client id</p> 
+     * @return ExternalGithubClientId <p>github OAuth client id</p>
+     */
+    public String getExternalGithubClientId() {
+        return this.ExternalGithubClientId;
+    }
+
+    /**
+     * Set <p>github OAuth client id</p>
+     * @param ExternalGithubClientId <p>github OAuth client id</p>
+     */
+    public void setExternalGithubClientId(String ExternalGithubClientId) {
+        this.ExternalGithubClientId = ExternalGithubClientId;
+    }
+
+    /**
+     * Get <p>github 启用开关</p> 
+     * @return ExternalGithubEnabled <p>github 启用开关</p>
+     */
+    public Boolean getExternalGithubEnabled() {
+        return this.ExternalGithubEnabled;
+    }
+
+    /**
+     * Set <p>github 启用开关</p>
+     * @param ExternalGithubEnabled <p>github 启用开关</p>
+     */
+    public void setExternalGithubEnabled(Boolean ExternalGithubEnabled) {
+        this.ExternalGithubEnabled = ExternalGithubEnabled;
+    }
+
+    /**
+     * Get <p>github OAuth client secret(敏感)</p> 
+     * @return ExternalGithubSecret <p>github OAuth client secret(敏感)</p>
+     */
+    public String getExternalGithubSecret() {
+        return this.ExternalGithubSecret;
+    }
+
+    /**
+     * Set <p>github OAuth client secret(敏感)</p>
+     * @param ExternalGithubSecret <p>github OAuth client secret(敏感)</p>
+     */
+    public void setExternalGithubSecret(String ExternalGithubSecret) {
+        this.ExternalGithubSecret = ExternalGithubSecret;
+    }
+
+    /**
      * Get <p>启用手机号登录</p> 
      * @return ExternalPhoneEnabled <p>启用手机号登录</p>
      */
@@ -566,6 +999,38 @@ public class AuthConfig extends AbstractModel {
      */
     public void setExternalPhoneEnabled(Boolean ExternalPhoneEnabled) {
         this.ExternalPhoneEnabled = ExternalPhoneEnabled;
+    }
+
+    /**
+     * Get <p>OAuth默认回调URL</p> 
+     * @return ExternalRedirectUrl <p>OAuth默认回调URL</p>
+     */
+    public String getExternalRedirectUrl() {
+        return this.ExternalRedirectUrl;
+    }
+
+    /**
+     * Set <p>OAuth默认回调URL</p>
+     * @param ExternalRedirectUrl <p>OAuth默认回调URL</p>
+     */
+    public void setExternalRedirectUrl(String ExternalRedirectUrl) {
+        this.ExternalRedirectUrl = ExternalRedirectUrl;
+    }
+
+    /**
+     * Get <p>JWT过期时间(秒)</p> 
+     * @return JwtExp <p>JWT过期时间(秒)</p>
+     */
+    public Long getJwtExp() {
+        return this.JwtExp;
+    }
+
+    /**
+     * Set <p>JWT过期时间(秒)</p>
+     * @param JwtExp <p>JWT过期时间(秒)</p>
+     */
+    public void setJwtExp(Long JwtExp) {
+        this.JwtExp = JwtExp;
     }
 
     /**
@@ -646,6 +1111,630 @@ public class AuthConfig extends AbstractModel {
      */
     public void setMailerSecureEmailChangeEnabled(Boolean MailerSecureEmailChangeEnabled) {
         this.MailerSecureEmailChangeEnabled = MailerSecureEmailChangeEnabled;
+    }
+
+    /**
+     * Get <p>确认邮件主题</p> 
+     * @return MailerSubjectsConfirmation <p>确认邮件主题</p>
+     */
+    public String getMailerSubjectsConfirmation() {
+        return this.MailerSubjectsConfirmation;
+    }
+
+    /**
+     * Set <p>确认邮件主题</p>
+     * @param MailerSubjectsConfirmation <p>确认邮件主题</p>
+     */
+    public void setMailerSubjectsConfirmation(String MailerSubjectsConfirmation) {
+        this.MailerSubjectsConfirmation = MailerSubjectsConfirmation;
+    }
+
+    /**
+     * Get <p>邮箱变更邮件主题</p> 
+     * @return MailerSubjectsEmailChange <p>邮箱变更邮件主题</p>
+     */
+    public String getMailerSubjectsEmailChange() {
+        return this.MailerSubjectsEmailChange;
+    }
+
+    /**
+     * Set <p>邮箱变更邮件主题</p>
+     * @param MailerSubjectsEmailChange <p>邮箱变更邮件主题</p>
+     */
+    public void setMailerSubjectsEmailChange(String MailerSubjectsEmailChange) {
+        this.MailerSubjectsEmailChange = MailerSubjectsEmailChange;
+    }
+
+    /**
+     * Get <p>邀请邮件主题</p> 
+     * @return MailerSubjectsInvite <p>邀请邮件主题</p>
+     */
+    public String getMailerSubjectsInvite() {
+        return this.MailerSubjectsInvite;
+    }
+
+    /**
+     * Set <p>邀请邮件主题</p>
+     * @param MailerSubjectsInvite <p>邀请邮件主题</p>
+     */
+    public void setMailerSubjectsInvite(String MailerSubjectsInvite) {
+        this.MailerSubjectsInvite = MailerSubjectsInvite;
+    }
+
+    /**
+     * Get <p>魔法链接邮件主题</p> 
+     * @return MailerSubjectsMagicLink <p>魔法链接邮件主题</p>
+     */
+    public String getMailerSubjectsMagicLink() {
+        return this.MailerSubjectsMagicLink;
+    }
+
+    /**
+     * Set <p>魔法链接邮件主题</p>
+     * @param MailerSubjectsMagicLink <p>魔法链接邮件主题</p>
+     */
+    public void setMailerSubjectsMagicLink(String MailerSubjectsMagicLink) {
+        this.MailerSubjectsMagicLink = MailerSubjectsMagicLink;
+    }
+
+    /**
+     * Get <p>重认证邮件主题</p> 
+     * @return MailerSubjectsREAUTHENTICATION <p>重认证邮件主题</p>
+     */
+    public String getMailerSubjectsREAUTHENTICATION() {
+        return this.MailerSubjectsREAUTHENTICATION;
+    }
+
+    /**
+     * Set <p>重认证邮件主题</p>
+     * @param MailerSubjectsREAUTHENTICATION <p>重认证邮件主题</p>
+     */
+    public void setMailerSubjectsREAUTHENTICATION(String MailerSubjectsREAUTHENTICATION) {
+        this.MailerSubjectsREAUTHENTICATION = MailerSubjectsREAUTHENTICATION;
+    }
+
+    /**
+     * Get <p>密码恢复邮件主题</p> 
+     * @return MailerSubjectsRecovery <p>密码恢复邮件主题</p>
+     */
+    public String getMailerSubjectsRecovery() {
+        return this.MailerSubjectsRecovery;
+    }
+
+    /**
+     * Set <p>密码恢复邮件主题</p>
+     * @param MailerSubjectsRecovery <p>密码恢复邮件主题</p>
+     */
+    public void setMailerSubjectsRecovery(String MailerSubjectsRecovery) {
+        this.MailerSubjectsRecovery = MailerSubjectsRecovery;
+    }
+
+    /**
+     * Get <p>密码已变更通知邮件主题</p> 
+     * @return MailerSubjectsPasswordChangedNotification <p>密码已变更通知邮件主题</p>
+     */
+    public String getMailerSubjectsPasswordChangedNotification() {
+        return this.MailerSubjectsPasswordChangedNotification;
+    }
+
+    /**
+     * Set <p>密码已变更通知邮件主题</p>
+     * @param MailerSubjectsPasswordChangedNotification <p>密码已变更通知邮件主题</p>
+     */
+    public void setMailerSubjectsPasswordChangedNotification(String MailerSubjectsPasswordChangedNotification) {
+        this.MailerSubjectsPasswordChangedNotification = MailerSubjectsPasswordChangedNotification;
+    }
+
+    /**
+     * Get <p>邮箱已变更通知邮件主题</p> 
+     * @return MailerSubjectsEmailChangedNotification <p>邮箱已变更通知邮件主题</p>
+     */
+    public String getMailerSubjectsEmailChangedNotification() {
+        return this.MailerSubjectsEmailChangedNotification;
+    }
+
+    /**
+     * Set <p>邮箱已变更通知邮件主题</p>
+     * @param MailerSubjectsEmailChangedNotification <p>邮箱已变更通知邮件主题</p>
+     */
+    public void setMailerSubjectsEmailChangedNotification(String MailerSubjectsEmailChangedNotification) {
+        this.MailerSubjectsEmailChangedNotification = MailerSubjectsEmailChangedNotification;
+    }
+
+    /**
+     * Get <p>手机号已变更通知邮件主题</p> 
+     * @return MailerSubjectsPhoneChangedNotification <p>手机号已变更通知邮件主题</p>
+     */
+    public String getMailerSubjectsPhoneChangedNotification() {
+        return this.MailerSubjectsPhoneChangedNotification;
+    }
+
+    /**
+     * Set <p>手机号已变更通知邮件主题</p>
+     * @param MailerSubjectsPhoneChangedNotification <p>手机号已变更通知邮件主题</p>
+     */
+    public void setMailerSubjectsPhoneChangedNotification(String MailerSubjectsPhoneChangedNotification) {
+        this.MailerSubjectsPhoneChangedNotification = MailerSubjectsPhoneChangedNotification;
+    }
+
+    /**
+     * Get <p>身份已绑定通知邮件主题</p> 
+     * @return MailerSubjectsIdentityLinkedNotification <p>身份已绑定通知邮件主题</p>
+     */
+    public String getMailerSubjectsIdentityLinkedNotification() {
+        return this.MailerSubjectsIdentityLinkedNotification;
+    }
+
+    /**
+     * Set <p>身份已绑定通知邮件主题</p>
+     * @param MailerSubjectsIdentityLinkedNotification <p>身份已绑定通知邮件主题</p>
+     */
+    public void setMailerSubjectsIdentityLinkedNotification(String MailerSubjectsIdentityLinkedNotification) {
+        this.MailerSubjectsIdentityLinkedNotification = MailerSubjectsIdentityLinkedNotification;
+    }
+
+    /**
+     * Get <p>身份已解绑通知邮件主题</p> 
+     * @return MailerSubjectsIdentityUnLinkedNotification <p>身份已解绑通知邮件主题</p>
+     */
+    public String getMailerSubjectsIdentityUnLinkedNotification() {
+        return this.MailerSubjectsIdentityUnLinkedNotification;
+    }
+
+    /**
+     * Set <p>身份已解绑通知邮件主题</p>
+     * @param MailerSubjectsIdentityUnLinkedNotification <p>身份已解绑通知邮件主题</p>
+     */
+    public void setMailerSubjectsIdentityUnLinkedNotification(String MailerSubjectsIdentityUnLinkedNotification) {
+        this.MailerSubjectsIdentityUnLinkedNotification = MailerSubjectsIdentityUnLinkedNotification;
+    }
+
+    /**
+     * Get <p>MFA因子已绑定通知邮件主题</p> 
+     * @return MailerSubjectsMfaFactorEnrolledNotification <p>MFA因子已绑定通知邮件主题</p>
+     */
+    public String getMailerSubjectsMfaFactorEnrolledNotification() {
+        return this.MailerSubjectsMfaFactorEnrolledNotification;
+    }
+
+    /**
+     * Set <p>MFA因子已绑定通知邮件主题</p>
+     * @param MailerSubjectsMfaFactorEnrolledNotification <p>MFA因子已绑定通知邮件主题</p>
+     */
+    public void setMailerSubjectsMfaFactorEnrolledNotification(String MailerSubjectsMfaFactorEnrolledNotification) {
+        this.MailerSubjectsMfaFactorEnrolledNotification = MailerSubjectsMfaFactorEnrolledNotification;
+    }
+
+    /**
+     * Get <p>MFA因子已解绑通知邮件主题</p> 
+     * @return MailerSubjectsMfaFactorUnEnrolledNotification <p>MFA因子已解绑通知邮件主题</p>
+     */
+    public String getMailerSubjectsMfaFactorUnEnrolledNotification() {
+        return this.MailerSubjectsMfaFactorUnEnrolledNotification;
+    }
+
+    /**
+     * Set <p>MFA因子已解绑通知邮件主题</p>
+     * @param MailerSubjectsMfaFactorUnEnrolledNotification <p>MFA因子已解绑通知邮件主题</p>
+     */
+    public void setMailerSubjectsMfaFactorUnEnrolledNotification(String MailerSubjectsMfaFactorUnEnrolledNotification) {
+        this.MailerSubjectsMfaFactorUnEnrolledNotification = MailerSubjectsMfaFactorUnEnrolledNotification;
+    }
+
+    /**
+     * Get <p>确认邮件模板正文(内联HTML,对齐Supabase Management API的MAILER_TEMPLATES_CONFIRMATION_CONTENT;非空时直接作邮件正文)</p> 
+     * @return MailerTemplatesConfirmationContent <p>确认邮件模板正文(内联HTML,对齐Supabase Management API的MAILER_TEMPLATES_CONFIRMATION_CONTENT;非空时直接作邮件正文)</p>
+     */
+    public String getMailerTemplatesConfirmationContent() {
+        return this.MailerTemplatesConfirmationContent;
+    }
+
+    /**
+     * Set <p>确认邮件模板正文(内联HTML,对齐Supabase Management API的MAILER_TEMPLATES_CONFIRMATION_CONTENT;非空时直接作邮件正文)</p>
+     * @param MailerTemplatesConfirmationContent <p>确认邮件模板正文(内联HTML,对齐Supabase Management API的MAILER_TEMPLATES_CONFIRMATION_CONTENT;非空时直接作邮件正文)</p>
+     */
+    public void setMailerTemplatesConfirmationContent(String MailerTemplatesConfirmationContent) {
+        this.MailerTemplatesConfirmationContent = MailerTemplatesConfirmationContent;
+    }
+
+    /**
+     * Get <p>邮箱变更邮件模板正文(内联HTML,对齐Supabase Management API的MAILER_TEMPLATES_EMAIL_CHANGE_CONTENT;非空时直接作邮件正文)</p> 
+     * @return MailerTemplatesEmailChangeContent <p>邮箱变更邮件模板正文(内联HTML,对齐Supabase Management API的MAILER_TEMPLATES_EMAIL_CHANGE_CONTENT;非空时直接作邮件正文)</p>
+     */
+    public String getMailerTemplatesEmailChangeContent() {
+        return this.MailerTemplatesEmailChangeContent;
+    }
+
+    /**
+     * Set <p>邮箱变更邮件模板正文(内联HTML,对齐Supabase Management API的MAILER_TEMPLATES_EMAIL_CHANGE_CONTENT;非空时直接作邮件正文)</p>
+     * @param MailerTemplatesEmailChangeContent <p>邮箱变更邮件模板正文(内联HTML,对齐Supabase Management API的MAILER_TEMPLATES_EMAIL_CHANGE_CONTENT;非空时直接作邮件正文)</p>
+     */
+    public void setMailerTemplatesEmailChangeContent(String MailerTemplatesEmailChangeContent) {
+        this.MailerTemplatesEmailChangeContent = MailerTemplatesEmailChangeContent;
+    }
+
+    /**
+     * Get <p>邀请邮件模板正文(内联HTML,对齐Supabase Management API的MAILER_TEMPLATES_INVITE_CONTENT;非空时直接作邮件正文)</p> 
+     * @return MailerTemplatesInviteContent <p>邀请邮件模板正文(内联HTML,对齐Supabase Management API的MAILER_TEMPLATES_INVITE_CONTENT;非空时直接作邮件正文)</p>
+     */
+    public String getMailerTemplatesInviteContent() {
+        return this.MailerTemplatesInviteContent;
+    }
+
+    /**
+     * Set <p>邀请邮件模板正文(内联HTML,对齐Supabase Management API的MAILER_TEMPLATES_INVITE_CONTENT;非空时直接作邮件正文)</p>
+     * @param MailerTemplatesInviteContent <p>邀请邮件模板正文(内联HTML,对齐Supabase Management API的MAILER_TEMPLATES_INVITE_CONTENT;非空时直接作邮件正文)</p>
+     */
+    public void setMailerTemplatesInviteContent(String MailerTemplatesInviteContent) {
+        this.MailerTemplatesInviteContent = MailerTemplatesInviteContent;
+    }
+
+    /**
+     * Get <p>魔法链接邮件模板正文(内联HTML,对齐Supabase Management API的MAILER_TEMPLATES_MAGIC_LINK_CONTENT;非空时直接作邮件正文)</p> 
+     * @return MailerTemplatesMagicLinkContent <p>魔法链接邮件模板正文(内联HTML,对齐Supabase Management API的MAILER_TEMPLATES_MAGIC_LINK_CONTENT;非空时直接作邮件正文)</p>
+     */
+    public String getMailerTemplatesMagicLinkContent() {
+        return this.MailerTemplatesMagicLinkContent;
+    }
+
+    /**
+     * Set <p>魔法链接邮件模板正文(内联HTML,对齐Supabase Management API的MAILER_TEMPLATES_MAGIC_LINK_CONTENT;非空时直接作邮件正文)</p>
+     * @param MailerTemplatesMagicLinkContent <p>魔法链接邮件模板正文(内联HTML,对齐Supabase Management API的MAILER_TEMPLATES_MAGIC_LINK_CONTENT;非空时直接作邮件正文)</p>
+     */
+    public void setMailerTemplatesMagicLinkContent(String MailerTemplatesMagicLinkContent) {
+        this.MailerTemplatesMagicLinkContent = MailerTemplatesMagicLinkContent;
+    }
+
+    /**
+     * Get <p>重认证邮件模板正文(内联HTML,对齐Supabase Management API的MAILER_TEMPLATES_REAUTHENTICATION_CONTENT;非空时直接作邮件正文)</p> 
+     * @return MailerTemplatesREAUTHENTICATIONContent <p>重认证邮件模板正文(内联HTML,对齐Supabase Management API的MAILER_TEMPLATES_REAUTHENTICATION_CONTENT;非空时直接作邮件正文)</p>
+     */
+    public String getMailerTemplatesREAUTHENTICATIONContent() {
+        return this.MailerTemplatesREAUTHENTICATIONContent;
+    }
+
+    /**
+     * Set <p>重认证邮件模板正文(内联HTML,对齐Supabase Management API的MAILER_TEMPLATES_REAUTHENTICATION_CONTENT;非空时直接作邮件正文)</p>
+     * @param MailerTemplatesREAUTHENTICATIONContent <p>重认证邮件模板正文(内联HTML,对齐Supabase Management API的MAILER_TEMPLATES_REAUTHENTICATION_CONTENT;非空时直接作邮件正文)</p>
+     */
+    public void setMailerTemplatesREAUTHENTICATIONContent(String MailerTemplatesREAUTHENTICATIONContent) {
+        this.MailerTemplatesREAUTHENTICATIONContent = MailerTemplatesREAUTHENTICATIONContent;
+    }
+
+    /**
+     * Get <p>密码恢复邮件模板正文(内联HTML,对齐Supabase Management API的MAILER_TEMPLATES_RECOVERY_CONTENT;非空时直接作邮件正文)</p> 
+     * @return MailerTemplatesRecoveryContent <p>密码恢复邮件模板正文(内联HTML,对齐Supabase Management API的MAILER_TEMPLATES_RECOVERY_CONTENT;非空时直接作邮件正文)</p>
+     */
+    public String getMailerTemplatesRecoveryContent() {
+        return this.MailerTemplatesRecoveryContent;
+    }
+
+    /**
+     * Set <p>密码恢复邮件模板正文(内联HTML,对齐Supabase Management API的MAILER_TEMPLATES_RECOVERY_CONTENT;非空时直接作邮件正文)</p>
+     * @param MailerTemplatesRecoveryContent <p>密码恢复邮件模板正文(内联HTML,对齐Supabase Management API的MAILER_TEMPLATES_RECOVERY_CONTENT;非空时直接作邮件正文)</p>
+     */
+    public void setMailerTemplatesRecoveryContent(String MailerTemplatesRecoveryContent) {
+        this.MailerTemplatesRecoveryContent = MailerTemplatesRecoveryContent;
+    }
+
+    /**
+     * Get <p>密码已变更通知邮件正文(内联HTML,对齐Supabase Management API的MAILER_TEMPLATES_PASSWORD_CHANGED_NOTIFICATION_CONTENT;非空时直接作邮件正文)</p> 
+     * @return MailerTemplatesPasswordChangedNotificationContent <p>密码已变更通知邮件正文(内联HTML,对齐Supabase Management API的MAILER_TEMPLATES_PASSWORD_CHANGED_NOTIFICATION_CONTENT;非空时直接作邮件正文)</p>
+     */
+    public String getMailerTemplatesPasswordChangedNotificationContent() {
+        return this.MailerTemplatesPasswordChangedNotificationContent;
+    }
+
+    /**
+     * Set <p>密码已变更通知邮件正文(内联HTML,对齐Supabase Management API的MAILER_TEMPLATES_PASSWORD_CHANGED_NOTIFICATION_CONTENT;非空时直接作邮件正文)</p>
+     * @param MailerTemplatesPasswordChangedNotificationContent <p>密码已变更通知邮件正文(内联HTML,对齐Supabase Management API的MAILER_TEMPLATES_PASSWORD_CHANGED_NOTIFICATION_CONTENT;非空时直接作邮件正文)</p>
+     */
+    public void setMailerTemplatesPasswordChangedNotificationContent(String MailerTemplatesPasswordChangedNotificationContent) {
+        this.MailerTemplatesPasswordChangedNotificationContent = MailerTemplatesPasswordChangedNotificationContent;
+    }
+
+    /**
+     * Get <p>邮箱已变更通知邮件正文(内联HTML,对齐Supabase Management API的MAILER_TEMPLATES_EMAIL_CHANGED_NOTIFICATION_CONTENT;非空时直接作邮件正文)</p> 
+     * @return MailerTemplatesEmailChangedNotificationContent <p>邮箱已变更通知邮件正文(内联HTML,对齐Supabase Management API的MAILER_TEMPLATES_EMAIL_CHANGED_NOTIFICATION_CONTENT;非空时直接作邮件正文)</p>
+     */
+    public String getMailerTemplatesEmailChangedNotificationContent() {
+        return this.MailerTemplatesEmailChangedNotificationContent;
+    }
+
+    /**
+     * Set <p>邮箱已变更通知邮件正文(内联HTML,对齐Supabase Management API的MAILER_TEMPLATES_EMAIL_CHANGED_NOTIFICATION_CONTENT;非空时直接作邮件正文)</p>
+     * @param MailerTemplatesEmailChangedNotificationContent <p>邮箱已变更通知邮件正文(内联HTML,对齐Supabase Management API的MAILER_TEMPLATES_EMAIL_CHANGED_NOTIFICATION_CONTENT;非空时直接作邮件正文)</p>
+     */
+    public void setMailerTemplatesEmailChangedNotificationContent(String MailerTemplatesEmailChangedNotificationContent) {
+        this.MailerTemplatesEmailChangedNotificationContent = MailerTemplatesEmailChangedNotificationContent;
+    }
+
+    /**
+     * Get <p>手机号已变更通知邮件正文(内联HTML,对齐Supabase Management API的MAILER_TEMPLATES_PHONE_CHANGED_NOTIFICATION_CONTENT;非空时直接作邮件正文)</p> 
+     * @return MailerTemplatesPhoneChangedNotificationContent <p>手机号已变更通知邮件正文(内联HTML,对齐Supabase Management API的MAILER_TEMPLATES_PHONE_CHANGED_NOTIFICATION_CONTENT;非空时直接作邮件正文)</p>
+     */
+    public String getMailerTemplatesPhoneChangedNotificationContent() {
+        return this.MailerTemplatesPhoneChangedNotificationContent;
+    }
+
+    /**
+     * Set <p>手机号已变更通知邮件正文(内联HTML,对齐Supabase Management API的MAILER_TEMPLATES_PHONE_CHANGED_NOTIFICATION_CONTENT;非空时直接作邮件正文)</p>
+     * @param MailerTemplatesPhoneChangedNotificationContent <p>手机号已变更通知邮件正文(内联HTML,对齐Supabase Management API的MAILER_TEMPLATES_PHONE_CHANGED_NOTIFICATION_CONTENT;非空时直接作邮件正文)</p>
+     */
+    public void setMailerTemplatesPhoneChangedNotificationContent(String MailerTemplatesPhoneChangedNotificationContent) {
+        this.MailerTemplatesPhoneChangedNotificationContent = MailerTemplatesPhoneChangedNotificationContent;
+    }
+
+    /**
+     * Get <p>身份已绑定通知邮件正文(内联HTML,对齐Supabase Management API的MAILER_TEMPLATES_IDENTITY_LINKED_NOTIFICATION_CONTENT;非空时直接作邮件正文)</p> 
+     * @return MailerTemplatesIdentityLinkedNotificationContent <p>身份已绑定通知邮件正文(内联HTML,对齐Supabase Management API的MAILER_TEMPLATES_IDENTITY_LINKED_NOTIFICATION_CONTENT;非空时直接作邮件正文)</p>
+     */
+    public String getMailerTemplatesIdentityLinkedNotificationContent() {
+        return this.MailerTemplatesIdentityLinkedNotificationContent;
+    }
+
+    /**
+     * Set <p>身份已绑定通知邮件正文(内联HTML,对齐Supabase Management API的MAILER_TEMPLATES_IDENTITY_LINKED_NOTIFICATION_CONTENT;非空时直接作邮件正文)</p>
+     * @param MailerTemplatesIdentityLinkedNotificationContent <p>身份已绑定通知邮件正文(内联HTML,对齐Supabase Management API的MAILER_TEMPLATES_IDENTITY_LINKED_NOTIFICATION_CONTENT;非空时直接作邮件正文)</p>
+     */
+    public void setMailerTemplatesIdentityLinkedNotificationContent(String MailerTemplatesIdentityLinkedNotificationContent) {
+        this.MailerTemplatesIdentityLinkedNotificationContent = MailerTemplatesIdentityLinkedNotificationContent;
+    }
+
+    /**
+     * Get <p>身份已解绑通知邮件正文(内联HTML,对齐Supabase Management API的MAILER_TEMPLATES_IDENTITY_UNLINKED_NOTIFICATION_CONTENT;非空时直接作邮件正文)</p> 
+     * @return MailerTemplatesIdentityUnLinkedNotificationContent <p>身份已解绑通知邮件正文(内联HTML,对齐Supabase Management API的MAILER_TEMPLATES_IDENTITY_UNLINKED_NOTIFICATION_CONTENT;非空时直接作邮件正文)</p>
+     */
+    public String getMailerTemplatesIdentityUnLinkedNotificationContent() {
+        return this.MailerTemplatesIdentityUnLinkedNotificationContent;
+    }
+
+    /**
+     * Set <p>身份已解绑通知邮件正文(内联HTML,对齐Supabase Management API的MAILER_TEMPLATES_IDENTITY_UNLINKED_NOTIFICATION_CONTENT;非空时直接作邮件正文)</p>
+     * @param MailerTemplatesIdentityUnLinkedNotificationContent <p>身份已解绑通知邮件正文(内联HTML,对齐Supabase Management API的MAILER_TEMPLATES_IDENTITY_UNLINKED_NOTIFICATION_CONTENT;非空时直接作邮件正文)</p>
+     */
+    public void setMailerTemplatesIdentityUnLinkedNotificationContent(String MailerTemplatesIdentityUnLinkedNotificationContent) {
+        this.MailerTemplatesIdentityUnLinkedNotificationContent = MailerTemplatesIdentityUnLinkedNotificationContent;
+    }
+
+    /**
+     * Get <p>MFA因子已绑定通知邮件正文(内联HTML,对齐Supabase Management API的MAILER_TEMPLATES_MFA_FACTOR_ENROLLED_NOTIFICATION_CONTENT;非空时直接作邮件正文)</p> 
+     * @return MailerTemplatesMfaFactorEnrolledNotificationContent <p>MFA因子已绑定通知邮件正文(内联HTML,对齐Supabase Management API的MAILER_TEMPLATES_MFA_FACTOR_ENROLLED_NOTIFICATION_CONTENT;非空时直接作邮件正文)</p>
+     */
+    public String getMailerTemplatesMfaFactorEnrolledNotificationContent() {
+        return this.MailerTemplatesMfaFactorEnrolledNotificationContent;
+    }
+
+    /**
+     * Set <p>MFA因子已绑定通知邮件正文(内联HTML,对齐Supabase Management API的MAILER_TEMPLATES_MFA_FACTOR_ENROLLED_NOTIFICATION_CONTENT;非空时直接作邮件正文)</p>
+     * @param MailerTemplatesMfaFactorEnrolledNotificationContent <p>MFA因子已绑定通知邮件正文(内联HTML,对齐Supabase Management API的MAILER_TEMPLATES_MFA_FACTOR_ENROLLED_NOTIFICATION_CONTENT;非空时直接作邮件正文)</p>
+     */
+    public void setMailerTemplatesMfaFactorEnrolledNotificationContent(String MailerTemplatesMfaFactorEnrolledNotificationContent) {
+        this.MailerTemplatesMfaFactorEnrolledNotificationContent = MailerTemplatesMfaFactorEnrolledNotificationContent;
+    }
+
+    /**
+     * Get <p>MFA因子已解绑通知邮件正文(内联HTML,对齐Supabase Management API的MAILER_TEMPLATES_MFA_FACTOR_UNENROLLED_NOTIFICATION_CONTENT;非空时直接作邮件正文)</p> 
+     * @return MailerTemplatesMfaFactorUnEnrolledNotificationContent <p>MFA因子已解绑通知邮件正文(内联HTML,对齐Supabase Management API的MAILER_TEMPLATES_MFA_FACTOR_UNENROLLED_NOTIFICATION_CONTENT;非空时直接作邮件正文)</p>
+     */
+    public String getMailerTemplatesMfaFactorUnEnrolledNotificationContent() {
+        return this.MailerTemplatesMfaFactorUnEnrolledNotificationContent;
+    }
+
+    /**
+     * Set <p>MFA因子已解绑通知邮件正文(内联HTML,对齐Supabase Management API的MAILER_TEMPLATES_MFA_FACTOR_UNENROLLED_NOTIFICATION_CONTENT;非空时直接作邮件正文)</p>
+     * @param MailerTemplatesMfaFactorUnEnrolledNotificationContent <p>MFA因子已解绑通知邮件正文(内联HTML,对齐Supabase Management API的MAILER_TEMPLATES_MFA_FACTOR_UNENROLLED_NOTIFICATION_CONTENT;非空时直接作邮件正文)</p>
+     */
+    public void setMailerTemplatesMfaFactorUnEnrolledNotificationContent(String MailerTemplatesMfaFactorUnEnrolledNotificationContent) {
+        this.MailerTemplatesMfaFactorUnEnrolledNotificationContent = MailerTemplatesMfaFactorUnEnrolledNotificationContent;
+    }
+
+    /**
+     * Get <p>启用密码已变更通知邮件(对齐Supabase MAILER_NOTIFICATIONS_PASSWORD_CHANGED_ENABLED)</p> 
+     * @return MailerNotificationsPasswordChangedEnabled <p>启用密码已变更通知邮件(对齐Supabase MAILER_NOTIFICATIONS_PASSWORD_CHANGED_ENABLED)</p>
+     */
+    public Boolean getMailerNotificationsPasswordChangedEnabled() {
+        return this.MailerNotificationsPasswordChangedEnabled;
+    }
+
+    /**
+     * Set <p>启用密码已变更通知邮件(对齐Supabase MAILER_NOTIFICATIONS_PASSWORD_CHANGED_ENABLED)</p>
+     * @param MailerNotificationsPasswordChangedEnabled <p>启用密码已变更通知邮件(对齐Supabase MAILER_NOTIFICATIONS_PASSWORD_CHANGED_ENABLED)</p>
+     */
+    public void setMailerNotificationsPasswordChangedEnabled(Boolean MailerNotificationsPasswordChangedEnabled) {
+        this.MailerNotificationsPasswordChangedEnabled = MailerNotificationsPasswordChangedEnabled;
+    }
+
+    /**
+     * Get <p>启用邮箱已变更通知邮件(对齐Supabase MAILER_NOTIFICATIONS_EMAIL_CHANGED_ENABLED)</p> 
+     * @return MailerNotificationsEmailChangedEnabled <p>启用邮箱已变更通知邮件(对齐Supabase MAILER_NOTIFICATIONS_EMAIL_CHANGED_ENABLED)</p>
+     */
+    public Boolean getMailerNotificationsEmailChangedEnabled() {
+        return this.MailerNotificationsEmailChangedEnabled;
+    }
+
+    /**
+     * Set <p>启用邮箱已变更通知邮件(对齐Supabase MAILER_NOTIFICATIONS_EMAIL_CHANGED_ENABLED)</p>
+     * @param MailerNotificationsEmailChangedEnabled <p>启用邮箱已变更通知邮件(对齐Supabase MAILER_NOTIFICATIONS_EMAIL_CHANGED_ENABLED)</p>
+     */
+    public void setMailerNotificationsEmailChangedEnabled(Boolean MailerNotificationsEmailChangedEnabled) {
+        this.MailerNotificationsEmailChangedEnabled = MailerNotificationsEmailChangedEnabled;
+    }
+
+    /**
+     * Get <p>启用手机号已变更通知邮件(对齐Supabase MAILER_NOTIFICATIONS_PHONE_CHANGED_ENABLED)</p> 
+     * @return MailerNotificationsPhoneChangedEnabled <p>启用手机号已变更通知邮件(对齐Supabase MAILER_NOTIFICATIONS_PHONE_CHANGED_ENABLED)</p>
+     */
+    public Boolean getMailerNotificationsPhoneChangedEnabled() {
+        return this.MailerNotificationsPhoneChangedEnabled;
+    }
+
+    /**
+     * Set <p>启用手机号已变更通知邮件(对齐Supabase MAILER_NOTIFICATIONS_PHONE_CHANGED_ENABLED)</p>
+     * @param MailerNotificationsPhoneChangedEnabled <p>启用手机号已变更通知邮件(对齐Supabase MAILER_NOTIFICATIONS_PHONE_CHANGED_ENABLED)</p>
+     */
+    public void setMailerNotificationsPhoneChangedEnabled(Boolean MailerNotificationsPhoneChangedEnabled) {
+        this.MailerNotificationsPhoneChangedEnabled = MailerNotificationsPhoneChangedEnabled;
+    }
+
+    /**
+     * Get <p>启用身份已绑定通知邮件(对齐Supabase MAILER_NOTIFICATIONS_IDENTITY_LINKED_ENABLED)</p> 
+     * @return MailerNotificationsIdentityLinkedEnabled <p>启用身份已绑定通知邮件(对齐Supabase MAILER_NOTIFICATIONS_IDENTITY_LINKED_ENABLED)</p>
+     */
+    public Boolean getMailerNotificationsIdentityLinkedEnabled() {
+        return this.MailerNotificationsIdentityLinkedEnabled;
+    }
+
+    /**
+     * Set <p>启用身份已绑定通知邮件(对齐Supabase MAILER_NOTIFICATIONS_IDENTITY_LINKED_ENABLED)</p>
+     * @param MailerNotificationsIdentityLinkedEnabled <p>启用身份已绑定通知邮件(对齐Supabase MAILER_NOTIFICATIONS_IDENTITY_LINKED_ENABLED)</p>
+     */
+    public void setMailerNotificationsIdentityLinkedEnabled(Boolean MailerNotificationsIdentityLinkedEnabled) {
+        this.MailerNotificationsIdentityLinkedEnabled = MailerNotificationsIdentityLinkedEnabled;
+    }
+
+    /**
+     * Get <p>启用身份已解绑通知邮件(对齐Supabase MAILER_NOTIFICATIONS_IDENTITY_UNLINKED_ENABLED)</p> 
+     * @return MailerNotificationsIdentityUnLinkedEnabled <p>启用身份已解绑通知邮件(对齐Supabase MAILER_NOTIFICATIONS_IDENTITY_UNLINKED_ENABLED)</p>
+     */
+    public Boolean getMailerNotificationsIdentityUnLinkedEnabled() {
+        return this.MailerNotificationsIdentityUnLinkedEnabled;
+    }
+
+    /**
+     * Set <p>启用身份已解绑通知邮件(对齐Supabase MAILER_NOTIFICATIONS_IDENTITY_UNLINKED_ENABLED)</p>
+     * @param MailerNotificationsIdentityUnLinkedEnabled <p>启用身份已解绑通知邮件(对齐Supabase MAILER_NOTIFICATIONS_IDENTITY_UNLINKED_ENABLED)</p>
+     */
+    public void setMailerNotificationsIdentityUnLinkedEnabled(Boolean MailerNotificationsIdentityUnLinkedEnabled) {
+        this.MailerNotificationsIdentityUnLinkedEnabled = MailerNotificationsIdentityUnLinkedEnabled;
+    }
+
+    /**
+     * Get <p>启用MFA因子已绑定通知邮件(对齐Supabase MAILER_NOTIFICATIONS_MFA_FACTOR_ENROLLED_ENABLED)</p> 
+     * @return MailerNotificationsMfaFactorEnrolledEnabled <p>启用MFA因子已绑定通知邮件(对齐Supabase MAILER_NOTIFICATIONS_MFA_FACTOR_ENROLLED_ENABLED)</p>
+     */
+    public Boolean getMailerNotificationsMfaFactorEnrolledEnabled() {
+        return this.MailerNotificationsMfaFactorEnrolledEnabled;
+    }
+
+    /**
+     * Set <p>启用MFA因子已绑定通知邮件(对齐Supabase MAILER_NOTIFICATIONS_MFA_FACTOR_ENROLLED_ENABLED)</p>
+     * @param MailerNotificationsMfaFactorEnrolledEnabled <p>启用MFA因子已绑定通知邮件(对齐Supabase MAILER_NOTIFICATIONS_MFA_FACTOR_ENROLLED_ENABLED)</p>
+     */
+    public void setMailerNotificationsMfaFactorEnrolledEnabled(Boolean MailerNotificationsMfaFactorEnrolledEnabled) {
+        this.MailerNotificationsMfaFactorEnrolledEnabled = MailerNotificationsMfaFactorEnrolledEnabled;
+    }
+
+    /**
+     * Get <p>启用MFA因子已解绑通知邮件(对齐Supabase MAILER_NOTIFICATIONS_MFA_FACTOR_UNENROLLED_ENABLED)</p> 
+     * @return MailerNotificationsMfaFactorUnEnrolledEnabled <p>启用MFA因子已解绑通知邮件(对齐Supabase MAILER_NOTIFICATIONS_MFA_FACTOR_UNENROLLED_ENABLED)</p>
+     */
+    public Boolean getMailerNotificationsMfaFactorUnEnrolledEnabled() {
+        return this.MailerNotificationsMfaFactorUnEnrolledEnabled;
+    }
+
+    /**
+     * Set <p>启用MFA因子已解绑通知邮件(对齐Supabase MAILER_NOTIFICATIONS_MFA_FACTOR_UNENROLLED_ENABLED)</p>
+     * @param MailerNotificationsMfaFactorUnEnrolledEnabled <p>启用MFA因子已解绑通知邮件(对齐Supabase MAILER_NOTIFICATIONS_MFA_FACTOR_UNENROLLED_ENABLED)</p>
+     */
+    public void setMailerNotificationsMfaFactorUnEnrolledEnabled(Boolean MailerNotificationsMfaFactorUnEnrolledEnabled) {
+        this.MailerNotificationsMfaFactorUnEnrolledEnabled = MailerNotificationsMfaFactorUnEnrolledEnabled;
+    }
+
+    /**
+     * Get <p>确认邮件回跳URL相对路径</p> 
+     * @return MailerUrlPathsConfirmation <p>确认邮件回跳URL相对路径</p>
+     */
+    public String getMailerUrlPathsConfirmation() {
+        return this.MailerUrlPathsConfirmation;
+    }
+
+    /**
+     * Set <p>确认邮件回跳URL相对路径</p>
+     * @param MailerUrlPathsConfirmation <p>确认邮件回跳URL相对路径</p>
+     */
+    public void setMailerUrlPathsConfirmation(String MailerUrlPathsConfirmation) {
+        this.MailerUrlPathsConfirmation = MailerUrlPathsConfirmation;
+    }
+
+    /**
+     * Get <p>邮箱变更邮件回跳URL相对路径</p> 
+     * @return MailerUrlPathsEmailChange <p>邮箱变更邮件回跳URL相对路径</p>
+     */
+    public String getMailerUrlPathsEmailChange() {
+        return this.MailerUrlPathsEmailChange;
+    }
+
+    /**
+     * Set <p>邮箱变更邮件回跳URL相对路径</p>
+     * @param MailerUrlPathsEmailChange <p>邮箱变更邮件回跳URL相对路径</p>
+     */
+    public void setMailerUrlPathsEmailChange(String MailerUrlPathsEmailChange) {
+        this.MailerUrlPathsEmailChange = MailerUrlPathsEmailChange;
+    }
+
+    /**
+     * Get <p>邀请邮件回跳URL相对路径</p> 
+     * @return MailerUrlPathsInvite <p>邀请邮件回跳URL相对路径</p>
+     */
+    public String getMailerUrlPathsInvite() {
+        return this.MailerUrlPathsInvite;
+    }
+
+    /**
+     * Set <p>邀请邮件回跳URL相对路径</p>
+     * @param MailerUrlPathsInvite <p>邀请邮件回跳URL相对路径</p>
+     */
+    public void setMailerUrlPathsInvite(String MailerUrlPathsInvite) {
+        this.MailerUrlPathsInvite = MailerUrlPathsInvite;
+    }
+
+    /**
+     * Get <p>密码恢复邮件回跳URL相对路径</p> 
+     * @return MailerUrlPathsRecovery <p>密码恢复邮件回跳URL相对路径</p>
+     */
+    public String getMailerUrlPathsRecovery() {
+        return this.MailerUrlPathsRecovery;
+    }
+
+    /**
+     * Set <p>密码恢复邮件回跳URL相对路径</p>
+     * @param MailerUrlPathsRecovery <p>密码恢复邮件回跳URL相对路径</p>
+     */
+    public void setMailerUrlPathsRecovery(String MailerUrlPathsRecovery) {
+        this.MailerUrlPathsRecovery = MailerUrlPathsRecovery;
+    }
+
+    /**
+     * Get <p>密码最短长度</p> 
+     * @return PasswordMinLength <p>密码最短长度</p>
+     */
+    public Long getPasswordMinLength() {
+        return this.PasswordMinLength;
+    }
+
+    /**
+     * Set <p>密码最短长度</p>
+     * @param PasswordMinLength <p>密码最短长度</p>
+     */
+    public void setPasswordMinLength(Long PasswordMinLength) {
+        this.PasswordMinLength = PasswordMinLength;
+    }
+
+    /**
+     * Get <p>密码必需字符类别</p> 
+     * @return PasswordRequiredCharacters <p>密码必需字符类别</p>
+     */
+    public String getPasswordRequiredCharacters() {
+        return this.PasswordRequiredCharacters;
+    }
+
+    /**
+     * Set <p>密码必需字符类别</p>
+     * @param PasswordRequiredCharacters <p>密码必需字符类别</p>
+     */
+    public void setPasswordRequiredCharacters(String PasswordRequiredCharacters) {
+        this.PasswordRequiredCharacters = PasswordRequiredCharacters;
     }
 
     /**
@@ -745,6 +1834,166 @@ public class AuthConfig extends AbstractModel {
     }
 
     /**
+     * Get <p>允许加密断言</p> 
+     * @return SamlAllowEncryptedAssertions <p>允许加密断言</p>
+     */
+    public Boolean getSamlAllowEncryptedAssertions() {
+        return this.SamlAllowEncryptedAssertions;
+    }
+
+    /**
+     * Set <p>允许加密断言</p>
+     * @param SamlAllowEncryptedAssertions <p>允许加密断言</p>
+     */
+    public void setSamlAllowEncryptedAssertions(Boolean SamlAllowEncryptedAssertions) {
+        this.SamlAllowEncryptedAssertions = SamlAllowEncryptedAssertions;
+    }
+
+    /**
+     * Get <p>启用SAML</p> 
+     * @return SamlEnabled <p>启用SAML</p>
+     */
+    public Boolean getSamlEnabled() {
+        return this.SamlEnabled;
+    }
+
+    /**
+     * Set <p>启用SAML</p>
+     * @param SamlEnabled <p>启用SAML</p>
+     */
+    public void setSamlEnabled(Boolean SamlEnabled) {
+        this.SamlEnabled = SamlEnabled;
+    }
+
+    /**
+     * Get <p>SAML对外URL</p> 
+     * @return SamlExternalUrl <p>SAML对外URL</p>
+     */
+    public String getSamlExternalUrl() {
+        return this.SamlExternalUrl;
+    }
+
+    /**
+     * Set <p>SAML对外URL</p>
+     * @param SamlExternalUrl <p>SAML对外URL</p>
+     */
+    public void setSamlExternalUrl(String SamlExternalUrl) {
+        this.SamlExternalUrl = SamlExternalUrl;
+    }
+
+    /**
+     * Get <p>启用CAPTCHA</p> 
+     * @return SecurityCaptchaEnabled <p>启用CAPTCHA</p>
+     */
+    public Boolean getSecurityCaptchaEnabled() {
+        return this.SecurityCaptchaEnabled;
+    }
+
+    /**
+     * Set <p>启用CAPTCHA</p>
+     * @param SecurityCaptchaEnabled <p>启用CAPTCHA</p>
+     */
+    public void setSecurityCaptchaEnabled(Boolean SecurityCaptchaEnabled) {
+        this.SecurityCaptchaEnabled = SecurityCaptchaEnabled;
+    }
+
+    /**
+     * Get <p>CAPTCHA提供商(hcaptcha/turnstile)</p> 
+     * @return SecurityCaptchaProvider <p>CAPTCHA提供商(hcaptcha/turnstile)</p>
+     */
+    public String getSecurityCaptchaProvider() {
+        return this.SecurityCaptchaProvider;
+    }
+
+    /**
+     * Set <p>CAPTCHA提供商(hcaptcha/turnstile)</p>
+     * @param SecurityCaptchaProvider <p>CAPTCHA提供商(hcaptcha/turnstile)</p>
+     */
+    public void setSecurityCaptchaProvider(String SecurityCaptchaProvider) {
+        this.SecurityCaptchaProvider = SecurityCaptchaProvider;
+    }
+
+    /**
+     * Get <p>CAPTCHA密钥(敏感)</p> 
+     * @return SecurityCaptchaSecret <p>CAPTCHA密钥(敏感)</p>
+     */
+    public String getSecurityCaptchaSecret() {
+        return this.SecurityCaptchaSecret;
+    }
+
+    /**
+     * Set <p>CAPTCHA密钥(敏感)</p>
+     * @param SecurityCaptchaSecret <p>CAPTCHA密钥(敏感)</p>
+     */
+    public void setSecurityCaptchaSecret(String SecurityCaptchaSecret) {
+        this.SecurityCaptchaSecret = SecurityCaptchaSecret;
+    }
+
+    /**
+     * Get <p>允许手动绑定identity</p> 
+     * @return SecurityManualLinkingEnabled <p>允许手动绑定identity</p>
+     */
+    public Boolean getSecurityManualLinkingEnabled() {
+        return this.SecurityManualLinkingEnabled;
+    }
+
+    /**
+     * Set <p>允许手动绑定identity</p>
+     * @param SecurityManualLinkingEnabled <p>允许手动绑定identity</p>
+     */
+    public void setSecurityManualLinkingEnabled(Boolean SecurityManualLinkingEnabled) {
+        this.SecurityManualLinkingEnabled = SecurityManualLinkingEnabled;
+    }
+
+    /**
+     * Get <p>refresh token复用窗口(秒)</p> 
+     * @return SecurityRefreshTokenReuseInterval <p>refresh token复用窗口(秒)</p>
+     */
+    public Long getSecurityRefreshTokenReuseInterval() {
+        return this.SecurityRefreshTokenReuseInterval;
+    }
+
+    /**
+     * Set <p>refresh token复用窗口(秒)</p>
+     * @param SecurityRefreshTokenReuseInterval <p>refresh token复用窗口(秒)</p>
+     */
+    public void setSecurityRefreshTokenReuseInterval(Long SecurityRefreshTokenReuseInterval) {
+        this.SecurityRefreshTokenReuseInterval = SecurityRefreshTokenReuseInterval;
+    }
+
+    /**
+     * Get <p>SecurityUpdatePwdReAuth</p> 
+     * @return SecurityUpdatePwdReAuth <p>SecurityUpdatePwdReAuth</p>
+     */
+    public Boolean getSecurityUpdatePwdReAuth() {
+        return this.SecurityUpdatePwdReAuth;
+    }
+
+    /**
+     * Set <p>SecurityUpdatePwdReAuth</p>
+     * @param SecurityUpdatePwdReAuth <p>SecurityUpdatePwdReAuth</p>
+     */
+    public void setSecurityUpdatePwdReAuth(Boolean SecurityUpdatePwdReAuth) {
+        this.SecurityUpdatePwdReAuth = SecurityUpdatePwdReAuth;
+    }
+
+    /**
+     * Get <p>主站URL</p> 
+     * @return SiteUrl <p>主站URL</p>
+     */
+    public String getSiteUrl() {
+        return this.SiteUrl;
+    }
+
+    /**
+     * Set <p>主站URL</p>
+     * @param SiteUrl <p>主站URL</p>
+     */
+    public void setSiteUrl(String SiteUrl) {
+        this.SiteUrl = SiteUrl;
+    }
+
+    /**
      * Get <p>是否免短信验证直接确认手机号</p> 
      * @return SmsAUTOCONFIRM <p>是否免短信验证直接确认手机号</p>
      */
@@ -758,6 +2007,22 @@ public class AuthConfig extends AbstractModel {
      */
     public void setSmsAUTOCONFIRM(Boolean SmsAUTOCONFIRM) {
         this.SmsAUTOCONFIRM = SmsAUTOCONFIRM;
+    }
+
+    /**
+     * Get <p>同一手机号最短发信间隔(秒)</p> 
+     * @return SmsMaxFrequency <p>同一手机号最短发信间隔(秒)</p>
+     */
+    public Long getSmsMaxFrequency() {
+        return this.SmsMaxFrequency;
+    }
+
+    /**
+     * Set <p>同一手机号最短发信间隔(秒)</p>
+     * @param SmsMaxFrequency <p>同一手机号最短发信间隔(秒)</p>
+     */
+    public void setSmsMaxFrequency(Long SmsMaxFrequency) {
+        this.SmsMaxFrequency = SmsMaxFrequency;
     }
 
     /**
@@ -1323,8 +2588,23 @@ public class AuthConfig extends AbstractModel {
         if (source.ExternalEmailMagicLinkEnabled != null) {
             this.ExternalEmailMagicLinkEnabled = new Boolean(source.ExternalEmailMagicLinkEnabled);
         }
+        if (source.ExternalGithubClientId != null) {
+            this.ExternalGithubClientId = new String(source.ExternalGithubClientId);
+        }
+        if (source.ExternalGithubEnabled != null) {
+            this.ExternalGithubEnabled = new Boolean(source.ExternalGithubEnabled);
+        }
+        if (source.ExternalGithubSecret != null) {
+            this.ExternalGithubSecret = new String(source.ExternalGithubSecret);
+        }
         if (source.ExternalPhoneEnabled != null) {
             this.ExternalPhoneEnabled = new Boolean(source.ExternalPhoneEnabled);
+        }
+        if (source.ExternalRedirectUrl != null) {
+            this.ExternalRedirectUrl = new String(source.ExternalRedirectUrl);
+        }
+        if (source.JwtExp != null) {
+            this.JwtExp = new Long(source.JwtExp);
         }
         if (source.MailerAllowUnverifiedEmailSignIns != null) {
             this.MailerAllowUnverifiedEmailSignIns = new Boolean(source.MailerAllowUnverifiedEmailSignIns);
@@ -1340,6 +2620,123 @@ public class AuthConfig extends AbstractModel {
         }
         if (source.MailerSecureEmailChangeEnabled != null) {
             this.MailerSecureEmailChangeEnabled = new Boolean(source.MailerSecureEmailChangeEnabled);
+        }
+        if (source.MailerSubjectsConfirmation != null) {
+            this.MailerSubjectsConfirmation = new String(source.MailerSubjectsConfirmation);
+        }
+        if (source.MailerSubjectsEmailChange != null) {
+            this.MailerSubjectsEmailChange = new String(source.MailerSubjectsEmailChange);
+        }
+        if (source.MailerSubjectsInvite != null) {
+            this.MailerSubjectsInvite = new String(source.MailerSubjectsInvite);
+        }
+        if (source.MailerSubjectsMagicLink != null) {
+            this.MailerSubjectsMagicLink = new String(source.MailerSubjectsMagicLink);
+        }
+        if (source.MailerSubjectsREAUTHENTICATION != null) {
+            this.MailerSubjectsREAUTHENTICATION = new String(source.MailerSubjectsREAUTHENTICATION);
+        }
+        if (source.MailerSubjectsRecovery != null) {
+            this.MailerSubjectsRecovery = new String(source.MailerSubjectsRecovery);
+        }
+        if (source.MailerSubjectsPasswordChangedNotification != null) {
+            this.MailerSubjectsPasswordChangedNotification = new String(source.MailerSubjectsPasswordChangedNotification);
+        }
+        if (source.MailerSubjectsEmailChangedNotification != null) {
+            this.MailerSubjectsEmailChangedNotification = new String(source.MailerSubjectsEmailChangedNotification);
+        }
+        if (source.MailerSubjectsPhoneChangedNotification != null) {
+            this.MailerSubjectsPhoneChangedNotification = new String(source.MailerSubjectsPhoneChangedNotification);
+        }
+        if (source.MailerSubjectsIdentityLinkedNotification != null) {
+            this.MailerSubjectsIdentityLinkedNotification = new String(source.MailerSubjectsIdentityLinkedNotification);
+        }
+        if (source.MailerSubjectsIdentityUnLinkedNotification != null) {
+            this.MailerSubjectsIdentityUnLinkedNotification = new String(source.MailerSubjectsIdentityUnLinkedNotification);
+        }
+        if (source.MailerSubjectsMfaFactorEnrolledNotification != null) {
+            this.MailerSubjectsMfaFactorEnrolledNotification = new String(source.MailerSubjectsMfaFactorEnrolledNotification);
+        }
+        if (source.MailerSubjectsMfaFactorUnEnrolledNotification != null) {
+            this.MailerSubjectsMfaFactorUnEnrolledNotification = new String(source.MailerSubjectsMfaFactorUnEnrolledNotification);
+        }
+        if (source.MailerTemplatesConfirmationContent != null) {
+            this.MailerTemplatesConfirmationContent = new String(source.MailerTemplatesConfirmationContent);
+        }
+        if (source.MailerTemplatesEmailChangeContent != null) {
+            this.MailerTemplatesEmailChangeContent = new String(source.MailerTemplatesEmailChangeContent);
+        }
+        if (source.MailerTemplatesInviteContent != null) {
+            this.MailerTemplatesInviteContent = new String(source.MailerTemplatesInviteContent);
+        }
+        if (source.MailerTemplatesMagicLinkContent != null) {
+            this.MailerTemplatesMagicLinkContent = new String(source.MailerTemplatesMagicLinkContent);
+        }
+        if (source.MailerTemplatesREAUTHENTICATIONContent != null) {
+            this.MailerTemplatesREAUTHENTICATIONContent = new String(source.MailerTemplatesREAUTHENTICATIONContent);
+        }
+        if (source.MailerTemplatesRecoveryContent != null) {
+            this.MailerTemplatesRecoveryContent = new String(source.MailerTemplatesRecoveryContent);
+        }
+        if (source.MailerTemplatesPasswordChangedNotificationContent != null) {
+            this.MailerTemplatesPasswordChangedNotificationContent = new String(source.MailerTemplatesPasswordChangedNotificationContent);
+        }
+        if (source.MailerTemplatesEmailChangedNotificationContent != null) {
+            this.MailerTemplatesEmailChangedNotificationContent = new String(source.MailerTemplatesEmailChangedNotificationContent);
+        }
+        if (source.MailerTemplatesPhoneChangedNotificationContent != null) {
+            this.MailerTemplatesPhoneChangedNotificationContent = new String(source.MailerTemplatesPhoneChangedNotificationContent);
+        }
+        if (source.MailerTemplatesIdentityLinkedNotificationContent != null) {
+            this.MailerTemplatesIdentityLinkedNotificationContent = new String(source.MailerTemplatesIdentityLinkedNotificationContent);
+        }
+        if (source.MailerTemplatesIdentityUnLinkedNotificationContent != null) {
+            this.MailerTemplatesIdentityUnLinkedNotificationContent = new String(source.MailerTemplatesIdentityUnLinkedNotificationContent);
+        }
+        if (source.MailerTemplatesMfaFactorEnrolledNotificationContent != null) {
+            this.MailerTemplatesMfaFactorEnrolledNotificationContent = new String(source.MailerTemplatesMfaFactorEnrolledNotificationContent);
+        }
+        if (source.MailerTemplatesMfaFactorUnEnrolledNotificationContent != null) {
+            this.MailerTemplatesMfaFactorUnEnrolledNotificationContent = new String(source.MailerTemplatesMfaFactorUnEnrolledNotificationContent);
+        }
+        if (source.MailerNotificationsPasswordChangedEnabled != null) {
+            this.MailerNotificationsPasswordChangedEnabled = new Boolean(source.MailerNotificationsPasswordChangedEnabled);
+        }
+        if (source.MailerNotificationsEmailChangedEnabled != null) {
+            this.MailerNotificationsEmailChangedEnabled = new Boolean(source.MailerNotificationsEmailChangedEnabled);
+        }
+        if (source.MailerNotificationsPhoneChangedEnabled != null) {
+            this.MailerNotificationsPhoneChangedEnabled = new Boolean(source.MailerNotificationsPhoneChangedEnabled);
+        }
+        if (source.MailerNotificationsIdentityLinkedEnabled != null) {
+            this.MailerNotificationsIdentityLinkedEnabled = new Boolean(source.MailerNotificationsIdentityLinkedEnabled);
+        }
+        if (source.MailerNotificationsIdentityUnLinkedEnabled != null) {
+            this.MailerNotificationsIdentityUnLinkedEnabled = new Boolean(source.MailerNotificationsIdentityUnLinkedEnabled);
+        }
+        if (source.MailerNotificationsMfaFactorEnrolledEnabled != null) {
+            this.MailerNotificationsMfaFactorEnrolledEnabled = new Boolean(source.MailerNotificationsMfaFactorEnrolledEnabled);
+        }
+        if (source.MailerNotificationsMfaFactorUnEnrolledEnabled != null) {
+            this.MailerNotificationsMfaFactorUnEnrolledEnabled = new Boolean(source.MailerNotificationsMfaFactorUnEnrolledEnabled);
+        }
+        if (source.MailerUrlPathsConfirmation != null) {
+            this.MailerUrlPathsConfirmation = new String(source.MailerUrlPathsConfirmation);
+        }
+        if (source.MailerUrlPathsEmailChange != null) {
+            this.MailerUrlPathsEmailChange = new String(source.MailerUrlPathsEmailChange);
+        }
+        if (source.MailerUrlPathsInvite != null) {
+            this.MailerUrlPathsInvite = new String(source.MailerUrlPathsInvite);
+        }
+        if (source.MailerUrlPathsRecovery != null) {
+            this.MailerUrlPathsRecovery = new String(source.MailerUrlPathsRecovery);
+        }
+        if (source.PasswordMinLength != null) {
+            this.PasswordMinLength = new Long(source.PasswordMinLength);
+        }
+        if (source.PasswordRequiredCharacters != null) {
+            this.PasswordRequiredCharacters = new String(source.PasswordRequiredCharacters);
         }
         if (source.RateLimitAnonymousUsers != null) {
             this.RateLimitAnonymousUsers = new Long(source.RateLimitAnonymousUsers);
@@ -1359,8 +2756,41 @@ public class AuthConfig extends AbstractModel {
         if (source.RateLimitVerify != null) {
             this.RateLimitVerify = new Long(source.RateLimitVerify);
         }
+        if (source.SamlAllowEncryptedAssertions != null) {
+            this.SamlAllowEncryptedAssertions = new Boolean(source.SamlAllowEncryptedAssertions);
+        }
+        if (source.SamlEnabled != null) {
+            this.SamlEnabled = new Boolean(source.SamlEnabled);
+        }
+        if (source.SamlExternalUrl != null) {
+            this.SamlExternalUrl = new String(source.SamlExternalUrl);
+        }
+        if (source.SecurityCaptchaEnabled != null) {
+            this.SecurityCaptchaEnabled = new Boolean(source.SecurityCaptchaEnabled);
+        }
+        if (source.SecurityCaptchaProvider != null) {
+            this.SecurityCaptchaProvider = new String(source.SecurityCaptchaProvider);
+        }
+        if (source.SecurityCaptchaSecret != null) {
+            this.SecurityCaptchaSecret = new String(source.SecurityCaptchaSecret);
+        }
+        if (source.SecurityManualLinkingEnabled != null) {
+            this.SecurityManualLinkingEnabled = new Boolean(source.SecurityManualLinkingEnabled);
+        }
+        if (source.SecurityRefreshTokenReuseInterval != null) {
+            this.SecurityRefreshTokenReuseInterval = new Long(source.SecurityRefreshTokenReuseInterval);
+        }
+        if (source.SecurityUpdatePwdReAuth != null) {
+            this.SecurityUpdatePwdReAuth = new Boolean(source.SecurityUpdatePwdReAuth);
+        }
+        if (source.SiteUrl != null) {
+            this.SiteUrl = new String(source.SiteUrl);
+        }
         if (source.SmsAUTOCONFIRM != null) {
             this.SmsAUTOCONFIRM = new Boolean(source.SmsAUTOCONFIRM);
+        }
+        if (source.SmsMaxFrequency != null) {
+            this.SmsMaxFrequency = new Long(source.SmsMaxFrequency);
         }
         if (source.SmsOtpExp != null) {
             this.SmsOtpExp = new Long(source.SmsOtpExp);
@@ -1477,19 +2907,74 @@ public class AuthConfig extends AbstractModel {
         this.setParamSimple(map, prefix + "ExternalAppleSecret", this.ExternalAppleSecret);
         this.setParamSimple(map, prefix + "ExternalEmailEnabled", this.ExternalEmailEnabled);
         this.setParamSimple(map, prefix + "ExternalEmailMagicLinkEnabled", this.ExternalEmailMagicLinkEnabled);
+        this.setParamSimple(map, prefix + "ExternalGithubClientId", this.ExternalGithubClientId);
+        this.setParamSimple(map, prefix + "ExternalGithubEnabled", this.ExternalGithubEnabled);
+        this.setParamSimple(map, prefix + "ExternalGithubSecret", this.ExternalGithubSecret);
         this.setParamSimple(map, prefix + "ExternalPhoneEnabled", this.ExternalPhoneEnabled);
+        this.setParamSimple(map, prefix + "ExternalRedirectUrl", this.ExternalRedirectUrl);
+        this.setParamSimple(map, prefix + "JwtExp", this.JwtExp);
         this.setParamSimple(map, prefix + "MailerAllowUnverifiedEmailSignIns", this.MailerAllowUnverifiedEmailSignIns);
         this.setParamSimple(map, prefix + "MailerAUTOCONFIRM", this.MailerAUTOCONFIRM);
         this.setParamSimple(map, prefix + "MailerOtpExp", this.MailerOtpExp);
         this.setParamSimple(map, prefix + "MailerOtpLength", this.MailerOtpLength);
         this.setParamSimple(map, prefix + "MailerSecureEmailChangeEnabled", this.MailerSecureEmailChangeEnabled);
+        this.setParamSimple(map, prefix + "MailerSubjectsConfirmation", this.MailerSubjectsConfirmation);
+        this.setParamSimple(map, prefix + "MailerSubjectsEmailChange", this.MailerSubjectsEmailChange);
+        this.setParamSimple(map, prefix + "MailerSubjectsInvite", this.MailerSubjectsInvite);
+        this.setParamSimple(map, prefix + "MailerSubjectsMagicLink", this.MailerSubjectsMagicLink);
+        this.setParamSimple(map, prefix + "MailerSubjectsREAUTHENTICATION", this.MailerSubjectsREAUTHENTICATION);
+        this.setParamSimple(map, prefix + "MailerSubjectsRecovery", this.MailerSubjectsRecovery);
+        this.setParamSimple(map, prefix + "MailerSubjectsPasswordChangedNotification", this.MailerSubjectsPasswordChangedNotification);
+        this.setParamSimple(map, prefix + "MailerSubjectsEmailChangedNotification", this.MailerSubjectsEmailChangedNotification);
+        this.setParamSimple(map, prefix + "MailerSubjectsPhoneChangedNotification", this.MailerSubjectsPhoneChangedNotification);
+        this.setParamSimple(map, prefix + "MailerSubjectsIdentityLinkedNotification", this.MailerSubjectsIdentityLinkedNotification);
+        this.setParamSimple(map, prefix + "MailerSubjectsIdentityUnLinkedNotification", this.MailerSubjectsIdentityUnLinkedNotification);
+        this.setParamSimple(map, prefix + "MailerSubjectsMfaFactorEnrolledNotification", this.MailerSubjectsMfaFactorEnrolledNotification);
+        this.setParamSimple(map, prefix + "MailerSubjectsMfaFactorUnEnrolledNotification", this.MailerSubjectsMfaFactorUnEnrolledNotification);
+        this.setParamSimple(map, prefix + "MailerTemplatesConfirmationContent", this.MailerTemplatesConfirmationContent);
+        this.setParamSimple(map, prefix + "MailerTemplatesEmailChangeContent", this.MailerTemplatesEmailChangeContent);
+        this.setParamSimple(map, prefix + "MailerTemplatesInviteContent", this.MailerTemplatesInviteContent);
+        this.setParamSimple(map, prefix + "MailerTemplatesMagicLinkContent", this.MailerTemplatesMagicLinkContent);
+        this.setParamSimple(map, prefix + "MailerTemplatesREAUTHENTICATIONContent", this.MailerTemplatesREAUTHENTICATIONContent);
+        this.setParamSimple(map, prefix + "MailerTemplatesRecoveryContent", this.MailerTemplatesRecoveryContent);
+        this.setParamSimple(map, prefix + "MailerTemplatesPasswordChangedNotificationContent", this.MailerTemplatesPasswordChangedNotificationContent);
+        this.setParamSimple(map, prefix + "MailerTemplatesEmailChangedNotificationContent", this.MailerTemplatesEmailChangedNotificationContent);
+        this.setParamSimple(map, prefix + "MailerTemplatesPhoneChangedNotificationContent", this.MailerTemplatesPhoneChangedNotificationContent);
+        this.setParamSimple(map, prefix + "MailerTemplatesIdentityLinkedNotificationContent", this.MailerTemplatesIdentityLinkedNotificationContent);
+        this.setParamSimple(map, prefix + "MailerTemplatesIdentityUnLinkedNotificationContent", this.MailerTemplatesIdentityUnLinkedNotificationContent);
+        this.setParamSimple(map, prefix + "MailerTemplatesMfaFactorEnrolledNotificationContent", this.MailerTemplatesMfaFactorEnrolledNotificationContent);
+        this.setParamSimple(map, prefix + "MailerTemplatesMfaFactorUnEnrolledNotificationContent", this.MailerTemplatesMfaFactorUnEnrolledNotificationContent);
+        this.setParamSimple(map, prefix + "MailerNotificationsPasswordChangedEnabled", this.MailerNotificationsPasswordChangedEnabled);
+        this.setParamSimple(map, prefix + "MailerNotificationsEmailChangedEnabled", this.MailerNotificationsEmailChangedEnabled);
+        this.setParamSimple(map, prefix + "MailerNotificationsPhoneChangedEnabled", this.MailerNotificationsPhoneChangedEnabled);
+        this.setParamSimple(map, prefix + "MailerNotificationsIdentityLinkedEnabled", this.MailerNotificationsIdentityLinkedEnabled);
+        this.setParamSimple(map, prefix + "MailerNotificationsIdentityUnLinkedEnabled", this.MailerNotificationsIdentityUnLinkedEnabled);
+        this.setParamSimple(map, prefix + "MailerNotificationsMfaFactorEnrolledEnabled", this.MailerNotificationsMfaFactorEnrolledEnabled);
+        this.setParamSimple(map, prefix + "MailerNotificationsMfaFactorUnEnrolledEnabled", this.MailerNotificationsMfaFactorUnEnrolledEnabled);
+        this.setParamSimple(map, prefix + "MailerUrlPathsConfirmation", this.MailerUrlPathsConfirmation);
+        this.setParamSimple(map, prefix + "MailerUrlPathsEmailChange", this.MailerUrlPathsEmailChange);
+        this.setParamSimple(map, prefix + "MailerUrlPathsInvite", this.MailerUrlPathsInvite);
+        this.setParamSimple(map, prefix + "MailerUrlPathsRecovery", this.MailerUrlPathsRecovery);
+        this.setParamSimple(map, prefix + "PasswordMinLength", this.PasswordMinLength);
+        this.setParamSimple(map, prefix + "PasswordRequiredCharacters", this.PasswordRequiredCharacters);
         this.setParamSimple(map, prefix + "RateLimitAnonymousUsers", this.RateLimitAnonymousUsers);
         this.setParamSimple(map, prefix + "RateLimitEmailSent", this.RateLimitEmailSent);
         this.setParamSimple(map, prefix + "RateLimitOtp", this.RateLimitOtp);
         this.setParamSimple(map, prefix + "RateLimitSmsSent", this.RateLimitSmsSent);
         this.setParamSimple(map, prefix + "RateLimitTokenRefresh", this.RateLimitTokenRefresh);
         this.setParamSimple(map, prefix + "RateLimitVerify", this.RateLimitVerify);
+        this.setParamSimple(map, prefix + "SamlAllowEncryptedAssertions", this.SamlAllowEncryptedAssertions);
+        this.setParamSimple(map, prefix + "SamlEnabled", this.SamlEnabled);
+        this.setParamSimple(map, prefix + "SamlExternalUrl", this.SamlExternalUrl);
+        this.setParamSimple(map, prefix + "SecurityCaptchaEnabled", this.SecurityCaptchaEnabled);
+        this.setParamSimple(map, prefix + "SecurityCaptchaProvider", this.SecurityCaptchaProvider);
+        this.setParamSimple(map, prefix + "SecurityCaptchaSecret", this.SecurityCaptchaSecret);
+        this.setParamSimple(map, prefix + "SecurityManualLinkingEnabled", this.SecurityManualLinkingEnabled);
+        this.setParamSimple(map, prefix + "SecurityRefreshTokenReuseInterval", this.SecurityRefreshTokenReuseInterval);
+        this.setParamSimple(map, prefix + "SecurityUpdatePwdReAuth", this.SecurityUpdatePwdReAuth);
+        this.setParamSimple(map, prefix + "SiteUrl", this.SiteUrl);
         this.setParamSimple(map, prefix + "SmsAUTOCONFIRM", this.SmsAUTOCONFIRM);
+        this.setParamSimple(map, prefix + "SmsMaxFrequency", this.SmsMaxFrequency);
         this.setParamSimple(map, prefix + "SmsOtpExp", this.SmsOtpExp);
         this.setParamSimple(map, prefix + "SmsOtpLength", this.SmsOtpLength);
         this.setParamSimple(map, prefix + "SmsProvider", this.SmsProvider);

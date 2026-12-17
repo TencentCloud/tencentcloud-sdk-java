@@ -24,69 +24,69 @@ import java.util.HashMap;
 public class RequestFilter extends AbstractModel {
 
     /**
-    * 过滤字段名称。
+    * <p>过滤字段名称。</p>
     */
     @SerializedName("Name")
     @Expose
     private String Name;
 
     /**
-    * 过滤操作符。取值：EXACT（精确匹配）、FUZZY（模糊匹配）、NOT（排除匹配）。
+    * <p>过滤操作符。取值：EXACT（精确匹配）、FUZZY（模糊匹配）、NOT（排除匹配）。</p>
     */
     @SerializedName("Op")
     @Expose
     private String Op;
 
     /**
-    * 过滤值列表。最多支持 10 个。
+    * <p>过滤值列表。最多支持 10 个。</p>
     */
     @SerializedName("Values")
     @Expose
     private String [] Values;
 
     /**
-     * Get 过滤字段名称。 
-     * @return Name 过滤字段名称。
+     * Get <p>过滤字段名称。</p> 
+     * @return Name <p>过滤字段名称。</p>
      */
     public String getName() {
         return this.Name;
     }
 
     /**
-     * Set 过滤字段名称。
-     * @param Name 过滤字段名称。
+     * Set <p>过滤字段名称。</p>
+     * @param Name <p>过滤字段名称。</p>
      */
     public void setName(String Name) {
         this.Name = Name;
     }
 
     /**
-     * Get 过滤操作符。取值：EXACT（精确匹配）、FUZZY（模糊匹配）、NOT（排除匹配）。 
-     * @return Op 过滤操作符。取值：EXACT（精确匹配）、FUZZY（模糊匹配）、NOT（排除匹配）。
+     * Get <p>过滤操作符。取值：EXACT（精确匹配）、FUZZY（模糊匹配）、NOT（排除匹配）。</p> 
+     * @return Op <p>过滤操作符。取值：EXACT（精确匹配）、FUZZY（模糊匹配）、NOT（排除匹配）。</p>
      */
     public String getOp() {
         return this.Op;
     }
 
     /**
-     * Set 过滤操作符。取值：EXACT（精确匹配）、FUZZY（模糊匹配）、NOT（排除匹配）。
-     * @param Op 过滤操作符。取值：EXACT（精确匹配）、FUZZY（模糊匹配）、NOT（排除匹配）。
+     * Set <p>过滤操作符。取值：EXACT（精确匹配）、FUZZY（模糊匹配）、NOT（排除匹配）。</p>
+     * @param Op <p>过滤操作符。取值：EXACT（精确匹配）、FUZZY（模糊匹配）、NOT（排除匹配）。</p>
      */
     public void setOp(String Op) {
         this.Op = Op;
     }
 
     /**
-     * Get 过滤值列表。最多支持 10 个。 
-     * @return Values 过滤值列表。最多支持 10 个。
+     * Get <p>过滤值列表。最多支持 10 个。</p> 
+     * @return Values <p>过滤值列表。最多支持 10 个。</p>
      */
     public String [] getValues() {
         return this.Values;
     }
 
     /**
-     * Set 过滤值列表。最多支持 10 个。
-     * @param Values 过滤值列表。最多支持 10 个。
+     * Set <p>过滤值列表。最多支持 10 个。</p>
+     * @param Values <p>过滤值列表。最多支持 10 个。</p>
      */
     public void setValues(String [] Values) {
         this.Values = Values;

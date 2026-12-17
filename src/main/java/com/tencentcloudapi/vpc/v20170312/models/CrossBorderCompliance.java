@@ -24,578 +24,601 @@ import java.util.HashMap;
 public class CrossBorderCompliance extends AbstractModel {
 
     /**
-    * 服务商，可选值：`UNICOM`。
+    * <p>服务商，可选值：<code>UNICOM</code>。</p>
     */
     @SerializedName("ServiceProvider")
     @Expose
     private String ServiceProvider;
 
     /**
-    * 合规化审批单`ID`。
+    * <p>合规化审批单<code>ID</code>。</p>
     */
     @SerializedName("ComplianceId")
     @Expose
     private Long ComplianceId;
 
     /**
-    * 公司全称。
+    * <p>公司全称。</p>
     */
     @SerializedName("Company")
     @Expose
     private String Company;
 
     /**
-    * 统一社会信用代码。
+    * <p>统一社会信用代码。</p>
     */
     @SerializedName("UniformSocialCreditCode")
     @Expose
     private String UniformSocialCreditCode;
 
     /**
-    * 法定代表人。
+    * <p>法定代表人。</p>
     */
     @SerializedName("LegalPerson")
     @Expose
     private String LegalPerson;
 
     /**
-    * 发证机关。
+    * <p>发证机关。</p>
     */
     @SerializedName("IssuingAuthority")
     @Expose
     private String IssuingAuthority;
 
     /**
-    * 营业执照。
+    * <p>营业执照。</p>
     */
     @SerializedName("BusinessLicense")
     @Expose
     private String BusinessLicense;
 
     /**
-    * 营业执照住所。
+    * <p>营业执照住所。</p>
     */
     @SerializedName("BusinessAddress")
     @Expose
     private String BusinessAddress;
 
     /**
-    * 邮编。
+    * <p>邮编。</p>
     */
     @SerializedName("PostCode")
     @Expose
     private Long PostCode;
 
     /**
-    * 经办人。
+    * <p>经办人。</p>
     */
     @SerializedName("Manager")
     @Expose
     private String Manager;
 
     /**
-    * 经办人身份证号。
+    * <p>经办人身份证号。</p>
     */
     @SerializedName("ManagerId")
     @Expose
     private String ManagerId;
 
     /**
-    * 经办人身份证。
+    * <p>经办人身份证。</p>
     */
     @SerializedName("ManagerIdCard")
     @Expose
     private String ManagerIdCard;
 
     /**
-    * 经办人身份证地址。
+    * <p>经办人身份证地址。</p>
     */
     @SerializedName("ManagerAddress")
     @Expose
     private String ManagerAddress;
 
     /**
-    * 经办人联系电话。
+    * <p>经办人联系电话。</p>
     */
     @SerializedName("ManagerTelephone")
     @Expose
     private String ManagerTelephone;
 
     /**
-    * 电子邮箱。
+    * <p>电子邮箱。</p>
     */
     @SerializedName("Email")
     @Expose
     private String Email;
 
     /**
-    * 服务受理单。
+    * <p>服务受理单。</p>
     */
     @SerializedName("ServiceHandlingForm")
     @Expose
     private String ServiceHandlingForm;
 
     /**
-    * 授权函。
+    * <p>授权函。</p>
     */
     @SerializedName("AuthorizationLetter")
     @Expose
     private String AuthorizationLetter;
 
     /**
-    * 信息安全承诺书。
+    * <p>信息安全承诺书。</p>
     */
     @SerializedName("SafetyCommitment")
     @Expose
     private String SafetyCommitment;
 
     /**
-    * 服务开始时间。
+    * <p>服务开始时间。</p>
     */
     @SerializedName("ServiceStartDate")
     @Expose
     private String ServiceStartDate;
 
     /**
-    * 服务截止时间。
+    * <p>服务截止时间。</p>
     */
     @SerializedName("ServiceEndDate")
     @Expose
     private String ServiceEndDate;
 
     /**
-    * 状态。待审批：`PENDING`，已通过：`APPROVED`，已拒绝：`DENY`。
+    * <p>状态。待审批：<code>PENDING</code>，已通过：<code>APPROVED</code>，已拒绝：<code>DENY</code>。</p>
     */
     @SerializedName("State")
     @Expose
     private String State;
 
     /**
-    * 审批单创建时间。
+    * <p>审批单创建时间。</p>
     */
     @SerializedName("CreatedTime")
     @Expose
     private String CreatedTime;
 
     /**
-    * 法定代表人身份证号。
+    * <p>法定代表人身份证号。</p>
     */
     @SerializedName("LegalPersonId")
     @Expose
     private String LegalPersonId;
 
     /**
-    * 法定代表人身份证。
+    * <p>法定代表人身份证。</p>
     */
     @SerializedName("LegalPersonIdCard")
     @Expose
     private String LegalPersonIdCard;
 
     /**
-    * 白名单开关是否开启
+    * <p>白名单开关是否开启</p>
     */
     @SerializedName("WhiteListFlag")
     @Expose
     private Boolean WhiteListFlag;
 
     /**
-     * Get 服务商，可选值：`UNICOM`。 
-     * @return ServiceProvider 服务商，可选值：`UNICOM`。
+    * <p>账户类型</p><p>枚举值：</p><ul><li>DOMESTIC： 国内站</li><li>INTERNATIONAL： 国际站</li></ul>
+    */
+    @SerializedName("AccountType")
+    @Expose
+    private String AccountType;
+
+    /**
+     * Get <p>服务商，可选值：<code>UNICOM</code>。</p> 
+     * @return ServiceProvider <p>服务商，可选值：<code>UNICOM</code>。</p>
      */
     public String getServiceProvider() {
         return this.ServiceProvider;
     }
 
     /**
-     * Set 服务商，可选值：`UNICOM`。
-     * @param ServiceProvider 服务商，可选值：`UNICOM`。
+     * Set <p>服务商，可选值：<code>UNICOM</code>。</p>
+     * @param ServiceProvider <p>服务商，可选值：<code>UNICOM</code>。</p>
      */
     public void setServiceProvider(String ServiceProvider) {
         this.ServiceProvider = ServiceProvider;
     }
 
     /**
-     * Get 合规化审批单`ID`。 
-     * @return ComplianceId 合规化审批单`ID`。
+     * Get <p>合规化审批单<code>ID</code>。</p> 
+     * @return ComplianceId <p>合规化审批单<code>ID</code>。</p>
      */
     public Long getComplianceId() {
         return this.ComplianceId;
     }
 
     /**
-     * Set 合规化审批单`ID`。
-     * @param ComplianceId 合规化审批单`ID`。
+     * Set <p>合规化审批单<code>ID</code>。</p>
+     * @param ComplianceId <p>合规化审批单<code>ID</code>。</p>
      */
     public void setComplianceId(Long ComplianceId) {
         this.ComplianceId = ComplianceId;
     }
 
     /**
-     * Get 公司全称。 
-     * @return Company 公司全称。
+     * Get <p>公司全称。</p> 
+     * @return Company <p>公司全称。</p>
      */
     public String getCompany() {
         return this.Company;
     }
 
     /**
-     * Set 公司全称。
-     * @param Company 公司全称。
+     * Set <p>公司全称。</p>
+     * @param Company <p>公司全称。</p>
      */
     public void setCompany(String Company) {
         this.Company = Company;
     }
 
     /**
-     * Get 统一社会信用代码。 
-     * @return UniformSocialCreditCode 统一社会信用代码。
+     * Get <p>统一社会信用代码。</p> 
+     * @return UniformSocialCreditCode <p>统一社会信用代码。</p>
      */
     public String getUniformSocialCreditCode() {
         return this.UniformSocialCreditCode;
     }
 
     /**
-     * Set 统一社会信用代码。
-     * @param UniformSocialCreditCode 统一社会信用代码。
+     * Set <p>统一社会信用代码。</p>
+     * @param UniformSocialCreditCode <p>统一社会信用代码。</p>
      */
     public void setUniformSocialCreditCode(String UniformSocialCreditCode) {
         this.UniformSocialCreditCode = UniformSocialCreditCode;
     }
 
     /**
-     * Get 法定代表人。 
-     * @return LegalPerson 法定代表人。
+     * Get <p>法定代表人。</p> 
+     * @return LegalPerson <p>法定代表人。</p>
      */
     public String getLegalPerson() {
         return this.LegalPerson;
     }
 
     /**
-     * Set 法定代表人。
-     * @param LegalPerson 法定代表人。
+     * Set <p>法定代表人。</p>
+     * @param LegalPerson <p>法定代表人。</p>
      */
     public void setLegalPerson(String LegalPerson) {
         this.LegalPerson = LegalPerson;
     }
 
     /**
-     * Get 发证机关。 
-     * @return IssuingAuthority 发证机关。
+     * Get <p>发证机关。</p> 
+     * @return IssuingAuthority <p>发证机关。</p>
      */
     public String getIssuingAuthority() {
         return this.IssuingAuthority;
     }
 
     /**
-     * Set 发证机关。
-     * @param IssuingAuthority 发证机关。
+     * Set <p>发证机关。</p>
+     * @param IssuingAuthority <p>发证机关。</p>
      */
     public void setIssuingAuthority(String IssuingAuthority) {
         this.IssuingAuthority = IssuingAuthority;
     }
 
     /**
-     * Get 营业执照。 
-     * @return BusinessLicense 营业执照。
+     * Get <p>营业执照。</p> 
+     * @return BusinessLicense <p>营业执照。</p>
      */
     public String getBusinessLicense() {
         return this.BusinessLicense;
     }
 
     /**
-     * Set 营业执照。
-     * @param BusinessLicense 营业执照。
+     * Set <p>营业执照。</p>
+     * @param BusinessLicense <p>营业执照。</p>
      */
     public void setBusinessLicense(String BusinessLicense) {
         this.BusinessLicense = BusinessLicense;
     }
 
     /**
-     * Get 营业执照住所。 
-     * @return BusinessAddress 营业执照住所。
+     * Get <p>营业执照住所。</p> 
+     * @return BusinessAddress <p>营业执照住所。</p>
      */
     public String getBusinessAddress() {
         return this.BusinessAddress;
     }
 
     /**
-     * Set 营业执照住所。
-     * @param BusinessAddress 营业执照住所。
+     * Set <p>营业执照住所。</p>
+     * @param BusinessAddress <p>营业执照住所。</p>
      */
     public void setBusinessAddress(String BusinessAddress) {
         this.BusinessAddress = BusinessAddress;
     }
 
     /**
-     * Get 邮编。 
-     * @return PostCode 邮编。
+     * Get <p>邮编。</p> 
+     * @return PostCode <p>邮编。</p>
      */
     public Long getPostCode() {
         return this.PostCode;
     }
 
     /**
-     * Set 邮编。
-     * @param PostCode 邮编。
+     * Set <p>邮编。</p>
+     * @param PostCode <p>邮编。</p>
      */
     public void setPostCode(Long PostCode) {
         this.PostCode = PostCode;
     }
 
     /**
-     * Get 经办人。 
-     * @return Manager 经办人。
+     * Get <p>经办人。</p> 
+     * @return Manager <p>经办人。</p>
      */
     public String getManager() {
         return this.Manager;
     }
 
     /**
-     * Set 经办人。
-     * @param Manager 经办人。
+     * Set <p>经办人。</p>
+     * @param Manager <p>经办人。</p>
      */
     public void setManager(String Manager) {
         this.Manager = Manager;
     }
 
     /**
-     * Get 经办人身份证号。 
-     * @return ManagerId 经办人身份证号。
+     * Get <p>经办人身份证号。</p> 
+     * @return ManagerId <p>经办人身份证号。</p>
      */
     public String getManagerId() {
         return this.ManagerId;
     }
 
     /**
-     * Set 经办人身份证号。
-     * @param ManagerId 经办人身份证号。
+     * Set <p>经办人身份证号。</p>
+     * @param ManagerId <p>经办人身份证号。</p>
      */
     public void setManagerId(String ManagerId) {
         this.ManagerId = ManagerId;
     }
 
     /**
-     * Get 经办人身份证。 
-     * @return ManagerIdCard 经办人身份证。
+     * Get <p>经办人身份证。</p> 
+     * @return ManagerIdCard <p>经办人身份证。</p>
      */
     public String getManagerIdCard() {
         return this.ManagerIdCard;
     }
 
     /**
-     * Set 经办人身份证。
-     * @param ManagerIdCard 经办人身份证。
+     * Set <p>经办人身份证。</p>
+     * @param ManagerIdCard <p>经办人身份证。</p>
      */
     public void setManagerIdCard(String ManagerIdCard) {
         this.ManagerIdCard = ManagerIdCard;
     }
 
     /**
-     * Get 经办人身份证地址。 
-     * @return ManagerAddress 经办人身份证地址。
+     * Get <p>经办人身份证地址。</p> 
+     * @return ManagerAddress <p>经办人身份证地址。</p>
      */
     public String getManagerAddress() {
         return this.ManagerAddress;
     }
 
     /**
-     * Set 经办人身份证地址。
-     * @param ManagerAddress 经办人身份证地址。
+     * Set <p>经办人身份证地址。</p>
+     * @param ManagerAddress <p>经办人身份证地址。</p>
      */
     public void setManagerAddress(String ManagerAddress) {
         this.ManagerAddress = ManagerAddress;
     }
 
     /**
-     * Get 经办人联系电话。 
-     * @return ManagerTelephone 经办人联系电话。
+     * Get <p>经办人联系电话。</p> 
+     * @return ManagerTelephone <p>经办人联系电话。</p>
      */
     public String getManagerTelephone() {
         return this.ManagerTelephone;
     }
 
     /**
-     * Set 经办人联系电话。
-     * @param ManagerTelephone 经办人联系电话。
+     * Set <p>经办人联系电话。</p>
+     * @param ManagerTelephone <p>经办人联系电话。</p>
      */
     public void setManagerTelephone(String ManagerTelephone) {
         this.ManagerTelephone = ManagerTelephone;
     }
 
     /**
-     * Get 电子邮箱。 
-     * @return Email 电子邮箱。
+     * Get <p>电子邮箱。</p> 
+     * @return Email <p>电子邮箱。</p>
      */
     public String getEmail() {
         return this.Email;
     }
 
     /**
-     * Set 电子邮箱。
-     * @param Email 电子邮箱。
+     * Set <p>电子邮箱。</p>
+     * @param Email <p>电子邮箱。</p>
      */
     public void setEmail(String Email) {
         this.Email = Email;
     }
 
     /**
-     * Get 服务受理单。 
-     * @return ServiceHandlingForm 服务受理单。
+     * Get <p>服务受理单。</p> 
+     * @return ServiceHandlingForm <p>服务受理单。</p>
      */
     public String getServiceHandlingForm() {
         return this.ServiceHandlingForm;
     }
 
     /**
-     * Set 服务受理单。
-     * @param ServiceHandlingForm 服务受理单。
+     * Set <p>服务受理单。</p>
+     * @param ServiceHandlingForm <p>服务受理单。</p>
      */
     public void setServiceHandlingForm(String ServiceHandlingForm) {
         this.ServiceHandlingForm = ServiceHandlingForm;
     }
 
     /**
-     * Get 授权函。 
-     * @return AuthorizationLetter 授权函。
+     * Get <p>授权函。</p> 
+     * @return AuthorizationLetter <p>授权函。</p>
      */
     public String getAuthorizationLetter() {
         return this.AuthorizationLetter;
     }
 
     /**
-     * Set 授权函。
-     * @param AuthorizationLetter 授权函。
+     * Set <p>授权函。</p>
+     * @param AuthorizationLetter <p>授权函。</p>
      */
     public void setAuthorizationLetter(String AuthorizationLetter) {
         this.AuthorizationLetter = AuthorizationLetter;
     }
 
     /**
-     * Get 信息安全承诺书。 
-     * @return SafetyCommitment 信息安全承诺书。
+     * Get <p>信息安全承诺书。</p> 
+     * @return SafetyCommitment <p>信息安全承诺书。</p>
      */
     public String getSafetyCommitment() {
         return this.SafetyCommitment;
     }
 
     /**
-     * Set 信息安全承诺书。
-     * @param SafetyCommitment 信息安全承诺书。
+     * Set <p>信息安全承诺书。</p>
+     * @param SafetyCommitment <p>信息安全承诺书。</p>
      */
     public void setSafetyCommitment(String SafetyCommitment) {
         this.SafetyCommitment = SafetyCommitment;
     }
 
     /**
-     * Get 服务开始时间。 
-     * @return ServiceStartDate 服务开始时间。
+     * Get <p>服务开始时间。</p> 
+     * @return ServiceStartDate <p>服务开始时间。</p>
      */
     public String getServiceStartDate() {
         return this.ServiceStartDate;
     }
 
     /**
-     * Set 服务开始时间。
-     * @param ServiceStartDate 服务开始时间。
+     * Set <p>服务开始时间。</p>
+     * @param ServiceStartDate <p>服务开始时间。</p>
      */
     public void setServiceStartDate(String ServiceStartDate) {
         this.ServiceStartDate = ServiceStartDate;
     }
 
     /**
-     * Get 服务截止时间。 
-     * @return ServiceEndDate 服务截止时间。
+     * Get <p>服务截止时间。</p> 
+     * @return ServiceEndDate <p>服务截止时间。</p>
      */
     public String getServiceEndDate() {
         return this.ServiceEndDate;
     }
 
     /**
-     * Set 服务截止时间。
-     * @param ServiceEndDate 服务截止时间。
+     * Set <p>服务截止时间。</p>
+     * @param ServiceEndDate <p>服务截止时间。</p>
      */
     public void setServiceEndDate(String ServiceEndDate) {
         this.ServiceEndDate = ServiceEndDate;
     }
 
     /**
-     * Get 状态。待审批：`PENDING`，已通过：`APPROVED`，已拒绝：`DENY`。 
-     * @return State 状态。待审批：`PENDING`，已通过：`APPROVED`，已拒绝：`DENY`。
+     * Get <p>状态。待审批：<code>PENDING</code>，已通过：<code>APPROVED</code>，已拒绝：<code>DENY</code>。</p> 
+     * @return State <p>状态。待审批：<code>PENDING</code>，已通过：<code>APPROVED</code>，已拒绝：<code>DENY</code>。</p>
      */
     public String getState() {
         return this.State;
     }
 
     /**
-     * Set 状态。待审批：`PENDING`，已通过：`APPROVED`，已拒绝：`DENY`。
-     * @param State 状态。待审批：`PENDING`，已通过：`APPROVED`，已拒绝：`DENY`。
+     * Set <p>状态。待审批：<code>PENDING</code>，已通过：<code>APPROVED</code>，已拒绝：<code>DENY</code>。</p>
+     * @param State <p>状态。待审批：<code>PENDING</code>，已通过：<code>APPROVED</code>，已拒绝：<code>DENY</code>。</p>
      */
     public void setState(String State) {
         this.State = State;
     }
 
     /**
-     * Get 审批单创建时间。 
-     * @return CreatedTime 审批单创建时间。
+     * Get <p>审批单创建时间。</p> 
+     * @return CreatedTime <p>审批单创建时间。</p>
      */
     public String getCreatedTime() {
         return this.CreatedTime;
     }
 
     /**
-     * Set 审批单创建时间。
-     * @param CreatedTime 审批单创建时间。
+     * Set <p>审批单创建时间。</p>
+     * @param CreatedTime <p>审批单创建时间。</p>
      */
     public void setCreatedTime(String CreatedTime) {
         this.CreatedTime = CreatedTime;
     }
 
     /**
-     * Get 法定代表人身份证号。 
-     * @return LegalPersonId 法定代表人身份证号。
+     * Get <p>法定代表人身份证号。</p> 
+     * @return LegalPersonId <p>法定代表人身份证号。</p>
      */
     public String getLegalPersonId() {
         return this.LegalPersonId;
     }
 
     /**
-     * Set 法定代表人身份证号。
-     * @param LegalPersonId 法定代表人身份证号。
+     * Set <p>法定代表人身份证号。</p>
+     * @param LegalPersonId <p>法定代表人身份证号。</p>
      */
     public void setLegalPersonId(String LegalPersonId) {
         this.LegalPersonId = LegalPersonId;
     }
 
     /**
-     * Get 法定代表人身份证。 
-     * @return LegalPersonIdCard 法定代表人身份证。
+     * Get <p>法定代表人身份证。</p> 
+     * @return LegalPersonIdCard <p>法定代表人身份证。</p>
      */
     public String getLegalPersonIdCard() {
         return this.LegalPersonIdCard;
     }
 
     /**
-     * Set 法定代表人身份证。
-     * @param LegalPersonIdCard 法定代表人身份证。
+     * Set <p>法定代表人身份证。</p>
+     * @param LegalPersonIdCard <p>法定代表人身份证。</p>
      */
     public void setLegalPersonIdCard(String LegalPersonIdCard) {
         this.LegalPersonIdCard = LegalPersonIdCard;
     }
 
     /**
-     * Get 白名单开关是否开启 
-     * @return WhiteListFlag 白名单开关是否开启
+     * Get <p>白名单开关是否开启</p> 
+     * @return WhiteListFlag <p>白名单开关是否开启</p>
      */
     public Boolean getWhiteListFlag() {
         return this.WhiteListFlag;
     }
 
     /**
-     * Set 白名单开关是否开启
-     * @param WhiteListFlag 白名单开关是否开启
+     * Set <p>白名单开关是否开启</p>
+     * @param WhiteListFlag <p>白名单开关是否开启</p>
      */
     public void setWhiteListFlag(Boolean WhiteListFlag) {
         this.WhiteListFlag = WhiteListFlag;
+    }
+
+    /**
+     * Get <p>账户类型</p><p>枚举值：</p><ul><li>DOMESTIC： 国内站</li><li>INTERNATIONAL： 国际站</li></ul> 
+     * @return AccountType <p>账户类型</p><p>枚举值：</p><ul><li>DOMESTIC： 国内站</li><li>INTERNATIONAL： 国际站</li></ul>
+     */
+    public String getAccountType() {
+        return this.AccountType;
+    }
+
+    /**
+     * Set <p>账户类型</p><p>枚举值：</p><ul><li>DOMESTIC： 国内站</li><li>INTERNATIONAL： 国际站</li></ul>
+     * @param AccountType <p>账户类型</p><p>枚举值：</p><ul><li>DOMESTIC： 国内站</li><li>INTERNATIONAL： 国际站</li></ul>
+     */
+    public void setAccountType(String AccountType) {
+        this.AccountType = AccountType;
     }
 
     public CrossBorderCompliance() {
@@ -681,6 +704,9 @@ public class CrossBorderCompliance extends AbstractModel {
         if (source.WhiteListFlag != null) {
             this.WhiteListFlag = new Boolean(source.WhiteListFlag);
         }
+        if (source.AccountType != null) {
+            this.AccountType = new String(source.AccountType);
+        }
     }
 
 
@@ -713,6 +739,7 @@ public class CrossBorderCompliance extends AbstractModel {
         this.setParamSimple(map, prefix + "LegalPersonId", this.LegalPersonId);
         this.setParamSimple(map, prefix + "LegalPersonIdCard", this.LegalPersonIdCard);
         this.setParamSimple(map, prefix + "WhiteListFlag", this.WhiteListFlag);
+        this.setParamSimple(map, prefix + "AccountType", this.AccountType);
 
     }
 }

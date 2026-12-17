@@ -87,6 +87,13 @@ public class SubmitMultimodalDocParseJobRequest extends AbstractModel {
     private Boolean EnableTableCellCoord;
 
     /**
+    * <p>Markdown文件中图片返回的形式。仅当ResultType=2或9时生效。</p><ul><li>0:markdown中图片以链接+文本内容返回。</li><li>1:markdown中图片以链接形式返回。</li><li>2:markdown中图片以图片中提取的文本内容返回。</li></ul><p>默认值：0</p>
+    */
+    @SerializedName("MarkdownImageResponseType")
+    @Expose
+    private Long MarkdownImageResponseType;
+
+    /**
      * Get <p>支持解析的文件类型。取值：</p><ul><li>1：PDF 文档</li><li>2：Word 文档（.doc/.docx）</li><li>3：PPT 演示文稿（.ppt/.pptx）</li><li>4：Excel 表格（.xls/.xlsx）</li><li>5：Markdown 文档（.md）</li><li>6：纯文本文件（.txt）</li><li>7：图片文件（.png/.jpg/.jpeg 等）</li><li>8：WPS 文档<br>支持的文件大小：PDF/WORD/PPT 支持 500M 且 300 页。</li></ul> 
      * @return FileType <p>支持解析的文件类型。取值：</p><ul><li>1：PDF 文档</li><li>2：Word 文档（.doc/.docx）</li><li>3：PPT 演示文稿（.ppt/.pptx）</li><li>4：Excel 表格（.xls/.xlsx）</li><li>5：Markdown 文档（.md）</li><li>6：纯文本文件（.txt）</li><li>7：图片文件（.png/.jpg/.jpeg 等）</li><li>8：WPS 文档<br>支持的文件大小：PDF/WORD/PPT 支持 500M 且 300 页。</li></ul>
      */
@@ -230,6 +237,22 @@ public class SubmitMultimodalDocParseJobRequest extends AbstractModel {
         this.EnableTableCellCoord = EnableTableCellCoord;
     }
 
+    /**
+     * Get <p>Markdown文件中图片返回的形式。仅当ResultType=2或9时生效。</p><ul><li>0:markdown中图片以链接+文本内容返回。</li><li>1:markdown中图片以链接形式返回。</li><li>2:markdown中图片以图片中提取的文本内容返回。</li></ul><p>默认值：0</p> 
+     * @return MarkdownImageResponseType <p>Markdown文件中图片返回的形式。仅当ResultType=2或9时生效。</p><ul><li>0:markdown中图片以链接+文本内容返回。</li><li>1:markdown中图片以链接形式返回。</li><li>2:markdown中图片以图片中提取的文本内容返回。</li></ul><p>默认值：0</p>
+     */
+    public Long getMarkdownImageResponseType() {
+        return this.MarkdownImageResponseType;
+    }
+
+    /**
+     * Set <p>Markdown文件中图片返回的形式。仅当ResultType=2或9时生效。</p><ul><li>0:markdown中图片以链接+文本内容返回。</li><li>1:markdown中图片以链接形式返回。</li><li>2:markdown中图片以图片中提取的文本内容返回。</li></ul><p>默认值：0</p>
+     * @param MarkdownImageResponseType <p>Markdown文件中图片返回的形式。仅当ResultType=2或9时生效。</p><ul><li>0:markdown中图片以链接+文本内容返回。</li><li>1:markdown中图片以链接形式返回。</li><li>2:markdown中图片以图片中提取的文本内容返回。</li></ul><p>默认值：0</p>
+     */
+    public void setMarkdownImageResponseType(Long MarkdownImageResponseType) {
+        this.MarkdownImageResponseType = MarkdownImageResponseType;
+    }
+
     public SubmitMultimodalDocParseJobRequest() {
     }
 
@@ -265,6 +288,9 @@ public class SubmitMultimodalDocParseJobRequest extends AbstractModel {
         if (source.EnableTableCellCoord != null) {
             this.EnableTableCellCoord = new Boolean(source.EnableTableCellCoord);
         }
+        if (source.MarkdownImageResponseType != null) {
+            this.MarkdownImageResponseType = new Long(source.MarkdownImageResponseType);
+        }
     }
 
 
@@ -281,6 +307,7 @@ public class SubmitMultimodalDocParseJobRequest extends AbstractModel {
         this.setParamSimple(map, prefix + "FileEndPageNumber", this.FileEndPageNumber);
         this.setParamSimple(map, prefix + "TaskType", this.TaskType);
         this.setParamSimple(map, prefix + "EnableTableCellCoord", this.EnableTableCellCoord);
+        this.setParamSimple(map, prefix + "MarkdownImageResponseType", this.MarkdownImageResponseType);
 
     }
 }

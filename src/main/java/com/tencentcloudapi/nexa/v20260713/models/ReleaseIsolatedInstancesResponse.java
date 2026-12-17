@@ -32,7 +32,7 @@ public class ReleaseIsolatedInstancesResponse extends AbstractModel {
     private String [] SuccessInstanceIds;
 
     /**
-    * <p>解隔离失败的实例ID列表，当前实现仅在数据库更新报错时计入；实例不存在或状态不满足时更新 0 行，仍会计入成功列表</p>
+    * <p>解隔离失败的实例ID列表，包含实例不存在、状态不是 isolated（更新 0 行）以及数据库更新报错的情况</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("FailedInstanceIds")
@@ -67,9 +67,9 @@ public class ReleaseIsolatedInstancesResponse extends AbstractModel {
     }
 
     /**
-     * Get <p>解隔离失败的实例ID列表，当前实现仅在数据库更新报错时计入；实例不存在或状态不满足时更新 0 行，仍会计入成功列表</p>
+     * Get <p>解隔离失败的实例ID列表，包含实例不存在、状态不是 isolated（更新 0 行）以及数据库更新报错的情况</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return FailedInstanceIds <p>解隔离失败的实例ID列表，当前实现仅在数据库更新报错时计入；实例不存在或状态不满足时更新 0 行，仍会计入成功列表</p>
+     * @return FailedInstanceIds <p>解隔离失败的实例ID列表，包含实例不存在、状态不是 isolated（更新 0 行）以及数据库更新报错的情况</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public String [] getFailedInstanceIds() {
@@ -77,9 +77,9 @@ public class ReleaseIsolatedInstancesResponse extends AbstractModel {
     }
 
     /**
-     * Set <p>解隔离失败的实例ID列表，当前实现仅在数据库更新报错时计入；实例不存在或状态不满足时更新 0 行，仍会计入成功列表</p>
+     * Set <p>解隔离失败的实例ID列表，包含实例不存在、状态不是 isolated（更新 0 行）以及数据库更新报错的情况</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param FailedInstanceIds <p>解隔离失败的实例ID列表，当前实现仅在数据库更新报错时计入；实例不存在或状态不满足时更新 0 行，仍会计入成功列表</p>
+     * @param FailedInstanceIds <p>解隔离失败的实例ID列表，包含实例不存在、状态不是 isolated（更新 0 行）以及数据库更新报错的情况</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setFailedInstanceIds(String [] FailedInstanceIds) {

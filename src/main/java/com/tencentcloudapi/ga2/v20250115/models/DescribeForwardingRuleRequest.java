@@ -45,14 +45,14 @@ public class DescribeForwardingRuleRequest extends AbstractModel {
     private String ForwardingPolicyId;
 
     /**
-    * <p>偏移量，默认为0。</p>
+    * <p>偏移量</p><p>默认值：0</p>
     */
     @SerializedName("Offset")
     @Expose
     private Long Offset;
 
     /**
-    * <p>返回数量，默认为20，最大值为200。</p>
+    * <p>返回数量</p><p>取值范围：[0, 200]</p><p>默认值：20</p>
     */
     @SerializedName("Limit")
     @Expose
@@ -114,32 +114,32 @@ public class DescribeForwardingRuleRequest extends AbstractModel {
     }
 
     /**
-     * Get <p>偏移量，默认为0。</p> 
-     * @return Offset <p>偏移量，默认为0。</p>
+     * Get <p>偏移量</p><p>默认值：0</p> 
+     * @return Offset <p>偏移量</p><p>默认值：0</p>
      */
     public Long getOffset() {
         return this.Offset;
     }
 
     /**
-     * Set <p>偏移量，默认为0。</p>
-     * @param Offset <p>偏移量，默认为0。</p>
+     * Set <p>偏移量</p><p>默认值：0</p>
+     * @param Offset <p>偏移量</p><p>默认值：0</p>
      */
     public void setOffset(Long Offset) {
         this.Offset = Offset;
     }
 
     /**
-     * Get <p>返回数量，默认为20，最大值为200。</p> 
-     * @return Limit <p>返回数量，默认为20，最大值为200。</p>
+     * Get <p>返回数量</p><p>取值范围：[0, 200]</p><p>默认值：20</p> 
+     * @return Limit <p>返回数量</p><p>取值范围：[0, 200]</p><p>默认值：20</p>
      */
     public Long getLimit() {
         return this.Limit;
     }
 
     /**
-     * Set <p>返回数量，默认为20，最大值为200。</p>
-     * @param Limit <p>返回数量，默认为20，最大值为200。</p>
+     * Set <p>返回数量</p><p>取值范围：[0, 200]</p><p>默认值：20</p>
+     * @param Limit <p>返回数量</p><p>取值范围：[0, 200]</p><p>默认值：20</p>
      */
     public void setLimit(Long Limit) {
         this.Limit = Limit;

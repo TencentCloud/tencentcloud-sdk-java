@@ -24,138 +24,141 @@ import java.util.HashMap;
 public class PGroupRuleInfo extends AbstractModel {
 
     /**
-    * 规则ID
+    * <p>规则ID</p>
     */
     @SerializedName("RuleId")
     @Expose
     private String RuleId;
 
     /**
-    * 允许访问的客户端IP
+    * <p>允许访问的客户端IP</p>
     */
     @SerializedName("AuthClientIp")
     @Expose
     private String AuthClientIp;
 
     /**
-    * 读写权限, ro为只读，rw为读写
+    * <p>读写权限, ro为只读，rw为读写</p>
     */
     @SerializedName("RWPermission")
     @Expose
     private String RWPermission;
 
     /**
-    * all_squash：所有访问用户（含 root 用户）都会被映射为匿名用户或用户组。
-no_all_squash：所有访问用户（含 root 用户）均保持原有的 UID/GID 信息。
-root_squash：将来访的 root 用户映射为匿名用户或用户组，非 root 用户保持原有的 UID/GID 信息。
-no_root_squash：与 no_all_squash 效果一致，所有访问用户（含 root 用户）均保持原有的 UID/GID 信息
-
+    * <p>all_squash：所有访问用户（含 root 用户）都会被映射为匿名用户或用户组。<br>no_all_squash：所有访问用户（含 root 用户）均保持原有的 UID/GID 信息。<br>root_squash：将来访的 root 用户映射为匿名用户或用户组，非 root 用户保持原有的 UID/GID 信息。<br>no_root_squash：与 no_all_squash 效果一致，所有访问用户（含 root 用户）均保持原有的 UID/GID 信息</p>
     */
     @SerializedName("UserPermission")
     @Expose
     private String UserPermission;
 
     /**
-    * 规则优先级，1-100。 其中 1 为最高，100为最低
+    * <p>规则优先级，1-100。 其中 1 为最高，100为最低</p>
     */
     @SerializedName("Priority")
     @Expose
     private Long Priority;
 
     /**
-     * Get 规则ID 
-     * @return RuleId 规则ID
+    * <p>权限组规则备注描述</p><p>参数格式：1-255个字符</p>
+    */
+    @SerializedName("RuleDescription")
+    @Expose
+    private String RuleDescription;
+
+    /**
+     * Get <p>规则ID</p> 
+     * @return RuleId <p>规则ID</p>
      */
     public String getRuleId() {
         return this.RuleId;
     }
 
     /**
-     * Set 规则ID
-     * @param RuleId 规则ID
+     * Set <p>规则ID</p>
+     * @param RuleId <p>规则ID</p>
      */
     public void setRuleId(String RuleId) {
         this.RuleId = RuleId;
     }
 
     /**
-     * Get 允许访问的客户端IP 
-     * @return AuthClientIp 允许访问的客户端IP
+     * Get <p>允许访问的客户端IP</p> 
+     * @return AuthClientIp <p>允许访问的客户端IP</p>
      */
     public String getAuthClientIp() {
         return this.AuthClientIp;
     }
 
     /**
-     * Set 允许访问的客户端IP
-     * @param AuthClientIp 允许访问的客户端IP
+     * Set <p>允许访问的客户端IP</p>
+     * @param AuthClientIp <p>允许访问的客户端IP</p>
      */
     public void setAuthClientIp(String AuthClientIp) {
         this.AuthClientIp = AuthClientIp;
     }
 
     /**
-     * Get 读写权限, ro为只读，rw为读写 
-     * @return RWPermission 读写权限, ro为只读，rw为读写
+     * Get <p>读写权限, ro为只读，rw为读写</p> 
+     * @return RWPermission <p>读写权限, ro为只读，rw为读写</p>
      */
     public String getRWPermission() {
         return this.RWPermission;
     }
 
     /**
-     * Set 读写权限, ro为只读，rw为读写
-     * @param RWPermission 读写权限, ro为只读，rw为读写
+     * Set <p>读写权限, ro为只读，rw为读写</p>
+     * @param RWPermission <p>读写权限, ro为只读，rw为读写</p>
      */
     public void setRWPermission(String RWPermission) {
         this.RWPermission = RWPermission;
     }
 
     /**
-     * Get all_squash：所有访问用户（含 root 用户）都会被映射为匿名用户或用户组。
-no_all_squash：所有访问用户（含 root 用户）均保持原有的 UID/GID 信息。
-root_squash：将来访的 root 用户映射为匿名用户或用户组，非 root 用户保持原有的 UID/GID 信息。
-no_root_squash：与 no_all_squash 效果一致，所有访问用户（含 root 用户）均保持原有的 UID/GID 信息
- 
-     * @return UserPermission all_squash：所有访问用户（含 root 用户）都会被映射为匿名用户或用户组。
-no_all_squash：所有访问用户（含 root 用户）均保持原有的 UID/GID 信息。
-root_squash：将来访的 root 用户映射为匿名用户或用户组，非 root 用户保持原有的 UID/GID 信息。
-no_root_squash：与 no_all_squash 效果一致，所有访问用户（含 root 用户）均保持原有的 UID/GID 信息
-
+     * Get <p>all_squash：所有访问用户（含 root 用户）都会被映射为匿名用户或用户组。<br>no_all_squash：所有访问用户（含 root 用户）均保持原有的 UID/GID 信息。<br>root_squash：将来访的 root 用户映射为匿名用户或用户组，非 root 用户保持原有的 UID/GID 信息。<br>no_root_squash：与 no_all_squash 效果一致，所有访问用户（含 root 用户）均保持原有的 UID/GID 信息</p> 
+     * @return UserPermission <p>all_squash：所有访问用户（含 root 用户）都会被映射为匿名用户或用户组。<br>no_all_squash：所有访问用户（含 root 用户）均保持原有的 UID/GID 信息。<br>root_squash：将来访的 root 用户映射为匿名用户或用户组，非 root 用户保持原有的 UID/GID 信息。<br>no_root_squash：与 no_all_squash 效果一致，所有访问用户（含 root 用户）均保持原有的 UID/GID 信息</p>
      */
     public String getUserPermission() {
         return this.UserPermission;
     }
 
     /**
-     * Set all_squash：所有访问用户（含 root 用户）都会被映射为匿名用户或用户组。
-no_all_squash：所有访问用户（含 root 用户）均保持原有的 UID/GID 信息。
-root_squash：将来访的 root 用户映射为匿名用户或用户组，非 root 用户保持原有的 UID/GID 信息。
-no_root_squash：与 no_all_squash 效果一致，所有访问用户（含 root 用户）均保持原有的 UID/GID 信息
-
-     * @param UserPermission all_squash：所有访问用户（含 root 用户）都会被映射为匿名用户或用户组。
-no_all_squash：所有访问用户（含 root 用户）均保持原有的 UID/GID 信息。
-root_squash：将来访的 root 用户映射为匿名用户或用户组，非 root 用户保持原有的 UID/GID 信息。
-no_root_squash：与 no_all_squash 效果一致，所有访问用户（含 root 用户）均保持原有的 UID/GID 信息
-
+     * Set <p>all_squash：所有访问用户（含 root 用户）都会被映射为匿名用户或用户组。<br>no_all_squash：所有访问用户（含 root 用户）均保持原有的 UID/GID 信息。<br>root_squash：将来访的 root 用户映射为匿名用户或用户组，非 root 用户保持原有的 UID/GID 信息。<br>no_root_squash：与 no_all_squash 效果一致，所有访问用户（含 root 用户）均保持原有的 UID/GID 信息</p>
+     * @param UserPermission <p>all_squash：所有访问用户（含 root 用户）都会被映射为匿名用户或用户组。<br>no_all_squash：所有访问用户（含 root 用户）均保持原有的 UID/GID 信息。<br>root_squash：将来访的 root 用户映射为匿名用户或用户组，非 root 用户保持原有的 UID/GID 信息。<br>no_root_squash：与 no_all_squash 效果一致，所有访问用户（含 root 用户）均保持原有的 UID/GID 信息</p>
      */
     public void setUserPermission(String UserPermission) {
         this.UserPermission = UserPermission;
     }
 
     /**
-     * Get 规则优先级，1-100。 其中 1 为最高，100为最低 
-     * @return Priority 规则优先级，1-100。 其中 1 为最高，100为最低
+     * Get <p>规则优先级，1-100。 其中 1 为最高，100为最低</p> 
+     * @return Priority <p>规则优先级，1-100。 其中 1 为最高，100为最低</p>
      */
     public Long getPriority() {
         return this.Priority;
     }
 
     /**
-     * Set 规则优先级，1-100。 其中 1 为最高，100为最低
-     * @param Priority 规则优先级，1-100。 其中 1 为最高，100为最低
+     * Set <p>规则优先级，1-100。 其中 1 为最高，100为最低</p>
+     * @param Priority <p>规则优先级，1-100。 其中 1 为最高，100为最低</p>
      */
     public void setPriority(Long Priority) {
         this.Priority = Priority;
+    }
+
+    /**
+     * Get <p>权限组规则备注描述</p><p>参数格式：1-255个字符</p> 
+     * @return RuleDescription <p>权限组规则备注描述</p><p>参数格式：1-255个字符</p>
+     */
+    public String getRuleDescription() {
+        return this.RuleDescription;
+    }
+
+    /**
+     * Set <p>权限组规则备注描述</p><p>参数格式：1-255个字符</p>
+     * @param RuleDescription <p>权限组规则备注描述</p><p>参数格式：1-255个字符</p>
+     */
+    public void setRuleDescription(String RuleDescription) {
+        this.RuleDescription = RuleDescription;
     }
 
     public PGroupRuleInfo() {
@@ -181,6 +184,9 @@ no_root_squash：与 no_all_squash 效果一致，所有访问用户（含 root 
         if (source.Priority != null) {
             this.Priority = new Long(source.Priority);
         }
+        if (source.RuleDescription != null) {
+            this.RuleDescription = new String(source.RuleDescription);
+        }
     }
 
 
@@ -193,6 +199,7 @@ no_root_squash：与 no_all_squash 效果一致，所有访问用户（含 root 
         this.setParamSimple(map, prefix + "RWPermission", this.RWPermission);
         this.setParamSimple(map, prefix + "UserPermission", this.UserPermission);
         this.setParamSimple(map, prefix + "Priority", this.Priority);
+        this.setParamSimple(map, prefix + "RuleDescription", this.RuleDescription);
 
     }
 }

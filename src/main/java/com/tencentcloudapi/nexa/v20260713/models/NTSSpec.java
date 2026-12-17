@@ -24,115 +24,115 @@ import java.util.HashMap;
 public class NTSSpec extends AbstractModel {
 
     /**
-    * <p>是否启用 NTS 传输服务。注意：创建流程按 NTS 结构是否存在判断，传入本结构即启用，本字段当前不参与判断。</p>
+    * 是否启用NTS传输服务
     */
     @SerializedName("Enable")
     @Expose
     private Boolean Enable;
 
     /**
-    * <p>ntsmaster 与 nts 组件共用的 CPU 核数，单位：核。</p>
+    * CPU核数（ntsmaster 与 nts 组件共用）
     */
     @SerializedName("Cpu")
     @Expose
     private Long Cpu;
 
     /**
-    * <p>ntsmaster 与 nts 组件共用的内存大小，单位：GB。</p>
+    * 内存大小(GB)（ntsmaster 与 nts 组件共用）
     */
     @SerializedName("Memory")
     @Expose
     private Long Memory;
 
     /**
-    * <p>nts 组件的节点数，单位：个；ntsmaster 固定 2 节点，由系统分配，不占用本字段。</p>
+    * nts 组件节点数（ntsmaster 固定 2 节点）
     */
     @SerializedName("NodeCount")
     @Expose
     private Long NodeCount;
 
     /**
-    * <p>各 NTS 组件的磁盘容量，单位：GB；不传时使用默认值 20GB。NTS 挂盘只存日志，盘型固定为 CLOUD_SSD，不对外提供。</p>
+    * 磁盘大小(GB)，不传时使用默认值
     */
     @SerializedName("DiskSize")
     @Expose
     private Long DiskSize;
 
     /**
-     * Get <p>是否启用 NTS 传输服务。注意：创建流程按 NTS 结构是否存在判断，传入本结构即启用，本字段当前不参与判断。</p> 
-     * @return Enable <p>是否启用 NTS 传输服务。注意：创建流程按 NTS 结构是否存在判断，传入本结构即启用，本字段当前不参与判断。</p>
+     * Get 是否启用NTS传输服务 
+     * @return Enable 是否启用NTS传输服务
      */
     public Boolean getEnable() {
         return this.Enable;
     }
 
     /**
-     * Set <p>是否启用 NTS 传输服务。注意：创建流程按 NTS 结构是否存在判断，传入本结构即启用，本字段当前不参与判断。</p>
-     * @param Enable <p>是否启用 NTS 传输服务。注意：创建流程按 NTS 结构是否存在判断，传入本结构即启用，本字段当前不参与判断。</p>
+     * Set 是否启用NTS传输服务
+     * @param Enable 是否启用NTS传输服务
      */
     public void setEnable(Boolean Enable) {
         this.Enable = Enable;
     }
 
     /**
-     * Get <p>ntsmaster 与 nts 组件共用的 CPU 核数，单位：核。</p> 
-     * @return Cpu <p>ntsmaster 与 nts 组件共用的 CPU 核数，单位：核。</p>
+     * Get CPU核数（ntsmaster 与 nts 组件共用） 
+     * @return Cpu CPU核数（ntsmaster 与 nts 组件共用）
      */
     public Long getCpu() {
         return this.Cpu;
     }
 
     /**
-     * Set <p>ntsmaster 与 nts 组件共用的 CPU 核数，单位：核。</p>
-     * @param Cpu <p>ntsmaster 与 nts 组件共用的 CPU 核数，单位：核。</p>
+     * Set CPU核数（ntsmaster 与 nts 组件共用）
+     * @param Cpu CPU核数（ntsmaster 与 nts 组件共用）
      */
     public void setCpu(Long Cpu) {
         this.Cpu = Cpu;
     }
 
     /**
-     * Get <p>ntsmaster 与 nts 组件共用的内存大小，单位：GB。</p> 
-     * @return Memory <p>ntsmaster 与 nts 组件共用的内存大小，单位：GB。</p>
+     * Get 内存大小(GB)（ntsmaster 与 nts 组件共用） 
+     * @return Memory 内存大小(GB)（ntsmaster 与 nts 组件共用）
      */
     public Long getMemory() {
         return this.Memory;
     }
 
     /**
-     * Set <p>ntsmaster 与 nts 组件共用的内存大小，单位：GB。</p>
-     * @param Memory <p>ntsmaster 与 nts 组件共用的内存大小，单位：GB。</p>
+     * Set 内存大小(GB)（ntsmaster 与 nts 组件共用）
+     * @param Memory 内存大小(GB)（ntsmaster 与 nts 组件共用）
      */
     public void setMemory(Long Memory) {
         this.Memory = Memory;
     }
 
     /**
-     * Get <p>nts 组件的节点数，单位：个；ntsmaster 固定 2 节点，由系统分配，不占用本字段。</p> 
-     * @return NodeCount <p>nts 组件的节点数，单位：个；ntsmaster 固定 2 节点，由系统分配，不占用本字段。</p>
+     * Get nts 组件节点数（ntsmaster 固定 2 节点） 
+     * @return NodeCount nts 组件节点数（ntsmaster 固定 2 节点）
      */
     public Long getNodeCount() {
         return this.NodeCount;
     }
 
     /**
-     * Set <p>nts 组件的节点数，单位：个；ntsmaster 固定 2 节点，由系统分配，不占用本字段。</p>
-     * @param NodeCount <p>nts 组件的节点数，单位：个；ntsmaster 固定 2 节点，由系统分配，不占用本字段。</p>
+     * Set nts 组件节点数（ntsmaster 固定 2 节点）
+     * @param NodeCount nts 组件节点数（ntsmaster 固定 2 节点）
      */
     public void setNodeCount(Long NodeCount) {
         this.NodeCount = NodeCount;
     }
 
     /**
-     * Get <p>各 NTS 组件的磁盘容量，单位：GB；不传时使用默认值 20GB。NTS 挂盘只存日志，盘型固定为 CLOUD_SSD，不对外提供。</p> 
-     * @return DiskSize <p>各 NTS 组件的磁盘容量，单位：GB；不传时使用默认值 20GB。NTS 挂盘只存日志，盘型固定为 CLOUD_SSD，不对外提供。</p>
+     * Get 磁盘大小(GB)，不传时使用默认值 
+     * @return DiskSize 磁盘大小(GB)，不传时使用默认值
      */
     public Long getDiskSize() {
         return this.DiskSize;
     }
 
     /**
-     * Set <p>各 NTS 组件的磁盘容量，单位：GB；不传时使用默认值 20GB。NTS 挂盘只存日志，盘型固定为 CLOUD_SSD，不对外提供。</p>
-     * @param DiskSize <p>各 NTS 组件的磁盘容量，单位：GB；不传时使用默认值 20GB。NTS 挂盘只存日志，盘型固定为 CLOUD_SSD，不对外提供。</p>
+     * Set 磁盘大小(GB)，不传时使用默认值
+     * @param DiskSize 磁盘大小(GB)，不传时使用默认值
      */
     public void setDiskSize(Long DiskSize) {
         this.DiskSize = DiskSize;

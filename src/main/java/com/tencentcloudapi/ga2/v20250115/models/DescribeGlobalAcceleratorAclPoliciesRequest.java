@@ -31,14 +31,14 @@ public class DescribeGlobalAcceleratorAclPoliciesRequest extends AbstractModel {
     private String GlobalAcceleratorId;
 
     /**
-    * <p>偏移量。默认值为0。</p>
+    * <p>偏移量</p><p>默认值：0</p>
     */
     @SerializedName("Offset")
     @Expose
     private Long Offset;
 
     /**
-    * <p>返回数量，默认值为20，最大值为200。</p>
+    * <p>返回数量</p><p>入参限制：取值范围：[1, 200]</p><p>默认值：20</p>
     */
     @SerializedName("Limit")
     @Expose
@@ -61,32 +61,32 @@ public class DescribeGlobalAcceleratorAclPoliciesRequest extends AbstractModel {
     }
 
     /**
-     * Get <p>偏移量。默认值为0。</p> 
-     * @return Offset <p>偏移量。默认值为0。</p>
+     * Get <p>偏移量</p><p>默认值：0</p> 
+     * @return Offset <p>偏移量</p><p>默认值：0</p>
      */
     public Long getOffset() {
         return this.Offset;
     }
 
     /**
-     * Set <p>偏移量。默认值为0。</p>
-     * @param Offset <p>偏移量。默认值为0。</p>
+     * Set <p>偏移量</p><p>默认值：0</p>
+     * @param Offset <p>偏移量</p><p>默认值：0</p>
      */
     public void setOffset(Long Offset) {
         this.Offset = Offset;
     }
 
     /**
-     * Get <p>返回数量，默认值为20，最大值为200。</p> 
-     * @return Limit <p>返回数量，默认值为20，最大值为200。</p>
+     * Get <p>返回数量</p><p>入参限制：取值范围：[1, 200]</p><p>默认值：20</p> 
+     * @return Limit <p>返回数量</p><p>入参限制：取值范围：[1, 200]</p><p>默认值：20</p>
      */
     public String getLimit() {
         return this.Limit;
     }
 
     /**
-     * Set <p>返回数量，默认值为20，最大值为200。</p>
-     * @param Limit <p>返回数量，默认值为20，最大值为200。</p>
+     * Set <p>返回数量</p><p>入参限制：取值范围：[1, 200]</p><p>默认值：20</p>
+     * @param Limit <p>返回数量</p><p>入参限制：取值范围：[1, 200]</p><p>默认值：20</p>
      */
     public void setLimit(String Limit) {
         this.Limit = Limit;

@@ -24,23 +24,23 @@ import java.util.HashMap;
 public class DescribeTokenPlanRequest extends AbstractModel {
 
     /**
-    * 套餐 ID。可通过 DescribeTokenPlanList 接口获取。
+    * <p>套餐 ID。可通过 DescribeTokenPlanList 接口获取。</p>
     */
     @SerializedName("TeamId")
     @Expose
     private String TeamId;
 
     /**
-     * Get 套餐 ID。可通过 DescribeTokenPlanList 接口获取。 
-     * @return TeamId 套餐 ID。可通过 DescribeTokenPlanList 接口获取。
+     * Get <p>套餐 ID。可通过 DescribeTokenPlanList 接口获取。</p> 
+     * @return TeamId <p>套餐 ID。可通过 DescribeTokenPlanList 接口获取。</p>
      */
     public String getTeamId() {
         return this.TeamId;
     }
 
     /**
-     * Set 套餐 ID。可通过 DescribeTokenPlanList 接口获取。
-     * @param TeamId 套餐 ID。可通过 DescribeTokenPlanList 接口获取。
+     * Set <p>套餐 ID。可通过 DescribeTokenPlanList 接口获取。</p>
+     * @param TeamId <p>套餐 ID。可通过 DescribeTokenPlanList 接口获取。</p>
      */
     public void setTeamId(String TeamId) {
         this.TeamId = TeamId;

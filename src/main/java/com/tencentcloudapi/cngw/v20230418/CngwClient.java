@@ -142,6 +142,17 @@ public class CngwClient extends AbstractClient{
     }
 
     /**
+     *创建AI网关模型访问组。
+     * @param req CreateAIGWMAGRequest
+     * @return CreateAIGWMAGResponse
+     * @throws TencentCloudSDKException
+     */
+    public CreateAIGWMAGResponse CreateAIGWMAG(CreateAIGWMAGRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "CreateAIGWMAG", CreateAIGWMAGResponse.class);
+    }
+
+    /**
      *创建AI网关配额
 
 支持消费者和消费者组配额。组配额要求网关版本不低于 3.9.8、组处于 active 且不是系统未分组节点；允许超过上下级预算建议保存。
@@ -197,6 +208,17 @@ public class CngwClient extends AbstractClient{
     public CreateCloudNativeAPIGatewayLLMModelAPIResponse CreateCloudNativeAPIGatewayLLMModelAPI(CreateCloudNativeAPIGatewayLLMModelAPIRequest req) throws TencentCloudSDKException{
         req.setSkipSign(false);
         return this.internalRequest(req, "CreateCloudNativeAPIGatewayLLMModelAPI", CreateCloudNativeAPIGatewayLLMModelAPIResponse.class);
+    }
+
+    /**
+     *创建AI网关模型单价配置
+     * @param req CreateCloudNativeAPIGatewayLLMModelPriceRequest
+     * @return CreateCloudNativeAPIGatewayLLMModelPriceResponse
+     * @throws TencentCloudSDKException
+     */
+    public CreateCloudNativeAPIGatewayLLMModelPriceResponse CreateCloudNativeAPIGatewayLLMModelPrice(CreateCloudNativeAPIGatewayLLMModelPriceRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "CreateCloudNativeAPIGatewayLLMModelPrice", CreateCloudNativeAPIGatewayLLMModelPriceResponse.class);
     }
 
     /**
@@ -281,6 +303,17 @@ public class CngwClient extends AbstractClient{
     }
 
     /**
+     *删除AI网关模型访问组。
+     * @param req DeleteAIGWMAGRequest
+     * @return DeleteAIGWMAGResponse
+     * @throws TencentCloudSDKException
+     */
+    public DeleteAIGWMAGResponse DeleteAIGWMAG(DeleteAIGWMAGRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DeleteAIGWMAG", DeleteAIGWMAGResponse.class);
+    }
+
+    /**
      *删除AI网关配额
 
 按规则 Id 删除 Consumer 或 ConsumerGroup 配额；组织失效后仍可删除其规则。成功无业务 Result 字段。
@@ -359,6 +392,17 @@ public class CngwClient extends AbstractClient{
     public DeleteCloudNativeAPIGatewayLLMModelAPIResponse DeleteCloudNativeAPIGatewayLLMModelAPI(DeleteCloudNativeAPIGatewayLLMModelAPIRequest req) throws TencentCloudSDKException{
         req.setSkipSign(false);
         return this.internalRequest(req, "DeleteCloudNativeAPIGatewayLLMModelAPI", DeleteCloudNativeAPIGatewayLLMModelAPIResponse.class);
+    }
+
+    /**
+     *删除AI网关LLM模型单价配置
+     * @param req DeleteCloudNativeAPIGatewayLLMModelPriceRequest
+     * @return DeleteCloudNativeAPIGatewayLLMModelPriceResponse
+     * @throws TencentCloudSDKException
+     */
+    public DeleteCloudNativeAPIGatewayLLMModelPriceResponse DeleteCloudNativeAPIGatewayLLMModelPrice(DeleteCloudNativeAPIGatewayLLMModelPriceRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DeleteCloudNativeAPIGatewayLLMModelPrice", DeleteCloudNativeAPIGatewayLLMModelPriceResponse.class);
     }
 
     /**
@@ -530,6 +574,39 @@ public class CngwClient extends AbstractClient{
     }
 
     /**
+     *查询已启用且当前引擎兼容的多模态模型计费目录，用于选择模型、计价单位及固定计费项。
+     * @param req DescribeAIGWLLMModelBillingCatalogsRequest
+     * @return DescribeAIGWLLMModelBillingCatalogsResponse
+     * @throws TencentCloudSDKException
+     */
+    public DescribeAIGWLLMModelBillingCatalogsResponse DescribeAIGWLLMModelBillingCatalogs(DescribeAIGWLLMModelBillingCatalogsRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DescribeAIGWLLMModelBillingCatalogs", DescribeAIGWLLMModelBillingCatalogsResponse.class);
+    }
+
+    /**
+     *查询模型访问组详情。
+     * @param req DescribeAIGWMAGRequest
+     * @return DescribeAIGWMAGResponse
+     * @throws TencentCloudSDKException
+     */
+    public DescribeAIGWMAGResponse DescribeAIGWMAG(DescribeAIGWMAGRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DescribeAIGWMAG", DescribeAIGWMAGResponse.class);
+    }
+
+    /**
+     *查询模型访问组列表。
+     * @param req DescribeAIGWMAGListRequest
+     * @return DescribeAIGWMAGListResponse
+     * @throws TencentCloudSDKException
+     */
+    public DescribeAIGWMAGListResponse DescribeAIGWMAGList(DescribeAIGWMAGListRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DescribeAIGWMAGList", DescribeAIGWMAGListResponse.class);
+    }
+
+    /**
      *查询云原生网关服务和路由列表
      * @param req DescribeCNGWServicesWithRoutesRequest
      * @return DescribeCNGWServicesWithRoutesResponse
@@ -667,6 +744,17 @@ public class CngwClient extends AbstractClient{
     public DescribeCloudNativeAPIGatewayLLMModelAPIsResponse DescribeCloudNativeAPIGatewayLLMModelAPIs(DescribeCloudNativeAPIGatewayLLMModelAPIsRequest req) throws TencentCloudSDKException{
         req.setSkipSign(false);
         return this.internalRequest(req, "DescribeCloudNativeAPIGatewayLLMModelAPIs", DescribeCloudNativeAPIGatewayLLMModelAPIsResponse.class);
+    }
+
+    /**
+     *查询 AI 网关LLM模型单价列表
+     * @param req DescribeCloudNativeAPIGatewayLLMModelPriceListRequest
+     * @return DescribeCloudNativeAPIGatewayLLMModelPriceListResponse
+     * @throws TencentCloudSDKException
+     */
+    public DescribeCloudNativeAPIGatewayLLMModelPriceListResponse DescribeCloudNativeAPIGatewayLLMModelPriceList(DescribeCloudNativeAPIGatewayLLMModelPriceListRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DescribeCloudNativeAPIGatewayLLMModelPriceList", DescribeCloudNativeAPIGatewayLLMModelPriceListResponse.class);
     }
 
     /**
@@ -921,6 +1009,17 @@ public class CngwClient extends AbstractClient{
     }
 
     /**
+     *修改AI网关模型访问组。
+     * @param req ModifyAIGWMAGRequest
+     * @return ModifyAIGWMAGResponse
+     * @throws TencentCloudSDKException
+     */
+    public ModifyAIGWMAGResponse ModifyAIGWMAG(ModifyAIGWMAGRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "ModifyAIGWMAG", ModifyAIGWMAGResponse.class);
+    }
+
+    /**
      *修改AI网关配额
 
 根据规则 Id 修改，不能更换资源绑定。除 GatewayId、Id 外均可选；仅停用时可清理失效组规则。ConsumerGroup 只支持 Reject，修改规则不强校验上下级分配预算。
@@ -975,6 +1074,17 @@ public class CngwClient extends AbstractClient{
     public ModifyCloudNativeAPIGatewayLLMModelAPIResponse ModifyCloudNativeAPIGatewayLLMModelAPI(ModifyCloudNativeAPIGatewayLLMModelAPIRequest req) throws TencentCloudSDKException{
         req.setSkipSign(false);
         return this.internalRequest(req, "ModifyCloudNativeAPIGatewayLLMModelAPI", ModifyCloudNativeAPIGatewayLLMModelAPIResponse.class);
+    }
+
+    /**
+     *修改 LLM 模型单价配置
+     * @param req ModifyCloudNativeAPIGatewayLLMModelPriceRequest
+     * @return ModifyCloudNativeAPIGatewayLLMModelPriceResponse
+     * @throws TencentCloudSDKException
+     */
+    public ModifyCloudNativeAPIGatewayLLMModelPriceResponse ModifyCloudNativeAPIGatewayLLMModelPrice(ModifyCloudNativeAPIGatewayLLMModelPriceRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "ModifyCloudNativeAPIGatewayLLMModelPrice", ModifyCloudNativeAPIGatewayLLMModelPriceResponse.class);
     }
 
     /**

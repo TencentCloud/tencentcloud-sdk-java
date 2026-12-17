@@ -38,18 +38,74 @@ public class InvokeAISearchServiceRequest extends AbstractModel {
     private String DeviceName;
 
     /**
-    * <p>自然语言查询</p>
+    * <p>用户输入的自然语言检索文本</p>
     */
     @SerializedName("Query")
     @Expose
     private String Query;
 
     /**
-    * <p>搜索结果总结的语言类型，支持的类型有：en-US、zh-CN、id-ID、th-TH</p>
+    * <p>是否需要返回搜索结果的总结文本</p><p>枚举值：</p><ul><li>true： 返回搜索结果总结（默认）</li><li>false： 不返回搜索结果总结</li></ul><p>默认值：true</p><p>开启该功能会略微增大响应时延</p>
+    */
+    @SerializedName("EnableSummary")
+    @Expose
+    private Boolean EnableSummary;
+
+    /**
+    * <p>搜索结果总结的语言类型</p><p>枚举值：</p><ul><li>zh-CN： 简体中文</li><li>en-US： 英语</li><li>id-ID： 印度尼西亚语</li><li>th-TH： 泰语</li></ul>
     */
     @SerializedName("SummaryLang")
     @Expose
     private String SummaryLang;
+
+    /**
+    * <p>搜索模式</p><p>枚举值：</p><ul><li>1： 高级搜索（默认）</li><li>2： 快速搜索（响应速度更快，但精度低于高级搜索）</li></ul><p>默认值：1</p>
+    */
+    @SerializedName("SearchMode")
+    @Expose
+    private Long SearchMode;
+
+    /**
+    * <p>时区</p><p>参数格式：填写符合 IANA 标准的时区，例如：Asia/Shanghai、Asia/Bangkok</p><p>默认值：Asia/Shanghai</p>
+    */
+    @SerializedName("TimeZone")
+    @Expose
+    private String TimeZone;
+
+    /**
+    * <p>搜索范围的开始时间 UNIX 时间戳</p><p>单位：毫秒</p>
+    */
+    @SerializedName("StartTimeMs")
+    @Expose
+    private Long StartTimeMs;
+
+    /**
+    * <p>搜索范围的结束时间 UNIX 时间戳</p><p>单位：毫秒</p>
+    */
+    @SerializedName("EndTimeMs")
+    @Expose
+    private Long EndTimeMs;
+
+    /**
+    * <p>搜索结果的排序方式</p><p>枚举值：</p><ul><li>CORRELATION： 按相关性（默认）</li><li>TIME_ASC： 按时间升序</li><li>TIME_DESC： 按时间降序</li></ul><p>默认值：CORRELATION</p>
+    */
+    @SerializedName("Order")
+    @Expose
+    private String Order;
+
+    /**
+    * <p>最终输出的结果条数</p><p>非语义类型的检索意图（例如仅时间条件的 Query “昨天的视频”），最多返回 1000 条；语义类型的检索意图，最多返回 100 条。设置 Limit 不影响搜索结果总结中体现的实际检索到的结果数。</p>
+    */
+    @SerializedName("Limit")
+    @Expose
+    private Long Limit;
+
+    /**
+    * <p>是否输出原始任务信息</p>
+    */
+    @SerializedName("WithTaskInfo")
+    @Expose
+    private Boolean WithTaskInfo;
 
     /**
     * <p>通道ID</p>
@@ -59,74 +115,18 @@ public class InvokeAISearchServiceRequest extends AbstractModel {
     private Long ChannelId;
 
     /**
-    * <p>是否需要返回总结，默认为True；  开启后会加大接口响应时长</p>
-    */
-    @SerializedName("EnableSummary")
-    @Expose
-    private Boolean EnableSummary;
-
-    /**
-    * <p>开始时间。</p><p>注：</p><ol><li>单位为毫秒（ms）</li><li>如果同时指定了StartTimeMs与EndTimeMs，时间区间不能大于7天；如果只指定其中一个（例如只指定StartTimeMs，则查询自StartTimeMs后1天内的数据， 反之EndTimeMs也一样）</li><li>只要指定了其中一个参数，接口则会忽略Query参数中关于时间的描述；（例如Query为&quot;过去三天关于猫咪的视频&quot;， 则会将&quot;过去三天忽略&quot;）</li></ol>
-    */
-    @SerializedName("StartTimeMs")
-    @Expose
-    private Long StartTimeMs;
-
-    /**
-    * <p>结束时间。</p><p>注：</p><ol><li>单位为毫秒（ms）</li><li>如果同时指定了StartTimeMs与EndTimeMs，时间区间不能大于7天；如果只指定其中一个（例如只指定StartTimeMs，则查询自StartTimeMs后1天内的数据， 反之EndTimeMs也一样）</li><li>只要指定了其中一个参数，接口则会忽略Query参数中关于时间的描述；（例如Query为&quot;过去三天关于猫咪的视频&quot;， 则会将&quot;过去三天忽略&quot;）</li></ol>
-    */
-    @SerializedName("EndTimeMs")
-    @Expose
-    private Long EndTimeMs;
-
-    /**
-    * <p>时区。默认值：Asia/Shanghai</p><p>注：<br>符合iana标准 https://www.iana.org/time-zones，例如Asia/Shanghai、Asia/Bangkok</p>
-    */
-    @SerializedName("TimeZone")
-    @Expose
-    private String TimeZone;
-
-    /**
-    * <p>取值为1表示高级搜索，取值为2表示简单搜索，默认为1</p>
-    */
-    @SerializedName("SearchMode")
-    @Expose
-    private Long SearchMode;
-
-    /**
-    * <p>最终输出的条数；仅当SearchMode为2时支持自定义设置，默认为50</p>
-    */
-    @SerializedName("Limit")
-    @Expose
-    private Long Limit;
-
-    /**
-    * <p>向量搜索的相似度搜索半径，取值范围[-1, 1]；仅当SearchMode为2时支持自定义设置，默认为0.5</p>
+    * <p>向量搜索的相似度搜索半径</p><p>此参数已废弃</p>
     */
     @SerializedName("VectorSearchRadius")
     @Expose
     private Float VectorSearchRadius;
 
     /**
-    * <p>指定向量搜索最相似的 Top K；仅当SearchMode为2时支持自定义设置，默认为100</p>
+    * <p>指定向量搜索最相似的 Top K</p><p>此参数已废弃</p>
     */
     @SerializedName("VectorSearchTopK")
     @Expose
     private Long VectorSearchTopK;
-
-    /**
-    * <p>搜索结果的排序方式，可选值：</p><ul><li><code>CORRELATION</code>：按相关性（默认）</li><li><code>TIME_ASC</code>：按时间升序</li><li><code>TIME_DESC</code>：按时间降序</li></ul>
-    */
-    @SerializedName("Order")
-    @Expose
-    private String Order;
-
-    /**
-    * <p>是否输出原始任务信息</p>
-    */
-    @SerializedName("WithTaskInfo")
-    @Expose
-    private Boolean WithTaskInfo;
 
     /**
      * Get <p>产品ID</p> 
@@ -161,35 +161,163 @@ public class InvokeAISearchServiceRequest extends AbstractModel {
     }
 
     /**
-     * Get <p>自然语言查询</p> 
-     * @return Query <p>自然语言查询</p>
+     * Get <p>用户输入的自然语言检索文本</p> 
+     * @return Query <p>用户输入的自然语言检索文本</p>
      */
     public String getQuery() {
         return this.Query;
     }
 
     /**
-     * Set <p>自然语言查询</p>
-     * @param Query <p>自然语言查询</p>
+     * Set <p>用户输入的自然语言检索文本</p>
+     * @param Query <p>用户输入的自然语言检索文本</p>
      */
     public void setQuery(String Query) {
         this.Query = Query;
     }
 
     /**
-     * Get <p>搜索结果总结的语言类型，支持的类型有：en-US、zh-CN、id-ID、th-TH</p> 
-     * @return SummaryLang <p>搜索结果总结的语言类型，支持的类型有：en-US、zh-CN、id-ID、th-TH</p>
+     * Get <p>是否需要返回搜索结果的总结文本</p><p>枚举值：</p><ul><li>true： 返回搜索结果总结（默认）</li><li>false： 不返回搜索结果总结</li></ul><p>默认值：true</p><p>开启该功能会略微增大响应时延</p> 
+     * @return EnableSummary <p>是否需要返回搜索结果的总结文本</p><p>枚举值：</p><ul><li>true： 返回搜索结果总结（默认）</li><li>false： 不返回搜索结果总结</li></ul><p>默认值：true</p><p>开启该功能会略微增大响应时延</p>
+     */
+    public Boolean getEnableSummary() {
+        return this.EnableSummary;
+    }
+
+    /**
+     * Set <p>是否需要返回搜索结果的总结文本</p><p>枚举值：</p><ul><li>true： 返回搜索结果总结（默认）</li><li>false： 不返回搜索结果总结</li></ul><p>默认值：true</p><p>开启该功能会略微增大响应时延</p>
+     * @param EnableSummary <p>是否需要返回搜索结果的总结文本</p><p>枚举值：</p><ul><li>true： 返回搜索结果总结（默认）</li><li>false： 不返回搜索结果总结</li></ul><p>默认值：true</p><p>开启该功能会略微增大响应时延</p>
+     */
+    public void setEnableSummary(Boolean EnableSummary) {
+        this.EnableSummary = EnableSummary;
+    }
+
+    /**
+     * Get <p>搜索结果总结的语言类型</p><p>枚举值：</p><ul><li>zh-CN： 简体中文</li><li>en-US： 英语</li><li>id-ID： 印度尼西亚语</li><li>th-TH： 泰语</li></ul> 
+     * @return SummaryLang <p>搜索结果总结的语言类型</p><p>枚举值：</p><ul><li>zh-CN： 简体中文</li><li>en-US： 英语</li><li>id-ID： 印度尼西亚语</li><li>th-TH： 泰语</li></ul>
      */
     public String getSummaryLang() {
         return this.SummaryLang;
     }
 
     /**
-     * Set <p>搜索结果总结的语言类型，支持的类型有：en-US、zh-CN、id-ID、th-TH</p>
-     * @param SummaryLang <p>搜索结果总结的语言类型，支持的类型有：en-US、zh-CN、id-ID、th-TH</p>
+     * Set <p>搜索结果总结的语言类型</p><p>枚举值：</p><ul><li>zh-CN： 简体中文</li><li>en-US： 英语</li><li>id-ID： 印度尼西亚语</li><li>th-TH： 泰语</li></ul>
+     * @param SummaryLang <p>搜索结果总结的语言类型</p><p>枚举值：</p><ul><li>zh-CN： 简体中文</li><li>en-US： 英语</li><li>id-ID： 印度尼西亚语</li><li>th-TH： 泰语</li></ul>
      */
     public void setSummaryLang(String SummaryLang) {
         this.SummaryLang = SummaryLang;
+    }
+
+    /**
+     * Get <p>搜索模式</p><p>枚举值：</p><ul><li>1： 高级搜索（默认）</li><li>2： 快速搜索（响应速度更快，但精度低于高级搜索）</li></ul><p>默认值：1</p> 
+     * @return SearchMode <p>搜索模式</p><p>枚举值：</p><ul><li>1： 高级搜索（默认）</li><li>2： 快速搜索（响应速度更快，但精度低于高级搜索）</li></ul><p>默认值：1</p>
+     */
+    public Long getSearchMode() {
+        return this.SearchMode;
+    }
+
+    /**
+     * Set <p>搜索模式</p><p>枚举值：</p><ul><li>1： 高级搜索（默认）</li><li>2： 快速搜索（响应速度更快，但精度低于高级搜索）</li></ul><p>默认值：1</p>
+     * @param SearchMode <p>搜索模式</p><p>枚举值：</p><ul><li>1： 高级搜索（默认）</li><li>2： 快速搜索（响应速度更快，但精度低于高级搜索）</li></ul><p>默认值：1</p>
+     */
+    public void setSearchMode(Long SearchMode) {
+        this.SearchMode = SearchMode;
+    }
+
+    /**
+     * Get <p>时区</p><p>参数格式：填写符合 IANA 标准的时区，例如：Asia/Shanghai、Asia/Bangkok</p><p>默认值：Asia/Shanghai</p> 
+     * @return TimeZone <p>时区</p><p>参数格式：填写符合 IANA 标准的时区，例如：Asia/Shanghai、Asia/Bangkok</p><p>默认值：Asia/Shanghai</p>
+     */
+    public String getTimeZone() {
+        return this.TimeZone;
+    }
+
+    /**
+     * Set <p>时区</p><p>参数格式：填写符合 IANA 标准的时区，例如：Asia/Shanghai、Asia/Bangkok</p><p>默认值：Asia/Shanghai</p>
+     * @param TimeZone <p>时区</p><p>参数格式：填写符合 IANA 标准的时区，例如：Asia/Shanghai、Asia/Bangkok</p><p>默认值：Asia/Shanghai</p>
+     */
+    public void setTimeZone(String TimeZone) {
+        this.TimeZone = TimeZone;
+    }
+
+    /**
+     * Get <p>搜索范围的开始时间 UNIX 时间戳</p><p>单位：毫秒</p> 
+     * @return StartTimeMs <p>搜索范围的开始时间 UNIX 时间戳</p><p>单位：毫秒</p>
+     */
+    public Long getStartTimeMs() {
+        return this.StartTimeMs;
+    }
+
+    /**
+     * Set <p>搜索范围的开始时间 UNIX 时间戳</p><p>单位：毫秒</p>
+     * @param StartTimeMs <p>搜索范围的开始时间 UNIX 时间戳</p><p>单位：毫秒</p>
+     */
+    public void setStartTimeMs(Long StartTimeMs) {
+        this.StartTimeMs = StartTimeMs;
+    }
+
+    /**
+     * Get <p>搜索范围的结束时间 UNIX 时间戳</p><p>单位：毫秒</p> 
+     * @return EndTimeMs <p>搜索范围的结束时间 UNIX 时间戳</p><p>单位：毫秒</p>
+     */
+    public Long getEndTimeMs() {
+        return this.EndTimeMs;
+    }
+
+    /**
+     * Set <p>搜索范围的结束时间 UNIX 时间戳</p><p>单位：毫秒</p>
+     * @param EndTimeMs <p>搜索范围的结束时间 UNIX 时间戳</p><p>单位：毫秒</p>
+     */
+    public void setEndTimeMs(Long EndTimeMs) {
+        this.EndTimeMs = EndTimeMs;
+    }
+
+    /**
+     * Get <p>搜索结果的排序方式</p><p>枚举值：</p><ul><li>CORRELATION： 按相关性（默认）</li><li>TIME_ASC： 按时间升序</li><li>TIME_DESC： 按时间降序</li></ul><p>默认值：CORRELATION</p> 
+     * @return Order <p>搜索结果的排序方式</p><p>枚举值：</p><ul><li>CORRELATION： 按相关性（默认）</li><li>TIME_ASC： 按时间升序</li><li>TIME_DESC： 按时间降序</li></ul><p>默认值：CORRELATION</p>
+     */
+    public String getOrder() {
+        return this.Order;
+    }
+
+    /**
+     * Set <p>搜索结果的排序方式</p><p>枚举值：</p><ul><li>CORRELATION： 按相关性（默认）</li><li>TIME_ASC： 按时间升序</li><li>TIME_DESC： 按时间降序</li></ul><p>默认值：CORRELATION</p>
+     * @param Order <p>搜索结果的排序方式</p><p>枚举值：</p><ul><li>CORRELATION： 按相关性（默认）</li><li>TIME_ASC： 按时间升序</li><li>TIME_DESC： 按时间降序</li></ul><p>默认值：CORRELATION</p>
+     */
+    public void setOrder(String Order) {
+        this.Order = Order;
+    }
+
+    /**
+     * Get <p>最终输出的结果条数</p><p>非语义类型的检索意图（例如仅时间条件的 Query “昨天的视频”），最多返回 1000 条；语义类型的检索意图，最多返回 100 条。设置 Limit 不影响搜索结果总结中体现的实际检索到的结果数。</p> 
+     * @return Limit <p>最终输出的结果条数</p><p>非语义类型的检索意图（例如仅时间条件的 Query “昨天的视频”），最多返回 1000 条；语义类型的检索意图，最多返回 100 条。设置 Limit 不影响搜索结果总结中体现的实际检索到的结果数。</p>
+     */
+    public Long getLimit() {
+        return this.Limit;
+    }
+
+    /**
+     * Set <p>最终输出的结果条数</p><p>非语义类型的检索意图（例如仅时间条件的 Query “昨天的视频”），最多返回 1000 条；语义类型的检索意图，最多返回 100 条。设置 Limit 不影响搜索结果总结中体现的实际检索到的结果数。</p>
+     * @param Limit <p>最终输出的结果条数</p><p>非语义类型的检索意图（例如仅时间条件的 Query “昨天的视频”），最多返回 1000 条；语义类型的检索意图，最多返回 100 条。设置 Limit 不影响搜索结果总结中体现的实际检索到的结果数。</p>
+     */
+    public void setLimit(Long Limit) {
+        this.Limit = Limit;
+    }
+
+    /**
+     * Get <p>是否输出原始任务信息</p> 
+     * @return WithTaskInfo <p>是否输出原始任务信息</p>
+     */
+    public Boolean getWithTaskInfo() {
+        return this.WithTaskInfo;
+    }
+
+    /**
+     * Set <p>是否输出原始任务信息</p>
+     * @param WithTaskInfo <p>是否输出原始任务信息</p>
+     */
+    public void setWithTaskInfo(Boolean WithTaskInfo) {
+        this.WithTaskInfo = WithTaskInfo;
     }
 
     /**
@@ -209,163 +337,35 @@ public class InvokeAISearchServiceRequest extends AbstractModel {
     }
 
     /**
-     * Get <p>是否需要返回总结，默认为True；  开启后会加大接口响应时长</p> 
-     * @return EnableSummary <p>是否需要返回总结，默认为True；  开启后会加大接口响应时长</p>
-     */
-    public Boolean getEnableSummary() {
-        return this.EnableSummary;
-    }
-
-    /**
-     * Set <p>是否需要返回总结，默认为True；  开启后会加大接口响应时长</p>
-     * @param EnableSummary <p>是否需要返回总结，默认为True；  开启后会加大接口响应时长</p>
-     */
-    public void setEnableSummary(Boolean EnableSummary) {
-        this.EnableSummary = EnableSummary;
-    }
-
-    /**
-     * Get <p>开始时间。</p><p>注：</p><ol><li>单位为毫秒（ms）</li><li>如果同时指定了StartTimeMs与EndTimeMs，时间区间不能大于7天；如果只指定其中一个（例如只指定StartTimeMs，则查询自StartTimeMs后1天内的数据， 反之EndTimeMs也一样）</li><li>只要指定了其中一个参数，接口则会忽略Query参数中关于时间的描述；（例如Query为&quot;过去三天关于猫咪的视频&quot;， 则会将&quot;过去三天忽略&quot;）</li></ol> 
-     * @return StartTimeMs <p>开始时间。</p><p>注：</p><ol><li>单位为毫秒（ms）</li><li>如果同时指定了StartTimeMs与EndTimeMs，时间区间不能大于7天；如果只指定其中一个（例如只指定StartTimeMs，则查询自StartTimeMs后1天内的数据， 反之EndTimeMs也一样）</li><li>只要指定了其中一个参数，接口则会忽略Query参数中关于时间的描述；（例如Query为&quot;过去三天关于猫咪的视频&quot;， 则会将&quot;过去三天忽略&quot;）</li></ol>
-     */
-    public Long getStartTimeMs() {
-        return this.StartTimeMs;
-    }
-
-    /**
-     * Set <p>开始时间。</p><p>注：</p><ol><li>单位为毫秒（ms）</li><li>如果同时指定了StartTimeMs与EndTimeMs，时间区间不能大于7天；如果只指定其中一个（例如只指定StartTimeMs，则查询自StartTimeMs后1天内的数据， 反之EndTimeMs也一样）</li><li>只要指定了其中一个参数，接口则会忽略Query参数中关于时间的描述；（例如Query为&quot;过去三天关于猫咪的视频&quot;， 则会将&quot;过去三天忽略&quot;）</li></ol>
-     * @param StartTimeMs <p>开始时间。</p><p>注：</p><ol><li>单位为毫秒（ms）</li><li>如果同时指定了StartTimeMs与EndTimeMs，时间区间不能大于7天；如果只指定其中一个（例如只指定StartTimeMs，则查询自StartTimeMs后1天内的数据， 反之EndTimeMs也一样）</li><li>只要指定了其中一个参数，接口则会忽略Query参数中关于时间的描述；（例如Query为&quot;过去三天关于猫咪的视频&quot;， 则会将&quot;过去三天忽略&quot;）</li></ol>
-     */
-    public void setStartTimeMs(Long StartTimeMs) {
-        this.StartTimeMs = StartTimeMs;
-    }
-
-    /**
-     * Get <p>结束时间。</p><p>注：</p><ol><li>单位为毫秒（ms）</li><li>如果同时指定了StartTimeMs与EndTimeMs，时间区间不能大于7天；如果只指定其中一个（例如只指定StartTimeMs，则查询自StartTimeMs后1天内的数据， 反之EndTimeMs也一样）</li><li>只要指定了其中一个参数，接口则会忽略Query参数中关于时间的描述；（例如Query为&quot;过去三天关于猫咪的视频&quot;， 则会将&quot;过去三天忽略&quot;）</li></ol> 
-     * @return EndTimeMs <p>结束时间。</p><p>注：</p><ol><li>单位为毫秒（ms）</li><li>如果同时指定了StartTimeMs与EndTimeMs，时间区间不能大于7天；如果只指定其中一个（例如只指定StartTimeMs，则查询自StartTimeMs后1天内的数据， 反之EndTimeMs也一样）</li><li>只要指定了其中一个参数，接口则会忽略Query参数中关于时间的描述；（例如Query为&quot;过去三天关于猫咪的视频&quot;， 则会将&quot;过去三天忽略&quot;）</li></ol>
-     */
-    public Long getEndTimeMs() {
-        return this.EndTimeMs;
-    }
-
-    /**
-     * Set <p>结束时间。</p><p>注：</p><ol><li>单位为毫秒（ms）</li><li>如果同时指定了StartTimeMs与EndTimeMs，时间区间不能大于7天；如果只指定其中一个（例如只指定StartTimeMs，则查询自StartTimeMs后1天内的数据， 反之EndTimeMs也一样）</li><li>只要指定了其中一个参数，接口则会忽略Query参数中关于时间的描述；（例如Query为&quot;过去三天关于猫咪的视频&quot;， 则会将&quot;过去三天忽略&quot;）</li></ol>
-     * @param EndTimeMs <p>结束时间。</p><p>注：</p><ol><li>单位为毫秒（ms）</li><li>如果同时指定了StartTimeMs与EndTimeMs，时间区间不能大于7天；如果只指定其中一个（例如只指定StartTimeMs，则查询自StartTimeMs后1天内的数据， 反之EndTimeMs也一样）</li><li>只要指定了其中一个参数，接口则会忽略Query参数中关于时间的描述；（例如Query为&quot;过去三天关于猫咪的视频&quot;， 则会将&quot;过去三天忽略&quot;）</li></ol>
-     */
-    public void setEndTimeMs(Long EndTimeMs) {
-        this.EndTimeMs = EndTimeMs;
-    }
-
-    /**
-     * Get <p>时区。默认值：Asia/Shanghai</p><p>注：<br>符合iana标准 https://www.iana.org/time-zones，例如Asia/Shanghai、Asia/Bangkok</p> 
-     * @return TimeZone <p>时区。默认值：Asia/Shanghai</p><p>注：<br>符合iana标准 https://www.iana.org/time-zones，例如Asia/Shanghai、Asia/Bangkok</p>
-     */
-    public String getTimeZone() {
-        return this.TimeZone;
-    }
-
-    /**
-     * Set <p>时区。默认值：Asia/Shanghai</p><p>注：<br>符合iana标准 https://www.iana.org/time-zones，例如Asia/Shanghai、Asia/Bangkok</p>
-     * @param TimeZone <p>时区。默认值：Asia/Shanghai</p><p>注：<br>符合iana标准 https://www.iana.org/time-zones，例如Asia/Shanghai、Asia/Bangkok</p>
-     */
-    public void setTimeZone(String TimeZone) {
-        this.TimeZone = TimeZone;
-    }
-
-    /**
-     * Get <p>取值为1表示高级搜索，取值为2表示简单搜索，默认为1</p> 
-     * @return SearchMode <p>取值为1表示高级搜索，取值为2表示简单搜索，默认为1</p>
-     */
-    public Long getSearchMode() {
-        return this.SearchMode;
-    }
-
-    /**
-     * Set <p>取值为1表示高级搜索，取值为2表示简单搜索，默认为1</p>
-     * @param SearchMode <p>取值为1表示高级搜索，取值为2表示简单搜索，默认为1</p>
-     */
-    public void setSearchMode(Long SearchMode) {
-        this.SearchMode = SearchMode;
-    }
-
-    /**
-     * Get <p>最终输出的条数；仅当SearchMode为2时支持自定义设置，默认为50</p> 
-     * @return Limit <p>最终输出的条数；仅当SearchMode为2时支持自定义设置，默认为50</p>
-     */
-    public Long getLimit() {
-        return this.Limit;
-    }
-
-    /**
-     * Set <p>最终输出的条数；仅当SearchMode为2时支持自定义设置，默认为50</p>
-     * @param Limit <p>最终输出的条数；仅当SearchMode为2时支持自定义设置，默认为50</p>
-     */
-    public void setLimit(Long Limit) {
-        this.Limit = Limit;
-    }
-
-    /**
-     * Get <p>向量搜索的相似度搜索半径，取值范围[-1, 1]；仅当SearchMode为2时支持自定义设置，默认为0.5</p> 
-     * @return VectorSearchRadius <p>向量搜索的相似度搜索半径，取值范围[-1, 1]；仅当SearchMode为2时支持自定义设置，默认为0.5</p>
+     * Get <p>向量搜索的相似度搜索半径</p><p>此参数已废弃</p> 
+     * @return VectorSearchRadius <p>向量搜索的相似度搜索半径</p><p>此参数已废弃</p>
      */
     public Float getVectorSearchRadius() {
         return this.VectorSearchRadius;
     }
 
     /**
-     * Set <p>向量搜索的相似度搜索半径，取值范围[-1, 1]；仅当SearchMode为2时支持自定义设置，默认为0.5</p>
-     * @param VectorSearchRadius <p>向量搜索的相似度搜索半径，取值范围[-1, 1]；仅当SearchMode为2时支持自定义设置，默认为0.5</p>
+     * Set <p>向量搜索的相似度搜索半径</p><p>此参数已废弃</p>
+     * @param VectorSearchRadius <p>向量搜索的相似度搜索半径</p><p>此参数已废弃</p>
      */
     public void setVectorSearchRadius(Float VectorSearchRadius) {
         this.VectorSearchRadius = VectorSearchRadius;
     }
 
     /**
-     * Get <p>指定向量搜索最相似的 Top K；仅当SearchMode为2时支持自定义设置，默认为100</p> 
-     * @return VectorSearchTopK <p>指定向量搜索最相似的 Top K；仅当SearchMode为2时支持自定义设置，默认为100</p>
+     * Get <p>指定向量搜索最相似的 Top K</p><p>此参数已废弃</p> 
+     * @return VectorSearchTopK <p>指定向量搜索最相似的 Top K</p><p>此参数已废弃</p>
      */
     public Long getVectorSearchTopK() {
         return this.VectorSearchTopK;
     }
 
     /**
-     * Set <p>指定向量搜索最相似的 Top K；仅当SearchMode为2时支持自定义设置，默认为100</p>
-     * @param VectorSearchTopK <p>指定向量搜索最相似的 Top K；仅当SearchMode为2时支持自定义设置，默认为100</p>
+     * Set <p>指定向量搜索最相似的 Top K</p><p>此参数已废弃</p>
+     * @param VectorSearchTopK <p>指定向量搜索最相似的 Top K</p><p>此参数已废弃</p>
      */
     public void setVectorSearchTopK(Long VectorSearchTopK) {
         this.VectorSearchTopK = VectorSearchTopK;
-    }
-
-    /**
-     * Get <p>搜索结果的排序方式，可选值：</p><ul><li><code>CORRELATION</code>：按相关性（默认）</li><li><code>TIME_ASC</code>：按时间升序</li><li><code>TIME_DESC</code>：按时间降序</li></ul> 
-     * @return Order <p>搜索结果的排序方式，可选值：</p><ul><li><code>CORRELATION</code>：按相关性（默认）</li><li><code>TIME_ASC</code>：按时间升序</li><li><code>TIME_DESC</code>：按时间降序</li></ul>
-     */
-    public String getOrder() {
-        return this.Order;
-    }
-
-    /**
-     * Set <p>搜索结果的排序方式，可选值：</p><ul><li><code>CORRELATION</code>：按相关性（默认）</li><li><code>TIME_ASC</code>：按时间升序</li><li><code>TIME_DESC</code>：按时间降序</li></ul>
-     * @param Order <p>搜索结果的排序方式，可选值：</p><ul><li><code>CORRELATION</code>：按相关性（默认）</li><li><code>TIME_ASC</code>：按时间升序</li><li><code>TIME_DESC</code>：按时间降序</li></ul>
-     */
-    public void setOrder(String Order) {
-        this.Order = Order;
-    }
-
-    /**
-     * Get <p>是否输出原始任务信息</p> 
-     * @return WithTaskInfo <p>是否输出原始任务信息</p>
-     */
-    public Boolean getWithTaskInfo() {
-        return this.WithTaskInfo;
-    }
-
-    /**
-     * Set <p>是否输出原始任务信息</p>
-     * @param WithTaskInfo <p>是否输出原始任务信息</p>
-     */
-    public void setWithTaskInfo(Boolean WithTaskInfo) {
-        this.WithTaskInfo = WithTaskInfo;
     }
 
     public InvokeAISearchServiceRequest() {
@@ -385,14 +385,17 @@ public class InvokeAISearchServiceRequest extends AbstractModel {
         if (source.Query != null) {
             this.Query = new String(source.Query);
         }
+        if (source.EnableSummary != null) {
+            this.EnableSummary = new Boolean(source.EnableSummary);
+        }
         if (source.SummaryLang != null) {
             this.SummaryLang = new String(source.SummaryLang);
         }
-        if (source.ChannelId != null) {
-            this.ChannelId = new Long(source.ChannelId);
+        if (source.SearchMode != null) {
+            this.SearchMode = new Long(source.SearchMode);
         }
-        if (source.EnableSummary != null) {
-            this.EnableSummary = new Boolean(source.EnableSummary);
+        if (source.TimeZone != null) {
+            this.TimeZone = new String(source.TimeZone);
         }
         if (source.StartTimeMs != null) {
             this.StartTimeMs = new Long(source.StartTimeMs);
@@ -400,26 +403,23 @@ public class InvokeAISearchServiceRequest extends AbstractModel {
         if (source.EndTimeMs != null) {
             this.EndTimeMs = new Long(source.EndTimeMs);
         }
-        if (source.TimeZone != null) {
-            this.TimeZone = new String(source.TimeZone);
-        }
-        if (source.SearchMode != null) {
-            this.SearchMode = new Long(source.SearchMode);
+        if (source.Order != null) {
+            this.Order = new String(source.Order);
         }
         if (source.Limit != null) {
             this.Limit = new Long(source.Limit);
+        }
+        if (source.WithTaskInfo != null) {
+            this.WithTaskInfo = new Boolean(source.WithTaskInfo);
+        }
+        if (source.ChannelId != null) {
+            this.ChannelId = new Long(source.ChannelId);
         }
         if (source.VectorSearchRadius != null) {
             this.VectorSearchRadius = new Float(source.VectorSearchRadius);
         }
         if (source.VectorSearchTopK != null) {
             this.VectorSearchTopK = new Long(source.VectorSearchTopK);
-        }
-        if (source.Order != null) {
-            this.Order = new String(source.Order);
-        }
-        if (source.WithTaskInfo != null) {
-            this.WithTaskInfo = new Boolean(source.WithTaskInfo);
         }
     }
 
@@ -431,18 +431,18 @@ public class InvokeAISearchServiceRequest extends AbstractModel {
         this.setParamSimple(map, prefix + "ProductId", this.ProductId);
         this.setParamSimple(map, prefix + "DeviceName", this.DeviceName);
         this.setParamSimple(map, prefix + "Query", this.Query);
-        this.setParamSimple(map, prefix + "SummaryLang", this.SummaryLang);
-        this.setParamSimple(map, prefix + "ChannelId", this.ChannelId);
         this.setParamSimple(map, prefix + "EnableSummary", this.EnableSummary);
+        this.setParamSimple(map, prefix + "SummaryLang", this.SummaryLang);
+        this.setParamSimple(map, prefix + "SearchMode", this.SearchMode);
+        this.setParamSimple(map, prefix + "TimeZone", this.TimeZone);
         this.setParamSimple(map, prefix + "StartTimeMs", this.StartTimeMs);
         this.setParamSimple(map, prefix + "EndTimeMs", this.EndTimeMs);
-        this.setParamSimple(map, prefix + "TimeZone", this.TimeZone);
-        this.setParamSimple(map, prefix + "SearchMode", this.SearchMode);
+        this.setParamSimple(map, prefix + "Order", this.Order);
         this.setParamSimple(map, prefix + "Limit", this.Limit);
+        this.setParamSimple(map, prefix + "WithTaskInfo", this.WithTaskInfo);
+        this.setParamSimple(map, prefix + "ChannelId", this.ChannelId);
         this.setParamSimple(map, prefix + "VectorSearchRadius", this.VectorSearchRadius);
         this.setParamSimple(map, prefix + "VectorSearchTopK", this.VectorSearchTopK);
-        this.setParamSimple(map, prefix + "Order", this.Order);
-        this.setParamSimple(map, prefix + "WithTaskInfo", this.WithTaskInfo);
 
     }
 }

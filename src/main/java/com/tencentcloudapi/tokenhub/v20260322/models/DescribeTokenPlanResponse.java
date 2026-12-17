@@ -24,116 +24,144 @@ import java.util.HashMap;
 public class DescribeTokenPlanResponse extends AbstractModel {
 
     /**
-    * 套餐 ID。
+    * <p>套餐 ID。</p>
     */
     @SerializedName("TeamId")
     @Expose
     private String TeamId;
 
     /**
-    * 套餐名称。
+    * <p>套餐名称。</p>
     */
     @SerializedName("Name")
     @Expose
     private String Name;
 
     /**
-    * 主账号 APP ID。
+    * <p>主账号 APP ID。</p>
     */
     @SerializedName("AppId")
     @Expose
     private String AppId;
 
     /**
-    * 主账号 UIN。
+    * <p>主账号 UIN。</p>
     */
     @SerializedName("Uin")
     @Expose
     private String Uin;
 
     /**
-    * 状态。取值：enable（启用）、disable（停用）。
+    * <p>状态。取值：enable（启用）、disable（停用）。</p>
     */
     @SerializedName("Status")
     @Expose
     private String Status;
 
     /**
-    * 关停原因。取值：取值：NORMAL（套餐正常）、ISOLATED（隔离/欠费）、FROZEN（冻结）、EXHAUSTED（额度耗尽）、DESTROYED（已销毁）。
+    * <p>关停原因。取值：取值：NORMAL（套餐正常）、ISOLATED（隔离/欠费）、FROZEN（冻结）、EXHAUSTED（额度耗尽）、DESTROYED（已销毁）。</p>
     */
     @SerializedName("StopReason")
     @Expose
     private String StopReason;
 
     /**
-    * 可创建APIKey 上限。
+    * <p>可创建APIKey 上限。</p>
     */
     @SerializedName("ApiKeyMax")
     @Expose
     private Long ApiKeyMax;
 
     /**
-    * 云计费预付费资源包 ID。
+    * <p>云计费预付费资源包 ID。</p>
     */
     @SerializedName("PrepayResourceID")
     @Expose
     private String PrepayResourceID;
 
     /**
-    * 创建人，子账号创建的套餐将展示子账号UIN。
+    * <p>创建人，子账号创建的套餐将展示子账号UIN。</p>
     */
     @SerializedName("Creator")
     @Expose
     private String Creator;
 
     /**
-    * 创建时间。
+    * <p>创建时间。</p>
     */
     @SerializedName("CreatedAt")
     @Expose
     private String CreatedAt;
 
     /**
-    * 更新时间。
+    * <p>更新时间。</p>
     */
     @SerializedName("UpdatedAt")
     @Expose
     private String UpdatedAt;
 
     /**
-    * 套餐包基本信息
+    * <p>套餐包基本信息</p>
     */
     @SerializedName("PackageInfo")
     @Expose
     private TokenPlanPackageInfo PackageInfo;
 
     /**
-    * 自动续费标识。取值：0（手动续费）、1（自动续费）、2（明确不自动续费）。未绑定预付费资源时不返回。
+    * <p>自动续费标识。取值：0（手动续费）、1（自动续费）、2（明确不自动续费）。未绑定预付费资源时不返回。</p>
     */
     @SerializedName("AutoRenewFlag")
     @Expose
     private Long AutoRenewFlag;
 
     /**
-    * 当前已创建的 API Key 数量
+    * <p>降配预检信息</p>
+    */
+    @SerializedName("DowngradeSpec")
+    @Expose
+    private TokenPlanDowngradeSpec DowngradeSpec;
+
+    /**
+    * <p>当前已创建的 API Key 数量</p>
     */
     @SerializedName("ApiKeyCount")
     @Expose
     private Long ApiKeyCount;
 
     /**
-    * 当前周期 Token 用量明细
+    * <p>当前周期 Token 用量明细</p>
     */
     @SerializedName("TokenSummary")
     @Expose
     private TokenSummary TokenSummary;
 
     /**
-    * 套餐类型。取值：enterprise（企业版专业套餐）、enterprise-auto（企业版轻享套餐）
+    * <p>套餐类型。取值：enterprise（企业版专业套餐）、enterprise-auto（企业版轻享套餐）</p>
     */
     @SerializedName("ProductType")
     @Expose
     private String ProductType;
+
+    /**
+    * <p>套餐规格规则状态。取值：locked（已锁定，用 SpecChargeMin／SpecChargeStep 选档）、legacy（未记录规则，沿用账号配置）、error（读取失败，不得回退账号配置）。</p><p>枚举值：</p><ul><li>locked： 已锁定，用 SpecChargeMin／SpecChargeStep 选档</li><li>legacy： 未记录规则，沿用账号配置</li><li>error： 读取失败，不得回退账号配置</li></ul>
+    */
+    @SerializedName("SpecRuleStatus")
+    @Expose
+    private String SpecRuleStatus;
+
+    /**
+    * <p>套餐购买时可锁定的最低规格，即该套餐可购买的最低积分额度。后续运营调整客户配置不影响本套餐。仅当 SpecRuleStatus 为 locked 时返回。</p><p>单位：积分</p>
+    */
+    @SerializedName("SpecChargeMin")
+    @Expose
+    private Long SpecChargeMin;
+
+    /**
+    * <p>套餐购买时刻锁定的递增步长，即相邻两个合法档位之间的积分差值。后续运营调整客户配置不影响本套餐。仅当 SpecRuleStatus 为 locked 时返回。</p><p>单位：积分</p>
+    */
+    @SerializedName("SpecChargeStep")
+    @Expose
+    private Long SpecChargeStep;
 
     /**
     * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
@@ -143,259 +171,323 @@ public class DescribeTokenPlanResponse extends AbstractModel {
     private String RequestId;
 
     /**
-     * Get 套餐 ID。 
-     * @return TeamId 套餐 ID。
+     * Get <p>套餐 ID。</p> 
+     * @return TeamId <p>套餐 ID。</p>
      */
     public String getTeamId() {
         return this.TeamId;
     }
 
     /**
-     * Set 套餐 ID。
-     * @param TeamId 套餐 ID。
+     * Set <p>套餐 ID。</p>
+     * @param TeamId <p>套餐 ID。</p>
      */
     public void setTeamId(String TeamId) {
         this.TeamId = TeamId;
     }
 
     /**
-     * Get 套餐名称。 
-     * @return Name 套餐名称。
+     * Get <p>套餐名称。</p> 
+     * @return Name <p>套餐名称。</p>
      */
     public String getName() {
         return this.Name;
     }
 
     /**
-     * Set 套餐名称。
-     * @param Name 套餐名称。
+     * Set <p>套餐名称。</p>
+     * @param Name <p>套餐名称。</p>
      */
     public void setName(String Name) {
         this.Name = Name;
     }
 
     /**
-     * Get 主账号 APP ID。 
-     * @return AppId 主账号 APP ID。
+     * Get <p>主账号 APP ID。</p> 
+     * @return AppId <p>主账号 APP ID。</p>
      */
     public String getAppId() {
         return this.AppId;
     }
 
     /**
-     * Set 主账号 APP ID。
-     * @param AppId 主账号 APP ID。
+     * Set <p>主账号 APP ID。</p>
+     * @param AppId <p>主账号 APP ID。</p>
      */
     public void setAppId(String AppId) {
         this.AppId = AppId;
     }
 
     /**
-     * Get 主账号 UIN。 
-     * @return Uin 主账号 UIN。
+     * Get <p>主账号 UIN。</p> 
+     * @return Uin <p>主账号 UIN。</p>
      */
     public String getUin() {
         return this.Uin;
     }
 
     /**
-     * Set 主账号 UIN。
-     * @param Uin 主账号 UIN。
+     * Set <p>主账号 UIN。</p>
+     * @param Uin <p>主账号 UIN。</p>
      */
     public void setUin(String Uin) {
         this.Uin = Uin;
     }
 
     /**
-     * Get 状态。取值：enable（启用）、disable（停用）。 
-     * @return Status 状态。取值：enable（启用）、disable（停用）。
+     * Get <p>状态。取值：enable（启用）、disable（停用）。</p> 
+     * @return Status <p>状态。取值：enable（启用）、disable（停用）。</p>
      */
     public String getStatus() {
         return this.Status;
     }
 
     /**
-     * Set 状态。取值：enable（启用）、disable（停用）。
-     * @param Status 状态。取值：enable（启用）、disable（停用）。
+     * Set <p>状态。取值：enable（启用）、disable（停用）。</p>
+     * @param Status <p>状态。取值：enable（启用）、disable（停用）。</p>
      */
     public void setStatus(String Status) {
         this.Status = Status;
     }
 
     /**
-     * Get 关停原因。取值：取值：NORMAL（套餐正常）、ISOLATED（隔离/欠费）、FROZEN（冻结）、EXHAUSTED（额度耗尽）、DESTROYED（已销毁）。 
-     * @return StopReason 关停原因。取值：取值：NORMAL（套餐正常）、ISOLATED（隔离/欠费）、FROZEN（冻结）、EXHAUSTED（额度耗尽）、DESTROYED（已销毁）。
+     * Get <p>关停原因。取值：取值：NORMAL（套餐正常）、ISOLATED（隔离/欠费）、FROZEN（冻结）、EXHAUSTED（额度耗尽）、DESTROYED（已销毁）。</p> 
+     * @return StopReason <p>关停原因。取值：取值：NORMAL（套餐正常）、ISOLATED（隔离/欠费）、FROZEN（冻结）、EXHAUSTED（额度耗尽）、DESTROYED（已销毁）。</p>
      */
     public String getStopReason() {
         return this.StopReason;
     }
 
     /**
-     * Set 关停原因。取值：取值：NORMAL（套餐正常）、ISOLATED（隔离/欠费）、FROZEN（冻结）、EXHAUSTED（额度耗尽）、DESTROYED（已销毁）。
-     * @param StopReason 关停原因。取值：取值：NORMAL（套餐正常）、ISOLATED（隔离/欠费）、FROZEN（冻结）、EXHAUSTED（额度耗尽）、DESTROYED（已销毁）。
+     * Set <p>关停原因。取值：取值：NORMAL（套餐正常）、ISOLATED（隔离/欠费）、FROZEN（冻结）、EXHAUSTED（额度耗尽）、DESTROYED（已销毁）。</p>
+     * @param StopReason <p>关停原因。取值：取值：NORMAL（套餐正常）、ISOLATED（隔离/欠费）、FROZEN（冻结）、EXHAUSTED（额度耗尽）、DESTROYED（已销毁）。</p>
      */
     public void setStopReason(String StopReason) {
         this.StopReason = StopReason;
     }
 
     /**
-     * Get 可创建APIKey 上限。 
-     * @return ApiKeyMax 可创建APIKey 上限。
+     * Get <p>可创建APIKey 上限。</p> 
+     * @return ApiKeyMax <p>可创建APIKey 上限。</p>
      */
     public Long getApiKeyMax() {
         return this.ApiKeyMax;
     }
 
     /**
-     * Set 可创建APIKey 上限。
-     * @param ApiKeyMax 可创建APIKey 上限。
+     * Set <p>可创建APIKey 上限。</p>
+     * @param ApiKeyMax <p>可创建APIKey 上限。</p>
      */
     public void setApiKeyMax(Long ApiKeyMax) {
         this.ApiKeyMax = ApiKeyMax;
     }
 
     /**
-     * Get 云计费预付费资源包 ID。 
-     * @return PrepayResourceID 云计费预付费资源包 ID。
+     * Get <p>云计费预付费资源包 ID。</p> 
+     * @return PrepayResourceID <p>云计费预付费资源包 ID。</p>
      */
     public String getPrepayResourceID() {
         return this.PrepayResourceID;
     }
 
     /**
-     * Set 云计费预付费资源包 ID。
-     * @param PrepayResourceID 云计费预付费资源包 ID。
+     * Set <p>云计费预付费资源包 ID。</p>
+     * @param PrepayResourceID <p>云计费预付费资源包 ID。</p>
      */
     public void setPrepayResourceID(String PrepayResourceID) {
         this.PrepayResourceID = PrepayResourceID;
     }
 
     /**
-     * Get 创建人，子账号创建的套餐将展示子账号UIN。 
-     * @return Creator 创建人，子账号创建的套餐将展示子账号UIN。
+     * Get <p>创建人，子账号创建的套餐将展示子账号UIN。</p> 
+     * @return Creator <p>创建人，子账号创建的套餐将展示子账号UIN。</p>
      */
     public String getCreator() {
         return this.Creator;
     }
 
     /**
-     * Set 创建人，子账号创建的套餐将展示子账号UIN。
-     * @param Creator 创建人，子账号创建的套餐将展示子账号UIN。
+     * Set <p>创建人，子账号创建的套餐将展示子账号UIN。</p>
+     * @param Creator <p>创建人，子账号创建的套餐将展示子账号UIN。</p>
      */
     public void setCreator(String Creator) {
         this.Creator = Creator;
     }
 
     /**
-     * Get 创建时间。 
-     * @return CreatedAt 创建时间。
+     * Get <p>创建时间。</p> 
+     * @return CreatedAt <p>创建时间。</p>
      */
     public String getCreatedAt() {
         return this.CreatedAt;
     }
 
     /**
-     * Set 创建时间。
-     * @param CreatedAt 创建时间。
+     * Set <p>创建时间。</p>
+     * @param CreatedAt <p>创建时间。</p>
      */
     public void setCreatedAt(String CreatedAt) {
         this.CreatedAt = CreatedAt;
     }
 
     /**
-     * Get 更新时间。 
-     * @return UpdatedAt 更新时间。
+     * Get <p>更新时间。</p> 
+     * @return UpdatedAt <p>更新时间。</p>
      */
     public String getUpdatedAt() {
         return this.UpdatedAt;
     }
 
     /**
-     * Set 更新时间。
-     * @param UpdatedAt 更新时间。
+     * Set <p>更新时间。</p>
+     * @param UpdatedAt <p>更新时间。</p>
      */
     public void setUpdatedAt(String UpdatedAt) {
         this.UpdatedAt = UpdatedAt;
     }
 
     /**
-     * Get 套餐包基本信息 
-     * @return PackageInfo 套餐包基本信息
+     * Get <p>套餐包基本信息</p> 
+     * @return PackageInfo <p>套餐包基本信息</p>
      */
     public TokenPlanPackageInfo getPackageInfo() {
         return this.PackageInfo;
     }
 
     /**
-     * Set 套餐包基本信息
-     * @param PackageInfo 套餐包基本信息
+     * Set <p>套餐包基本信息</p>
+     * @param PackageInfo <p>套餐包基本信息</p>
      */
     public void setPackageInfo(TokenPlanPackageInfo PackageInfo) {
         this.PackageInfo = PackageInfo;
     }
 
     /**
-     * Get 自动续费标识。取值：0（手动续费）、1（自动续费）、2（明确不自动续费）。未绑定预付费资源时不返回。 
-     * @return AutoRenewFlag 自动续费标识。取值：0（手动续费）、1（自动续费）、2（明确不自动续费）。未绑定预付费资源时不返回。
+     * Get <p>自动续费标识。取值：0（手动续费）、1（自动续费）、2（明确不自动续费）。未绑定预付费资源时不返回。</p> 
+     * @return AutoRenewFlag <p>自动续费标识。取值：0（手动续费）、1（自动续费）、2（明确不自动续费）。未绑定预付费资源时不返回。</p>
      */
     public Long getAutoRenewFlag() {
         return this.AutoRenewFlag;
     }
 
     /**
-     * Set 自动续费标识。取值：0（手动续费）、1（自动续费）、2（明确不自动续费）。未绑定预付费资源时不返回。
-     * @param AutoRenewFlag 自动续费标识。取值：0（手动续费）、1（自动续费）、2（明确不自动续费）。未绑定预付费资源时不返回。
+     * Set <p>自动续费标识。取值：0（手动续费）、1（自动续费）、2（明确不自动续费）。未绑定预付费资源时不返回。</p>
+     * @param AutoRenewFlag <p>自动续费标识。取值：0（手动续费）、1（自动续费）、2（明确不自动续费）。未绑定预付费资源时不返回。</p>
      */
     public void setAutoRenewFlag(Long AutoRenewFlag) {
         this.AutoRenewFlag = AutoRenewFlag;
     }
 
     /**
-     * Get 当前已创建的 API Key 数量 
-     * @return ApiKeyCount 当前已创建的 API Key 数量
+     * Get <p>降配预检信息</p> 
+     * @return DowngradeSpec <p>降配预检信息</p>
+     */
+    public TokenPlanDowngradeSpec getDowngradeSpec() {
+        return this.DowngradeSpec;
+    }
+
+    /**
+     * Set <p>降配预检信息</p>
+     * @param DowngradeSpec <p>降配预检信息</p>
+     */
+    public void setDowngradeSpec(TokenPlanDowngradeSpec DowngradeSpec) {
+        this.DowngradeSpec = DowngradeSpec;
+    }
+
+    /**
+     * Get <p>当前已创建的 API Key 数量</p> 
+     * @return ApiKeyCount <p>当前已创建的 API Key 数量</p>
      */
     public Long getApiKeyCount() {
         return this.ApiKeyCount;
     }
 
     /**
-     * Set 当前已创建的 API Key 数量
-     * @param ApiKeyCount 当前已创建的 API Key 数量
+     * Set <p>当前已创建的 API Key 数量</p>
+     * @param ApiKeyCount <p>当前已创建的 API Key 数量</p>
      */
     public void setApiKeyCount(Long ApiKeyCount) {
         this.ApiKeyCount = ApiKeyCount;
     }
 
     /**
-     * Get 当前周期 Token 用量明细 
-     * @return TokenSummary 当前周期 Token 用量明细
+     * Get <p>当前周期 Token 用量明细</p> 
+     * @return TokenSummary <p>当前周期 Token 用量明细</p>
      */
     public TokenSummary getTokenSummary() {
         return this.TokenSummary;
     }
 
     /**
-     * Set 当前周期 Token 用量明细
-     * @param TokenSummary 当前周期 Token 用量明细
+     * Set <p>当前周期 Token 用量明细</p>
+     * @param TokenSummary <p>当前周期 Token 用量明细</p>
      */
     public void setTokenSummary(TokenSummary TokenSummary) {
         this.TokenSummary = TokenSummary;
     }
 
     /**
-     * Get 套餐类型。取值：enterprise（企业版专业套餐）、enterprise-auto（企业版轻享套餐） 
-     * @return ProductType 套餐类型。取值：enterprise（企业版专业套餐）、enterprise-auto（企业版轻享套餐）
+     * Get <p>套餐类型。取值：enterprise（企业版专业套餐）、enterprise-auto（企业版轻享套餐）</p> 
+     * @return ProductType <p>套餐类型。取值：enterprise（企业版专业套餐）、enterprise-auto（企业版轻享套餐）</p>
      */
     public String getProductType() {
         return this.ProductType;
     }
 
     /**
-     * Set 套餐类型。取值：enterprise（企业版专业套餐）、enterprise-auto（企业版轻享套餐）
-     * @param ProductType 套餐类型。取值：enterprise（企业版专业套餐）、enterprise-auto（企业版轻享套餐）
+     * Set <p>套餐类型。取值：enterprise（企业版专业套餐）、enterprise-auto（企业版轻享套餐）</p>
+     * @param ProductType <p>套餐类型。取值：enterprise（企业版专业套餐）、enterprise-auto（企业版轻享套餐）</p>
      */
     public void setProductType(String ProductType) {
         this.ProductType = ProductType;
+    }
+
+    /**
+     * Get <p>套餐规格规则状态。取值：locked（已锁定，用 SpecChargeMin／SpecChargeStep 选档）、legacy（未记录规则，沿用账号配置）、error（读取失败，不得回退账号配置）。</p><p>枚举值：</p><ul><li>locked： 已锁定，用 SpecChargeMin／SpecChargeStep 选档</li><li>legacy： 未记录规则，沿用账号配置</li><li>error： 读取失败，不得回退账号配置</li></ul> 
+     * @return SpecRuleStatus <p>套餐规格规则状态。取值：locked（已锁定，用 SpecChargeMin／SpecChargeStep 选档）、legacy（未记录规则，沿用账号配置）、error（读取失败，不得回退账号配置）。</p><p>枚举值：</p><ul><li>locked： 已锁定，用 SpecChargeMin／SpecChargeStep 选档</li><li>legacy： 未记录规则，沿用账号配置</li><li>error： 读取失败，不得回退账号配置</li></ul>
+     */
+    public String getSpecRuleStatus() {
+        return this.SpecRuleStatus;
+    }
+
+    /**
+     * Set <p>套餐规格规则状态。取值：locked（已锁定，用 SpecChargeMin／SpecChargeStep 选档）、legacy（未记录规则，沿用账号配置）、error（读取失败，不得回退账号配置）。</p><p>枚举值：</p><ul><li>locked： 已锁定，用 SpecChargeMin／SpecChargeStep 选档</li><li>legacy： 未记录规则，沿用账号配置</li><li>error： 读取失败，不得回退账号配置</li></ul>
+     * @param SpecRuleStatus <p>套餐规格规则状态。取值：locked（已锁定，用 SpecChargeMin／SpecChargeStep 选档）、legacy（未记录规则，沿用账号配置）、error（读取失败，不得回退账号配置）。</p><p>枚举值：</p><ul><li>locked： 已锁定，用 SpecChargeMin／SpecChargeStep 选档</li><li>legacy： 未记录规则，沿用账号配置</li><li>error： 读取失败，不得回退账号配置</li></ul>
+     */
+    public void setSpecRuleStatus(String SpecRuleStatus) {
+        this.SpecRuleStatus = SpecRuleStatus;
+    }
+
+    /**
+     * Get <p>套餐购买时可锁定的最低规格，即该套餐可购买的最低积分额度。后续运营调整客户配置不影响本套餐。仅当 SpecRuleStatus 为 locked 时返回。</p><p>单位：积分</p> 
+     * @return SpecChargeMin <p>套餐购买时可锁定的最低规格，即该套餐可购买的最低积分额度。后续运营调整客户配置不影响本套餐。仅当 SpecRuleStatus 为 locked 时返回。</p><p>单位：积分</p>
+     */
+    public Long getSpecChargeMin() {
+        return this.SpecChargeMin;
+    }
+
+    /**
+     * Set <p>套餐购买时可锁定的最低规格，即该套餐可购买的最低积分额度。后续运营调整客户配置不影响本套餐。仅当 SpecRuleStatus 为 locked 时返回。</p><p>单位：积分</p>
+     * @param SpecChargeMin <p>套餐购买时可锁定的最低规格，即该套餐可购买的最低积分额度。后续运营调整客户配置不影响本套餐。仅当 SpecRuleStatus 为 locked 时返回。</p><p>单位：积分</p>
+     */
+    public void setSpecChargeMin(Long SpecChargeMin) {
+        this.SpecChargeMin = SpecChargeMin;
+    }
+
+    /**
+     * Get <p>套餐购买时刻锁定的递增步长，即相邻两个合法档位之间的积分差值。后续运营调整客户配置不影响本套餐。仅当 SpecRuleStatus 为 locked 时返回。</p><p>单位：积分</p> 
+     * @return SpecChargeStep <p>套餐购买时刻锁定的递增步长，即相邻两个合法档位之间的积分差值。后续运营调整客户配置不影响本套餐。仅当 SpecRuleStatus 为 locked 时返回。</p><p>单位：积分</p>
+     */
+    public Long getSpecChargeStep() {
+        return this.SpecChargeStep;
+    }
+
+    /**
+     * Set <p>套餐购买时刻锁定的递增步长，即相邻两个合法档位之间的积分差值。后续运营调整客户配置不影响本套餐。仅当 SpecRuleStatus 为 locked 时返回。</p><p>单位：积分</p>
+     * @param SpecChargeStep <p>套餐购买时刻锁定的递增步长，即相邻两个合法档位之间的积分差值。后续运营调整客户配置不影响本套餐。仅当 SpecRuleStatus 为 locked 时返回。</p><p>单位：积分</p>
+     */
+    public void setSpecChargeStep(Long SpecChargeStep) {
+        this.SpecChargeStep = SpecChargeStep;
     }
 
     /**
@@ -461,6 +553,9 @@ public class DescribeTokenPlanResponse extends AbstractModel {
         if (source.AutoRenewFlag != null) {
             this.AutoRenewFlag = new Long(source.AutoRenewFlag);
         }
+        if (source.DowngradeSpec != null) {
+            this.DowngradeSpec = new TokenPlanDowngradeSpec(source.DowngradeSpec);
+        }
         if (source.ApiKeyCount != null) {
             this.ApiKeyCount = new Long(source.ApiKeyCount);
         }
@@ -469,6 +564,15 @@ public class DescribeTokenPlanResponse extends AbstractModel {
         }
         if (source.ProductType != null) {
             this.ProductType = new String(source.ProductType);
+        }
+        if (source.SpecRuleStatus != null) {
+            this.SpecRuleStatus = new String(source.SpecRuleStatus);
+        }
+        if (source.SpecChargeMin != null) {
+            this.SpecChargeMin = new Long(source.SpecChargeMin);
+        }
+        if (source.SpecChargeStep != null) {
+            this.SpecChargeStep = new Long(source.SpecChargeStep);
         }
         if (source.RequestId != null) {
             this.RequestId = new String(source.RequestId);
@@ -493,9 +597,13 @@ public class DescribeTokenPlanResponse extends AbstractModel {
         this.setParamSimple(map, prefix + "UpdatedAt", this.UpdatedAt);
         this.setParamObj(map, prefix + "PackageInfo.", this.PackageInfo);
         this.setParamSimple(map, prefix + "AutoRenewFlag", this.AutoRenewFlag);
+        this.setParamObj(map, prefix + "DowngradeSpec.", this.DowngradeSpec);
         this.setParamSimple(map, prefix + "ApiKeyCount", this.ApiKeyCount);
         this.setParamObj(map, prefix + "TokenSummary.", this.TokenSummary);
         this.setParamSimple(map, prefix + "ProductType", this.ProductType);
+        this.setParamSimple(map, prefix + "SpecRuleStatus", this.SpecRuleStatus);
+        this.setParamSimple(map, prefix + "SpecChargeMin", this.SpecChargeMin);
+        this.setParamSimple(map, prefix + "SpecChargeStep", this.SpecChargeStep);
         this.setParamSimple(map, prefix + "RequestId", this.RequestId);
 
     }

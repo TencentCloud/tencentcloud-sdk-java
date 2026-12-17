@@ -24,118 +24,141 @@ import java.util.HashMap;
 public class UpdateOrganizationMemberEmailBindRequest extends AbstractModel {
 
     /**
-    * 成员Uin。
+    * <p>成员Uin。</p>
     */
     @SerializedName("MemberUin")
     @Expose
     private Long MemberUin;
 
     /**
-    * 绑定ID。可以通过[DescribeOrganizationMemberEmailBind](https://cloud.tencent.com/document/product/850/93332)获取
+    * <p>绑定ID。可以通过<a href="https://cloud.tencent.com/document/product/850/93332">DescribeOrganizationMemberEmailBind</a>获取</p>
     */
     @SerializedName("BindId")
     @Expose
     private Long BindId;
 
     /**
-    * 邮箱地址。
+    * <p>邮箱地址。</p>
     */
     @SerializedName("Email")
     @Expose
     private String Email;
 
     /**
-    * 国际区号。
+    * <p>国际区号。</p>
     */
     @SerializedName("CountryCode")
     @Expose
     private String CountryCode;
 
     /**
-    * 手机号。
+    * <p>手机号。</p>
     */
     @SerializedName("Phone")
     @Expose
     private String Phone;
 
     /**
-     * Get 成员Uin。 
-     * @return MemberUin 成员Uin。
+    * <p>是否同步联系手机</p><p>枚举值：</p><ul><li>true： 同步</li><li>false： 不同步</li></ul>
+    */
+    @SerializedName("IsSyncReceiver")
+    @Expose
+    private Boolean IsSyncReceiver;
+
+    /**
+     * Get <p>成员Uin。</p> 
+     * @return MemberUin <p>成员Uin。</p>
      */
     public Long getMemberUin() {
         return this.MemberUin;
     }
 
     /**
-     * Set 成员Uin。
-     * @param MemberUin 成员Uin。
+     * Set <p>成员Uin。</p>
+     * @param MemberUin <p>成员Uin。</p>
      */
     public void setMemberUin(Long MemberUin) {
         this.MemberUin = MemberUin;
     }
 
     /**
-     * Get 绑定ID。可以通过[DescribeOrganizationMemberEmailBind](https://cloud.tencent.com/document/product/850/93332)获取 
-     * @return BindId 绑定ID。可以通过[DescribeOrganizationMemberEmailBind](https://cloud.tencent.com/document/product/850/93332)获取
+     * Get <p>绑定ID。可以通过<a href="https://cloud.tencent.com/document/product/850/93332">DescribeOrganizationMemberEmailBind</a>获取</p> 
+     * @return BindId <p>绑定ID。可以通过<a href="https://cloud.tencent.com/document/product/850/93332">DescribeOrganizationMemberEmailBind</a>获取</p>
      */
     public Long getBindId() {
         return this.BindId;
     }
 
     /**
-     * Set 绑定ID。可以通过[DescribeOrganizationMemberEmailBind](https://cloud.tencent.com/document/product/850/93332)获取
-     * @param BindId 绑定ID。可以通过[DescribeOrganizationMemberEmailBind](https://cloud.tencent.com/document/product/850/93332)获取
+     * Set <p>绑定ID。可以通过<a href="https://cloud.tencent.com/document/product/850/93332">DescribeOrganizationMemberEmailBind</a>获取</p>
+     * @param BindId <p>绑定ID。可以通过<a href="https://cloud.tencent.com/document/product/850/93332">DescribeOrganizationMemberEmailBind</a>获取</p>
      */
     public void setBindId(Long BindId) {
         this.BindId = BindId;
     }
 
     /**
-     * Get 邮箱地址。 
-     * @return Email 邮箱地址。
+     * Get <p>邮箱地址。</p> 
+     * @return Email <p>邮箱地址。</p>
      */
     public String getEmail() {
         return this.Email;
     }
 
     /**
-     * Set 邮箱地址。
-     * @param Email 邮箱地址。
+     * Set <p>邮箱地址。</p>
+     * @param Email <p>邮箱地址。</p>
      */
     public void setEmail(String Email) {
         this.Email = Email;
     }
 
     /**
-     * Get 国际区号。 
-     * @return CountryCode 国际区号。
+     * Get <p>国际区号。</p> 
+     * @return CountryCode <p>国际区号。</p>
      */
     public String getCountryCode() {
         return this.CountryCode;
     }
 
     /**
-     * Set 国际区号。
-     * @param CountryCode 国际区号。
+     * Set <p>国际区号。</p>
+     * @param CountryCode <p>国际区号。</p>
      */
     public void setCountryCode(String CountryCode) {
         this.CountryCode = CountryCode;
     }
 
     /**
-     * Get 手机号。 
-     * @return Phone 手机号。
+     * Get <p>手机号。</p> 
+     * @return Phone <p>手机号。</p>
      */
     public String getPhone() {
         return this.Phone;
     }
 
     /**
-     * Set 手机号。
-     * @param Phone 手机号。
+     * Set <p>手机号。</p>
+     * @param Phone <p>手机号。</p>
      */
     public void setPhone(String Phone) {
         this.Phone = Phone;
+    }
+
+    /**
+     * Get <p>是否同步联系手机</p><p>枚举值：</p><ul><li>true： 同步</li><li>false： 不同步</li></ul> 
+     * @return IsSyncReceiver <p>是否同步联系手机</p><p>枚举值：</p><ul><li>true： 同步</li><li>false： 不同步</li></ul>
+     */
+    public Boolean getIsSyncReceiver() {
+        return this.IsSyncReceiver;
+    }
+
+    /**
+     * Set <p>是否同步联系手机</p><p>枚举值：</p><ul><li>true： 同步</li><li>false： 不同步</li></ul>
+     * @param IsSyncReceiver <p>是否同步联系手机</p><p>枚举值：</p><ul><li>true： 同步</li><li>false： 不同步</li></ul>
+     */
+    public void setIsSyncReceiver(Boolean IsSyncReceiver) {
+        this.IsSyncReceiver = IsSyncReceiver;
     }
 
     public UpdateOrganizationMemberEmailBindRequest() {
@@ -161,6 +184,9 @@ public class UpdateOrganizationMemberEmailBindRequest extends AbstractModel {
         if (source.Phone != null) {
             this.Phone = new String(source.Phone);
         }
+        if (source.IsSyncReceiver != null) {
+            this.IsSyncReceiver = new Boolean(source.IsSyncReceiver);
+        }
     }
 
 
@@ -173,6 +199,7 @@ public class UpdateOrganizationMemberEmailBindRequest extends AbstractModel {
         this.setParamSimple(map, prefix + "Email", this.Email);
         this.setParamSimple(map, prefix + "CountryCode", this.CountryCode);
         this.setParamSimple(map, prefix + "Phone", this.Phone);
+        this.setParamSimple(map, prefix + "IsSyncReceiver", this.IsSyncReceiver);
 
     }
 }

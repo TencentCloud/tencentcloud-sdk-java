@@ -116,6 +116,13 @@ public class GlobalAcceleratorSet extends AbstractModel {
     private Tag [] TagSet;
 
     /**
+    * <p>WAF防护地域类型</p><p>枚举值：</p><ul><li>0： 未关联</li><li>1： 中国大陆</li><li>2： 海外</li></ul>
+    */
+    @SerializedName("WafProtectRegionType")
+    @Expose
+    private Long [] WafProtectRegionType;
+
+    /**
      * Get <p>全球加速实例ID。</p> 
      * @return GlobalAcceleratorId <p>全球加速实例ID。</p>
      */
@@ -327,6 +334,22 @@ public class GlobalAcceleratorSet extends AbstractModel {
         this.TagSet = TagSet;
     }
 
+    /**
+     * Get <p>WAF防护地域类型</p><p>枚举值：</p><ul><li>0： 未关联</li><li>1： 中国大陆</li><li>2： 海外</li></ul> 
+     * @return WafProtectRegionType <p>WAF防护地域类型</p><p>枚举值：</p><ul><li>0： 未关联</li><li>1： 中国大陆</li><li>2： 海外</li></ul>
+     */
+    public Long [] getWafProtectRegionType() {
+        return this.WafProtectRegionType;
+    }
+
+    /**
+     * Set <p>WAF防护地域类型</p><p>枚举值：</p><ul><li>0： 未关联</li><li>1： 中国大陆</li><li>2： 海外</li></ul>
+     * @param WafProtectRegionType <p>WAF防护地域类型</p><p>枚举值：</p><ul><li>0： 未关联</li><li>1： 中国大陆</li><li>2： 海外</li></ul>
+     */
+    public void setWafProtectRegionType(Long [] WafProtectRegionType) {
+        this.WafProtectRegionType = WafProtectRegionType;
+    }
+
     public GlobalAcceleratorSet() {
     }
 
@@ -377,6 +400,12 @@ public class GlobalAcceleratorSet extends AbstractModel {
                 this.TagSet[i] = new Tag(source.TagSet[i]);
             }
         }
+        if (source.WafProtectRegionType != null) {
+            this.WafProtectRegionType = new Long[source.WafProtectRegionType.length];
+            for (int i = 0; i < source.WafProtectRegionType.length; i++) {
+                this.WafProtectRegionType[i] = new Long(source.WafProtectRegionType[i]);
+            }
+        }
     }
 
 
@@ -397,6 +426,7 @@ public class GlobalAcceleratorSet extends AbstractModel {
         this.setParamSimple(map, prefix + "Cname", this.Cname);
         this.setParamSimple(map, prefix + "CrossBorderType", this.CrossBorderType);
         this.setParamArrayObj(map, prefix + "TagSet.", this.TagSet);
+        this.setParamArraySimple(map, prefix + "WafProtectRegionType.", this.WafProtectRegionType);
 
     }
 }

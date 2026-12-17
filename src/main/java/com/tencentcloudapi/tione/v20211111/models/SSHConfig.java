@@ -72,6 +72,13 @@ public class SSHConfig extends AbstractModel {
     private PodSSHInfo PodSSHInfo;
 
     /**
+    * <p>是否关闭 SSH 共享公网访问。仅在 SSHConfig.Enable=true 时生效。false 或未传表示使用共享公网入口；true 表示只开启任务 SSH，不申请共享公网入口。</p><p>默认值：false</p>
+    */
+    @SerializedName("DisableSharedPublicAccess")
+    @Expose
+    private Boolean DisableSharedPublicAccess;
+
+    /**
      * Get <p>是否开启ssh</p>
 注意：此字段可能返回 null，表示取不到有效值。 
      * @return Enable <p>是否开启ssh</p>
@@ -191,6 +198,22 @@ public class SSHConfig extends AbstractModel {
         this.PodSSHInfo = PodSSHInfo;
     }
 
+    /**
+     * Get <p>是否关闭 SSH 共享公网访问。仅在 SSHConfig.Enable=true 时生效。false 或未传表示使用共享公网入口；true 表示只开启任务 SSH，不申请共享公网入口。</p><p>默认值：false</p> 
+     * @return DisableSharedPublicAccess <p>是否关闭 SSH 共享公网访问。仅在 SSHConfig.Enable=true 时生效。false 或未传表示使用共享公网入口；true 表示只开启任务 SSH，不申请共享公网入口。</p><p>默认值：false</p>
+     */
+    public Boolean getDisableSharedPublicAccess() {
+        return this.DisableSharedPublicAccess;
+    }
+
+    /**
+     * Set <p>是否关闭 SSH 共享公网访问。仅在 SSHConfig.Enable=true 时生效。false 或未传表示使用共享公网入口；true 表示只开启任务 SSH，不申请共享公网入口。</p><p>默认值：false</p>
+     * @param DisableSharedPublicAccess <p>是否关闭 SSH 共享公网访问。仅在 SSHConfig.Enable=true 时生效。false 或未传表示使用共享公网入口；true 表示只开启任务 SSH，不申请共享公网入口。</p><p>默认值：false</p>
+     */
+    public void setDisableSharedPublicAccess(Boolean DisableSharedPublicAccess) {
+        this.DisableSharedPublicAccess = DisableSharedPublicAccess;
+    }
+
     public SSHConfig() {
     }
 
@@ -217,6 +240,9 @@ public class SSHConfig extends AbstractModel {
         if (source.PodSSHInfo != null) {
             this.PodSSHInfo = new PodSSHInfo(source.PodSSHInfo);
         }
+        if (source.DisableSharedPublicAccess != null) {
+            this.DisableSharedPublicAccess = new Boolean(source.DisableSharedPublicAccess);
+        }
     }
 
 
@@ -230,6 +256,7 @@ public class SSHConfig extends AbstractModel {
         this.setParamSimple(map, prefix + "LoginCommand", this.LoginCommand);
         this.setParamSimple(map, prefix + "IsAddressChanged", this.IsAddressChanged);
         this.setParamObj(map, prefix + "PodSSHInfo.", this.PodSSHInfo);
+        this.setParamSimple(map, prefix + "DisableSharedPublicAccess", this.DisableSharedPublicAccess);
 
     }
 }

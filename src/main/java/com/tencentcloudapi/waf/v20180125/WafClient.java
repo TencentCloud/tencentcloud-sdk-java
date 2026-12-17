@@ -105,6 +105,17 @@ public class WafClient extends AbstractClient{
     }
 
     /**
+     *添加自定义拦截页面，每个用户最多允许添加5个自定义拦截页面，添加完后需要审核通过才可以应用到域名。
+     * @param req AddBlockPageRequest
+     * @return AddBlockPageResponse
+     * @throws TencentCloudSDKException
+     */
+    public AddBlockPageResponse AddBlockPage(AddBlockPageRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "AddBlockPage", AddBlockPageResponse.class);
+    }
+
+    /**
      *添加一键bypass能力支持,直接添加APPID
      * @param req AddBypassAllRuleRequest
      * @return AddBypassAllRuleResponse
@@ -157,6 +168,17 @@ public class WafClient extends AbstractClient{
     public AddLLMSdkAccessResponse AddLLMSdkAccess(AddLLMSdkAccessRequest req) throws TencentCloudSDKException{
         req.setSkipSign(false);
         return this.internalRequest(req, "AddLLMSdkAccess", AddLLMSdkAccessResponse.class);
+    }
+
+    /**
+     *添加自定义响应页面，每个用户最多允许添加5个自定义响应页面，添加完后需要审核通过才可以应用到域名。
+     * @param req AddResponsePageRequest
+     * @return AddResponsePageResponse
+     * @throws TencentCloudSDKException
+     */
+    public AddResponsePageResponse AddResponsePage(AddResponsePageRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "AddResponsePage", AddResponsePageResponse.class);
     }
 
     /**
@@ -413,6 +435,17 @@ public class WafClient extends AbstractClient{
     }
 
     /**
+     *删除自定义拦截页面，所有应用了该拦截页面的域名都会自动删除该拦截页面。
+     * @param req DeleteBlockPageRequest
+     * @return DeleteBlockPageResponse
+     * @throws TencentCloudSDKException
+     */
+    public DeleteBlockPageResponse DeleteBlockPage(DeleteBlockPageRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DeleteBlockPage", DeleteBlockPageResponse.class);
+    }
+
+    /**
      *场景化后删除Bot的UCB自定义规则
      * @param req DeleteBotSceneUCBRuleRequest
      * @return DeleteBotSceneUCBRuleResponse
@@ -597,6 +630,17 @@ public class WafClient extends AbstractClient{
     public DeleteRateLimitsV2Response DeleteRateLimitsV2(DeleteRateLimitsV2Request req) throws TencentCloudSDKException{
         req.setSkipSign(false);
         return this.internalRequest(req, "DeleteRateLimitsV2", DeleteRateLimitsV2Response.class);
+    }
+
+    /**
+     *删除自定义响应页面，所有应用了该响应页面的域名都会自动删除该响应页面。
+     * @param req DeleteResponsePageRequest
+     * @return DeleteResponsePageResponse
+     * @throws TencentCloudSDKException
+     */
+    public DeleteResponsePageResponse DeleteResponsePage(DeleteResponsePageRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DeleteResponsePage", DeleteResponsePageResponse.class);
     }
 
     /**
@@ -981,6 +1025,28 @@ public class WafClient extends AbstractClient{
     public DescribeCiphersDetailResponse DescribeCiphersDetail(DescribeCiphersDetailRequest req) throws TencentCloudSDKException{
         req.setSkipSign(false);
         return this.internalRequest(req, "DescribeCiphersDetail", DescribeCiphersDetailResponse.class);
+    }
+
+    /**
+     *展示自定义页面
+     * @param req DescribeCustomPageRequest
+     * @return DescribeCustomPageResponse
+     * @throws TencentCloudSDKException
+     */
+    public DescribeCustomPageResponse DescribeCustomPage(DescribeCustomPageRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DescribeCustomPage", DescribeCustomPageResponse.class);
+    }
+
+    /**
+     *展示自定义页面的引用规则
+     * @param req DescribeCustomPageRuleRequest
+     * @return DescribeCustomPageRuleResponse
+     * @throws TencentCloudSDKException
+     */
+    public DescribeCustomPageRuleResponse DescribeCustomPageRule(DescribeCustomPageRuleRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DescribeCustomPageRule", DescribeCustomPageRuleResponse.class);
     }
 
     /**

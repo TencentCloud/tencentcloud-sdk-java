@@ -31,14 +31,14 @@ public class DescribeEndpointGroupsRequest extends AbstractModel {
     private String GlobalAcceleratorId;
 
     /**
-    * <p>偏移量，默认为0。</p>
+    * <p>偏移量</p><p>默认值：0</p>
     */
     @SerializedName("Offset")
     @Expose
     private Long Offset;
 
     /**
-    * <p>返回数量，默认为10，最大值为10。</p>
+    * <p>返回数量</p><p>取值范围：[1, 10]</p><p>默认值：10</p>
     */
     @SerializedName("Limit")
     @Expose
@@ -68,32 +68,32 @@ public class DescribeEndpointGroupsRequest extends AbstractModel {
     }
 
     /**
-     * Get <p>偏移量，默认为0。</p> 
-     * @return Offset <p>偏移量，默认为0。</p>
+     * Get <p>偏移量</p><p>默认值：0</p> 
+     * @return Offset <p>偏移量</p><p>默认值：0</p>
      */
     public Long getOffset() {
         return this.Offset;
     }
 
     /**
-     * Set <p>偏移量，默认为0。</p>
-     * @param Offset <p>偏移量，默认为0。</p>
+     * Set <p>偏移量</p><p>默认值：0</p>
+     * @param Offset <p>偏移量</p><p>默认值：0</p>
      */
     public void setOffset(Long Offset) {
         this.Offset = Offset;
     }
 
     /**
-     * Get <p>返回数量，默认为10，最大值为10。</p> 
-     * @return Limit <p>返回数量，默认为10，最大值为10。</p>
+     * Get <p>返回数量</p><p>取值范围：[1, 10]</p><p>默认值：10</p> 
+     * @return Limit <p>返回数量</p><p>取值范围：[1, 10]</p><p>默认值：10</p>
      */
     public Long getLimit() {
         return this.Limit;
     }
 
     /**
-     * Set <p>返回数量，默认为10，最大值为10。</p>
-     * @param Limit <p>返回数量，默认为10，最大值为10。</p>
+     * Set <p>返回数量</p><p>取值范围：[1, 10]</p><p>默认值：10</p>
+     * @param Limit <p>返回数量</p><p>取值范围：[1, 10]</p><p>默认值：10</p>
      */
     public void setLimit(Long Limit) {
         this.Limit = Limit;

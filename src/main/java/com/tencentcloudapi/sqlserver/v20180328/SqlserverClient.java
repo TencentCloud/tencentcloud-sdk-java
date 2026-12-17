@@ -1548,6 +1548,17 @@ public class SqlserverClient extends AbstractClient{
     }
 
     /**
+     *暂停实例（单/批量合一，暂停计费 + 断流 + CVM关机 + HA排除）
+     * @param req PauseDBInstanceRequest
+     * @return PauseDBInstanceResponse
+     * @throws TencentCloudSDKException
+     */
+    public PauseDBInstanceResponse PauseDBInstance(PauseDBInstanceRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "PauseDBInstance", PauseDBInstanceResponse.class);
+    }
+
+    /**
      *本接口（QueryMigrationCheckProcess）的作用是查询迁移检查任务的进度，适用于迁移源的类型为TencentDB for SQLServer 的迁移方式
      * @param req QueryMigrationCheckProcessRequest
      * @return QueryMigrationCheckProcessResponse
@@ -1678,6 +1689,17 @@ public class SqlserverClient extends AbstractClient{
     public StartBackupMigrationResponse StartBackupMigration(StartBackupMigrationRequest req) throws TencentCloudSDKException{
         req.setSkipSign(false);
         return this.internalRequest(req, "StartBackupMigration", StartBackupMigrationResponse.class);
+    }
+
+    /**
+     *启动实例（单实例，恢复计费 + 恢复断流 + CVM开机 + 恢复HA拨测）
+     * @param req StartDBInstanceRequest
+     * @return StartDBInstanceResponse
+     * @throws TencentCloudSDKException
+     */
+    public StartDBInstanceResponse StartDBInstance(StartDBInstanceRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "StartDBInstance", StartDBInstanceResponse.class);
     }
 
     /**

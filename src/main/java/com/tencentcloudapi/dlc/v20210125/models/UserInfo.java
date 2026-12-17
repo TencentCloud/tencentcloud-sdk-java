@@ -24,21 +24,21 @@ import java.util.HashMap;
 public class UserInfo extends AbstractModel {
 
     /**
-    * 用户Id，和子用户uin相同
+    * <p>用户Id，和子用户uin相同</p>
     */
     @SerializedName("UserId")
     @Expose
     private String UserId;
 
     /**
-    * 用户描述信息，方便区分不同用户
+    * <p>用户描述信息，方便区分不同用户</p>
     */
     @SerializedName("UserDescription")
     @Expose
     private String UserDescription;
 
     /**
-    * 单独给用户绑定的权限集合
+    * <p>单独给用户绑定的权限集合</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("PolicySet")
@@ -46,21 +46,21 @@ public class UserInfo extends AbstractModel {
     private Policy [] PolicySet;
 
     /**
-    * 当前用户的创建者
+    * <p>当前用户的创建者</p>
     */
     @SerializedName("Creator")
     @Expose
     private String Creator;
 
     /**
-    * 创建时间，格式如2021-07-28 16:19:32
+    * <p>创建时间，格式如2021-07-28 16:19:32</p>
     */
     @SerializedName("CreateTime")
     @Expose
     private String CreateTime;
 
     /**
-    * 关联的工作组集合
+    * <p>关联的工作组集合</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("WorkGroupSet")
@@ -68,69 +68,83 @@ public class UserInfo extends AbstractModel {
     private WorkGroupMessage [] WorkGroupSet;
 
     /**
-    * 是否是主账号
+    * <p>是否是主账号</p>
     */
     @SerializedName("IsOwner")
     @Expose
     private Boolean IsOwner;
 
     /**
-    * 用户类型。ADMIN：管理员 COMMON：普通用户。
+    * <p>用户类型。ADMIN：管理员 COMMON：普通用户。</p>
     */
     @SerializedName("UserType")
     @Expose
     private String UserType;
 
     /**
-    * 用户别名
+    * <p>用户别名</p>
     */
     @SerializedName("UserAlias")
     @Expose
     private String UserAlias;
 
     /**
-    * 账号类型
+    * <p>账号类型</p>
     */
     @SerializedName("AccountType")
     @Expose
     private String AccountType;
 
     /**
-     * Get 用户Id，和子用户uin相同 
-     * @return UserId 用户Id，和子用户uin相同
+    * <p>policy集合长度</p><p>单位：个</p><p>默认值：1</p>
+    */
+    @SerializedName("PolicySetLength")
+    @Expose
+    private Long PolicySetLength;
+
+    /**
+    * <p>workgroup集合长度</p><p>单位：个</p><p>默认值：1</p>
+    */
+    @SerializedName("WorkGroupSetLength")
+    @Expose
+    private Long WorkGroupSetLength;
+
+    /**
+     * Get <p>用户Id，和子用户uin相同</p> 
+     * @return UserId <p>用户Id，和子用户uin相同</p>
      */
     public String getUserId() {
         return this.UserId;
     }
 
     /**
-     * Set 用户Id，和子用户uin相同
-     * @param UserId 用户Id，和子用户uin相同
+     * Set <p>用户Id，和子用户uin相同</p>
+     * @param UserId <p>用户Id，和子用户uin相同</p>
      */
     public void setUserId(String UserId) {
         this.UserId = UserId;
     }
 
     /**
-     * Get 用户描述信息，方便区分不同用户 
-     * @return UserDescription 用户描述信息，方便区分不同用户
+     * Get <p>用户描述信息，方便区分不同用户</p> 
+     * @return UserDescription <p>用户描述信息，方便区分不同用户</p>
      */
     public String getUserDescription() {
         return this.UserDescription;
     }
 
     /**
-     * Set 用户描述信息，方便区分不同用户
-     * @param UserDescription 用户描述信息，方便区分不同用户
+     * Set <p>用户描述信息，方便区分不同用户</p>
+     * @param UserDescription <p>用户描述信息，方便区分不同用户</p>
      */
     public void setUserDescription(String UserDescription) {
         this.UserDescription = UserDescription;
     }
 
     /**
-     * Get 单独给用户绑定的权限集合
+     * Get <p>单独给用户绑定的权限集合</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return PolicySet 单独给用户绑定的权限集合
+     * @return PolicySet <p>单独给用户绑定的权限集合</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public Policy [] getPolicySet() {
@@ -138,9 +152,9 @@ public class UserInfo extends AbstractModel {
     }
 
     /**
-     * Set 单独给用户绑定的权限集合
+     * Set <p>单独给用户绑定的权限集合</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param PolicySet 单独给用户绑定的权限集合
+     * @param PolicySet <p>单独给用户绑定的权限集合</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setPolicySet(Policy [] PolicySet) {
@@ -148,41 +162,41 @@ public class UserInfo extends AbstractModel {
     }
 
     /**
-     * Get 当前用户的创建者 
-     * @return Creator 当前用户的创建者
+     * Get <p>当前用户的创建者</p> 
+     * @return Creator <p>当前用户的创建者</p>
      */
     public String getCreator() {
         return this.Creator;
     }
 
     /**
-     * Set 当前用户的创建者
-     * @param Creator 当前用户的创建者
+     * Set <p>当前用户的创建者</p>
+     * @param Creator <p>当前用户的创建者</p>
      */
     public void setCreator(String Creator) {
         this.Creator = Creator;
     }
 
     /**
-     * Get 创建时间，格式如2021-07-28 16:19:32 
-     * @return CreateTime 创建时间，格式如2021-07-28 16:19:32
+     * Get <p>创建时间，格式如2021-07-28 16:19:32</p> 
+     * @return CreateTime <p>创建时间，格式如2021-07-28 16:19:32</p>
      */
     public String getCreateTime() {
         return this.CreateTime;
     }
 
     /**
-     * Set 创建时间，格式如2021-07-28 16:19:32
-     * @param CreateTime 创建时间，格式如2021-07-28 16:19:32
+     * Set <p>创建时间，格式如2021-07-28 16:19:32</p>
+     * @param CreateTime <p>创建时间，格式如2021-07-28 16:19:32</p>
      */
     public void setCreateTime(String CreateTime) {
         this.CreateTime = CreateTime;
     }
 
     /**
-     * Get 关联的工作组集合
+     * Get <p>关联的工作组集合</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return WorkGroupSet 关联的工作组集合
+     * @return WorkGroupSet <p>关联的工作组集合</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public WorkGroupMessage [] getWorkGroupSet() {
@@ -190,9 +204,9 @@ public class UserInfo extends AbstractModel {
     }
 
     /**
-     * Set 关联的工作组集合
+     * Set <p>关联的工作组集合</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param WorkGroupSet 关联的工作组集合
+     * @param WorkGroupSet <p>关联的工作组集合</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setWorkGroupSet(WorkGroupMessage [] WorkGroupSet) {
@@ -200,67 +214,99 @@ public class UserInfo extends AbstractModel {
     }
 
     /**
-     * Get 是否是主账号 
-     * @return IsOwner 是否是主账号
+     * Get <p>是否是主账号</p> 
+     * @return IsOwner <p>是否是主账号</p>
      */
     public Boolean getIsOwner() {
         return this.IsOwner;
     }
 
     /**
-     * Set 是否是主账号
-     * @param IsOwner 是否是主账号
+     * Set <p>是否是主账号</p>
+     * @param IsOwner <p>是否是主账号</p>
      */
     public void setIsOwner(Boolean IsOwner) {
         this.IsOwner = IsOwner;
     }
 
     /**
-     * Get 用户类型。ADMIN：管理员 COMMON：普通用户。 
-     * @return UserType 用户类型。ADMIN：管理员 COMMON：普通用户。
+     * Get <p>用户类型。ADMIN：管理员 COMMON：普通用户。</p> 
+     * @return UserType <p>用户类型。ADMIN：管理员 COMMON：普通用户。</p>
      */
     public String getUserType() {
         return this.UserType;
     }
 
     /**
-     * Set 用户类型。ADMIN：管理员 COMMON：普通用户。
-     * @param UserType 用户类型。ADMIN：管理员 COMMON：普通用户。
+     * Set <p>用户类型。ADMIN：管理员 COMMON：普通用户。</p>
+     * @param UserType <p>用户类型。ADMIN：管理员 COMMON：普通用户。</p>
      */
     public void setUserType(String UserType) {
         this.UserType = UserType;
     }
 
     /**
-     * Get 用户别名 
-     * @return UserAlias 用户别名
+     * Get <p>用户别名</p> 
+     * @return UserAlias <p>用户别名</p>
      */
     public String getUserAlias() {
         return this.UserAlias;
     }
 
     /**
-     * Set 用户别名
-     * @param UserAlias 用户别名
+     * Set <p>用户别名</p>
+     * @param UserAlias <p>用户别名</p>
      */
     public void setUserAlias(String UserAlias) {
         this.UserAlias = UserAlias;
     }
 
     /**
-     * Get 账号类型 
-     * @return AccountType 账号类型
+     * Get <p>账号类型</p> 
+     * @return AccountType <p>账号类型</p>
      */
     public String getAccountType() {
         return this.AccountType;
     }
 
     /**
-     * Set 账号类型
-     * @param AccountType 账号类型
+     * Set <p>账号类型</p>
+     * @param AccountType <p>账号类型</p>
      */
     public void setAccountType(String AccountType) {
         this.AccountType = AccountType;
+    }
+
+    /**
+     * Get <p>policy集合长度</p><p>单位：个</p><p>默认值：1</p> 
+     * @return PolicySetLength <p>policy集合长度</p><p>单位：个</p><p>默认值：1</p>
+     */
+    public Long getPolicySetLength() {
+        return this.PolicySetLength;
+    }
+
+    /**
+     * Set <p>policy集合长度</p><p>单位：个</p><p>默认值：1</p>
+     * @param PolicySetLength <p>policy集合长度</p><p>单位：个</p><p>默认值：1</p>
+     */
+    public void setPolicySetLength(Long PolicySetLength) {
+        this.PolicySetLength = PolicySetLength;
+    }
+
+    /**
+     * Get <p>workgroup集合长度</p><p>单位：个</p><p>默认值：1</p> 
+     * @return WorkGroupSetLength <p>workgroup集合长度</p><p>单位：个</p><p>默认值：1</p>
+     */
+    public Long getWorkGroupSetLength() {
+        return this.WorkGroupSetLength;
+    }
+
+    /**
+     * Set <p>workgroup集合长度</p><p>单位：个</p><p>默认值：1</p>
+     * @param WorkGroupSetLength <p>workgroup集合长度</p><p>单位：个</p><p>默认值：1</p>
+     */
+    public void setWorkGroupSetLength(Long WorkGroupSetLength) {
+        this.WorkGroupSetLength = WorkGroupSetLength;
     }
 
     public UserInfo() {
@@ -307,6 +353,12 @@ public class UserInfo extends AbstractModel {
         if (source.AccountType != null) {
             this.AccountType = new String(source.AccountType);
         }
+        if (source.PolicySetLength != null) {
+            this.PolicySetLength = new Long(source.PolicySetLength);
+        }
+        if (source.WorkGroupSetLength != null) {
+            this.WorkGroupSetLength = new Long(source.WorkGroupSetLength);
+        }
     }
 
 
@@ -324,6 +376,8 @@ public class UserInfo extends AbstractModel {
         this.setParamSimple(map, prefix + "UserType", this.UserType);
         this.setParamSimple(map, prefix + "UserAlias", this.UserAlias);
         this.setParamSimple(map, prefix + "AccountType", this.AccountType);
+        this.setParamSimple(map, prefix + "PolicySetLength", this.PolicySetLength);
+        this.setParamSimple(map, prefix + "WorkGroupSetLength", this.WorkGroupSetLength);
 
     }
 }
