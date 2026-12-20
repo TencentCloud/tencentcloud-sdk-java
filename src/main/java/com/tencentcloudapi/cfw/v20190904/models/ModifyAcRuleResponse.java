@@ -24,13 +24,6 @@ import java.util.HashMap;
 public class ModifyAcRuleResponse extends AbstractModel {
 
     /**
-    * 状态值，0:操作成功，非0：操作失败
-    */
-    @SerializedName("Status")
-    @Expose
-    private Long Status;
-
-    /**
     * 返回多余的信息
     */
     @SerializedName("Info")
@@ -38,27 +31,18 @@ public class ModifyAcRuleResponse extends AbstractModel {
     private String Info;
 
     /**
+    * 状态值，0:操作成功，非0：操作失败
+    */
+    @SerializedName("Status")
+    @Expose
+    private Long Status;
+
+    /**
     * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
     */
     @SerializedName("RequestId")
     @Expose
     private String RequestId;
-
-    /**
-     * Get 状态值，0:操作成功，非0：操作失败 
-     * @return Status 状态值，0:操作成功，非0：操作失败
-     */
-    public Long getStatus() {
-        return this.Status;
-    }
-
-    /**
-     * Set 状态值，0:操作成功，非0：操作失败
-     * @param Status 状态值，0:操作成功，非0：操作失败
-     */
-    public void setStatus(Long Status) {
-        this.Status = Status;
-    }
 
     /**
      * Get 返回多余的信息 
@@ -74,6 +58,22 @@ public class ModifyAcRuleResponse extends AbstractModel {
      */
     public void setInfo(String Info) {
         this.Info = Info;
+    }
+
+    /**
+     * Get 状态值，0:操作成功，非0：操作失败 
+     * @return Status 状态值，0:操作成功，非0：操作失败
+     */
+    public Long getStatus() {
+        return this.Status;
+    }
+
+    /**
+     * Set 状态值，0:操作成功，非0：操作失败
+     * @param Status 状态值，0:操作成功，非0：操作失败
+     */
+    public void setStatus(Long Status) {
+        this.Status = Status;
     }
 
     /**
@@ -100,11 +100,11 @@ public class ModifyAcRuleResponse extends AbstractModel {
      *       and any explicit key, i.e Foo, set via .setFoo("value") will be a deep copy.
      */
     public ModifyAcRuleResponse(ModifyAcRuleResponse source) {
-        if (source.Status != null) {
-            this.Status = new Long(source.Status);
-        }
         if (source.Info != null) {
             this.Info = new String(source.Info);
+        }
+        if (source.Status != null) {
+            this.Status = new Long(source.Status);
         }
         if (source.RequestId != null) {
             this.RequestId = new String(source.RequestId);
@@ -116,8 +116,8 @@ public class ModifyAcRuleResponse extends AbstractModel {
      * Internal implementation, normal users should not use it.
      */
     public void toMap(HashMap<String, String> map, String prefix) {
-        this.setParamSimple(map, prefix + "Status", this.Status);
         this.setParamSimple(map, prefix + "Info", this.Info);
+        this.setParamSimple(map, prefix + "Status", this.Status);
         this.setParamSimple(map, prefix + "RequestId", this.RequestId);
 
     }

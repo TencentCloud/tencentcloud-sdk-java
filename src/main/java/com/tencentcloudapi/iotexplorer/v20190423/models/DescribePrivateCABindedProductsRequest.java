@@ -45,6 +45,13 @@ public class DescribePrivateCABindedProductsRequest extends AbstractModel {
     private Long Limit;
 
     /**
+    * <p>实例 ID，选填。长度不超过 64 个字符。</p>
+    */
+    @SerializedName("InstanceId")
+    @Expose
+    private String InstanceId;
+
+    /**
      * Get <p>证书名称，长度 1~32 个字符。</p> 
      * @return CertName <p>证书名称，长度 1~32 个字符。</p>
      */
@@ -92,6 +99,22 @@ public class DescribePrivateCABindedProductsRequest extends AbstractModel {
         this.Limit = Limit;
     }
 
+    /**
+     * Get <p>实例 ID，选填。长度不超过 64 个字符。</p> 
+     * @return InstanceId <p>实例 ID，选填。长度不超过 64 个字符。</p>
+     */
+    public String getInstanceId() {
+        return this.InstanceId;
+    }
+
+    /**
+     * Set <p>实例 ID，选填。长度不超过 64 个字符。</p>
+     * @param InstanceId <p>实例 ID，选填。长度不超过 64 个字符。</p>
+     */
+    public void setInstanceId(String InstanceId) {
+        this.InstanceId = InstanceId;
+    }
+
     public DescribePrivateCABindedProductsRequest() {
     }
 
@@ -109,6 +132,9 @@ public class DescribePrivateCABindedProductsRequest extends AbstractModel {
         if (source.Limit != null) {
             this.Limit = new Long(source.Limit);
         }
+        if (source.InstanceId != null) {
+            this.InstanceId = new String(source.InstanceId);
+        }
     }
 
 
@@ -119,6 +145,7 @@ public class DescribePrivateCABindedProductsRequest extends AbstractModel {
         this.setParamSimple(map, prefix + "CertName", this.CertName);
         this.setParamSimple(map, prefix + "Offset", this.Offset);
         this.setParamSimple(map, prefix + "Limit", this.Limit);
+        this.setParamSimple(map, prefix + "InstanceId", this.InstanceId);
 
     }
 }

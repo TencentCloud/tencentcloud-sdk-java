@@ -24,13 +24,6 @@ import java.util.HashMap;
 public class DeleteVpcFwGroupRequest extends AbstractModel {
 
     /**
-    * <p>防火墙(组)Id</p>
-    */
-    @SerializedName("FwGroupId")
-    @Expose
-    private String FwGroupId;
-
-    /**
     * <p>是否删除整个防火墙(组)<br>0：不删除防火墙(组)，只删除单独实例<br>1：删除整个防火墙(组)</p>
     */
     @SerializedName("DeleteFwGroup")
@@ -38,27 +31,18 @@ public class DeleteVpcFwGroupRequest extends AbstractModel {
     private Long DeleteFwGroup;
 
     /**
+    * <p>防火墙(组)Id</p>
+    */
+    @SerializedName("FwGroupId")
+    @Expose
+    private String FwGroupId;
+
+    /**
     * <p>待删除的防火墙实例数组</p>
     */
     @SerializedName("VpcFwInsList")
     @Expose
     private String [] VpcFwInsList;
-
-    /**
-     * Get <p>防火墙(组)Id</p> 
-     * @return FwGroupId <p>防火墙(组)Id</p>
-     */
-    public String getFwGroupId() {
-        return this.FwGroupId;
-    }
-
-    /**
-     * Set <p>防火墙(组)Id</p>
-     * @param FwGroupId <p>防火墙(组)Id</p>
-     */
-    public void setFwGroupId(String FwGroupId) {
-        this.FwGroupId = FwGroupId;
-    }
 
     /**
      * Get <p>是否删除整个防火墙(组)<br>0：不删除防火墙(组)，只删除单独实例<br>1：删除整个防火墙(组)</p> 
@@ -74,6 +58,22 @@ public class DeleteVpcFwGroupRequest extends AbstractModel {
      */
     public void setDeleteFwGroup(Long DeleteFwGroup) {
         this.DeleteFwGroup = DeleteFwGroup;
+    }
+
+    /**
+     * Get <p>防火墙(组)Id</p> 
+     * @return FwGroupId <p>防火墙(组)Id</p>
+     */
+    public String getFwGroupId() {
+        return this.FwGroupId;
+    }
+
+    /**
+     * Set <p>防火墙(组)Id</p>
+     * @param FwGroupId <p>防火墙(组)Id</p>
+     */
+    public void setFwGroupId(String FwGroupId) {
+        this.FwGroupId = FwGroupId;
     }
 
     /**
@@ -100,11 +100,11 @@ public class DeleteVpcFwGroupRequest extends AbstractModel {
      *       and any explicit key, i.e Foo, set via .setFoo("value") will be a deep copy.
      */
     public DeleteVpcFwGroupRequest(DeleteVpcFwGroupRequest source) {
-        if (source.FwGroupId != null) {
-            this.FwGroupId = new String(source.FwGroupId);
-        }
         if (source.DeleteFwGroup != null) {
             this.DeleteFwGroup = new Long(source.DeleteFwGroup);
+        }
+        if (source.FwGroupId != null) {
+            this.FwGroupId = new String(source.FwGroupId);
         }
         if (source.VpcFwInsList != null) {
             this.VpcFwInsList = new String[source.VpcFwInsList.length];
@@ -119,8 +119,8 @@ public class DeleteVpcFwGroupRequest extends AbstractModel {
      * Internal implementation, normal users should not use it.
      */
     public void toMap(HashMap<String, String> map, String prefix) {
-        this.setParamSimple(map, prefix + "FwGroupId", this.FwGroupId);
         this.setParamSimple(map, prefix + "DeleteFwGroup", this.DeleteFwGroup);
+        this.setParamSimple(map, prefix + "FwGroupId", this.FwGroupId);
         this.setParamArraySimple(map, prefix + "VpcFwInsList.", this.VpcFwInsList);
 
     }

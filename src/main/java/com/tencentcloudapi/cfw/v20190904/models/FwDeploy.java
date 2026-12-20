@@ -38,6 +38,13 @@ public class FwDeploy extends AbstractModel {
     private Long Width;
 
     /**
+    * 若为cdc防火墙时填充该id
+    */
+    @SerializedName("CdcId")
+    @Expose
+    private String CdcId;
+
+    /**
     * 异地灾备 1：使用异地灾备；0：不使用异地灾备；为空则默认不使用异地灾备
     */
     @SerializedName("CrossAZone")
@@ -57,13 +64,6 @@ public class FwDeploy extends AbstractModel {
     @SerializedName("ZoneBak")
     @Expose
     private String ZoneBak;
-
-    /**
-    * 若为cdc防火墙时填充该id
-    */
-    @SerializedName("CdcId")
-    @Expose
-    private String CdcId;
 
     /**
      * Get 防火墙部署地域 
@@ -95,6 +95,22 @@ public class FwDeploy extends AbstractModel {
      */
     public void setWidth(Long Width) {
         this.Width = Width;
+    }
+
+    /**
+     * Get 若为cdc防火墙时填充该id 
+     * @return CdcId 若为cdc防火墙时填充该id
+     */
+    public String getCdcId() {
+        return this.CdcId;
+    }
+
+    /**
+     * Set 若为cdc防火墙时填充该id
+     * @param CdcId 若为cdc防火墙时填充该id
+     */
+    public void setCdcId(String CdcId) {
+        this.CdcId = CdcId;
     }
 
     /**
@@ -145,22 +161,6 @@ public class FwDeploy extends AbstractModel {
         this.ZoneBak = ZoneBak;
     }
 
-    /**
-     * Get 若为cdc防火墙时填充该id 
-     * @return CdcId 若为cdc防火墙时填充该id
-     */
-    public String getCdcId() {
-        return this.CdcId;
-    }
-
-    /**
-     * Set 若为cdc防火墙时填充该id
-     * @param CdcId 若为cdc防火墙时填充该id
-     */
-    public void setCdcId(String CdcId) {
-        this.CdcId = CdcId;
-    }
-
     public FwDeploy() {
     }
 
@@ -175,6 +175,9 @@ public class FwDeploy extends AbstractModel {
         if (source.Width != null) {
             this.Width = new Long(source.Width);
         }
+        if (source.CdcId != null) {
+            this.CdcId = new String(source.CdcId);
+        }
         if (source.CrossAZone != null) {
             this.CrossAZone = new Long(source.CrossAZone);
         }
@@ -183,9 +186,6 @@ public class FwDeploy extends AbstractModel {
         }
         if (source.ZoneBak != null) {
             this.ZoneBak = new String(source.ZoneBak);
-        }
-        if (source.CdcId != null) {
-            this.CdcId = new String(source.CdcId);
         }
     }
 
@@ -196,10 +196,10 @@ public class FwDeploy extends AbstractModel {
     public void toMap(HashMap<String, String> map, String prefix) {
         this.setParamSimple(map, prefix + "DeployRegion", this.DeployRegion);
         this.setParamSimple(map, prefix + "Width", this.Width);
+        this.setParamSimple(map, prefix + "CdcId", this.CdcId);
         this.setParamSimple(map, prefix + "CrossAZone", this.CrossAZone);
         this.setParamSimple(map, prefix + "Zone", this.Zone);
         this.setParamSimple(map, prefix + "ZoneBak", this.ZoneBak);
-        this.setParamSimple(map, prefix + "CdcId", this.CdcId);
 
     }
 }

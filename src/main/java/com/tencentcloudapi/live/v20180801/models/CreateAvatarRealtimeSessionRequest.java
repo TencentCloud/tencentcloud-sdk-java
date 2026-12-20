@@ -38,21 +38,28 @@ public class CreateAvatarRealtimeSessionRequest extends AbstractModel {
     private String ImageUrl;
 
     /**
-    * <p>创建的实时会话，是否支持动作设置</p><p>枚举值：</p><ul><li>true： 支持</li><li>false： 不支持</li></ul><p>默认值：true</p>
+    * <p>实时会话模型</p><p>枚举值：</p><ul><li>V-avatar-s2： avatar-s2</li><li>V-avatar-s3： avatar-s3</li></ul><p>默认值：V-avatar-s2</p>
+    */
+    @SerializedName("Model")
+    @Expose
+    private String Model;
+
+    /**
+    * <p>创建的实时会话，是否支持动作设置</p><p>枚举值：</p><ul><li>true： 支持</li><li>false： 不支持</li></ul><p>默认值：true</p><p>只V-avatar-s2支持</p>
     */
     @SerializedName("ActionEnabled")
     @Expose
     private Boolean ActionEnabled;
 
     /**
-    * <p>动作库ID，其中0个系统自带动作库</p><p>默认值：0</p>
+    * <p>动作库ID，其中0个系统自带动作库</p><p>默认值：0</p><p>只V-avatar-s2模型支持</p>
     */
     @SerializedName("ActionLibraryId")
     @Expose
     private String ActionLibraryId;
 
     /**
-    * <p>内容安全审核</p><p>枚举值：</p><ul><li>disabled： 不审核</li><li>strict： 开启审核</li></ul><p>默认值：disabled</p>
+    * <p>内容安全审核</p><p>枚举值：</p><ul><li>disabled： 不审核</li><li>strict： 开启审核</li></ul><p>默认值：disabled</p><p>只V-avatar-s2模型支持</p>
     */
     @SerializedName("Moderation")
     @Expose
@@ -71,6 +78,13 @@ public class CreateAvatarRealtimeSessionRequest extends AbstractModel {
     @SerializedName("PublishCdnUrl")
     @Expose
     private String PublishCdnUrl;
+
+    /**
+    * <p>实时会话数字人人设</p><p>只有V-avatar-s3模型支持</p>
+    */
+    @SerializedName("Persona")
+    @Expose
+    private String Persona;
 
     /**
      * Get <p>通道ID，这里是待编辑的直播流的源ID</p> 
@@ -105,48 +119,64 @@ public class CreateAvatarRealtimeSessionRequest extends AbstractModel {
     }
 
     /**
-     * Get <p>创建的实时会话，是否支持动作设置</p><p>枚举值：</p><ul><li>true： 支持</li><li>false： 不支持</li></ul><p>默认值：true</p> 
-     * @return ActionEnabled <p>创建的实时会话，是否支持动作设置</p><p>枚举值：</p><ul><li>true： 支持</li><li>false： 不支持</li></ul><p>默认值：true</p>
+     * Get <p>实时会话模型</p><p>枚举值：</p><ul><li>V-avatar-s2： avatar-s2</li><li>V-avatar-s3： avatar-s3</li></ul><p>默认值：V-avatar-s2</p> 
+     * @return Model <p>实时会话模型</p><p>枚举值：</p><ul><li>V-avatar-s2： avatar-s2</li><li>V-avatar-s3： avatar-s3</li></ul><p>默认值：V-avatar-s2</p>
+     */
+    public String getModel() {
+        return this.Model;
+    }
+
+    /**
+     * Set <p>实时会话模型</p><p>枚举值：</p><ul><li>V-avatar-s2： avatar-s2</li><li>V-avatar-s3： avatar-s3</li></ul><p>默认值：V-avatar-s2</p>
+     * @param Model <p>实时会话模型</p><p>枚举值：</p><ul><li>V-avatar-s2： avatar-s2</li><li>V-avatar-s3： avatar-s3</li></ul><p>默认值：V-avatar-s2</p>
+     */
+    public void setModel(String Model) {
+        this.Model = Model;
+    }
+
+    /**
+     * Get <p>创建的实时会话，是否支持动作设置</p><p>枚举值：</p><ul><li>true： 支持</li><li>false： 不支持</li></ul><p>默认值：true</p><p>只V-avatar-s2支持</p> 
+     * @return ActionEnabled <p>创建的实时会话，是否支持动作设置</p><p>枚举值：</p><ul><li>true： 支持</li><li>false： 不支持</li></ul><p>默认值：true</p><p>只V-avatar-s2支持</p>
      */
     public Boolean getActionEnabled() {
         return this.ActionEnabled;
     }
 
     /**
-     * Set <p>创建的实时会话，是否支持动作设置</p><p>枚举值：</p><ul><li>true： 支持</li><li>false： 不支持</li></ul><p>默认值：true</p>
-     * @param ActionEnabled <p>创建的实时会话，是否支持动作设置</p><p>枚举值：</p><ul><li>true： 支持</li><li>false： 不支持</li></ul><p>默认值：true</p>
+     * Set <p>创建的实时会话，是否支持动作设置</p><p>枚举值：</p><ul><li>true： 支持</li><li>false： 不支持</li></ul><p>默认值：true</p><p>只V-avatar-s2支持</p>
+     * @param ActionEnabled <p>创建的实时会话，是否支持动作设置</p><p>枚举值：</p><ul><li>true： 支持</li><li>false： 不支持</li></ul><p>默认值：true</p><p>只V-avatar-s2支持</p>
      */
     public void setActionEnabled(Boolean ActionEnabled) {
         this.ActionEnabled = ActionEnabled;
     }
 
     /**
-     * Get <p>动作库ID，其中0个系统自带动作库</p><p>默认值：0</p> 
-     * @return ActionLibraryId <p>动作库ID，其中0个系统自带动作库</p><p>默认值：0</p>
+     * Get <p>动作库ID，其中0个系统自带动作库</p><p>默认值：0</p><p>只V-avatar-s2模型支持</p> 
+     * @return ActionLibraryId <p>动作库ID，其中0个系统自带动作库</p><p>默认值：0</p><p>只V-avatar-s2模型支持</p>
      */
     public String getActionLibraryId() {
         return this.ActionLibraryId;
     }
 
     /**
-     * Set <p>动作库ID，其中0个系统自带动作库</p><p>默认值：0</p>
-     * @param ActionLibraryId <p>动作库ID，其中0个系统自带动作库</p><p>默认值：0</p>
+     * Set <p>动作库ID，其中0个系统自带动作库</p><p>默认值：0</p><p>只V-avatar-s2模型支持</p>
+     * @param ActionLibraryId <p>动作库ID，其中0个系统自带动作库</p><p>默认值：0</p><p>只V-avatar-s2模型支持</p>
      */
     public void setActionLibraryId(String ActionLibraryId) {
         this.ActionLibraryId = ActionLibraryId;
     }
 
     /**
-     * Get <p>内容安全审核</p><p>枚举值：</p><ul><li>disabled： 不审核</li><li>strict： 开启审核</li></ul><p>默认值：disabled</p> 
-     * @return Moderation <p>内容安全审核</p><p>枚举值：</p><ul><li>disabled： 不审核</li><li>strict： 开启审核</li></ul><p>默认值：disabled</p>
+     * Get <p>内容安全审核</p><p>枚举值：</p><ul><li>disabled： 不审核</li><li>strict： 开启审核</li></ul><p>默认值：disabled</p><p>只V-avatar-s2模型支持</p> 
+     * @return Moderation <p>内容安全审核</p><p>枚举值：</p><ul><li>disabled： 不审核</li><li>strict： 开启审核</li></ul><p>默认值：disabled</p><p>只V-avatar-s2模型支持</p>
      */
     public String getModeration() {
         return this.Moderation;
     }
 
     /**
-     * Set <p>内容安全审核</p><p>枚举值：</p><ul><li>disabled： 不审核</li><li>strict： 开启审核</li></ul><p>默认值：disabled</p>
-     * @param Moderation <p>内容安全审核</p><p>枚举值：</p><ul><li>disabled： 不审核</li><li>strict： 开启审核</li></ul><p>默认值：disabled</p>
+     * Set <p>内容安全审核</p><p>枚举值：</p><ul><li>disabled： 不审核</li><li>strict： 开启审核</li></ul><p>默认值：disabled</p><p>只V-avatar-s2模型支持</p>
+     * @param Moderation <p>内容安全审核</p><p>枚举值：</p><ul><li>disabled： 不审核</li><li>strict： 开启审核</li></ul><p>默认值：disabled</p><p>只V-avatar-s2模型支持</p>
      */
     public void setModeration(String Moderation) {
         this.Moderation = Moderation;
@@ -184,6 +214,22 @@ public class CreateAvatarRealtimeSessionRequest extends AbstractModel {
         this.PublishCdnUrl = PublishCdnUrl;
     }
 
+    /**
+     * Get <p>实时会话数字人人设</p><p>只有V-avatar-s3模型支持</p> 
+     * @return Persona <p>实时会话数字人人设</p><p>只有V-avatar-s3模型支持</p>
+     */
+    public String getPersona() {
+        return this.Persona;
+    }
+
+    /**
+     * Set <p>实时会话数字人人设</p><p>只有V-avatar-s3模型支持</p>
+     * @param Persona <p>实时会话数字人人设</p><p>只有V-avatar-s3模型支持</p>
+     */
+    public void setPersona(String Persona) {
+        this.Persona = Persona;
+    }
+
     public CreateAvatarRealtimeSessionRequest() {
     }
 
@@ -197,6 +243,9 @@ public class CreateAvatarRealtimeSessionRequest extends AbstractModel {
         }
         if (source.ImageUrl != null) {
             this.ImageUrl = new String(source.ImageUrl);
+        }
+        if (source.Model != null) {
+            this.Model = new String(source.Model);
         }
         if (source.ActionEnabled != null) {
             this.ActionEnabled = new Boolean(source.ActionEnabled);
@@ -213,6 +262,9 @@ public class CreateAvatarRealtimeSessionRequest extends AbstractModel {
         if (source.PublishCdnUrl != null) {
             this.PublishCdnUrl = new String(source.PublishCdnUrl);
         }
+        if (source.Persona != null) {
+            this.Persona = new String(source.Persona);
+        }
     }
 
 
@@ -222,11 +274,13 @@ public class CreateAvatarRealtimeSessionRequest extends AbstractModel {
     public void toMap(HashMap<String, String> map, String prefix) {
         this.setParamSimple(map, prefix + "ChannelId", this.ChannelId);
         this.setParamSimple(map, prefix + "ImageUrl", this.ImageUrl);
+        this.setParamSimple(map, prefix + "Model", this.Model);
         this.setParamSimple(map, prefix + "ActionEnabled", this.ActionEnabled);
         this.setParamSimple(map, prefix + "ActionLibraryId", this.ActionLibraryId);
         this.setParamSimple(map, prefix + "Moderation", this.Moderation);
         this.setParamSimple(map, prefix + "IdleMotionEnabled", this.IdleMotionEnabled);
         this.setParamSimple(map, prefix + "PublishCdnUrl", this.PublishCdnUrl);
+        this.setParamSimple(map, prefix + "Persona", this.Persona);
 
     }
 }

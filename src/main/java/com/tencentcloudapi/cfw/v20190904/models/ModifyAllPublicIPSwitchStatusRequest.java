@@ -31,7 +31,7 @@ public class ModifyAllPublicIPSwitchStatusRequest extends AbstractModel {
     private Long Status;
 
     /**
-    * 选中的防火墙开关Id
+    * 选中的防火墙公网 IP 列表
     */
     @SerializedName("FireWallPublicIPs")
     @Expose
@@ -54,16 +54,16 @@ public class ModifyAllPublicIPSwitchStatusRequest extends AbstractModel {
     }
 
     /**
-     * Get 选中的防火墙开关Id 
-     * @return FireWallPublicIPs 选中的防火墙开关Id
+     * Get 选中的防火墙公网 IP 列表 
+     * @return FireWallPublicIPs 选中的防火墙公网 IP 列表
      */
     public String [] getFireWallPublicIPs() {
         return this.FireWallPublicIPs;
     }
 
     /**
-     * Set 选中的防火墙开关Id
-     * @param FireWallPublicIPs 选中的防火墙开关Id
+     * Set 选中的防火墙公网 IP 列表
+     * @param FireWallPublicIPs 选中的防火墙公网 IP 列表
      */
     public void setFireWallPublicIPs(String [] FireWallPublicIPs) {
         this.FireWallPublicIPs = FireWallPublicIPs;

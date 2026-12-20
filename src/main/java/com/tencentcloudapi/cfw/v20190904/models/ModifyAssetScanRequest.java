@@ -24,11 +24,11 @@ import java.util.HashMap;
 public class ModifyAssetScanRequest extends AbstractModel {
 
     /**
-    * 扫描范围：1端口, 2端口+漏扫
+    * 扫描类型：1立即扫描 2 周期任务
     */
-    @SerializedName("ScanRange")
+    @SerializedName("RangeType")
     @Expose
-    private Long ScanRange;
+    private Long RangeType;
 
     /**
     * 扫描深度：'heavy', 'medium', 'light'
@@ -38,18 +38,11 @@ public class ModifyAssetScanRequest extends AbstractModel {
     private String ScanDeep;
 
     /**
-    * 扫描类型：1立即扫描 2 周期任务
+    * 扫描范围：1端口, 2端口+漏扫
     */
-    @SerializedName("RangeType")
+    @SerializedName("ScanRange")
     @Expose
-    private Long RangeType;
-
-    /**
-    * RangeType为2 是必须添加，定时任务时间
-    */
-    @SerializedName("ScanPeriod")
-    @Expose
-    private String ScanPeriod;
+    private Long ScanRange;
 
     /**
     * 立即扫描这个字段传过滤的扫描集合
@@ -59,6 +52,13 @@ public class ModifyAssetScanRequest extends AbstractModel {
     private String [] ScanFilterIp;
 
     /**
+    * RangeType为2 时必须添加，定时任务时间
+    */
+    @SerializedName("ScanPeriod")
+    @Expose
+    private String ScanPeriod;
+
+    /**
     * 1全量2单个
     */
     @SerializedName("ScanType")
@@ -66,19 +66,19 @@ public class ModifyAssetScanRequest extends AbstractModel {
     private Long ScanType;
 
     /**
-     * Get 扫描范围：1端口, 2端口+漏扫 
-     * @return ScanRange 扫描范围：1端口, 2端口+漏扫
+     * Get 扫描类型：1立即扫描 2 周期任务 
+     * @return RangeType 扫描类型：1立即扫描 2 周期任务
      */
-    public Long getScanRange() {
-        return this.ScanRange;
+    public Long getRangeType() {
+        return this.RangeType;
     }
 
     /**
-     * Set 扫描范围：1端口, 2端口+漏扫
-     * @param ScanRange 扫描范围：1端口, 2端口+漏扫
+     * Set 扫描类型：1立即扫描 2 周期任务
+     * @param RangeType 扫描类型：1立即扫描 2 周期任务
      */
-    public void setScanRange(Long ScanRange) {
-        this.ScanRange = ScanRange;
+    public void setRangeType(Long RangeType) {
+        this.RangeType = RangeType;
     }
 
     /**
@@ -98,35 +98,19 @@ public class ModifyAssetScanRequest extends AbstractModel {
     }
 
     /**
-     * Get 扫描类型：1立即扫描 2 周期任务 
-     * @return RangeType 扫描类型：1立即扫描 2 周期任务
+     * Get 扫描范围：1端口, 2端口+漏扫 
+     * @return ScanRange 扫描范围：1端口, 2端口+漏扫
      */
-    public Long getRangeType() {
-        return this.RangeType;
+    public Long getScanRange() {
+        return this.ScanRange;
     }
 
     /**
-     * Set 扫描类型：1立即扫描 2 周期任务
-     * @param RangeType 扫描类型：1立即扫描 2 周期任务
+     * Set 扫描范围：1端口, 2端口+漏扫
+     * @param ScanRange 扫描范围：1端口, 2端口+漏扫
      */
-    public void setRangeType(Long RangeType) {
-        this.RangeType = RangeType;
-    }
-
-    /**
-     * Get RangeType为2 是必须添加，定时任务时间 
-     * @return ScanPeriod RangeType为2 是必须添加，定时任务时间
-     */
-    public String getScanPeriod() {
-        return this.ScanPeriod;
-    }
-
-    /**
-     * Set RangeType为2 是必须添加，定时任务时间
-     * @param ScanPeriod RangeType为2 是必须添加，定时任务时间
-     */
-    public void setScanPeriod(String ScanPeriod) {
-        this.ScanPeriod = ScanPeriod;
+    public void setScanRange(Long ScanRange) {
+        this.ScanRange = ScanRange;
     }
 
     /**
@@ -143,6 +127,22 @@ public class ModifyAssetScanRequest extends AbstractModel {
      */
     public void setScanFilterIp(String [] ScanFilterIp) {
         this.ScanFilterIp = ScanFilterIp;
+    }
+
+    /**
+     * Get RangeType为2 时必须添加，定时任务时间 
+     * @return ScanPeriod RangeType为2 时必须添加，定时任务时间
+     */
+    public String getScanPeriod() {
+        return this.ScanPeriod;
+    }
+
+    /**
+     * Set RangeType为2 时必须添加，定时任务时间
+     * @param ScanPeriod RangeType为2 时必须添加，定时任务时间
+     */
+    public void setScanPeriod(String ScanPeriod) {
+        this.ScanPeriod = ScanPeriod;
     }
 
     /**
@@ -169,23 +169,23 @@ public class ModifyAssetScanRequest extends AbstractModel {
      *       and any explicit key, i.e Foo, set via .setFoo("value") will be a deep copy.
      */
     public ModifyAssetScanRequest(ModifyAssetScanRequest source) {
-        if (source.ScanRange != null) {
-            this.ScanRange = new Long(source.ScanRange);
+        if (source.RangeType != null) {
+            this.RangeType = new Long(source.RangeType);
         }
         if (source.ScanDeep != null) {
             this.ScanDeep = new String(source.ScanDeep);
         }
-        if (source.RangeType != null) {
-            this.RangeType = new Long(source.RangeType);
-        }
-        if (source.ScanPeriod != null) {
-            this.ScanPeriod = new String(source.ScanPeriod);
+        if (source.ScanRange != null) {
+            this.ScanRange = new Long(source.ScanRange);
         }
         if (source.ScanFilterIp != null) {
             this.ScanFilterIp = new String[source.ScanFilterIp.length];
             for (int i = 0; i < source.ScanFilterIp.length; i++) {
                 this.ScanFilterIp[i] = new String(source.ScanFilterIp[i]);
             }
+        }
+        if (source.ScanPeriod != null) {
+            this.ScanPeriod = new String(source.ScanPeriod);
         }
         if (source.ScanType != null) {
             this.ScanType = new Long(source.ScanType);
@@ -197,11 +197,11 @@ public class ModifyAssetScanRequest extends AbstractModel {
      * Internal implementation, normal users should not use it.
      */
     public void toMap(HashMap<String, String> map, String prefix) {
-        this.setParamSimple(map, prefix + "ScanRange", this.ScanRange);
-        this.setParamSimple(map, prefix + "ScanDeep", this.ScanDeep);
         this.setParamSimple(map, prefix + "RangeType", this.RangeType);
-        this.setParamSimple(map, prefix + "ScanPeriod", this.ScanPeriod);
+        this.setParamSimple(map, prefix + "ScanDeep", this.ScanDeep);
+        this.setParamSimple(map, prefix + "ScanRange", this.ScanRange);
         this.setParamArraySimple(map, prefix + "ScanFilterIp.", this.ScanFilterIp);
+        this.setParamSimple(map, prefix + "ScanPeriod", this.ScanPeriod);
         this.setParamSimple(map, prefix + "ScanType", this.ScanType);
 
     }

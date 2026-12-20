@@ -31,18 +31,18 @@ public class FwCidrInfo extends AbstractModel {
     private String FwCidrType;
 
     /**
-    * 为每个vpc指定防火墙的网段
-    */
-    @SerializedName("FwCidrLst")
-    @Expose
-    private FwVpcCidr [] FwCidrLst;
-
-    /**
     * 其他防火墙占用网段，一般是防火墙需要独占vpc时指定的网段
     */
     @SerializedName("ComFwCidr")
     @Expose
     private String ComFwCidr;
+
+    /**
+    * 为每个vpc指定防火墙的网段
+    */
+    @SerializedName("FwCidrLst")
+    @Expose
+    private FwVpcCidr [] FwCidrLst;
 
     /**
      * Get 防火墙使用的网段类型，值VpcSelf/Assis/Custom分别代表自有网段优先/扩展网段优先/自定义 
@@ -61,22 +61,6 @@ public class FwCidrInfo extends AbstractModel {
     }
 
     /**
-     * Get 为每个vpc指定防火墙的网段 
-     * @return FwCidrLst 为每个vpc指定防火墙的网段
-     */
-    public FwVpcCidr [] getFwCidrLst() {
-        return this.FwCidrLst;
-    }
-
-    /**
-     * Set 为每个vpc指定防火墙的网段
-     * @param FwCidrLst 为每个vpc指定防火墙的网段
-     */
-    public void setFwCidrLst(FwVpcCidr [] FwCidrLst) {
-        this.FwCidrLst = FwCidrLst;
-    }
-
-    /**
      * Get 其他防火墙占用网段，一般是防火墙需要独占vpc时指定的网段 
      * @return ComFwCidr 其他防火墙占用网段，一般是防火墙需要独占vpc时指定的网段
      */
@@ -92,6 +76,22 @@ public class FwCidrInfo extends AbstractModel {
         this.ComFwCidr = ComFwCidr;
     }
 
+    /**
+     * Get 为每个vpc指定防火墙的网段 
+     * @return FwCidrLst 为每个vpc指定防火墙的网段
+     */
+    public FwVpcCidr [] getFwCidrLst() {
+        return this.FwCidrLst;
+    }
+
+    /**
+     * Set 为每个vpc指定防火墙的网段
+     * @param FwCidrLst 为每个vpc指定防火墙的网段
+     */
+    public void setFwCidrLst(FwVpcCidr [] FwCidrLst) {
+        this.FwCidrLst = FwCidrLst;
+    }
+
     public FwCidrInfo() {
     }
 
@@ -103,14 +103,14 @@ public class FwCidrInfo extends AbstractModel {
         if (source.FwCidrType != null) {
             this.FwCidrType = new String(source.FwCidrType);
         }
+        if (source.ComFwCidr != null) {
+            this.ComFwCidr = new String(source.ComFwCidr);
+        }
         if (source.FwCidrLst != null) {
             this.FwCidrLst = new FwVpcCidr[source.FwCidrLst.length];
             for (int i = 0; i < source.FwCidrLst.length; i++) {
                 this.FwCidrLst[i] = new FwVpcCidr(source.FwCidrLst[i]);
             }
-        }
-        if (source.ComFwCidr != null) {
-            this.ComFwCidr = new String(source.ComFwCidr);
         }
     }
 
@@ -120,8 +120,8 @@ public class FwCidrInfo extends AbstractModel {
      */
     public void toMap(HashMap<String, String> map, String prefix) {
         this.setParamSimple(map, prefix + "FwCidrType", this.FwCidrType);
-        this.setParamArrayObj(map, prefix + "FwCidrLst.", this.FwCidrLst);
         this.setParamSimple(map, prefix + "ComFwCidr", this.ComFwCidr);
+        this.setParamArrayObj(map, prefix + "FwCidrLst.", this.FwCidrLst);
 
     }
 }

@@ -24,6 +24,13 @@ import java.util.HashMap;
 public class DescribeLogsRequest extends AbstractModel {
 
     /**
+    * 筛选结束时间
+    */
+    @SerializedName("EndTime")
+    @Expose
+    private String EndTime;
+
+    /**
     * 日志类型标识
 流量日志：互联网边界防火墙netflow_border，NAT边界防火墙netflow_nat，VPC间防火墙vpcnetflow，内网流量日志netflow_fl，流量分析日志netflow_nta
 入侵防御日志rule_threatinfo
@@ -56,18 +63,27 @@ public class DescribeLogsRequest extends AbstractModel {
     private String StartTime;
 
     /**
-    * 筛选结束时间
-    */
-    @SerializedName("EndTime")
-    @Expose
-    private String EndTime;
-
-    /**
     * 过滤条件组合，各数组元素间为AND关系，查询字段名Name参考文档https://cloud.tencent.com/document/product/1132/87894，数值类型字段不支持模糊匹配
     */
     @SerializedName("Filters")
     @Expose
     private CommonFilter [] Filters;
+
+    /**
+     * Get 筛选结束时间 
+     * @return EndTime 筛选结束时间
+     */
+    public String getEndTime() {
+        return this.EndTime;
+    }
+
+    /**
+     * Set 筛选结束时间
+     * @param EndTime 筛选结束时间
+     */
+    public void setEndTime(String EndTime) {
+        this.EndTime = EndTime;
+    }
 
     /**
      * Get 日志类型标识
@@ -150,22 +166,6 @@ public class DescribeLogsRequest extends AbstractModel {
     }
 
     /**
-     * Get 筛选结束时间 
-     * @return EndTime 筛选结束时间
-     */
-    public String getEndTime() {
-        return this.EndTime;
-    }
-
-    /**
-     * Set 筛选结束时间
-     * @param EndTime 筛选结束时间
-     */
-    public void setEndTime(String EndTime) {
-        this.EndTime = EndTime;
-    }
-
-    /**
      * Get 过滤条件组合，各数组元素间为AND关系，查询字段名Name参考文档https://cloud.tencent.com/document/product/1132/87894，数值类型字段不支持模糊匹配 
      * @return Filters 过滤条件组合，各数组元素间为AND关系，查询字段名Name参考文档https://cloud.tencent.com/document/product/1132/87894，数值类型字段不支持模糊匹配
      */
@@ -189,6 +189,9 @@ public class DescribeLogsRequest extends AbstractModel {
      *       and any explicit key, i.e Foo, set via .setFoo("value") will be a deep copy.
      */
     public DescribeLogsRequest(DescribeLogsRequest source) {
+        if (source.EndTime != null) {
+            this.EndTime = new String(source.EndTime);
+        }
         if (source.Index != null) {
             this.Index = new String(source.Index);
         }
@@ -200,9 +203,6 @@ public class DescribeLogsRequest extends AbstractModel {
         }
         if (source.StartTime != null) {
             this.StartTime = new String(source.StartTime);
-        }
-        if (source.EndTime != null) {
-            this.EndTime = new String(source.EndTime);
         }
         if (source.Filters != null) {
             this.Filters = new CommonFilter[source.Filters.length];
@@ -217,11 +217,11 @@ public class DescribeLogsRequest extends AbstractModel {
      * Internal implementation, normal users should not use it.
      */
     public void toMap(HashMap<String, String> map, String prefix) {
+        this.setParamSimple(map, prefix + "EndTime", this.EndTime);
         this.setParamSimple(map, prefix + "Index", this.Index);
         this.setParamSimple(map, prefix + "Limit", this.Limit);
         this.setParamSimple(map, prefix + "Offset", this.Offset);
         this.setParamSimple(map, prefix + "StartTime", this.StartTime);
-        this.setParamSimple(map, prefix + "EndTime", this.EndTime);
         this.setParamArrayObj(map, prefix + "Filters.", this.Filters);
 
     }

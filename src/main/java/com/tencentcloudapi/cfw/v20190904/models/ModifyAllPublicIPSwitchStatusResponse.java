@@ -24,13 +24,6 @@ import java.util.HashMap;
 public class ModifyAllPublicIPSwitchStatusResponse extends AbstractModel {
 
     /**
-    * 接口返回信息
-    */
-    @SerializedName("ReturnMsg")
-    @Expose
-    private String ReturnMsg;
-
-    /**
     * 接口返回错误码，0请求成功  非0失败
     */
     @SerializedName("ReturnCode")
@@ -38,27 +31,18 @@ public class ModifyAllPublicIPSwitchStatusResponse extends AbstractModel {
     private Long ReturnCode;
 
     /**
+    * 接口返回信息
+    */
+    @SerializedName("ReturnMsg")
+    @Expose
+    private String ReturnMsg;
+
+    /**
     * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
     */
     @SerializedName("RequestId")
     @Expose
     private String RequestId;
-
-    /**
-     * Get 接口返回信息 
-     * @return ReturnMsg 接口返回信息
-     */
-    public String getReturnMsg() {
-        return this.ReturnMsg;
-    }
-
-    /**
-     * Set 接口返回信息
-     * @param ReturnMsg 接口返回信息
-     */
-    public void setReturnMsg(String ReturnMsg) {
-        this.ReturnMsg = ReturnMsg;
-    }
 
     /**
      * Get 接口返回错误码，0请求成功  非0失败 
@@ -74,6 +58,22 @@ public class ModifyAllPublicIPSwitchStatusResponse extends AbstractModel {
      */
     public void setReturnCode(Long ReturnCode) {
         this.ReturnCode = ReturnCode;
+    }
+
+    /**
+     * Get 接口返回信息 
+     * @return ReturnMsg 接口返回信息
+     */
+    public String getReturnMsg() {
+        return this.ReturnMsg;
+    }
+
+    /**
+     * Set 接口返回信息
+     * @param ReturnMsg 接口返回信息
+     */
+    public void setReturnMsg(String ReturnMsg) {
+        this.ReturnMsg = ReturnMsg;
     }
 
     /**
@@ -100,11 +100,11 @@ public class ModifyAllPublicIPSwitchStatusResponse extends AbstractModel {
      *       and any explicit key, i.e Foo, set via .setFoo("value") will be a deep copy.
      */
     public ModifyAllPublicIPSwitchStatusResponse(ModifyAllPublicIPSwitchStatusResponse source) {
-        if (source.ReturnMsg != null) {
-            this.ReturnMsg = new String(source.ReturnMsg);
-        }
         if (source.ReturnCode != null) {
             this.ReturnCode = new Long(source.ReturnCode);
+        }
+        if (source.ReturnMsg != null) {
+            this.ReturnMsg = new String(source.ReturnMsg);
         }
         if (source.RequestId != null) {
             this.RequestId = new String(source.RequestId);
@@ -116,8 +116,8 @@ public class ModifyAllPublicIPSwitchStatusResponse extends AbstractModel {
      * Internal implementation, normal users should not use it.
      */
     public void toMap(HashMap<String, String> map, String prefix) {
-        this.setParamSimple(map, prefix + "ReturnMsg", this.ReturnMsg);
         this.setParamSimple(map, prefix + "ReturnCode", this.ReturnCode);
+        this.setParamSimple(map, prefix + "ReturnMsg", this.ReturnMsg);
         this.setParamSimple(map, prefix + "RequestId", this.RequestId);
 
     }

@@ -31,6 +31,13 @@ public class DescribePrivateCARequest extends AbstractModel {
     private String CertName;
 
     /**
+    * <p>实例 ID，选填。长度不超过 64 个字符。</p>
+    */
+    @SerializedName("InstanceId")
+    @Expose
+    private String InstanceId;
+
+    /**
      * Get <p>证书名称。</p> 
      * @return CertName <p>证书名称。</p>
      */
@@ -46,6 +53,22 @@ public class DescribePrivateCARequest extends AbstractModel {
         this.CertName = CertName;
     }
 
+    /**
+     * Get <p>实例 ID，选填。长度不超过 64 个字符。</p> 
+     * @return InstanceId <p>实例 ID，选填。长度不超过 64 个字符。</p>
+     */
+    public String getInstanceId() {
+        return this.InstanceId;
+    }
+
+    /**
+     * Set <p>实例 ID，选填。长度不超过 64 个字符。</p>
+     * @param InstanceId <p>实例 ID，选填。长度不超过 64 个字符。</p>
+     */
+    public void setInstanceId(String InstanceId) {
+        this.InstanceId = InstanceId;
+    }
+
     public DescribePrivateCARequest() {
     }
 
@@ -57,6 +80,9 @@ public class DescribePrivateCARequest extends AbstractModel {
         if (source.CertName != null) {
             this.CertName = new String(source.CertName);
         }
+        if (source.InstanceId != null) {
+            this.InstanceId = new String(source.InstanceId);
+        }
     }
 
 
@@ -65,6 +91,7 @@ public class DescribePrivateCARequest extends AbstractModel {
      */
     public void toMap(HashMap<String, String> map, String prefix) {
         this.setParamSimple(map, prefix + "CertName", this.CertName);
+        this.setParamSimple(map, prefix + "InstanceId", this.InstanceId);
 
     }
 }

@@ -24,13 +24,6 @@ import java.util.HashMap;
 public class FwVpcCidr extends AbstractModel {
 
     /**
-    * vpc的id
-    */
-    @SerializedName("VpcId")
-    @Expose
-    private String VpcId;
-
-    /**
     * 防火墙网段，最少/24的网段
     */
     @SerializedName("FwCidr")
@@ -38,20 +31,11 @@ public class FwVpcCidr extends AbstractModel {
     private String FwCidr;
 
     /**
-     * Get vpc的id 
-     * @return VpcId vpc的id
-     */
-    public String getVpcId() {
-        return this.VpcId;
-    }
-
-    /**
-     * Set vpc的id
-     * @param VpcId vpc的id
-     */
-    public void setVpcId(String VpcId) {
-        this.VpcId = VpcId;
-    }
+    * vpc的id
+    */
+    @SerializedName("VpcId")
+    @Expose
+    private String VpcId;
 
     /**
      * Get 防火墙网段，最少/24的网段 
@@ -69,6 +53,22 @@ public class FwVpcCidr extends AbstractModel {
         this.FwCidr = FwCidr;
     }
 
+    /**
+     * Get vpc的id 
+     * @return VpcId vpc的id
+     */
+    public String getVpcId() {
+        return this.VpcId;
+    }
+
+    /**
+     * Set vpc的id
+     * @param VpcId vpc的id
+     */
+    public void setVpcId(String VpcId) {
+        this.VpcId = VpcId;
+    }
+
     public FwVpcCidr() {
     }
 
@@ -77,11 +77,11 @@ public class FwVpcCidr extends AbstractModel {
      *       and any explicit key, i.e Foo, set via .setFoo("value") will be a deep copy.
      */
     public FwVpcCidr(FwVpcCidr source) {
-        if (source.VpcId != null) {
-            this.VpcId = new String(source.VpcId);
-        }
         if (source.FwCidr != null) {
             this.FwCidr = new String(source.FwCidr);
+        }
+        if (source.VpcId != null) {
+            this.VpcId = new String(source.VpcId);
         }
     }
 
@@ -90,8 +90,8 @@ public class FwVpcCidr extends AbstractModel {
      * Internal implementation, normal users should not use it.
      */
     public void toMap(HashMap<String, String> map, String prefix) {
-        this.setParamSimple(map, prefix + "VpcId", this.VpcId);
         this.setParamSimple(map, prefix + "FwCidr", this.FwCidr);
+        this.setParamSimple(map, prefix + "VpcId", this.VpcId);
 
     }
 }

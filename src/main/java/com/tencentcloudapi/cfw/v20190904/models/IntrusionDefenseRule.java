@@ -38,11 +38,11 @@ public class IntrusionDefenseRule extends AbstractModel {
     private String EndTime;
 
     /**
-    * 规则IP地址，IP与Domain必填其中之一
+    * 备注信息，长度不能超过50
     */
-    @SerializedName("IP")
+    @SerializedName("Comment")
     @Expose
-    private String IP;
+    private String Comment;
 
     /**
     * 规则域名，IP与Domain必填其中之一
@@ -52,18 +52,18 @@ public class IntrusionDefenseRule extends AbstractModel {
     private String Domain;
 
     /**
+    * 规则IP地址，IP与Domain必填其中之一
+    */
+    @SerializedName("IP")
+    @Expose
+    private String IP;
+
+    /**
     * 规则开始时间
     */
     @SerializedName("StartTime")
     @Expose
     private String StartTime;
-
-    /**
-    * 备注信息，长度不能超过50
-    */
-    @SerializedName("Comment")
-    @Expose
-    private String Comment;
 
     /**
      * Get 规则方向，0出站，1入站，3内网间 
@@ -98,19 +98,19 @@ public class IntrusionDefenseRule extends AbstractModel {
     }
 
     /**
-     * Get 规则IP地址，IP与Domain必填其中之一 
-     * @return IP 规则IP地址，IP与Domain必填其中之一
+     * Get 备注信息，长度不能超过50 
+     * @return Comment 备注信息，长度不能超过50
      */
-    public String getIP() {
-        return this.IP;
+    public String getComment() {
+        return this.Comment;
     }
 
     /**
-     * Set 规则IP地址，IP与Domain必填其中之一
-     * @param IP 规则IP地址，IP与Domain必填其中之一
+     * Set 备注信息，长度不能超过50
+     * @param Comment 备注信息，长度不能超过50
      */
-    public void setIP(String IP) {
-        this.IP = IP;
+    public void setComment(String Comment) {
+        this.Comment = Comment;
     }
 
     /**
@@ -130,6 +130,22 @@ public class IntrusionDefenseRule extends AbstractModel {
     }
 
     /**
+     * Get 规则IP地址，IP与Domain必填其中之一 
+     * @return IP 规则IP地址，IP与Domain必填其中之一
+     */
+    public String getIP() {
+        return this.IP;
+    }
+
+    /**
+     * Set 规则IP地址，IP与Domain必填其中之一
+     * @param IP 规则IP地址，IP与Domain必填其中之一
+     */
+    public void setIP(String IP) {
+        this.IP = IP;
+    }
+
+    /**
      * Get 规则开始时间 
      * @return StartTime 规则开始时间
      */
@@ -143,22 +159,6 @@ public class IntrusionDefenseRule extends AbstractModel {
      */
     public void setStartTime(String StartTime) {
         this.StartTime = StartTime;
-    }
-
-    /**
-     * Get 备注信息，长度不能超过50 
-     * @return Comment 备注信息，长度不能超过50
-     */
-    public String getComment() {
-        return this.Comment;
-    }
-
-    /**
-     * Set 备注信息，长度不能超过50
-     * @param Comment 备注信息，长度不能超过50
-     */
-    public void setComment(String Comment) {
-        this.Comment = Comment;
     }
 
     public IntrusionDefenseRule() {
@@ -175,17 +175,17 @@ public class IntrusionDefenseRule extends AbstractModel {
         if (source.EndTime != null) {
             this.EndTime = new String(source.EndTime);
         }
-        if (source.IP != null) {
-            this.IP = new String(source.IP);
+        if (source.Comment != null) {
+            this.Comment = new String(source.Comment);
         }
         if (source.Domain != null) {
             this.Domain = new String(source.Domain);
         }
+        if (source.IP != null) {
+            this.IP = new String(source.IP);
+        }
         if (source.StartTime != null) {
             this.StartTime = new String(source.StartTime);
-        }
-        if (source.Comment != null) {
-            this.Comment = new String(source.Comment);
         }
     }
 
@@ -196,10 +196,10 @@ public class IntrusionDefenseRule extends AbstractModel {
     public void toMap(HashMap<String, String> map, String prefix) {
         this.setParamSimple(map, prefix + "Direction", this.Direction);
         this.setParamSimple(map, prefix + "EndTime", this.EndTime);
-        this.setParamSimple(map, prefix + "IP", this.IP);
-        this.setParamSimple(map, prefix + "Domain", this.Domain);
-        this.setParamSimple(map, prefix + "StartTime", this.StartTime);
         this.setParamSimple(map, prefix + "Comment", this.Comment);
+        this.setParamSimple(map, prefix + "Domain", this.Domain);
+        this.setParamSimple(map, prefix + "IP", this.IP);
+        this.setParamSimple(map, prefix + "StartTime", this.StartTime);
 
     }
 }

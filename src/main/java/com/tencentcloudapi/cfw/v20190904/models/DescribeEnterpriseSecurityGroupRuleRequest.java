@@ -42,18 +42,11 @@ public class DescribeEnterpriseSecurityGroupRuleRequest extends AbstractModel {
     private String PageSize;
 
     /**
-    * 访问源示例：
-net：IP/CIDR(192.168.0.2)
-template：参数模板(ipm-dyodhpby)
-instance：资产实例(ins-123456)
-resourcegroup：资产分组(/全部分组/分组1/子分组1)
-tag：资源标签({"Key":"标签key值","Value":"标签Value值"})
-region：地域(ap-gaungzhou)
-支持通配
+    * 规则描述，支持通配
     */
-    @SerializedName("SourceContent")
+    @SerializedName("Description")
     @Expose
-    private String SourceContent;
+    private String Description;
 
     /**
     * 访问目的示例：
@@ -68,22 +61,6 @@ region：地域(ap-gaungzhou)
     @SerializedName("DestContent")
     @Expose
     private String DestContent;
-
-    /**
-    * 规则描述，支持通配
-    */
-    @SerializedName("Description")
-    @Expose
-    private String Description;
-
-    /**
-    * 访问控制策略中设置的流量通过云防火墙的方式。取值：
-accept：放行
-drop：拒绝
-    */
-    @SerializedName("RuleAction")
-    @Expose
-    private String RuleAction;
 
     /**
     * 是否启用规则，默认为启用，取值：
@@ -110,11 +87,13 @@ true为启用，false为不启用
     private String Protocol;
 
     /**
-    * 端口协议类型参数模板id；协议端口模板id
+    * 访问控制策略中设置的流量通过云防火墙的方式。取值：
+accept：放行
+drop：拒绝
     */
-    @SerializedName("ServiceTemplateId")
+    @SerializedName("RuleAction")
     @Expose
-    private String ServiceTemplateId;
+    private String RuleAction;
 
     /**
     * 规则的uuid
@@ -122,6 +101,27 @@ true为启用，false为不启用
     @SerializedName("RuleUuid")
     @Expose
     private Long RuleUuid;
+
+    /**
+    * 端口协议类型参数模板id；协议端口模板id
+    */
+    @SerializedName("ServiceTemplateId")
+    @Expose
+    private String ServiceTemplateId;
+
+    /**
+    * 访问源示例：
+net：IP/CIDR(192.168.0.2)
+template：参数模板(ipm-dyodhpby)
+instance：资产实例(ins-123456)
+resourcegroup：资产分组(/全部分组/分组1/子分组1)
+tag：资源标签({"Key":"标签key值","Value":"标签Value值"})
+region：地域(ap-guangzhou)
+支持通配
+    */
+    @SerializedName("SourceContent")
+    @Expose
+    private String SourceContent;
 
     /**
      * Get 分页查询时，显示的当前页的页码。
@@ -172,47 +172,19 @@ true为启用，false为不启用
     }
 
     /**
-     * Get 访问源示例：
-net：IP/CIDR(192.168.0.2)
-template：参数模板(ipm-dyodhpby)
-instance：资产实例(ins-123456)
-resourcegroup：资产分组(/全部分组/分组1/子分组1)
-tag：资源标签({"Key":"标签key值","Value":"标签Value值"})
-region：地域(ap-gaungzhou)
-支持通配 
-     * @return SourceContent 访问源示例：
-net：IP/CIDR(192.168.0.2)
-template：参数模板(ipm-dyodhpby)
-instance：资产实例(ins-123456)
-resourcegroup：资产分组(/全部分组/分组1/子分组1)
-tag：资源标签({"Key":"标签key值","Value":"标签Value值"})
-region：地域(ap-gaungzhou)
-支持通配
+     * Get 规则描述，支持通配 
+     * @return Description 规则描述，支持通配
      */
-    public String getSourceContent() {
-        return this.SourceContent;
+    public String getDescription() {
+        return this.Description;
     }
 
     /**
-     * Set 访问源示例：
-net：IP/CIDR(192.168.0.2)
-template：参数模板(ipm-dyodhpby)
-instance：资产实例(ins-123456)
-resourcegroup：资产分组(/全部分组/分组1/子分组1)
-tag：资源标签({"Key":"标签key值","Value":"标签Value值"})
-region：地域(ap-gaungzhou)
-支持通配
-     * @param SourceContent 访问源示例：
-net：IP/CIDR(192.168.0.2)
-template：参数模板(ipm-dyodhpby)
-instance：资产实例(ins-123456)
-resourcegroup：资产分组(/全部分组/分组1/子分组1)
-tag：资源标签({"Key":"标签key值","Value":"标签Value值"})
-region：地域(ap-gaungzhou)
-支持通配
+     * Set 规则描述，支持通配
+     * @param Description 规则描述，支持通配
      */
-    public void setSourceContent(String SourceContent) {
-        this.SourceContent = SourceContent;
+    public void setDescription(String Description) {
+        this.Description = Description;
     }
 
     /**
@@ -257,46 +229,6 @@ region：地域(ap-gaungzhou)
      */
     public void setDestContent(String DestContent) {
         this.DestContent = DestContent;
-    }
-
-    /**
-     * Get 规则描述，支持通配 
-     * @return Description 规则描述，支持通配
-     */
-    public String getDescription() {
-        return this.Description;
-    }
-
-    /**
-     * Set 规则描述，支持通配
-     * @param Description 规则描述，支持通配
-     */
-    public void setDescription(String Description) {
-        this.Description = Description;
-    }
-
-    /**
-     * Get 访问控制策略中设置的流量通过云防火墙的方式。取值：
-accept：放行
-drop：拒绝 
-     * @return RuleAction 访问控制策略中设置的流量通过云防火墙的方式。取值：
-accept：放行
-drop：拒绝
-     */
-    public String getRuleAction() {
-        return this.RuleAction;
-    }
-
-    /**
-     * Set 访问控制策略中设置的流量通过云防火墙的方式。取值：
-accept：放行
-drop：拒绝
-     * @param RuleAction 访问控制策略中设置的流量通过云防火墙的方式。取值：
-accept：放行
-drop：拒绝
-     */
-    public void setRuleAction(String RuleAction) {
-        this.RuleAction = RuleAction;
     }
 
     /**
@@ -360,19 +292,27 @@ true为启用，false为不启用
     }
 
     /**
-     * Get 端口协议类型参数模板id；协议端口模板id 
-     * @return ServiceTemplateId 端口协议类型参数模板id；协议端口模板id
+     * Get 访问控制策略中设置的流量通过云防火墙的方式。取值：
+accept：放行
+drop：拒绝 
+     * @return RuleAction 访问控制策略中设置的流量通过云防火墙的方式。取值：
+accept：放行
+drop：拒绝
      */
-    public String getServiceTemplateId() {
-        return this.ServiceTemplateId;
+    public String getRuleAction() {
+        return this.RuleAction;
     }
 
     /**
-     * Set 端口协议类型参数模板id；协议端口模板id
-     * @param ServiceTemplateId 端口协议类型参数模板id；协议端口模板id
+     * Set 访问控制策略中设置的流量通过云防火墙的方式。取值：
+accept：放行
+drop：拒绝
+     * @param RuleAction 访问控制策略中设置的流量通过云防火墙的方式。取值：
+accept：放行
+drop：拒绝
      */
-    public void setServiceTemplateId(String ServiceTemplateId) {
-        this.ServiceTemplateId = ServiceTemplateId;
+    public void setRuleAction(String RuleAction) {
+        this.RuleAction = RuleAction;
     }
 
     /**
@@ -391,6 +331,66 @@ true为启用，false为不启用
         this.RuleUuid = RuleUuid;
     }
 
+    /**
+     * Get 端口协议类型参数模板id；协议端口模板id 
+     * @return ServiceTemplateId 端口协议类型参数模板id；协议端口模板id
+     */
+    public String getServiceTemplateId() {
+        return this.ServiceTemplateId;
+    }
+
+    /**
+     * Set 端口协议类型参数模板id；协议端口模板id
+     * @param ServiceTemplateId 端口协议类型参数模板id；协议端口模板id
+     */
+    public void setServiceTemplateId(String ServiceTemplateId) {
+        this.ServiceTemplateId = ServiceTemplateId;
+    }
+
+    /**
+     * Get 访问源示例：
+net：IP/CIDR(192.168.0.2)
+template：参数模板(ipm-dyodhpby)
+instance：资产实例(ins-123456)
+resourcegroup：资产分组(/全部分组/分组1/子分组1)
+tag：资源标签({"Key":"标签key值","Value":"标签Value值"})
+region：地域(ap-guangzhou)
+支持通配 
+     * @return SourceContent 访问源示例：
+net：IP/CIDR(192.168.0.2)
+template：参数模板(ipm-dyodhpby)
+instance：资产实例(ins-123456)
+resourcegroup：资产分组(/全部分组/分组1/子分组1)
+tag：资源标签({"Key":"标签key值","Value":"标签Value值"})
+region：地域(ap-guangzhou)
+支持通配
+     */
+    public String getSourceContent() {
+        return this.SourceContent;
+    }
+
+    /**
+     * Set 访问源示例：
+net：IP/CIDR(192.168.0.2)
+template：参数模板(ipm-dyodhpby)
+instance：资产实例(ins-123456)
+resourcegroup：资产分组(/全部分组/分组1/子分组1)
+tag：资源标签({"Key":"标签key值","Value":"标签Value值"})
+region：地域(ap-guangzhou)
+支持通配
+     * @param SourceContent 访问源示例：
+net：IP/CIDR(192.168.0.2)
+template：参数模板(ipm-dyodhpby)
+instance：资产实例(ins-123456)
+resourcegroup：资产分组(/全部分组/分组1/子分组1)
+tag：资源标签({"Key":"标签key值","Value":"标签Value值"})
+region：地域(ap-guangzhou)
+支持通配
+     */
+    public void setSourceContent(String SourceContent) {
+        this.SourceContent = SourceContent;
+    }
+
     public DescribeEnterpriseSecurityGroupRuleRequest() {
     }
 
@@ -405,17 +405,11 @@ true为启用，false为不启用
         if (source.PageSize != null) {
             this.PageSize = new String(source.PageSize);
         }
-        if (source.SourceContent != null) {
-            this.SourceContent = new String(source.SourceContent);
-        }
-        if (source.DestContent != null) {
-            this.DestContent = new String(source.DestContent);
-        }
         if (source.Description != null) {
             this.Description = new String(source.Description);
         }
-        if (source.RuleAction != null) {
-            this.RuleAction = new String(source.RuleAction);
+        if (source.DestContent != null) {
+            this.DestContent = new String(source.DestContent);
         }
         if (source.Enable != null) {
             this.Enable = new String(source.Enable);
@@ -426,11 +420,17 @@ true为启用，false为不启用
         if (source.Protocol != null) {
             this.Protocol = new String(source.Protocol);
         }
-        if (source.ServiceTemplateId != null) {
-            this.ServiceTemplateId = new String(source.ServiceTemplateId);
+        if (source.RuleAction != null) {
+            this.RuleAction = new String(source.RuleAction);
         }
         if (source.RuleUuid != null) {
             this.RuleUuid = new Long(source.RuleUuid);
+        }
+        if (source.ServiceTemplateId != null) {
+            this.ServiceTemplateId = new String(source.ServiceTemplateId);
+        }
+        if (source.SourceContent != null) {
+            this.SourceContent = new String(source.SourceContent);
         }
     }
 
@@ -441,15 +441,15 @@ true为启用，false为不启用
     public void toMap(HashMap<String, String> map, String prefix) {
         this.setParamSimple(map, prefix + "PageNo", this.PageNo);
         this.setParamSimple(map, prefix + "PageSize", this.PageSize);
-        this.setParamSimple(map, prefix + "SourceContent", this.SourceContent);
-        this.setParamSimple(map, prefix + "DestContent", this.DestContent);
         this.setParamSimple(map, prefix + "Description", this.Description);
-        this.setParamSimple(map, prefix + "RuleAction", this.RuleAction);
+        this.setParamSimple(map, prefix + "DestContent", this.DestContent);
         this.setParamSimple(map, prefix + "Enable", this.Enable);
         this.setParamSimple(map, prefix + "Port", this.Port);
         this.setParamSimple(map, prefix + "Protocol", this.Protocol);
-        this.setParamSimple(map, prefix + "ServiceTemplateId", this.ServiceTemplateId);
+        this.setParamSimple(map, prefix + "RuleAction", this.RuleAction);
         this.setParamSimple(map, prefix + "RuleUuid", this.RuleUuid);
+        this.setParamSimple(map, prefix + "ServiceTemplateId", this.ServiceTemplateId);
+        this.setParamSimple(map, prefix + "SourceContent", this.SourceContent);
 
     }
 }

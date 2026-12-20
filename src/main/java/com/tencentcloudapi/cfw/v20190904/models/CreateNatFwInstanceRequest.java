@@ -24,20 +24,6 @@ import java.util.HashMap;
 public class CreateNatFwInstanceRequest extends AbstractModel {
 
     /**
-    * <p>防火墙实例名称</p>
-    */
-    @SerializedName("Name")
-    @Expose
-    private String Name;
-
-    /**
-    * <p>带宽</p>
-    */
-    @SerializedName("Width")
-    @Expose
-    private Long Width;
-
-    /**
     * <p>模式 1：接入模式；0：新增模式</p>
     */
     @SerializedName("Mode")
@@ -45,32 +31,18 @@ public class CreateNatFwInstanceRequest extends AbstractModel {
     private Long Mode;
 
     /**
-    * <p>新增模式传递参数，其中NewModeItems和NatgwList至少传递一种。</p>
+    * <p>防火墙实例名称</p>
     */
-    @SerializedName("NewModeItems")
+    @SerializedName("Name")
     @Expose
-    private NewModeItems NewModeItems;
+    private String Name;
 
     /**
-    * <p>接入模式接入的nat网关列表，其中NewModeItems和NatgwList至少传递一种。</p>
+    * <p>带宽，单位：Mbps</p>
     */
-    @SerializedName("NatGwList")
+    @SerializedName("Width")
     @Expose
-    private String [] NatGwList;
-
-    /**
-    * <p>主可用区，为空则选择默认可用区</p>
-    */
-    @SerializedName("Zone")
-    @Expose
-    private String Zone;
-
-    /**
-    * <p>备可用区，为空则选择默认可用区</p>
-    */
-    @SerializedName("ZoneBak")
-    @Expose
-    private String ZoneBak;
+    private Long Width;
 
     /**
     * <p>异地灾备 1：使用异地灾备；0：不使用异地灾备；为空则默认不使用异地灾备</p>
@@ -87,36 +59,32 @@ public class CreateNatFwInstanceRequest extends AbstractModel {
     private FwCidrInfo FwCidrInfo;
 
     /**
-     * Get <p>防火墙实例名称</p> 
-     * @return Name <p>防火墙实例名称</p>
-     */
-    public String getName() {
-        return this.Name;
-    }
+    * <p>接入模式接入的nat网关列表，其中NewModeItems和NatgwList至少传递一种。</p>
+    */
+    @SerializedName("NatGwList")
+    @Expose
+    private String [] NatGwList;
 
     /**
-     * Set <p>防火墙实例名称</p>
-     * @param Name <p>防火墙实例名称</p>
-     */
-    public void setName(String Name) {
-        this.Name = Name;
-    }
+    * <p>新增模式传递参数，其中NewModeItems和NatgwList至少传递一种。</p>
+    */
+    @SerializedName("NewModeItems")
+    @Expose
+    private NewModeItems NewModeItems;
 
     /**
-     * Get <p>带宽</p> 
-     * @return Width <p>带宽</p>
-     */
-    public Long getWidth() {
-        return this.Width;
-    }
+    * <p>主可用区，为空则选择默认可用区</p>
+    */
+    @SerializedName("Zone")
+    @Expose
+    private String Zone;
 
     /**
-     * Set <p>带宽</p>
-     * @param Width <p>带宽</p>
-     */
-    public void setWidth(Long Width) {
-        this.Width = Width;
-    }
+    * <p>备可用区，为空则选择默认可用区</p>
+    */
+    @SerializedName("ZoneBak")
+    @Expose
+    private String ZoneBak;
 
     /**
      * Get <p>模式 1：接入模式；0：新增模式</p> 
@@ -135,67 +103,35 @@ public class CreateNatFwInstanceRequest extends AbstractModel {
     }
 
     /**
-     * Get <p>新增模式传递参数，其中NewModeItems和NatgwList至少传递一种。</p> 
-     * @return NewModeItems <p>新增模式传递参数，其中NewModeItems和NatgwList至少传递一种。</p>
+     * Get <p>防火墙实例名称</p> 
+     * @return Name <p>防火墙实例名称</p>
      */
-    public NewModeItems getNewModeItems() {
-        return this.NewModeItems;
+    public String getName() {
+        return this.Name;
     }
 
     /**
-     * Set <p>新增模式传递参数，其中NewModeItems和NatgwList至少传递一种。</p>
-     * @param NewModeItems <p>新增模式传递参数，其中NewModeItems和NatgwList至少传递一种。</p>
+     * Set <p>防火墙实例名称</p>
+     * @param Name <p>防火墙实例名称</p>
      */
-    public void setNewModeItems(NewModeItems NewModeItems) {
-        this.NewModeItems = NewModeItems;
+    public void setName(String Name) {
+        this.Name = Name;
     }
 
     /**
-     * Get <p>接入模式接入的nat网关列表，其中NewModeItems和NatgwList至少传递一种。</p> 
-     * @return NatGwList <p>接入模式接入的nat网关列表，其中NewModeItems和NatgwList至少传递一种。</p>
+     * Get <p>带宽，单位：Mbps</p> 
+     * @return Width <p>带宽，单位：Mbps</p>
      */
-    public String [] getNatGwList() {
-        return this.NatGwList;
+    public Long getWidth() {
+        return this.Width;
     }
 
     /**
-     * Set <p>接入模式接入的nat网关列表，其中NewModeItems和NatgwList至少传递一种。</p>
-     * @param NatGwList <p>接入模式接入的nat网关列表，其中NewModeItems和NatgwList至少传递一种。</p>
+     * Set <p>带宽，单位：Mbps</p>
+     * @param Width <p>带宽，单位：Mbps</p>
      */
-    public void setNatGwList(String [] NatGwList) {
-        this.NatGwList = NatGwList;
-    }
-
-    /**
-     * Get <p>主可用区，为空则选择默认可用区</p> 
-     * @return Zone <p>主可用区，为空则选择默认可用区</p>
-     */
-    public String getZone() {
-        return this.Zone;
-    }
-
-    /**
-     * Set <p>主可用区，为空则选择默认可用区</p>
-     * @param Zone <p>主可用区，为空则选择默认可用区</p>
-     */
-    public void setZone(String Zone) {
-        this.Zone = Zone;
-    }
-
-    /**
-     * Get <p>备可用区，为空则选择默认可用区</p> 
-     * @return ZoneBak <p>备可用区，为空则选择默认可用区</p>
-     */
-    public String getZoneBak() {
-        return this.ZoneBak;
-    }
-
-    /**
-     * Set <p>备可用区，为空则选择默认可用区</p>
-     * @param ZoneBak <p>备可用区，为空则选择默认可用区</p>
-     */
-    public void setZoneBak(String ZoneBak) {
-        this.ZoneBak = ZoneBak;
+    public void setWidth(Long Width) {
+        this.Width = Width;
     }
 
     /**
@@ -230,6 +166,70 @@ public class CreateNatFwInstanceRequest extends AbstractModel {
         this.FwCidrInfo = FwCidrInfo;
     }
 
+    /**
+     * Get <p>接入模式接入的nat网关列表，其中NewModeItems和NatgwList至少传递一种。</p> 
+     * @return NatGwList <p>接入模式接入的nat网关列表，其中NewModeItems和NatgwList至少传递一种。</p>
+     */
+    public String [] getNatGwList() {
+        return this.NatGwList;
+    }
+
+    /**
+     * Set <p>接入模式接入的nat网关列表，其中NewModeItems和NatgwList至少传递一种。</p>
+     * @param NatGwList <p>接入模式接入的nat网关列表，其中NewModeItems和NatgwList至少传递一种。</p>
+     */
+    public void setNatGwList(String [] NatGwList) {
+        this.NatGwList = NatGwList;
+    }
+
+    /**
+     * Get <p>新增模式传递参数，其中NewModeItems和NatgwList至少传递一种。</p> 
+     * @return NewModeItems <p>新增模式传递参数，其中NewModeItems和NatgwList至少传递一种。</p>
+     */
+    public NewModeItems getNewModeItems() {
+        return this.NewModeItems;
+    }
+
+    /**
+     * Set <p>新增模式传递参数，其中NewModeItems和NatgwList至少传递一种。</p>
+     * @param NewModeItems <p>新增模式传递参数，其中NewModeItems和NatgwList至少传递一种。</p>
+     */
+    public void setNewModeItems(NewModeItems NewModeItems) {
+        this.NewModeItems = NewModeItems;
+    }
+
+    /**
+     * Get <p>主可用区，为空则选择默认可用区</p> 
+     * @return Zone <p>主可用区，为空则选择默认可用区</p>
+     */
+    public String getZone() {
+        return this.Zone;
+    }
+
+    /**
+     * Set <p>主可用区，为空则选择默认可用区</p>
+     * @param Zone <p>主可用区，为空则选择默认可用区</p>
+     */
+    public void setZone(String Zone) {
+        this.Zone = Zone;
+    }
+
+    /**
+     * Get <p>备可用区，为空则选择默认可用区</p> 
+     * @return ZoneBak <p>备可用区，为空则选择默认可用区</p>
+     */
+    public String getZoneBak() {
+        return this.ZoneBak;
+    }
+
+    /**
+     * Set <p>备可用区，为空则选择默认可用区</p>
+     * @param ZoneBak <p>备可用区，为空则选择默认可用区</p>
+     */
+    public void setZoneBak(String ZoneBak) {
+        this.ZoneBak = ZoneBak;
+    }
+
     public CreateNatFwInstanceRequest() {
     }
 
@@ -238,17 +238,20 @@ public class CreateNatFwInstanceRequest extends AbstractModel {
      *       and any explicit key, i.e Foo, set via .setFoo("value") will be a deep copy.
      */
     public CreateNatFwInstanceRequest(CreateNatFwInstanceRequest source) {
+        if (source.Mode != null) {
+            this.Mode = new Long(source.Mode);
+        }
         if (source.Name != null) {
             this.Name = new String(source.Name);
         }
         if (source.Width != null) {
             this.Width = new Long(source.Width);
         }
-        if (source.Mode != null) {
-            this.Mode = new Long(source.Mode);
+        if (source.CrossAZone != null) {
+            this.CrossAZone = new Long(source.CrossAZone);
         }
-        if (source.NewModeItems != null) {
-            this.NewModeItems = new NewModeItems(source.NewModeItems);
+        if (source.FwCidrInfo != null) {
+            this.FwCidrInfo = new FwCidrInfo(source.FwCidrInfo);
         }
         if (source.NatGwList != null) {
             this.NatGwList = new String[source.NatGwList.length];
@@ -256,17 +259,14 @@ public class CreateNatFwInstanceRequest extends AbstractModel {
                 this.NatGwList[i] = new String(source.NatGwList[i]);
             }
         }
+        if (source.NewModeItems != null) {
+            this.NewModeItems = new NewModeItems(source.NewModeItems);
+        }
         if (source.Zone != null) {
             this.Zone = new String(source.Zone);
         }
         if (source.ZoneBak != null) {
             this.ZoneBak = new String(source.ZoneBak);
-        }
-        if (source.CrossAZone != null) {
-            this.CrossAZone = new Long(source.CrossAZone);
-        }
-        if (source.FwCidrInfo != null) {
-            this.FwCidrInfo = new FwCidrInfo(source.FwCidrInfo);
         }
     }
 
@@ -275,15 +275,15 @@ public class CreateNatFwInstanceRequest extends AbstractModel {
      * Internal implementation, normal users should not use it.
      */
     public void toMap(HashMap<String, String> map, String prefix) {
+        this.setParamSimple(map, prefix + "Mode", this.Mode);
         this.setParamSimple(map, prefix + "Name", this.Name);
         this.setParamSimple(map, prefix + "Width", this.Width);
-        this.setParamSimple(map, prefix + "Mode", this.Mode);
-        this.setParamObj(map, prefix + "NewModeItems.", this.NewModeItems);
-        this.setParamArraySimple(map, prefix + "NatGwList.", this.NatGwList);
-        this.setParamSimple(map, prefix + "Zone", this.Zone);
-        this.setParamSimple(map, prefix + "ZoneBak", this.ZoneBak);
         this.setParamSimple(map, prefix + "CrossAZone", this.CrossAZone);
         this.setParamObj(map, prefix + "FwCidrInfo.", this.FwCidrInfo);
+        this.setParamArraySimple(map, prefix + "NatGwList.", this.NatGwList);
+        this.setParamObj(map, prefix + "NewModeItems.", this.NewModeItems);
+        this.setParamSimple(map, prefix + "Zone", this.Zone);
+        this.setParamSimple(map, prefix + "ZoneBak", this.ZoneBak);
 
     }
 }

@@ -24,20 +24,6 @@ import java.util.HashMap;
 public class ModifyAddressTemplateRequest extends AbstractModel {
 
     /**
-    * 地址模板唯一Id
-    */
-    @SerializedName("Uuid")
-    @Expose
-    private String Uuid;
-
-    /**
-    * 模板名称
-    */
-    @SerializedName("Name")
-    @Expose
-    private String Name;
-
-    /**
     * 模板描述
     */
     @SerializedName("Detail")
@@ -53,6 +39,13 @@ Type为5，域名模板eg：www.qq.com,www.tencent.com
     private String IpString;
 
     /**
+    * 模板名称
+    */
+    @SerializedName("Name")
+    @Expose
+    private String Name;
+
+    /**
     * 1 ip模板  5 域名模板
     */
     @SerializedName("Type")
@@ -60,43 +53,18 @@ Type为5，域名模板eg：www.qq.com,www.tencent.com
     private Long Type;
 
     /**
+    * 地址模板唯一Id
+    */
+    @SerializedName("Uuid")
+    @Expose
+    private String Uuid;
+
+    /**
     * 协议端口模板，协议类型，4:4层协议，7:7层协议。Type=6时必填。
     */
     @SerializedName("ProtocolType")
     @Expose
     private String ProtocolType;
-
-    /**
-     * Get 地址模板唯一Id 
-     * @return Uuid 地址模板唯一Id
-     */
-    public String getUuid() {
-        return this.Uuid;
-    }
-
-    /**
-     * Set 地址模板唯一Id
-     * @param Uuid 地址模板唯一Id
-     */
-    public void setUuid(String Uuid) {
-        this.Uuid = Uuid;
-    }
-
-    /**
-     * Get 模板名称 
-     * @return Name 模板名称
-     */
-    public String getName() {
-        return this.Name;
-    }
-
-    /**
-     * Set 模板名称
-     * @param Name 模板名称
-     */
-    public void setName(String Name) {
-        this.Name = Name;
-    }
 
     /**
      * Get 模板描述 
@@ -135,6 +103,22 @@ Type为5，域名模板eg：www.qq.com,www.tencent.com
     }
 
     /**
+     * Get 模板名称 
+     * @return Name 模板名称
+     */
+    public String getName() {
+        return this.Name;
+    }
+
+    /**
+     * Set 模板名称
+     * @param Name 模板名称
+     */
+    public void setName(String Name) {
+        this.Name = Name;
+    }
+
+    /**
      * Get 1 ip模板  5 域名模板 
      * @return Type 1 ip模板  5 域名模板
      */
@@ -148,6 +132,22 @@ Type为5，域名模板eg：www.qq.com,www.tencent.com
      */
     public void setType(Long Type) {
         this.Type = Type;
+    }
+
+    /**
+     * Get 地址模板唯一Id 
+     * @return Uuid 地址模板唯一Id
+     */
+    public String getUuid() {
+        return this.Uuid;
+    }
+
+    /**
+     * Set 地址模板唯一Id
+     * @param Uuid 地址模板唯一Id
+     */
+    public void setUuid(String Uuid) {
+        this.Uuid = Uuid;
     }
 
     /**
@@ -174,20 +174,20 @@ Type为5，域名模板eg：www.qq.com,www.tencent.com
      *       and any explicit key, i.e Foo, set via .setFoo("value") will be a deep copy.
      */
     public ModifyAddressTemplateRequest(ModifyAddressTemplateRequest source) {
-        if (source.Uuid != null) {
-            this.Uuid = new String(source.Uuid);
-        }
-        if (source.Name != null) {
-            this.Name = new String(source.Name);
-        }
         if (source.Detail != null) {
             this.Detail = new String(source.Detail);
         }
         if (source.IpString != null) {
             this.IpString = new String(source.IpString);
         }
+        if (source.Name != null) {
+            this.Name = new String(source.Name);
+        }
         if (source.Type != null) {
             this.Type = new Long(source.Type);
+        }
+        if (source.Uuid != null) {
+            this.Uuid = new String(source.Uuid);
         }
         if (source.ProtocolType != null) {
             this.ProtocolType = new String(source.ProtocolType);
@@ -199,11 +199,11 @@ Type为5，域名模板eg：www.qq.com,www.tencent.com
      * Internal implementation, normal users should not use it.
      */
     public void toMap(HashMap<String, String> map, String prefix) {
-        this.setParamSimple(map, prefix + "Uuid", this.Uuid);
-        this.setParamSimple(map, prefix + "Name", this.Name);
         this.setParamSimple(map, prefix + "Detail", this.Detail);
         this.setParamSimple(map, prefix + "IpString", this.IpString);
+        this.setParamSimple(map, prefix + "Name", this.Name);
         this.setParamSimple(map, prefix + "Type", this.Type);
+        this.setParamSimple(map, prefix + "Uuid", this.Uuid);
         this.setParamSimple(map, prefix + "ProtocolType", this.ProtocolType);
 
     }

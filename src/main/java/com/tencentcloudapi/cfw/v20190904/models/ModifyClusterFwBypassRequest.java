@@ -24,14 +24,7 @@ import java.util.HashMap;
 public class ModifyClusterFwBypassRequest extends AbstractModel {
 
     /**
-    * <p>防火墙类型，&quot;VPC_FW&quot;-VPC防火墙，&quot;NAT_FW&quot;-NAT防火墙</p>
-    */
-    @SerializedName("FwType")
-    @Expose
-    private String FwType;
-
-    /**
-    * <p>云联网实例ID</p>
+    * <p>云联网实例ID，可通过云联网 DescribeCcns 接口查询获取，或在云联网控制台查看</p>
     */
     @SerializedName("CcnId")
     @Expose
@@ -45,6 +38,13 @@ public class ModifyClusterFwBypassRequest extends AbstractModel {
     private Boolean Enable;
 
     /**
+    * <p>防火墙类型，&quot;VPC_FW&quot;-VPC防火墙，&quot;NAT_FW&quot;-NAT防火墙</p>
+    */
+    @SerializedName("FwType")
+    @Expose
+    private String FwType;
+
+    /**
     * <p>NAT防火墙实例ID，FwType为nat时必填</p>
     */
     @SerializedName("NatInsId")
@@ -52,32 +52,16 @@ public class ModifyClusterFwBypassRequest extends AbstractModel {
     private String NatInsId;
 
     /**
-     * Get <p>防火墙类型，&quot;VPC_FW&quot;-VPC防火墙，&quot;NAT_FW&quot;-NAT防火墙</p> 
-     * @return FwType <p>防火墙类型，&quot;VPC_FW&quot;-VPC防火墙，&quot;NAT_FW&quot;-NAT防火墙</p>
-     */
-    public String getFwType() {
-        return this.FwType;
-    }
-
-    /**
-     * Set <p>防火墙类型，&quot;VPC_FW&quot;-VPC防火墙，&quot;NAT_FW&quot;-NAT防火墙</p>
-     * @param FwType <p>防火墙类型，&quot;VPC_FW&quot;-VPC防火墙，&quot;NAT_FW&quot;-NAT防火墙</p>
-     */
-    public void setFwType(String FwType) {
-        this.FwType = FwType;
-    }
-
-    /**
-     * Get <p>云联网实例ID</p> 
-     * @return CcnId <p>云联网实例ID</p>
+     * Get <p>云联网实例ID，可通过云联网 DescribeCcns 接口查询获取，或在云联网控制台查看</p> 
+     * @return CcnId <p>云联网实例ID，可通过云联网 DescribeCcns 接口查询获取，或在云联网控制台查看</p>
      */
     public String getCcnId() {
         return this.CcnId;
     }
 
     /**
-     * Set <p>云联网实例ID</p>
-     * @param CcnId <p>云联网实例ID</p>
+     * Set <p>云联网实例ID，可通过云联网 DescribeCcns 接口查询获取，或在云联网控制台查看</p>
+     * @param CcnId <p>云联网实例ID，可通过云联网 DescribeCcns 接口查询获取，或在云联网控制台查看</p>
      */
     public void setCcnId(String CcnId) {
         this.CcnId = CcnId;
@@ -97,6 +81,22 @@ public class ModifyClusterFwBypassRequest extends AbstractModel {
      */
     public void setEnable(Boolean Enable) {
         this.Enable = Enable;
+    }
+
+    /**
+     * Get <p>防火墙类型，&quot;VPC_FW&quot;-VPC防火墙，&quot;NAT_FW&quot;-NAT防火墙</p> 
+     * @return FwType <p>防火墙类型，&quot;VPC_FW&quot;-VPC防火墙，&quot;NAT_FW&quot;-NAT防火墙</p>
+     */
+    public String getFwType() {
+        return this.FwType;
+    }
+
+    /**
+     * Set <p>防火墙类型，&quot;VPC_FW&quot;-VPC防火墙，&quot;NAT_FW&quot;-NAT防火墙</p>
+     * @param FwType <p>防火墙类型，&quot;VPC_FW&quot;-VPC防火墙，&quot;NAT_FW&quot;-NAT防火墙</p>
+     */
+    public void setFwType(String FwType) {
+        this.FwType = FwType;
     }
 
     /**
@@ -123,14 +123,14 @@ public class ModifyClusterFwBypassRequest extends AbstractModel {
      *       and any explicit key, i.e Foo, set via .setFoo("value") will be a deep copy.
      */
     public ModifyClusterFwBypassRequest(ModifyClusterFwBypassRequest source) {
-        if (source.FwType != null) {
-            this.FwType = new String(source.FwType);
-        }
         if (source.CcnId != null) {
             this.CcnId = new String(source.CcnId);
         }
         if (source.Enable != null) {
             this.Enable = new Boolean(source.Enable);
+        }
+        if (source.FwType != null) {
+            this.FwType = new String(source.FwType);
         }
         if (source.NatInsId != null) {
             this.NatInsId = new String(source.NatInsId);
@@ -142,9 +142,9 @@ public class ModifyClusterFwBypassRequest extends AbstractModel {
      * Internal implementation, normal users should not use it.
      */
     public void toMap(HashMap<String, String> map, String prefix) {
-        this.setParamSimple(map, prefix + "FwType", this.FwType);
         this.setParamSimple(map, prefix + "CcnId", this.CcnId);
         this.setParamSimple(map, prefix + "Enable", this.Enable);
+        this.setParamSimple(map, prefix + "FwType", this.FwType);
         this.setParamSimple(map, prefix + "NatInsId", this.NatInsId);
 
     }

@@ -108,7 +108,7 @@ public class CreateNatRuleItem extends AbstractModel {
     private Long InternalUuid;
 
     /**
-    * <p>端口协议模板 ID。省略或传空字符串时使用 Protocol 和 Port；非空时必须指向当前账号已有的模板，模板条目须满足协议与目的类型的联动限制。使用模板时，Protocol 仍须有效；Protocol 不是 ICMP 时，Port 也须有效，但二者不要求固定为 ANY 和 -1/-1。</p>
+    * <p>端口协议模板 ID，可通过 DescribeAddressTemplateList 接口（TemplateType 传 6）查询返回的 Data[].TemplateId 获取，或在云防火墙控制台参数模板页查看。省略或传空字符串时使用 Protocol 和 Port；非空时必须指向当前账号已有的模板，模板条目须满足协议与目的类型的联动限制。使用模板时，Protocol 仍须有效；Protocol 不是 ICMP 时，Port 也须有效，但二者不要求固定为 ANY 和 -1/-1。</p>
     */
     @SerializedName("ParamTemplateId")
     @Expose
@@ -321,16 +321,16 @@ public class CreateNatRuleItem extends AbstractModel {
     }
 
     /**
-     * Get <p>端口协议模板 ID。省略或传空字符串时使用 Protocol 和 Port；非空时必须指向当前账号已有的模板，模板条目须满足协议与目的类型的联动限制。使用模板时，Protocol 仍须有效；Protocol 不是 ICMP 时，Port 也须有效，但二者不要求固定为 ANY 和 -1/-1。</p> 
-     * @return ParamTemplateId <p>端口协议模板 ID。省略或传空字符串时使用 Protocol 和 Port；非空时必须指向当前账号已有的模板，模板条目须满足协议与目的类型的联动限制。使用模板时，Protocol 仍须有效；Protocol 不是 ICMP 时，Port 也须有效，但二者不要求固定为 ANY 和 -1/-1。</p>
+     * Get <p>端口协议模板 ID，可通过 DescribeAddressTemplateList 接口（TemplateType 传 6）查询返回的 Data[].TemplateId 获取，或在云防火墙控制台参数模板页查看。省略或传空字符串时使用 Protocol 和 Port；非空时必须指向当前账号已有的模板，模板条目须满足协议与目的类型的联动限制。使用模板时，Protocol 仍须有效；Protocol 不是 ICMP 时，Port 也须有效，但二者不要求固定为 ANY 和 -1/-1。</p> 
+     * @return ParamTemplateId <p>端口协议模板 ID，可通过 DescribeAddressTemplateList 接口（TemplateType 传 6）查询返回的 Data[].TemplateId 获取，或在云防火墙控制台参数模板页查看。省略或传空字符串时使用 Protocol 和 Port；非空时必须指向当前账号已有的模板，模板条目须满足协议与目的类型的联动限制。使用模板时，Protocol 仍须有效；Protocol 不是 ICMP 时，Port 也须有效，但二者不要求固定为 ANY 和 -1/-1。</p>
      */
     public String getParamTemplateId() {
         return this.ParamTemplateId;
     }
 
     /**
-     * Set <p>端口协议模板 ID。省略或传空字符串时使用 Protocol 和 Port；非空时必须指向当前账号已有的模板，模板条目须满足协议与目的类型的联动限制。使用模板时，Protocol 仍须有效；Protocol 不是 ICMP 时，Port 也须有效，但二者不要求固定为 ANY 和 -1/-1。</p>
-     * @param ParamTemplateId <p>端口协议模板 ID。省略或传空字符串时使用 Protocol 和 Port；非空时必须指向当前账号已有的模板，模板条目须满足协议与目的类型的联动限制。使用模板时，Protocol 仍须有效；Protocol 不是 ICMP 时，Port 也须有效，但二者不要求固定为 ANY 和 -1/-1。</p>
+     * Set <p>端口协议模板 ID，可通过 DescribeAddressTemplateList 接口（TemplateType 传 6）查询返回的 Data[].TemplateId 获取，或在云防火墙控制台参数模板页查看。省略或传空字符串时使用 Protocol 和 Port；非空时必须指向当前账号已有的模板，模板条目须满足协议与目的类型的联动限制。使用模板时，Protocol 仍须有效；Protocol 不是 ICMP 时，Port 也须有效，但二者不要求固定为 ANY 和 -1/-1。</p>
+     * @param ParamTemplateId <p>端口协议模板 ID，可通过 DescribeAddressTemplateList 接口（TemplateType 传 6）查询返回的 Data[].TemplateId 获取，或在云防火墙控制台参数模板页查看。省略或传空字符串时使用 Protocol 和 Port；非空时必须指向当前账号已有的模板，模板条目须满足协议与目的类型的联动限制。使用模板时，Protocol 仍须有效；Protocol 不是 ICMP 时，Port 也须有效，但二者不要求固定为 ANY 和 -1/-1。</p>
      */
     public void setParamTemplateId(String ParamTemplateId) {
         this.ParamTemplateId = ParamTemplateId;

@@ -24,6 +24,13 @@ import java.util.HashMap;
 public class DescribeNatCcnFwSwitchRequest extends AbstractModel {
 
     /**
+    * <p>云联网实例ID，可通过云联网 DescribeCcns 接口查询获取，或在云联网控制台查看</p>
+    */
+    @SerializedName("CcnId")
+    @Expose
+    private String CcnId;
+
+    /**
     * <p>NAT防火墙实例ID</p>
     */
     @SerializedName("NatInsId")
@@ -31,11 +38,20 @@ public class DescribeNatCcnFwSwitchRequest extends AbstractModel {
     private String NatInsId;
 
     /**
-    * <p>云联网实例ID</p>
-    */
-    @SerializedName("CcnId")
-    @Expose
-    private String CcnId;
+     * Get <p>云联网实例ID，可通过云联网 DescribeCcns 接口查询获取，或在云联网控制台查看</p> 
+     * @return CcnId <p>云联网实例ID，可通过云联网 DescribeCcns 接口查询获取，或在云联网控制台查看</p>
+     */
+    public String getCcnId() {
+        return this.CcnId;
+    }
+
+    /**
+     * Set <p>云联网实例ID，可通过云联网 DescribeCcns 接口查询获取，或在云联网控制台查看</p>
+     * @param CcnId <p>云联网实例ID，可通过云联网 DescribeCcns 接口查询获取，或在云联网控制台查看</p>
+     */
+    public void setCcnId(String CcnId) {
+        this.CcnId = CcnId;
+    }
 
     /**
      * Get <p>NAT防火墙实例ID</p> 
@@ -53,22 +69,6 @@ public class DescribeNatCcnFwSwitchRequest extends AbstractModel {
         this.NatInsId = NatInsId;
     }
 
-    /**
-     * Get <p>云联网实例ID</p> 
-     * @return CcnId <p>云联网实例ID</p>
-     */
-    public String getCcnId() {
-        return this.CcnId;
-    }
-
-    /**
-     * Set <p>云联网实例ID</p>
-     * @param CcnId <p>云联网实例ID</p>
-     */
-    public void setCcnId(String CcnId) {
-        this.CcnId = CcnId;
-    }
-
     public DescribeNatCcnFwSwitchRequest() {
     }
 
@@ -77,11 +77,11 @@ public class DescribeNatCcnFwSwitchRequest extends AbstractModel {
      *       and any explicit key, i.e Foo, set via .setFoo("value") will be a deep copy.
      */
     public DescribeNatCcnFwSwitchRequest(DescribeNatCcnFwSwitchRequest source) {
-        if (source.NatInsId != null) {
-            this.NatInsId = new String(source.NatInsId);
-        }
         if (source.CcnId != null) {
             this.CcnId = new String(source.CcnId);
+        }
+        if (source.NatInsId != null) {
+            this.NatInsId = new String(source.NatInsId);
         }
     }
 
@@ -90,8 +90,8 @@ public class DescribeNatCcnFwSwitchRequest extends AbstractModel {
      * Internal implementation, normal users should not use it.
      */
     public void toMap(HashMap<String, String> map, String prefix) {
-        this.setParamSimple(map, prefix + "NatInsId", this.NatInsId);
         this.setParamSimple(map, prefix + "CcnId", this.CcnId);
+        this.setParamSimple(map, prefix + "NatInsId", this.NatInsId);
 
     }
 }

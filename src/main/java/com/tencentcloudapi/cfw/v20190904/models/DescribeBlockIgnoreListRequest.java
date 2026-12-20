@@ -24,6 +24,20 @@ import java.util.HashMap;
 public class DescribeBlockIgnoreListRequest extends AbstractModel {
 
     /**
+    * 排序列：EndTime结束时间，StartTime开始时间，MatchTimes命中次数
+    */
+    @SerializedName("By")
+    @Expose
+    private String By;
+
+    /**
+    * 方向：1互联网入站，0互联网出站，3内网，空 全部方向
+    */
+    @SerializedName("Direction")
+    @Expose
+    private String Direction;
+
+    /**
     * 单页数量
     */
     @SerializedName("Limit")
@@ -38,13 +52,6 @@ public class DescribeBlockIgnoreListRequest extends AbstractModel {
     private Long Offset;
 
     /**
-    * 方向：1互联网入站，0互联网出站，3内网，空 全部方向
-    */
-    @SerializedName("Direction")
-    @Expose
-    private String Direction;
-
-    /**
     * 排序类型：desc降序，asc正序
     */
     @SerializedName("Order")
@@ -52,11 +59,18 @@ public class DescribeBlockIgnoreListRequest extends AbstractModel {
     private String Order;
 
     /**
-    * 排序列：EndTime结束时间，StartTime开始时间，MatchTimes命中次数
+    * 规则类型：1封禁，2放通
     */
-    @SerializedName("By")
+    @SerializedName("RuleType")
     @Expose
-    private String By;
+    private Long RuleType;
+
+    /**
+    * 搜索参数，json格式字符串，空则传"{}"，域名：domain，危险等级：level，放通原因：ignore_reason，安全事件来源：rule_source，地理位置：address，模糊搜索：common
+    */
+    @SerializedName("SearchValue")
+    @Expose
+    private String SearchValue;
 
     /**
     * blocklist 封禁列表
@@ -67,18 +81,36 @@ whitelist 白名单列表
     private String ShowType;
 
     /**
-    * 搜索参数，json格式字符串，空则传"{}"，域名：domain，危险等级：level，放通原因：ignore_reason，安全事件来源：rule_source，地理位置：address，模糊搜索：common
-    */
-    @SerializedName("SearchValue")
-    @Expose
-    private String SearchValue;
+     * Get 排序列：EndTime结束时间，StartTime开始时间，MatchTimes命中次数 
+     * @return By 排序列：EndTime结束时间，StartTime开始时间，MatchTimes命中次数
+     */
+    public String getBy() {
+        return this.By;
+    }
 
     /**
-    * 规则类型：1封禁，2放通
-    */
-    @SerializedName("RuleType")
-    @Expose
-    private Long RuleType;
+     * Set 排序列：EndTime结束时间，StartTime开始时间，MatchTimes命中次数
+     * @param By 排序列：EndTime结束时间，StartTime开始时间，MatchTimes命中次数
+     */
+    public void setBy(String By) {
+        this.By = By;
+    }
+
+    /**
+     * Get 方向：1互联网入站，0互联网出站，3内网，空 全部方向 
+     * @return Direction 方向：1互联网入站，0互联网出站，3内网，空 全部方向
+     */
+    public String getDirection() {
+        return this.Direction;
+    }
+
+    /**
+     * Set 方向：1互联网入站，0互联网出站，3内网，空 全部方向
+     * @param Direction 方向：1互联网入站，0互联网出站，3内网，空 全部方向
+     */
+    public void setDirection(String Direction) {
+        this.Direction = Direction;
+    }
 
     /**
      * Get 单页数量 
@@ -113,22 +145,6 @@ whitelist 白名单列表
     }
 
     /**
-     * Get 方向：1互联网入站，0互联网出站，3内网，空 全部方向 
-     * @return Direction 方向：1互联网入站，0互联网出站，3内网，空 全部方向
-     */
-    public String getDirection() {
-        return this.Direction;
-    }
-
-    /**
-     * Set 方向：1互联网入站，0互联网出站，3内网，空 全部方向
-     * @param Direction 方向：1互联网入站，0互联网出站，3内网，空 全部方向
-     */
-    public void setDirection(String Direction) {
-        this.Direction = Direction;
-    }
-
-    /**
      * Get 排序类型：desc降序，asc正序 
      * @return Order 排序类型：desc降序，asc正序
      */
@@ -145,19 +161,35 @@ whitelist 白名单列表
     }
 
     /**
-     * Get 排序列：EndTime结束时间，StartTime开始时间，MatchTimes命中次数 
-     * @return By 排序列：EndTime结束时间，StartTime开始时间，MatchTimes命中次数
+     * Get 规则类型：1封禁，2放通 
+     * @return RuleType 规则类型：1封禁，2放通
      */
-    public String getBy() {
-        return this.By;
+    public Long getRuleType() {
+        return this.RuleType;
     }
 
     /**
-     * Set 排序列：EndTime结束时间，StartTime开始时间，MatchTimes命中次数
-     * @param By 排序列：EndTime结束时间，StartTime开始时间，MatchTimes命中次数
+     * Set 规则类型：1封禁，2放通
+     * @param RuleType 规则类型：1封禁，2放通
      */
-    public void setBy(String By) {
-        this.By = By;
+    public void setRuleType(Long RuleType) {
+        this.RuleType = RuleType;
+    }
+
+    /**
+     * Get 搜索参数，json格式字符串，空则传"{}"，域名：domain，危险等级：level，放通原因：ignore_reason，安全事件来源：rule_source，地理位置：address，模糊搜索：common 
+     * @return SearchValue 搜索参数，json格式字符串，空则传"{}"，域名：domain，危险等级：level，放通原因：ignore_reason，安全事件来源：rule_source，地理位置：address，模糊搜索：common
+     */
+    public String getSearchValue() {
+        return this.SearchValue;
+    }
+
+    /**
+     * Set 搜索参数，json格式字符串，空则传"{}"，域名：domain，危险等级：level，放通原因：ignore_reason，安全事件来源：rule_source，地理位置：address，模糊搜索：common
+     * @param SearchValue 搜索参数，json格式字符串，空则传"{}"，域名：domain，危险等级：level，放通原因：ignore_reason，安全事件来源：rule_source，地理位置：address，模糊搜索：common
+     */
+    public void setSearchValue(String SearchValue) {
+        this.SearchValue = SearchValue;
     }
 
     /**
@@ -180,38 +212,6 @@ whitelist 白名单列表
         this.ShowType = ShowType;
     }
 
-    /**
-     * Get 搜索参数，json格式字符串，空则传"{}"，域名：domain，危险等级：level，放通原因：ignore_reason，安全事件来源：rule_source，地理位置：address，模糊搜索：common 
-     * @return SearchValue 搜索参数，json格式字符串，空则传"{}"，域名：domain，危险等级：level，放通原因：ignore_reason，安全事件来源：rule_source，地理位置：address，模糊搜索：common
-     */
-    public String getSearchValue() {
-        return this.SearchValue;
-    }
-
-    /**
-     * Set 搜索参数，json格式字符串，空则传"{}"，域名：domain，危险等级：level，放通原因：ignore_reason，安全事件来源：rule_source，地理位置：address，模糊搜索：common
-     * @param SearchValue 搜索参数，json格式字符串，空则传"{}"，域名：domain，危险等级：level，放通原因：ignore_reason，安全事件来源：rule_source，地理位置：address，模糊搜索：common
-     */
-    public void setSearchValue(String SearchValue) {
-        this.SearchValue = SearchValue;
-    }
-
-    /**
-     * Get 规则类型：1封禁，2放通 
-     * @return RuleType 规则类型：1封禁，2放通
-     */
-    public Long getRuleType() {
-        return this.RuleType;
-    }
-
-    /**
-     * Set 规则类型：1封禁，2放通
-     * @param RuleType 规则类型：1封禁，2放通
-     */
-    public void setRuleType(Long RuleType) {
-        this.RuleType = RuleType;
-    }
-
     public DescribeBlockIgnoreListRequest() {
     }
 
@@ -220,29 +220,29 @@ whitelist 白名单列表
      *       and any explicit key, i.e Foo, set via .setFoo("value") will be a deep copy.
      */
     public DescribeBlockIgnoreListRequest(DescribeBlockIgnoreListRequest source) {
+        if (source.By != null) {
+            this.By = new String(source.By);
+        }
+        if (source.Direction != null) {
+            this.Direction = new String(source.Direction);
+        }
         if (source.Limit != null) {
             this.Limit = new Long(source.Limit);
         }
         if (source.Offset != null) {
             this.Offset = new Long(source.Offset);
         }
-        if (source.Direction != null) {
-            this.Direction = new String(source.Direction);
-        }
         if (source.Order != null) {
             this.Order = new String(source.Order);
         }
-        if (source.By != null) {
-            this.By = new String(source.By);
-        }
-        if (source.ShowType != null) {
-            this.ShowType = new String(source.ShowType);
+        if (source.RuleType != null) {
+            this.RuleType = new Long(source.RuleType);
         }
         if (source.SearchValue != null) {
             this.SearchValue = new String(source.SearchValue);
         }
-        if (source.RuleType != null) {
-            this.RuleType = new Long(source.RuleType);
+        if (source.ShowType != null) {
+            this.ShowType = new String(source.ShowType);
         }
     }
 
@@ -251,14 +251,14 @@ whitelist 白名单列表
      * Internal implementation, normal users should not use it.
      */
     public void toMap(HashMap<String, String> map, String prefix) {
+        this.setParamSimple(map, prefix + "By", this.By);
+        this.setParamSimple(map, prefix + "Direction", this.Direction);
         this.setParamSimple(map, prefix + "Limit", this.Limit);
         this.setParamSimple(map, prefix + "Offset", this.Offset);
-        this.setParamSimple(map, prefix + "Direction", this.Direction);
         this.setParamSimple(map, prefix + "Order", this.Order);
-        this.setParamSimple(map, prefix + "By", this.By);
-        this.setParamSimple(map, prefix + "ShowType", this.ShowType);
-        this.setParamSimple(map, prefix + "SearchValue", this.SearchValue);
         this.setParamSimple(map, prefix + "RuleType", this.RuleType);
+        this.setParamSimple(map, prefix + "SearchValue", this.SearchValue);
+        this.setParamSimple(map, prefix + "ShowType", this.ShowType);
 
     }
 }

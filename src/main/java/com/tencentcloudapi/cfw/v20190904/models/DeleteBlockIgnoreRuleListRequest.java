@@ -24,13 +24,6 @@ import java.util.HashMap;
 public class DeleteBlockIgnoreRuleListRequest extends AbstractModel {
 
     /**
-    * 规则列表
-    */
-    @SerializedName("Rules")
-    @Expose
-    private IocListData [] Rules;
-
-    /**
     * 规则类型，1封禁，2放通，不支持域名封禁
     */
     @SerializedName("RuleType")
@@ -38,20 +31,11 @@ public class DeleteBlockIgnoreRuleListRequest extends AbstractModel {
     private Long RuleType;
 
     /**
-     * Get 规则列表 
-     * @return Rules 规则列表
-     */
-    public IocListData [] getRules() {
-        return this.Rules;
-    }
-
-    /**
-     * Set 规则列表
-     * @param Rules 规则列表
-     */
-    public void setRules(IocListData [] Rules) {
-        this.Rules = Rules;
-    }
+    * 规则列表
+    */
+    @SerializedName("Rules")
+    @Expose
+    private IocListData [] Rules;
 
     /**
      * Get 规则类型，1封禁，2放通，不支持域名封禁 
@@ -69,6 +53,22 @@ public class DeleteBlockIgnoreRuleListRequest extends AbstractModel {
         this.RuleType = RuleType;
     }
 
+    /**
+     * Get 规则列表 
+     * @return Rules 规则列表
+     */
+    public IocListData [] getRules() {
+        return this.Rules;
+    }
+
+    /**
+     * Set 规则列表
+     * @param Rules 规则列表
+     */
+    public void setRules(IocListData [] Rules) {
+        this.Rules = Rules;
+    }
+
     public DeleteBlockIgnoreRuleListRequest() {
     }
 
@@ -77,14 +77,14 @@ public class DeleteBlockIgnoreRuleListRequest extends AbstractModel {
      *       and any explicit key, i.e Foo, set via .setFoo("value") will be a deep copy.
      */
     public DeleteBlockIgnoreRuleListRequest(DeleteBlockIgnoreRuleListRequest source) {
+        if (source.RuleType != null) {
+            this.RuleType = new Long(source.RuleType);
+        }
         if (source.Rules != null) {
             this.Rules = new IocListData[source.Rules.length];
             for (int i = 0; i < source.Rules.length; i++) {
                 this.Rules[i] = new IocListData(source.Rules[i]);
             }
-        }
-        if (source.RuleType != null) {
-            this.RuleType = new Long(source.RuleType);
         }
     }
 
@@ -93,8 +93,8 @@ public class DeleteBlockIgnoreRuleListRequest extends AbstractModel {
      * Internal implementation, normal users should not use it.
      */
     public void toMap(HashMap<String, String> map, String prefix) {
-        this.setParamArrayObj(map, prefix + "Rules.", this.Rules);
         this.setParamSimple(map, prefix + "RuleType", this.RuleType);
+        this.setParamArrayObj(map, prefix + "Rules.", this.Rules);
 
     }
 }

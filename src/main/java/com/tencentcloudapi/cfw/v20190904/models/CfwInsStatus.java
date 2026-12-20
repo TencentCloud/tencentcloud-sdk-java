@@ -31,11 +31,32 @@ public class CfwInsStatus extends AbstractModel {
     private String CfwInsId;
 
     /**
+    * <p>实例名称</p>
+    */
+    @SerializedName("CfwInsName")
+    @Expose
+    private String CfwInsName;
+
+    /**
+    * <p>事件时间</p>
+    */
+    @SerializedName("EventTime")
+    @Expose
+    private String EventTime;
+
+    /**
     * <p>防火墙类型，nat：nat防火墙；ew：vpc间防火墙</p>
     */
     @SerializedName("FwType")
     @Expose
     private String FwType;
+
+    /**
+    * <p>恢复时间</p>
+    */
+    @SerializedName("RecoverTime")
+    @Expose
+    private String RecoverTime;
 
     /**
     * <p>实例所属地域</p>
@@ -50,27 +71,6 @@ public class CfwInsStatus extends AbstractModel {
     @SerializedName("Status")
     @Expose
     private String Status;
-
-    /**
-    * <p>事件时间</p>
-    */
-    @SerializedName("EventTime")
-    @Expose
-    private String EventTime;
-
-    /**
-    * <p>恢复时间</p>
-    */
-    @SerializedName("RecoverTime")
-    @Expose
-    private String RecoverTime;
-
-    /**
-    * <p>实例名称</p>
-    */
-    @SerializedName("CfwInsName")
-    @Expose
-    private String CfwInsName;
 
     /**
     * <p>Normal: 正常模式<br>OnlyRoute: 透明模式</p>
@@ -96,6 +96,38 @@ public class CfwInsStatus extends AbstractModel {
     }
 
     /**
+     * Get <p>实例名称</p> 
+     * @return CfwInsName <p>实例名称</p>
+     */
+    public String getCfwInsName() {
+        return this.CfwInsName;
+    }
+
+    /**
+     * Set <p>实例名称</p>
+     * @param CfwInsName <p>实例名称</p>
+     */
+    public void setCfwInsName(String CfwInsName) {
+        this.CfwInsName = CfwInsName;
+    }
+
+    /**
+     * Get <p>事件时间</p> 
+     * @return EventTime <p>事件时间</p>
+     */
+    public String getEventTime() {
+        return this.EventTime;
+    }
+
+    /**
+     * Set <p>事件时间</p>
+     * @param EventTime <p>事件时间</p>
+     */
+    public void setEventTime(String EventTime) {
+        this.EventTime = EventTime;
+    }
+
+    /**
      * Get <p>防火墙类型，nat：nat防火墙；ew：vpc间防火墙</p> 
      * @return FwType <p>防火墙类型，nat：nat防火墙；ew：vpc间防火墙</p>
      */
@@ -109,6 +141,22 @@ public class CfwInsStatus extends AbstractModel {
      */
     public void setFwType(String FwType) {
         this.FwType = FwType;
+    }
+
+    /**
+     * Get <p>恢复时间</p> 
+     * @return RecoverTime <p>恢复时间</p>
+     */
+    public String getRecoverTime() {
+        return this.RecoverTime;
+    }
+
+    /**
+     * Set <p>恢复时间</p>
+     * @param RecoverTime <p>恢复时间</p>
+     */
+    public void setRecoverTime(String RecoverTime) {
+        this.RecoverTime = RecoverTime;
     }
 
     /**
@@ -144,54 +192,6 @@ public class CfwInsStatus extends AbstractModel {
     }
 
     /**
-     * Get <p>事件时间</p> 
-     * @return EventTime <p>事件时间</p>
-     */
-    public String getEventTime() {
-        return this.EventTime;
-    }
-
-    /**
-     * Set <p>事件时间</p>
-     * @param EventTime <p>事件时间</p>
-     */
-    public void setEventTime(String EventTime) {
-        this.EventTime = EventTime;
-    }
-
-    /**
-     * Get <p>恢复时间</p> 
-     * @return RecoverTime <p>恢复时间</p>
-     */
-    public String getRecoverTime() {
-        return this.RecoverTime;
-    }
-
-    /**
-     * Set <p>恢复时间</p>
-     * @param RecoverTime <p>恢复时间</p>
-     */
-    public void setRecoverTime(String RecoverTime) {
-        this.RecoverTime = RecoverTime;
-    }
-
-    /**
-     * Get <p>实例名称</p> 
-     * @return CfwInsName <p>实例名称</p>
-     */
-    public String getCfwInsName() {
-        return this.CfwInsName;
-    }
-
-    /**
-     * Set <p>实例名称</p>
-     * @param CfwInsName <p>实例名称</p>
-     */
-    public void setCfwInsName(String CfwInsName) {
-        this.CfwInsName = CfwInsName;
-    }
-
-    /**
      * Get <p>Normal: 正常模式<br>OnlyRoute: 透明模式</p> 
      * @return TrafficMode <p>Normal: 正常模式<br>OnlyRoute: 透明模式</p>
      */
@@ -218,23 +218,23 @@ public class CfwInsStatus extends AbstractModel {
         if (source.CfwInsId != null) {
             this.CfwInsId = new String(source.CfwInsId);
         }
+        if (source.CfwInsName != null) {
+            this.CfwInsName = new String(source.CfwInsName);
+        }
+        if (source.EventTime != null) {
+            this.EventTime = new String(source.EventTime);
+        }
         if (source.FwType != null) {
             this.FwType = new String(source.FwType);
+        }
+        if (source.RecoverTime != null) {
+            this.RecoverTime = new String(source.RecoverTime);
         }
         if (source.Region != null) {
             this.Region = new String(source.Region);
         }
         if (source.Status != null) {
             this.Status = new String(source.Status);
-        }
-        if (source.EventTime != null) {
-            this.EventTime = new String(source.EventTime);
-        }
-        if (source.RecoverTime != null) {
-            this.RecoverTime = new String(source.RecoverTime);
-        }
-        if (source.CfwInsName != null) {
-            this.CfwInsName = new String(source.CfwInsName);
         }
         if (source.TrafficMode != null) {
             this.TrafficMode = new String(source.TrafficMode);
@@ -247,12 +247,12 @@ public class CfwInsStatus extends AbstractModel {
      */
     public void toMap(HashMap<String, String> map, String prefix) {
         this.setParamSimple(map, prefix + "CfwInsId", this.CfwInsId);
+        this.setParamSimple(map, prefix + "CfwInsName", this.CfwInsName);
+        this.setParamSimple(map, prefix + "EventTime", this.EventTime);
         this.setParamSimple(map, prefix + "FwType", this.FwType);
+        this.setParamSimple(map, prefix + "RecoverTime", this.RecoverTime);
         this.setParamSimple(map, prefix + "Region", this.Region);
         this.setParamSimple(map, prefix + "Status", this.Status);
-        this.setParamSimple(map, prefix + "EventTime", this.EventTime);
-        this.setParamSimple(map, prefix + "RecoverTime", this.RecoverTime);
-        this.setParamSimple(map, prefix + "CfwInsName", this.CfwInsName);
         this.setParamSimple(map, prefix + "TrafficMode", this.TrafficMode);
 
     }

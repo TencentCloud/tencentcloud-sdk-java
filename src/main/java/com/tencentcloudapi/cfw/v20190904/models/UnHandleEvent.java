@@ -24,20 +24,6 @@ import java.util.HashMap;
 public class UnHandleEvent extends AbstractModel {
 
     /**
-    * 伪攻击链类型
-    */
-    @SerializedName("EventTableListStruct")
-    @Expose
-    private UnHandleEventDetail [] EventTableListStruct;
-
-    /**
-    * 1 是  0否
-    */
-    @SerializedName("BaseLineUser")
-    @Expose
-    private Long BaseLineUser;
-
-    /**
     * 1 打开 0 关闭
     */
     @SerializedName("BaseLineInSwitch")
@@ -52,43 +38,25 @@ public class UnHandleEvent extends AbstractModel {
     private Long BaseLineOutSwitch;
 
     /**
+    * 1 是  0否
+    */
+    @SerializedName("BaseLineUser")
+    @Expose
+    private Long BaseLineUser;
+
+    /**
+    * 伪攻击链类型
+    */
+    @SerializedName("EventTableListStruct")
+    @Expose
+    private UnHandleEventDetail [] EventTableListStruct;
+
+    /**
     * vpc间防火墙实例数量
     */
     @SerializedName("VpcFwCount")
     @Expose
     private Long VpcFwCount;
-
-    /**
-     * Get 伪攻击链类型 
-     * @return EventTableListStruct 伪攻击链类型
-     */
-    public UnHandleEventDetail [] getEventTableListStruct() {
-        return this.EventTableListStruct;
-    }
-
-    /**
-     * Set 伪攻击链类型
-     * @param EventTableListStruct 伪攻击链类型
-     */
-    public void setEventTableListStruct(UnHandleEventDetail [] EventTableListStruct) {
-        this.EventTableListStruct = EventTableListStruct;
-    }
-
-    /**
-     * Get 1 是  0否 
-     * @return BaseLineUser 1 是  0否
-     */
-    public Long getBaseLineUser() {
-        return this.BaseLineUser;
-    }
-
-    /**
-     * Set 1 是  0否
-     * @param BaseLineUser 1 是  0否
-     */
-    public void setBaseLineUser(Long BaseLineUser) {
-        this.BaseLineUser = BaseLineUser;
-    }
 
     /**
      * Get 1 打开 0 关闭 
@@ -123,6 +91,38 @@ public class UnHandleEvent extends AbstractModel {
     }
 
     /**
+     * Get 1 是  0否 
+     * @return BaseLineUser 1 是  0否
+     */
+    public Long getBaseLineUser() {
+        return this.BaseLineUser;
+    }
+
+    /**
+     * Set 1 是  0否
+     * @param BaseLineUser 1 是  0否
+     */
+    public void setBaseLineUser(Long BaseLineUser) {
+        this.BaseLineUser = BaseLineUser;
+    }
+
+    /**
+     * Get 伪攻击链类型 
+     * @return EventTableListStruct 伪攻击链类型
+     */
+    public UnHandleEventDetail [] getEventTableListStruct() {
+        return this.EventTableListStruct;
+    }
+
+    /**
+     * Set 伪攻击链类型
+     * @param EventTableListStruct 伪攻击链类型
+     */
+    public void setEventTableListStruct(UnHandleEventDetail [] EventTableListStruct) {
+        this.EventTableListStruct = EventTableListStruct;
+    }
+
+    /**
      * Get vpc间防火墙实例数量 
      * @return VpcFwCount vpc间防火墙实例数量
      */
@@ -146,20 +146,20 @@ public class UnHandleEvent extends AbstractModel {
      *       and any explicit key, i.e Foo, set via .setFoo("value") will be a deep copy.
      */
     public UnHandleEvent(UnHandleEvent source) {
-        if (source.EventTableListStruct != null) {
-            this.EventTableListStruct = new UnHandleEventDetail[source.EventTableListStruct.length];
-            for (int i = 0; i < source.EventTableListStruct.length; i++) {
-                this.EventTableListStruct[i] = new UnHandleEventDetail(source.EventTableListStruct[i]);
-            }
-        }
-        if (source.BaseLineUser != null) {
-            this.BaseLineUser = new Long(source.BaseLineUser);
-        }
         if (source.BaseLineInSwitch != null) {
             this.BaseLineInSwitch = new Long(source.BaseLineInSwitch);
         }
         if (source.BaseLineOutSwitch != null) {
             this.BaseLineOutSwitch = new Long(source.BaseLineOutSwitch);
+        }
+        if (source.BaseLineUser != null) {
+            this.BaseLineUser = new Long(source.BaseLineUser);
+        }
+        if (source.EventTableListStruct != null) {
+            this.EventTableListStruct = new UnHandleEventDetail[source.EventTableListStruct.length];
+            for (int i = 0; i < source.EventTableListStruct.length; i++) {
+                this.EventTableListStruct[i] = new UnHandleEventDetail(source.EventTableListStruct[i]);
+            }
         }
         if (source.VpcFwCount != null) {
             this.VpcFwCount = new Long(source.VpcFwCount);
@@ -171,10 +171,10 @@ public class UnHandleEvent extends AbstractModel {
      * Internal implementation, normal users should not use it.
      */
     public void toMap(HashMap<String, String> map, String prefix) {
-        this.setParamArrayObj(map, prefix + "EventTableListStruct.", this.EventTableListStruct);
-        this.setParamSimple(map, prefix + "BaseLineUser", this.BaseLineUser);
         this.setParamSimple(map, prefix + "BaseLineInSwitch", this.BaseLineInSwitch);
         this.setParamSimple(map, prefix + "BaseLineOutSwitch", this.BaseLineOutSwitch);
+        this.setParamSimple(map, prefix + "BaseLineUser", this.BaseLineUser);
+        this.setParamArrayObj(map, prefix + "EventTableListStruct.", this.EventTableListStruct);
         this.setParamSimple(map, prefix + "VpcFwCount", this.VpcFwCount);
 
     }

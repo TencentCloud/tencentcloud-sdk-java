@@ -24,32 +24,11 @@ import java.util.HashMap;
 public class SwitchListsData extends AbstractModel {
 
     /**
-    * 公网IP
+    * 地域
     */
-    @SerializedName("PublicIp")
+    @SerializedName("Area")
     @Expose
-    private String PublicIp;
-
-    /**
-    * 内网IP
-    */
-    @SerializedName("IntranetIp")
-    @Expose
-    private String IntranetIp;
-
-    /**
-    * 实例名
-    */
-    @SerializedName("InstanceName")
-    @Expose
-    private String InstanceName;
-
-    /**
-    * 实例ID
-    */
-    @SerializedName("InstanceId")
-    @Expose
-    private String InstanceId;
+    private String Area;
 
     /**
     * 资产类型
@@ -59,20 +38,6 @@ public class SwitchListsData extends AbstractModel {
     private String AssetType;
 
     /**
-    * 地域
-    */
-    @SerializedName("Area")
-    @Expose
-    private String Area;
-
-    /**
-    * 防火墙开关
-    */
-    @SerializedName("Switch")
-    @Expose
-    private Long Switch;
-
-    /**
     * id值
     */
     @SerializedName("Id")
@@ -80,11 +45,32 @@ public class SwitchListsData extends AbstractModel {
     private Long Id;
 
     /**
-    * 公网 IP 类型
+    * 实例ID
     */
-    @SerializedName("PublicIpType")
+    @SerializedName("InstanceId")
     @Expose
-    private Long PublicIpType;
+    private String InstanceId;
+
+    /**
+    * 实例名
+    */
+    @SerializedName("InstanceName")
+    @Expose
+    private String InstanceName;
+
+    /**
+    * 内网IP
+    */
+    @SerializedName("IntranetIp")
+    @Expose
+    private String IntranetIp;
+
+    /**
+    * 最近扫描时间
+    */
+    @SerializedName("LastTime")
+    @Expose
+    private String LastTime;
 
     /**
     * 风险端口数
@@ -94,11 +80,18 @@ public class SwitchListsData extends AbstractModel {
     private Long PortTimes;
 
     /**
-    * 最近扫描时间
+    * 公网IP
     */
-    @SerializedName("LastTime")
+    @SerializedName("PublicIp")
     @Expose
-    private String LastTime;
+    private String PublicIp;
+
+    /**
+    * 公网 IP 类型
+    */
+    @SerializedName("PublicIpType")
+    @Expose
+    private Long PublicIpType;
 
     /**
     * 扫描深度
@@ -115,67 +108,26 @@ public class SwitchListsData extends AbstractModel {
     private Long ScanStatus;
 
     /**
-     * Get 公网IP 
-     * @return PublicIp 公网IP
+    * 防火墙开关
+    */
+    @SerializedName("Switch")
+    @Expose
+    private Long Switch;
+
+    /**
+     * Get 地域 
+     * @return Area 地域
      */
-    public String getPublicIp() {
-        return this.PublicIp;
+    public String getArea() {
+        return this.Area;
     }
 
     /**
-     * Set 公网IP
-     * @param PublicIp 公网IP
+     * Set 地域
+     * @param Area 地域
      */
-    public void setPublicIp(String PublicIp) {
-        this.PublicIp = PublicIp;
-    }
-
-    /**
-     * Get 内网IP 
-     * @return IntranetIp 内网IP
-     */
-    public String getIntranetIp() {
-        return this.IntranetIp;
-    }
-
-    /**
-     * Set 内网IP
-     * @param IntranetIp 内网IP
-     */
-    public void setIntranetIp(String IntranetIp) {
-        this.IntranetIp = IntranetIp;
-    }
-
-    /**
-     * Get 实例名 
-     * @return InstanceName 实例名
-     */
-    public String getInstanceName() {
-        return this.InstanceName;
-    }
-
-    /**
-     * Set 实例名
-     * @param InstanceName 实例名
-     */
-    public void setInstanceName(String InstanceName) {
-        this.InstanceName = InstanceName;
-    }
-
-    /**
-     * Get 实例ID 
-     * @return InstanceId 实例ID
-     */
-    public String getInstanceId() {
-        return this.InstanceId;
-    }
-
-    /**
-     * Set 实例ID
-     * @param InstanceId 实例ID
-     */
-    public void setInstanceId(String InstanceId) {
-        this.InstanceId = InstanceId;
+    public void setArea(String Area) {
+        this.Area = Area;
     }
 
     /**
@@ -195,38 +147,6 @@ public class SwitchListsData extends AbstractModel {
     }
 
     /**
-     * Get 地域 
-     * @return Area 地域
-     */
-    public String getArea() {
-        return this.Area;
-    }
-
-    /**
-     * Set 地域
-     * @param Area 地域
-     */
-    public void setArea(String Area) {
-        this.Area = Area;
-    }
-
-    /**
-     * Get 防火墙开关 
-     * @return Switch 防火墙开关
-     */
-    public Long getSwitch() {
-        return this.Switch;
-    }
-
-    /**
-     * Set 防火墙开关
-     * @param Switch 防火墙开关
-     */
-    public void setSwitch(Long Switch) {
-        this.Switch = Switch;
-    }
-
-    /**
      * Get id值 
      * @return Id id值
      */
@@ -243,19 +163,67 @@ public class SwitchListsData extends AbstractModel {
     }
 
     /**
-     * Get 公网 IP 类型 
-     * @return PublicIpType 公网 IP 类型
+     * Get 实例ID 
+     * @return InstanceId 实例ID
      */
-    public Long getPublicIpType() {
-        return this.PublicIpType;
+    public String getInstanceId() {
+        return this.InstanceId;
     }
 
     /**
-     * Set 公网 IP 类型
-     * @param PublicIpType 公网 IP 类型
+     * Set 实例ID
+     * @param InstanceId 实例ID
      */
-    public void setPublicIpType(Long PublicIpType) {
-        this.PublicIpType = PublicIpType;
+    public void setInstanceId(String InstanceId) {
+        this.InstanceId = InstanceId;
+    }
+
+    /**
+     * Get 实例名 
+     * @return InstanceName 实例名
+     */
+    public String getInstanceName() {
+        return this.InstanceName;
+    }
+
+    /**
+     * Set 实例名
+     * @param InstanceName 实例名
+     */
+    public void setInstanceName(String InstanceName) {
+        this.InstanceName = InstanceName;
+    }
+
+    /**
+     * Get 内网IP 
+     * @return IntranetIp 内网IP
+     */
+    public String getIntranetIp() {
+        return this.IntranetIp;
+    }
+
+    /**
+     * Set 内网IP
+     * @param IntranetIp 内网IP
+     */
+    public void setIntranetIp(String IntranetIp) {
+        this.IntranetIp = IntranetIp;
+    }
+
+    /**
+     * Get 最近扫描时间 
+     * @return LastTime 最近扫描时间
+     */
+    public String getLastTime() {
+        return this.LastTime;
+    }
+
+    /**
+     * Set 最近扫描时间
+     * @param LastTime 最近扫描时间
+     */
+    public void setLastTime(String LastTime) {
+        this.LastTime = LastTime;
     }
 
     /**
@@ -275,19 +243,35 @@ public class SwitchListsData extends AbstractModel {
     }
 
     /**
-     * Get 最近扫描时间 
-     * @return LastTime 最近扫描时间
+     * Get 公网IP 
+     * @return PublicIp 公网IP
      */
-    public String getLastTime() {
-        return this.LastTime;
+    public String getPublicIp() {
+        return this.PublicIp;
     }
 
     /**
-     * Set 最近扫描时间
-     * @param LastTime 最近扫描时间
+     * Set 公网IP
+     * @param PublicIp 公网IP
      */
-    public void setLastTime(String LastTime) {
-        this.LastTime = LastTime;
+    public void setPublicIp(String PublicIp) {
+        this.PublicIp = PublicIp;
+    }
+
+    /**
+     * Get 公网 IP 类型 
+     * @return PublicIpType 公网 IP 类型
+     */
+    public Long getPublicIpType() {
+        return this.PublicIpType;
+    }
+
+    /**
+     * Set 公网 IP 类型
+     * @param PublicIpType 公网 IP 类型
+     */
+    public void setPublicIpType(Long PublicIpType) {
+        this.PublicIpType = PublicIpType;
     }
 
     /**
@@ -322,6 +306,22 @@ public class SwitchListsData extends AbstractModel {
         this.ScanStatus = ScanStatus;
     }
 
+    /**
+     * Get 防火墙开关 
+     * @return Switch 防火墙开关
+     */
+    public Long getSwitch() {
+        return this.Switch;
+    }
+
+    /**
+     * Set 防火墙开关
+     * @param Switch 防火墙开关
+     */
+    public void setSwitch(Long Switch) {
+        this.Switch = Switch;
+    }
+
     public SwitchListsData() {
     }
 
@@ -330,44 +330,44 @@ public class SwitchListsData extends AbstractModel {
      *       and any explicit key, i.e Foo, set via .setFoo("value") will be a deep copy.
      */
     public SwitchListsData(SwitchListsData source) {
-        if (source.PublicIp != null) {
-            this.PublicIp = new String(source.PublicIp);
-        }
-        if (source.IntranetIp != null) {
-            this.IntranetIp = new String(source.IntranetIp);
-        }
-        if (source.InstanceName != null) {
-            this.InstanceName = new String(source.InstanceName);
-        }
-        if (source.InstanceId != null) {
-            this.InstanceId = new String(source.InstanceId);
+        if (source.Area != null) {
+            this.Area = new String(source.Area);
         }
         if (source.AssetType != null) {
             this.AssetType = new String(source.AssetType);
         }
-        if (source.Area != null) {
-            this.Area = new String(source.Area);
-        }
-        if (source.Switch != null) {
-            this.Switch = new Long(source.Switch);
-        }
         if (source.Id != null) {
             this.Id = new Long(source.Id);
         }
-        if (source.PublicIpType != null) {
-            this.PublicIpType = new Long(source.PublicIpType);
+        if (source.InstanceId != null) {
+            this.InstanceId = new String(source.InstanceId);
+        }
+        if (source.InstanceName != null) {
+            this.InstanceName = new String(source.InstanceName);
+        }
+        if (source.IntranetIp != null) {
+            this.IntranetIp = new String(source.IntranetIp);
+        }
+        if (source.LastTime != null) {
+            this.LastTime = new String(source.LastTime);
         }
         if (source.PortTimes != null) {
             this.PortTimes = new Long(source.PortTimes);
         }
-        if (source.LastTime != null) {
-            this.LastTime = new String(source.LastTime);
+        if (source.PublicIp != null) {
+            this.PublicIp = new String(source.PublicIp);
+        }
+        if (source.PublicIpType != null) {
+            this.PublicIpType = new Long(source.PublicIpType);
         }
         if (source.ScanMode != null) {
             this.ScanMode = new String(source.ScanMode);
         }
         if (source.ScanStatus != null) {
             this.ScanStatus = new Long(source.ScanStatus);
+        }
+        if (source.Switch != null) {
+            this.Switch = new Long(source.Switch);
         }
     }
 
@@ -376,19 +376,19 @@ public class SwitchListsData extends AbstractModel {
      * Internal implementation, normal users should not use it.
      */
     public void toMap(HashMap<String, String> map, String prefix) {
-        this.setParamSimple(map, prefix + "PublicIp", this.PublicIp);
-        this.setParamSimple(map, prefix + "IntranetIp", this.IntranetIp);
-        this.setParamSimple(map, prefix + "InstanceName", this.InstanceName);
-        this.setParamSimple(map, prefix + "InstanceId", this.InstanceId);
-        this.setParamSimple(map, prefix + "AssetType", this.AssetType);
         this.setParamSimple(map, prefix + "Area", this.Area);
-        this.setParamSimple(map, prefix + "Switch", this.Switch);
+        this.setParamSimple(map, prefix + "AssetType", this.AssetType);
         this.setParamSimple(map, prefix + "Id", this.Id);
-        this.setParamSimple(map, prefix + "PublicIpType", this.PublicIpType);
-        this.setParamSimple(map, prefix + "PortTimes", this.PortTimes);
+        this.setParamSimple(map, prefix + "InstanceId", this.InstanceId);
+        this.setParamSimple(map, prefix + "InstanceName", this.InstanceName);
+        this.setParamSimple(map, prefix + "IntranetIp", this.IntranetIp);
         this.setParamSimple(map, prefix + "LastTime", this.LastTime);
+        this.setParamSimple(map, prefix + "PortTimes", this.PortTimes);
+        this.setParamSimple(map, prefix + "PublicIp", this.PublicIp);
+        this.setParamSimple(map, prefix + "PublicIpType", this.PublicIpType);
         this.setParamSimple(map, prefix + "ScanMode", this.ScanMode);
         this.setParamSimple(map, prefix + "ScanStatus", this.ScanStatus);
+        this.setParamSimple(map, prefix + "Switch", this.Switch);
 
     }
 }

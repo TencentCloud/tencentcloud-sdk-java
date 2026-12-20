@@ -24,11 +24,11 @@ import java.util.HashMap;
 public class DescribeSwitchListsResponse extends AbstractModel {
 
     /**
-    * 总条数
+    * 区域列表
     */
-    @SerializedName("Total")
+    @SerializedName("AreaLists")
     @Expose
-    private Long Total;
+    private String [] AreaLists;
 
     /**
     * 列表数据
@@ -38,11 +38,11 @@ public class DescribeSwitchListsResponse extends AbstractModel {
     private SwitchListsData [] Data;
 
     /**
-    * 区域列表
+    * 关闭个数
     */
-    @SerializedName("AreaLists")
+    @SerializedName("OffNum")
     @Expose
-    private String [] AreaLists;
+    private Long OffNum;
 
     /**
     * 打开个数
@@ -52,11 +52,11 @@ public class DescribeSwitchListsResponse extends AbstractModel {
     private Long OnNum;
 
     /**
-    * 关闭个数
+    * 总条数
     */
-    @SerializedName("OffNum")
+    @SerializedName("Total")
     @Expose
-    private Long OffNum;
+    private Long Total;
 
     /**
     * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
@@ -66,19 +66,19 @@ public class DescribeSwitchListsResponse extends AbstractModel {
     private String RequestId;
 
     /**
-     * Get 总条数 
-     * @return Total 总条数
+     * Get 区域列表 
+     * @return AreaLists 区域列表
      */
-    public Long getTotal() {
-        return this.Total;
+    public String [] getAreaLists() {
+        return this.AreaLists;
     }
 
     /**
-     * Set 总条数
-     * @param Total 总条数
+     * Set 区域列表
+     * @param AreaLists 区域列表
      */
-    public void setTotal(Long Total) {
-        this.Total = Total;
+    public void setAreaLists(String [] AreaLists) {
+        this.AreaLists = AreaLists;
     }
 
     /**
@@ -98,19 +98,19 @@ public class DescribeSwitchListsResponse extends AbstractModel {
     }
 
     /**
-     * Get 区域列表 
-     * @return AreaLists 区域列表
+     * Get 关闭个数 
+     * @return OffNum 关闭个数
      */
-    public String [] getAreaLists() {
-        return this.AreaLists;
+    public Long getOffNum() {
+        return this.OffNum;
     }
 
     /**
-     * Set 区域列表
-     * @param AreaLists 区域列表
+     * Set 关闭个数
+     * @param OffNum 关闭个数
      */
-    public void setAreaLists(String [] AreaLists) {
-        this.AreaLists = AreaLists;
+    public void setOffNum(Long OffNum) {
+        this.OffNum = OffNum;
     }
 
     /**
@@ -130,19 +130,19 @@ public class DescribeSwitchListsResponse extends AbstractModel {
     }
 
     /**
-     * Get 关闭个数 
-     * @return OffNum 关闭个数
+     * Get 总条数 
+     * @return Total 总条数
      */
-    public Long getOffNum() {
-        return this.OffNum;
+    public Long getTotal() {
+        return this.Total;
     }
 
     /**
-     * Set 关闭个数
-     * @param OffNum 关闭个数
+     * Set 总条数
+     * @param Total 总条数
      */
-    public void setOffNum(Long OffNum) {
-        this.OffNum = OffNum;
+    public void setTotal(Long Total) {
+        this.Total = Total;
     }
 
     /**
@@ -169,8 +169,11 @@ public class DescribeSwitchListsResponse extends AbstractModel {
      *       and any explicit key, i.e Foo, set via .setFoo("value") will be a deep copy.
      */
     public DescribeSwitchListsResponse(DescribeSwitchListsResponse source) {
-        if (source.Total != null) {
-            this.Total = new Long(source.Total);
+        if (source.AreaLists != null) {
+            this.AreaLists = new String[source.AreaLists.length];
+            for (int i = 0; i < source.AreaLists.length; i++) {
+                this.AreaLists[i] = new String(source.AreaLists[i]);
+            }
         }
         if (source.Data != null) {
             this.Data = new SwitchListsData[source.Data.length];
@@ -178,17 +181,14 @@ public class DescribeSwitchListsResponse extends AbstractModel {
                 this.Data[i] = new SwitchListsData(source.Data[i]);
             }
         }
-        if (source.AreaLists != null) {
-            this.AreaLists = new String[source.AreaLists.length];
-            for (int i = 0; i < source.AreaLists.length; i++) {
-                this.AreaLists[i] = new String(source.AreaLists[i]);
-            }
+        if (source.OffNum != null) {
+            this.OffNum = new Long(source.OffNum);
         }
         if (source.OnNum != null) {
             this.OnNum = new Long(source.OnNum);
         }
-        if (source.OffNum != null) {
-            this.OffNum = new Long(source.OffNum);
+        if (source.Total != null) {
+            this.Total = new Long(source.Total);
         }
         if (source.RequestId != null) {
             this.RequestId = new String(source.RequestId);
@@ -200,11 +200,11 @@ public class DescribeSwitchListsResponse extends AbstractModel {
      * Internal implementation, normal users should not use it.
      */
     public void toMap(HashMap<String, String> map, String prefix) {
-        this.setParamSimple(map, prefix + "Total", this.Total);
-        this.setParamArrayObj(map, prefix + "Data.", this.Data);
         this.setParamArraySimple(map, prefix + "AreaLists.", this.AreaLists);
-        this.setParamSimple(map, prefix + "OnNum", this.OnNum);
+        this.setParamArrayObj(map, prefix + "Data.", this.Data);
         this.setParamSimple(map, prefix + "OffNum", this.OffNum);
+        this.setParamSimple(map, prefix + "OnNum", this.OnNum);
+        this.setParamSimple(map, prefix + "Total", this.Total);
         this.setParamSimple(map, prefix + "RequestId", this.RequestId);
 
     }

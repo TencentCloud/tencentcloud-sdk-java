@@ -38,25 +38,11 @@ public class DescribeNatAcRuleRequest extends AbstractModel {
     private Long Offset;
 
     /**
-    * <p>需要查询的索引，特定场景使用，可不填</p>
+    * <p>排序所用到的字段，默认为sequence</p>
     */
-    @SerializedName("Index")
+    @SerializedName("By")
     @Expose
-    private String Index;
-
-    /**
-    * <p>过滤条件组合，Direction 为0时表述查询出向规则，为1时表示查询入向规则</p>
-    */
-    @SerializedName("Filters")
-    @Expose
-    private CommonFilter [] Filters;
-
-    /**
-    * <p>检索的起始时间，规则创建时间，可不传</p><p>参数格式：2022-07-27 16:00:00</p>
-    */
-    @SerializedName("StartTime")
-    @Expose
-    private String StartTime;
+    private String By;
 
     /**
     * <p>检索的截止时间，规则创建时间，可不传</p><p>参数格式：2022-07-27 16:00:00</p>
@@ -66,6 +52,20 @@ public class DescribeNatAcRuleRequest extends AbstractModel {
     private String EndTime;
 
     /**
+    * <p>过滤条件组合，Direction 为0时表示查询出向规则，为1时表示查询入向规则</p>
+    */
+    @SerializedName("Filters")
+    @Expose
+    private CommonFilter [] Filters;
+
+    /**
+    * <p>需要查询的索引，特定场景使用，可不填</p>
+    */
+    @SerializedName("Index")
+    @Expose
+    private String Index;
+
+    /**
     * <p>desc：降序；asc：升序。根据By字段的值进行排序，这里传参的话则By也必须有值，默认为asc</p>
     */
     @SerializedName("Order")
@@ -73,11 +73,11 @@ public class DescribeNatAcRuleRequest extends AbstractModel {
     private String Order;
 
     /**
-    * <p>排序所用到的字段，默认为sequence</p>
+    * <p>检索的起始时间，规则创建时间，可不传</p><p>参数格式：2022-07-27 16:00:00</p>
     */
-    @SerializedName("By")
+    @SerializedName("StartTime")
     @Expose
-    private String By;
+    private String StartTime;
 
     /**
      * Get <p>每页条数</p> 
@@ -112,51 +112,19 @@ public class DescribeNatAcRuleRequest extends AbstractModel {
     }
 
     /**
-     * Get <p>需要查询的索引，特定场景使用，可不填</p> 
-     * @return Index <p>需要查询的索引，特定场景使用，可不填</p>
+     * Get <p>排序所用到的字段，默认为sequence</p> 
+     * @return By <p>排序所用到的字段，默认为sequence</p>
      */
-    public String getIndex() {
-        return this.Index;
+    public String getBy() {
+        return this.By;
     }
 
     /**
-     * Set <p>需要查询的索引，特定场景使用，可不填</p>
-     * @param Index <p>需要查询的索引，特定场景使用，可不填</p>
+     * Set <p>排序所用到的字段，默认为sequence</p>
+     * @param By <p>排序所用到的字段，默认为sequence</p>
      */
-    public void setIndex(String Index) {
-        this.Index = Index;
-    }
-
-    /**
-     * Get <p>过滤条件组合，Direction 为0时表述查询出向规则，为1时表示查询入向规则</p> 
-     * @return Filters <p>过滤条件组合，Direction 为0时表述查询出向规则，为1时表示查询入向规则</p>
-     */
-    public CommonFilter [] getFilters() {
-        return this.Filters;
-    }
-
-    /**
-     * Set <p>过滤条件组合，Direction 为0时表述查询出向规则，为1时表示查询入向规则</p>
-     * @param Filters <p>过滤条件组合，Direction 为0时表述查询出向规则，为1时表示查询入向规则</p>
-     */
-    public void setFilters(CommonFilter [] Filters) {
-        this.Filters = Filters;
-    }
-
-    /**
-     * Get <p>检索的起始时间，规则创建时间，可不传</p><p>参数格式：2022-07-27 16:00:00</p> 
-     * @return StartTime <p>检索的起始时间，规则创建时间，可不传</p><p>参数格式：2022-07-27 16:00:00</p>
-     */
-    public String getStartTime() {
-        return this.StartTime;
-    }
-
-    /**
-     * Set <p>检索的起始时间，规则创建时间，可不传</p><p>参数格式：2022-07-27 16:00:00</p>
-     * @param StartTime <p>检索的起始时间，规则创建时间，可不传</p><p>参数格式：2022-07-27 16:00:00</p>
-     */
-    public void setStartTime(String StartTime) {
-        this.StartTime = StartTime;
+    public void setBy(String By) {
+        this.By = By;
     }
 
     /**
@@ -176,6 +144,38 @@ public class DescribeNatAcRuleRequest extends AbstractModel {
     }
 
     /**
+     * Get <p>过滤条件组合，Direction 为0时表示查询出向规则，为1时表示查询入向规则</p> 
+     * @return Filters <p>过滤条件组合，Direction 为0时表示查询出向规则，为1时表示查询入向规则</p>
+     */
+    public CommonFilter [] getFilters() {
+        return this.Filters;
+    }
+
+    /**
+     * Set <p>过滤条件组合，Direction 为0时表示查询出向规则，为1时表示查询入向规则</p>
+     * @param Filters <p>过滤条件组合，Direction 为0时表示查询出向规则，为1时表示查询入向规则</p>
+     */
+    public void setFilters(CommonFilter [] Filters) {
+        this.Filters = Filters;
+    }
+
+    /**
+     * Get <p>需要查询的索引，特定场景使用，可不填</p> 
+     * @return Index <p>需要查询的索引，特定场景使用，可不填</p>
+     */
+    public String getIndex() {
+        return this.Index;
+    }
+
+    /**
+     * Set <p>需要查询的索引，特定场景使用，可不填</p>
+     * @param Index <p>需要查询的索引，特定场景使用，可不填</p>
+     */
+    public void setIndex(String Index) {
+        this.Index = Index;
+    }
+
+    /**
      * Get <p>desc：降序；asc：升序。根据By字段的值进行排序，这里传参的话则By也必须有值，默认为asc</p> 
      * @return Order <p>desc：降序；asc：升序。根据By字段的值进行排序，这里传参的话则By也必须有值，默认为asc</p>
      */
@@ -192,19 +192,19 @@ public class DescribeNatAcRuleRequest extends AbstractModel {
     }
 
     /**
-     * Get <p>排序所用到的字段，默认为sequence</p> 
-     * @return By <p>排序所用到的字段，默认为sequence</p>
+     * Get <p>检索的起始时间，规则创建时间，可不传</p><p>参数格式：2022-07-27 16:00:00</p> 
+     * @return StartTime <p>检索的起始时间，规则创建时间，可不传</p><p>参数格式：2022-07-27 16:00:00</p>
      */
-    public String getBy() {
-        return this.By;
+    public String getStartTime() {
+        return this.StartTime;
     }
 
     /**
-     * Set <p>排序所用到的字段，默认为sequence</p>
-     * @param By <p>排序所用到的字段，默认为sequence</p>
+     * Set <p>检索的起始时间，规则创建时间，可不传</p><p>参数格式：2022-07-27 16:00:00</p>
+     * @param StartTime <p>检索的起始时间，规则创建时间，可不传</p><p>参数格式：2022-07-27 16:00:00</p>
      */
-    public void setBy(String By) {
-        this.By = By;
+    public void setStartTime(String StartTime) {
+        this.StartTime = StartTime;
     }
 
     public DescribeNatAcRuleRequest() {
@@ -221,8 +221,11 @@ public class DescribeNatAcRuleRequest extends AbstractModel {
         if (source.Offset != null) {
             this.Offset = new Long(source.Offset);
         }
-        if (source.Index != null) {
-            this.Index = new String(source.Index);
+        if (source.By != null) {
+            this.By = new String(source.By);
+        }
+        if (source.EndTime != null) {
+            this.EndTime = new String(source.EndTime);
         }
         if (source.Filters != null) {
             this.Filters = new CommonFilter[source.Filters.length];
@@ -230,17 +233,14 @@ public class DescribeNatAcRuleRequest extends AbstractModel {
                 this.Filters[i] = new CommonFilter(source.Filters[i]);
             }
         }
-        if (source.StartTime != null) {
-            this.StartTime = new String(source.StartTime);
-        }
-        if (source.EndTime != null) {
-            this.EndTime = new String(source.EndTime);
+        if (source.Index != null) {
+            this.Index = new String(source.Index);
         }
         if (source.Order != null) {
             this.Order = new String(source.Order);
         }
-        if (source.By != null) {
-            this.By = new String(source.By);
+        if (source.StartTime != null) {
+            this.StartTime = new String(source.StartTime);
         }
     }
 
@@ -251,12 +251,12 @@ public class DescribeNatAcRuleRequest extends AbstractModel {
     public void toMap(HashMap<String, String> map, String prefix) {
         this.setParamSimple(map, prefix + "Limit", this.Limit);
         this.setParamSimple(map, prefix + "Offset", this.Offset);
-        this.setParamSimple(map, prefix + "Index", this.Index);
-        this.setParamArrayObj(map, prefix + "Filters.", this.Filters);
-        this.setParamSimple(map, prefix + "StartTime", this.StartTime);
-        this.setParamSimple(map, prefix + "EndTime", this.EndTime);
-        this.setParamSimple(map, prefix + "Order", this.Order);
         this.setParamSimple(map, prefix + "By", this.By);
+        this.setParamSimple(map, prefix + "EndTime", this.EndTime);
+        this.setParamArrayObj(map, prefix + "Filters.", this.Filters);
+        this.setParamSimple(map, prefix + "Index", this.Index);
+        this.setParamSimple(map, prefix + "Order", this.Order);
+        this.setParamSimple(map, prefix + "StartTime", this.StartTime);
 
     }
 }

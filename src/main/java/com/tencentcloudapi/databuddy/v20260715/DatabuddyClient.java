@@ -234,6 +234,17 @@ public class DatabuddyClient extends AbstractClient{
     }
 
     /**
+     *创建语义实体（YAML格式）
+     * @param req CreateSemanticModelRequest
+     * @return CreateSemanticModelResponse
+     * @throws TencentCloudSDKException
+     */
+    public CreateSemanticModelResponse CreateSemanticModel(CreateSemanticModelRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "CreateSemanticModel", CreateSemanticModelResponse.class);
+    }
+
+    /**
      *创建标签，支持批量创建标签及其标签值。
      * @param req CreateTagsRequest
      * @return CreateTagsResponse
@@ -1581,6 +1592,17 @@ public class DatabuddyClient extends AbstractClient{
     public UpdateSchemaResponse UpdateSchema(UpdateSchemaRequest req) throws TencentCloudSDKException{
         req.setSkipSign(false);
         return this.internalRequest(req, "UpdateSchema", UpdateSchemaResponse.class);
+    }
+
+    /**
+     *更新语义实体（YAML格式）
+     * @param req UpdateSemanticModelRequest
+     * @return UpdateSemanticModelResponse
+     * @throws TencentCloudSDKException
+     */
+    public UpdateSemanticModelResponse UpdateSemanticModel(UpdateSemanticModelRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "UpdateSemanticModel", UpdateSemanticModelResponse.class);
     }
 
     /**

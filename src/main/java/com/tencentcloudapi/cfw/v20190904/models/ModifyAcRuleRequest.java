@@ -31,7 +31,14 @@ public class ModifyAcRuleRequest extends AbstractModel {
     private RuleInfoData [] Data;
 
     /**
-    * EdgeId值
+    * NAT地域
+    */
+    @SerializedName("Area")
+    @Expose
+    private String Area;
+
+    /**
+    * VPC 间防火墙两个 VPC 之间的边 ID，可通过 DescribeVpcFwGroupSwitch 或 DescribeVpcAclEdgeRange 接口获取
     */
     @SerializedName("EdgeId")
     @Expose
@@ -43,13 +50,6 @@ public class ModifyAcRuleRequest extends AbstractModel {
     @SerializedName("Enable")
     @Expose
     private Long Enable;
-
-    /**
-    * NAT地域
-    */
-    @SerializedName("Area")
-    @Expose
-    private String Area;
 
     /**
      * Get 规则数组 
@@ -68,16 +68,32 @@ public class ModifyAcRuleRequest extends AbstractModel {
     }
 
     /**
-     * Get EdgeId值 
-     * @return EdgeId EdgeId值
+     * Get NAT地域 
+     * @return Area NAT地域
+     */
+    public String getArea() {
+        return this.Area;
+    }
+
+    /**
+     * Set NAT地域
+     * @param Area NAT地域
+     */
+    public void setArea(String Area) {
+        this.Area = Area;
+    }
+
+    /**
+     * Get VPC 间防火墙两个 VPC 之间的边 ID，可通过 DescribeVpcFwGroupSwitch 或 DescribeVpcAclEdgeRange 接口获取 
+     * @return EdgeId VPC 间防火墙两个 VPC 之间的边 ID，可通过 DescribeVpcFwGroupSwitch 或 DescribeVpcAclEdgeRange 接口获取
      */
     public String getEdgeId() {
         return this.EdgeId;
     }
 
     /**
-     * Set EdgeId值
-     * @param EdgeId EdgeId值
+     * Set VPC 间防火墙两个 VPC 之间的边 ID，可通过 DescribeVpcFwGroupSwitch 或 DescribeVpcAclEdgeRange 接口获取
+     * @param EdgeId VPC 间防火墙两个 VPC 之间的边 ID，可通过 DescribeVpcFwGroupSwitch 或 DescribeVpcAclEdgeRange 接口获取
      */
     public void setEdgeId(String EdgeId) {
         this.EdgeId = EdgeId;
@@ -99,22 +115,6 @@ public class ModifyAcRuleRequest extends AbstractModel {
         this.Enable = Enable;
     }
 
-    /**
-     * Get NAT地域 
-     * @return Area NAT地域
-     */
-    public String getArea() {
-        return this.Area;
-    }
-
-    /**
-     * Set NAT地域
-     * @param Area NAT地域
-     */
-    public void setArea(String Area) {
-        this.Area = Area;
-    }
-
     public ModifyAcRuleRequest() {
     }
 
@@ -129,14 +129,14 @@ public class ModifyAcRuleRequest extends AbstractModel {
                 this.Data[i] = new RuleInfoData(source.Data[i]);
             }
         }
+        if (source.Area != null) {
+            this.Area = new String(source.Area);
+        }
         if (source.EdgeId != null) {
             this.EdgeId = new String(source.EdgeId);
         }
         if (source.Enable != null) {
             this.Enable = new Long(source.Enable);
-        }
-        if (source.Area != null) {
-            this.Area = new String(source.Area);
         }
     }
 
@@ -146,9 +146,9 @@ public class ModifyAcRuleRequest extends AbstractModel {
      */
     public void toMap(HashMap<String, String> map, String prefix) {
         this.setParamArrayObj(map, prefix + "Data.", this.Data);
+        this.setParamSimple(map, prefix + "Area", this.Area);
         this.setParamSimple(map, prefix + "EdgeId", this.EdgeId);
         this.setParamSimple(map, prefix + "Enable", this.Enable);
-        this.setParamSimple(map, prefix + "Area", this.Area);
 
     }
 }

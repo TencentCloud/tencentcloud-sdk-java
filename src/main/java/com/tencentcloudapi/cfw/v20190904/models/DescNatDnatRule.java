@@ -24,7 +24,21 @@ import java.util.HashMap;
 public class DescNatDnatRule extends AbstractModel {
 
     /**
-    * id
+    * NAT防火墙转发规则描述。
+    */
+    @SerializedName("Description")
+    @Expose
+    private String Description;
+
+    /**
+    * 所属防火墙实例id
+    */
+    @SerializedName("FwInsId")
+    @Expose
+    private String FwInsId;
+
+    /**
+    * DNAT 规则 ID
     */
     @SerializedName("Id")
     @Expose
@@ -38,18 +52,18 @@ public class DescNatDnatRule extends AbstractModel {
     private String IpProtocol;
 
     /**
-    * 弹性IP。
+    * 是否被关联引用，如被远程运维使用
     */
-    @SerializedName("PublicIpAddress")
+    @SerializedName("IsReferenced")
     @Expose
-    private String PublicIpAddress;
+    private Long IsReferenced;
 
     /**
-    * 公网端口。
+    * 关联的nat网关Id
     */
-    @SerializedName("PublicPort")
+    @SerializedName("NatGwId")
     @Expose
-    private Long PublicPort;
+    private String NatGwId;
 
     /**
     * 内网地址。
@@ -66,44 +80,62 @@ public class DescNatDnatRule extends AbstractModel {
     private Long PrivatePort;
 
     /**
-    * NAT防火墙转发规则描述。
+    * 弹性IP。
     */
-    @SerializedName("Description")
+    @SerializedName("PublicIpAddress")
     @Expose
-    private String Description;
+    private String PublicIpAddress;
 
     /**
-    * 是否被关联引用，如被远程运维使用
+    * 公网端口。
     */
-    @SerializedName("IsReferenced")
+    @SerializedName("PublicPort")
     @Expose
-    private Long IsReferenced;
+    private Long PublicPort;
 
     /**
-    * 所属防火墙实例id
-    */
-    @SerializedName("FwInsId")
-    @Expose
-    private String FwInsId;
+     * Get NAT防火墙转发规则描述。 
+     * @return Description NAT防火墙转发规则描述。
+     */
+    public String getDescription() {
+        return this.Description;
+    }
 
     /**
-    * 关联的nat网关Id
-    */
-    @SerializedName("NatGwId")
-    @Expose
-    private String NatGwId;
+     * Set NAT防火墙转发规则描述。
+     * @param Description NAT防火墙转发规则描述。
+     */
+    public void setDescription(String Description) {
+        this.Description = Description;
+    }
 
     /**
-     * Get id 
-     * @return Id id
+     * Get 所属防火墙实例id 
+     * @return FwInsId 所属防火墙实例id
+     */
+    public String getFwInsId() {
+        return this.FwInsId;
+    }
+
+    /**
+     * Set 所属防火墙实例id
+     * @param FwInsId 所属防火墙实例id
+     */
+    public void setFwInsId(String FwInsId) {
+        this.FwInsId = FwInsId;
+    }
+
+    /**
+     * Get DNAT 规则 ID 
+     * @return Id DNAT 规则 ID
      */
     public Long getId() {
         return this.Id;
     }
 
     /**
-     * Set id
-     * @param Id id
+     * Set DNAT 规则 ID
+     * @param Id DNAT 规则 ID
      */
     public void setId(Long Id) {
         this.Id = Id;
@@ -126,35 +158,35 @@ public class DescNatDnatRule extends AbstractModel {
     }
 
     /**
-     * Get 弹性IP。 
-     * @return PublicIpAddress 弹性IP。
+     * Get 是否被关联引用，如被远程运维使用 
+     * @return IsReferenced 是否被关联引用，如被远程运维使用
      */
-    public String getPublicIpAddress() {
-        return this.PublicIpAddress;
+    public Long getIsReferenced() {
+        return this.IsReferenced;
     }
 
     /**
-     * Set 弹性IP。
-     * @param PublicIpAddress 弹性IP。
+     * Set 是否被关联引用，如被远程运维使用
+     * @param IsReferenced 是否被关联引用，如被远程运维使用
      */
-    public void setPublicIpAddress(String PublicIpAddress) {
-        this.PublicIpAddress = PublicIpAddress;
+    public void setIsReferenced(Long IsReferenced) {
+        this.IsReferenced = IsReferenced;
     }
 
     /**
-     * Get 公网端口。 
-     * @return PublicPort 公网端口。
+     * Get 关联的nat网关Id 
+     * @return NatGwId 关联的nat网关Id
      */
-    public Long getPublicPort() {
-        return this.PublicPort;
+    public String getNatGwId() {
+        return this.NatGwId;
     }
 
     /**
-     * Set 公网端口。
-     * @param PublicPort 公网端口。
+     * Set 关联的nat网关Id
+     * @param NatGwId 关联的nat网关Id
      */
-    public void setPublicPort(Long PublicPort) {
-        this.PublicPort = PublicPort;
+    public void setNatGwId(String NatGwId) {
+        this.NatGwId = NatGwId;
     }
 
     /**
@@ -190,67 +222,35 @@ public class DescNatDnatRule extends AbstractModel {
     }
 
     /**
-     * Get NAT防火墙转发规则描述。 
-     * @return Description NAT防火墙转发规则描述。
+     * Get 弹性IP。 
+     * @return PublicIpAddress 弹性IP。
      */
-    public String getDescription() {
-        return this.Description;
+    public String getPublicIpAddress() {
+        return this.PublicIpAddress;
     }
 
     /**
-     * Set NAT防火墙转发规则描述。
-     * @param Description NAT防火墙转发规则描述。
+     * Set 弹性IP。
+     * @param PublicIpAddress 弹性IP。
      */
-    public void setDescription(String Description) {
-        this.Description = Description;
+    public void setPublicIpAddress(String PublicIpAddress) {
+        this.PublicIpAddress = PublicIpAddress;
     }
 
     /**
-     * Get 是否被关联引用，如被远程运维使用 
-     * @return IsReferenced 是否被关联引用，如被远程运维使用
+     * Get 公网端口。 
+     * @return PublicPort 公网端口。
      */
-    public Long getIsReferenced() {
-        return this.IsReferenced;
+    public Long getPublicPort() {
+        return this.PublicPort;
     }
 
     /**
-     * Set 是否被关联引用，如被远程运维使用
-     * @param IsReferenced 是否被关联引用，如被远程运维使用
+     * Set 公网端口。
+     * @param PublicPort 公网端口。
      */
-    public void setIsReferenced(Long IsReferenced) {
-        this.IsReferenced = IsReferenced;
-    }
-
-    /**
-     * Get 所属防火墙实例id 
-     * @return FwInsId 所属防火墙实例id
-     */
-    public String getFwInsId() {
-        return this.FwInsId;
-    }
-
-    /**
-     * Set 所属防火墙实例id
-     * @param FwInsId 所属防火墙实例id
-     */
-    public void setFwInsId(String FwInsId) {
-        this.FwInsId = FwInsId;
-    }
-
-    /**
-     * Get 关联的nat网关Id 
-     * @return NatGwId 关联的nat网关Id
-     */
-    public String getNatGwId() {
-        return this.NatGwId;
-    }
-
-    /**
-     * Set 关联的nat网关Id
-     * @param NatGwId 关联的nat网关Id
-     */
-    public void setNatGwId(String NatGwId) {
-        this.NatGwId = NatGwId;
+    public void setPublicPort(Long PublicPort) {
+        this.PublicPort = PublicPort;
     }
 
     public DescNatDnatRule() {
@@ -261,17 +261,23 @@ public class DescNatDnatRule extends AbstractModel {
      *       and any explicit key, i.e Foo, set via .setFoo("value") will be a deep copy.
      */
     public DescNatDnatRule(DescNatDnatRule source) {
+        if (source.Description != null) {
+            this.Description = new String(source.Description);
+        }
+        if (source.FwInsId != null) {
+            this.FwInsId = new String(source.FwInsId);
+        }
         if (source.Id != null) {
             this.Id = new Long(source.Id);
         }
         if (source.IpProtocol != null) {
             this.IpProtocol = new String(source.IpProtocol);
         }
-        if (source.PublicIpAddress != null) {
-            this.PublicIpAddress = new String(source.PublicIpAddress);
+        if (source.IsReferenced != null) {
+            this.IsReferenced = new Long(source.IsReferenced);
         }
-        if (source.PublicPort != null) {
-            this.PublicPort = new Long(source.PublicPort);
+        if (source.NatGwId != null) {
+            this.NatGwId = new String(source.NatGwId);
         }
         if (source.PrivateIpAddress != null) {
             this.PrivateIpAddress = new String(source.PrivateIpAddress);
@@ -279,17 +285,11 @@ public class DescNatDnatRule extends AbstractModel {
         if (source.PrivatePort != null) {
             this.PrivatePort = new Long(source.PrivatePort);
         }
-        if (source.Description != null) {
-            this.Description = new String(source.Description);
+        if (source.PublicIpAddress != null) {
+            this.PublicIpAddress = new String(source.PublicIpAddress);
         }
-        if (source.IsReferenced != null) {
-            this.IsReferenced = new Long(source.IsReferenced);
-        }
-        if (source.FwInsId != null) {
-            this.FwInsId = new String(source.FwInsId);
-        }
-        if (source.NatGwId != null) {
-            this.NatGwId = new String(source.NatGwId);
+        if (source.PublicPort != null) {
+            this.PublicPort = new Long(source.PublicPort);
         }
     }
 
@@ -298,16 +298,16 @@ public class DescNatDnatRule extends AbstractModel {
      * Internal implementation, normal users should not use it.
      */
     public void toMap(HashMap<String, String> map, String prefix) {
+        this.setParamSimple(map, prefix + "Description", this.Description);
+        this.setParamSimple(map, prefix + "FwInsId", this.FwInsId);
         this.setParamSimple(map, prefix + "Id", this.Id);
         this.setParamSimple(map, prefix + "IpProtocol", this.IpProtocol);
-        this.setParamSimple(map, prefix + "PublicIpAddress", this.PublicIpAddress);
-        this.setParamSimple(map, prefix + "PublicPort", this.PublicPort);
+        this.setParamSimple(map, prefix + "IsReferenced", this.IsReferenced);
+        this.setParamSimple(map, prefix + "NatGwId", this.NatGwId);
         this.setParamSimple(map, prefix + "PrivateIpAddress", this.PrivateIpAddress);
         this.setParamSimple(map, prefix + "PrivatePort", this.PrivatePort);
-        this.setParamSimple(map, prefix + "Description", this.Description);
-        this.setParamSimple(map, prefix + "IsReferenced", this.IsReferenced);
-        this.setParamSimple(map, prefix + "FwInsId", this.FwInsId);
-        this.setParamSimple(map, prefix + "NatGwId", this.NatGwId);
+        this.setParamSimple(map, prefix + "PublicIpAddress", this.PublicIpAddress);
+        this.setParamSimple(map, prefix + "PublicPort", this.PublicPort);
 
     }
 }

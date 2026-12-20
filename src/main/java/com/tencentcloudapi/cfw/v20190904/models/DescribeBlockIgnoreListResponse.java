@@ -31,13 +31,6 @@ public class DescribeBlockIgnoreListResponse extends AbstractModel {
     private BlockIgnoreRule [] Data;
 
     /**
-    * 查询结果总数，用于分页
-    */
-    @SerializedName("Total")
-    @Expose
-    private Long Total;
-
-    /**
     * 状态值，0：查询成功，非0：查询失败
     */
     @SerializedName("ReturnCode")
@@ -52,6 +45,13 @@ public class DescribeBlockIgnoreListResponse extends AbstractModel {
     private String ReturnMsg;
 
     /**
+    * 对应规则类型的数量，示例：[0,122,30,55,12,232,0]，封禁0个，IP地址122个，域名30个，威胁情报55个，资产实例12个，自定义策略232个，入侵防御规则0个
+    */
+    @SerializedName("RuleTypeDataList")
+    @Expose
+    private Long [] RuleTypeDataList;
+
+    /**
     * 安全事件来源下拉框
     */
     @SerializedName("SourceList")
@@ -59,11 +59,11 @@ public class DescribeBlockIgnoreListResponse extends AbstractModel {
     private String [] SourceList;
 
     /**
-    * 对应规则类型的数量，示例：[0,122,30,55,12,232,0]，封禁0个，IP地址122个，域名30个，威胁情报55个，资产实例12个，自定义策略232个，入侵防御规则0个
+    * 查询结果总数，用于分页
     */
-    @SerializedName("RuleTypeDataList")
+    @SerializedName("Total")
     @Expose
-    private Long [] RuleTypeDataList;
+    private Long Total;
 
     /**
     * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
@@ -86,22 +86,6 @@ public class DescribeBlockIgnoreListResponse extends AbstractModel {
      */
     public void setData(BlockIgnoreRule [] Data) {
         this.Data = Data;
-    }
-
-    /**
-     * Get 查询结果总数，用于分页 
-     * @return Total 查询结果总数，用于分页
-     */
-    public Long getTotal() {
-        return this.Total;
-    }
-
-    /**
-     * Set 查询结果总数，用于分页
-     * @param Total 查询结果总数，用于分页
-     */
-    public void setTotal(Long Total) {
-        this.Total = Total;
     }
 
     /**
@@ -137,6 +121,22 @@ public class DescribeBlockIgnoreListResponse extends AbstractModel {
     }
 
     /**
+     * Get 对应规则类型的数量，示例：[0,122,30,55,12,232,0]，封禁0个，IP地址122个，域名30个，威胁情报55个，资产实例12个，自定义策略232个，入侵防御规则0个 
+     * @return RuleTypeDataList 对应规则类型的数量，示例：[0,122,30,55,12,232,0]，封禁0个，IP地址122个，域名30个，威胁情报55个，资产实例12个，自定义策略232个，入侵防御规则0个
+     */
+    public Long [] getRuleTypeDataList() {
+        return this.RuleTypeDataList;
+    }
+
+    /**
+     * Set 对应规则类型的数量，示例：[0,122,30,55,12,232,0]，封禁0个，IP地址122个，域名30个，威胁情报55个，资产实例12个，自定义策略232个，入侵防御规则0个
+     * @param RuleTypeDataList 对应规则类型的数量，示例：[0,122,30,55,12,232,0]，封禁0个，IP地址122个，域名30个，威胁情报55个，资产实例12个，自定义策略232个，入侵防御规则0个
+     */
+    public void setRuleTypeDataList(Long [] RuleTypeDataList) {
+        this.RuleTypeDataList = RuleTypeDataList;
+    }
+
+    /**
      * Get 安全事件来源下拉框 
      * @return SourceList 安全事件来源下拉框
      */
@@ -153,19 +153,19 @@ public class DescribeBlockIgnoreListResponse extends AbstractModel {
     }
 
     /**
-     * Get 对应规则类型的数量，示例：[0,122,30,55,12,232,0]，封禁0个，IP地址122个，域名30个，威胁情报55个，资产实例12个，自定义策略232个，入侵防御规则0个 
-     * @return RuleTypeDataList 对应规则类型的数量，示例：[0,122,30,55,12,232,0]，封禁0个，IP地址122个，域名30个，威胁情报55个，资产实例12个，自定义策略232个，入侵防御规则0个
+     * Get 查询结果总数，用于分页 
+     * @return Total 查询结果总数，用于分页
      */
-    public Long [] getRuleTypeDataList() {
-        return this.RuleTypeDataList;
+    public Long getTotal() {
+        return this.Total;
     }
 
     /**
-     * Set 对应规则类型的数量，示例：[0,122,30,55,12,232,0]，封禁0个，IP地址122个，域名30个，威胁情报55个，资产实例12个，自定义策略232个，入侵防御规则0个
-     * @param RuleTypeDataList 对应规则类型的数量，示例：[0,122,30,55,12,232,0]，封禁0个，IP地址122个，域名30个，威胁情报55个，资产实例12个，自定义策略232个，入侵防御规则0个
+     * Set 查询结果总数，用于分页
+     * @param Total 查询结果总数，用于分页
      */
-    public void setRuleTypeDataList(Long [] RuleTypeDataList) {
-        this.RuleTypeDataList = RuleTypeDataList;
+    public void setTotal(Long Total) {
+        this.Total = Total;
     }
 
     /**
@@ -198,14 +198,17 @@ public class DescribeBlockIgnoreListResponse extends AbstractModel {
                 this.Data[i] = new BlockIgnoreRule(source.Data[i]);
             }
         }
-        if (source.Total != null) {
-            this.Total = new Long(source.Total);
-        }
         if (source.ReturnCode != null) {
             this.ReturnCode = new Long(source.ReturnCode);
         }
         if (source.ReturnMsg != null) {
             this.ReturnMsg = new String(source.ReturnMsg);
+        }
+        if (source.RuleTypeDataList != null) {
+            this.RuleTypeDataList = new Long[source.RuleTypeDataList.length];
+            for (int i = 0; i < source.RuleTypeDataList.length; i++) {
+                this.RuleTypeDataList[i] = new Long(source.RuleTypeDataList[i]);
+            }
         }
         if (source.SourceList != null) {
             this.SourceList = new String[source.SourceList.length];
@@ -213,11 +216,8 @@ public class DescribeBlockIgnoreListResponse extends AbstractModel {
                 this.SourceList[i] = new String(source.SourceList[i]);
             }
         }
-        if (source.RuleTypeDataList != null) {
-            this.RuleTypeDataList = new Long[source.RuleTypeDataList.length];
-            for (int i = 0; i < source.RuleTypeDataList.length; i++) {
-                this.RuleTypeDataList[i] = new Long(source.RuleTypeDataList[i]);
-            }
+        if (source.Total != null) {
+            this.Total = new Long(source.Total);
         }
         if (source.RequestId != null) {
             this.RequestId = new String(source.RequestId);
@@ -230,11 +230,11 @@ public class DescribeBlockIgnoreListResponse extends AbstractModel {
      */
     public void toMap(HashMap<String, String> map, String prefix) {
         this.setParamArrayObj(map, prefix + "Data.", this.Data);
-        this.setParamSimple(map, prefix + "Total", this.Total);
         this.setParamSimple(map, prefix + "ReturnCode", this.ReturnCode);
         this.setParamSimple(map, prefix + "ReturnMsg", this.ReturnMsg);
-        this.setParamArraySimple(map, prefix + "SourceList.", this.SourceList);
         this.setParamArraySimple(map, prefix + "RuleTypeDataList.", this.RuleTypeDataList);
+        this.setParamArraySimple(map, prefix + "SourceList.", this.SourceList);
+        this.setParamSimple(map, prefix + "Total", this.Total);
         this.setParamSimple(map, prefix + "RequestId", this.RequestId);
 
     }

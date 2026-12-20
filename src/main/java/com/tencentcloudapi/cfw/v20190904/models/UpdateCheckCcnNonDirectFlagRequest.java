@@ -24,23 +24,23 @@ import java.util.HashMap;
 public class UpdateCheckCcnNonDirectFlagRequest extends AbstractModel {
 
     /**
-    * <p>云联网ID</p>
+    * <p>云联网实例ID，可通过云联网 DescribeCcns 接口查询获取，或在云联网控制台查看</p>
     */
     @SerializedName("CcnId")
     @Expose
     private String CcnId;
 
     /**
-     * Get <p>云联网ID</p> 
-     * @return CcnId <p>云联网ID</p>
+     * Get <p>云联网实例ID，可通过云联网 DescribeCcns 接口查询获取，或在云联网控制台查看</p> 
+     * @return CcnId <p>云联网实例ID，可通过云联网 DescribeCcns 接口查询获取，或在云联网控制台查看</p>
      */
     public String getCcnId() {
         return this.CcnId;
     }
 
     /**
-     * Set <p>云联网ID</p>
-     * @param CcnId <p>云联网ID</p>
+     * Set <p>云联网实例ID，可通过云联网 DescribeCcns 接口查询获取，或在云联网控制台查看</p>
+     * @param CcnId <p>云联网实例ID，可通过云联网 DescribeCcns 接口查询获取，或在云联网控制台查看</p>
      */
     public void setCcnId(String CcnId) {
         this.CcnId = CcnId;

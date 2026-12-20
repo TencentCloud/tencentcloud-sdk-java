@@ -24,11 +24,11 @@ import java.util.HashMap;
 public class DescribeNatAcRuleResponse extends AbstractModel {
 
     /**
-    * <p>总条数</p>
+    * <p>未过滤的总条数</p>
     */
-    @SerializedName("Total")
+    @SerializedName("AllTotal")
     @Expose
-    private Long Total;
+    private Long AllTotal;
 
     /**
     * <p>nat访问控制列表数据</p>
@@ -38,11 +38,11 @@ public class DescribeNatAcRuleResponse extends AbstractModel {
     private DescAcItem [] Data;
 
     /**
-    * <p>未过滤的总条数</p>
+    * <p>总条数</p>
     */
-    @SerializedName("AllTotal")
+    @SerializedName("Total")
     @Expose
-    private Long AllTotal;
+    private Long Total;
 
     /**
     * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
@@ -52,19 +52,19 @@ public class DescribeNatAcRuleResponse extends AbstractModel {
     private String RequestId;
 
     /**
-     * Get <p>总条数</p> 
-     * @return Total <p>总条数</p>
+     * Get <p>未过滤的总条数</p> 
+     * @return AllTotal <p>未过滤的总条数</p>
      */
-    public Long getTotal() {
-        return this.Total;
+    public Long getAllTotal() {
+        return this.AllTotal;
     }
 
     /**
-     * Set <p>总条数</p>
-     * @param Total <p>总条数</p>
+     * Set <p>未过滤的总条数</p>
+     * @param AllTotal <p>未过滤的总条数</p>
      */
-    public void setTotal(Long Total) {
-        this.Total = Total;
+    public void setAllTotal(Long AllTotal) {
+        this.AllTotal = AllTotal;
     }
 
     /**
@@ -84,19 +84,19 @@ public class DescribeNatAcRuleResponse extends AbstractModel {
     }
 
     /**
-     * Get <p>未过滤的总条数</p> 
-     * @return AllTotal <p>未过滤的总条数</p>
+     * Get <p>总条数</p> 
+     * @return Total <p>总条数</p>
      */
-    public Long getAllTotal() {
-        return this.AllTotal;
+    public Long getTotal() {
+        return this.Total;
     }
 
     /**
-     * Set <p>未过滤的总条数</p>
-     * @param AllTotal <p>未过滤的总条数</p>
+     * Set <p>总条数</p>
+     * @param Total <p>总条数</p>
      */
-    public void setAllTotal(Long AllTotal) {
-        this.AllTotal = AllTotal;
+    public void setTotal(Long Total) {
+        this.Total = Total;
     }
 
     /**
@@ -123,8 +123,8 @@ public class DescribeNatAcRuleResponse extends AbstractModel {
      *       and any explicit key, i.e Foo, set via .setFoo("value") will be a deep copy.
      */
     public DescribeNatAcRuleResponse(DescribeNatAcRuleResponse source) {
-        if (source.Total != null) {
-            this.Total = new Long(source.Total);
+        if (source.AllTotal != null) {
+            this.AllTotal = new Long(source.AllTotal);
         }
         if (source.Data != null) {
             this.Data = new DescAcItem[source.Data.length];
@@ -132,8 +132,8 @@ public class DescribeNatAcRuleResponse extends AbstractModel {
                 this.Data[i] = new DescAcItem(source.Data[i]);
             }
         }
-        if (source.AllTotal != null) {
-            this.AllTotal = new Long(source.AllTotal);
+        if (source.Total != null) {
+            this.Total = new Long(source.Total);
         }
         if (source.RequestId != null) {
             this.RequestId = new String(source.RequestId);
@@ -145,9 +145,9 @@ public class DescribeNatAcRuleResponse extends AbstractModel {
      * Internal implementation, normal users should not use it.
      */
     public void toMap(HashMap<String, String> map, String prefix) {
-        this.setParamSimple(map, prefix + "Total", this.Total);
-        this.setParamArrayObj(map, prefix + "Data.", this.Data);
         this.setParamSimple(map, prefix + "AllTotal", this.AllTotal);
+        this.setParamArrayObj(map, prefix + "Data.", this.Data);
+        this.setParamSimple(map, prefix + "Total", this.Total);
         this.setParamSimple(map, prefix + "RequestId", this.RequestId);
 
     }

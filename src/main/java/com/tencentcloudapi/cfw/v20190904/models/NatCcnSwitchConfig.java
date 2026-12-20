@@ -24,6 +24,13 @@ import java.util.HashMap;
 public class NatCcnSwitchConfig extends AbstractModel {
 
     /**
+    * <p>云联网实例ID，可通过云联网 DescribeCcns 接口查询获取，或在云联网控制台查看</p>
+    */
+    @SerializedName("CcnId")
+    @Expose
+    private String CcnId;
+
+    /**
     * <p>NAT防火墙实例ID</p>
     */
     @SerializedName("NatInsId")
@@ -31,11 +38,11 @@ public class NatCcnSwitchConfig extends AbstractModel {
     private String NatInsId;
 
     /**
-    * <p>云联网实例ID</p>
+    * <p>引流路由方法，0:多路由表，1:策略路由。自动接入模式仅支持策略路由(1)；手动接入模式支持多路由表(0)和策略路由(1)</p>
     */
-    @SerializedName("CcnId")
+    @SerializedName("RoutingMode")
     @Expose
-    private String CcnId;
+    private Long RoutingMode;
 
     /**
     * <p>开关接入模式，1:自动接入，2:手动接入</p>
@@ -43,13 +50,6 @@ public class NatCcnSwitchConfig extends AbstractModel {
     @SerializedName("SwitchMode")
     @Expose
     private Long SwitchMode;
-
-    /**
-    * <p>引流路由方法，0:多路由表，1:策略路由。自动接入模式仅支持策略路由(1)；手动接入模式支持多路由表(0)和策略路由(1)</p>
-    */
-    @SerializedName("RoutingMode")
-    @Expose
-    private Long RoutingMode;
 
     /**
     * <p>接入的实例列表</p>
@@ -64,6 +64,22 @@ public class NatCcnSwitchConfig extends AbstractModel {
     @SerializedName("LeadVpcCidr")
     @Expose
     private String LeadVpcCidr;
+
+    /**
+     * Get <p>云联网实例ID，可通过云联网 DescribeCcns 接口查询获取，或在云联网控制台查看</p> 
+     * @return CcnId <p>云联网实例ID，可通过云联网 DescribeCcns 接口查询获取，或在云联网控制台查看</p>
+     */
+    public String getCcnId() {
+        return this.CcnId;
+    }
+
+    /**
+     * Set <p>云联网实例ID，可通过云联网 DescribeCcns 接口查询获取，或在云联网控制台查看</p>
+     * @param CcnId <p>云联网实例ID，可通过云联网 DescribeCcns 接口查询获取，或在云联网控制台查看</p>
+     */
+    public void setCcnId(String CcnId) {
+        this.CcnId = CcnId;
+    }
 
     /**
      * Get <p>NAT防火墙实例ID</p> 
@@ -82,19 +98,19 @@ public class NatCcnSwitchConfig extends AbstractModel {
     }
 
     /**
-     * Get <p>云联网实例ID</p> 
-     * @return CcnId <p>云联网实例ID</p>
+     * Get <p>引流路由方法，0:多路由表，1:策略路由。自动接入模式仅支持策略路由(1)；手动接入模式支持多路由表(0)和策略路由(1)</p> 
+     * @return RoutingMode <p>引流路由方法，0:多路由表，1:策略路由。自动接入模式仅支持策略路由(1)；手动接入模式支持多路由表(0)和策略路由(1)</p>
      */
-    public String getCcnId() {
-        return this.CcnId;
+    public Long getRoutingMode() {
+        return this.RoutingMode;
     }
 
     /**
-     * Set <p>云联网实例ID</p>
-     * @param CcnId <p>云联网实例ID</p>
+     * Set <p>引流路由方法，0:多路由表，1:策略路由。自动接入模式仅支持策略路由(1)；手动接入模式支持多路由表(0)和策略路由(1)</p>
+     * @param RoutingMode <p>引流路由方法，0:多路由表，1:策略路由。自动接入模式仅支持策略路由(1)；手动接入模式支持多路由表(0)和策略路由(1)</p>
      */
-    public void setCcnId(String CcnId) {
-        this.CcnId = CcnId;
+    public void setRoutingMode(Long RoutingMode) {
+        this.RoutingMode = RoutingMode;
     }
 
     /**
@@ -111,22 +127,6 @@ public class NatCcnSwitchConfig extends AbstractModel {
      */
     public void setSwitchMode(Long SwitchMode) {
         this.SwitchMode = SwitchMode;
-    }
-
-    /**
-     * Get <p>引流路由方法，0:多路由表，1:策略路由。自动接入模式仅支持策略路由(1)；手动接入模式支持多路由表(0)和策略路由(1)</p> 
-     * @return RoutingMode <p>引流路由方法，0:多路由表，1:策略路由。自动接入模式仅支持策略路由(1)；手动接入模式支持多路由表(0)和策略路由(1)</p>
-     */
-    public Long getRoutingMode() {
-        return this.RoutingMode;
-    }
-
-    /**
-     * Set <p>引流路由方法，0:多路由表，1:策略路由。自动接入模式仅支持策略路由(1)；手动接入模式支持多路由表(0)和策略路由(1)</p>
-     * @param RoutingMode <p>引流路由方法，0:多路由表，1:策略路由。自动接入模式仅支持策略路由(1)；手动接入模式支持多路由表(0)和策略路由(1)</p>
-     */
-    public void setRoutingMode(Long RoutingMode) {
-        this.RoutingMode = RoutingMode;
     }
 
     /**
@@ -169,17 +169,17 @@ public class NatCcnSwitchConfig extends AbstractModel {
      *       and any explicit key, i.e Foo, set via .setFoo("value") will be a deep copy.
      */
     public NatCcnSwitchConfig(NatCcnSwitchConfig source) {
-        if (source.NatInsId != null) {
-            this.NatInsId = new String(source.NatInsId);
-        }
         if (source.CcnId != null) {
             this.CcnId = new String(source.CcnId);
         }
-        if (source.SwitchMode != null) {
-            this.SwitchMode = new Long(source.SwitchMode);
+        if (source.NatInsId != null) {
+            this.NatInsId = new String(source.NatInsId);
         }
         if (source.RoutingMode != null) {
             this.RoutingMode = new Long(source.RoutingMode);
+        }
+        if (source.SwitchMode != null) {
+            this.SwitchMode = new Long(source.SwitchMode);
         }
         if (source.AccessInstanceList != null) {
             this.AccessInstanceList = new AccessInstanceInfo[source.AccessInstanceList.length];
@@ -197,10 +197,10 @@ public class NatCcnSwitchConfig extends AbstractModel {
      * Internal implementation, normal users should not use it.
      */
     public void toMap(HashMap<String, String> map, String prefix) {
-        this.setParamSimple(map, prefix + "NatInsId", this.NatInsId);
         this.setParamSimple(map, prefix + "CcnId", this.CcnId);
-        this.setParamSimple(map, prefix + "SwitchMode", this.SwitchMode);
+        this.setParamSimple(map, prefix + "NatInsId", this.NatInsId);
         this.setParamSimple(map, prefix + "RoutingMode", this.RoutingMode);
+        this.setParamSimple(map, prefix + "SwitchMode", this.SwitchMode);
         this.setParamArrayObj(map, prefix + "AccessInstanceList.", this.AccessInstanceList);
         this.setParamSimple(map, prefix + "LeadVpcCidr", this.LeadVpcCidr);
 

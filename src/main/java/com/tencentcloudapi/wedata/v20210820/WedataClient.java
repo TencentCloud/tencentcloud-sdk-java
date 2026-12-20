@@ -3138,6 +3138,17 @@ public class WedataClient extends AbstractClient{
     }
 
     /**
+     *批量恢复回收站中文件
+     * @param req RestoreRecycleBinFilesRequest
+     * @return RestoreRecycleBinFilesResponse
+     * @throws TencentCloudSDKException
+     */
+    public RestoreRecycleBinFilesResponse RestoreRecycleBinFiles(RestoreRecycleBinFilesRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "RestoreRecycleBinFiles", RestoreRecycleBinFilesResponse.class);
+    }
+
+    /**
      *继续集成任务
      * @param req ResumeIntegrationTaskRequest
      * @return ResumeIntegrationTaskResponse

@@ -24,13 +24,6 @@ import java.util.HashMap;
 public class DescribeUnHandleEventTabListRequest extends AbstractModel {
 
     /**
-    * 开始时间
-    */
-    @SerializedName("StartTime")
-    @Expose
-    private String StartTime;
-
-    /**
     * 结束时间
     */
     @SerializedName("EndTime")
@@ -38,27 +31,18 @@ public class DescribeUnHandleEventTabListRequest extends AbstractModel {
     private String EndTime;
 
     /**
+    * 开始时间
+    */
+    @SerializedName("StartTime")
+    @Expose
+    private String StartTime;
+
+    /**
     * 查询示例ID
     */
     @SerializedName("AssetID")
     @Expose
     private String AssetID;
-
-    /**
-     * Get 开始时间 
-     * @return StartTime 开始时间
-     */
-    public String getStartTime() {
-        return this.StartTime;
-    }
-
-    /**
-     * Set 开始时间
-     * @param StartTime 开始时间
-     */
-    public void setStartTime(String StartTime) {
-        this.StartTime = StartTime;
-    }
 
     /**
      * Get 结束时间 
@@ -74,6 +58,22 @@ public class DescribeUnHandleEventTabListRequest extends AbstractModel {
      */
     public void setEndTime(String EndTime) {
         this.EndTime = EndTime;
+    }
+
+    /**
+     * Get 开始时间 
+     * @return StartTime 开始时间
+     */
+    public String getStartTime() {
+        return this.StartTime;
+    }
+
+    /**
+     * Set 开始时间
+     * @param StartTime 开始时间
+     */
+    public void setStartTime(String StartTime) {
+        this.StartTime = StartTime;
     }
 
     /**
@@ -100,11 +100,11 @@ public class DescribeUnHandleEventTabListRequest extends AbstractModel {
      *       and any explicit key, i.e Foo, set via .setFoo("value") will be a deep copy.
      */
     public DescribeUnHandleEventTabListRequest(DescribeUnHandleEventTabListRequest source) {
-        if (source.StartTime != null) {
-            this.StartTime = new String(source.StartTime);
-        }
         if (source.EndTime != null) {
             this.EndTime = new String(source.EndTime);
+        }
+        if (source.StartTime != null) {
+            this.StartTime = new String(source.StartTime);
         }
         if (source.AssetID != null) {
             this.AssetID = new String(source.AssetID);
@@ -116,8 +116,8 @@ public class DescribeUnHandleEventTabListRequest extends AbstractModel {
      * Internal implementation, normal users should not use it.
      */
     public void toMap(HashMap<String, String> map, String prefix) {
-        this.setParamSimple(map, prefix + "StartTime", this.StartTime);
         this.setParamSimple(map, prefix + "EndTime", this.EndTime);
+        this.setParamSimple(map, prefix + "StartTime", this.StartTime);
         this.setParamSimple(map, prefix + "AssetID", this.AssetID);
 
     }

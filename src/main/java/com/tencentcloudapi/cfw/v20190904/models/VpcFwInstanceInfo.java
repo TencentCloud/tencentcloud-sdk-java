@@ -24,18 +24,18 @@ import java.util.HashMap;
 public class VpcFwInstanceInfo extends AbstractModel {
 
     /**
-    * <p>VPC防火墙实例名称</p>
-    */
-    @SerializedName("FwInsName")
-    @Expose
-    private String FwInsName;
-
-    /**
     * <p>VPC防火墙实例ID</p>
     */
     @SerializedName("FwInsId")
     @Expose
     private String FwInsId;
+
+    /**
+    * <p>VPC防火墙实例名称</p>
+    */
+    @SerializedName("FwInsName")
+    @Expose
+    private String FwInsName;
 
     /**
     * <p>VPC防火墙实例模式 0: 旧VPC模式防火墙 1: CCN模式防火墙</p>
@@ -45,18 +45,18 @@ public class VpcFwInstanceInfo extends AbstractModel {
     private Long FwMode;
 
     /**
-    * <p>VPC防火墙接入网络实例个数</p>
-    */
-    @SerializedName("JoinInsNum")
-    @Expose
-    private Long JoinInsNum;
-
-    /**
     * <p>VPC防火墙开关个数</p>
     */
     @SerializedName("FwSwitchNum")
     @Expose
     private Long FwSwitchNum;
+
+    /**
+    * <p>VPC防火墙接入网络实例个数</p>
+    */
+    @SerializedName("JoinInsNum")
+    @Expose
+    private Long JoinInsNum;
 
     /**
     * <p>VPC防火墙状态 0:正常 ， 1：创建中 2: 变更中</p>
@@ -73,7 +73,7 @@ public class VpcFwInstanceInfo extends AbstractModel {
     private String Time;
 
     /**
-    * <p>VPC 相关云联网ID列表</p>
+    * <p>VPC 相关云联网ID列表，可通过云联网 DescribeCcns 接口查询获取，或在云联网控制台查看</p>
     */
     @SerializedName("CcnId")
     @Expose
@@ -87,18 +87,39 @@ public class VpcFwInstanceInfo extends AbstractModel {
     private String [] CcnName;
 
     /**
-    * <p>VPC 相关对等连接ID列表</p>
+    * <p>弹性带宽，单位Mbps</p>
     */
-    @SerializedName("PeerConnectionId")
+    @SerializedName("ElasticBandwidth")
     @Expose
-    private String [] PeerConnectionId;
+    private Long ElasticBandwidth;
 
     /**
-    * <p>VPC 相关对等连接名称列表</p>
+    * <p>弹性开关 1打开 0关闭</p>
     */
-    @SerializedName("PeerConnectionName")
+    @SerializedName("ElasticSwitch")
     @Expose
-    private String [] PeerConnectionName;
+    private Long ElasticSwitch;
+
+    /**
+    * <p>按流量弹性开关</p><p>取值范围：[0, 1]</p><p>默认值：0</p>
+    */
+    @SerializedName("ElasticTrafficSwitch")
+    @Expose
+    private Long ElasticTrafficSwitch;
+
+    /**
+    * <p>实例引擎版本</p>
+    */
+    @SerializedName("EngineVersion")
+    @Expose
+    private String EngineVersion;
+
+    /**
+    * <p>内网间峰值带宽 (单位 bps )</p>
+    */
+    @SerializedName("FlowMax")
+    @Expose
+    private Long FlowMax;
 
     /**
     * <p>VPC防火墙CVM的列表</p>
@@ -106,13 +127,6 @@ public class VpcFwInstanceInfo extends AbstractModel {
     @SerializedName("FwCvmLst")
     @Expose
     private VpcFwCvmInsInfo [] FwCvmLst;
-
-    /**
-    * <p>VPC防火墙接入网络实例类型列表</p>
-    */
-    @SerializedName("JoinInsLst")
-    @Expose
-    private VpcFwJoinInstanceType [] JoinInsLst;
 
     /**
     * <p>防火墙网关信息</p>
@@ -129,32 +143,11 @@ public class VpcFwInstanceInfo extends AbstractModel {
     private String FwGroupId;
 
     /**
-    * <p>已使用规则数</p>
+    * <p>是否首次开通按量付费<br>1 是<br>0 不是</p>
     */
-    @SerializedName("RuleUsed")
+    @SerializedName("IsFirstAfterPay")
     @Expose
-    private Long RuleUsed;
-
-    /**
-    * <p>最大规则数</p>
-    */
-    @SerializedName("RuleMax")
-    @Expose
-    private Long RuleMax;
-
-    /**
-    * <p>防火墙实例带宽</p>
-    */
-    @SerializedName("Width")
-    @Expose
-    private Long Width;
-
-    /**
-    * <p>用户VPC墙总带宽</p>
-    */
-    @SerializedName("UserVpcWidth")
-    @Expose
-    private Long UserVpcWidth;
+    private Long IsFirstAfterPay;
 
     /**
     * <p>接入的vpc列表</p>
@@ -164,32 +157,25 @@ public class VpcFwInstanceInfo extends AbstractModel {
     private String [] JoinInsIdLst;
 
     /**
-    * <p>内网间峰值带宽 (单位 bps )</p>
+    * <p>VPC防火墙接入网络实例类型列表</p>
     */
-    @SerializedName("FlowMax")
+    @SerializedName("JoinInsLst")
     @Expose
-    private Long FlowMax;
+    private VpcFwJoinInstanceType [] JoinInsLst;
 
     /**
-    * <p>实例引擎版本</p>
+    * <p>VPC 相关对等连接ID列表，可通过私有网络 DescribeVpcPeeringConnections 接口查询获取，或在私有网络控制台对等连接页查看</p>
     */
-    @SerializedName("EngineVersion")
+    @SerializedName("PeerConnectionId")
     @Expose
-    private String EngineVersion;
+    private String [] PeerConnectionId;
 
     /**
-    * <p>引擎是否可升级：0，不可升级；1，可升级</p>
+    * <p>VPC 相关对等连接名称列表</p>
     */
-    @SerializedName("UpdateEnable")
+    @SerializedName("PeerConnectionName")
     @Expose
-    private Long UpdateEnable;
-
-    /**
-    * <p>引擎运行模式，Normal:正常, OnlyRoute:透明模式</p>
-    */
-    @SerializedName("TrafficMode")
-    @Expose
-    private String TrafficMode;
+    private String [] PeerConnectionName;
 
     /**
     * <p>引擎预约升级时间</p>
@@ -213,48 +199,46 @@ public class VpcFwInstanceInfo extends AbstractModel {
     private String ReserveVersionState;
 
     /**
-    * <p>弹性开关 1打开 0关闭</p>
+    * <p>最大规则数</p>
     */
-    @SerializedName("ElasticSwitch")
+    @SerializedName("RuleMax")
     @Expose
-    private Long ElasticSwitch;
+    private Long RuleMax;
 
     /**
-    * <p>弹性带宽，单位Mbps</p>
+    * <p>已使用规则数</p>
     */
-    @SerializedName("ElasticBandwidth")
+    @SerializedName("RuleUsed")
     @Expose
-    private Long ElasticBandwidth;
+    private Long RuleUsed;
 
     /**
-    * <p>是否首次开通按量付费<br>1 是<br>0 不是</p>
+    * <p>引擎运行模式，Normal:正常, OnlyRoute:透明模式</p>
     */
-    @SerializedName("IsFirstAfterPay")
+    @SerializedName("TrafficMode")
     @Expose
-    private Long IsFirstAfterPay;
+    private String TrafficMode;
 
     /**
-    * <p>按流量弹性开关</p><p>取值范围：[0, 1]</p><p>默认值：0</p>
+    * <p>引擎是否可升级：0，不可升级；1，可升级</p>
     */
-    @SerializedName("ElasticTrafficSwitch")
+    @SerializedName("UpdateEnable")
     @Expose
-    private Long ElasticTrafficSwitch;
+    private Long UpdateEnable;
 
     /**
-     * Get <p>VPC防火墙实例名称</p> 
-     * @return FwInsName <p>VPC防火墙实例名称</p>
-     */
-    public String getFwInsName() {
-        return this.FwInsName;
-    }
+    * <p>用户VPC墙总带宽，单位：Mbps</p>
+    */
+    @SerializedName("UserVpcWidth")
+    @Expose
+    private Long UserVpcWidth;
 
     /**
-     * Set <p>VPC防火墙实例名称</p>
-     * @param FwInsName <p>VPC防火墙实例名称</p>
-     */
-    public void setFwInsName(String FwInsName) {
-        this.FwInsName = FwInsName;
-    }
+    * <p>防火墙实例带宽，单位：Mbps</p>
+    */
+    @SerializedName("Width")
+    @Expose
+    private Long Width;
 
     /**
      * Get <p>VPC防火墙实例ID</p> 
@@ -270,6 +254,22 @@ public class VpcFwInstanceInfo extends AbstractModel {
      */
     public void setFwInsId(String FwInsId) {
         this.FwInsId = FwInsId;
+    }
+
+    /**
+     * Get <p>VPC防火墙实例名称</p> 
+     * @return FwInsName <p>VPC防火墙实例名称</p>
+     */
+    public String getFwInsName() {
+        return this.FwInsName;
+    }
+
+    /**
+     * Set <p>VPC防火墙实例名称</p>
+     * @param FwInsName <p>VPC防火墙实例名称</p>
+     */
+    public void setFwInsName(String FwInsName) {
+        this.FwInsName = FwInsName;
     }
 
     /**
@@ -289,22 +289,6 @@ public class VpcFwInstanceInfo extends AbstractModel {
     }
 
     /**
-     * Get <p>VPC防火墙接入网络实例个数</p> 
-     * @return JoinInsNum <p>VPC防火墙接入网络实例个数</p>
-     */
-    public Long getJoinInsNum() {
-        return this.JoinInsNum;
-    }
-
-    /**
-     * Set <p>VPC防火墙接入网络实例个数</p>
-     * @param JoinInsNum <p>VPC防火墙接入网络实例个数</p>
-     */
-    public void setJoinInsNum(Long JoinInsNum) {
-        this.JoinInsNum = JoinInsNum;
-    }
-
-    /**
      * Get <p>VPC防火墙开关个数</p> 
      * @return FwSwitchNum <p>VPC防火墙开关个数</p>
      */
@@ -318,6 +302,22 @@ public class VpcFwInstanceInfo extends AbstractModel {
      */
     public void setFwSwitchNum(Long FwSwitchNum) {
         this.FwSwitchNum = FwSwitchNum;
+    }
+
+    /**
+     * Get <p>VPC防火墙接入网络实例个数</p> 
+     * @return JoinInsNum <p>VPC防火墙接入网络实例个数</p>
+     */
+    public Long getJoinInsNum() {
+        return this.JoinInsNum;
+    }
+
+    /**
+     * Set <p>VPC防火墙接入网络实例个数</p>
+     * @param JoinInsNum <p>VPC防火墙接入网络实例个数</p>
+     */
+    public void setJoinInsNum(Long JoinInsNum) {
+        this.JoinInsNum = JoinInsNum;
     }
 
     /**
@@ -353,16 +353,16 @@ public class VpcFwInstanceInfo extends AbstractModel {
     }
 
     /**
-     * Get <p>VPC 相关云联网ID列表</p> 
-     * @return CcnId <p>VPC 相关云联网ID列表</p>
+     * Get <p>VPC 相关云联网ID列表，可通过云联网 DescribeCcns 接口查询获取，或在云联网控制台查看</p> 
+     * @return CcnId <p>VPC 相关云联网ID列表，可通过云联网 DescribeCcns 接口查询获取，或在云联网控制台查看</p>
      */
     public String [] getCcnId() {
         return this.CcnId;
     }
 
     /**
-     * Set <p>VPC 相关云联网ID列表</p>
-     * @param CcnId <p>VPC 相关云联网ID列表</p>
+     * Set <p>VPC 相关云联网ID列表，可通过云联网 DescribeCcns 接口查询获取，或在云联网控制台查看</p>
+     * @param CcnId <p>VPC 相关云联网ID列表，可通过云联网 DescribeCcns 接口查询获取，或在云联网控制台查看</p>
      */
     public void setCcnId(String [] CcnId) {
         this.CcnId = CcnId;
@@ -385,35 +385,83 @@ public class VpcFwInstanceInfo extends AbstractModel {
     }
 
     /**
-     * Get <p>VPC 相关对等连接ID列表</p> 
-     * @return PeerConnectionId <p>VPC 相关对等连接ID列表</p>
+     * Get <p>弹性带宽，单位Mbps</p> 
+     * @return ElasticBandwidth <p>弹性带宽，单位Mbps</p>
      */
-    public String [] getPeerConnectionId() {
-        return this.PeerConnectionId;
+    public Long getElasticBandwidth() {
+        return this.ElasticBandwidth;
     }
 
     /**
-     * Set <p>VPC 相关对等连接ID列表</p>
-     * @param PeerConnectionId <p>VPC 相关对等连接ID列表</p>
+     * Set <p>弹性带宽，单位Mbps</p>
+     * @param ElasticBandwidth <p>弹性带宽，单位Mbps</p>
      */
-    public void setPeerConnectionId(String [] PeerConnectionId) {
-        this.PeerConnectionId = PeerConnectionId;
+    public void setElasticBandwidth(Long ElasticBandwidth) {
+        this.ElasticBandwidth = ElasticBandwidth;
     }
 
     /**
-     * Get <p>VPC 相关对等连接名称列表</p> 
-     * @return PeerConnectionName <p>VPC 相关对等连接名称列表</p>
+     * Get <p>弹性开关 1打开 0关闭</p> 
+     * @return ElasticSwitch <p>弹性开关 1打开 0关闭</p>
      */
-    public String [] getPeerConnectionName() {
-        return this.PeerConnectionName;
+    public Long getElasticSwitch() {
+        return this.ElasticSwitch;
     }
 
     /**
-     * Set <p>VPC 相关对等连接名称列表</p>
-     * @param PeerConnectionName <p>VPC 相关对等连接名称列表</p>
+     * Set <p>弹性开关 1打开 0关闭</p>
+     * @param ElasticSwitch <p>弹性开关 1打开 0关闭</p>
      */
-    public void setPeerConnectionName(String [] PeerConnectionName) {
-        this.PeerConnectionName = PeerConnectionName;
+    public void setElasticSwitch(Long ElasticSwitch) {
+        this.ElasticSwitch = ElasticSwitch;
+    }
+
+    /**
+     * Get <p>按流量弹性开关</p><p>取值范围：[0, 1]</p><p>默认值：0</p> 
+     * @return ElasticTrafficSwitch <p>按流量弹性开关</p><p>取值范围：[0, 1]</p><p>默认值：0</p>
+     */
+    public Long getElasticTrafficSwitch() {
+        return this.ElasticTrafficSwitch;
+    }
+
+    /**
+     * Set <p>按流量弹性开关</p><p>取值范围：[0, 1]</p><p>默认值：0</p>
+     * @param ElasticTrafficSwitch <p>按流量弹性开关</p><p>取值范围：[0, 1]</p><p>默认值：0</p>
+     */
+    public void setElasticTrafficSwitch(Long ElasticTrafficSwitch) {
+        this.ElasticTrafficSwitch = ElasticTrafficSwitch;
+    }
+
+    /**
+     * Get <p>实例引擎版本</p> 
+     * @return EngineVersion <p>实例引擎版本</p>
+     */
+    public String getEngineVersion() {
+        return this.EngineVersion;
+    }
+
+    /**
+     * Set <p>实例引擎版本</p>
+     * @param EngineVersion <p>实例引擎版本</p>
+     */
+    public void setEngineVersion(String EngineVersion) {
+        this.EngineVersion = EngineVersion;
+    }
+
+    /**
+     * Get <p>内网间峰值带宽 (单位 bps )</p> 
+     * @return FlowMax <p>内网间峰值带宽 (单位 bps )</p>
+     */
+    public Long getFlowMax() {
+        return this.FlowMax;
+    }
+
+    /**
+     * Set <p>内网间峰值带宽 (单位 bps )</p>
+     * @param FlowMax <p>内网间峰值带宽 (单位 bps )</p>
+     */
+    public void setFlowMax(Long FlowMax) {
+        this.FlowMax = FlowMax;
     }
 
     /**
@@ -430,22 +478,6 @@ public class VpcFwInstanceInfo extends AbstractModel {
      */
     public void setFwCvmLst(VpcFwCvmInsInfo [] FwCvmLst) {
         this.FwCvmLst = FwCvmLst;
-    }
-
-    /**
-     * Get <p>VPC防火墙接入网络实例类型列表</p> 
-     * @return JoinInsLst <p>VPC防火墙接入网络实例类型列表</p>
-     */
-    public VpcFwJoinInstanceType [] getJoinInsLst() {
-        return this.JoinInsLst;
-    }
-
-    /**
-     * Set <p>VPC防火墙接入网络实例类型列表</p>
-     * @param JoinInsLst <p>VPC防火墙接入网络实例类型列表</p>
-     */
-    public void setJoinInsLst(VpcFwJoinInstanceType [] JoinInsLst) {
-        this.JoinInsLst = JoinInsLst;
     }
 
     /**
@@ -481,67 +513,19 @@ public class VpcFwInstanceInfo extends AbstractModel {
     }
 
     /**
-     * Get <p>已使用规则数</p> 
-     * @return RuleUsed <p>已使用规则数</p>
+     * Get <p>是否首次开通按量付费<br>1 是<br>0 不是</p> 
+     * @return IsFirstAfterPay <p>是否首次开通按量付费<br>1 是<br>0 不是</p>
      */
-    public Long getRuleUsed() {
-        return this.RuleUsed;
+    public Long getIsFirstAfterPay() {
+        return this.IsFirstAfterPay;
     }
 
     /**
-     * Set <p>已使用规则数</p>
-     * @param RuleUsed <p>已使用规则数</p>
+     * Set <p>是否首次开通按量付费<br>1 是<br>0 不是</p>
+     * @param IsFirstAfterPay <p>是否首次开通按量付费<br>1 是<br>0 不是</p>
      */
-    public void setRuleUsed(Long RuleUsed) {
-        this.RuleUsed = RuleUsed;
-    }
-
-    /**
-     * Get <p>最大规则数</p> 
-     * @return RuleMax <p>最大规则数</p>
-     */
-    public Long getRuleMax() {
-        return this.RuleMax;
-    }
-
-    /**
-     * Set <p>最大规则数</p>
-     * @param RuleMax <p>最大规则数</p>
-     */
-    public void setRuleMax(Long RuleMax) {
-        this.RuleMax = RuleMax;
-    }
-
-    /**
-     * Get <p>防火墙实例带宽</p> 
-     * @return Width <p>防火墙实例带宽</p>
-     */
-    public Long getWidth() {
-        return this.Width;
-    }
-
-    /**
-     * Set <p>防火墙实例带宽</p>
-     * @param Width <p>防火墙实例带宽</p>
-     */
-    public void setWidth(Long Width) {
-        this.Width = Width;
-    }
-
-    /**
-     * Get <p>用户VPC墙总带宽</p> 
-     * @return UserVpcWidth <p>用户VPC墙总带宽</p>
-     */
-    public Long getUserVpcWidth() {
-        return this.UserVpcWidth;
-    }
-
-    /**
-     * Set <p>用户VPC墙总带宽</p>
-     * @param UserVpcWidth <p>用户VPC墙总带宽</p>
-     */
-    public void setUserVpcWidth(Long UserVpcWidth) {
-        this.UserVpcWidth = UserVpcWidth;
+    public void setIsFirstAfterPay(Long IsFirstAfterPay) {
+        this.IsFirstAfterPay = IsFirstAfterPay;
     }
 
     /**
@@ -561,67 +545,51 @@ public class VpcFwInstanceInfo extends AbstractModel {
     }
 
     /**
-     * Get <p>内网间峰值带宽 (单位 bps )</p> 
-     * @return FlowMax <p>内网间峰值带宽 (单位 bps )</p>
+     * Get <p>VPC防火墙接入网络实例类型列表</p> 
+     * @return JoinInsLst <p>VPC防火墙接入网络实例类型列表</p>
      */
-    public Long getFlowMax() {
-        return this.FlowMax;
+    public VpcFwJoinInstanceType [] getJoinInsLst() {
+        return this.JoinInsLst;
     }
 
     /**
-     * Set <p>内网间峰值带宽 (单位 bps )</p>
-     * @param FlowMax <p>内网间峰值带宽 (单位 bps )</p>
+     * Set <p>VPC防火墙接入网络实例类型列表</p>
+     * @param JoinInsLst <p>VPC防火墙接入网络实例类型列表</p>
      */
-    public void setFlowMax(Long FlowMax) {
-        this.FlowMax = FlowMax;
+    public void setJoinInsLst(VpcFwJoinInstanceType [] JoinInsLst) {
+        this.JoinInsLst = JoinInsLst;
     }
 
     /**
-     * Get <p>实例引擎版本</p> 
-     * @return EngineVersion <p>实例引擎版本</p>
+     * Get <p>VPC 相关对等连接ID列表，可通过私有网络 DescribeVpcPeeringConnections 接口查询获取，或在私有网络控制台对等连接页查看</p> 
+     * @return PeerConnectionId <p>VPC 相关对等连接ID列表，可通过私有网络 DescribeVpcPeeringConnections 接口查询获取，或在私有网络控制台对等连接页查看</p>
      */
-    public String getEngineVersion() {
-        return this.EngineVersion;
+    public String [] getPeerConnectionId() {
+        return this.PeerConnectionId;
     }
 
     /**
-     * Set <p>实例引擎版本</p>
-     * @param EngineVersion <p>实例引擎版本</p>
+     * Set <p>VPC 相关对等连接ID列表，可通过私有网络 DescribeVpcPeeringConnections 接口查询获取，或在私有网络控制台对等连接页查看</p>
+     * @param PeerConnectionId <p>VPC 相关对等连接ID列表，可通过私有网络 DescribeVpcPeeringConnections 接口查询获取，或在私有网络控制台对等连接页查看</p>
      */
-    public void setEngineVersion(String EngineVersion) {
-        this.EngineVersion = EngineVersion;
+    public void setPeerConnectionId(String [] PeerConnectionId) {
+        this.PeerConnectionId = PeerConnectionId;
     }
 
     /**
-     * Get <p>引擎是否可升级：0，不可升级；1，可升级</p> 
-     * @return UpdateEnable <p>引擎是否可升级：0，不可升级；1，可升级</p>
+     * Get <p>VPC 相关对等连接名称列表</p> 
+     * @return PeerConnectionName <p>VPC 相关对等连接名称列表</p>
      */
-    public Long getUpdateEnable() {
-        return this.UpdateEnable;
+    public String [] getPeerConnectionName() {
+        return this.PeerConnectionName;
     }
 
     /**
-     * Set <p>引擎是否可升级：0，不可升级；1，可升级</p>
-     * @param UpdateEnable <p>引擎是否可升级：0，不可升级；1，可升级</p>
+     * Set <p>VPC 相关对等连接名称列表</p>
+     * @param PeerConnectionName <p>VPC 相关对等连接名称列表</p>
      */
-    public void setUpdateEnable(Long UpdateEnable) {
-        this.UpdateEnable = UpdateEnable;
-    }
-
-    /**
-     * Get <p>引擎运行模式，Normal:正常, OnlyRoute:透明模式</p> 
-     * @return TrafficMode <p>引擎运行模式，Normal:正常, OnlyRoute:透明模式</p>
-     */
-    public String getTrafficMode() {
-        return this.TrafficMode;
-    }
-
-    /**
-     * Set <p>引擎运行模式，Normal:正常, OnlyRoute:透明模式</p>
-     * @param TrafficMode <p>引擎运行模式，Normal:正常, OnlyRoute:透明模式</p>
-     */
-    public void setTrafficMode(String TrafficMode) {
-        this.TrafficMode = TrafficMode;
+    public void setPeerConnectionName(String [] PeerConnectionName) {
+        this.PeerConnectionName = PeerConnectionName;
     }
 
     /**
@@ -673,67 +641,99 @@ public class VpcFwInstanceInfo extends AbstractModel {
     }
 
     /**
-     * Get <p>弹性开关 1打开 0关闭</p> 
-     * @return ElasticSwitch <p>弹性开关 1打开 0关闭</p>
+     * Get <p>最大规则数</p> 
+     * @return RuleMax <p>最大规则数</p>
      */
-    public Long getElasticSwitch() {
-        return this.ElasticSwitch;
+    public Long getRuleMax() {
+        return this.RuleMax;
     }
 
     /**
-     * Set <p>弹性开关 1打开 0关闭</p>
-     * @param ElasticSwitch <p>弹性开关 1打开 0关闭</p>
+     * Set <p>最大规则数</p>
+     * @param RuleMax <p>最大规则数</p>
      */
-    public void setElasticSwitch(Long ElasticSwitch) {
-        this.ElasticSwitch = ElasticSwitch;
+    public void setRuleMax(Long RuleMax) {
+        this.RuleMax = RuleMax;
     }
 
     /**
-     * Get <p>弹性带宽，单位Mbps</p> 
-     * @return ElasticBandwidth <p>弹性带宽，单位Mbps</p>
+     * Get <p>已使用规则数</p> 
+     * @return RuleUsed <p>已使用规则数</p>
      */
-    public Long getElasticBandwidth() {
-        return this.ElasticBandwidth;
+    public Long getRuleUsed() {
+        return this.RuleUsed;
     }
 
     /**
-     * Set <p>弹性带宽，单位Mbps</p>
-     * @param ElasticBandwidth <p>弹性带宽，单位Mbps</p>
+     * Set <p>已使用规则数</p>
+     * @param RuleUsed <p>已使用规则数</p>
      */
-    public void setElasticBandwidth(Long ElasticBandwidth) {
-        this.ElasticBandwidth = ElasticBandwidth;
+    public void setRuleUsed(Long RuleUsed) {
+        this.RuleUsed = RuleUsed;
     }
 
     /**
-     * Get <p>是否首次开通按量付费<br>1 是<br>0 不是</p> 
-     * @return IsFirstAfterPay <p>是否首次开通按量付费<br>1 是<br>0 不是</p>
+     * Get <p>引擎运行模式，Normal:正常, OnlyRoute:透明模式</p> 
+     * @return TrafficMode <p>引擎运行模式，Normal:正常, OnlyRoute:透明模式</p>
      */
-    public Long getIsFirstAfterPay() {
-        return this.IsFirstAfterPay;
+    public String getTrafficMode() {
+        return this.TrafficMode;
     }
 
     /**
-     * Set <p>是否首次开通按量付费<br>1 是<br>0 不是</p>
-     * @param IsFirstAfterPay <p>是否首次开通按量付费<br>1 是<br>0 不是</p>
+     * Set <p>引擎运行模式，Normal:正常, OnlyRoute:透明模式</p>
+     * @param TrafficMode <p>引擎运行模式，Normal:正常, OnlyRoute:透明模式</p>
      */
-    public void setIsFirstAfterPay(Long IsFirstAfterPay) {
-        this.IsFirstAfterPay = IsFirstAfterPay;
+    public void setTrafficMode(String TrafficMode) {
+        this.TrafficMode = TrafficMode;
     }
 
     /**
-     * Get <p>按流量弹性开关</p><p>取值范围：[0, 1]</p><p>默认值：0</p> 
-     * @return ElasticTrafficSwitch <p>按流量弹性开关</p><p>取值范围：[0, 1]</p><p>默认值：0</p>
+     * Get <p>引擎是否可升级：0，不可升级；1，可升级</p> 
+     * @return UpdateEnable <p>引擎是否可升级：0，不可升级；1，可升级</p>
      */
-    public Long getElasticTrafficSwitch() {
-        return this.ElasticTrafficSwitch;
+    public Long getUpdateEnable() {
+        return this.UpdateEnable;
     }
 
     /**
-     * Set <p>按流量弹性开关</p><p>取值范围：[0, 1]</p><p>默认值：0</p>
-     * @param ElasticTrafficSwitch <p>按流量弹性开关</p><p>取值范围：[0, 1]</p><p>默认值：0</p>
+     * Set <p>引擎是否可升级：0，不可升级；1，可升级</p>
+     * @param UpdateEnable <p>引擎是否可升级：0，不可升级；1，可升级</p>
      */
-    public void setElasticTrafficSwitch(Long ElasticTrafficSwitch) {
-        this.ElasticTrafficSwitch = ElasticTrafficSwitch;
+    public void setUpdateEnable(Long UpdateEnable) {
+        this.UpdateEnable = UpdateEnable;
+    }
+
+    /**
+     * Get <p>用户VPC墙总带宽，单位：Mbps</p> 
+     * @return UserVpcWidth <p>用户VPC墙总带宽，单位：Mbps</p>
+     */
+    public Long getUserVpcWidth() {
+        return this.UserVpcWidth;
+    }
+
+    /**
+     * Set <p>用户VPC墙总带宽，单位：Mbps</p>
+     * @param UserVpcWidth <p>用户VPC墙总带宽，单位：Mbps</p>
+     */
+    public void setUserVpcWidth(Long UserVpcWidth) {
+        this.UserVpcWidth = UserVpcWidth;
+    }
+
+    /**
+     * Get <p>防火墙实例带宽，单位：Mbps</p> 
+     * @return Width <p>防火墙实例带宽，单位：Mbps</p>
+     */
+    public Long getWidth() {
+        return this.Width;
+    }
+
+    /**
+     * Set <p>防火墙实例带宽，单位：Mbps</p>
+     * @param Width <p>防火墙实例带宽，单位：Mbps</p>
+     */
+    public void setWidth(Long Width) {
+        this.Width = Width;
     }
 
     public VpcFwInstanceInfo() {
@@ -744,20 +744,20 @@ public class VpcFwInstanceInfo extends AbstractModel {
      *       and any explicit key, i.e Foo, set via .setFoo("value") will be a deep copy.
      */
     public VpcFwInstanceInfo(VpcFwInstanceInfo source) {
-        if (source.FwInsName != null) {
-            this.FwInsName = new String(source.FwInsName);
-        }
         if (source.FwInsId != null) {
             this.FwInsId = new String(source.FwInsId);
+        }
+        if (source.FwInsName != null) {
+            this.FwInsName = new String(source.FwInsName);
         }
         if (source.FwMode != null) {
             this.FwMode = new Long(source.FwMode);
         }
-        if (source.JoinInsNum != null) {
-            this.JoinInsNum = new Long(source.JoinInsNum);
-        }
         if (source.FwSwitchNum != null) {
             this.FwSwitchNum = new Long(source.FwSwitchNum);
+        }
+        if (source.JoinInsNum != null) {
+            this.JoinInsNum = new Long(source.JoinInsNum);
         }
         if (source.Status != null) {
             this.Status = new Long(source.Status);
@@ -777,6 +777,51 @@ public class VpcFwInstanceInfo extends AbstractModel {
                 this.CcnName[i] = new String(source.CcnName[i]);
             }
         }
+        if (source.ElasticBandwidth != null) {
+            this.ElasticBandwidth = new Long(source.ElasticBandwidth);
+        }
+        if (source.ElasticSwitch != null) {
+            this.ElasticSwitch = new Long(source.ElasticSwitch);
+        }
+        if (source.ElasticTrafficSwitch != null) {
+            this.ElasticTrafficSwitch = new Long(source.ElasticTrafficSwitch);
+        }
+        if (source.EngineVersion != null) {
+            this.EngineVersion = new String(source.EngineVersion);
+        }
+        if (source.FlowMax != null) {
+            this.FlowMax = new Long(source.FlowMax);
+        }
+        if (source.FwCvmLst != null) {
+            this.FwCvmLst = new VpcFwCvmInsInfo[source.FwCvmLst.length];
+            for (int i = 0; i < source.FwCvmLst.length; i++) {
+                this.FwCvmLst[i] = new VpcFwCvmInsInfo(source.FwCvmLst[i]);
+            }
+        }
+        if (source.FwGateway != null) {
+            this.FwGateway = new FwGateway[source.FwGateway.length];
+            for (int i = 0; i < source.FwGateway.length; i++) {
+                this.FwGateway[i] = new FwGateway(source.FwGateway[i]);
+            }
+        }
+        if (source.FwGroupId != null) {
+            this.FwGroupId = new String(source.FwGroupId);
+        }
+        if (source.IsFirstAfterPay != null) {
+            this.IsFirstAfterPay = new Long(source.IsFirstAfterPay);
+        }
+        if (source.JoinInsIdLst != null) {
+            this.JoinInsIdLst = new String[source.JoinInsIdLst.length];
+            for (int i = 0; i < source.JoinInsIdLst.length; i++) {
+                this.JoinInsIdLst[i] = new String(source.JoinInsIdLst[i]);
+            }
+        }
+        if (source.JoinInsLst != null) {
+            this.JoinInsLst = new VpcFwJoinInstanceType[source.JoinInsLst.length];
+            for (int i = 0; i < source.JoinInsLst.length; i++) {
+                this.JoinInsLst[i] = new VpcFwJoinInstanceType(source.JoinInsLst[i]);
+            }
+        }
         if (source.PeerConnectionId != null) {
             this.PeerConnectionId = new String[source.PeerConnectionId.length];
             for (int i = 0; i < source.PeerConnectionId.length; i++) {
@@ -789,57 +834,6 @@ public class VpcFwInstanceInfo extends AbstractModel {
                 this.PeerConnectionName[i] = new String(source.PeerConnectionName[i]);
             }
         }
-        if (source.FwCvmLst != null) {
-            this.FwCvmLst = new VpcFwCvmInsInfo[source.FwCvmLst.length];
-            for (int i = 0; i < source.FwCvmLst.length; i++) {
-                this.FwCvmLst[i] = new VpcFwCvmInsInfo(source.FwCvmLst[i]);
-            }
-        }
-        if (source.JoinInsLst != null) {
-            this.JoinInsLst = new VpcFwJoinInstanceType[source.JoinInsLst.length];
-            for (int i = 0; i < source.JoinInsLst.length; i++) {
-                this.JoinInsLst[i] = new VpcFwJoinInstanceType(source.JoinInsLst[i]);
-            }
-        }
-        if (source.FwGateway != null) {
-            this.FwGateway = new FwGateway[source.FwGateway.length];
-            for (int i = 0; i < source.FwGateway.length; i++) {
-                this.FwGateway[i] = new FwGateway(source.FwGateway[i]);
-            }
-        }
-        if (source.FwGroupId != null) {
-            this.FwGroupId = new String(source.FwGroupId);
-        }
-        if (source.RuleUsed != null) {
-            this.RuleUsed = new Long(source.RuleUsed);
-        }
-        if (source.RuleMax != null) {
-            this.RuleMax = new Long(source.RuleMax);
-        }
-        if (source.Width != null) {
-            this.Width = new Long(source.Width);
-        }
-        if (source.UserVpcWidth != null) {
-            this.UserVpcWidth = new Long(source.UserVpcWidth);
-        }
-        if (source.JoinInsIdLst != null) {
-            this.JoinInsIdLst = new String[source.JoinInsIdLst.length];
-            for (int i = 0; i < source.JoinInsIdLst.length; i++) {
-                this.JoinInsIdLst[i] = new String(source.JoinInsIdLst[i]);
-            }
-        }
-        if (source.FlowMax != null) {
-            this.FlowMax = new Long(source.FlowMax);
-        }
-        if (source.EngineVersion != null) {
-            this.EngineVersion = new String(source.EngineVersion);
-        }
-        if (source.UpdateEnable != null) {
-            this.UpdateEnable = new Long(source.UpdateEnable);
-        }
-        if (source.TrafficMode != null) {
-            this.TrafficMode = new String(source.TrafficMode);
-        }
         if (source.ReserveTime != null) {
             this.ReserveTime = new String(source.ReserveTime);
         }
@@ -849,17 +843,23 @@ public class VpcFwInstanceInfo extends AbstractModel {
         if (source.ReserveVersionState != null) {
             this.ReserveVersionState = new String(source.ReserveVersionState);
         }
-        if (source.ElasticSwitch != null) {
-            this.ElasticSwitch = new Long(source.ElasticSwitch);
+        if (source.RuleMax != null) {
+            this.RuleMax = new Long(source.RuleMax);
         }
-        if (source.ElasticBandwidth != null) {
-            this.ElasticBandwidth = new Long(source.ElasticBandwidth);
+        if (source.RuleUsed != null) {
+            this.RuleUsed = new Long(source.RuleUsed);
         }
-        if (source.IsFirstAfterPay != null) {
-            this.IsFirstAfterPay = new Long(source.IsFirstAfterPay);
+        if (source.TrafficMode != null) {
+            this.TrafficMode = new String(source.TrafficMode);
         }
-        if (source.ElasticTrafficSwitch != null) {
-            this.ElasticTrafficSwitch = new Long(source.ElasticTrafficSwitch);
+        if (source.UpdateEnable != null) {
+            this.UpdateEnable = new Long(source.UpdateEnable);
+        }
+        if (source.UserVpcWidth != null) {
+            this.UserVpcWidth = new Long(source.UserVpcWidth);
+        }
+        if (source.Width != null) {
+            this.Width = new Long(source.Width);
         }
     }
 
@@ -868,37 +868,37 @@ public class VpcFwInstanceInfo extends AbstractModel {
      * Internal implementation, normal users should not use it.
      */
     public void toMap(HashMap<String, String> map, String prefix) {
-        this.setParamSimple(map, prefix + "FwInsName", this.FwInsName);
         this.setParamSimple(map, prefix + "FwInsId", this.FwInsId);
+        this.setParamSimple(map, prefix + "FwInsName", this.FwInsName);
         this.setParamSimple(map, prefix + "FwMode", this.FwMode);
-        this.setParamSimple(map, prefix + "JoinInsNum", this.JoinInsNum);
         this.setParamSimple(map, prefix + "FwSwitchNum", this.FwSwitchNum);
+        this.setParamSimple(map, prefix + "JoinInsNum", this.JoinInsNum);
         this.setParamSimple(map, prefix + "Status", this.Status);
         this.setParamSimple(map, prefix + "Time", this.Time);
         this.setParamArraySimple(map, prefix + "CcnId.", this.CcnId);
         this.setParamArraySimple(map, prefix + "CcnName.", this.CcnName);
-        this.setParamArraySimple(map, prefix + "PeerConnectionId.", this.PeerConnectionId);
-        this.setParamArraySimple(map, prefix + "PeerConnectionName.", this.PeerConnectionName);
+        this.setParamSimple(map, prefix + "ElasticBandwidth", this.ElasticBandwidth);
+        this.setParamSimple(map, prefix + "ElasticSwitch", this.ElasticSwitch);
+        this.setParamSimple(map, prefix + "ElasticTrafficSwitch", this.ElasticTrafficSwitch);
+        this.setParamSimple(map, prefix + "EngineVersion", this.EngineVersion);
+        this.setParamSimple(map, prefix + "FlowMax", this.FlowMax);
         this.setParamArrayObj(map, prefix + "FwCvmLst.", this.FwCvmLst);
-        this.setParamArrayObj(map, prefix + "JoinInsLst.", this.JoinInsLst);
         this.setParamArrayObj(map, prefix + "FwGateway.", this.FwGateway);
         this.setParamSimple(map, prefix + "FwGroupId", this.FwGroupId);
-        this.setParamSimple(map, prefix + "RuleUsed", this.RuleUsed);
-        this.setParamSimple(map, prefix + "RuleMax", this.RuleMax);
-        this.setParamSimple(map, prefix + "Width", this.Width);
-        this.setParamSimple(map, prefix + "UserVpcWidth", this.UserVpcWidth);
+        this.setParamSimple(map, prefix + "IsFirstAfterPay", this.IsFirstAfterPay);
         this.setParamArraySimple(map, prefix + "JoinInsIdLst.", this.JoinInsIdLst);
-        this.setParamSimple(map, prefix + "FlowMax", this.FlowMax);
-        this.setParamSimple(map, prefix + "EngineVersion", this.EngineVersion);
-        this.setParamSimple(map, prefix + "UpdateEnable", this.UpdateEnable);
-        this.setParamSimple(map, prefix + "TrafficMode", this.TrafficMode);
+        this.setParamArrayObj(map, prefix + "JoinInsLst.", this.JoinInsLst);
+        this.setParamArraySimple(map, prefix + "PeerConnectionId.", this.PeerConnectionId);
+        this.setParamArraySimple(map, prefix + "PeerConnectionName.", this.PeerConnectionName);
         this.setParamSimple(map, prefix + "ReserveTime", this.ReserveTime);
         this.setParamSimple(map, prefix + "ReserveVersion", this.ReserveVersion);
         this.setParamSimple(map, prefix + "ReserveVersionState", this.ReserveVersionState);
-        this.setParamSimple(map, prefix + "ElasticSwitch", this.ElasticSwitch);
-        this.setParamSimple(map, prefix + "ElasticBandwidth", this.ElasticBandwidth);
-        this.setParamSimple(map, prefix + "IsFirstAfterPay", this.IsFirstAfterPay);
-        this.setParamSimple(map, prefix + "ElasticTrafficSwitch", this.ElasticTrafficSwitch);
+        this.setParamSimple(map, prefix + "RuleMax", this.RuleMax);
+        this.setParamSimple(map, prefix + "RuleUsed", this.RuleUsed);
+        this.setParamSimple(map, prefix + "TrafficMode", this.TrafficMode);
+        this.setParamSimple(map, prefix + "UpdateEnable", this.UpdateEnable);
+        this.setParamSimple(map, prefix + "UserVpcWidth", this.UserVpcWidth);
+        this.setParamSimple(map, prefix + "Width", this.Width);
 
     }
 }

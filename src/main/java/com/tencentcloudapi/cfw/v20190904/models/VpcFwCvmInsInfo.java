@@ -31,18 +31,18 @@ public class VpcFwCvmInsInfo extends AbstractModel {
     private String FwInsId;
 
     /**
+    * 防火墙CVM带宽值，单位：Mbps
+    */
+    @SerializedName("BandWidth")
+    @Expose
+    private Long BandWidth;
+
+    /**
     * CVM所在地域
     */
     @SerializedName("Region")
     @Expose
     private String Region;
-
-    /**
-    * CVM所在地域中文
-    */
-    @SerializedName("RegionZh")
-    @Expose
-    private String RegionZh;
 
     /**
     * CVM所在地域详情
@@ -52,25 +52,11 @@ public class VpcFwCvmInsInfo extends AbstractModel {
     private String RegionDetail;
 
     /**
-    * 主机所在可用区
+    * CVM所在地域中文
     */
-    @SerializedName("ZoneZh")
+    @SerializedName("RegionZh")
     @Expose
-    private String ZoneZh;
-
-    /**
-    * 备机所在可用区
-    */
-    @SerializedName("ZoneZhBack")
-    @Expose
-    private String ZoneZhBack;
-
-    /**
-    * 防火墙CVM带宽值
-    */
-    @SerializedName("BandWidth")
-    @Expose
-    private Long BandWidth;
+    private String RegionZh;
 
     /**
     * 实例主机所在可用区
@@ -87,6 +73,20 @@ public class VpcFwCvmInsInfo extends AbstractModel {
     private String ZoneBak;
 
     /**
+    * 主机所在可用区
+    */
+    @SerializedName("ZoneZh")
+    @Expose
+    private String ZoneZh;
+
+    /**
+    * 备机所在可用区
+    */
+    @SerializedName("ZoneZhBack")
+    @Expose
+    private String ZoneZhBack;
+
+    /**
      * Get VPC防火墙实例ID 
      * @return FwInsId VPC防火墙实例ID
      */
@@ -100,6 +100,22 @@ public class VpcFwCvmInsInfo extends AbstractModel {
      */
     public void setFwInsId(String FwInsId) {
         this.FwInsId = FwInsId;
+    }
+
+    /**
+     * Get 防火墙CVM带宽值，单位：Mbps 
+     * @return BandWidth 防火墙CVM带宽值，单位：Mbps
+     */
+    public Long getBandWidth() {
+        return this.BandWidth;
+    }
+
+    /**
+     * Set 防火墙CVM带宽值，单位：Mbps
+     * @param BandWidth 防火墙CVM带宽值，单位：Mbps
+     */
+    public void setBandWidth(Long BandWidth) {
+        this.BandWidth = BandWidth;
     }
 
     /**
@@ -119,22 +135,6 @@ public class VpcFwCvmInsInfo extends AbstractModel {
     }
 
     /**
-     * Get CVM所在地域中文 
-     * @return RegionZh CVM所在地域中文
-     */
-    public String getRegionZh() {
-        return this.RegionZh;
-    }
-
-    /**
-     * Set CVM所在地域中文
-     * @param RegionZh CVM所在地域中文
-     */
-    public void setRegionZh(String RegionZh) {
-        this.RegionZh = RegionZh;
-    }
-
-    /**
      * Get CVM所在地域详情 
      * @return RegionDetail CVM所在地域详情
      */
@@ -151,51 +151,19 @@ public class VpcFwCvmInsInfo extends AbstractModel {
     }
 
     /**
-     * Get 主机所在可用区 
-     * @return ZoneZh 主机所在可用区
+     * Get CVM所在地域中文 
+     * @return RegionZh CVM所在地域中文
      */
-    public String getZoneZh() {
-        return this.ZoneZh;
+    public String getRegionZh() {
+        return this.RegionZh;
     }
 
     /**
-     * Set 主机所在可用区
-     * @param ZoneZh 主机所在可用区
+     * Set CVM所在地域中文
+     * @param RegionZh CVM所在地域中文
      */
-    public void setZoneZh(String ZoneZh) {
-        this.ZoneZh = ZoneZh;
-    }
-
-    /**
-     * Get 备机所在可用区 
-     * @return ZoneZhBack 备机所在可用区
-     */
-    public String getZoneZhBack() {
-        return this.ZoneZhBack;
-    }
-
-    /**
-     * Set 备机所在可用区
-     * @param ZoneZhBack 备机所在可用区
-     */
-    public void setZoneZhBack(String ZoneZhBack) {
-        this.ZoneZhBack = ZoneZhBack;
-    }
-
-    /**
-     * Get 防火墙CVM带宽值 
-     * @return BandWidth 防火墙CVM带宽值
-     */
-    public Long getBandWidth() {
-        return this.BandWidth;
-    }
-
-    /**
-     * Set 防火墙CVM带宽值
-     * @param BandWidth 防火墙CVM带宽值
-     */
-    public void setBandWidth(Long BandWidth) {
-        this.BandWidth = BandWidth;
+    public void setRegionZh(String RegionZh) {
+        this.RegionZh = RegionZh;
     }
 
     /**
@@ -230,6 +198,38 @@ public class VpcFwCvmInsInfo extends AbstractModel {
         this.ZoneBak = ZoneBak;
     }
 
+    /**
+     * Get 主机所在可用区 
+     * @return ZoneZh 主机所在可用区
+     */
+    public String getZoneZh() {
+        return this.ZoneZh;
+    }
+
+    /**
+     * Set 主机所在可用区
+     * @param ZoneZh 主机所在可用区
+     */
+    public void setZoneZh(String ZoneZh) {
+        this.ZoneZh = ZoneZh;
+    }
+
+    /**
+     * Get 备机所在可用区 
+     * @return ZoneZhBack 备机所在可用区
+     */
+    public String getZoneZhBack() {
+        return this.ZoneZhBack;
+    }
+
+    /**
+     * Set 备机所在可用区
+     * @param ZoneZhBack 备机所在可用区
+     */
+    public void setZoneZhBack(String ZoneZhBack) {
+        this.ZoneZhBack = ZoneZhBack;
+    }
+
     public VpcFwCvmInsInfo() {
     }
 
@@ -241,29 +241,29 @@ public class VpcFwCvmInsInfo extends AbstractModel {
         if (source.FwInsId != null) {
             this.FwInsId = new String(source.FwInsId);
         }
+        if (source.BandWidth != null) {
+            this.BandWidth = new Long(source.BandWidth);
+        }
         if (source.Region != null) {
             this.Region = new String(source.Region);
-        }
-        if (source.RegionZh != null) {
-            this.RegionZh = new String(source.RegionZh);
         }
         if (source.RegionDetail != null) {
             this.RegionDetail = new String(source.RegionDetail);
         }
-        if (source.ZoneZh != null) {
-            this.ZoneZh = new String(source.ZoneZh);
-        }
-        if (source.ZoneZhBack != null) {
-            this.ZoneZhBack = new String(source.ZoneZhBack);
-        }
-        if (source.BandWidth != null) {
-            this.BandWidth = new Long(source.BandWidth);
+        if (source.RegionZh != null) {
+            this.RegionZh = new String(source.RegionZh);
         }
         if (source.Zone != null) {
             this.Zone = new String(source.Zone);
         }
         if (source.ZoneBak != null) {
             this.ZoneBak = new String(source.ZoneBak);
+        }
+        if (source.ZoneZh != null) {
+            this.ZoneZh = new String(source.ZoneZh);
+        }
+        if (source.ZoneZhBack != null) {
+            this.ZoneZhBack = new String(source.ZoneZhBack);
         }
     }
 
@@ -273,14 +273,14 @@ public class VpcFwCvmInsInfo extends AbstractModel {
      */
     public void toMap(HashMap<String, String> map, String prefix) {
         this.setParamSimple(map, prefix + "FwInsId", this.FwInsId);
-        this.setParamSimple(map, prefix + "Region", this.Region);
-        this.setParamSimple(map, prefix + "RegionZh", this.RegionZh);
-        this.setParamSimple(map, prefix + "RegionDetail", this.RegionDetail);
-        this.setParamSimple(map, prefix + "ZoneZh", this.ZoneZh);
-        this.setParamSimple(map, prefix + "ZoneZhBack", this.ZoneZhBack);
         this.setParamSimple(map, prefix + "BandWidth", this.BandWidth);
+        this.setParamSimple(map, prefix + "Region", this.Region);
+        this.setParamSimple(map, prefix + "RegionDetail", this.RegionDetail);
+        this.setParamSimple(map, prefix + "RegionZh", this.RegionZh);
         this.setParamSimple(map, prefix + "Zone", this.Zone);
         this.setParamSimple(map, prefix + "ZoneBak", this.ZoneBak);
+        this.setParamSimple(map, prefix + "ZoneZh", this.ZoneZh);
+        this.setParamSimple(map, prefix + "ZoneZhBack", this.ZoneZhBack);
 
     }
 }

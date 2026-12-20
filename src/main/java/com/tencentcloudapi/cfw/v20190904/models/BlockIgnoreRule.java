@@ -24,60 +24,39 @@ import java.util.HashMap;
 public class BlockIgnoreRule extends AbstractModel {
 
     /**
-    * 规则类型，取值：1 封禁，2外部IP，3域名，4情报，5assets，6自定义策略，7入侵防御规则id （2-7属于白名单类型）
+    * 规则类型：1封禁，2放通
     */
-    @SerializedName("RuleType")
+    @SerializedName("Action")
     @Expose
-    private Long RuleType;
+    private Long Action;
 
     /**
-    * 规则ip或白名单内容
+    * 地理位置
     */
-    @SerializedName("Ioc")
+    @SerializedName("Address")
     @Expose
-    private String Ioc;
+    private String Address;
 
     /**
-    * 资产实例名称、自定义策略名称等
+    * 备注
     */
-    @SerializedName("IocName")
+    @SerializedName("Comment")
     @Expose
-    private String IocName;
+    private String Comment;
 
     /**
-    * 白名单信息
+    * 国家
     */
-    @SerializedName("IocInfo")
+    @SerializedName("Country")
     @Expose
-    private String IocInfo;
+    private String Country;
 
     /**
-    * 域名
+    * 自定义规则细节
     */
-    @SerializedName("Domain")
+    @SerializedName("CustomRule")
     @Expose
-    private String Domain;
-
-    /**
-    * IP
-    */
-    @SerializedName("IP")
-    @Expose
-    private String IP;
-
-    /**
-    * 危险等级
-    */
-    @SerializedName("Level")
-    @Expose
-    private String Level;
-
-    /**
-    * 来源事件名称
-    */
-    @SerializedName("EventName")
-    @Expose
-    private String EventName;
+    private CustomWhiteRule CustomRule;
 
     /**
     * 方向：1入站，0出站
@@ -94,32 +73,11 @@ public class BlockIgnoreRule extends AbstractModel {
     private String DirectionList;
 
     /**
-    * 协议
+    * 域名
     */
-    @SerializedName("Protocol")
+    @SerializedName("Domain")
     @Expose
-    private String Protocol;
-
-    /**
-    * 地理位置
-    */
-    @SerializedName("Address")
-    @Expose
-    private String Address;
-
-    /**
-    * 规则类型：1封禁，2放通
-    */
-    @SerializedName("Action")
-    @Expose
-    private Long Action;
-
-    /**
-    * 规则生效开始时间
-    */
-    @SerializedName("StartTime")
-    @Expose
-    private String StartTime;
+    private String Domain;
 
     /**
     * 规则生效结束时间
@@ -129,60 +87,11 @@ public class BlockIgnoreRule extends AbstractModel {
     private String EndTime;
 
     /**
-    * 忽略原因
+    * 来源事件名称
     */
-    @SerializedName("IgnoreReason")
+    @SerializedName("EventName")
     @Expose
-    private String IgnoreReason;
-
-    /**
-    * 安全事件来源
-    */
-    @SerializedName("Source")
-    @Expose
-    private String Source;
-
-    /**
-    * 规则id
-    */
-    @SerializedName("UniqueId")
-    @Expose
-    private String UniqueId;
-
-    /**
-    * 规则命中次数
-    */
-    @SerializedName("MatchTimes")
-    @Expose
-    private Long MatchTimes;
-
-    /**
-    * 国家
-    */
-    @SerializedName("Country")
-    @Expose
-    private String Country;
-
-    /**
-    * 备注
-    */
-    @SerializedName("Comment")
-    @Expose
-    private String Comment;
-
-    /**
-    * 上次命中时间
-    */
-    @SerializedName("LastHitTime")
-    @Expose
-    private String LastHitTime;
-
-    /**
-    * 自定义规则细节
-    */
-    @SerializedName("CustomRule")
-    @Expose
-    private CustomWhiteRule CustomRule;
+    private String EventName;
 
     /**
     * 1 border 2 nat 4 vpc 8 border-serial
@@ -192,131 +101,174 @@ public class BlockIgnoreRule extends AbstractModel {
     private Long FwType;
 
     /**
-     * Get 规则类型，取值：1 封禁，2外部IP，3域名，4情报，5assets，6自定义策略，7入侵防御规则id （2-7属于白名单类型） 
-     * @return RuleType 规则类型，取值：1 封禁，2外部IP，3域名，4情报，5assets，6自定义策略，7入侵防御规则id （2-7属于白名单类型）
+    * IP
+    */
+    @SerializedName("IP")
+    @Expose
+    private String IP;
+
+    /**
+    * 忽略原因
+    */
+    @SerializedName("IgnoreReason")
+    @Expose
+    private String IgnoreReason;
+
+    /**
+    * 规则ip或白名单内容
+    */
+    @SerializedName("Ioc")
+    @Expose
+    private String Ioc;
+
+    /**
+    * 白名单信息
+    */
+    @SerializedName("IocInfo")
+    @Expose
+    private String IocInfo;
+
+    /**
+    * 资产实例名称、自定义策略名称等
+    */
+    @SerializedName("IocName")
+    @Expose
+    private String IocName;
+
+    /**
+    * 上次命中时间
+    */
+    @SerializedName("LastHitTime")
+    @Expose
+    private String LastHitTime;
+
+    /**
+    * 危险等级
+    */
+    @SerializedName("Level")
+    @Expose
+    private String Level;
+
+    /**
+    * 规则命中次数
+    */
+    @SerializedName("MatchTimes")
+    @Expose
+    private Long MatchTimes;
+
+    /**
+    * 协议
+    */
+    @SerializedName("Protocol")
+    @Expose
+    private String Protocol;
+
+    /**
+    * 规则类型，取值：1 封禁，2外部IP，3域名，4情报，5assets，6自定义策略，7入侵防御规则id （2-7属于白名单类型）
+    */
+    @SerializedName("RuleType")
+    @Expose
+    private Long RuleType;
+
+    /**
+    * 安全事件来源
+    */
+    @SerializedName("Source")
+    @Expose
+    private String Source;
+
+    /**
+    * 规则生效开始时间
+    */
+    @SerializedName("StartTime")
+    @Expose
+    private String StartTime;
+
+    /**
+    * 规则id
+    */
+    @SerializedName("UniqueId")
+    @Expose
+    private String UniqueId;
+
+    /**
+     * Get 规则类型：1封禁，2放通 
+     * @return Action 规则类型：1封禁，2放通
      */
-    public Long getRuleType() {
-        return this.RuleType;
+    public Long getAction() {
+        return this.Action;
     }
 
     /**
-     * Set 规则类型，取值：1 封禁，2外部IP，3域名，4情报，5assets，6自定义策略，7入侵防御规则id （2-7属于白名单类型）
-     * @param RuleType 规则类型，取值：1 封禁，2外部IP，3域名，4情报，5assets，6自定义策略，7入侵防御规则id （2-7属于白名单类型）
+     * Set 规则类型：1封禁，2放通
+     * @param Action 规则类型：1封禁，2放通
      */
-    public void setRuleType(Long RuleType) {
-        this.RuleType = RuleType;
+    public void setAction(Long Action) {
+        this.Action = Action;
     }
 
     /**
-     * Get 规则ip或白名单内容 
-     * @return Ioc 规则ip或白名单内容
+     * Get 地理位置 
+     * @return Address 地理位置
      */
-    public String getIoc() {
-        return this.Ioc;
+    public String getAddress() {
+        return this.Address;
     }
 
     /**
-     * Set 规则ip或白名单内容
-     * @param Ioc 规则ip或白名单内容
+     * Set 地理位置
+     * @param Address 地理位置
      */
-    public void setIoc(String Ioc) {
-        this.Ioc = Ioc;
+    public void setAddress(String Address) {
+        this.Address = Address;
     }
 
     /**
-     * Get 资产实例名称、自定义策略名称等 
-     * @return IocName 资产实例名称、自定义策略名称等
+     * Get 备注 
+     * @return Comment 备注
      */
-    public String getIocName() {
-        return this.IocName;
+    public String getComment() {
+        return this.Comment;
     }
 
     /**
-     * Set 资产实例名称、自定义策略名称等
-     * @param IocName 资产实例名称、自定义策略名称等
+     * Set 备注
+     * @param Comment 备注
      */
-    public void setIocName(String IocName) {
-        this.IocName = IocName;
+    public void setComment(String Comment) {
+        this.Comment = Comment;
     }
 
     /**
-     * Get 白名单信息 
-     * @return IocInfo 白名单信息
+     * Get 国家 
+     * @return Country 国家
      */
-    public String getIocInfo() {
-        return this.IocInfo;
+    public String getCountry() {
+        return this.Country;
     }
 
     /**
-     * Set 白名单信息
-     * @param IocInfo 白名单信息
+     * Set 国家
+     * @param Country 国家
      */
-    public void setIocInfo(String IocInfo) {
-        this.IocInfo = IocInfo;
+    public void setCountry(String Country) {
+        this.Country = Country;
     }
 
     /**
-     * Get 域名 
-     * @return Domain 域名
+     * Get 自定义规则细节 
+     * @return CustomRule 自定义规则细节
      */
-    public String getDomain() {
-        return this.Domain;
+    public CustomWhiteRule getCustomRule() {
+        return this.CustomRule;
     }
 
     /**
-     * Set 域名
-     * @param Domain 域名
+     * Set 自定义规则细节
+     * @param CustomRule 自定义规则细节
      */
-    public void setDomain(String Domain) {
-        this.Domain = Domain;
-    }
-
-    /**
-     * Get IP 
-     * @return IP IP
-     */
-    public String getIP() {
-        return this.IP;
-    }
-
-    /**
-     * Set IP
-     * @param IP IP
-     */
-    public void setIP(String IP) {
-        this.IP = IP;
-    }
-
-    /**
-     * Get 危险等级 
-     * @return Level 危险等级
-     */
-    public String getLevel() {
-        return this.Level;
-    }
-
-    /**
-     * Set 危险等级
-     * @param Level 危险等级
-     */
-    public void setLevel(String Level) {
-        this.Level = Level;
-    }
-
-    /**
-     * Get 来源事件名称 
-     * @return EventName 来源事件名称
-     */
-    public String getEventName() {
-        return this.EventName;
-    }
-
-    /**
-     * Set 来源事件名称
-     * @param EventName 来源事件名称
-     */
-    public void setEventName(String EventName) {
-        this.EventName = EventName;
+    public void setCustomRule(CustomWhiteRule CustomRule) {
+        this.CustomRule = CustomRule;
     }
 
     /**
@@ -352,67 +304,19 @@ public class BlockIgnoreRule extends AbstractModel {
     }
 
     /**
-     * Get 协议 
-     * @return Protocol 协议
+     * Get 域名 
+     * @return Domain 域名
      */
-    public String getProtocol() {
-        return this.Protocol;
+    public String getDomain() {
+        return this.Domain;
     }
 
     /**
-     * Set 协议
-     * @param Protocol 协议
+     * Set 域名
+     * @param Domain 域名
      */
-    public void setProtocol(String Protocol) {
-        this.Protocol = Protocol;
-    }
-
-    /**
-     * Get 地理位置 
-     * @return Address 地理位置
-     */
-    public String getAddress() {
-        return this.Address;
-    }
-
-    /**
-     * Set 地理位置
-     * @param Address 地理位置
-     */
-    public void setAddress(String Address) {
-        this.Address = Address;
-    }
-
-    /**
-     * Get 规则类型：1封禁，2放通 
-     * @return Action 规则类型：1封禁，2放通
-     */
-    public Long getAction() {
-        return this.Action;
-    }
-
-    /**
-     * Set 规则类型：1封禁，2放通
-     * @param Action 规则类型：1封禁，2放通
-     */
-    public void setAction(Long Action) {
-        this.Action = Action;
-    }
-
-    /**
-     * Get 规则生效开始时间 
-     * @return StartTime 规则生效开始时间
-     */
-    public String getStartTime() {
-        return this.StartTime;
-    }
-
-    /**
-     * Set 规则生效开始时间
-     * @param StartTime 规则生效开始时间
-     */
-    public void setStartTime(String StartTime) {
-        this.StartTime = StartTime;
+    public void setDomain(String Domain) {
+        this.Domain = Domain;
     }
 
     /**
@@ -432,6 +336,54 @@ public class BlockIgnoreRule extends AbstractModel {
     }
 
     /**
+     * Get 来源事件名称 
+     * @return EventName 来源事件名称
+     */
+    public String getEventName() {
+        return this.EventName;
+    }
+
+    /**
+     * Set 来源事件名称
+     * @param EventName 来源事件名称
+     */
+    public void setEventName(String EventName) {
+        this.EventName = EventName;
+    }
+
+    /**
+     * Get 1 border 2 nat 4 vpc 8 border-serial 
+     * @return FwType 1 border 2 nat 4 vpc 8 border-serial
+     */
+    public Long getFwType() {
+        return this.FwType;
+    }
+
+    /**
+     * Set 1 border 2 nat 4 vpc 8 border-serial
+     * @param FwType 1 border 2 nat 4 vpc 8 border-serial
+     */
+    public void setFwType(Long FwType) {
+        this.FwType = FwType;
+    }
+
+    /**
+     * Get IP 
+     * @return IP IP
+     */
+    public String getIP() {
+        return this.IP;
+    }
+
+    /**
+     * Set IP
+     * @param IP IP
+     */
+    public void setIP(String IP) {
+        this.IP = IP;
+    }
+
+    /**
      * Get 忽略原因 
      * @return IgnoreReason 忽略原因
      */
@@ -448,83 +400,51 @@ public class BlockIgnoreRule extends AbstractModel {
     }
 
     /**
-     * Get 安全事件来源 
-     * @return Source 安全事件来源
+     * Get 规则ip或白名单内容 
+     * @return Ioc 规则ip或白名单内容
      */
-    public String getSource() {
-        return this.Source;
+    public String getIoc() {
+        return this.Ioc;
     }
 
     /**
-     * Set 安全事件来源
-     * @param Source 安全事件来源
+     * Set 规则ip或白名单内容
+     * @param Ioc 规则ip或白名单内容
      */
-    public void setSource(String Source) {
-        this.Source = Source;
+    public void setIoc(String Ioc) {
+        this.Ioc = Ioc;
     }
 
     /**
-     * Get 规则id 
-     * @return UniqueId 规则id
+     * Get 白名单信息 
+     * @return IocInfo 白名单信息
      */
-    public String getUniqueId() {
-        return this.UniqueId;
+    public String getIocInfo() {
+        return this.IocInfo;
     }
 
     /**
-     * Set 规则id
-     * @param UniqueId 规则id
+     * Set 白名单信息
+     * @param IocInfo 白名单信息
      */
-    public void setUniqueId(String UniqueId) {
-        this.UniqueId = UniqueId;
+    public void setIocInfo(String IocInfo) {
+        this.IocInfo = IocInfo;
     }
 
     /**
-     * Get 规则命中次数 
-     * @return MatchTimes 规则命中次数
+     * Get 资产实例名称、自定义策略名称等 
+     * @return IocName 资产实例名称、自定义策略名称等
      */
-    public Long getMatchTimes() {
-        return this.MatchTimes;
+    public String getIocName() {
+        return this.IocName;
     }
 
     /**
-     * Set 规则命中次数
-     * @param MatchTimes 规则命中次数
+     * Set 资产实例名称、自定义策略名称等
+     * @param IocName 资产实例名称、自定义策略名称等
      */
-    public void setMatchTimes(Long MatchTimes) {
-        this.MatchTimes = MatchTimes;
-    }
-
-    /**
-     * Get 国家 
-     * @return Country 国家
-     */
-    public String getCountry() {
-        return this.Country;
-    }
-
-    /**
-     * Set 国家
-     * @param Country 国家
-     */
-    public void setCountry(String Country) {
-        this.Country = Country;
-    }
-
-    /**
-     * Get 备注 
-     * @return Comment 备注
-     */
-    public String getComment() {
-        return this.Comment;
-    }
-
-    /**
-     * Set 备注
-     * @param Comment 备注
-     */
-    public void setComment(String Comment) {
-        this.Comment = Comment;
+    public void setIocName(String IocName) {
+        this.IocName = IocName;
     }
 
     /**
@@ -544,35 +464,115 @@ public class BlockIgnoreRule extends AbstractModel {
     }
 
     /**
-     * Get 自定义规则细节 
-     * @return CustomRule 自定义规则细节
+     * Get 危险等级 
+     * @return Level 危险等级
      */
-    public CustomWhiteRule getCustomRule() {
-        return this.CustomRule;
+    public String getLevel() {
+        return this.Level;
     }
 
     /**
-     * Set 自定义规则细节
-     * @param CustomRule 自定义规则细节
+     * Set 危险等级
+     * @param Level 危险等级
      */
-    public void setCustomRule(CustomWhiteRule CustomRule) {
-        this.CustomRule = CustomRule;
+    public void setLevel(String Level) {
+        this.Level = Level;
     }
 
     /**
-     * Get 1 border 2 nat 4 vpc 8 border-serial 
-     * @return FwType 1 border 2 nat 4 vpc 8 border-serial
+     * Get 规则命中次数 
+     * @return MatchTimes 规则命中次数
      */
-    public Long getFwType() {
-        return this.FwType;
+    public Long getMatchTimes() {
+        return this.MatchTimes;
     }
 
     /**
-     * Set 1 border 2 nat 4 vpc 8 border-serial
-     * @param FwType 1 border 2 nat 4 vpc 8 border-serial
+     * Set 规则命中次数
+     * @param MatchTimes 规则命中次数
      */
-    public void setFwType(Long FwType) {
-        this.FwType = FwType;
+    public void setMatchTimes(Long MatchTimes) {
+        this.MatchTimes = MatchTimes;
+    }
+
+    /**
+     * Get 协议 
+     * @return Protocol 协议
+     */
+    public String getProtocol() {
+        return this.Protocol;
+    }
+
+    /**
+     * Set 协议
+     * @param Protocol 协议
+     */
+    public void setProtocol(String Protocol) {
+        this.Protocol = Protocol;
+    }
+
+    /**
+     * Get 规则类型，取值：1 封禁，2外部IP，3域名，4情报，5assets，6自定义策略，7入侵防御规则id （2-7属于白名单类型） 
+     * @return RuleType 规则类型，取值：1 封禁，2外部IP，3域名，4情报，5assets，6自定义策略，7入侵防御规则id （2-7属于白名单类型）
+     */
+    public Long getRuleType() {
+        return this.RuleType;
+    }
+
+    /**
+     * Set 规则类型，取值：1 封禁，2外部IP，3域名，4情报，5assets，6自定义策略，7入侵防御规则id （2-7属于白名单类型）
+     * @param RuleType 规则类型，取值：1 封禁，2外部IP，3域名，4情报，5assets，6自定义策略，7入侵防御规则id （2-7属于白名单类型）
+     */
+    public void setRuleType(Long RuleType) {
+        this.RuleType = RuleType;
+    }
+
+    /**
+     * Get 安全事件来源 
+     * @return Source 安全事件来源
+     */
+    public String getSource() {
+        return this.Source;
+    }
+
+    /**
+     * Set 安全事件来源
+     * @param Source 安全事件来源
+     */
+    public void setSource(String Source) {
+        this.Source = Source;
+    }
+
+    /**
+     * Get 规则生效开始时间 
+     * @return StartTime 规则生效开始时间
+     */
+    public String getStartTime() {
+        return this.StartTime;
+    }
+
+    /**
+     * Set 规则生效开始时间
+     * @param StartTime 规则生效开始时间
+     */
+    public void setStartTime(String StartTime) {
+        this.StartTime = StartTime;
+    }
+
+    /**
+     * Get 规则id 
+     * @return UniqueId 规则id
+     */
+    public String getUniqueId() {
+        return this.UniqueId;
+    }
+
+    /**
+     * Set 规则id
+     * @param UniqueId 规则id
+     */
+    public void setUniqueId(String UniqueId) {
+        this.UniqueId = UniqueId;
     }
 
     public BlockIgnoreRule() {
@@ -583,29 +583,20 @@ public class BlockIgnoreRule extends AbstractModel {
      *       and any explicit key, i.e Foo, set via .setFoo("value") will be a deep copy.
      */
     public BlockIgnoreRule(BlockIgnoreRule source) {
-        if (source.RuleType != null) {
-            this.RuleType = new Long(source.RuleType);
+        if (source.Action != null) {
+            this.Action = new Long(source.Action);
         }
-        if (source.Ioc != null) {
-            this.Ioc = new String(source.Ioc);
+        if (source.Address != null) {
+            this.Address = new String(source.Address);
         }
-        if (source.IocName != null) {
-            this.IocName = new String(source.IocName);
+        if (source.Comment != null) {
+            this.Comment = new String(source.Comment);
         }
-        if (source.IocInfo != null) {
-            this.IocInfo = new String(source.IocInfo);
+        if (source.Country != null) {
+            this.Country = new String(source.Country);
         }
-        if (source.Domain != null) {
-            this.Domain = new String(source.Domain);
-        }
-        if (source.IP != null) {
-            this.IP = new String(source.IP);
-        }
-        if (source.Level != null) {
-            this.Level = new String(source.Level);
-        }
-        if (source.EventName != null) {
-            this.EventName = new String(source.EventName);
+        if (source.CustomRule != null) {
+            this.CustomRule = new CustomWhiteRule(source.CustomRule);
         }
         if (source.Direction != null) {
             this.Direction = new Long(source.Direction);
@@ -613,47 +604,56 @@ public class BlockIgnoreRule extends AbstractModel {
         if (source.DirectionList != null) {
             this.DirectionList = new String(source.DirectionList);
         }
-        if (source.Protocol != null) {
-            this.Protocol = new String(source.Protocol);
-        }
-        if (source.Address != null) {
-            this.Address = new String(source.Address);
-        }
-        if (source.Action != null) {
-            this.Action = new Long(source.Action);
-        }
-        if (source.StartTime != null) {
-            this.StartTime = new String(source.StartTime);
+        if (source.Domain != null) {
+            this.Domain = new String(source.Domain);
         }
         if (source.EndTime != null) {
             this.EndTime = new String(source.EndTime);
         }
+        if (source.EventName != null) {
+            this.EventName = new String(source.EventName);
+        }
+        if (source.FwType != null) {
+            this.FwType = new Long(source.FwType);
+        }
+        if (source.IP != null) {
+            this.IP = new String(source.IP);
+        }
         if (source.IgnoreReason != null) {
             this.IgnoreReason = new String(source.IgnoreReason);
         }
-        if (source.Source != null) {
-            this.Source = new String(source.Source);
+        if (source.Ioc != null) {
+            this.Ioc = new String(source.Ioc);
         }
-        if (source.UniqueId != null) {
-            this.UniqueId = new String(source.UniqueId);
+        if (source.IocInfo != null) {
+            this.IocInfo = new String(source.IocInfo);
         }
-        if (source.MatchTimes != null) {
-            this.MatchTimes = new Long(source.MatchTimes);
-        }
-        if (source.Country != null) {
-            this.Country = new String(source.Country);
-        }
-        if (source.Comment != null) {
-            this.Comment = new String(source.Comment);
+        if (source.IocName != null) {
+            this.IocName = new String(source.IocName);
         }
         if (source.LastHitTime != null) {
             this.LastHitTime = new String(source.LastHitTime);
         }
-        if (source.CustomRule != null) {
-            this.CustomRule = new CustomWhiteRule(source.CustomRule);
+        if (source.Level != null) {
+            this.Level = new String(source.Level);
         }
-        if (source.FwType != null) {
-            this.FwType = new Long(source.FwType);
+        if (source.MatchTimes != null) {
+            this.MatchTimes = new Long(source.MatchTimes);
+        }
+        if (source.Protocol != null) {
+            this.Protocol = new String(source.Protocol);
+        }
+        if (source.RuleType != null) {
+            this.RuleType = new Long(source.RuleType);
+        }
+        if (source.Source != null) {
+            this.Source = new String(source.Source);
+        }
+        if (source.StartTime != null) {
+            this.StartTime = new String(source.StartTime);
+        }
+        if (source.UniqueId != null) {
+            this.UniqueId = new String(source.UniqueId);
         }
     }
 
@@ -662,30 +662,30 @@ public class BlockIgnoreRule extends AbstractModel {
      * Internal implementation, normal users should not use it.
      */
     public void toMap(HashMap<String, String> map, String prefix) {
-        this.setParamSimple(map, prefix + "RuleType", this.RuleType);
-        this.setParamSimple(map, prefix + "Ioc", this.Ioc);
-        this.setParamSimple(map, prefix + "IocName", this.IocName);
-        this.setParamSimple(map, prefix + "IocInfo", this.IocInfo);
-        this.setParamSimple(map, prefix + "Domain", this.Domain);
-        this.setParamSimple(map, prefix + "IP", this.IP);
-        this.setParamSimple(map, prefix + "Level", this.Level);
-        this.setParamSimple(map, prefix + "EventName", this.EventName);
+        this.setParamSimple(map, prefix + "Action", this.Action);
+        this.setParamSimple(map, prefix + "Address", this.Address);
+        this.setParamSimple(map, prefix + "Comment", this.Comment);
+        this.setParamSimple(map, prefix + "Country", this.Country);
+        this.setParamObj(map, prefix + "CustomRule.", this.CustomRule);
         this.setParamSimple(map, prefix + "Direction", this.Direction);
         this.setParamSimple(map, prefix + "DirectionList", this.DirectionList);
-        this.setParamSimple(map, prefix + "Protocol", this.Protocol);
-        this.setParamSimple(map, prefix + "Address", this.Address);
-        this.setParamSimple(map, prefix + "Action", this.Action);
-        this.setParamSimple(map, prefix + "StartTime", this.StartTime);
+        this.setParamSimple(map, prefix + "Domain", this.Domain);
         this.setParamSimple(map, prefix + "EndTime", this.EndTime);
-        this.setParamSimple(map, prefix + "IgnoreReason", this.IgnoreReason);
-        this.setParamSimple(map, prefix + "Source", this.Source);
-        this.setParamSimple(map, prefix + "UniqueId", this.UniqueId);
-        this.setParamSimple(map, prefix + "MatchTimes", this.MatchTimes);
-        this.setParamSimple(map, prefix + "Country", this.Country);
-        this.setParamSimple(map, prefix + "Comment", this.Comment);
-        this.setParamSimple(map, prefix + "LastHitTime", this.LastHitTime);
-        this.setParamObj(map, prefix + "CustomRule.", this.CustomRule);
+        this.setParamSimple(map, prefix + "EventName", this.EventName);
         this.setParamSimple(map, prefix + "FwType", this.FwType);
+        this.setParamSimple(map, prefix + "IP", this.IP);
+        this.setParamSimple(map, prefix + "IgnoreReason", this.IgnoreReason);
+        this.setParamSimple(map, prefix + "Ioc", this.Ioc);
+        this.setParamSimple(map, prefix + "IocInfo", this.IocInfo);
+        this.setParamSimple(map, prefix + "IocName", this.IocName);
+        this.setParamSimple(map, prefix + "LastHitTime", this.LastHitTime);
+        this.setParamSimple(map, prefix + "Level", this.Level);
+        this.setParamSimple(map, prefix + "MatchTimes", this.MatchTimes);
+        this.setParamSimple(map, prefix + "Protocol", this.Protocol);
+        this.setParamSimple(map, prefix + "RuleType", this.RuleType);
+        this.setParamSimple(map, prefix + "Source", this.Source);
+        this.setParamSimple(map, prefix + "StartTime", this.StartTime);
+        this.setParamSimple(map, prefix + "UniqueId", this.UniqueId);
 
     }
 }

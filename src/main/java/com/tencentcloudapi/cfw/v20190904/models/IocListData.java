@@ -24,13 +24,6 @@ import java.util.HashMap;
 public class IocListData extends AbstractModel {
 
     /**
-    * 待处置IP地址，IP/Domain字段二选一
-    */
-    @SerializedName("IP")
-    @Expose
-    private String IP;
-
-    /**
     * 只能为0或者1   0代表出站 1代表入站
     */
     @SerializedName("Direction")
@@ -38,27 +31,18 @@ public class IocListData extends AbstractModel {
     private Long Direction;
 
     /**
+    * 待处置IP地址，IP/Domain字段二选一
+    */
+    @SerializedName("IP")
+    @Expose
+    private String IP;
+
+    /**
     * 待处置域名，IP/Domain字段二选一
     */
     @SerializedName("Domain")
     @Expose
     private String Domain;
-
-    /**
-     * Get 待处置IP地址，IP/Domain字段二选一 
-     * @return IP 待处置IP地址，IP/Domain字段二选一
-     */
-    public String getIP() {
-        return this.IP;
-    }
-
-    /**
-     * Set 待处置IP地址，IP/Domain字段二选一
-     * @param IP 待处置IP地址，IP/Domain字段二选一
-     */
-    public void setIP(String IP) {
-        this.IP = IP;
-    }
 
     /**
      * Get 只能为0或者1   0代表出站 1代表入站 
@@ -74,6 +58,22 @@ public class IocListData extends AbstractModel {
      */
     public void setDirection(Long Direction) {
         this.Direction = Direction;
+    }
+
+    /**
+     * Get 待处置IP地址，IP/Domain字段二选一 
+     * @return IP 待处置IP地址，IP/Domain字段二选一
+     */
+    public String getIP() {
+        return this.IP;
+    }
+
+    /**
+     * Set 待处置IP地址，IP/Domain字段二选一
+     * @param IP 待处置IP地址，IP/Domain字段二选一
+     */
+    public void setIP(String IP) {
+        this.IP = IP;
     }
 
     /**
@@ -100,11 +100,11 @@ public class IocListData extends AbstractModel {
      *       and any explicit key, i.e Foo, set via .setFoo("value") will be a deep copy.
      */
     public IocListData(IocListData source) {
-        if (source.IP != null) {
-            this.IP = new String(source.IP);
-        }
         if (source.Direction != null) {
             this.Direction = new Long(source.Direction);
+        }
+        if (source.IP != null) {
+            this.IP = new String(source.IP);
         }
         if (source.Domain != null) {
             this.Domain = new String(source.Domain);
@@ -116,8 +116,8 @@ public class IocListData extends AbstractModel {
      * Internal implementation, normal users should not use it.
      */
     public void toMap(HashMap<String, String> map, String prefix) {
-        this.setParamSimple(map, prefix + "IP", this.IP);
         this.setParamSimple(map, prefix + "Direction", this.Direction);
+        this.setParamSimple(map, prefix + "IP", this.IP);
         this.setParamSimple(map, prefix + "Domain", this.Domain);
 
     }

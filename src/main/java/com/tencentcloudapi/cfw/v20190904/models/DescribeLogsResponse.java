@@ -24,18 +24,18 @@ import java.util.HashMap;
 public class DescribeLogsResponse extends AbstractModel {
 
     /**
+    * 七层协议，NTA日志有效
+    */
+    @SerializedName("AppProtocolList")
+    @Expose
+    private String [] AppProtocolList;
+
+    /**
     * 日志列表
     */
     @SerializedName("Data")
     @Expose
     private String Data;
-
-    /**
-    * 总条数
-    */
-    @SerializedName("Total")
-    @Expose
-    private Long Total;
 
     /**
     * 返回状态码 0 成功 非0不成功
@@ -52,11 +52,11 @@ public class DescribeLogsResponse extends AbstractModel {
     private String ReturnMsg;
 
     /**
-    * 七层协议，NTA日志有效
+    * 总条数
     */
-    @SerializedName("AppProtocolList")
+    @SerializedName("Total")
     @Expose
-    private String [] AppProtocolList;
+    private Long Total;
 
     /**
     * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
@@ -64,6 +64,22 @@ public class DescribeLogsResponse extends AbstractModel {
     @SerializedName("RequestId")
     @Expose
     private String RequestId;
+
+    /**
+     * Get 七层协议，NTA日志有效 
+     * @return AppProtocolList 七层协议，NTA日志有效
+     */
+    public String [] getAppProtocolList() {
+        return this.AppProtocolList;
+    }
+
+    /**
+     * Set 七层协议，NTA日志有效
+     * @param AppProtocolList 七层协议，NTA日志有效
+     */
+    public void setAppProtocolList(String [] AppProtocolList) {
+        this.AppProtocolList = AppProtocolList;
+    }
 
     /**
      * Get 日志列表 
@@ -79,22 +95,6 @@ public class DescribeLogsResponse extends AbstractModel {
      */
     public void setData(String Data) {
         this.Data = Data;
-    }
-
-    /**
-     * Get 总条数 
-     * @return Total 总条数
-     */
-    public Long getTotal() {
-        return this.Total;
-    }
-
-    /**
-     * Set 总条数
-     * @param Total 总条数
-     */
-    public void setTotal(Long Total) {
-        this.Total = Total;
     }
 
     /**
@@ -130,19 +130,19 @@ public class DescribeLogsResponse extends AbstractModel {
     }
 
     /**
-     * Get 七层协议，NTA日志有效 
-     * @return AppProtocolList 七层协议，NTA日志有效
+     * Get 总条数 
+     * @return Total 总条数
      */
-    public String [] getAppProtocolList() {
-        return this.AppProtocolList;
+    public Long getTotal() {
+        return this.Total;
     }
 
     /**
-     * Set 七层协议，NTA日志有效
-     * @param AppProtocolList 七层协议，NTA日志有效
+     * Set 总条数
+     * @param Total 总条数
      */
-    public void setAppProtocolList(String [] AppProtocolList) {
-        this.AppProtocolList = AppProtocolList;
+    public void setTotal(Long Total) {
+        this.Total = Total;
     }
 
     /**
@@ -169,11 +169,14 @@ public class DescribeLogsResponse extends AbstractModel {
      *       and any explicit key, i.e Foo, set via .setFoo("value") will be a deep copy.
      */
     public DescribeLogsResponse(DescribeLogsResponse source) {
+        if (source.AppProtocolList != null) {
+            this.AppProtocolList = new String[source.AppProtocolList.length];
+            for (int i = 0; i < source.AppProtocolList.length; i++) {
+                this.AppProtocolList[i] = new String(source.AppProtocolList[i]);
+            }
+        }
         if (source.Data != null) {
             this.Data = new String(source.Data);
-        }
-        if (source.Total != null) {
-            this.Total = new Long(source.Total);
         }
         if (source.ReturnCode != null) {
             this.ReturnCode = new Long(source.ReturnCode);
@@ -181,11 +184,8 @@ public class DescribeLogsResponse extends AbstractModel {
         if (source.ReturnMsg != null) {
             this.ReturnMsg = new String(source.ReturnMsg);
         }
-        if (source.AppProtocolList != null) {
-            this.AppProtocolList = new String[source.AppProtocolList.length];
-            for (int i = 0; i < source.AppProtocolList.length; i++) {
-                this.AppProtocolList[i] = new String(source.AppProtocolList[i]);
-            }
+        if (source.Total != null) {
+            this.Total = new Long(source.Total);
         }
         if (source.RequestId != null) {
             this.RequestId = new String(source.RequestId);
@@ -197,11 +197,11 @@ public class DescribeLogsResponse extends AbstractModel {
      * Internal implementation, normal users should not use it.
      */
     public void toMap(HashMap<String, String> map, String prefix) {
+        this.setParamArraySimple(map, prefix + "AppProtocolList.", this.AppProtocolList);
         this.setParamSimple(map, prefix + "Data", this.Data);
-        this.setParamSimple(map, prefix + "Total", this.Total);
         this.setParamSimple(map, prefix + "ReturnCode", this.ReturnCode);
         this.setParamSimple(map, prefix + "ReturnMsg", this.ReturnMsg);
-        this.setParamArraySimple(map, prefix + "AppProtocolList.", this.AppProtocolList);
+        this.setParamSimple(map, prefix + "Total", this.Total);
         this.setParamSimple(map, prefix + "RequestId", this.RequestId);
 
     }

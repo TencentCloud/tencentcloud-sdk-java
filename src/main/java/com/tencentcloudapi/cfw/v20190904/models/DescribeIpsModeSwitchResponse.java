@@ -24,7 +24,7 @@ import java.util.HashMap;
 public class DescribeIpsModeSwitchResponse extends AbstractModel {
 
     /**
-    * // Mode 取值校验：0-观察模式, 1-拦截模式, 2-严格模式
+    * 入侵防御防护模式信息
     */
     @SerializedName("Data")
     @Expose
@@ -52,16 +52,16 @@ public class DescribeIpsModeSwitchResponse extends AbstractModel {
     private String RequestId;
 
     /**
-     * Get // Mode 取值校验：0-观察模式, 1-拦截模式, 2-严格模式 
-     * @return Data // Mode 取值校验：0-观察模式, 1-拦截模式, 2-严格模式
+     * Get 入侵防御防护模式信息 
+     * @return Data 入侵防御防护模式信息
      */
     public ModeInfo getData() {
         return this.Data;
     }
 
     /**
-     * Set // Mode 取值校验：0-观察模式, 1-拦截模式, 2-严格模式
-     * @param Data // Mode 取值校验：0-观察模式, 1-拦截模式, 2-严格模式
+     * Set 入侵防御防护模式信息
+     * @param Data 入侵防御防护模式信息
      */
     public void setData(ModeInfo Data) {
         this.Data = Data;

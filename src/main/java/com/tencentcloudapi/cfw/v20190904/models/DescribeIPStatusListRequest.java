@@ -24,23 +24,23 @@ import java.util.HashMap;
 public class DescribeIPStatusListRequest extends AbstractModel {
 
     /**
-    * 资产Id
+    * 待查询防护状态的公网 IP 地址列表
     */
     @SerializedName("IPList")
     @Expose
     private String [] IPList;
 
     /**
-     * Get 资产Id 
-     * @return IPList 资产Id
+     * Get 待查询防护状态的公网 IP 地址列表 
+     * @return IPList 待查询防护状态的公网 IP 地址列表
      */
     public String [] getIPList() {
         return this.IPList;
     }
 
     /**
-     * Set 资产Id
-     * @param IPList 资产Id
+     * Set 待查询防护状态的公网 IP 地址列表
+     * @param IPList 待查询防护状态的公网 IP 地址列表
      */
     public void setIPList(String [] IPList) {
         this.IPList = IPList;

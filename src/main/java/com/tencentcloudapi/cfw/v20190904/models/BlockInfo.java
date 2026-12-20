@@ -24,27 +24,6 @@ import java.util.HashMap;
 public class BlockInfo extends AbstractModel {
 
     /**
-    * 源IP
-    */
-    @SerializedName("SrcIP")
-    @Expose
-    private String SrcIP;
-
-    /**
-    * 目的ip
-    */
-    @SerializedName("DstIP")
-    @Expose
-    private String DstIP;
-
-    /**
-    * 端口
-    */
-    @SerializedName("DstPort")
-    @Expose
-    private String DstPort;
-
-    /**
     * appid信息
     */
     @SerializedName("AppID")
@@ -66,81 +45,11 @@ public class BlockInfo extends AbstractModel {
     private String AssetName;
 
     /**
-    * 地域
-    */
-    @SerializedName("Zone")
-    @Expose
-    private String Zone;
-
-    /**
-    * 最晚时间
-    */
-    @SerializedName("MaxDate")
-    @Expose
-    private String MaxDate;
-
-    /**
-    * 最近时间
-    */
-    @SerializedName("MinDate")
-    @Expose
-    private String MinDate;
-
-    /**
-    * 方向  1入站 0出战
-    */
-    @SerializedName("Direction")
-    @Expose
-    private Long Direction;
-
-    /**
-    * 来源  1拦截列表，2虚拟补丁，3威胁情报，4基础防御
-    */
-    @SerializedName("BlockSource")
-    @Expose
-    private Long BlockSource;
-
-    /**
-    * 国加
-    */
-    @SerializedName("Country")
-    @Expose
-    private String Country;
-
-    /**
-    * 次数
-    */
-    @SerializedName("Count")
-    @Expose
-    private Long Count;
-
-    /**
     * 拦截频率
     */
     @SerializedName("AvgCount")
     @Expose
     private Float AvgCount;
-
-    /**
-    * 置顶位
-    */
-    @SerializedName("IsTop")
-    @Expose
-    private Long IsTop;
-
-    /**
-    * 记录唯一标识
-    */
-    @SerializedName("UniqueId")
-    @Expose
-    private String UniqueId;
-
-    /**
-    * 1是 0不是
-    */
-    @SerializedName("ByPass")
-    @Expose
-    private Long ByPass;
 
     /**
     * 1是 0不是
@@ -150,18 +59,47 @@ public class BlockInfo extends AbstractModel {
     private Long Block;
 
     /**
-    * 1是 0不是
+    * 来源  1拦截列表，2虚拟补丁，3威胁情报，4基础防御
     */
-    @SerializedName("Ignore")
+    @SerializedName("BlockSource")
     @Expose
-    private Long Ignore;
+    private Long BlockSource;
 
     /**
-    * WhiteTag信息
+    * 1是 0不是
     */
-    @SerializedName("WhiteTag")
+    @SerializedName("ByPass")
     @Expose
-    private String WhiteTag;
+    private Long ByPass;
+
+    /**
+    * 次数
+    */
+    @SerializedName("Count")
+    @Expose
+    private Long Count;
+
+    /**
+    * 国家
+    */
+    @SerializedName("Country")
+    @Expose
+    private String Country;
+
+    /**
+    * 方向 1入站 0出站
+    */
+    @SerializedName("Direction")
+    @Expose
+    private Long Direction;
+
+    /**
+    * 域名
+注意：此字段可能返回 null，表示取不到有效值。
+    */
+    @SerializedName("Domain")
+    @Expose
+    private String Domain;
 
     /**
     * vpc间防火墙日志，目的资产id
@@ -180,20 +118,18 @@ public class BlockInfo extends AbstractModel {
     private String DstAssetName;
 
     /**
-    * vpc间防火墙日志，源VPC id
-注意：此字段可能返回 null，表示取不到有效值。
+    * 目的ip
     */
-    @SerializedName("SrcVpc")
+    @SerializedName("DstIP")
     @Expose
-    private String SrcVpc;
+    private String DstIP;
 
     /**
-    * vpc间防火墙日志，源VPC名称
-注意：此字段可能返回 null，表示取不到有效值。
+    * 端口
     */
-    @SerializedName("SrcVpcName")
+    @SerializedName("DstPort")
     @Expose
-    private String SrcVpcName;
+    private String DstPort;
 
     /**
     * vpc间防火墙日志，目的VPC id
@@ -228,12 +164,25 @@ public class BlockInfo extends AbstractModel {
     private String EdgeName;
 
     /**
-    * 日志来源 move：vpc间防火墙
-注意：此字段可能返回 null，表示取不到有效值。
+    * 是否加入隔离列表，1是 0不是
     */
-    @SerializedName("LogSource")
+    @SerializedName("Hide")
     @Expose
-    private String LogSource;
+    private Long Hide;
+
+    /**
+    * 1是 0不是
+    */
+    @SerializedName("Ignore")
+    @Expose
+    private Long Ignore;
+
+    /**
+    * 置顶位
+    */
+    @SerializedName("IsTop")
+    @Expose
+    private Long IsTop;
 
     /**
     * 是否加入隔离列表，1是 0不是
@@ -244,67 +193,70 @@ public class BlockInfo extends AbstractModel {
     private Long Isolate;
 
     /**
-    * 是否加入隔离列表，1是 0不是
-    */
-    @SerializedName("Hide")
-    @Expose
-    private Long Hide;
-
-    /**
-    * 域名
+    * 日志来源 move：vpc间防火墙
 注意：此字段可能返回 null，表示取不到有效值。
     */
-    @SerializedName("Domain")
+    @SerializedName("LogSource")
     @Expose
-    private String Domain;
+    private String LogSource;
 
     /**
-     * Get 源IP 
-     * @return SrcIP 源IP
-     */
-    public String getSrcIP() {
-        return this.SrcIP;
-    }
+    * 最晚时间
+    */
+    @SerializedName("MaxDate")
+    @Expose
+    private String MaxDate;
 
     /**
-     * Set 源IP
-     * @param SrcIP 源IP
-     */
-    public void setSrcIP(String SrcIP) {
-        this.SrcIP = SrcIP;
-    }
+    * 最近时间
+    */
+    @SerializedName("MinDate")
+    @Expose
+    private String MinDate;
 
     /**
-     * Get 目的ip 
-     * @return DstIP 目的ip
-     */
-    public String getDstIP() {
-        return this.DstIP;
-    }
+    * 源IP
+    */
+    @SerializedName("SrcIP")
+    @Expose
+    private String SrcIP;
 
     /**
-     * Set 目的ip
-     * @param DstIP 目的ip
-     */
-    public void setDstIP(String DstIP) {
-        this.DstIP = DstIP;
-    }
+    * vpc间防火墙日志，源VPC id
+注意：此字段可能返回 null，表示取不到有效值。
+    */
+    @SerializedName("SrcVpc")
+    @Expose
+    private String SrcVpc;
 
     /**
-     * Get 端口 
-     * @return DstPort 端口
-     */
-    public String getDstPort() {
-        return this.DstPort;
-    }
+    * vpc间防火墙日志，源VPC名称
+注意：此字段可能返回 null，表示取不到有效值。
+    */
+    @SerializedName("SrcVpcName")
+    @Expose
+    private String SrcVpcName;
 
     /**
-     * Set 端口
-     * @param DstPort 端口
-     */
-    public void setDstPort(String DstPort) {
-        this.DstPort = DstPort;
-    }
+    * 记录唯一标识
+    */
+    @SerializedName("UniqueId")
+    @Expose
+    private String UniqueId;
+
+    /**
+    * WhiteTag信息
+    */
+    @SerializedName("WhiteTag")
+    @Expose
+    private String WhiteTag;
+
+    /**
+    * 地域
+    */
+    @SerializedName("Zone")
+    @Expose
+    private String Zone;
 
     /**
      * Get appid信息 
@@ -355,118 +307,6 @@ public class BlockInfo extends AbstractModel {
     }
 
     /**
-     * Get 地域 
-     * @return Zone 地域
-     */
-    public String getZone() {
-        return this.Zone;
-    }
-
-    /**
-     * Set 地域
-     * @param Zone 地域
-     */
-    public void setZone(String Zone) {
-        this.Zone = Zone;
-    }
-
-    /**
-     * Get 最晚时间 
-     * @return MaxDate 最晚时间
-     */
-    public String getMaxDate() {
-        return this.MaxDate;
-    }
-
-    /**
-     * Set 最晚时间
-     * @param MaxDate 最晚时间
-     */
-    public void setMaxDate(String MaxDate) {
-        this.MaxDate = MaxDate;
-    }
-
-    /**
-     * Get 最近时间 
-     * @return MinDate 最近时间
-     */
-    public String getMinDate() {
-        return this.MinDate;
-    }
-
-    /**
-     * Set 最近时间
-     * @param MinDate 最近时间
-     */
-    public void setMinDate(String MinDate) {
-        this.MinDate = MinDate;
-    }
-
-    /**
-     * Get 方向  1入站 0出战 
-     * @return Direction 方向  1入站 0出战
-     */
-    public Long getDirection() {
-        return this.Direction;
-    }
-
-    /**
-     * Set 方向  1入站 0出战
-     * @param Direction 方向  1入站 0出战
-     */
-    public void setDirection(Long Direction) {
-        this.Direction = Direction;
-    }
-
-    /**
-     * Get 来源  1拦截列表，2虚拟补丁，3威胁情报，4基础防御 
-     * @return BlockSource 来源  1拦截列表，2虚拟补丁，3威胁情报，4基础防御
-     */
-    public Long getBlockSource() {
-        return this.BlockSource;
-    }
-
-    /**
-     * Set 来源  1拦截列表，2虚拟补丁，3威胁情报，4基础防御
-     * @param BlockSource 来源  1拦截列表，2虚拟补丁，3威胁情报，4基础防御
-     */
-    public void setBlockSource(Long BlockSource) {
-        this.BlockSource = BlockSource;
-    }
-
-    /**
-     * Get 国加 
-     * @return Country 国加
-     */
-    public String getCountry() {
-        return this.Country;
-    }
-
-    /**
-     * Set 国加
-     * @param Country 国加
-     */
-    public void setCountry(String Country) {
-        this.Country = Country;
-    }
-
-    /**
-     * Get 次数 
-     * @return Count 次数
-     */
-    public Long getCount() {
-        return this.Count;
-    }
-
-    /**
-     * Set 次数
-     * @param Count 次数
-     */
-    public void setCount(Long Count) {
-        this.Count = Count;
-    }
-
-    /**
      * Get 拦截频率 
      * @return AvgCount 拦截频率
      */
@@ -480,54 +320,6 @@ public class BlockInfo extends AbstractModel {
      */
     public void setAvgCount(Float AvgCount) {
         this.AvgCount = AvgCount;
-    }
-
-    /**
-     * Get 置顶位 
-     * @return IsTop 置顶位
-     */
-    public Long getIsTop() {
-        return this.IsTop;
-    }
-
-    /**
-     * Set 置顶位
-     * @param IsTop 置顶位
-     */
-    public void setIsTop(Long IsTop) {
-        this.IsTop = IsTop;
-    }
-
-    /**
-     * Get 记录唯一标识 
-     * @return UniqueId 记录唯一标识
-     */
-    public String getUniqueId() {
-        return this.UniqueId;
-    }
-
-    /**
-     * Set 记录唯一标识
-     * @param UniqueId 记录唯一标识
-     */
-    public void setUniqueId(String UniqueId) {
-        this.UniqueId = UniqueId;
-    }
-
-    /**
-     * Get 1是 0不是 
-     * @return ByPass 1是 0不是
-     */
-    public Long getByPass() {
-        return this.ByPass;
-    }
-
-    /**
-     * Set 1是 0不是
-     * @param ByPass 1是 0不是
-     */
-    public void setByPass(Long ByPass) {
-        this.ByPass = ByPass;
     }
 
     /**
@@ -547,35 +339,103 @@ public class BlockInfo extends AbstractModel {
     }
 
     /**
-     * Get 1是 0不是 
-     * @return Ignore 1是 0不是
+     * Get 来源  1拦截列表，2虚拟补丁，3威胁情报，4基础防御 
+     * @return BlockSource 来源  1拦截列表，2虚拟补丁，3威胁情报，4基础防御
      */
-    public Long getIgnore() {
-        return this.Ignore;
+    public Long getBlockSource() {
+        return this.BlockSource;
+    }
+
+    /**
+     * Set 来源  1拦截列表，2虚拟补丁，3威胁情报，4基础防御
+     * @param BlockSource 来源  1拦截列表，2虚拟补丁，3威胁情报，4基础防御
+     */
+    public void setBlockSource(Long BlockSource) {
+        this.BlockSource = BlockSource;
+    }
+
+    /**
+     * Get 1是 0不是 
+     * @return ByPass 1是 0不是
+     */
+    public Long getByPass() {
+        return this.ByPass;
     }
 
     /**
      * Set 1是 0不是
-     * @param Ignore 1是 0不是
+     * @param ByPass 1是 0不是
      */
-    public void setIgnore(Long Ignore) {
-        this.Ignore = Ignore;
+    public void setByPass(Long ByPass) {
+        this.ByPass = ByPass;
     }
 
     /**
-     * Get WhiteTag信息 
-     * @return WhiteTag WhiteTag信息
+     * Get 次数 
+     * @return Count 次数
      */
-    public String getWhiteTag() {
-        return this.WhiteTag;
+    public Long getCount() {
+        return this.Count;
     }
 
     /**
-     * Set WhiteTag信息
-     * @param WhiteTag WhiteTag信息
+     * Set 次数
+     * @param Count 次数
      */
-    public void setWhiteTag(String WhiteTag) {
-        this.WhiteTag = WhiteTag;
+    public void setCount(Long Count) {
+        this.Count = Count;
+    }
+
+    /**
+     * Get 国家 
+     * @return Country 国家
+     */
+    public String getCountry() {
+        return this.Country;
+    }
+
+    /**
+     * Set 国家
+     * @param Country 国家
+     */
+    public void setCountry(String Country) {
+        this.Country = Country;
+    }
+
+    /**
+     * Get 方向 1入站 0出站 
+     * @return Direction 方向 1入站 0出站
+     */
+    public Long getDirection() {
+        return this.Direction;
+    }
+
+    /**
+     * Set 方向 1入站 0出站
+     * @param Direction 方向 1入站 0出站
+     */
+    public void setDirection(Long Direction) {
+        this.Direction = Direction;
+    }
+
+    /**
+     * Get 域名
+注意：此字段可能返回 null，表示取不到有效值。 
+     * @return Domain 域名
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public String getDomain() {
+        return this.Domain;
+    }
+
+    /**
+     * Set 域名
+注意：此字段可能返回 null，表示取不到有效值。
+     * @param Domain 域名
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public void setDomain(String Domain) {
+        this.Domain = Domain;
     }
 
     /**
@@ -619,43 +479,35 @@ public class BlockInfo extends AbstractModel {
     }
 
     /**
-     * Get vpc间防火墙日志，源VPC id
-注意：此字段可能返回 null，表示取不到有效值。 
-     * @return SrcVpc vpc间防火墙日志，源VPC id
-注意：此字段可能返回 null，表示取不到有效值。
+     * Get 目的ip 
+     * @return DstIP 目的ip
      */
-    public String getSrcVpc() {
-        return this.SrcVpc;
+    public String getDstIP() {
+        return this.DstIP;
     }
 
     /**
-     * Set vpc间防火墙日志，源VPC id
-注意：此字段可能返回 null，表示取不到有效值。
-     * @param SrcVpc vpc间防火墙日志，源VPC id
-注意：此字段可能返回 null，表示取不到有效值。
+     * Set 目的ip
+     * @param DstIP 目的ip
      */
-    public void setSrcVpc(String SrcVpc) {
-        this.SrcVpc = SrcVpc;
+    public void setDstIP(String DstIP) {
+        this.DstIP = DstIP;
     }
 
     /**
-     * Get vpc间防火墙日志，源VPC名称
-注意：此字段可能返回 null，表示取不到有效值。 
-     * @return SrcVpcName vpc间防火墙日志，源VPC名称
-注意：此字段可能返回 null，表示取不到有效值。
+     * Get 端口 
+     * @return DstPort 端口
      */
-    public String getSrcVpcName() {
-        return this.SrcVpcName;
+    public String getDstPort() {
+        return this.DstPort;
     }
 
     /**
-     * Set vpc间防火墙日志，源VPC名称
-注意：此字段可能返回 null，表示取不到有效值。
-     * @param SrcVpcName vpc间防火墙日志，源VPC名称
-注意：此字段可能返回 null，表示取不到有效值。
+     * Set 端口
+     * @param DstPort 端口
      */
-    public void setSrcVpcName(String SrcVpcName) {
-        this.SrcVpcName = SrcVpcName;
+    public void setDstPort(String DstPort) {
+        this.DstPort = DstPort;
     }
 
     /**
@@ -739,23 +591,51 @@ public class BlockInfo extends AbstractModel {
     }
 
     /**
-     * Get 日志来源 move：vpc间防火墙
-注意：此字段可能返回 null，表示取不到有效值。 
-     * @return LogSource 日志来源 move：vpc间防火墙
-注意：此字段可能返回 null，表示取不到有效值。
+     * Get 是否加入隔离列表，1是 0不是 
+     * @return Hide 是否加入隔离列表，1是 0不是
      */
-    public String getLogSource() {
-        return this.LogSource;
+    public Long getHide() {
+        return this.Hide;
     }
 
     /**
-     * Set 日志来源 move：vpc间防火墙
-注意：此字段可能返回 null，表示取不到有效值。
-     * @param LogSource 日志来源 move：vpc间防火墙
-注意：此字段可能返回 null，表示取不到有效值。
+     * Set 是否加入隔离列表，1是 0不是
+     * @param Hide 是否加入隔离列表，1是 0不是
      */
-    public void setLogSource(String LogSource) {
-        this.LogSource = LogSource;
+    public void setHide(Long Hide) {
+        this.Hide = Hide;
+    }
+
+    /**
+     * Get 1是 0不是 
+     * @return Ignore 1是 0不是
+     */
+    public Long getIgnore() {
+        return this.Ignore;
+    }
+
+    /**
+     * Set 1是 0不是
+     * @param Ignore 1是 0不是
+     */
+    public void setIgnore(Long Ignore) {
+        this.Ignore = Ignore;
+    }
+
+    /**
+     * Get 置顶位 
+     * @return IsTop 置顶位
+     */
+    public Long getIsTop() {
+        return this.IsTop;
+    }
+
+    /**
+     * Set 置顶位
+     * @param IsTop 置顶位
+     */
+    public void setIsTop(Long IsTop) {
+        this.IsTop = IsTop;
     }
 
     /**
@@ -779,39 +659,159 @@ public class BlockInfo extends AbstractModel {
     }
 
     /**
-     * Get 是否加入隔离列表，1是 0不是 
-     * @return Hide 是否加入隔离列表，1是 0不是
-     */
-    public Long getHide() {
-        return this.Hide;
-    }
-
-    /**
-     * Set 是否加入隔离列表，1是 0不是
-     * @param Hide 是否加入隔离列表，1是 0不是
-     */
-    public void setHide(Long Hide) {
-        this.Hide = Hide;
-    }
-
-    /**
-     * Get 域名
+     * Get 日志来源 move：vpc间防火墙
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return Domain 域名
+     * @return LogSource 日志来源 move：vpc间防火墙
 注意：此字段可能返回 null，表示取不到有效值。
      */
-    public String getDomain() {
-        return this.Domain;
+    public String getLogSource() {
+        return this.LogSource;
     }
 
     /**
-     * Set 域名
+     * Set 日志来源 move：vpc间防火墙
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param Domain 域名
+     * @param LogSource 日志来源 move：vpc间防火墙
 注意：此字段可能返回 null，表示取不到有效值。
      */
-    public void setDomain(String Domain) {
-        this.Domain = Domain;
+    public void setLogSource(String LogSource) {
+        this.LogSource = LogSource;
+    }
+
+    /**
+     * Get 最晚时间 
+     * @return MaxDate 最晚时间
+     */
+    public String getMaxDate() {
+        return this.MaxDate;
+    }
+
+    /**
+     * Set 最晚时间
+     * @param MaxDate 最晚时间
+     */
+    public void setMaxDate(String MaxDate) {
+        this.MaxDate = MaxDate;
+    }
+
+    /**
+     * Get 最近时间 
+     * @return MinDate 最近时间
+     */
+    public String getMinDate() {
+        return this.MinDate;
+    }
+
+    /**
+     * Set 最近时间
+     * @param MinDate 最近时间
+     */
+    public void setMinDate(String MinDate) {
+        this.MinDate = MinDate;
+    }
+
+    /**
+     * Get 源IP 
+     * @return SrcIP 源IP
+     */
+    public String getSrcIP() {
+        return this.SrcIP;
+    }
+
+    /**
+     * Set 源IP
+     * @param SrcIP 源IP
+     */
+    public void setSrcIP(String SrcIP) {
+        this.SrcIP = SrcIP;
+    }
+
+    /**
+     * Get vpc间防火墙日志，源VPC id
+注意：此字段可能返回 null，表示取不到有效值。 
+     * @return SrcVpc vpc间防火墙日志，源VPC id
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public String getSrcVpc() {
+        return this.SrcVpc;
+    }
+
+    /**
+     * Set vpc间防火墙日志，源VPC id
+注意：此字段可能返回 null，表示取不到有效值。
+     * @param SrcVpc vpc间防火墙日志，源VPC id
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public void setSrcVpc(String SrcVpc) {
+        this.SrcVpc = SrcVpc;
+    }
+
+    /**
+     * Get vpc间防火墙日志，源VPC名称
+注意：此字段可能返回 null，表示取不到有效值。 
+     * @return SrcVpcName vpc间防火墙日志，源VPC名称
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public String getSrcVpcName() {
+        return this.SrcVpcName;
+    }
+
+    /**
+     * Set vpc间防火墙日志，源VPC名称
+注意：此字段可能返回 null，表示取不到有效值。
+     * @param SrcVpcName vpc间防火墙日志，源VPC名称
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public void setSrcVpcName(String SrcVpcName) {
+        this.SrcVpcName = SrcVpcName;
+    }
+
+    /**
+     * Get 记录唯一标识 
+     * @return UniqueId 记录唯一标识
+     */
+    public String getUniqueId() {
+        return this.UniqueId;
+    }
+
+    /**
+     * Set 记录唯一标识
+     * @param UniqueId 记录唯一标识
+     */
+    public void setUniqueId(String UniqueId) {
+        this.UniqueId = UniqueId;
+    }
+
+    /**
+     * Get WhiteTag信息 
+     * @return WhiteTag WhiteTag信息
+     */
+    public String getWhiteTag() {
+        return this.WhiteTag;
+    }
+
+    /**
+     * Set WhiteTag信息
+     * @param WhiteTag WhiteTag信息
+     */
+    public void setWhiteTag(String WhiteTag) {
+        this.WhiteTag = WhiteTag;
+    }
+
+    /**
+     * Get 地域 
+     * @return Zone 地域
+     */
+    public String getZone() {
+        return this.Zone;
+    }
+
+    /**
+     * Set 地域
+     * @param Zone 地域
+     */
+    public void setZone(String Zone) {
+        this.Zone = Zone;
     }
 
     public BlockInfo() {
@@ -822,15 +822,6 @@ public class BlockInfo extends AbstractModel {
      *       and any explicit key, i.e Foo, set via .setFoo("value") will be a deep copy.
      */
     public BlockInfo(BlockInfo source) {
-        if (source.SrcIP != null) {
-            this.SrcIP = new String(source.SrcIP);
-        }
-        if (source.DstIP != null) {
-            this.DstIP = new String(source.DstIP);
-        }
-        if (source.DstPort != null) {
-            this.DstPort = new String(source.DstPort);
-        }
         if (source.AppID != null) {
             this.AppID = new String(source.AppID);
         }
@@ -840,47 +831,29 @@ public class BlockInfo extends AbstractModel {
         if (source.AssetName != null) {
             this.AssetName = new String(source.AssetName);
         }
-        if (source.Zone != null) {
-            this.Zone = new String(source.Zone);
-        }
-        if (source.MaxDate != null) {
-            this.MaxDate = new String(source.MaxDate);
-        }
-        if (source.MinDate != null) {
-            this.MinDate = new String(source.MinDate);
-        }
-        if (source.Direction != null) {
-            this.Direction = new Long(source.Direction);
-        }
-        if (source.BlockSource != null) {
-            this.BlockSource = new Long(source.BlockSource);
-        }
-        if (source.Country != null) {
-            this.Country = new String(source.Country);
-        }
-        if (source.Count != null) {
-            this.Count = new Long(source.Count);
-        }
         if (source.AvgCount != null) {
             this.AvgCount = new Float(source.AvgCount);
-        }
-        if (source.IsTop != null) {
-            this.IsTop = new Long(source.IsTop);
-        }
-        if (source.UniqueId != null) {
-            this.UniqueId = new String(source.UniqueId);
-        }
-        if (source.ByPass != null) {
-            this.ByPass = new Long(source.ByPass);
         }
         if (source.Block != null) {
             this.Block = new Long(source.Block);
         }
-        if (source.Ignore != null) {
-            this.Ignore = new Long(source.Ignore);
+        if (source.BlockSource != null) {
+            this.BlockSource = new Long(source.BlockSource);
         }
-        if (source.WhiteTag != null) {
-            this.WhiteTag = new String(source.WhiteTag);
+        if (source.ByPass != null) {
+            this.ByPass = new Long(source.ByPass);
+        }
+        if (source.Count != null) {
+            this.Count = new Long(source.Count);
+        }
+        if (source.Country != null) {
+            this.Country = new String(source.Country);
+        }
+        if (source.Direction != null) {
+            this.Direction = new Long(source.Direction);
+        }
+        if (source.Domain != null) {
+            this.Domain = new String(source.Domain);
         }
         if (source.DstAssetId != null) {
             this.DstAssetId = new String(source.DstAssetId);
@@ -888,11 +861,11 @@ public class BlockInfo extends AbstractModel {
         if (source.DstAssetName != null) {
             this.DstAssetName = new String(source.DstAssetName);
         }
-        if (source.SrcVpc != null) {
-            this.SrcVpc = new String(source.SrcVpc);
+        if (source.DstIP != null) {
+            this.DstIP = new String(source.DstIP);
         }
-        if (source.SrcVpcName != null) {
-            this.SrcVpcName = new String(source.SrcVpcName);
+        if (source.DstPort != null) {
+            this.DstPort = new String(source.DstPort);
         }
         if (source.DstVpc != null) {
             this.DstVpc = new String(source.DstVpc);
@@ -906,17 +879,44 @@ public class BlockInfo extends AbstractModel {
         if (source.EdgeName != null) {
             this.EdgeName = new String(source.EdgeName);
         }
-        if (source.LogSource != null) {
-            this.LogSource = new String(source.LogSource);
+        if (source.Hide != null) {
+            this.Hide = new Long(source.Hide);
+        }
+        if (source.Ignore != null) {
+            this.Ignore = new Long(source.Ignore);
+        }
+        if (source.IsTop != null) {
+            this.IsTop = new Long(source.IsTop);
         }
         if (source.Isolate != null) {
             this.Isolate = new Long(source.Isolate);
         }
-        if (source.Hide != null) {
-            this.Hide = new Long(source.Hide);
+        if (source.LogSource != null) {
+            this.LogSource = new String(source.LogSource);
         }
-        if (source.Domain != null) {
-            this.Domain = new String(source.Domain);
+        if (source.MaxDate != null) {
+            this.MaxDate = new String(source.MaxDate);
+        }
+        if (source.MinDate != null) {
+            this.MinDate = new String(source.MinDate);
+        }
+        if (source.SrcIP != null) {
+            this.SrcIP = new String(source.SrcIP);
+        }
+        if (source.SrcVpc != null) {
+            this.SrcVpc = new String(source.SrcVpc);
+        }
+        if (source.SrcVpcName != null) {
+            this.SrcVpcName = new String(source.SrcVpcName);
+        }
+        if (source.UniqueId != null) {
+            this.UniqueId = new String(source.UniqueId);
+        }
+        if (source.WhiteTag != null) {
+            this.WhiteTag = new String(source.WhiteTag);
+        }
+        if (source.Zone != null) {
+            this.Zone = new String(source.Zone);
         }
     }
 
@@ -925,38 +925,38 @@ public class BlockInfo extends AbstractModel {
      * Internal implementation, normal users should not use it.
      */
     public void toMap(HashMap<String, String> map, String prefix) {
-        this.setParamSimple(map, prefix + "SrcIP", this.SrcIP);
-        this.setParamSimple(map, prefix + "DstIP", this.DstIP);
-        this.setParamSimple(map, prefix + "DstPort", this.DstPort);
         this.setParamSimple(map, prefix + "AppID", this.AppID);
         this.setParamSimple(map, prefix + "AssetId", this.AssetId);
         this.setParamSimple(map, prefix + "AssetName", this.AssetName);
-        this.setParamSimple(map, prefix + "Zone", this.Zone);
-        this.setParamSimple(map, prefix + "MaxDate", this.MaxDate);
-        this.setParamSimple(map, prefix + "MinDate", this.MinDate);
-        this.setParamSimple(map, prefix + "Direction", this.Direction);
-        this.setParamSimple(map, prefix + "BlockSource", this.BlockSource);
-        this.setParamSimple(map, prefix + "Country", this.Country);
-        this.setParamSimple(map, prefix + "Count", this.Count);
         this.setParamSimple(map, prefix + "AvgCount", this.AvgCount);
-        this.setParamSimple(map, prefix + "IsTop", this.IsTop);
-        this.setParamSimple(map, prefix + "UniqueId", this.UniqueId);
-        this.setParamSimple(map, prefix + "ByPass", this.ByPass);
         this.setParamSimple(map, prefix + "Block", this.Block);
-        this.setParamSimple(map, prefix + "Ignore", this.Ignore);
-        this.setParamSimple(map, prefix + "WhiteTag", this.WhiteTag);
+        this.setParamSimple(map, prefix + "BlockSource", this.BlockSource);
+        this.setParamSimple(map, prefix + "ByPass", this.ByPass);
+        this.setParamSimple(map, prefix + "Count", this.Count);
+        this.setParamSimple(map, prefix + "Country", this.Country);
+        this.setParamSimple(map, prefix + "Direction", this.Direction);
+        this.setParamSimple(map, prefix + "Domain", this.Domain);
         this.setParamSimple(map, prefix + "DstAssetId", this.DstAssetId);
         this.setParamSimple(map, prefix + "DstAssetName", this.DstAssetName);
-        this.setParamSimple(map, prefix + "SrcVpc", this.SrcVpc);
-        this.setParamSimple(map, prefix + "SrcVpcName", this.SrcVpcName);
+        this.setParamSimple(map, prefix + "DstIP", this.DstIP);
+        this.setParamSimple(map, prefix + "DstPort", this.DstPort);
         this.setParamSimple(map, prefix + "DstVpc", this.DstVpc);
         this.setParamSimple(map, prefix + "DstVpcName", this.DstVpcName);
         this.setParamSimple(map, prefix + "EdgeId", this.EdgeId);
         this.setParamSimple(map, prefix + "EdgeName", this.EdgeName);
-        this.setParamSimple(map, prefix + "LogSource", this.LogSource);
-        this.setParamSimple(map, prefix + "Isolate", this.Isolate);
         this.setParamSimple(map, prefix + "Hide", this.Hide);
-        this.setParamSimple(map, prefix + "Domain", this.Domain);
+        this.setParamSimple(map, prefix + "Ignore", this.Ignore);
+        this.setParamSimple(map, prefix + "IsTop", this.IsTop);
+        this.setParamSimple(map, prefix + "Isolate", this.Isolate);
+        this.setParamSimple(map, prefix + "LogSource", this.LogSource);
+        this.setParamSimple(map, prefix + "MaxDate", this.MaxDate);
+        this.setParamSimple(map, prefix + "MinDate", this.MinDate);
+        this.setParamSimple(map, prefix + "SrcIP", this.SrcIP);
+        this.setParamSimple(map, prefix + "SrcVpc", this.SrcVpc);
+        this.setParamSimple(map, prefix + "SrcVpcName", this.SrcVpcName);
+        this.setParamSimple(map, prefix + "UniqueId", this.UniqueId);
+        this.setParamSimple(map, prefix + "WhiteTag", this.WhiteTag);
+        this.setParamSimple(map, prefix + "Zone", this.Zone);
 
     }
 }

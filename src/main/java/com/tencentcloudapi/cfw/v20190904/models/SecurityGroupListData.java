@@ -24,11 +24,39 @@ import java.util.HashMap;
 public class SecurityGroupListData extends AbstractModel {
 
     /**
+    * 单/双向下发，0:单向下发，1：双向下发
+    */
+    @SerializedName("BothWay")
+    @Expose
+    private Long BothWay;
+
+    /**
+    * 描述
+    */
+    @SerializedName("Detail")
+    @Expose
+    private String Detail;
+
+    /**
     * 执行顺序
     */
     @SerializedName("OrderIndex")
     @Expose
     private Long OrderIndex;
+
+    /**
+    * 目的端口
+    */
+    @SerializedName("Port")
+    @Expose
+    private String Port;
+
+    /**
+    * 协议
+    */
+    @SerializedName("Protocol")
+    @Expose
+    private String Protocol;
 
     /**
     * 访问源
@@ -45,6 +73,13 @@ public class SecurityGroupListData extends AbstractModel {
     private Long SourceType;
 
     /**
+    * 策略, 1：阻断，2：放行
+    */
+    @SerializedName("Strategy")
+    @Expose
+    private Long Strategy;
+
+    /**
     * 访问目的
     */
     @SerializedName("TargetId")
@@ -57,146 +92,6 @@ public class SecurityGroupListData extends AbstractModel {
     @SerializedName("TargetType")
     @Expose
     private Long TargetType;
-
-    /**
-    * 协议
-    */
-    @SerializedName("Protocol")
-    @Expose
-    private String Protocol;
-
-    /**
-    * 目的端口
-    */
-    @SerializedName("Port")
-    @Expose
-    private String Port;
-
-    /**
-    * 策略, 1：阻断，2：放行
-    */
-    @SerializedName("Strategy")
-    @Expose
-    private Long Strategy;
-
-    /**
-    * 描述
-    */
-    @SerializedName("Detail")
-    @Expose
-    private String Detail;
-
-    /**
-    * 单/双向下发，0:单向下发，1：双向下发
-    */
-    @SerializedName("BothWay")
-    @Expose
-    private Long BothWay;
-
-    /**
-    * 规则ID
-    */
-    @SerializedName("Id")
-    @Expose
-    private Long Id;
-
-    /**
-    * 是否开关开启，0：未开启，1：开启
-    */
-    @SerializedName("Status")
-    @Expose
-    private Long Status;
-
-    /**
-    * 是否是正常规则，0：正常，1：异常
-    */
-    @SerializedName("IsNew")
-    @Expose
-    private Long IsNew;
-
-    /**
-    * 私有网络ID
-    */
-    @SerializedName("VpcId")
-    @Expose
-    private String VpcId;
-
-    /**
-    * 子网ID
-    */
-    @SerializedName("SubnetId")
-    @Expose
-    private String SubnetId;
-
-    /**
-    * 实例名称
-    */
-    @SerializedName("InstanceName")
-    @Expose
-    private String InstanceName;
-
-    /**
-    * 公网IP，多个以英文逗号分隔
-    */
-    @SerializedName("PublicIp")
-    @Expose
-    private String PublicIp;
-
-    /**
-    * 内网IP，多个以英文逗号分隔
-    */
-    @SerializedName("PrivateIp")
-    @Expose
-    private String PrivateIp;
-
-    /**
-    * 掩码地址，多个以英文逗号分隔
-    */
-    @SerializedName("Cidr")
-    @Expose
-    private String Cidr;
-
-    /**
-    * 端口协议类型参数模板id
-    */
-    @SerializedName("ServiceTemplateId")
-    @Expose
-    private String ServiceTemplateId;
-
-    /**
-    * 生成双向下发规则
-    */
-    @SerializedName("BothWayInfo")
-    @Expose
-    private SecurityGroupBothWayInfo [] BothWayInfo;
-
-    /**
-    * 方向，0：出站，1：入站，默认1
-    */
-    @SerializedName("Direction")
-    @Expose
-    private Long Direction;
-
-    /**
-    * 是否使用端口协议模板，0：否，1：是
-    */
-    @SerializedName("ProtocolPortType")
-    @Expose
-    private Long ProtocolPortType;
-
-    /**
-    * Uuid
-    */
-    @SerializedName("Uuid")
-    @Expose
-    private String Uuid;
-
-    /**
-    * 地域
-    */
-    @SerializedName("Region")
-    @Expose
-    private String Region;
 
     /**
     * 资产分组名称
@@ -213,6 +108,48 @@ public class SecurityGroupListData extends AbstractModel {
     private String AssetGroupNameOut;
 
     /**
+    * 生成双向下发规则
+    */
+    @SerializedName("BothWayInfo")
+    @Expose
+    private SecurityGroupBothWayInfo [] BothWayInfo;
+
+    /**
+    * 掩码地址，多个以英文逗号分隔
+    */
+    @SerializedName("Cidr")
+    @Expose
+    private String Cidr;
+
+    /**
+    * 方向，0：出站，1：入站，默认1
+    */
+    @SerializedName("Direction")
+    @Expose
+    private Long Direction;
+
+    /**
+    * 规则ID
+    */
+    @SerializedName("Id")
+    @Expose
+    private Long Id;
+
+    /**
+    * 实例名称
+    */
+    @SerializedName("InstanceName")
+    @Expose
+    private String InstanceName;
+
+    /**
+    * 是否是正常规则，0：正常，1：异常
+    */
+    @SerializedName("IsNew")
+    @Expose
+    private Long IsNew;
+
+    /**
     * 模板名称
     */
     @SerializedName("ParameterName")
@@ -220,11 +157,106 @@ public class SecurityGroupListData extends AbstractModel {
     private String ParameterName;
 
     /**
+    * 内网IP，多个以英文逗号分隔
+    */
+    @SerializedName("PrivateIp")
+    @Expose
+    private String PrivateIp;
+
+    /**
     * 端口协议类型参数模板名称
     */
     @SerializedName("ProtocolPortName")
     @Expose
     private String ProtocolPortName;
+
+    /**
+    * 是否使用端口协议模板，0：否，1：是
+    */
+    @SerializedName("ProtocolPortType")
+    @Expose
+    private Long ProtocolPortType;
+
+    /**
+    * 公网IP，多个以英文逗号分隔
+    */
+    @SerializedName("PublicIp")
+    @Expose
+    private String PublicIp;
+
+    /**
+    * 地域
+    */
+    @SerializedName("Region")
+    @Expose
+    private String Region;
+
+    /**
+    * 端口协议类型参数模板id
+    */
+    @SerializedName("ServiceTemplateId")
+    @Expose
+    private String ServiceTemplateId;
+
+    /**
+    * 是否开关开启，0：未开启，1：开启
+    */
+    @SerializedName("Status")
+    @Expose
+    private Long Status;
+
+    /**
+    * 子网ID
+    */
+    @SerializedName("SubnetId")
+    @Expose
+    private String SubnetId;
+
+    /**
+    * 安全组规则唯一标识 ID
+    */
+    @SerializedName("Uuid")
+    @Expose
+    private String Uuid;
+
+    /**
+    * 私有网络ID
+    */
+    @SerializedName("VpcId")
+    @Expose
+    private String VpcId;
+
+    /**
+     * Get 单/双向下发，0:单向下发，1：双向下发 
+     * @return BothWay 单/双向下发，0:单向下发，1：双向下发
+     */
+    public Long getBothWay() {
+        return this.BothWay;
+    }
+
+    /**
+     * Set 单/双向下发，0:单向下发，1：双向下发
+     * @param BothWay 单/双向下发，0:单向下发，1：双向下发
+     */
+    public void setBothWay(Long BothWay) {
+        this.BothWay = BothWay;
+    }
+
+    /**
+     * Get 描述 
+     * @return Detail 描述
+     */
+    public String getDetail() {
+        return this.Detail;
+    }
+
+    /**
+     * Set 描述
+     * @param Detail 描述
+     */
+    public void setDetail(String Detail) {
+        this.Detail = Detail;
+    }
 
     /**
      * Get 执行顺序 
@@ -240,6 +272,38 @@ public class SecurityGroupListData extends AbstractModel {
      */
     public void setOrderIndex(Long OrderIndex) {
         this.OrderIndex = OrderIndex;
+    }
+
+    /**
+     * Get 目的端口 
+     * @return Port 目的端口
+     */
+    public String getPort() {
+        return this.Port;
+    }
+
+    /**
+     * Set 目的端口
+     * @param Port 目的端口
+     */
+    public void setPort(String Port) {
+        this.Port = Port;
+    }
+
+    /**
+     * Get 协议 
+     * @return Protocol 协议
+     */
+    public String getProtocol() {
+        return this.Protocol;
+    }
+
+    /**
+     * Set 协议
+     * @param Protocol 协议
+     */
+    public void setProtocol(String Protocol) {
+        this.Protocol = Protocol;
     }
 
     /**
@@ -275,6 +339,22 @@ public class SecurityGroupListData extends AbstractModel {
     }
 
     /**
+     * Get 策略, 1：阻断，2：放行 
+     * @return Strategy 策略, 1：阻断，2：放行
+     */
+    public Long getStrategy() {
+        return this.Strategy;
+    }
+
+    /**
+     * Set 策略, 1：阻断，2：放行
+     * @param Strategy 策略, 1：阻断，2：放行
+     */
+    public void setStrategy(Long Strategy) {
+        this.Strategy = Strategy;
+    }
+
+    /**
      * Get 访问目的 
      * @return TargetId 访问目的
      */
@@ -304,326 +384,6 @@ public class SecurityGroupListData extends AbstractModel {
      */
     public void setTargetType(Long TargetType) {
         this.TargetType = TargetType;
-    }
-
-    /**
-     * Get 协议 
-     * @return Protocol 协议
-     */
-    public String getProtocol() {
-        return this.Protocol;
-    }
-
-    /**
-     * Set 协议
-     * @param Protocol 协议
-     */
-    public void setProtocol(String Protocol) {
-        this.Protocol = Protocol;
-    }
-
-    /**
-     * Get 目的端口 
-     * @return Port 目的端口
-     */
-    public String getPort() {
-        return this.Port;
-    }
-
-    /**
-     * Set 目的端口
-     * @param Port 目的端口
-     */
-    public void setPort(String Port) {
-        this.Port = Port;
-    }
-
-    /**
-     * Get 策略, 1：阻断，2：放行 
-     * @return Strategy 策略, 1：阻断，2：放行
-     */
-    public Long getStrategy() {
-        return this.Strategy;
-    }
-
-    /**
-     * Set 策略, 1：阻断，2：放行
-     * @param Strategy 策略, 1：阻断，2：放行
-     */
-    public void setStrategy(Long Strategy) {
-        this.Strategy = Strategy;
-    }
-
-    /**
-     * Get 描述 
-     * @return Detail 描述
-     */
-    public String getDetail() {
-        return this.Detail;
-    }
-
-    /**
-     * Set 描述
-     * @param Detail 描述
-     */
-    public void setDetail(String Detail) {
-        this.Detail = Detail;
-    }
-
-    /**
-     * Get 单/双向下发，0:单向下发，1：双向下发 
-     * @return BothWay 单/双向下发，0:单向下发，1：双向下发
-     */
-    public Long getBothWay() {
-        return this.BothWay;
-    }
-
-    /**
-     * Set 单/双向下发，0:单向下发，1：双向下发
-     * @param BothWay 单/双向下发，0:单向下发，1：双向下发
-     */
-    public void setBothWay(Long BothWay) {
-        this.BothWay = BothWay;
-    }
-
-    /**
-     * Get 规则ID 
-     * @return Id 规则ID
-     */
-    public Long getId() {
-        return this.Id;
-    }
-
-    /**
-     * Set 规则ID
-     * @param Id 规则ID
-     */
-    public void setId(Long Id) {
-        this.Id = Id;
-    }
-
-    /**
-     * Get 是否开关开启，0：未开启，1：开启 
-     * @return Status 是否开关开启，0：未开启，1：开启
-     */
-    public Long getStatus() {
-        return this.Status;
-    }
-
-    /**
-     * Set 是否开关开启，0：未开启，1：开启
-     * @param Status 是否开关开启，0：未开启，1：开启
-     */
-    public void setStatus(Long Status) {
-        this.Status = Status;
-    }
-
-    /**
-     * Get 是否是正常规则，0：正常，1：异常 
-     * @return IsNew 是否是正常规则，0：正常，1：异常
-     */
-    public Long getIsNew() {
-        return this.IsNew;
-    }
-
-    /**
-     * Set 是否是正常规则，0：正常，1：异常
-     * @param IsNew 是否是正常规则，0：正常，1：异常
-     */
-    public void setIsNew(Long IsNew) {
-        this.IsNew = IsNew;
-    }
-
-    /**
-     * Get 私有网络ID 
-     * @return VpcId 私有网络ID
-     */
-    public String getVpcId() {
-        return this.VpcId;
-    }
-
-    /**
-     * Set 私有网络ID
-     * @param VpcId 私有网络ID
-     */
-    public void setVpcId(String VpcId) {
-        this.VpcId = VpcId;
-    }
-
-    /**
-     * Get 子网ID 
-     * @return SubnetId 子网ID
-     */
-    public String getSubnetId() {
-        return this.SubnetId;
-    }
-
-    /**
-     * Set 子网ID
-     * @param SubnetId 子网ID
-     */
-    public void setSubnetId(String SubnetId) {
-        this.SubnetId = SubnetId;
-    }
-
-    /**
-     * Get 实例名称 
-     * @return InstanceName 实例名称
-     */
-    public String getInstanceName() {
-        return this.InstanceName;
-    }
-
-    /**
-     * Set 实例名称
-     * @param InstanceName 实例名称
-     */
-    public void setInstanceName(String InstanceName) {
-        this.InstanceName = InstanceName;
-    }
-
-    /**
-     * Get 公网IP，多个以英文逗号分隔 
-     * @return PublicIp 公网IP，多个以英文逗号分隔
-     */
-    public String getPublicIp() {
-        return this.PublicIp;
-    }
-
-    /**
-     * Set 公网IP，多个以英文逗号分隔
-     * @param PublicIp 公网IP，多个以英文逗号分隔
-     */
-    public void setPublicIp(String PublicIp) {
-        this.PublicIp = PublicIp;
-    }
-
-    /**
-     * Get 内网IP，多个以英文逗号分隔 
-     * @return PrivateIp 内网IP，多个以英文逗号分隔
-     */
-    public String getPrivateIp() {
-        return this.PrivateIp;
-    }
-
-    /**
-     * Set 内网IP，多个以英文逗号分隔
-     * @param PrivateIp 内网IP，多个以英文逗号分隔
-     */
-    public void setPrivateIp(String PrivateIp) {
-        this.PrivateIp = PrivateIp;
-    }
-
-    /**
-     * Get 掩码地址，多个以英文逗号分隔 
-     * @return Cidr 掩码地址，多个以英文逗号分隔
-     */
-    public String getCidr() {
-        return this.Cidr;
-    }
-
-    /**
-     * Set 掩码地址，多个以英文逗号分隔
-     * @param Cidr 掩码地址，多个以英文逗号分隔
-     */
-    public void setCidr(String Cidr) {
-        this.Cidr = Cidr;
-    }
-
-    /**
-     * Get 端口协议类型参数模板id 
-     * @return ServiceTemplateId 端口协议类型参数模板id
-     */
-    public String getServiceTemplateId() {
-        return this.ServiceTemplateId;
-    }
-
-    /**
-     * Set 端口协议类型参数模板id
-     * @param ServiceTemplateId 端口协议类型参数模板id
-     */
-    public void setServiceTemplateId(String ServiceTemplateId) {
-        this.ServiceTemplateId = ServiceTemplateId;
-    }
-
-    /**
-     * Get 生成双向下发规则 
-     * @return BothWayInfo 生成双向下发规则
-     */
-    public SecurityGroupBothWayInfo [] getBothWayInfo() {
-        return this.BothWayInfo;
-    }
-
-    /**
-     * Set 生成双向下发规则
-     * @param BothWayInfo 生成双向下发规则
-     */
-    public void setBothWayInfo(SecurityGroupBothWayInfo [] BothWayInfo) {
-        this.BothWayInfo = BothWayInfo;
-    }
-
-    /**
-     * Get 方向，0：出站，1：入站，默认1 
-     * @return Direction 方向，0：出站，1：入站，默认1
-     */
-    public Long getDirection() {
-        return this.Direction;
-    }
-
-    /**
-     * Set 方向，0：出站，1：入站，默认1
-     * @param Direction 方向，0：出站，1：入站，默认1
-     */
-    public void setDirection(Long Direction) {
-        this.Direction = Direction;
-    }
-
-    /**
-     * Get 是否使用端口协议模板，0：否，1：是 
-     * @return ProtocolPortType 是否使用端口协议模板，0：否，1：是
-     */
-    public Long getProtocolPortType() {
-        return this.ProtocolPortType;
-    }
-
-    /**
-     * Set 是否使用端口协议模板，0：否，1：是
-     * @param ProtocolPortType 是否使用端口协议模板，0：否，1：是
-     */
-    public void setProtocolPortType(Long ProtocolPortType) {
-        this.ProtocolPortType = ProtocolPortType;
-    }
-
-    /**
-     * Get Uuid 
-     * @return Uuid Uuid
-     */
-    public String getUuid() {
-        return this.Uuid;
-    }
-
-    /**
-     * Set Uuid
-     * @param Uuid Uuid
-     */
-    public void setUuid(String Uuid) {
-        this.Uuid = Uuid;
-    }
-
-    /**
-     * Get 地域 
-     * @return Region 地域
-     */
-    public String getRegion() {
-        return this.Region;
-    }
-
-    /**
-     * Set 地域
-     * @param Region 地域
-     */
-    public void setRegion(String Region) {
-        this.Region = Region;
     }
 
     /**
@@ -659,6 +419,102 @@ public class SecurityGroupListData extends AbstractModel {
     }
 
     /**
+     * Get 生成双向下发规则 
+     * @return BothWayInfo 生成双向下发规则
+     */
+    public SecurityGroupBothWayInfo [] getBothWayInfo() {
+        return this.BothWayInfo;
+    }
+
+    /**
+     * Set 生成双向下发规则
+     * @param BothWayInfo 生成双向下发规则
+     */
+    public void setBothWayInfo(SecurityGroupBothWayInfo [] BothWayInfo) {
+        this.BothWayInfo = BothWayInfo;
+    }
+
+    /**
+     * Get 掩码地址，多个以英文逗号分隔 
+     * @return Cidr 掩码地址，多个以英文逗号分隔
+     */
+    public String getCidr() {
+        return this.Cidr;
+    }
+
+    /**
+     * Set 掩码地址，多个以英文逗号分隔
+     * @param Cidr 掩码地址，多个以英文逗号分隔
+     */
+    public void setCidr(String Cidr) {
+        this.Cidr = Cidr;
+    }
+
+    /**
+     * Get 方向，0：出站，1：入站，默认1 
+     * @return Direction 方向，0：出站，1：入站，默认1
+     */
+    public Long getDirection() {
+        return this.Direction;
+    }
+
+    /**
+     * Set 方向，0：出站，1：入站，默认1
+     * @param Direction 方向，0：出站，1：入站，默认1
+     */
+    public void setDirection(Long Direction) {
+        this.Direction = Direction;
+    }
+
+    /**
+     * Get 规则ID 
+     * @return Id 规则ID
+     */
+    public Long getId() {
+        return this.Id;
+    }
+
+    /**
+     * Set 规则ID
+     * @param Id 规则ID
+     */
+    public void setId(Long Id) {
+        this.Id = Id;
+    }
+
+    /**
+     * Get 实例名称 
+     * @return InstanceName 实例名称
+     */
+    public String getInstanceName() {
+        return this.InstanceName;
+    }
+
+    /**
+     * Set 实例名称
+     * @param InstanceName 实例名称
+     */
+    public void setInstanceName(String InstanceName) {
+        this.InstanceName = InstanceName;
+    }
+
+    /**
+     * Get 是否是正常规则，0：正常，1：异常 
+     * @return IsNew 是否是正常规则，0：正常，1：异常
+     */
+    public Long getIsNew() {
+        return this.IsNew;
+    }
+
+    /**
+     * Set 是否是正常规则，0：正常，1：异常
+     * @param IsNew 是否是正常规则，0：正常，1：异常
+     */
+    public void setIsNew(Long IsNew) {
+        this.IsNew = IsNew;
+    }
+
+    /**
      * Get 模板名称 
      * @return ParameterName 模板名称
      */
@@ -672,6 +528,22 @@ public class SecurityGroupListData extends AbstractModel {
      */
     public void setParameterName(String ParameterName) {
         this.ParameterName = ParameterName;
+    }
+
+    /**
+     * Get 内网IP，多个以英文逗号分隔 
+     * @return PrivateIp 内网IP，多个以英文逗号分隔
+     */
+    public String getPrivateIp() {
+        return this.PrivateIp;
+    }
+
+    /**
+     * Set 内网IP，多个以英文逗号分隔
+     * @param PrivateIp 内网IP，多个以英文逗号分隔
+     */
+    public void setPrivateIp(String PrivateIp) {
+        this.PrivateIp = PrivateIp;
     }
 
     /**
@@ -690,6 +562,134 @@ public class SecurityGroupListData extends AbstractModel {
         this.ProtocolPortName = ProtocolPortName;
     }
 
+    /**
+     * Get 是否使用端口协议模板，0：否，1：是 
+     * @return ProtocolPortType 是否使用端口协议模板，0：否，1：是
+     */
+    public Long getProtocolPortType() {
+        return this.ProtocolPortType;
+    }
+
+    /**
+     * Set 是否使用端口协议模板，0：否，1：是
+     * @param ProtocolPortType 是否使用端口协议模板，0：否，1：是
+     */
+    public void setProtocolPortType(Long ProtocolPortType) {
+        this.ProtocolPortType = ProtocolPortType;
+    }
+
+    /**
+     * Get 公网IP，多个以英文逗号分隔 
+     * @return PublicIp 公网IP，多个以英文逗号分隔
+     */
+    public String getPublicIp() {
+        return this.PublicIp;
+    }
+
+    /**
+     * Set 公网IP，多个以英文逗号分隔
+     * @param PublicIp 公网IP，多个以英文逗号分隔
+     */
+    public void setPublicIp(String PublicIp) {
+        this.PublicIp = PublicIp;
+    }
+
+    /**
+     * Get 地域 
+     * @return Region 地域
+     */
+    public String getRegion() {
+        return this.Region;
+    }
+
+    /**
+     * Set 地域
+     * @param Region 地域
+     */
+    public void setRegion(String Region) {
+        this.Region = Region;
+    }
+
+    /**
+     * Get 端口协议类型参数模板id 
+     * @return ServiceTemplateId 端口协议类型参数模板id
+     */
+    public String getServiceTemplateId() {
+        return this.ServiceTemplateId;
+    }
+
+    /**
+     * Set 端口协议类型参数模板id
+     * @param ServiceTemplateId 端口协议类型参数模板id
+     */
+    public void setServiceTemplateId(String ServiceTemplateId) {
+        this.ServiceTemplateId = ServiceTemplateId;
+    }
+
+    /**
+     * Get 是否开关开启，0：未开启，1：开启 
+     * @return Status 是否开关开启，0：未开启，1：开启
+     */
+    public Long getStatus() {
+        return this.Status;
+    }
+
+    /**
+     * Set 是否开关开启，0：未开启，1：开启
+     * @param Status 是否开关开启，0：未开启，1：开启
+     */
+    public void setStatus(Long Status) {
+        this.Status = Status;
+    }
+
+    /**
+     * Get 子网ID 
+     * @return SubnetId 子网ID
+     */
+    public String getSubnetId() {
+        return this.SubnetId;
+    }
+
+    /**
+     * Set 子网ID
+     * @param SubnetId 子网ID
+     */
+    public void setSubnetId(String SubnetId) {
+        this.SubnetId = SubnetId;
+    }
+
+    /**
+     * Get 安全组规则唯一标识 ID 
+     * @return Uuid 安全组规则唯一标识 ID
+     */
+    public String getUuid() {
+        return this.Uuid;
+    }
+
+    /**
+     * Set 安全组规则唯一标识 ID
+     * @param Uuid 安全组规则唯一标识 ID
+     */
+    public void setUuid(String Uuid) {
+        this.Uuid = Uuid;
+    }
+
+    /**
+     * Get 私有网络ID 
+     * @return VpcId 私有网络ID
+     */
+    public String getVpcId() {
+        return this.VpcId;
+    }
+
+    /**
+     * Set 私有网络ID
+     * @param VpcId 私有网络ID
+     */
+    public void setVpcId(String VpcId) {
+        this.VpcId = VpcId;
+    }
+
     public SecurityGroupListData() {
     }
 
@@ -698,8 +698,20 @@ public class SecurityGroupListData extends AbstractModel {
      *       and any explicit key, i.e Foo, set via .setFoo("value") will be a deep copy.
      */
     public SecurityGroupListData(SecurityGroupListData source) {
+        if (source.BothWay != null) {
+            this.BothWay = new Long(source.BothWay);
+        }
+        if (source.Detail != null) {
+            this.Detail = new String(source.Detail);
+        }
         if (source.OrderIndex != null) {
             this.OrderIndex = new Long(source.OrderIndex);
+        }
+        if (source.Port != null) {
+            this.Port = new String(source.Port);
+        }
+        if (source.Protocol != null) {
+            this.Protocol = new String(source.Protocol);
         }
         if (source.SourceId != null) {
             this.SourceId = new String(source.SourceId);
@@ -707,74 +719,14 @@ public class SecurityGroupListData extends AbstractModel {
         if (source.SourceType != null) {
             this.SourceType = new Long(source.SourceType);
         }
+        if (source.Strategy != null) {
+            this.Strategy = new Long(source.Strategy);
+        }
         if (source.TargetId != null) {
             this.TargetId = new String(source.TargetId);
         }
         if (source.TargetType != null) {
             this.TargetType = new Long(source.TargetType);
-        }
-        if (source.Protocol != null) {
-            this.Protocol = new String(source.Protocol);
-        }
-        if (source.Port != null) {
-            this.Port = new String(source.Port);
-        }
-        if (source.Strategy != null) {
-            this.Strategy = new Long(source.Strategy);
-        }
-        if (source.Detail != null) {
-            this.Detail = new String(source.Detail);
-        }
-        if (source.BothWay != null) {
-            this.BothWay = new Long(source.BothWay);
-        }
-        if (source.Id != null) {
-            this.Id = new Long(source.Id);
-        }
-        if (source.Status != null) {
-            this.Status = new Long(source.Status);
-        }
-        if (source.IsNew != null) {
-            this.IsNew = new Long(source.IsNew);
-        }
-        if (source.VpcId != null) {
-            this.VpcId = new String(source.VpcId);
-        }
-        if (source.SubnetId != null) {
-            this.SubnetId = new String(source.SubnetId);
-        }
-        if (source.InstanceName != null) {
-            this.InstanceName = new String(source.InstanceName);
-        }
-        if (source.PublicIp != null) {
-            this.PublicIp = new String(source.PublicIp);
-        }
-        if (source.PrivateIp != null) {
-            this.PrivateIp = new String(source.PrivateIp);
-        }
-        if (source.Cidr != null) {
-            this.Cidr = new String(source.Cidr);
-        }
-        if (source.ServiceTemplateId != null) {
-            this.ServiceTemplateId = new String(source.ServiceTemplateId);
-        }
-        if (source.BothWayInfo != null) {
-            this.BothWayInfo = new SecurityGroupBothWayInfo[source.BothWayInfo.length];
-            for (int i = 0; i < source.BothWayInfo.length; i++) {
-                this.BothWayInfo[i] = new SecurityGroupBothWayInfo(source.BothWayInfo[i]);
-            }
-        }
-        if (source.Direction != null) {
-            this.Direction = new Long(source.Direction);
-        }
-        if (source.ProtocolPortType != null) {
-            this.ProtocolPortType = new Long(source.ProtocolPortType);
-        }
-        if (source.Uuid != null) {
-            this.Uuid = new String(source.Uuid);
-        }
-        if (source.Region != null) {
-            this.Region = new String(source.Region);
         }
         if (source.AssetGroupNameIn != null) {
             this.AssetGroupNameIn = new String(source.AssetGroupNameIn);
@@ -782,11 +734,59 @@ public class SecurityGroupListData extends AbstractModel {
         if (source.AssetGroupNameOut != null) {
             this.AssetGroupNameOut = new String(source.AssetGroupNameOut);
         }
+        if (source.BothWayInfo != null) {
+            this.BothWayInfo = new SecurityGroupBothWayInfo[source.BothWayInfo.length];
+            for (int i = 0; i < source.BothWayInfo.length; i++) {
+                this.BothWayInfo[i] = new SecurityGroupBothWayInfo(source.BothWayInfo[i]);
+            }
+        }
+        if (source.Cidr != null) {
+            this.Cidr = new String(source.Cidr);
+        }
+        if (source.Direction != null) {
+            this.Direction = new Long(source.Direction);
+        }
+        if (source.Id != null) {
+            this.Id = new Long(source.Id);
+        }
+        if (source.InstanceName != null) {
+            this.InstanceName = new String(source.InstanceName);
+        }
+        if (source.IsNew != null) {
+            this.IsNew = new Long(source.IsNew);
+        }
         if (source.ParameterName != null) {
             this.ParameterName = new String(source.ParameterName);
         }
+        if (source.PrivateIp != null) {
+            this.PrivateIp = new String(source.PrivateIp);
+        }
         if (source.ProtocolPortName != null) {
             this.ProtocolPortName = new String(source.ProtocolPortName);
+        }
+        if (source.ProtocolPortType != null) {
+            this.ProtocolPortType = new Long(source.ProtocolPortType);
+        }
+        if (source.PublicIp != null) {
+            this.PublicIp = new String(source.PublicIp);
+        }
+        if (source.Region != null) {
+            this.Region = new String(source.Region);
+        }
+        if (source.ServiceTemplateId != null) {
+            this.ServiceTemplateId = new String(source.ServiceTemplateId);
+        }
+        if (source.Status != null) {
+            this.Status = new Long(source.Status);
+        }
+        if (source.SubnetId != null) {
+            this.SubnetId = new String(source.SubnetId);
+        }
+        if (source.Uuid != null) {
+            this.Uuid = new String(source.Uuid);
+        }
+        if (source.VpcId != null) {
+            this.VpcId = new String(source.VpcId);
         }
     }
 
@@ -795,35 +795,35 @@ public class SecurityGroupListData extends AbstractModel {
      * Internal implementation, normal users should not use it.
      */
     public void toMap(HashMap<String, String> map, String prefix) {
+        this.setParamSimple(map, prefix + "BothWay", this.BothWay);
+        this.setParamSimple(map, prefix + "Detail", this.Detail);
         this.setParamSimple(map, prefix + "OrderIndex", this.OrderIndex);
+        this.setParamSimple(map, prefix + "Port", this.Port);
+        this.setParamSimple(map, prefix + "Protocol", this.Protocol);
         this.setParamSimple(map, prefix + "SourceId", this.SourceId);
         this.setParamSimple(map, prefix + "SourceType", this.SourceType);
+        this.setParamSimple(map, prefix + "Strategy", this.Strategy);
         this.setParamSimple(map, prefix + "TargetId", this.TargetId);
         this.setParamSimple(map, prefix + "TargetType", this.TargetType);
-        this.setParamSimple(map, prefix + "Protocol", this.Protocol);
-        this.setParamSimple(map, prefix + "Port", this.Port);
-        this.setParamSimple(map, prefix + "Strategy", this.Strategy);
-        this.setParamSimple(map, prefix + "Detail", this.Detail);
-        this.setParamSimple(map, prefix + "BothWay", this.BothWay);
-        this.setParamSimple(map, prefix + "Id", this.Id);
-        this.setParamSimple(map, prefix + "Status", this.Status);
-        this.setParamSimple(map, prefix + "IsNew", this.IsNew);
-        this.setParamSimple(map, prefix + "VpcId", this.VpcId);
-        this.setParamSimple(map, prefix + "SubnetId", this.SubnetId);
-        this.setParamSimple(map, prefix + "InstanceName", this.InstanceName);
-        this.setParamSimple(map, prefix + "PublicIp", this.PublicIp);
-        this.setParamSimple(map, prefix + "PrivateIp", this.PrivateIp);
-        this.setParamSimple(map, prefix + "Cidr", this.Cidr);
-        this.setParamSimple(map, prefix + "ServiceTemplateId", this.ServiceTemplateId);
-        this.setParamArrayObj(map, prefix + "BothWayInfo.", this.BothWayInfo);
-        this.setParamSimple(map, prefix + "Direction", this.Direction);
-        this.setParamSimple(map, prefix + "ProtocolPortType", this.ProtocolPortType);
-        this.setParamSimple(map, prefix + "Uuid", this.Uuid);
-        this.setParamSimple(map, prefix + "Region", this.Region);
         this.setParamSimple(map, prefix + "AssetGroupNameIn", this.AssetGroupNameIn);
         this.setParamSimple(map, prefix + "AssetGroupNameOut", this.AssetGroupNameOut);
+        this.setParamArrayObj(map, prefix + "BothWayInfo.", this.BothWayInfo);
+        this.setParamSimple(map, prefix + "Cidr", this.Cidr);
+        this.setParamSimple(map, prefix + "Direction", this.Direction);
+        this.setParamSimple(map, prefix + "Id", this.Id);
+        this.setParamSimple(map, prefix + "InstanceName", this.InstanceName);
+        this.setParamSimple(map, prefix + "IsNew", this.IsNew);
         this.setParamSimple(map, prefix + "ParameterName", this.ParameterName);
+        this.setParamSimple(map, prefix + "PrivateIp", this.PrivateIp);
         this.setParamSimple(map, prefix + "ProtocolPortName", this.ProtocolPortName);
+        this.setParamSimple(map, prefix + "ProtocolPortType", this.ProtocolPortType);
+        this.setParamSimple(map, prefix + "PublicIp", this.PublicIp);
+        this.setParamSimple(map, prefix + "Region", this.Region);
+        this.setParamSimple(map, prefix + "ServiceTemplateId", this.ServiceTemplateId);
+        this.setParamSimple(map, prefix + "Status", this.Status);
+        this.setParamSimple(map, prefix + "SubnetId", this.SubnetId);
+        this.setParamSimple(map, prefix + "Uuid", this.Uuid);
+        this.setParamSimple(map, prefix + "VpcId", this.VpcId);
 
     }
 }

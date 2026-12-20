@@ -31,18 +31,18 @@ public class FwGateway extends AbstractModel {
     private String GatewayId;
 
     /**
-    * 网关所属vpc id
-    */
-    @SerializedName("VpcId")
-    @Expose
-    private String VpcId;
-
-    /**
     * 网关ip地址
     */
     @SerializedName("IpAddress")
     @Expose
     private String IpAddress;
+
+    /**
+    * 网关所属vpc id
+    */
+    @SerializedName("VpcId")
+    @Expose
+    private String VpcId;
 
     /**
      * Get 防火墙网关id 
@@ -61,22 +61,6 @@ public class FwGateway extends AbstractModel {
     }
 
     /**
-     * Get 网关所属vpc id 
-     * @return VpcId 网关所属vpc id
-     */
-    public String getVpcId() {
-        return this.VpcId;
-    }
-
-    /**
-     * Set 网关所属vpc id
-     * @param VpcId 网关所属vpc id
-     */
-    public void setVpcId(String VpcId) {
-        this.VpcId = VpcId;
-    }
-
-    /**
      * Get 网关ip地址 
      * @return IpAddress 网关ip地址
      */
@@ -92,6 +76,22 @@ public class FwGateway extends AbstractModel {
         this.IpAddress = IpAddress;
     }
 
+    /**
+     * Get 网关所属vpc id 
+     * @return VpcId 网关所属vpc id
+     */
+    public String getVpcId() {
+        return this.VpcId;
+    }
+
+    /**
+     * Set 网关所属vpc id
+     * @param VpcId 网关所属vpc id
+     */
+    public void setVpcId(String VpcId) {
+        this.VpcId = VpcId;
+    }
+
     public FwGateway() {
     }
 
@@ -103,11 +103,11 @@ public class FwGateway extends AbstractModel {
         if (source.GatewayId != null) {
             this.GatewayId = new String(source.GatewayId);
         }
-        if (source.VpcId != null) {
-            this.VpcId = new String(source.VpcId);
-        }
         if (source.IpAddress != null) {
             this.IpAddress = new String(source.IpAddress);
+        }
+        if (source.VpcId != null) {
+            this.VpcId = new String(source.VpcId);
         }
     }
 
@@ -117,8 +117,8 @@ public class FwGateway extends AbstractModel {
      */
     public void toMap(HashMap<String, String> map, String prefix) {
         this.setParamSimple(map, prefix + "GatewayId", this.GatewayId);
-        this.setParamSimple(map, prefix + "VpcId", this.VpcId);
         this.setParamSimple(map, prefix + "IpAddress", this.IpAddress);
+        this.setParamSimple(map, prefix + "VpcId", this.VpcId);
 
     }
 }

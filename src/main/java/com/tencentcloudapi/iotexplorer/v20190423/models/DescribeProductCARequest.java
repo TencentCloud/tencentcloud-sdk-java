@@ -31,6 +31,13 @@ public class DescribeProductCARequest extends AbstractModel {
     private String ProductId;
 
     /**
+    * <p>实例 ID，选填。长度不超过 64 个字符。</p>
+    */
+    @SerializedName("InstanceId")
+    @Expose
+    private String InstanceId;
+
+    /**
      * Get <p>产品ID。</p> 
      * @return ProductId <p>产品ID。</p>
      */
@@ -46,6 +53,22 @@ public class DescribeProductCARequest extends AbstractModel {
         this.ProductId = ProductId;
     }
 
+    /**
+     * Get <p>实例 ID，选填。长度不超过 64 个字符。</p> 
+     * @return InstanceId <p>实例 ID，选填。长度不超过 64 个字符。</p>
+     */
+    public String getInstanceId() {
+        return this.InstanceId;
+    }
+
+    /**
+     * Set <p>实例 ID，选填。长度不超过 64 个字符。</p>
+     * @param InstanceId <p>实例 ID，选填。长度不超过 64 个字符。</p>
+     */
+    public void setInstanceId(String InstanceId) {
+        this.InstanceId = InstanceId;
+    }
+
     public DescribeProductCARequest() {
     }
 
@@ -57,6 +80,9 @@ public class DescribeProductCARequest extends AbstractModel {
         if (source.ProductId != null) {
             this.ProductId = new String(source.ProductId);
         }
+        if (source.InstanceId != null) {
+            this.InstanceId = new String(source.InstanceId);
+        }
     }
 
 
@@ -65,6 +91,7 @@ public class DescribeProductCARequest extends AbstractModel {
      */
     public void toMap(HashMap<String, String> map, String prefix) {
         this.setParamSimple(map, prefix + "ProductId", this.ProductId);
+        this.setParamSimple(map, prefix + "InstanceId", this.InstanceId);
 
     }
 }

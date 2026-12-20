@@ -24,32 +24,11 @@ import java.util.HashMap;
 public class AclRegInfo extends AbstractModel {
 
     /**
-    * 地域KEY
+    * 是否为地区
     */
-    @SerializedName("RegionCode")
+    @SerializedName("Area")
     @Expose
-    private String RegionCode;
-
-    /**
-    * 地域名称
-    */
-    @SerializedName("RegionName")
-    @Expose
-    private String RegionName;
-
-    /**
-    * 上级地域信息
-    */
-    @SerializedName("Parent")
-    @Expose
-    private String Parent;
-
-    /**
-    * 中文拼音首字母
-    */
-    @SerializedName("ZhKey")
-    @Expose
-    private String ZhKey;
+    private Long Area;
 
     /**
     * 英文首字母
@@ -59,11 +38,25 @@ public class AclRegInfo extends AbstractModel {
     private String EnKey;
 
     /**
-    * 是否为地区
+    * 是否支持旁路
     */
-    @SerializedName("Area")
+    @SerializedName("ForBypass")
     @Expose
-    private Long Area;
+    private Long ForBypass;
+
+    /**
+    * 是否支持NAT
+    */
+    @SerializedName("ForNat")
+    @Expose
+    private Long ForNat;
+
+    /**
+    * 是否支持串行
+    */
+    @SerializedName("ForSerial")
+    @Expose
+    private Long ForSerial;
 
     /**
     * 是否为省份、城市
@@ -80,88 +73,47 @@ public class AclRegInfo extends AbstractModel {
     private Long Num;
 
     /**
-    * 是否支持旁路
+    * 上级地域信息
     */
-    @SerializedName("ForBypass")
+    @SerializedName("Parent")
     @Expose
-    private Long ForBypass;
+    private String Parent;
 
     /**
-    * 是否支持串行
+    * 地域KEY
     */
-    @SerializedName("ForSerial")
+    @SerializedName("RegionCode")
     @Expose
-    private Long ForSerial;
+    private String RegionCode;
 
     /**
-    * 是否支持NAT
+    * 地域名称
     */
-    @SerializedName("ForNat")
+    @SerializedName("RegionName")
     @Expose
-    private Long ForNat;
+    private String RegionName;
 
     /**
-     * Get 地域KEY 
-     * @return RegionCode 地域KEY
+    * 中文拼音首字母
+    */
+    @SerializedName("ZhKey")
+    @Expose
+    private String ZhKey;
+
+    /**
+     * Get 是否为地区 
+     * @return Area 是否为地区
      */
-    public String getRegionCode() {
-        return this.RegionCode;
+    public Long getArea() {
+        return this.Area;
     }
 
     /**
-     * Set 地域KEY
-     * @param RegionCode 地域KEY
+     * Set 是否为地区
+     * @param Area 是否为地区
      */
-    public void setRegionCode(String RegionCode) {
-        this.RegionCode = RegionCode;
-    }
-
-    /**
-     * Get 地域名称 
-     * @return RegionName 地域名称
-     */
-    public String getRegionName() {
-        return this.RegionName;
-    }
-
-    /**
-     * Set 地域名称
-     * @param RegionName 地域名称
-     */
-    public void setRegionName(String RegionName) {
-        this.RegionName = RegionName;
-    }
-
-    /**
-     * Get 上级地域信息 
-     * @return Parent 上级地域信息
-     */
-    public String getParent() {
-        return this.Parent;
-    }
-
-    /**
-     * Set 上级地域信息
-     * @param Parent 上级地域信息
-     */
-    public void setParent(String Parent) {
-        this.Parent = Parent;
-    }
-
-    /**
-     * Get 中文拼音首字母 
-     * @return ZhKey 中文拼音首字母
-     */
-    public String getZhKey() {
-        return this.ZhKey;
-    }
-
-    /**
-     * Set 中文拼音首字母
-     * @param ZhKey 中文拼音首字母
-     */
-    public void setZhKey(String ZhKey) {
-        this.ZhKey = ZhKey;
+    public void setArea(Long Area) {
+        this.Area = Area;
     }
 
     /**
@@ -181,19 +133,51 @@ public class AclRegInfo extends AbstractModel {
     }
 
     /**
-     * Get 是否为地区 
-     * @return Area 是否为地区
+     * Get 是否支持旁路 
+     * @return ForBypass 是否支持旁路
      */
-    public Long getArea() {
-        return this.Area;
+    public Long getForBypass() {
+        return this.ForBypass;
     }
 
     /**
-     * Set 是否为地区
-     * @param Area 是否为地区
+     * Set 是否支持旁路
+     * @param ForBypass 是否支持旁路
      */
-    public void setArea(Long Area) {
-        this.Area = Area;
+    public void setForBypass(Long ForBypass) {
+        this.ForBypass = ForBypass;
+    }
+
+    /**
+     * Get 是否支持NAT 
+     * @return ForNat 是否支持NAT
+     */
+    public Long getForNat() {
+        return this.ForNat;
+    }
+
+    /**
+     * Set 是否支持NAT
+     * @param ForNat 是否支持NAT
+     */
+    public void setForNat(Long ForNat) {
+        this.ForNat = ForNat;
+    }
+
+    /**
+     * Get 是否支持串行 
+     * @return ForSerial 是否支持串行
+     */
+    public Long getForSerial() {
+        return this.ForSerial;
+    }
+
+    /**
+     * Set 是否支持串行
+     * @param ForSerial 是否支持串行
+     */
+    public void setForSerial(Long ForSerial) {
+        this.ForSerial = ForSerial;
     }
 
     /**
@@ -229,51 +213,67 @@ public class AclRegInfo extends AbstractModel {
     }
 
     /**
-     * Get 是否支持旁路 
-     * @return ForBypass 是否支持旁路
+     * Get 上级地域信息 
+     * @return Parent 上级地域信息
      */
-    public Long getForBypass() {
-        return this.ForBypass;
+    public String getParent() {
+        return this.Parent;
     }
 
     /**
-     * Set 是否支持旁路
-     * @param ForBypass 是否支持旁路
+     * Set 上级地域信息
+     * @param Parent 上级地域信息
      */
-    public void setForBypass(Long ForBypass) {
-        this.ForBypass = ForBypass;
+    public void setParent(String Parent) {
+        this.Parent = Parent;
     }
 
     /**
-     * Get 是否支持串行 
-     * @return ForSerial 是否支持串行
+     * Get 地域KEY 
+     * @return RegionCode 地域KEY
      */
-    public Long getForSerial() {
-        return this.ForSerial;
+    public String getRegionCode() {
+        return this.RegionCode;
     }
 
     /**
-     * Set 是否支持串行
-     * @param ForSerial 是否支持串行
+     * Set 地域KEY
+     * @param RegionCode 地域KEY
      */
-    public void setForSerial(Long ForSerial) {
-        this.ForSerial = ForSerial;
+    public void setRegionCode(String RegionCode) {
+        this.RegionCode = RegionCode;
     }
 
     /**
-     * Get 是否支持NAT 
-     * @return ForNat 是否支持NAT
+     * Get 地域名称 
+     * @return RegionName 地域名称
      */
-    public Long getForNat() {
-        return this.ForNat;
+    public String getRegionName() {
+        return this.RegionName;
     }
 
     /**
-     * Set 是否支持NAT
-     * @param ForNat 是否支持NAT
+     * Set 地域名称
+     * @param RegionName 地域名称
      */
-    public void setForNat(Long ForNat) {
-        this.ForNat = ForNat;
+    public void setRegionName(String RegionName) {
+        this.RegionName = RegionName;
+    }
+
+    /**
+     * Get 中文拼音首字母 
+     * @return ZhKey 中文拼音首字母
+     */
+    public String getZhKey() {
+        return this.ZhKey;
+    }
+
+    /**
+     * Set 中文拼音首字母
+     * @param ZhKey 中文拼音首字母
+     */
+    public void setZhKey(String ZhKey) {
+        this.ZhKey = ZhKey;
     }
 
     public AclRegInfo() {
@@ -284,23 +284,20 @@ public class AclRegInfo extends AbstractModel {
      *       and any explicit key, i.e Foo, set via .setFoo("value") will be a deep copy.
      */
     public AclRegInfo(AclRegInfo source) {
-        if (source.RegionCode != null) {
-            this.RegionCode = new String(source.RegionCode);
-        }
-        if (source.RegionName != null) {
-            this.RegionName = new String(source.RegionName);
-        }
-        if (source.Parent != null) {
-            this.Parent = new String(source.Parent);
-        }
-        if (source.ZhKey != null) {
-            this.ZhKey = new String(source.ZhKey);
+        if (source.Area != null) {
+            this.Area = new Long(source.Area);
         }
         if (source.EnKey != null) {
             this.EnKey = new String(source.EnKey);
         }
-        if (source.Area != null) {
-            this.Area = new Long(source.Area);
+        if (source.ForBypass != null) {
+            this.ForBypass = new Long(source.ForBypass);
+        }
+        if (source.ForNat != null) {
+            this.ForNat = new Long(source.ForNat);
+        }
+        if (source.ForSerial != null) {
+            this.ForSerial = new Long(source.ForSerial);
         }
         if (source.IsCity != null) {
             this.IsCity = new Long(source.IsCity);
@@ -308,14 +305,17 @@ public class AclRegInfo extends AbstractModel {
         if (source.Num != null) {
             this.Num = new Long(source.Num);
         }
-        if (source.ForBypass != null) {
-            this.ForBypass = new Long(source.ForBypass);
+        if (source.Parent != null) {
+            this.Parent = new String(source.Parent);
         }
-        if (source.ForSerial != null) {
-            this.ForSerial = new Long(source.ForSerial);
+        if (source.RegionCode != null) {
+            this.RegionCode = new String(source.RegionCode);
         }
-        if (source.ForNat != null) {
-            this.ForNat = new Long(source.ForNat);
+        if (source.RegionName != null) {
+            this.RegionName = new String(source.RegionName);
+        }
+        if (source.ZhKey != null) {
+            this.ZhKey = new String(source.ZhKey);
         }
     }
 
@@ -324,17 +324,17 @@ public class AclRegInfo extends AbstractModel {
      * Internal implementation, normal users should not use it.
      */
     public void toMap(HashMap<String, String> map, String prefix) {
-        this.setParamSimple(map, prefix + "RegionCode", this.RegionCode);
-        this.setParamSimple(map, prefix + "RegionName", this.RegionName);
-        this.setParamSimple(map, prefix + "Parent", this.Parent);
-        this.setParamSimple(map, prefix + "ZhKey", this.ZhKey);
-        this.setParamSimple(map, prefix + "EnKey", this.EnKey);
         this.setParamSimple(map, prefix + "Area", this.Area);
+        this.setParamSimple(map, prefix + "EnKey", this.EnKey);
+        this.setParamSimple(map, prefix + "ForBypass", this.ForBypass);
+        this.setParamSimple(map, prefix + "ForNat", this.ForNat);
+        this.setParamSimple(map, prefix + "ForSerial", this.ForSerial);
         this.setParamSimple(map, prefix + "IsCity", this.IsCity);
         this.setParamSimple(map, prefix + "Num", this.Num);
-        this.setParamSimple(map, prefix + "ForBypass", this.ForBypass);
-        this.setParamSimple(map, prefix + "ForSerial", this.ForSerial);
-        this.setParamSimple(map, prefix + "ForNat", this.ForNat);
+        this.setParamSimple(map, prefix + "Parent", this.Parent);
+        this.setParamSimple(map, prefix + "RegionCode", this.RegionCode);
+        this.setParamSimple(map, prefix + "RegionName", this.RegionName);
+        this.setParamSimple(map, prefix + "ZhKey", this.ZhKey);
 
     }
 }

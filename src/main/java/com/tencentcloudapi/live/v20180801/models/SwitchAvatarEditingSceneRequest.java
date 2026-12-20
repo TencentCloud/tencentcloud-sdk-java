@@ -45,6 +45,34 @@ public class SwitchAvatarEditingSceneRequest extends AbstractModel {
     private String ImageUrl;
 
     /**
+    * <p>该接口支持的模型</p><p>枚举值：</p><ul><li>V-avatar-s3： avatar-s3</li><li>V-avatar-s2： avatar-s2</li></ul><p>默认值：V-avatar-s2</p>
+    */
+    @SerializedName("Model")
+    @Expose
+    private String Model;
+
+    /**
+    * <p>想编辑的内容提示词</p>
+    */
+    @SerializedName("Prompt")
+    @Expose
+    private String Prompt;
+
+    /**
+    * <p>编辑所需要的源图片</p>
+    */
+    @SerializedName("ImageUrls")
+    @Expose
+    private String [] ImageUrls;
+
+    /**
+    * <p>表示开启提示词增强，平台先增强提示词，再开始编辑。</p><p>枚举值：</p><ul><li>true： 开启提示词增强</li><li>false： 关闭提示词增强</li></ul><p>直接使用传入的 prompt。 省略或 null 时默认为 true； 已使用增强接口返回的 prompt 时，传 false，避免重复增强</p>
+    */
+    @SerializedName("Enhance")
+    @Expose
+    private String Enhance;
+
+    /**
      * Get <p>通道ID，通常是待编辑的直播流的源ID</p> 
      * @return ChannelId <p>通道ID，通常是待编辑的直播流的源ID</p>
      */
@@ -92,6 +120,70 @@ public class SwitchAvatarEditingSceneRequest extends AbstractModel {
         this.ImageUrl = ImageUrl;
     }
 
+    /**
+     * Get <p>该接口支持的模型</p><p>枚举值：</p><ul><li>V-avatar-s3： avatar-s3</li><li>V-avatar-s2： avatar-s2</li></ul><p>默认值：V-avatar-s2</p> 
+     * @return Model <p>该接口支持的模型</p><p>枚举值：</p><ul><li>V-avatar-s3： avatar-s3</li><li>V-avatar-s2： avatar-s2</li></ul><p>默认值：V-avatar-s2</p>
+     */
+    public String getModel() {
+        return this.Model;
+    }
+
+    /**
+     * Set <p>该接口支持的模型</p><p>枚举值：</p><ul><li>V-avatar-s3： avatar-s3</li><li>V-avatar-s2： avatar-s2</li></ul><p>默认值：V-avatar-s2</p>
+     * @param Model <p>该接口支持的模型</p><p>枚举值：</p><ul><li>V-avatar-s3： avatar-s3</li><li>V-avatar-s2： avatar-s2</li></ul><p>默认值：V-avatar-s2</p>
+     */
+    public void setModel(String Model) {
+        this.Model = Model;
+    }
+
+    /**
+     * Get <p>想编辑的内容提示词</p> 
+     * @return Prompt <p>想编辑的内容提示词</p>
+     */
+    public String getPrompt() {
+        return this.Prompt;
+    }
+
+    /**
+     * Set <p>想编辑的内容提示词</p>
+     * @param Prompt <p>想编辑的内容提示词</p>
+     */
+    public void setPrompt(String Prompt) {
+        this.Prompt = Prompt;
+    }
+
+    /**
+     * Get <p>编辑所需要的源图片</p> 
+     * @return ImageUrls <p>编辑所需要的源图片</p>
+     */
+    public String [] getImageUrls() {
+        return this.ImageUrls;
+    }
+
+    /**
+     * Set <p>编辑所需要的源图片</p>
+     * @param ImageUrls <p>编辑所需要的源图片</p>
+     */
+    public void setImageUrls(String [] ImageUrls) {
+        this.ImageUrls = ImageUrls;
+    }
+
+    /**
+     * Get <p>表示开启提示词增强，平台先增强提示词，再开始编辑。</p><p>枚举值：</p><ul><li>true： 开启提示词增强</li><li>false： 关闭提示词增强</li></ul><p>直接使用传入的 prompt。 省略或 null 时默认为 true； 已使用增强接口返回的 prompt 时，传 false，避免重复增强</p> 
+     * @return Enhance <p>表示开启提示词增强，平台先增强提示词，再开始编辑。</p><p>枚举值：</p><ul><li>true： 开启提示词增强</li><li>false： 关闭提示词增强</li></ul><p>直接使用传入的 prompt。 省略或 null 时默认为 true； 已使用增强接口返回的 prompt 时，传 false，避免重复增强</p>
+     */
+    public String getEnhance() {
+        return this.Enhance;
+    }
+
+    /**
+     * Set <p>表示开启提示词增强，平台先增强提示词，再开始编辑。</p><p>枚举值：</p><ul><li>true： 开启提示词增强</li><li>false： 关闭提示词增强</li></ul><p>直接使用传入的 prompt。 省略或 null 时默认为 true； 已使用增强接口返回的 prompt 时，传 false，避免重复增强</p>
+     * @param Enhance <p>表示开启提示词增强，平台先增强提示词，再开始编辑。</p><p>枚举值：</p><ul><li>true： 开启提示词增强</li><li>false： 关闭提示词增强</li></ul><p>直接使用传入的 prompt。 省略或 null 时默认为 true； 已使用增强接口返回的 prompt 时，传 false，避免重复增强</p>
+     */
+    public void setEnhance(String Enhance) {
+        this.Enhance = Enhance;
+    }
+
     public SwitchAvatarEditingSceneRequest() {
     }
 
@@ -109,6 +201,21 @@ public class SwitchAvatarEditingSceneRequest extends AbstractModel {
         if (source.ImageUrl != null) {
             this.ImageUrl = new String(source.ImageUrl);
         }
+        if (source.Model != null) {
+            this.Model = new String(source.Model);
+        }
+        if (source.Prompt != null) {
+            this.Prompt = new String(source.Prompt);
+        }
+        if (source.ImageUrls != null) {
+            this.ImageUrls = new String[source.ImageUrls.length];
+            for (int i = 0; i < source.ImageUrls.length; i++) {
+                this.ImageUrls[i] = new String(source.ImageUrls[i]);
+            }
+        }
+        if (source.Enhance != null) {
+            this.Enhance = new String(source.Enhance);
+        }
     }
 
 
@@ -119,6 +226,10 @@ public class SwitchAvatarEditingSceneRequest extends AbstractModel {
         this.setParamSimple(map, prefix + "ChannelId", this.ChannelId);
         this.setParamSimple(map, prefix + "EditingType", this.EditingType);
         this.setParamSimple(map, prefix + "ImageUrl", this.ImageUrl);
+        this.setParamSimple(map, prefix + "Model", this.Model);
+        this.setParamSimple(map, prefix + "Prompt", this.Prompt);
+        this.setParamArraySimple(map, prefix + "ImageUrls.", this.ImageUrls);
+        this.setParamSimple(map, prefix + "Enhance", this.Enhance);
 
     }
 }

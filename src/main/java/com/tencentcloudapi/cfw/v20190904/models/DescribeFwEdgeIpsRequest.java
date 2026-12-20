@@ -24,6 +24,20 @@ import java.util.HashMap;
 public class DescribeFwEdgeIpsRequest extends AbstractModel {
 
     /**
+    * <p>排序所用到的字段</p>
+    */
+    @SerializedName("By")
+    @Expose
+    private String By;
+
+    /**
+    * <p>检索的截止时间，可不传</p>
+    */
+    @SerializedName("EndTime")
+    @Expose
+    private String EndTime;
+
+    /**
     * <p>过滤条件组合</p>
     */
     @SerializedName("Filters")
@@ -45,20 +59,6 @@ public class DescribeFwEdgeIpsRequest extends AbstractModel {
     private Long Offset;
 
     /**
-    * <p>检索的起始时间，可不传</p>
-    */
-    @SerializedName("StartTime")
-    @Expose
-    private String StartTime;
-
-    /**
-    * <p>检索的截止时间，可不传</p>
-    */
-    @SerializedName("EndTime")
-    @Expose
-    private String EndTime;
-
-    /**
     * <p>desc：降序；asc：升序。根据By字段的值进行排序，这里传参的话则By也必须有值</p>
     */
     @SerializedName("Order")
@@ -66,11 +66,43 @@ public class DescribeFwEdgeIpsRequest extends AbstractModel {
     private String Order;
 
     /**
-    * <p>排序所用到的字段</p>
+    * <p>检索的起始时间，可不传</p>
     */
-    @SerializedName("By")
+    @SerializedName("StartTime")
     @Expose
-    private String By;
+    private String StartTime;
+
+    /**
+     * Get <p>排序所用到的字段</p> 
+     * @return By <p>排序所用到的字段</p>
+     */
+    public String getBy() {
+        return this.By;
+    }
+
+    /**
+     * Set <p>排序所用到的字段</p>
+     * @param By <p>排序所用到的字段</p>
+     */
+    public void setBy(String By) {
+        this.By = By;
+    }
+
+    /**
+     * Get <p>检索的截止时间，可不传</p> 
+     * @return EndTime <p>检索的截止时间，可不传</p>
+     */
+    public String getEndTime() {
+        return this.EndTime;
+    }
+
+    /**
+     * Set <p>检索的截止时间，可不传</p>
+     * @param EndTime <p>检索的截止时间，可不传</p>
+     */
+    public void setEndTime(String EndTime) {
+        this.EndTime = EndTime;
+    }
 
     /**
      * Get <p>过滤条件组合</p> 
@@ -121,38 +153,6 @@ public class DescribeFwEdgeIpsRequest extends AbstractModel {
     }
 
     /**
-     * Get <p>检索的起始时间，可不传</p> 
-     * @return StartTime <p>检索的起始时间，可不传</p>
-     */
-    public String getStartTime() {
-        return this.StartTime;
-    }
-
-    /**
-     * Set <p>检索的起始时间，可不传</p>
-     * @param StartTime <p>检索的起始时间，可不传</p>
-     */
-    public void setStartTime(String StartTime) {
-        this.StartTime = StartTime;
-    }
-
-    /**
-     * Get <p>检索的截止时间，可不传</p> 
-     * @return EndTime <p>检索的截止时间，可不传</p>
-     */
-    public String getEndTime() {
-        return this.EndTime;
-    }
-
-    /**
-     * Set <p>检索的截止时间，可不传</p>
-     * @param EndTime <p>检索的截止时间，可不传</p>
-     */
-    public void setEndTime(String EndTime) {
-        this.EndTime = EndTime;
-    }
-
-    /**
      * Get <p>desc：降序；asc：升序。根据By字段的值进行排序，这里传参的话则By也必须有值</p> 
      * @return Order <p>desc：降序；asc：升序。根据By字段的值进行排序，这里传参的话则By也必须有值</p>
      */
@@ -169,19 +169,19 @@ public class DescribeFwEdgeIpsRequest extends AbstractModel {
     }
 
     /**
-     * Get <p>排序所用到的字段</p> 
-     * @return By <p>排序所用到的字段</p>
+     * Get <p>检索的起始时间，可不传</p> 
+     * @return StartTime <p>检索的起始时间，可不传</p>
      */
-    public String getBy() {
-        return this.By;
+    public String getStartTime() {
+        return this.StartTime;
     }
 
     /**
-     * Set <p>排序所用到的字段</p>
-     * @param By <p>排序所用到的字段</p>
+     * Set <p>检索的起始时间，可不传</p>
+     * @param StartTime <p>检索的起始时间，可不传</p>
      */
-    public void setBy(String By) {
-        this.By = By;
+    public void setStartTime(String StartTime) {
+        this.StartTime = StartTime;
     }
 
     public DescribeFwEdgeIpsRequest() {
@@ -192,6 +192,12 @@ public class DescribeFwEdgeIpsRequest extends AbstractModel {
      *       and any explicit key, i.e Foo, set via .setFoo("value") will be a deep copy.
      */
     public DescribeFwEdgeIpsRequest(DescribeFwEdgeIpsRequest source) {
+        if (source.By != null) {
+            this.By = new String(source.By);
+        }
+        if (source.EndTime != null) {
+            this.EndTime = new String(source.EndTime);
+        }
         if (source.Filters != null) {
             this.Filters = new CommonFilter[source.Filters.length];
             for (int i = 0; i < source.Filters.length; i++) {
@@ -204,17 +210,11 @@ public class DescribeFwEdgeIpsRequest extends AbstractModel {
         if (source.Offset != null) {
             this.Offset = new Long(source.Offset);
         }
-        if (source.StartTime != null) {
-            this.StartTime = new String(source.StartTime);
-        }
-        if (source.EndTime != null) {
-            this.EndTime = new String(source.EndTime);
-        }
         if (source.Order != null) {
             this.Order = new String(source.Order);
         }
-        if (source.By != null) {
-            this.By = new String(source.By);
+        if (source.StartTime != null) {
+            this.StartTime = new String(source.StartTime);
         }
     }
 
@@ -223,13 +223,13 @@ public class DescribeFwEdgeIpsRequest extends AbstractModel {
      * Internal implementation, normal users should not use it.
      */
     public void toMap(HashMap<String, String> map, String prefix) {
+        this.setParamSimple(map, prefix + "By", this.By);
+        this.setParamSimple(map, prefix + "EndTime", this.EndTime);
         this.setParamArrayObj(map, prefix + "Filters.", this.Filters);
         this.setParamSimple(map, prefix + "Limit", this.Limit);
         this.setParamSimple(map, prefix + "Offset", this.Offset);
-        this.setParamSimple(map, prefix + "StartTime", this.StartTime);
-        this.setParamSimple(map, prefix + "EndTime", this.EndTime);
         this.setParamSimple(map, prefix + "Order", this.Order);
-        this.setParamSimple(map, prefix + "By", this.By);
+        this.setParamSimple(map, prefix + "StartTime", this.StartTime);
 
     }
 }

@@ -24,25 +24,11 @@ import java.util.HashMap;
 public class AccessInstanceInfo extends AbstractModel {
 
     /**
-    * 实例ID
+    * 接入防火墙的网段列表
     */
-    @SerializedName("InstanceId")
+    @SerializedName("AccessCidrList")
     @Expose
-    private String InstanceId;
-
-    /**
-    * 实例类型VPC or DIRECTCONNECT等类型
-    */
-    @SerializedName("InstanceType")
-    @Expose
-    private String InstanceType;
-
-    /**
-    * 实例所在地域
-    */
-    @SerializedName("InstanceRegion")
-    @Expose
-    private String InstanceRegion;
+    private String [] AccessCidrList;
 
     /**
     * 接入防火墙的网段模式：0-不接入，1-接入实例关联的所有网段，2-接入用户自定义的网段
@@ -52,58 +38,40 @@ public class AccessInstanceInfo extends AbstractModel {
     private Long AccessCidrMode;
 
     /**
-    * 接入防火墙的网段列表
+    * 实例ID
     */
-    @SerializedName("AccessCidrList")
+    @SerializedName("InstanceId")
     @Expose
-    private String [] AccessCidrList;
+    private String InstanceId;
 
     /**
-     * Get 实例ID 
-     * @return InstanceId 实例ID
+    * 实例所在地域
+    */
+    @SerializedName("InstanceRegion")
+    @Expose
+    private String InstanceRegion;
+
+    /**
+    * 实例类型VPC or DIRECTCONNECT等类型
+    */
+    @SerializedName("InstanceType")
+    @Expose
+    private String InstanceType;
+
+    /**
+     * Get 接入防火墙的网段列表 
+     * @return AccessCidrList 接入防火墙的网段列表
      */
-    public String getInstanceId() {
-        return this.InstanceId;
+    public String [] getAccessCidrList() {
+        return this.AccessCidrList;
     }
 
     /**
-     * Set 实例ID
-     * @param InstanceId 实例ID
+     * Set 接入防火墙的网段列表
+     * @param AccessCidrList 接入防火墙的网段列表
      */
-    public void setInstanceId(String InstanceId) {
-        this.InstanceId = InstanceId;
-    }
-
-    /**
-     * Get 实例类型VPC or DIRECTCONNECT等类型 
-     * @return InstanceType 实例类型VPC or DIRECTCONNECT等类型
-     */
-    public String getInstanceType() {
-        return this.InstanceType;
-    }
-
-    /**
-     * Set 实例类型VPC or DIRECTCONNECT等类型
-     * @param InstanceType 实例类型VPC or DIRECTCONNECT等类型
-     */
-    public void setInstanceType(String InstanceType) {
-        this.InstanceType = InstanceType;
-    }
-
-    /**
-     * Get 实例所在地域 
-     * @return InstanceRegion 实例所在地域
-     */
-    public String getInstanceRegion() {
-        return this.InstanceRegion;
-    }
-
-    /**
-     * Set 实例所在地域
-     * @param InstanceRegion 实例所在地域
-     */
-    public void setInstanceRegion(String InstanceRegion) {
-        this.InstanceRegion = InstanceRegion;
+    public void setAccessCidrList(String [] AccessCidrList) {
+        this.AccessCidrList = AccessCidrList;
     }
 
     /**
@@ -123,19 +91,51 @@ public class AccessInstanceInfo extends AbstractModel {
     }
 
     /**
-     * Get 接入防火墙的网段列表 
-     * @return AccessCidrList 接入防火墙的网段列表
+     * Get 实例ID 
+     * @return InstanceId 实例ID
      */
-    public String [] getAccessCidrList() {
-        return this.AccessCidrList;
+    public String getInstanceId() {
+        return this.InstanceId;
     }
 
     /**
-     * Set 接入防火墙的网段列表
-     * @param AccessCidrList 接入防火墙的网段列表
+     * Set 实例ID
+     * @param InstanceId 实例ID
      */
-    public void setAccessCidrList(String [] AccessCidrList) {
-        this.AccessCidrList = AccessCidrList;
+    public void setInstanceId(String InstanceId) {
+        this.InstanceId = InstanceId;
+    }
+
+    /**
+     * Get 实例所在地域 
+     * @return InstanceRegion 实例所在地域
+     */
+    public String getInstanceRegion() {
+        return this.InstanceRegion;
+    }
+
+    /**
+     * Set 实例所在地域
+     * @param InstanceRegion 实例所在地域
+     */
+    public void setInstanceRegion(String InstanceRegion) {
+        this.InstanceRegion = InstanceRegion;
+    }
+
+    /**
+     * Get 实例类型VPC or DIRECTCONNECT等类型 
+     * @return InstanceType 实例类型VPC or DIRECTCONNECT等类型
+     */
+    public String getInstanceType() {
+        return this.InstanceType;
+    }
+
+    /**
+     * Set 实例类型VPC or DIRECTCONNECT等类型
+     * @param InstanceType 实例类型VPC or DIRECTCONNECT等类型
+     */
+    public void setInstanceType(String InstanceType) {
+        this.InstanceType = InstanceType;
     }
 
     public AccessInstanceInfo() {
@@ -146,23 +146,23 @@ public class AccessInstanceInfo extends AbstractModel {
      *       and any explicit key, i.e Foo, set via .setFoo("value") will be a deep copy.
      */
     public AccessInstanceInfo(AccessInstanceInfo source) {
-        if (source.InstanceId != null) {
-            this.InstanceId = new String(source.InstanceId);
-        }
-        if (source.InstanceType != null) {
-            this.InstanceType = new String(source.InstanceType);
-        }
-        if (source.InstanceRegion != null) {
-            this.InstanceRegion = new String(source.InstanceRegion);
-        }
-        if (source.AccessCidrMode != null) {
-            this.AccessCidrMode = new Long(source.AccessCidrMode);
-        }
         if (source.AccessCidrList != null) {
             this.AccessCidrList = new String[source.AccessCidrList.length];
             for (int i = 0; i < source.AccessCidrList.length; i++) {
                 this.AccessCidrList[i] = new String(source.AccessCidrList[i]);
             }
+        }
+        if (source.AccessCidrMode != null) {
+            this.AccessCidrMode = new Long(source.AccessCidrMode);
+        }
+        if (source.InstanceId != null) {
+            this.InstanceId = new String(source.InstanceId);
+        }
+        if (source.InstanceRegion != null) {
+            this.InstanceRegion = new String(source.InstanceRegion);
+        }
+        if (source.InstanceType != null) {
+            this.InstanceType = new String(source.InstanceType);
         }
     }
 
@@ -171,11 +171,11 @@ public class AccessInstanceInfo extends AbstractModel {
      * Internal implementation, normal users should not use it.
      */
     public void toMap(HashMap<String, String> map, String prefix) {
-        this.setParamSimple(map, prefix + "InstanceId", this.InstanceId);
-        this.setParamSimple(map, prefix + "InstanceType", this.InstanceType);
-        this.setParamSimple(map, prefix + "InstanceRegion", this.InstanceRegion);
-        this.setParamSimple(map, prefix + "AccessCidrMode", this.AccessCidrMode);
         this.setParamArraySimple(map, prefix + "AccessCidrList.", this.AccessCidrList);
+        this.setParamSimple(map, prefix + "AccessCidrMode", this.AccessCidrMode);
+        this.setParamSimple(map, prefix + "InstanceId", this.InstanceId);
+        this.setParamSimple(map, prefix + "InstanceRegion", this.InstanceRegion);
+        this.setParamSimple(map, prefix + "InstanceType", this.InstanceType);
 
     }
 }

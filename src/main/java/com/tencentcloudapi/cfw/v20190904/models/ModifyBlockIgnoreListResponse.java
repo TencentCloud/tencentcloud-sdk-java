@@ -24,13 +24,6 @@ import java.util.HashMap;
 public class ModifyBlockIgnoreListResponse extends AbstractModel {
 
     /**
-    * <p>接口返回信息</p>
-    */
-    @SerializedName("ReturnMsg")
-    @Expose
-    private String ReturnMsg;
-
-    /**
     * <p>接口返回错误码，0请求成功  非0失败</p>
     */
     @SerializedName("ReturnCode")
@@ -38,27 +31,18 @@ public class ModifyBlockIgnoreListResponse extends AbstractModel {
     private Long ReturnCode;
 
     /**
+    * <p>接口返回信息</p>
+    */
+    @SerializedName("ReturnMsg")
+    @Expose
+    private String ReturnMsg;
+
+    /**
     * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
     */
     @SerializedName("RequestId")
     @Expose
     private String RequestId;
-
-    /**
-     * Get <p>接口返回信息</p> 
-     * @return ReturnMsg <p>接口返回信息</p>
-     */
-    public String getReturnMsg() {
-        return this.ReturnMsg;
-    }
-
-    /**
-     * Set <p>接口返回信息</p>
-     * @param ReturnMsg <p>接口返回信息</p>
-     */
-    public void setReturnMsg(String ReturnMsg) {
-        this.ReturnMsg = ReturnMsg;
-    }
 
     /**
      * Get <p>接口返回错误码，0请求成功  非0失败</p> 
@@ -74,6 +58,22 @@ public class ModifyBlockIgnoreListResponse extends AbstractModel {
      */
     public void setReturnCode(Long ReturnCode) {
         this.ReturnCode = ReturnCode;
+    }
+
+    /**
+     * Get <p>接口返回信息</p> 
+     * @return ReturnMsg <p>接口返回信息</p>
+     */
+    public String getReturnMsg() {
+        return this.ReturnMsg;
+    }
+
+    /**
+     * Set <p>接口返回信息</p>
+     * @param ReturnMsg <p>接口返回信息</p>
+     */
+    public void setReturnMsg(String ReturnMsg) {
+        this.ReturnMsg = ReturnMsg;
     }
 
     /**
@@ -100,11 +100,11 @@ public class ModifyBlockIgnoreListResponse extends AbstractModel {
      *       and any explicit key, i.e Foo, set via .setFoo("value") will be a deep copy.
      */
     public ModifyBlockIgnoreListResponse(ModifyBlockIgnoreListResponse source) {
-        if (source.ReturnMsg != null) {
-            this.ReturnMsg = new String(source.ReturnMsg);
-        }
         if (source.ReturnCode != null) {
             this.ReturnCode = new Long(source.ReturnCode);
+        }
+        if (source.ReturnMsg != null) {
+            this.ReturnMsg = new String(source.ReturnMsg);
         }
         if (source.RequestId != null) {
             this.RequestId = new String(source.RequestId);
@@ -116,8 +116,8 @@ public class ModifyBlockIgnoreListResponse extends AbstractModel {
      * Internal implementation, normal users should not use it.
      */
     public void toMap(HashMap<String, String> map, String prefix) {
-        this.setParamSimple(map, prefix + "ReturnMsg", this.ReturnMsg);
         this.setParamSimple(map, prefix + "ReturnCode", this.ReturnCode);
+        this.setParamSimple(map, prefix + "ReturnMsg", this.ReturnMsg);
         this.setParamSimple(map, prefix + "RequestId", this.RequestId);
 
     }

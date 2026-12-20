@@ -32,12 +32,12 @@ public class SerialRegionInfo extends AbstractModel {
     private String Region;
 
     /**
-    * <p>分配带宽值 单位Mbps</p>
+    * <p>弹性带宽上限，单位Mbps</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
-    @SerializedName("Width")
+    @SerializedName("ElasticBandwidth")
     @Expose
-    private Long Width;
+    private Long ElasticBandwidth;
 
     /**
     * <p>弹性开关</p>
@@ -48,12 +48,11 @@ public class SerialRegionInfo extends AbstractModel {
     private Long ElasticSwitch;
 
     /**
-    * <p>弹性带宽上限，单位Mbps</p>
-注意：此字段可能返回 null，表示取不到有效值。
+    * <p>边界按流量弹性开关</p><p>取值范围：[0, 1]</p><p>默认值：0</p>
     */
-    @SerializedName("ElasticBandwidth")
+    @SerializedName("ElasticTrafficSwitch")
     @Expose
-    private Long ElasticBandwidth;
+    private Long ElasticTrafficSwitch;
 
     /**
     * <p>七天入向峰值带宽，单位bps</p>
@@ -70,11 +69,12 @@ public class SerialRegionInfo extends AbstractModel {
     private Long OutFlowMax;
 
     /**
-    * <p>边界按流量弹性开关</p><p>取值范围：[0, 1]</p><p>默认值：0</p>
+    * <p>分配带宽值 单位Mbps</p>
+注意：此字段可能返回 null，表示取不到有效值。
     */
-    @SerializedName("ElasticTrafficSwitch")
+    @SerializedName("Width")
     @Expose
-    private Long ElasticTrafficSwitch;
+    private Long Width;
 
     /**
      * Get <p>地域</p>
@@ -97,23 +97,23 @@ public class SerialRegionInfo extends AbstractModel {
     }
 
     /**
-     * Get <p>分配带宽值 单位Mbps</p>
+     * Get <p>弹性带宽上限，单位Mbps</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return Width <p>分配带宽值 单位Mbps</p>
+     * @return ElasticBandwidth <p>弹性带宽上限，单位Mbps</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
-    public Long getWidth() {
-        return this.Width;
+    public Long getElasticBandwidth() {
+        return this.ElasticBandwidth;
     }
 
     /**
-     * Set <p>分配带宽值 单位Mbps</p>
+     * Set <p>弹性带宽上限，单位Mbps</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param Width <p>分配带宽值 单位Mbps</p>
+     * @param ElasticBandwidth <p>弹性带宽上限，单位Mbps</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
-    public void setWidth(Long Width) {
-        this.Width = Width;
+    public void setElasticBandwidth(Long ElasticBandwidth) {
+        this.ElasticBandwidth = ElasticBandwidth;
     }
 
     /**
@@ -137,23 +137,19 @@ public class SerialRegionInfo extends AbstractModel {
     }
 
     /**
-     * Get <p>弹性带宽上限，单位Mbps</p>
-注意：此字段可能返回 null，表示取不到有效值。 
-     * @return ElasticBandwidth <p>弹性带宽上限，单位Mbps</p>
-注意：此字段可能返回 null，表示取不到有效值。
+     * Get <p>边界按流量弹性开关</p><p>取值范围：[0, 1]</p><p>默认值：0</p> 
+     * @return ElasticTrafficSwitch <p>边界按流量弹性开关</p><p>取值范围：[0, 1]</p><p>默认值：0</p>
      */
-    public Long getElasticBandwidth() {
-        return this.ElasticBandwidth;
+    public Long getElasticTrafficSwitch() {
+        return this.ElasticTrafficSwitch;
     }
 
     /**
-     * Set <p>弹性带宽上限，单位Mbps</p>
-注意：此字段可能返回 null，表示取不到有效值。
-     * @param ElasticBandwidth <p>弹性带宽上限，单位Mbps</p>
-注意：此字段可能返回 null，表示取不到有效值。
+     * Set <p>边界按流量弹性开关</p><p>取值范围：[0, 1]</p><p>默认值：0</p>
+     * @param ElasticTrafficSwitch <p>边界按流量弹性开关</p><p>取值范围：[0, 1]</p><p>默认值：0</p>
      */
-    public void setElasticBandwidth(Long ElasticBandwidth) {
-        this.ElasticBandwidth = ElasticBandwidth;
+    public void setElasticTrafficSwitch(Long ElasticTrafficSwitch) {
+        this.ElasticTrafficSwitch = ElasticTrafficSwitch;
     }
 
     /**
@@ -189,19 +185,23 @@ public class SerialRegionInfo extends AbstractModel {
     }
 
     /**
-     * Get <p>边界按流量弹性开关</p><p>取值范围：[0, 1]</p><p>默认值：0</p> 
-     * @return ElasticTrafficSwitch <p>边界按流量弹性开关</p><p>取值范围：[0, 1]</p><p>默认值：0</p>
+     * Get <p>分配带宽值 单位Mbps</p>
+注意：此字段可能返回 null，表示取不到有效值。 
+     * @return Width <p>分配带宽值 单位Mbps</p>
+注意：此字段可能返回 null，表示取不到有效值。
      */
-    public Long getElasticTrafficSwitch() {
-        return this.ElasticTrafficSwitch;
+    public Long getWidth() {
+        return this.Width;
     }
 
     /**
-     * Set <p>边界按流量弹性开关</p><p>取值范围：[0, 1]</p><p>默认值：0</p>
-     * @param ElasticTrafficSwitch <p>边界按流量弹性开关</p><p>取值范围：[0, 1]</p><p>默认值：0</p>
+     * Set <p>分配带宽值 单位Mbps</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     * @param Width <p>分配带宽值 单位Mbps</p>
+注意：此字段可能返回 null，表示取不到有效值。
      */
-    public void setElasticTrafficSwitch(Long ElasticTrafficSwitch) {
-        this.ElasticTrafficSwitch = ElasticTrafficSwitch;
+    public void setWidth(Long Width) {
+        this.Width = Width;
     }
 
     public SerialRegionInfo() {
@@ -215,14 +215,14 @@ public class SerialRegionInfo extends AbstractModel {
         if (source.Region != null) {
             this.Region = new String(source.Region);
         }
-        if (source.Width != null) {
-            this.Width = new Long(source.Width);
+        if (source.ElasticBandwidth != null) {
+            this.ElasticBandwidth = new Long(source.ElasticBandwidth);
         }
         if (source.ElasticSwitch != null) {
             this.ElasticSwitch = new Long(source.ElasticSwitch);
         }
-        if (source.ElasticBandwidth != null) {
-            this.ElasticBandwidth = new Long(source.ElasticBandwidth);
+        if (source.ElasticTrafficSwitch != null) {
+            this.ElasticTrafficSwitch = new Long(source.ElasticTrafficSwitch);
         }
         if (source.InFlowMax != null) {
             this.InFlowMax = new Long(source.InFlowMax);
@@ -230,8 +230,8 @@ public class SerialRegionInfo extends AbstractModel {
         if (source.OutFlowMax != null) {
             this.OutFlowMax = new Long(source.OutFlowMax);
         }
-        if (source.ElasticTrafficSwitch != null) {
-            this.ElasticTrafficSwitch = new Long(source.ElasticTrafficSwitch);
+        if (source.Width != null) {
+            this.Width = new Long(source.Width);
         }
     }
 
@@ -241,12 +241,12 @@ public class SerialRegionInfo extends AbstractModel {
      */
     public void toMap(HashMap<String, String> map, String prefix) {
         this.setParamSimple(map, prefix + "Region", this.Region);
-        this.setParamSimple(map, prefix + "Width", this.Width);
-        this.setParamSimple(map, prefix + "ElasticSwitch", this.ElasticSwitch);
         this.setParamSimple(map, prefix + "ElasticBandwidth", this.ElasticBandwidth);
+        this.setParamSimple(map, prefix + "ElasticSwitch", this.ElasticSwitch);
+        this.setParamSimple(map, prefix + "ElasticTrafficSwitch", this.ElasticTrafficSwitch);
         this.setParamSimple(map, prefix + "InFlowMax", this.InFlowMax);
         this.setParamSimple(map, prefix + "OutFlowMax", this.OutFlowMax);
-        this.setParamSimple(map, prefix + "ElasticTrafficSwitch", this.ElasticTrafficSwitch);
+        this.setParamSimple(map, prefix + "Width", this.Width);
 
     }
 }

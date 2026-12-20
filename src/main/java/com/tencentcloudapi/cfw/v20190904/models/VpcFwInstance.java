@@ -24,20 +24,6 @@ import java.util.HashMap;
 public class VpcFwInstance extends AbstractModel {
 
     /**
-    * 防火墙实例名称
-    */
-    @SerializedName("Name")
-    @Expose
-    private String Name;
-
-    /**
-    * 私有网络模式下接入的VpcId列表；仅私有网络模式使用
-    */
-    @SerializedName("VpcIds")
-    @Expose
-    private String [] VpcIds;
-
-    /**
     * 部署地域信息
     */
     @SerializedName("FwDeploy")
@@ -45,11 +31,41 @@ public class VpcFwInstance extends AbstractModel {
     private FwDeploy FwDeploy;
 
     /**
+    * 防火墙实例名称
+    */
+    @SerializedName("Name")
+    @Expose
+    private String Name;
+
+    /**
+    * 私有网络模式下接入的VpcId列表（仅私有网络模式使用），可通过私有网络 DescribeVpcs 接口查询获取，或在私有网络控制台查看
+    */
+    @SerializedName("VpcIds")
+    @Expose
+    private String [] VpcIds;
+
+    /**
     * 防火墙实例ID (编辑场景传)
     */
     @SerializedName("FwInsId")
     @Expose
     private String FwInsId;
+
+    /**
+     * Get 部署地域信息 
+     * @return FwDeploy 部署地域信息
+     */
+    public FwDeploy getFwDeploy() {
+        return this.FwDeploy;
+    }
+
+    /**
+     * Set 部署地域信息
+     * @param FwDeploy 部署地域信息
+     */
+    public void setFwDeploy(FwDeploy FwDeploy) {
+        this.FwDeploy = FwDeploy;
+    }
 
     /**
      * Get 防火墙实例名称 
@@ -68,35 +84,19 @@ public class VpcFwInstance extends AbstractModel {
     }
 
     /**
-     * Get 私有网络模式下接入的VpcId列表；仅私有网络模式使用 
-     * @return VpcIds 私有网络模式下接入的VpcId列表；仅私有网络模式使用
+     * Get 私有网络模式下接入的VpcId列表（仅私有网络模式使用），可通过私有网络 DescribeVpcs 接口查询获取，或在私有网络控制台查看 
+     * @return VpcIds 私有网络模式下接入的VpcId列表（仅私有网络模式使用），可通过私有网络 DescribeVpcs 接口查询获取，或在私有网络控制台查看
      */
     public String [] getVpcIds() {
         return this.VpcIds;
     }
 
     /**
-     * Set 私有网络模式下接入的VpcId列表；仅私有网络模式使用
-     * @param VpcIds 私有网络模式下接入的VpcId列表；仅私有网络模式使用
+     * Set 私有网络模式下接入的VpcId列表（仅私有网络模式使用），可通过私有网络 DescribeVpcs 接口查询获取，或在私有网络控制台查看
+     * @param VpcIds 私有网络模式下接入的VpcId列表（仅私有网络模式使用），可通过私有网络 DescribeVpcs 接口查询获取，或在私有网络控制台查看
      */
     public void setVpcIds(String [] VpcIds) {
         this.VpcIds = VpcIds;
-    }
-
-    /**
-     * Get 部署地域信息 
-     * @return FwDeploy 部署地域信息
-     */
-    public FwDeploy getFwDeploy() {
-        return this.FwDeploy;
-    }
-
-    /**
-     * Set 部署地域信息
-     * @param FwDeploy 部署地域信息
-     */
-    public void setFwDeploy(FwDeploy FwDeploy) {
-        this.FwDeploy = FwDeploy;
     }
 
     /**
@@ -123,6 +123,9 @@ public class VpcFwInstance extends AbstractModel {
      *       and any explicit key, i.e Foo, set via .setFoo("value") will be a deep copy.
      */
     public VpcFwInstance(VpcFwInstance source) {
+        if (source.FwDeploy != null) {
+            this.FwDeploy = new FwDeploy(source.FwDeploy);
+        }
         if (source.Name != null) {
             this.Name = new String(source.Name);
         }
@@ -131,9 +134,6 @@ public class VpcFwInstance extends AbstractModel {
             for (int i = 0; i < source.VpcIds.length; i++) {
                 this.VpcIds[i] = new String(source.VpcIds[i]);
             }
-        }
-        if (source.FwDeploy != null) {
-            this.FwDeploy = new FwDeploy(source.FwDeploy);
         }
         if (source.FwInsId != null) {
             this.FwInsId = new String(source.FwInsId);
@@ -145,9 +145,9 @@ public class VpcFwInstance extends AbstractModel {
      * Internal implementation, normal users should not use it.
      */
     public void toMap(HashMap<String, String> map, String prefix) {
+        this.setParamObj(map, prefix + "FwDeploy.", this.FwDeploy);
         this.setParamSimple(map, prefix + "Name", this.Name);
         this.setParamArraySimple(map, prefix + "VpcIds.", this.VpcIds);
-        this.setParamObj(map, prefix + "FwDeploy.", this.FwDeploy);
         this.setParamSimple(map, prefix + "FwInsId", this.FwInsId);
 
     }

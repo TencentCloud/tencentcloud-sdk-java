@@ -24,20 +24,6 @@ import java.util.HashMap;
 public class SearchLogInfos extends AbstractModel {
 
     /**
-    * 日志主题ID
-    */
-    @SerializedName("TopicId")
-    @Expose
-    private String TopicId;
-
-    /**
-    * 日志存储生命周期
-    */
-    @SerializedName("Period")
-    @Expose
-    private Long Period;
-
-    /**
     * 透传本次接口返回的Context值，可获取后续更多日志，过期时间1小时
 注意：此字段可能返回 null，表示取不到有效值。
     */
@@ -46,36 +32,18 @@ public class SearchLogInfos extends AbstractModel {
     private String Context;
 
     /**
-     * Get 日志主题ID 
-     * @return TopicId 日志主题ID
-     */
-    public String getTopicId() {
-        return this.TopicId;
-    }
+    * 日志存储生命周期，单位：天
+    */
+    @SerializedName("Period")
+    @Expose
+    private Long Period;
 
     /**
-     * Set 日志主题ID
-     * @param TopicId 日志主题ID
-     */
-    public void setTopicId(String TopicId) {
-        this.TopicId = TopicId;
-    }
-
-    /**
-     * Get 日志存储生命周期 
-     * @return Period 日志存储生命周期
-     */
-    public Long getPeriod() {
-        return this.Period;
-    }
-
-    /**
-     * Set 日志存储生命周期
-     * @param Period 日志存储生命周期
-     */
-    public void setPeriod(Long Period) {
-        this.Period = Period;
-    }
+    * 日志主题ID
+    */
+    @SerializedName("TopicId")
+    @Expose
+    private String TopicId;
 
     /**
      * Get 透传本次接口返回的Context值，可获取后续更多日志，过期时间1小时
@@ -97,6 +65,38 @@ public class SearchLogInfos extends AbstractModel {
         this.Context = Context;
     }
 
+    /**
+     * Get 日志存储生命周期，单位：天 
+     * @return Period 日志存储生命周期，单位：天
+     */
+    public Long getPeriod() {
+        return this.Period;
+    }
+
+    /**
+     * Set 日志存储生命周期，单位：天
+     * @param Period 日志存储生命周期，单位：天
+     */
+    public void setPeriod(Long Period) {
+        this.Period = Period;
+    }
+
+    /**
+     * Get 日志主题ID 
+     * @return TopicId 日志主题ID
+     */
+    public String getTopicId() {
+        return this.TopicId;
+    }
+
+    /**
+     * Set 日志主题ID
+     * @param TopicId 日志主题ID
+     */
+    public void setTopicId(String TopicId) {
+        this.TopicId = TopicId;
+    }
+
     public SearchLogInfos() {
     }
 
@@ -105,14 +105,14 @@ public class SearchLogInfos extends AbstractModel {
      *       and any explicit key, i.e Foo, set via .setFoo("value") will be a deep copy.
      */
     public SearchLogInfos(SearchLogInfos source) {
-        if (source.TopicId != null) {
-            this.TopicId = new String(source.TopicId);
+        if (source.Context != null) {
+            this.Context = new String(source.Context);
         }
         if (source.Period != null) {
             this.Period = new Long(source.Period);
         }
-        if (source.Context != null) {
-            this.Context = new String(source.Context);
+        if (source.TopicId != null) {
+            this.TopicId = new String(source.TopicId);
         }
     }
 
@@ -121,9 +121,9 @@ public class SearchLogInfos extends AbstractModel {
      * Internal implementation, normal users should not use it.
      */
     public void toMap(HashMap<String, String> map, String prefix) {
-        this.setParamSimple(map, prefix + "TopicId", this.TopicId);
-        this.setParamSimple(map, prefix + "Period", this.Period);
         this.setParamSimple(map, prefix + "Context", this.Context);
+        this.setParamSimple(map, prefix + "Period", this.Period);
+        this.setParamSimple(map, prefix + "TopicId", this.TopicId);
 
     }
 }

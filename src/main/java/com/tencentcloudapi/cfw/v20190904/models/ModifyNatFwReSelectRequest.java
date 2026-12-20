@@ -24,6 +24,13 @@ import java.util.HashMap;
 public class ModifyNatFwReSelectRequest extends AbstractModel {
 
     /**
+    * <p>防火墙实例id</p>
+    */
+    @SerializedName("CfwInstance")
+    @Expose
+    private String CfwInstance;
+
+    /**
     * <p>模式 1：接入模式；0：新增模式</p>
     */
     @SerializedName("Mode")
@@ -31,11 +38,11 @@ public class ModifyNatFwReSelectRequest extends AbstractModel {
     private Long Mode;
 
     /**
-    * <p>防火墙实例id</p>
+    * <p>指定防火墙使用网段信息</p>
     */
-    @SerializedName("CfwInstance")
+    @SerializedName("FwCidrInfo")
     @Expose
-    private String CfwInstance;
+    private FwCidrInfo FwCidrInfo;
 
     /**
     * <p>接入模式重新接入的nat网关列表，其中NatGwList和VpcList只能传递一个。</p>
@@ -45,18 +52,27 @@ public class ModifyNatFwReSelectRequest extends AbstractModel {
     private String [] NatGwList;
 
     /**
-    * <p>新增模式重新接入的vpc列表，其中NatGwList和NatgwList只能传递一个。</p>
+    * <p>新增模式重新接入的vpc列表，其中NatGwList和VpcList只能传递一个。</p>
     */
     @SerializedName("VpcList")
     @Expose
     private String [] VpcList;
 
     /**
-    * <p>指定防火墙使用网段信息</p>
-    */
-    @SerializedName("FwCidrInfo")
-    @Expose
-    private FwCidrInfo FwCidrInfo;
+     * Get <p>防火墙实例id</p> 
+     * @return CfwInstance <p>防火墙实例id</p>
+     */
+    public String getCfwInstance() {
+        return this.CfwInstance;
+    }
+
+    /**
+     * Set <p>防火墙实例id</p>
+     * @param CfwInstance <p>防火墙实例id</p>
+     */
+    public void setCfwInstance(String CfwInstance) {
+        this.CfwInstance = CfwInstance;
+    }
 
     /**
      * Get <p>模式 1：接入模式；0：新增模式</p> 
@@ -75,19 +91,19 @@ public class ModifyNatFwReSelectRequest extends AbstractModel {
     }
 
     /**
-     * Get <p>防火墙实例id</p> 
-     * @return CfwInstance <p>防火墙实例id</p>
+     * Get <p>指定防火墙使用网段信息</p> 
+     * @return FwCidrInfo <p>指定防火墙使用网段信息</p>
      */
-    public String getCfwInstance() {
-        return this.CfwInstance;
+    public FwCidrInfo getFwCidrInfo() {
+        return this.FwCidrInfo;
     }
 
     /**
-     * Set <p>防火墙实例id</p>
-     * @param CfwInstance <p>防火墙实例id</p>
+     * Set <p>指定防火墙使用网段信息</p>
+     * @param FwCidrInfo <p>指定防火墙使用网段信息</p>
      */
-    public void setCfwInstance(String CfwInstance) {
-        this.CfwInstance = CfwInstance;
+    public void setFwCidrInfo(FwCidrInfo FwCidrInfo) {
+        this.FwCidrInfo = FwCidrInfo;
     }
 
     /**
@@ -107,35 +123,19 @@ public class ModifyNatFwReSelectRequest extends AbstractModel {
     }
 
     /**
-     * Get <p>新增模式重新接入的vpc列表，其中NatGwList和NatgwList只能传递一个。</p> 
-     * @return VpcList <p>新增模式重新接入的vpc列表，其中NatGwList和NatgwList只能传递一个。</p>
+     * Get <p>新增模式重新接入的vpc列表，其中NatGwList和VpcList只能传递一个。</p> 
+     * @return VpcList <p>新增模式重新接入的vpc列表，其中NatGwList和VpcList只能传递一个。</p>
      */
     public String [] getVpcList() {
         return this.VpcList;
     }
 
     /**
-     * Set <p>新增模式重新接入的vpc列表，其中NatGwList和NatgwList只能传递一个。</p>
-     * @param VpcList <p>新增模式重新接入的vpc列表，其中NatGwList和NatgwList只能传递一个。</p>
+     * Set <p>新增模式重新接入的vpc列表，其中NatGwList和VpcList只能传递一个。</p>
+     * @param VpcList <p>新增模式重新接入的vpc列表，其中NatGwList和VpcList只能传递一个。</p>
      */
     public void setVpcList(String [] VpcList) {
         this.VpcList = VpcList;
-    }
-
-    /**
-     * Get <p>指定防火墙使用网段信息</p> 
-     * @return FwCidrInfo <p>指定防火墙使用网段信息</p>
-     */
-    public FwCidrInfo getFwCidrInfo() {
-        return this.FwCidrInfo;
-    }
-
-    /**
-     * Set <p>指定防火墙使用网段信息</p>
-     * @param FwCidrInfo <p>指定防火墙使用网段信息</p>
-     */
-    public void setFwCidrInfo(FwCidrInfo FwCidrInfo) {
-        this.FwCidrInfo = FwCidrInfo;
     }
 
     public ModifyNatFwReSelectRequest() {
@@ -146,11 +146,14 @@ public class ModifyNatFwReSelectRequest extends AbstractModel {
      *       and any explicit key, i.e Foo, set via .setFoo("value") will be a deep copy.
      */
     public ModifyNatFwReSelectRequest(ModifyNatFwReSelectRequest source) {
+        if (source.CfwInstance != null) {
+            this.CfwInstance = new String(source.CfwInstance);
+        }
         if (source.Mode != null) {
             this.Mode = new Long(source.Mode);
         }
-        if (source.CfwInstance != null) {
-            this.CfwInstance = new String(source.CfwInstance);
+        if (source.FwCidrInfo != null) {
+            this.FwCidrInfo = new FwCidrInfo(source.FwCidrInfo);
         }
         if (source.NatGwList != null) {
             this.NatGwList = new String[source.NatGwList.length];
@@ -164,9 +167,6 @@ public class ModifyNatFwReSelectRequest extends AbstractModel {
                 this.VpcList[i] = new String(source.VpcList[i]);
             }
         }
-        if (source.FwCidrInfo != null) {
-            this.FwCidrInfo = new FwCidrInfo(source.FwCidrInfo);
-        }
     }
 
 
@@ -174,11 +174,11 @@ public class ModifyNatFwReSelectRequest extends AbstractModel {
      * Internal implementation, normal users should not use it.
      */
     public void toMap(HashMap<String, String> map, String prefix) {
-        this.setParamSimple(map, prefix + "Mode", this.Mode);
         this.setParamSimple(map, prefix + "CfwInstance", this.CfwInstance);
+        this.setParamSimple(map, prefix + "Mode", this.Mode);
+        this.setParamObj(map, prefix + "FwCidrInfo.", this.FwCidrInfo);
         this.setParamArraySimple(map, prefix + "NatGwList.", this.NatGwList);
         this.setParamArraySimple(map, prefix + "VpcList.", this.VpcList);
-        this.setParamObj(map, prefix + "FwCidrInfo.", this.FwCidrInfo);
 
     }
 }

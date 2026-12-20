@@ -24,102 +24,11 @@ import java.util.HashMap;
 public class DescAcItem extends AbstractModel {
 
     /**
-    * 访问源
+    * 关联任务详情
     */
-    @SerializedName("SourceContent")
+    @SerializedName("BetaList")
     @Expose
-    private String SourceContent;
-
-    /**
-    * 访问目的
-    */
-    @SerializedName("TargetContent")
-    @Expose
-    private String TargetContent;
-
-    /**
-    * 协议
-    */
-    @SerializedName("Protocol")
-    @Expose
-    private String Protocol;
-
-    /**
-    * 端口
-    */
-    @SerializedName("Port")
-    @Expose
-    private String Port;
-
-    /**
-    * 访问控制策略中设置的流量通过云防火墙的方式。取值： accept：放行 drop：拒绝 log：观察
-    */
-    @SerializedName("RuleAction")
-    @Expose
-    private String RuleAction;
-
-    /**
-    * 描述
-    */
-    @SerializedName("Description")
-    @Expose
-    private String Description;
-
-    /**
-    * 命中次数
-    */
-    @SerializedName("Count")
-    @Expose
-    private Long Count;
-
-    /**
-    * 执行顺序
-    */
-    @SerializedName("OrderIndex")
-    @Expose
-    private Long OrderIndex;
-
-    /**
-    * 访问源类型：入向规则时类型可以为 ip,net,template,location；出向规则时可以为 ip,net,template,instance,group,tag
-    */
-    @SerializedName("SourceType")
-    @Expose
-    private String SourceType;
-
-    /**
-    * 访问目的类型：入向规则时类型可以为ip,net,template,instance,group,tag；出向规则时可以为 ip,net,domain,template,location,dnsparse
-    */
-    @SerializedName("TargetType")
-    @Expose
-    private String TargetType;
-
-    /**
-    * 规则对应的唯一id
-    */
-    @SerializedName("Uuid")
-    @Expose
-    private Long Uuid;
-
-    /**
-    * 规则有效性
-    */
-    @SerializedName("Invalid")
-    @Expose
-    private Long Invalid;
-
-    /**
-    * 0为正常规则,1为地域规则
-    */
-    @SerializedName("IsRegion")
-    @Expose
-    private Long IsRegion;
-
-    /**
-    * 国家id
-    */
-    @SerializedName("CountryCode")
-    @Expose
-    private Long CountryCode;
+    private BetaInfoByACL [] BetaList;
 
     /**
     * 城市id
@@ -129,11 +38,11 @@ public class DescAcItem extends AbstractModel {
     private Long CityCode;
 
     /**
-    * 国家名称
+    * 省份、城市简称
     */
-    @SerializedName("CountryName")
+    @SerializedName("CityKey")
     @Expose
-    private String CountryName;
+    private String CityKey;
 
     /**
     * 省名称
@@ -150,18 +59,53 @@ public class DescAcItem extends AbstractModel {
     private String CloudCode;
 
     /**
-    * 0为正常规则,1为云厂商规则
+    * 命中次数
     */
-    @SerializedName("IsCloud")
+    @SerializedName("Count")
     @Expose
-    private Long IsCloud;
+    private Long Count;
 
     /**
-    * 规则状态，true表示启用，false表示禁用
+    * 国家id
     */
-    @SerializedName("Enable")
+    @SerializedName("CountryCode")
     @Expose
-    private String Enable;
+    private Long CountryCode;
+
+    /**
+    * 地区简称
+    */
+    @SerializedName("CountryKey")
+    @Expose
+    private String CountryKey;
+
+    /**
+    * 国家名称
+    */
+    @SerializedName("CountryName")
+    @Expose
+    private String CountryName;
+
+    /**
+    * 规则创建时间
+    */
+    @SerializedName("CreateTime")
+    @Expose
+    private String CreateTime;
+
+    /**
+    * 描述
+    */
+    @SerializedName("Description")
+    @Expose
+    private String Description;
+
+    /**
+    * 目的值的类型，与TargetType或DestType所代表的目的类型含义有所不同，如目的类型是template,但template分ip模板和域名模板，故需通过DestValueType进一步区分
+    */
+    @SerializedName("DestValueType")
+    @Expose
+    private String DestValueType;
 
     /**
     * 规则方向：1，入向；0，出向
@@ -169,6 +113,13 @@ public class DescAcItem extends AbstractModel {
     @SerializedName("Direction")
     @Expose
     private Long Direction;
+
+    /**
+    * 规则状态，true表示启用，false表示禁用
+    */
+    @SerializedName("Enable")
+    @Expose
+    private String Enable;
 
     /**
     * 实例名称
@@ -185,18 +136,88 @@ public class DescAcItem extends AbstractModel {
     private Long InternalUuid;
 
     /**
-    * 规则状态，查询规则命中详情时该字段有效，0：新增，1: 已删除, 2: 编辑删除
+    * 互联网边界防火墙使用的内部规则id
     */
-    @SerializedName("Status")
+    @SerializedName("InternetBorderUuid")
     @Expose
-    private Long Status;
+    private String InternetBorderUuid;
 
     /**
-    * 关联任务详情
+    * 规则有效性
     */
-    @SerializedName("BetaList")
+    @SerializedName("Invalid")
     @Expose
-    private BetaInfoByACL [] BetaList;
+    private Long Invalid;
+
+    /**
+    * 0为正常规则,1为云厂商规则
+    */
+    @SerializedName("IsCloud")
+    @Expose
+    private Long IsCloud;
+
+    /**
+    * 0为正常规则,1为地域规则
+    */
+    @SerializedName("IsRegion")
+    @Expose
+    private Long IsRegion;
+
+    /**
+    * 规则最近命中时间
+    */
+    @SerializedName("LastHitTime")
+    @Expose
+    private String LastHitTime;
+
+    /**
+    * 执行顺序
+    */
+    @SerializedName("OrderIndex")
+    @Expose
+    private Long OrderIndex;
+
+    /**
+    * 协议端口组ID
+    */
+    @SerializedName("ParamTemplateId")
+    @Expose
+    private String ParamTemplateId;
+
+    /**
+    * 协议端口组名称
+    */
+    @SerializedName("ParamTemplateName")
+    @Expose
+    private String ParamTemplateName;
+
+    /**
+    * 端口
+    */
+    @SerializedName("Port")
+    @Expose
+    private String Port;
+
+    /**
+    * 协议
+    */
+    @SerializedName("Protocol")
+    @Expose
+    private String Protocol;
+
+    /**
+    * 访问控制策略中设置的流量通过云防火墙的方式。取值： accept：放行 drop：拒绝 log：观察
+    */
+    @SerializedName("RuleAction")
+    @Expose
+    private String RuleAction;
+
+    /**
+    * 规则分区，1最前分区，2中间分区，3最后分区
+    */
+    @SerializedName("RulePartition")
+    @Expose
+    private Long RulePartition;
 
     /**
     * （1）互联网边界防火墙，生效范围：serial，串行；side，旁路；all，全局；
@@ -214,25 +235,11 @@ public class DescAcItem extends AbstractModel {
     private String ScopeDesc;
 
     /**
-    * 互联网边界防火墙使用的内部规则id
+    * 访问源
     */
-    @SerializedName("InternetBorderUuid")
+    @SerializedName("SourceContent")
     @Expose
-    private String InternetBorderUuid;
-
-    /**
-    * 协议端口组名称
-    */
-    @SerializedName("ParamTemplateName")
-    @Expose
-    private String ParamTemplateName;
-
-    /**
-    * 协议端口组ID
-    */
-    @SerializedName("ParamTemplateId")
-    @Expose
-    private String ParamTemplateId;
+    private String SourceContent;
 
     /**
     * 访问源名称
@@ -242,6 +249,27 @@ public class DescAcItem extends AbstractModel {
     private String SourceName;
 
     /**
+    * 访问源类型：入向规则时类型可以为 ip,net,template,location；出向规则时可以为 ip,net,template,instance,group,tag
+    */
+    @SerializedName("SourceType")
+    @Expose
+    private String SourceType;
+
+    /**
+    * 规则状态，查询规则命中详情时该字段有效，0：新增，1: 已删除, 2: 编辑删除
+    */
+    @SerializedName("Status")
+    @Expose
+    private Long Status;
+
+    /**
+    * 访问目的
+    */
+    @SerializedName("TargetContent")
+    @Expose
+    private String TargetContent;
+
+    /**
     * 访问目的名称
     */
     @SerializedName("TargetName")
@@ -249,32 +277,11 @@ public class DescAcItem extends AbstractModel {
     private String TargetName;
 
     /**
-    * 规则最近命中时间
+    * 访问目的类型：入向规则时类型可以为ip,net,template,instance,group,tag；出向规则时可以为 ip,net,domain,template,location,dnsparse
     */
-    @SerializedName("LastHitTime")
+    @SerializedName("TargetType")
     @Expose
-    private String LastHitTime;
-
-    /**
-    * 地区简称
-    */
-    @SerializedName("CountryKey")
-    @Expose
-    private String CountryKey;
-
-    /**
-    * 省份、城市简称
-    */
-    @SerializedName("CityKey")
-    @Expose
-    private String CityKey;
-
-    /**
-    * 规则创建时间
-    */
-    @SerializedName("CreateTime")
-    @Expose
-    private String CreateTime;
+    private String TargetType;
 
     /**
     * 规则最近更新时间
@@ -284,241 +291,26 @@ public class DescAcItem extends AbstractModel {
     private String UpdateTime;
 
     /**
-    * 目的值的类型，与TargetType或DestType所代表的目的类型含义有所不同，如目的类型是template,但template分ip模板和域名模板，故需通过DestValueType进一步区分
+    * 规则对应的唯一id
     */
-    @SerializedName("DestValueType")
+    @SerializedName("Uuid")
     @Expose
-    private String DestValueType;
+    private Long Uuid;
 
     /**
-    * 规则分区，1最前分区，2中间分区，3最后分区
-    */
-    @SerializedName("RulePartition")
-    @Expose
-    private Long RulePartition;
-
-    /**
-     * Get 访问源 
-     * @return SourceContent 访问源
+     * Get 关联任务详情 
+     * @return BetaList 关联任务详情
      */
-    public String getSourceContent() {
-        return this.SourceContent;
+    public BetaInfoByACL [] getBetaList() {
+        return this.BetaList;
     }
 
     /**
-     * Set 访问源
-     * @param SourceContent 访问源
+     * Set 关联任务详情
+     * @param BetaList 关联任务详情
      */
-    public void setSourceContent(String SourceContent) {
-        this.SourceContent = SourceContent;
-    }
-
-    /**
-     * Get 访问目的 
-     * @return TargetContent 访问目的
-     */
-    public String getTargetContent() {
-        return this.TargetContent;
-    }
-
-    /**
-     * Set 访问目的
-     * @param TargetContent 访问目的
-     */
-    public void setTargetContent(String TargetContent) {
-        this.TargetContent = TargetContent;
-    }
-
-    /**
-     * Get 协议 
-     * @return Protocol 协议
-     */
-    public String getProtocol() {
-        return this.Protocol;
-    }
-
-    /**
-     * Set 协议
-     * @param Protocol 协议
-     */
-    public void setProtocol(String Protocol) {
-        this.Protocol = Protocol;
-    }
-
-    /**
-     * Get 端口 
-     * @return Port 端口
-     */
-    public String getPort() {
-        return this.Port;
-    }
-
-    /**
-     * Set 端口
-     * @param Port 端口
-     */
-    public void setPort(String Port) {
-        this.Port = Port;
-    }
-
-    /**
-     * Get 访问控制策略中设置的流量通过云防火墙的方式。取值： accept：放行 drop：拒绝 log：观察 
-     * @return RuleAction 访问控制策略中设置的流量通过云防火墙的方式。取值： accept：放行 drop：拒绝 log：观察
-     */
-    public String getRuleAction() {
-        return this.RuleAction;
-    }
-
-    /**
-     * Set 访问控制策略中设置的流量通过云防火墙的方式。取值： accept：放行 drop：拒绝 log：观察
-     * @param RuleAction 访问控制策略中设置的流量通过云防火墙的方式。取值： accept：放行 drop：拒绝 log：观察
-     */
-    public void setRuleAction(String RuleAction) {
-        this.RuleAction = RuleAction;
-    }
-
-    /**
-     * Get 描述 
-     * @return Description 描述
-     */
-    public String getDescription() {
-        return this.Description;
-    }
-
-    /**
-     * Set 描述
-     * @param Description 描述
-     */
-    public void setDescription(String Description) {
-        this.Description = Description;
-    }
-
-    /**
-     * Get 命中次数 
-     * @return Count 命中次数
-     */
-    public Long getCount() {
-        return this.Count;
-    }
-
-    /**
-     * Set 命中次数
-     * @param Count 命中次数
-     */
-    public void setCount(Long Count) {
-        this.Count = Count;
-    }
-
-    /**
-     * Get 执行顺序 
-     * @return OrderIndex 执行顺序
-     */
-    public Long getOrderIndex() {
-        return this.OrderIndex;
-    }
-
-    /**
-     * Set 执行顺序
-     * @param OrderIndex 执行顺序
-     */
-    public void setOrderIndex(Long OrderIndex) {
-        this.OrderIndex = OrderIndex;
-    }
-
-    /**
-     * Get 访问源类型：入向规则时类型可以为 ip,net,template,location；出向规则时可以为 ip,net,template,instance,group,tag 
-     * @return SourceType 访问源类型：入向规则时类型可以为 ip,net,template,location；出向规则时可以为 ip,net,template,instance,group,tag
-     */
-    public String getSourceType() {
-        return this.SourceType;
-    }
-
-    /**
-     * Set 访问源类型：入向规则时类型可以为 ip,net,template,location；出向规则时可以为 ip,net,template,instance,group,tag
-     * @param SourceType 访问源类型：入向规则时类型可以为 ip,net,template,location；出向规则时可以为 ip,net,template,instance,group,tag
-     */
-    public void setSourceType(String SourceType) {
-        this.SourceType = SourceType;
-    }
-
-    /**
-     * Get 访问目的类型：入向规则时类型可以为ip,net,template,instance,group,tag；出向规则时可以为 ip,net,domain,template,location,dnsparse 
-     * @return TargetType 访问目的类型：入向规则时类型可以为ip,net,template,instance,group,tag；出向规则时可以为 ip,net,domain,template,location,dnsparse
-     */
-    public String getTargetType() {
-        return this.TargetType;
-    }
-
-    /**
-     * Set 访问目的类型：入向规则时类型可以为ip,net,template,instance,group,tag；出向规则时可以为 ip,net,domain,template,location,dnsparse
-     * @param TargetType 访问目的类型：入向规则时类型可以为ip,net,template,instance,group,tag；出向规则时可以为 ip,net,domain,template,location,dnsparse
-     */
-    public void setTargetType(String TargetType) {
-        this.TargetType = TargetType;
-    }
-
-    /**
-     * Get 规则对应的唯一id 
-     * @return Uuid 规则对应的唯一id
-     */
-    public Long getUuid() {
-        return this.Uuid;
-    }
-
-    /**
-     * Set 规则对应的唯一id
-     * @param Uuid 规则对应的唯一id
-     */
-    public void setUuid(Long Uuid) {
-        this.Uuid = Uuid;
-    }
-
-    /**
-     * Get 规则有效性 
-     * @return Invalid 规则有效性
-     */
-    public Long getInvalid() {
-        return this.Invalid;
-    }
-
-    /**
-     * Set 规则有效性
-     * @param Invalid 规则有效性
-     */
-    public void setInvalid(Long Invalid) {
-        this.Invalid = Invalid;
-    }
-
-    /**
-     * Get 0为正常规则,1为地域规则 
-     * @return IsRegion 0为正常规则,1为地域规则
-     */
-    public Long getIsRegion() {
-        return this.IsRegion;
-    }
-
-    /**
-     * Set 0为正常规则,1为地域规则
-     * @param IsRegion 0为正常规则,1为地域规则
-     */
-    public void setIsRegion(Long IsRegion) {
-        this.IsRegion = IsRegion;
-    }
-
-    /**
-     * Get 国家id 
-     * @return CountryCode 国家id
-     */
-    public Long getCountryCode() {
-        return this.CountryCode;
-    }
-
-    /**
-     * Set 国家id
-     * @param CountryCode 国家id
-     */
-    public void setCountryCode(Long CountryCode) {
-        this.CountryCode = CountryCode;
+    public void setBetaList(BetaInfoByACL [] BetaList) {
+        this.BetaList = BetaList;
     }
 
     /**
@@ -538,19 +330,19 @@ public class DescAcItem extends AbstractModel {
     }
 
     /**
-     * Get 国家名称 
-     * @return CountryName 国家名称
+     * Get 省份、城市简称 
+     * @return CityKey 省份、城市简称
      */
-    public String getCountryName() {
-        return this.CountryName;
+    public String getCityKey() {
+        return this.CityKey;
     }
 
     /**
-     * Set 国家名称
-     * @param CountryName 国家名称
+     * Set 省份、城市简称
+     * @param CityKey 省份、城市简称
      */
-    public void setCountryName(String CountryName) {
-        this.CountryName = CountryName;
+    public void setCityKey(String CityKey) {
+        this.CityKey = CityKey;
     }
 
     /**
@@ -586,35 +378,115 @@ public class DescAcItem extends AbstractModel {
     }
 
     /**
-     * Get 0为正常规则,1为云厂商规则 
-     * @return IsCloud 0为正常规则,1为云厂商规则
+     * Get 命中次数 
+     * @return Count 命中次数
      */
-    public Long getIsCloud() {
-        return this.IsCloud;
+    public Long getCount() {
+        return this.Count;
     }
 
     /**
-     * Set 0为正常规则,1为云厂商规则
-     * @param IsCloud 0为正常规则,1为云厂商规则
+     * Set 命中次数
+     * @param Count 命中次数
      */
-    public void setIsCloud(Long IsCloud) {
-        this.IsCloud = IsCloud;
+    public void setCount(Long Count) {
+        this.Count = Count;
     }
 
     /**
-     * Get 规则状态，true表示启用，false表示禁用 
-     * @return Enable 规则状态，true表示启用，false表示禁用
+     * Get 国家id 
+     * @return CountryCode 国家id
      */
-    public String getEnable() {
-        return this.Enable;
+    public Long getCountryCode() {
+        return this.CountryCode;
     }
 
     /**
-     * Set 规则状态，true表示启用，false表示禁用
-     * @param Enable 规则状态，true表示启用，false表示禁用
+     * Set 国家id
+     * @param CountryCode 国家id
      */
-    public void setEnable(String Enable) {
-        this.Enable = Enable;
+    public void setCountryCode(Long CountryCode) {
+        this.CountryCode = CountryCode;
+    }
+
+    /**
+     * Get 地区简称 
+     * @return CountryKey 地区简称
+     */
+    public String getCountryKey() {
+        return this.CountryKey;
+    }
+
+    /**
+     * Set 地区简称
+     * @param CountryKey 地区简称
+     */
+    public void setCountryKey(String CountryKey) {
+        this.CountryKey = CountryKey;
+    }
+
+    /**
+     * Get 国家名称 
+     * @return CountryName 国家名称
+     */
+    public String getCountryName() {
+        return this.CountryName;
+    }
+
+    /**
+     * Set 国家名称
+     * @param CountryName 国家名称
+     */
+    public void setCountryName(String CountryName) {
+        this.CountryName = CountryName;
+    }
+
+    /**
+     * Get 规则创建时间 
+     * @return CreateTime 规则创建时间
+     */
+    public String getCreateTime() {
+        return this.CreateTime;
+    }
+
+    /**
+     * Set 规则创建时间
+     * @param CreateTime 规则创建时间
+     */
+    public void setCreateTime(String CreateTime) {
+        this.CreateTime = CreateTime;
+    }
+
+    /**
+     * Get 描述 
+     * @return Description 描述
+     */
+    public String getDescription() {
+        return this.Description;
+    }
+
+    /**
+     * Set 描述
+     * @param Description 描述
+     */
+    public void setDescription(String Description) {
+        this.Description = Description;
+    }
+
+    /**
+     * Get 目的值的类型，与TargetType或DestType所代表的目的类型含义有所不同，如目的类型是template,但template分ip模板和域名模板，故需通过DestValueType进一步区分 
+     * @return DestValueType 目的值的类型，与TargetType或DestType所代表的目的类型含义有所不同，如目的类型是template,但template分ip模板和域名模板，故需通过DestValueType进一步区分
+     */
+    public String getDestValueType() {
+        return this.DestValueType;
+    }
+
+    /**
+     * Set 目的值的类型，与TargetType或DestType所代表的目的类型含义有所不同，如目的类型是template,但template分ip模板和域名模板，故需通过DestValueType进一步区分
+     * @param DestValueType 目的值的类型，与TargetType或DestType所代表的目的类型含义有所不同，如目的类型是template,但template分ip模板和域名模板，故需通过DestValueType进一步区分
+     */
+    public void setDestValueType(String DestValueType) {
+        this.DestValueType = DestValueType;
     }
 
     /**
@@ -631,6 +503,22 @@ public class DescAcItem extends AbstractModel {
      */
     public void setDirection(Long Direction) {
         this.Direction = Direction;
+    }
+
+    /**
+     * Get 规则状态，true表示启用，false表示禁用 
+     * @return Enable 规则状态，true表示启用，false表示禁用
+     */
+    public String getEnable() {
+        return this.Enable;
+    }
+
+    /**
+     * Set 规则状态，true表示启用，false表示禁用
+     * @param Enable 规则状态，true表示启用，false表示禁用
+     */
+    public void setEnable(String Enable) {
+        this.Enable = Enable;
     }
 
     /**
@@ -666,35 +554,195 @@ public class DescAcItem extends AbstractModel {
     }
 
     /**
-     * Get 规则状态，查询规则命中详情时该字段有效，0：新增，1: 已删除, 2: 编辑删除 
-     * @return Status 规则状态，查询规则命中详情时该字段有效，0：新增，1: 已删除, 2: 编辑删除
+     * Get 互联网边界防火墙使用的内部规则id 
+     * @return InternetBorderUuid 互联网边界防火墙使用的内部规则id
      */
-    public Long getStatus() {
-        return this.Status;
+    public String getInternetBorderUuid() {
+        return this.InternetBorderUuid;
     }
 
     /**
-     * Set 规则状态，查询规则命中详情时该字段有效，0：新增，1: 已删除, 2: 编辑删除
-     * @param Status 规则状态，查询规则命中详情时该字段有效，0：新增，1: 已删除, 2: 编辑删除
+     * Set 互联网边界防火墙使用的内部规则id
+     * @param InternetBorderUuid 互联网边界防火墙使用的内部规则id
      */
-    public void setStatus(Long Status) {
-        this.Status = Status;
+    public void setInternetBorderUuid(String InternetBorderUuid) {
+        this.InternetBorderUuid = InternetBorderUuid;
     }
 
     /**
-     * Get 关联任务详情 
-     * @return BetaList 关联任务详情
+     * Get 规则有效性 
+     * @return Invalid 规则有效性
      */
-    public BetaInfoByACL [] getBetaList() {
-        return this.BetaList;
+    public Long getInvalid() {
+        return this.Invalid;
     }
 
     /**
-     * Set 关联任务详情
-     * @param BetaList 关联任务详情
+     * Set 规则有效性
+     * @param Invalid 规则有效性
      */
-    public void setBetaList(BetaInfoByACL [] BetaList) {
-        this.BetaList = BetaList;
+    public void setInvalid(Long Invalid) {
+        this.Invalid = Invalid;
+    }
+
+    /**
+     * Get 0为正常规则,1为云厂商规则 
+     * @return IsCloud 0为正常规则,1为云厂商规则
+     */
+    public Long getIsCloud() {
+        return this.IsCloud;
+    }
+
+    /**
+     * Set 0为正常规则,1为云厂商规则
+     * @param IsCloud 0为正常规则,1为云厂商规则
+     */
+    public void setIsCloud(Long IsCloud) {
+        this.IsCloud = IsCloud;
+    }
+
+    /**
+     * Get 0为正常规则,1为地域规则 
+     * @return IsRegion 0为正常规则,1为地域规则
+     */
+    public Long getIsRegion() {
+        return this.IsRegion;
+    }
+
+    /**
+     * Set 0为正常规则,1为地域规则
+     * @param IsRegion 0为正常规则,1为地域规则
+     */
+    public void setIsRegion(Long IsRegion) {
+        this.IsRegion = IsRegion;
+    }
+
+    /**
+     * Get 规则最近命中时间 
+     * @return LastHitTime 规则最近命中时间
+     */
+    public String getLastHitTime() {
+        return this.LastHitTime;
+    }
+
+    /**
+     * Set 规则最近命中时间
+     * @param LastHitTime 规则最近命中时间
+     */
+    public void setLastHitTime(String LastHitTime) {
+        this.LastHitTime = LastHitTime;
+    }
+
+    /**
+     * Get 执行顺序 
+     * @return OrderIndex 执行顺序
+     */
+    public Long getOrderIndex() {
+        return this.OrderIndex;
+    }
+
+    /**
+     * Set 执行顺序
+     * @param OrderIndex 执行顺序
+     */
+    public void setOrderIndex(Long OrderIndex) {
+        this.OrderIndex = OrderIndex;
+    }
+
+    /**
+     * Get 协议端口组ID 
+     * @return ParamTemplateId 协议端口组ID
+     */
+    public String getParamTemplateId() {
+        return this.ParamTemplateId;
+    }
+
+    /**
+     * Set 协议端口组ID
+     * @param ParamTemplateId 协议端口组ID
+     */
+    public void setParamTemplateId(String ParamTemplateId) {
+        this.ParamTemplateId = ParamTemplateId;
+    }
+
+    /**
+     * Get 协议端口组名称 
+     * @return ParamTemplateName 协议端口组名称
+     */
+    public String getParamTemplateName() {
+        return this.ParamTemplateName;
+    }
+
+    /**
+     * Set 协议端口组名称
+     * @param ParamTemplateName 协议端口组名称
+     */
+    public void setParamTemplateName(String ParamTemplateName) {
+        this.ParamTemplateName = ParamTemplateName;
+    }
+
+    /**
+     * Get 端口 
+     * @return Port 端口
+     */
+    public String getPort() {
+        return this.Port;
+    }
+
+    /**
+     * Set 端口
+     * @param Port 端口
+     */
+    public void setPort(String Port) {
+        this.Port = Port;
+    }
+
+    /**
+     * Get 协议 
+     * @return Protocol 协议
+     */
+    public String getProtocol() {
+        return this.Protocol;
+    }
+
+    /**
+     * Set 协议
+     * @param Protocol 协议
+     */
+    public void setProtocol(String Protocol) {
+        this.Protocol = Protocol;
+    }
+
+    /**
+     * Get 访问控制策略中设置的流量通过云防火墙的方式。取值： accept：放行 drop：拒绝 log：观察 
+     * @return RuleAction 访问控制策略中设置的流量通过云防火墙的方式。取值： accept：放行 drop：拒绝 log：观察
+     */
+    public String getRuleAction() {
+        return this.RuleAction;
+    }
+
+    /**
+     * Set 访问控制策略中设置的流量通过云防火墙的方式。取值： accept：放行 drop：拒绝 log：观察
+     * @param RuleAction 访问控制策略中设置的流量通过云防火墙的方式。取值： accept：放行 drop：拒绝 log：观察
+     */
+    public void setRuleAction(String RuleAction) {
+        this.RuleAction = RuleAction;
+    }
+
+    /**
+     * Get 规则分区，1最前分区，2中间分区，3最后分区 
+     * @return RulePartition 规则分区，1最前分区，2中间分区，3最后分区
+     */
+    public Long getRulePartition() {
+        return this.RulePartition;
+    }
+
+    /**
+     * Set 规则分区，1最前分区，2中间分区，3最后分区
+     * @param RulePartition 规则分区，1最前分区，2中间分区，3最后分区
+     */
+    public void setRulePartition(Long RulePartition) {
+        this.RulePartition = RulePartition;
     }
 
     /**
@@ -734,51 +782,19 @@ public class DescAcItem extends AbstractModel {
     }
 
     /**
-     * Get 互联网边界防火墙使用的内部规则id 
-     * @return InternetBorderUuid 互联网边界防火墙使用的内部规则id
+     * Get 访问源 
+     * @return SourceContent 访问源
      */
-    public String getInternetBorderUuid() {
-        return this.InternetBorderUuid;
+    public String getSourceContent() {
+        return this.SourceContent;
     }
 
     /**
-     * Set 互联网边界防火墙使用的内部规则id
-     * @param InternetBorderUuid 互联网边界防火墙使用的内部规则id
+     * Set 访问源
+     * @param SourceContent 访问源
      */
-    public void setInternetBorderUuid(String InternetBorderUuid) {
-        this.InternetBorderUuid = InternetBorderUuid;
-    }
-
-    /**
-     * Get 协议端口组名称 
-     * @return ParamTemplateName 协议端口组名称
-     */
-    public String getParamTemplateName() {
-        return this.ParamTemplateName;
-    }
-
-    /**
-     * Set 协议端口组名称
-     * @param ParamTemplateName 协议端口组名称
-     */
-    public void setParamTemplateName(String ParamTemplateName) {
-        this.ParamTemplateName = ParamTemplateName;
-    }
-
-    /**
-     * Get 协议端口组ID 
-     * @return ParamTemplateId 协议端口组ID
-     */
-    public String getParamTemplateId() {
-        return this.ParamTemplateId;
-    }
-
-    /**
-     * Set 协议端口组ID
-     * @param ParamTemplateId 协议端口组ID
-     */
-    public void setParamTemplateId(String ParamTemplateId) {
-        this.ParamTemplateId = ParamTemplateId;
+    public void setSourceContent(String SourceContent) {
+        this.SourceContent = SourceContent;
     }
 
     /**
@@ -798,6 +814,54 @@ public class DescAcItem extends AbstractModel {
     }
 
     /**
+     * Get 访问源类型：入向规则时类型可以为 ip,net,template,location；出向规则时可以为 ip,net,template,instance,group,tag 
+     * @return SourceType 访问源类型：入向规则时类型可以为 ip,net,template,location；出向规则时可以为 ip,net,template,instance,group,tag
+     */
+    public String getSourceType() {
+        return this.SourceType;
+    }
+
+    /**
+     * Set 访问源类型：入向规则时类型可以为 ip,net,template,location；出向规则时可以为 ip,net,template,instance,group,tag
+     * @param SourceType 访问源类型：入向规则时类型可以为 ip,net,template,location；出向规则时可以为 ip,net,template,instance,group,tag
+     */
+    public void setSourceType(String SourceType) {
+        this.SourceType = SourceType;
+    }
+
+    /**
+     * Get 规则状态，查询规则命中详情时该字段有效，0：新增，1: 已删除, 2: 编辑删除 
+     * @return Status 规则状态，查询规则命中详情时该字段有效，0：新增，1: 已删除, 2: 编辑删除
+     */
+    public Long getStatus() {
+        return this.Status;
+    }
+
+    /**
+     * Set 规则状态，查询规则命中详情时该字段有效，0：新增，1: 已删除, 2: 编辑删除
+     * @param Status 规则状态，查询规则命中详情时该字段有效，0：新增，1: 已删除, 2: 编辑删除
+     */
+    public void setStatus(Long Status) {
+        this.Status = Status;
+    }
+
+    /**
+     * Get 访问目的 
+     * @return TargetContent 访问目的
+     */
+    public String getTargetContent() {
+        return this.TargetContent;
+    }
+
+    /**
+     * Set 访问目的
+     * @param TargetContent 访问目的
+     */
+    public void setTargetContent(String TargetContent) {
+        this.TargetContent = TargetContent;
+    }
+
+    /**
      * Get 访问目的名称 
      * @return TargetName 访问目的名称
      */
@@ -814,67 +878,19 @@ public class DescAcItem extends AbstractModel {
     }
 
     /**
-     * Get 规则最近命中时间 
-     * @return LastHitTime 规则最近命中时间
+     * Get 访问目的类型：入向规则时类型可以为ip,net,template,instance,group,tag；出向规则时可以为 ip,net,domain,template,location,dnsparse 
+     * @return TargetType 访问目的类型：入向规则时类型可以为ip,net,template,instance,group,tag；出向规则时可以为 ip,net,domain,template,location,dnsparse
      */
-    public String getLastHitTime() {
-        return this.LastHitTime;
+    public String getTargetType() {
+        return this.TargetType;
     }
 
     /**
-     * Set 规则最近命中时间
-     * @param LastHitTime 规则最近命中时间
+     * Set 访问目的类型：入向规则时类型可以为ip,net,template,instance,group,tag；出向规则时可以为 ip,net,domain,template,location,dnsparse
+     * @param TargetType 访问目的类型：入向规则时类型可以为ip,net,template,instance,group,tag；出向规则时可以为 ip,net,domain,template,location,dnsparse
      */
-    public void setLastHitTime(String LastHitTime) {
-        this.LastHitTime = LastHitTime;
-    }
-
-    /**
-     * Get 地区简称 
-     * @return CountryKey 地区简称
-     */
-    public String getCountryKey() {
-        return this.CountryKey;
-    }
-
-    /**
-     * Set 地区简称
-     * @param CountryKey 地区简称
-     */
-    public void setCountryKey(String CountryKey) {
-        this.CountryKey = CountryKey;
-    }
-
-    /**
-     * Get 省份、城市简称 
-     * @return CityKey 省份、城市简称
-     */
-    public String getCityKey() {
-        return this.CityKey;
-    }
-
-    /**
-     * Set 省份、城市简称
-     * @param CityKey 省份、城市简称
-     */
-    public void setCityKey(String CityKey) {
-        this.CityKey = CityKey;
-    }
-
-    /**
-     * Get 规则创建时间 
-     * @return CreateTime 规则创建时间
-     */
-    public String getCreateTime() {
-        return this.CreateTime;
-    }
-
-    /**
-     * Set 规则创建时间
-     * @param CreateTime 规则创建时间
-     */
-    public void setCreateTime(String CreateTime) {
-        this.CreateTime = CreateTime;
+    public void setTargetType(String TargetType) {
+        this.TargetType = TargetType;
     }
 
     /**
@@ -894,35 +910,19 @@ public class DescAcItem extends AbstractModel {
     }
 
     /**
-     * Get 目的值的类型，与TargetType或DestType所代表的目的类型含义有所不同，如目的类型是template,但template分ip模板和域名模板，故需通过DestValueType进一步区分 
-     * @return DestValueType 目的值的类型，与TargetType或DestType所代表的目的类型含义有所不同，如目的类型是template,但template分ip模板和域名模板，故需通过DestValueType进一步区分
+     * Get 规则对应的唯一id 
+     * @return Uuid 规则对应的唯一id
      */
-    public String getDestValueType() {
-        return this.DestValueType;
+    public Long getUuid() {
+        return this.Uuid;
     }
 
     /**
-     * Set 目的值的类型，与TargetType或DestType所代表的目的类型含义有所不同，如目的类型是template,但template分ip模板和域名模板，故需通过DestValueType进一步区分
-     * @param DestValueType 目的值的类型，与TargetType或DestType所代表的目的类型含义有所不同，如目的类型是template,但template分ip模板和域名模板，故需通过DestValueType进一步区分
+     * Set 规则对应的唯一id
+     * @param Uuid 规则对应的唯一id
      */
-    public void setDestValueType(String DestValueType) {
-        this.DestValueType = DestValueType;
-    }
-
-    /**
-     * Get 规则分区，1最前分区，2中间分区，3最后分区 
-     * @return RulePartition 规则分区，1最前分区，2中间分区，3最后分区
-     */
-    public Long getRulePartition() {
-        return this.RulePartition;
-    }
-
-    /**
-     * Set 规则分区，1最前分区，2中间分区，3最后分区
-     * @param RulePartition 规则分区，1最前分区，2中间分区，3最后分区
-     */
-    public void setRulePartition(Long RulePartition) {
-        this.RulePartition = RulePartition;
+    public void setUuid(Long Uuid) {
+        this.Uuid = Uuid;
     }
 
     public DescAcItem() {
@@ -933,53 +933,17 @@ public class DescAcItem extends AbstractModel {
      *       and any explicit key, i.e Foo, set via .setFoo("value") will be a deep copy.
      */
     public DescAcItem(DescAcItem source) {
-        if (source.SourceContent != null) {
-            this.SourceContent = new String(source.SourceContent);
-        }
-        if (source.TargetContent != null) {
-            this.TargetContent = new String(source.TargetContent);
-        }
-        if (source.Protocol != null) {
-            this.Protocol = new String(source.Protocol);
-        }
-        if (source.Port != null) {
-            this.Port = new String(source.Port);
-        }
-        if (source.RuleAction != null) {
-            this.RuleAction = new String(source.RuleAction);
-        }
-        if (source.Description != null) {
-            this.Description = new String(source.Description);
-        }
-        if (source.Count != null) {
-            this.Count = new Long(source.Count);
-        }
-        if (source.OrderIndex != null) {
-            this.OrderIndex = new Long(source.OrderIndex);
-        }
-        if (source.SourceType != null) {
-            this.SourceType = new String(source.SourceType);
-        }
-        if (source.TargetType != null) {
-            this.TargetType = new String(source.TargetType);
-        }
-        if (source.Uuid != null) {
-            this.Uuid = new Long(source.Uuid);
-        }
-        if (source.Invalid != null) {
-            this.Invalid = new Long(source.Invalid);
-        }
-        if (source.IsRegion != null) {
-            this.IsRegion = new Long(source.IsRegion);
-        }
-        if (source.CountryCode != null) {
-            this.CountryCode = new Long(source.CountryCode);
+        if (source.BetaList != null) {
+            this.BetaList = new BetaInfoByACL[source.BetaList.length];
+            for (int i = 0; i < source.BetaList.length; i++) {
+                this.BetaList[i] = new BetaInfoByACL(source.BetaList[i]);
+            }
         }
         if (source.CityCode != null) {
             this.CityCode = new Long(source.CityCode);
         }
-        if (source.CountryName != null) {
-            this.CountryName = new String(source.CountryName);
+        if (source.CityKey != null) {
+            this.CityKey = new String(source.CityKey);
         }
         if (source.CityName != null) {
             this.CityName = new String(source.CityName);
@@ -987,14 +951,32 @@ public class DescAcItem extends AbstractModel {
         if (source.CloudCode != null) {
             this.CloudCode = new String(source.CloudCode);
         }
-        if (source.IsCloud != null) {
-            this.IsCloud = new Long(source.IsCloud);
+        if (source.Count != null) {
+            this.Count = new Long(source.Count);
         }
-        if (source.Enable != null) {
-            this.Enable = new String(source.Enable);
+        if (source.CountryCode != null) {
+            this.CountryCode = new Long(source.CountryCode);
+        }
+        if (source.CountryKey != null) {
+            this.CountryKey = new String(source.CountryKey);
+        }
+        if (source.CountryName != null) {
+            this.CountryName = new String(source.CountryName);
+        }
+        if (source.CreateTime != null) {
+            this.CreateTime = new String(source.CreateTime);
+        }
+        if (source.Description != null) {
+            this.Description = new String(source.Description);
+        }
+        if (source.DestValueType != null) {
+            this.DestValueType = new String(source.DestValueType);
         }
         if (source.Direction != null) {
             this.Direction = new Long(source.Direction);
+        }
+        if (source.Enable != null) {
+            this.Enable = new String(source.Enable);
         }
         if (source.InstanceName != null) {
             this.InstanceName = new String(source.InstanceName);
@@ -1002,14 +984,41 @@ public class DescAcItem extends AbstractModel {
         if (source.InternalUuid != null) {
             this.InternalUuid = new Long(source.InternalUuid);
         }
-        if (source.Status != null) {
-            this.Status = new Long(source.Status);
+        if (source.InternetBorderUuid != null) {
+            this.InternetBorderUuid = new String(source.InternetBorderUuid);
         }
-        if (source.BetaList != null) {
-            this.BetaList = new BetaInfoByACL[source.BetaList.length];
-            for (int i = 0; i < source.BetaList.length; i++) {
-                this.BetaList[i] = new BetaInfoByACL(source.BetaList[i]);
-            }
+        if (source.Invalid != null) {
+            this.Invalid = new Long(source.Invalid);
+        }
+        if (source.IsCloud != null) {
+            this.IsCloud = new Long(source.IsCloud);
+        }
+        if (source.IsRegion != null) {
+            this.IsRegion = new Long(source.IsRegion);
+        }
+        if (source.LastHitTime != null) {
+            this.LastHitTime = new String(source.LastHitTime);
+        }
+        if (source.OrderIndex != null) {
+            this.OrderIndex = new Long(source.OrderIndex);
+        }
+        if (source.ParamTemplateId != null) {
+            this.ParamTemplateId = new String(source.ParamTemplateId);
+        }
+        if (source.ParamTemplateName != null) {
+            this.ParamTemplateName = new String(source.ParamTemplateName);
+        }
+        if (source.Port != null) {
+            this.Port = new String(source.Port);
+        }
+        if (source.Protocol != null) {
+            this.Protocol = new String(source.Protocol);
+        }
+        if (source.RuleAction != null) {
+            this.RuleAction = new String(source.RuleAction);
+        }
+        if (source.RulePartition != null) {
+            this.RulePartition = new Long(source.RulePartition);
         }
         if (source.Scope != null) {
             this.Scope = new String(source.Scope);
@@ -1017,41 +1026,32 @@ public class DescAcItem extends AbstractModel {
         if (source.ScopeDesc != null) {
             this.ScopeDesc = new String(source.ScopeDesc);
         }
-        if (source.InternetBorderUuid != null) {
-            this.InternetBorderUuid = new String(source.InternetBorderUuid);
-        }
-        if (source.ParamTemplateName != null) {
-            this.ParamTemplateName = new String(source.ParamTemplateName);
-        }
-        if (source.ParamTemplateId != null) {
-            this.ParamTemplateId = new String(source.ParamTemplateId);
+        if (source.SourceContent != null) {
+            this.SourceContent = new String(source.SourceContent);
         }
         if (source.SourceName != null) {
             this.SourceName = new String(source.SourceName);
         }
+        if (source.SourceType != null) {
+            this.SourceType = new String(source.SourceType);
+        }
+        if (source.Status != null) {
+            this.Status = new Long(source.Status);
+        }
+        if (source.TargetContent != null) {
+            this.TargetContent = new String(source.TargetContent);
+        }
         if (source.TargetName != null) {
             this.TargetName = new String(source.TargetName);
         }
-        if (source.LastHitTime != null) {
-            this.LastHitTime = new String(source.LastHitTime);
-        }
-        if (source.CountryKey != null) {
-            this.CountryKey = new String(source.CountryKey);
-        }
-        if (source.CityKey != null) {
-            this.CityKey = new String(source.CityKey);
-        }
-        if (source.CreateTime != null) {
-            this.CreateTime = new String(source.CreateTime);
+        if (source.TargetType != null) {
+            this.TargetType = new String(source.TargetType);
         }
         if (source.UpdateTime != null) {
             this.UpdateTime = new String(source.UpdateTime);
         }
-        if (source.DestValueType != null) {
-            this.DestValueType = new String(source.DestValueType);
-        }
-        if (source.RulePartition != null) {
-            this.RulePartition = new Long(source.RulePartition);
+        if (source.Uuid != null) {
+            this.Uuid = new Long(source.Uuid);
         }
     }
 
@@ -1060,45 +1060,45 @@ public class DescAcItem extends AbstractModel {
      * Internal implementation, normal users should not use it.
      */
     public void toMap(HashMap<String, String> map, String prefix) {
-        this.setParamSimple(map, prefix + "SourceContent", this.SourceContent);
-        this.setParamSimple(map, prefix + "TargetContent", this.TargetContent);
-        this.setParamSimple(map, prefix + "Protocol", this.Protocol);
-        this.setParamSimple(map, prefix + "Port", this.Port);
-        this.setParamSimple(map, prefix + "RuleAction", this.RuleAction);
-        this.setParamSimple(map, prefix + "Description", this.Description);
-        this.setParamSimple(map, prefix + "Count", this.Count);
-        this.setParamSimple(map, prefix + "OrderIndex", this.OrderIndex);
-        this.setParamSimple(map, prefix + "SourceType", this.SourceType);
-        this.setParamSimple(map, prefix + "TargetType", this.TargetType);
-        this.setParamSimple(map, prefix + "Uuid", this.Uuid);
-        this.setParamSimple(map, prefix + "Invalid", this.Invalid);
-        this.setParamSimple(map, prefix + "IsRegion", this.IsRegion);
-        this.setParamSimple(map, prefix + "CountryCode", this.CountryCode);
+        this.setParamArrayObj(map, prefix + "BetaList.", this.BetaList);
         this.setParamSimple(map, prefix + "CityCode", this.CityCode);
-        this.setParamSimple(map, prefix + "CountryName", this.CountryName);
+        this.setParamSimple(map, prefix + "CityKey", this.CityKey);
         this.setParamSimple(map, prefix + "CityName", this.CityName);
         this.setParamSimple(map, prefix + "CloudCode", this.CloudCode);
-        this.setParamSimple(map, prefix + "IsCloud", this.IsCloud);
-        this.setParamSimple(map, prefix + "Enable", this.Enable);
+        this.setParamSimple(map, prefix + "Count", this.Count);
+        this.setParamSimple(map, prefix + "CountryCode", this.CountryCode);
+        this.setParamSimple(map, prefix + "CountryKey", this.CountryKey);
+        this.setParamSimple(map, prefix + "CountryName", this.CountryName);
+        this.setParamSimple(map, prefix + "CreateTime", this.CreateTime);
+        this.setParamSimple(map, prefix + "Description", this.Description);
+        this.setParamSimple(map, prefix + "DestValueType", this.DestValueType);
         this.setParamSimple(map, prefix + "Direction", this.Direction);
+        this.setParamSimple(map, prefix + "Enable", this.Enable);
         this.setParamSimple(map, prefix + "InstanceName", this.InstanceName);
         this.setParamSimple(map, prefix + "InternalUuid", this.InternalUuid);
-        this.setParamSimple(map, prefix + "Status", this.Status);
-        this.setParamArrayObj(map, prefix + "BetaList.", this.BetaList);
+        this.setParamSimple(map, prefix + "InternetBorderUuid", this.InternetBorderUuid);
+        this.setParamSimple(map, prefix + "Invalid", this.Invalid);
+        this.setParamSimple(map, prefix + "IsCloud", this.IsCloud);
+        this.setParamSimple(map, prefix + "IsRegion", this.IsRegion);
+        this.setParamSimple(map, prefix + "LastHitTime", this.LastHitTime);
+        this.setParamSimple(map, prefix + "OrderIndex", this.OrderIndex);
+        this.setParamSimple(map, prefix + "ParamTemplateId", this.ParamTemplateId);
+        this.setParamSimple(map, prefix + "ParamTemplateName", this.ParamTemplateName);
+        this.setParamSimple(map, prefix + "Port", this.Port);
+        this.setParamSimple(map, prefix + "Protocol", this.Protocol);
+        this.setParamSimple(map, prefix + "RuleAction", this.RuleAction);
+        this.setParamSimple(map, prefix + "RulePartition", this.RulePartition);
         this.setParamSimple(map, prefix + "Scope", this.Scope);
         this.setParamSimple(map, prefix + "ScopeDesc", this.ScopeDesc);
-        this.setParamSimple(map, prefix + "InternetBorderUuid", this.InternetBorderUuid);
-        this.setParamSimple(map, prefix + "ParamTemplateName", this.ParamTemplateName);
-        this.setParamSimple(map, prefix + "ParamTemplateId", this.ParamTemplateId);
+        this.setParamSimple(map, prefix + "SourceContent", this.SourceContent);
         this.setParamSimple(map, prefix + "SourceName", this.SourceName);
+        this.setParamSimple(map, prefix + "SourceType", this.SourceType);
+        this.setParamSimple(map, prefix + "Status", this.Status);
+        this.setParamSimple(map, prefix + "TargetContent", this.TargetContent);
         this.setParamSimple(map, prefix + "TargetName", this.TargetName);
-        this.setParamSimple(map, prefix + "LastHitTime", this.LastHitTime);
-        this.setParamSimple(map, prefix + "CountryKey", this.CountryKey);
-        this.setParamSimple(map, prefix + "CityKey", this.CityKey);
-        this.setParamSimple(map, prefix + "CreateTime", this.CreateTime);
+        this.setParamSimple(map, prefix + "TargetType", this.TargetType);
         this.setParamSimple(map, prefix + "UpdateTime", this.UpdateTime);
-        this.setParamSimple(map, prefix + "DestValueType", this.DestValueType);
-        this.setParamSimple(map, prefix + "RulePartition", this.RulePartition);
+        this.setParamSimple(map, prefix + "Uuid", this.Uuid);
 
     }
 }

@@ -164,6 +164,13 @@ public class ScaleOutClusterRequest extends AbstractModel {
     private ScaleOutServiceConfGroupsInfo [] ScaleOutServiceConfGroupsInfo;
 
     /**
+    * <p>从指定共享资源池扩容</p>
+    */
+    @SerializedName("FromSharedResourceId")
+    @Expose
+    private String FromSharedResourceId;
+
+    /**
     * <p>节点标记信息，当前只提供给tf平台使用</p>
     */
     @SerializedName("NodeMarks")
@@ -505,6 +512,22 @@ public class ScaleOutClusterRequest extends AbstractModel {
     }
 
     /**
+     * Get <p>从指定共享资源池扩容</p> 
+     * @return FromSharedResourceId <p>从指定共享资源池扩容</p>
+     */
+    public String getFromSharedResourceId() {
+        return this.FromSharedResourceId;
+    }
+
+    /**
+     * Set <p>从指定共享资源池扩容</p>
+     * @param FromSharedResourceId <p>从指定共享资源池扩容</p>
+     */
+    public void setFromSharedResourceId(String FromSharedResourceId) {
+        this.FromSharedResourceId = FromSharedResourceId;
+    }
+
+    /**
      * Get <p>节点标记信息，当前只提供给tf平台使用</p> 
      * @return NodeMarks <p>节点标记信息，当前只提供给tf平台使用</p>
      */
@@ -638,6 +661,9 @@ public class ScaleOutClusterRequest extends AbstractModel {
                 this.ScaleOutServiceConfGroupsInfo[i] = new ScaleOutServiceConfGroupsInfo(source.ScaleOutServiceConfGroupsInfo[i]);
             }
         }
+        if (source.FromSharedResourceId != null) {
+            this.FromSharedResourceId = new String(source.FromSharedResourceId);
+        }
         if (source.NodeMarks != null) {
             this.NodeMarks = new NodeMark(source.NodeMarks);
         }
@@ -674,6 +700,7 @@ public class ScaleOutClusterRequest extends AbstractModel {
         this.setParamSimple(map, prefix + "Zone", this.Zone);
         this.setParamSimple(map, prefix + "SubnetId", this.SubnetId);
         this.setParamArrayObj(map, prefix + "ScaleOutServiceConfGroupsInfo.", this.ScaleOutServiceConfGroupsInfo);
+        this.setParamSimple(map, prefix + "FromSharedResourceId", this.FromSharedResourceId);
         this.setParamObj(map, prefix + "NodeMarks.", this.NodeMarks);
         this.setParamSimple(map, prefix + "WarehouseName", this.WarehouseName);
         this.setParamSimple(map, prefix + "PartitionNumber", this.PartitionNumber);

@@ -31,11 +31,11 @@ public class DescribeFwEdgeIpsResponse extends AbstractModel {
     private EdgeIpInfo [] Data;
 
     /**
-    * <p>ip 开关列表个数</p>
+    * <p>实例类型列表</p>
     */
-    @SerializedName("Total")
+    @SerializedName("InstanceTypeLst")
     @Expose
-    private Long Total;
+    private String [] InstanceTypeLst;
 
     /**
     * <p>地域列表</p>
@@ -45,18 +45,18 @@ public class DescribeFwEdgeIpsResponse extends AbstractModel {
     private String [] RegionLst;
 
     /**
-    * <p>实例类型列表</p>
-    */
-    @SerializedName("InstanceTypeLst")
-    @Expose
-    private String [] InstanceTypeLst;
-
-    /**
     * <p>串行模式开关个数</p>
     */
     @SerializedName("SerilCount")
     @Expose
     private Long SerilCount;
+
+    /**
+    * <p>ip 开关列表个数</p>
+    */
+    @SerializedName("Total")
+    @Expose
+    private Long Total;
 
     /**
     * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
@@ -82,19 +82,19 @@ public class DescribeFwEdgeIpsResponse extends AbstractModel {
     }
 
     /**
-     * Get <p>ip 开关列表个数</p> 
-     * @return Total <p>ip 开关列表个数</p>
+     * Get <p>实例类型列表</p> 
+     * @return InstanceTypeLst <p>实例类型列表</p>
      */
-    public Long getTotal() {
-        return this.Total;
+    public String [] getInstanceTypeLst() {
+        return this.InstanceTypeLst;
     }
 
     /**
-     * Set <p>ip 开关列表个数</p>
-     * @param Total <p>ip 开关列表个数</p>
+     * Set <p>实例类型列表</p>
+     * @param InstanceTypeLst <p>实例类型列表</p>
      */
-    public void setTotal(Long Total) {
-        this.Total = Total;
+    public void setInstanceTypeLst(String [] InstanceTypeLst) {
+        this.InstanceTypeLst = InstanceTypeLst;
     }
 
     /**
@@ -114,22 +114,6 @@ public class DescribeFwEdgeIpsResponse extends AbstractModel {
     }
 
     /**
-     * Get <p>实例类型列表</p> 
-     * @return InstanceTypeLst <p>实例类型列表</p>
-     */
-    public String [] getInstanceTypeLst() {
-        return this.InstanceTypeLst;
-    }
-
-    /**
-     * Set <p>实例类型列表</p>
-     * @param InstanceTypeLst <p>实例类型列表</p>
-     */
-    public void setInstanceTypeLst(String [] InstanceTypeLst) {
-        this.InstanceTypeLst = InstanceTypeLst;
-    }
-
-    /**
      * Get <p>串行模式开关个数</p> 
      * @return SerilCount <p>串行模式开关个数</p>
      */
@@ -143,6 +127,22 @@ public class DescribeFwEdgeIpsResponse extends AbstractModel {
      */
     public void setSerilCount(Long SerilCount) {
         this.SerilCount = SerilCount;
+    }
+
+    /**
+     * Get <p>ip 开关列表个数</p> 
+     * @return Total <p>ip 开关列表个数</p>
+     */
+    public Long getTotal() {
+        return this.Total;
+    }
+
+    /**
+     * Set <p>ip 开关列表个数</p>
+     * @param Total <p>ip 开关列表个数</p>
+     */
+    public void setTotal(Long Total) {
+        this.Total = Total;
     }
 
     /**
@@ -175,8 +175,11 @@ public class DescribeFwEdgeIpsResponse extends AbstractModel {
                 this.Data[i] = new EdgeIpInfo(source.Data[i]);
             }
         }
-        if (source.Total != null) {
-            this.Total = new Long(source.Total);
+        if (source.InstanceTypeLst != null) {
+            this.InstanceTypeLst = new String[source.InstanceTypeLst.length];
+            for (int i = 0; i < source.InstanceTypeLst.length; i++) {
+                this.InstanceTypeLst[i] = new String(source.InstanceTypeLst[i]);
+            }
         }
         if (source.RegionLst != null) {
             this.RegionLst = new String[source.RegionLst.length];
@@ -184,14 +187,11 @@ public class DescribeFwEdgeIpsResponse extends AbstractModel {
                 this.RegionLst[i] = new String(source.RegionLst[i]);
             }
         }
-        if (source.InstanceTypeLst != null) {
-            this.InstanceTypeLst = new String[source.InstanceTypeLst.length];
-            for (int i = 0; i < source.InstanceTypeLst.length; i++) {
-                this.InstanceTypeLst[i] = new String(source.InstanceTypeLst[i]);
-            }
-        }
         if (source.SerilCount != null) {
             this.SerilCount = new Long(source.SerilCount);
+        }
+        if (source.Total != null) {
+            this.Total = new Long(source.Total);
         }
         if (source.RequestId != null) {
             this.RequestId = new String(source.RequestId);
@@ -204,10 +204,10 @@ public class DescribeFwEdgeIpsResponse extends AbstractModel {
      */
     public void toMap(HashMap<String, String> map, String prefix) {
         this.setParamArrayObj(map, prefix + "Data.", this.Data);
-        this.setParamSimple(map, prefix + "Total", this.Total);
-        this.setParamArraySimple(map, prefix + "RegionLst.", this.RegionLst);
         this.setParamArraySimple(map, prefix + "InstanceTypeLst.", this.InstanceTypeLst);
+        this.setParamArraySimple(map, prefix + "RegionLst.", this.RegionLst);
         this.setParamSimple(map, prefix + "SerilCount", this.SerilCount);
+        this.setParamSimple(map, prefix + "Total", this.Total);
         this.setParamSimple(map, prefix + "RequestId", this.RequestId);
 
     }

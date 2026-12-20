@@ -31,7 +31,7 @@ public class ExpandCfwVerticalRequest extends AbstractModel {
     private String FwType;
 
     /**
-    * <p>带宽值</p>
+    * <p>带宽值，单位：Mbps</p>
     */
     @SerializedName("Width")
     @Expose
@@ -45,13 +45,6 @@ public class ExpandCfwVerticalRequest extends AbstractModel {
     private String CfwInstance;
 
     /**
-    * <p>弹性开关 1打开 0 关闭</p>
-    */
-    @SerializedName("ElasticSwitch")
-    @Expose
-    private Long ElasticSwitch;
-
-    /**
     * <p>弹性带宽上限，单位Mbps</p>
     */
     @SerializedName("ElasticBandwidth")
@@ -59,11 +52,11 @@ public class ExpandCfwVerticalRequest extends AbstractModel {
     private Long ElasticBandwidth;
 
     /**
-    * <p>按量计费标签</p>
+    * <p>弹性开关 1打开 0 关闭</p>
     */
-    @SerializedName("Tags")
+    @SerializedName("ElasticSwitch")
     @Expose
-    private TagInfo [] Tags;
+    private Long ElasticSwitch;
 
     /**
     * <p>按流量弹性开关</p><p>取值范围：[0, 1]</p><p>默认值：0</p>
@@ -71,6 +64,13 @@ public class ExpandCfwVerticalRequest extends AbstractModel {
     @SerializedName("ElasticTrafficSwitch")
     @Expose
     private Long ElasticTrafficSwitch;
+
+    /**
+    * <p>按量计费标签</p>
+    */
+    @SerializedName("Tags")
+    @Expose
+    private TagInfo [] Tags;
 
     /**
      * Get <p>nat：nat防火墙，ew：东西向防火墙</p> 
@@ -89,16 +89,16 @@ public class ExpandCfwVerticalRequest extends AbstractModel {
     }
 
     /**
-     * Get <p>带宽值</p> 
-     * @return Width <p>带宽值</p>
+     * Get <p>带宽值，单位：Mbps</p> 
+     * @return Width <p>带宽值，单位：Mbps</p>
      */
     public Long getWidth() {
         return this.Width;
     }
 
     /**
-     * Set <p>带宽值</p>
-     * @param Width <p>带宽值</p>
+     * Set <p>带宽值，单位：Mbps</p>
+     * @param Width <p>带宽值，单位：Mbps</p>
      */
     public void setWidth(Long Width) {
         this.Width = Width;
@@ -121,22 +121,6 @@ public class ExpandCfwVerticalRequest extends AbstractModel {
     }
 
     /**
-     * Get <p>弹性开关 1打开 0 关闭</p> 
-     * @return ElasticSwitch <p>弹性开关 1打开 0 关闭</p>
-     */
-    public Long getElasticSwitch() {
-        return this.ElasticSwitch;
-    }
-
-    /**
-     * Set <p>弹性开关 1打开 0 关闭</p>
-     * @param ElasticSwitch <p>弹性开关 1打开 0 关闭</p>
-     */
-    public void setElasticSwitch(Long ElasticSwitch) {
-        this.ElasticSwitch = ElasticSwitch;
-    }
-
-    /**
      * Get <p>弹性带宽上限，单位Mbps</p> 
      * @return ElasticBandwidth <p>弹性带宽上限，单位Mbps</p>
      */
@@ -153,19 +137,19 @@ public class ExpandCfwVerticalRequest extends AbstractModel {
     }
 
     /**
-     * Get <p>按量计费标签</p> 
-     * @return Tags <p>按量计费标签</p>
+     * Get <p>弹性开关 1打开 0 关闭</p> 
+     * @return ElasticSwitch <p>弹性开关 1打开 0 关闭</p>
      */
-    public TagInfo [] getTags() {
-        return this.Tags;
+    public Long getElasticSwitch() {
+        return this.ElasticSwitch;
     }
 
     /**
-     * Set <p>按量计费标签</p>
-     * @param Tags <p>按量计费标签</p>
+     * Set <p>弹性开关 1打开 0 关闭</p>
+     * @param ElasticSwitch <p>弹性开关 1打开 0 关闭</p>
      */
-    public void setTags(TagInfo [] Tags) {
-        this.Tags = Tags;
+    public void setElasticSwitch(Long ElasticSwitch) {
+        this.ElasticSwitch = ElasticSwitch;
     }
 
     /**
@@ -182,6 +166,22 @@ public class ExpandCfwVerticalRequest extends AbstractModel {
      */
     public void setElasticTrafficSwitch(Long ElasticTrafficSwitch) {
         this.ElasticTrafficSwitch = ElasticTrafficSwitch;
+    }
+
+    /**
+     * Get <p>按量计费标签</p> 
+     * @return Tags <p>按量计费标签</p>
+     */
+    public TagInfo [] getTags() {
+        return this.Tags;
+    }
+
+    /**
+     * Set <p>按量计费标签</p>
+     * @param Tags <p>按量计费标签</p>
+     */
+    public void setTags(TagInfo [] Tags) {
+        this.Tags = Tags;
     }
 
     public ExpandCfwVerticalRequest() {
@@ -201,20 +201,20 @@ public class ExpandCfwVerticalRequest extends AbstractModel {
         if (source.CfwInstance != null) {
             this.CfwInstance = new String(source.CfwInstance);
         }
+        if (source.ElasticBandwidth != null) {
+            this.ElasticBandwidth = new Long(source.ElasticBandwidth);
+        }
         if (source.ElasticSwitch != null) {
             this.ElasticSwitch = new Long(source.ElasticSwitch);
         }
-        if (source.ElasticBandwidth != null) {
-            this.ElasticBandwidth = new Long(source.ElasticBandwidth);
+        if (source.ElasticTrafficSwitch != null) {
+            this.ElasticTrafficSwitch = new Long(source.ElasticTrafficSwitch);
         }
         if (source.Tags != null) {
             this.Tags = new TagInfo[source.Tags.length];
             for (int i = 0; i < source.Tags.length; i++) {
                 this.Tags[i] = new TagInfo(source.Tags[i]);
             }
-        }
-        if (source.ElasticTrafficSwitch != null) {
-            this.ElasticTrafficSwitch = new Long(source.ElasticTrafficSwitch);
         }
     }
 
@@ -226,10 +226,10 @@ public class ExpandCfwVerticalRequest extends AbstractModel {
         this.setParamSimple(map, prefix + "FwType", this.FwType);
         this.setParamSimple(map, prefix + "Width", this.Width);
         this.setParamSimple(map, prefix + "CfwInstance", this.CfwInstance);
-        this.setParamSimple(map, prefix + "ElasticSwitch", this.ElasticSwitch);
         this.setParamSimple(map, prefix + "ElasticBandwidth", this.ElasticBandwidth);
-        this.setParamArrayObj(map, prefix + "Tags.", this.Tags);
+        this.setParamSimple(map, prefix + "ElasticSwitch", this.ElasticSwitch);
         this.setParamSimple(map, prefix + "ElasticTrafficSwitch", this.ElasticTrafficSwitch);
+        this.setParamArrayObj(map, prefix + "Tags.", this.Tags);
 
     }
 }

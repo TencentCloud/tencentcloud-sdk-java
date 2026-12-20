@@ -24,18 +24,18 @@ import java.util.HashMap;
 public class ModifyAssetScanResponse extends AbstractModel {
 
     /**
-    * 接口返回信息
-    */
-    @SerializedName("ReturnMsg")
-    @Expose
-    private String ReturnMsg;
-
-    /**
     * 接口返回错误码，0请求成功  非0失败
     */
     @SerializedName("ReturnCode")
     @Expose
     private Long ReturnCode;
+
+    /**
+    * 接口返回信息
+    */
+    @SerializedName("ReturnMsg")
+    @Expose
+    private String ReturnMsg;
 
     /**
     * 状态值 0：成功，1 执行扫描中,其他：失败
@@ -52,22 +52,6 @@ public class ModifyAssetScanResponse extends AbstractModel {
     private String RequestId;
 
     /**
-     * Get 接口返回信息 
-     * @return ReturnMsg 接口返回信息
-     */
-    public String getReturnMsg() {
-        return this.ReturnMsg;
-    }
-
-    /**
-     * Set 接口返回信息
-     * @param ReturnMsg 接口返回信息
-     */
-    public void setReturnMsg(String ReturnMsg) {
-        this.ReturnMsg = ReturnMsg;
-    }
-
-    /**
      * Get 接口返回错误码，0请求成功  非0失败 
      * @return ReturnCode 接口返回错误码，0请求成功  非0失败
      */
@@ -81,6 +65,22 @@ public class ModifyAssetScanResponse extends AbstractModel {
      */
     public void setReturnCode(Long ReturnCode) {
         this.ReturnCode = ReturnCode;
+    }
+
+    /**
+     * Get 接口返回信息 
+     * @return ReturnMsg 接口返回信息
+     */
+    public String getReturnMsg() {
+        return this.ReturnMsg;
+    }
+
+    /**
+     * Set 接口返回信息
+     * @param ReturnMsg 接口返回信息
+     */
+    public void setReturnMsg(String ReturnMsg) {
+        this.ReturnMsg = ReturnMsg;
     }
 
     /**
@@ -123,11 +123,11 @@ public class ModifyAssetScanResponse extends AbstractModel {
      *       and any explicit key, i.e Foo, set via .setFoo("value") will be a deep copy.
      */
     public ModifyAssetScanResponse(ModifyAssetScanResponse source) {
-        if (source.ReturnMsg != null) {
-            this.ReturnMsg = new String(source.ReturnMsg);
-        }
         if (source.ReturnCode != null) {
             this.ReturnCode = new Long(source.ReturnCode);
+        }
+        if (source.ReturnMsg != null) {
+            this.ReturnMsg = new String(source.ReturnMsg);
         }
         if (source.Status != null) {
             this.Status = new Long(source.Status);
@@ -142,8 +142,8 @@ public class ModifyAssetScanResponse extends AbstractModel {
      * Internal implementation, normal users should not use it.
      */
     public void toMap(HashMap<String, String> map, String prefix) {
-        this.setParamSimple(map, prefix + "ReturnMsg", this.ReturnMsg);
         this.setParamSimple(map, prefix + "ReturnCode", this.ReturnCode);
+        this.setParamSimple(map, prefix + "ReturnMsg", this.ReturnMsg);
         this.setParamSimple(map, prefix + "Status", this.Status);
         this.setParamSimple(map, prefix + "RequestId", this.RequestId);
 

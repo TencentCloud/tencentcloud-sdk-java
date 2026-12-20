@@ -31,18 +31,18 @@ public class NewModeItems extends AbstractModel {
     private String [] VpcList;
 
     /**
-    * 新增模式下绑定的出口弹性公网ip列表，其中Eips和AddCount至少传递一个。
-    */
-    @SerializedName("Eips")
-    @Expose
-    private String [] Eips;
-
-    /**
     * 新增模式下新增绑定的出口弹性公网ip个数，其中Eips和AddCount至少传递一个。
     */
     @SerializedName("AddCount")
     @Expose
     private Long AddCount;
+
+    /**
+    * 新增模式下绑定的出口弹性公网ip列表，其中Eips和AddCount至少传递一个。
+    */
+    @SerializedName("Eips")
+    @Expose
+    private String [] Eips;
 
     /**
      * Get 新增模式下接入的vpc列表 
@@ -61,22 +61,6 @@ public class NewModeItems extends AbstractModel {
     }
 
     /**
-     * Get 新增模式下绑定的出口弹性公网ip列表，其中Eips和AddCount至少传递一个。 
-     * @return Eips 新增模式下绑定的出口弹性公网ip列表，其中Eips和AddCount至少传递一个。
-     */
-    public String [] getEips() {
-        return this.Eips;
-    }
-
-    /**
-     * Set 新增模式下绑定的出口弹性公网ip列表，其中Eips和AddCount至少传递一个。
-     * @param Eips 新增模式下绑定的出口弹性公网ip列表，其中Eips和AddCount至少传递一个。
-     */
-    public void setEips(String [] Eips) {
-        this.Eips = Eips;
-    }
-
-    /**
      * Get 新增模式下新增绑定的出口弹性公网ip个数，其中Eips和AddCount至少传递一个。 
      * @return AddCount 新增模式下新增绑定的出口弹性公网ip个数，其中Eips和AddCount至少传递一个。
      */
@@ -90,6 +74,22 @@ public class NewModeItems extends AbstractModel {
      */
     public void setAddCount(Long AddCount) {
         this.AddCount = AddCount;
+    }
+
+    /**
+     * Get 新增模式下绑定的出口弹性公网ip列表，其中Eips和AddCount至少传递一个。 
+     * @return Eips 新增模式下绑定的出口弹性公网ip列表，其中Eips和AddCount至少传递一个。
+     */
+    public String [] getEips() {
+        return this.Eips;
+    }
+
+    /**
+     * Set 新增模式下绑定的出口弹性公网ip列表，其中Eips和AddCount至少传递一个。
+     * @param Eips 新增模式下绑定的出口弹性公网ip列表，其中Eips和AddCount至少传递一个。
+     */
+    public void setEips(String [] Eips) {
+        this.Eips = Eips;
     }
 
     public NewModeItems() {
@@ -106,14 +106,14 @@ public class NewModeItems extends AbstractModel {
                 this.VpcList[i] = new String(source.VpcList[i]);
             }
         }
+        if (source.AddCount != null) {
+            this.AddCount = new Long(source.AddCount);
+        }
         if (source.Eips != null) {
             this.Eips = new String[source.Eips.length];
             for (int i = 0; i < source.Eips.length; i++) {
                 this.Eips[i] = new String(source.Eips[i]);
             }
-        }
-        if (source.AddCount != null) {
-            this.AddCount = new Long(source.AddCount);
         }
     }
 
@@ -123,8 +123,8 @@ public class NewModeItems extends AbstractModel {
      */
     public void toMap(HashMap<String, String> map, String prefix) {
         this.setParamArraySimple(map, prefix + "VpcList.", this.VpcList);
-        this.setParamArraySimple(map, prefix + "Eips.", this.Eips);
         this.setParamSimple(map, prefix + "AddCount", this.AddCount);
+        this.setParamArraySimple(map, prefix + "Eips.", this.Eips);
 
     }
 }

@@ -31,32 +31,11 @@ public class DescribeCfwAssetsRequest extends AbstractModel {
     private String AssetType;
 
     /**
-    * <p>IP 地址过滤。可选，支持部分匹配；适用于 host。</p>
-    */
-    @SerializedName("Ip")
-    @Expose
-    private String Ip;
-
-    /**
-    * <p>实例 ID 过滤。可选，适用于 host。</p>
+    * <p>实例 ID 过滤。可选，适用于 host；可通过不传此过滤条件调用本接口 DescribeCfwAssets 查询纳管资产列表获取，或通过对应云产品列表接口（如 CVM 的 DescribeInstances）及控制台查看。</p>
     */
     @SerializedName("InstanceId")
     @Expose
     private String InstanceId;
-
-    /**
-    * <p>VPC ID 过滤。可选，适用于 host、vpc、subnet。</p>
-    */
-    @SerializedName("VpcId")
-    @Expose
-    private String VpcId;
-
-    /**
-    * <p>子网 ID 过滤。可选，适用于 host、subnet。</p>
-    */
-    @SerializedName("SubnetId")
-    @Expose
-    private String SubnetId;
 
     /**
     * <p>实例类型过滤。可选，适用于 host；常见值包括 CVM、CLB、ENI、POD、MYSQL、REDIS、MARIADB、NAT、VPN、HAVIP、NATFW、GAAP、DC。</p>
@@ -64,6 +43,13 @@ public class DescribeCfwAssetsRequest extends AbstractModel {
     @SerializedName("InstanceType")
     @Expose
     private String InstanceType;
+
+    /**
+    * <p>IP 地址过滤。可选，支持部分匹配；适用于 host。</p>
+    */
+    @SerializedName("Ip")
+    @Expose
+    private String Ip;
 
     /**
     * <p>最大返回资产数。可选，默认 100，最大 1000。</p>
@@ -78,6 +64,20 @@ public class DescribeCfwAssetsRequest extends AbstractModel {
     @SerializedName("NextToken")
     @Expose
     private String NextToken;
+
+    /**
+    * <p>子网 ID 过滤。可选，适用于 host、subnet；可通过私有网络 DescribeSubnets 接口查询获取，或在私有网络控制台子网页查看。</p>
+    */
+    @SerializedName("SubnetId")
+    @Expose
+    private String SubnetId;
+
+    /**
+    * <p>VPC ID 过滤。可选，适用于 host、vpc、subnet；可通过私有网络 DescribeVpcs 接口查询获取，或在私有网络控制台查看。</p>
+    */
+    @SerializedName("VpcId")
+    @Expose
+    private String VpcId;
 
     /**
      * Get <p>资产类型。可选，默认 host；枚举 host 主机资产、vpc VPC 网络、subnet 子网。</p> 
@@ -96,67 +96,19 @@ public class DescribeCfwAssetsRequest extends AbstractModel {
     }
 
     /**
-     * Get <p>IP 地址过滤。可选，支持部分匹配；适用于 host。</p> 
-     * @return Ip <p>IP 地址过滤。可选，支持部分匹配；适用于 host。</p>
-     */
-    public String getIp() {
-        return this.Ip;
-    }
-
-    /**
-     * Set <p>IP 地址过滤。可选，支持部分匹配；适用于 host。</p>
-     * @param Ip <p>IP 地址过滤。可选，支持部分匹配；适用于 host。</p>
-     */
-    public void setIp(String Ip) {
-        this.Ip = Ip;
-    }
-
-    /**
-     * Get <p>实例 ID 过滤。可选，适用于 host。</p> 
-     * @return InstanceId <p>实例 ID 过滤。可选，适用于 host。</p>
+     * Get <p>实例 ID 过滤。可选，适用于 host；可通过不传此过滤条件调用本接口 DescribeCfwAssets 查询纳管资产列表获取，或通过对应云产品列表接口（如 CVM 的 DescribeInstances）及控制台查看。</p> 
+     * @return InstanceId <p>实例 ID 过滤。可选，适用于 host；可通过不传此过滤条件调用本接口 DescribeCfwAssets 查询纳管资产列表获取，或通过对应云产品列表接口（如 CVM 的 DescribeInstances）及控制台查看。</p>
      */
     public String getInstanceId() {
         return this.InstanceId;
     }
 
     /**
-     * Set <p>实例 ID 过滤。可选，适用于 host。</p>
-     * @param InstanceId <p>实例 ID 过滤。可选，适用于 host。</p>
+     * Set <p>实例 ID 过滤。可选，适用于 host；可通过不传此过滤条件调用本接口 DescribeCfwAssets 查询纳管资产列表获取，或通过对应云产品列表接口（如 CVM 的 DescribeInstances）及控制台查看。</p>
+     * @param InstanceId <p>实例 ID 过滤。可选，适用于 host；可通过不传此过滤条件调用本接口 DescribeCfwAssets 查询纳管资产列表获取，或通过对应云产品列表接口（如 CVM 的 DescribeInstances）及控制台查看。</p>
      */
     public void setInstanceId(String InstanceId) {
         this.InstanceId = InstanceId;
-    }
-
-    /**
-     * Get <p>VPC ID 过滤。可选，适用于 host、vpc、subnet。</p> 
-     * @return VpcId <p>VPC ID 过滤。可选，适用于 host、vpc、subnet。</p>
-     */
-    public String getVpcId() {
-        return this.VpcId;
-    }
-
-    /**
-     * Set <p>VPC ID 过滤。可选，适用于 host、vpc、subnet。</p>
-     * @param VpcId <p>VPC ID 过滤。可选，适用于 host、vpc、subnet。</p>
-     */
-    public void setVpcId(String VpcId) {
-        this.VpcId = VpcId;
-    }
-
-    /**
-     * Get <p>子网 ID 过滤。可选，适用于 host、subnet。</p> 
-     * @return SubnetId <p>子网 ID 过滤。可选，适用于 host、subnet。</p>
-     */
-    public String getSubnetId() {
-        return this.SubnetId;
-    }
-
-    /**
-     * Set <p>子网 ID 过滤。可选，适用于 host、subnet。</p>
-     * @param SubnetId <p>子网 ID 过滤。可选，适用于 host、subnet。</p>
-     */
-    public void setSubnetId(String SubnetId) {
-        this.SubnetId = SubnetId;
     }
 
     /**
@@ -173,6 +125,22 @@ public class DescribeCfwAssetsRequest extends AbstractModel {
      */
     public void setInstanceType(String InstanceType) {
         this.InstanceType = InstanceType;
+    }
+
+    /**
+     * Get <p>IP 地址过滤。可选，支持部分匹配；适用于 host。</p> 
+     * @return Ip <p>IP 地址过滤。可选，支持部分匹配；适用于 host。</p>
+     */
+    public String getIp() {
+        return this.Ip;
+    }
+
+    /**
+     * Set <p>IP 地址过滤。可选，支持部分匹配；适用于 host。</p>
+     * @param Ip <p>IP 地址过滤。可选，支持部分匹配；适用于 host。</p>
+     */
+    public void setIp(String Ip) {
+        this.Ip = Ip;
     }
 
     /**
@@ -207,6 +175,38 @@ public class DescribeCfwAssetsRequest extends AbstractModel {
         this.NextToken = NextToken;
     }
 
+    /**
+     * Get <p>子网 ID 过滤。可选，适用于 host、subnet；可通过私有网络 DescribeSubnets 接口查询获取，或在私有网络控制台子网页查看。</p> 
+     * @return SubnetId <p>子网 ID 过滤。可选，适用于 host、subnet；可通过私有网络 DescribeSubnets 接口查询获取，或在私有网络控制台子网页查看。</p>
+     */
+    public String getSubnetId() {
+        return this.SubnetId;
+    }
+
+    /**
+     * Set <p>子网 ID 过滤。可选，适用于 host、subnet；可通过私有网络 DescribeSubnets 接口查询获取，或在私有网络控制台子网页查看。</p>
+     * @param SubnetId <p>子网 ID 过滤。可选，适用于 host、subnet；可通过私有网络 DescribeSubnets 接口查询获取，或在私有网络控制台子网页查看。</p>
+     */
+    public void setSubnetId(String SubnetId) {
+        this.SubnetId = SubnetId;
+    }
+
+    /**
+     * Get <p>VPC ID 过滤。可选，适用于 host、vpc、subnet；可通过私有网络 DescribeVpcs 接口查询获取，或在私有网络控制台查看。</p> 
+     * @return VpcId <p>VPC ID 过滤。可选，适用于 host、vpc、subnet；可通过私有网络 DescribeVpcs 接口查询获取，或在私有网络控制台查看。</p>
+     */
+    public String getVpcId() {
+        return this.VpcId;
+    }
+
+    /**
+     * Set <p>VPC ID 过滤。可选，适用于 host、vpc、subnet；可通过私有网络 DescribeVpcs 接口查询获取，或在私有网络控制台查看。</p>
+     * @param VpcId <p>VPC ID 过滤。可选，适用于 host、vpc、subnet；可通过私有网络 DescribeVpcs 接口查询获取，或在私有网络控制台查看。</p>
+     */
+    public void setVpcId(String VpcId) {
+        this.VpcId = VpcId;
+    }
+
     public DescribeCfwAssetsRequest() {
     }
 
@@ -218,26 +218,26 @@ public class DescribeCfwAssetsRequest extends AbstractModel {
         if (source.AssetType != null) {
             this.AssetType = new String(source.AssetType);
         }
-        if (source.Ip != null) {
-            this.Ip = new String(source.Ip);
-        }
         if (source.InstanceId != null) {
             this.InstanceId = new String(source.InstanceId);
         }
-        if (source.VpcId != null) {
-            this.VpcId = new String(source.VpcId);
-        }
-        if (source.SubnetId != null) {
-            this.SubnetId = new String(source.SubnetId);
-        }
         if (source.InstanceType != null) {
             this.InstanceType = new String(source.InstanceType);
+        }
+        if (source.Ip != null) {
+            this.Ip = new String(source.Ip);
         }
         if (source.Limit != null) {
             this.Limit = new Long(source.Limit);
         }
         if (source.NextToken != null) {
             this.NextToken = new String(source.NextToken);
+        }
+        if (source.SubnetId != null) {
+            this.SubnetId = new String(source.SubnetId);
+        }
+        if (source.VpcId != null) {
+            this.VpcId = new String(source.VpcId);
         }
     }
 
@@ -247,13 +247,13 @@ public class DescribeCfwAssetsRequest extends AbstractModel {
      */
     public void toMap(HashMap<String, String> map, String prefix) {
         this.setParamSimple(map, prefix + "AssetType", this.AssetType);
-        this.setParamSimple(map, prefix + "Ip", this.Ip);
         this.setParamSimple(map, prefix + "InstanceId", this.InstanceId);
-        this.setParamSimple(map, prefix + "VpcId", this.VpcId);
-        this.setParamSimple(map, prefix + "SubnetId", this.SubnetId);
         this.setParamSimple(map, prefix + "InstanceType", this.InstanceType);
+        this.setParamSimple(map, prefix + "Ip", this.Ip);
         this.setParamSimple(map, prefix + "Limit", this.Limit);
         this.setParamSimple(map, prefix + "NextToken", this.NextToken);
+        this.setParamSimple(map, prefix + "SubnetId", this.SubnetId);
+        this.setParamSimple(map, prefix + "VpcId", this.VpcId);
 
     }
 }

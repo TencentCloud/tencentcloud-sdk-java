@@ -115,6 +115,13 @@ public class ImageAssociatedContainer extends AbstractModel {
     private String ClusterCaMd5;
 
     /**
+    * <p>容器资产状态</p><p>枚举值：</p><ul><li>Running： 运行中</li><li>Unknown： 未知</li></ul>
+    */
+    @SerializedName("ContainerStatus")
+    @Expose
+    private String ContainerStatus;
+
+    /**
      * Get <p>容器id</p> 
      * @return ContainerId <p>容器id</p>
      */
@@ -322,6 +329,22 @@ public class ImageAssociatedContainer extends AbstractModel {
         this.ClusterCaMd5 = ClusterCaMd5;
     }
 
+    /**
+     * Get <p>容器资产状态</p><p>枚举值：</p><ul><li>Running： 运行中</li><li>Unknown： 未知</li></ul> 
+     * @return ContainerStatus <p>容器资产状态</p><p>枚举值：</p><ul><li>Running： 运行中</li><li>Unknown： 未知</li></ul>
+     */
+    public String getContainerStatus() {
+        return this.ContainerStatus;
+    }
+
+    /**
+     * Set <p>容器资产状态</p><p>枚举值：</p><ul><li>Running： 运行中</li><li>Unknown： 未知</li></ul>
+     * @param ContainerStatus <p>容器资产状态</p><p>枚举值：</p><ul><li>Running： 运行中</li><li>Unknown： 未知</li></ul>
+     */
+    public void setContainerStatus(String ContainerStatus) {
+        this.ContainerStatus = ContainerStatus;
+    }
+
     public ImageAssociatedContainer() {
     }
 
@@ -369,6 +392,9 @@ public class ImageAssociatedContainer extends AbstractModel {
         if (source.ClusterCaMd5 != null) {
             this.ClusterCaMd5 = new String(source.ClusterCaMd5);
         }
+        if (source.ContainerStatus != null) {
+            this.ContainerStatus = new String(source.ContainerStatus);
+        }
     }
 
 
@@ -389,6 +415,7 @@ public class ImageAssociatedContainer extends AbstractModel {
         this.setParamSimple(map, prefix + "Cmd", this.Cmd);
         this.setParamSimple(map, prefix + "PodId", this.PodId);
         this.setParamSimple(map, prefix + "ClusterCaMd5", this.ClusterCaMd5);
+        this.setParamSimple(map, prefix + "ContainerStatus", this.ContainerStatus);
 
     }
 }

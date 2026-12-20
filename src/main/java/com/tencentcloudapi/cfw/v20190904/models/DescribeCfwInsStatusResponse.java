@@ -32,7 +32,7 @@ public class DescribeCfwInsStatusResponse extends AbstractModel {
     private CfwInsStatus [] CfwInsStatus;
 
     /**
-    * <p>0</p>
+    * <p>符合条件的防火墙实例运行状态总条数</p>
     */
     @SerializedName("TotalCount")
     @Expose
@@ -66,16 +66,16 @@ public class DescribeCfwInsStatusResponse extends AbstractModel {
     }
 
     /**
-     * Get <p>0</p> 
-     * @return TotalCount <p>0</p>
+     * Get <p>符合条件的防火墙实例运行状态总条数</p> 
+     * @return TotalCount <p>符合条件的防火墙实例运行状态总条数</p>
      */
     public Long getTotalCount() {
         return this.TotalCount;
     }
 
     /**
-     * Set <p>0</p>
-     * @param TotalCount <p>0</p>
+     * Set <p>符合条件的防火墙实例运行状态总条数</p>
+     * @param TotalCount <p>符合条件的防火墙实例运行状态总条数</p>
      */
     public void setTotalCount(Long TotalCount) {
         this.TotalCount = TotalCount;

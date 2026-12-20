@@ -24,32 +24,20 @@ import java.util.HashMap;
 public class FwGroupSwitchShow extends AbstractModel {
 
     /**
-    * 防火墙开关ID
+    * 0-非sase实例，忽略，1-未绑定状态，2-已绑定
     */
-    @SerializedName("SwitchId")
+    @SerializedName("AttachWithEdge")
     @Expose
-    private String SwitchId;
+    private Long AttachWithEdge;
 
     /**
-    * 防火墙开关NAME
+    * 开关是否处于bypass状态
+0：正常状态
+1：bypass状态
     */
-    @SerializedName("SwitchName")
+    @SerializedName("BypassStatus")
     @Expose
-    private String SwitchName;
-
-    /**
-    * 互通模式
-    */
-    @SerializedName("SwitchMode")
-    @Expose
-    private Long SwitchMode;
-
-    /**
-    * 开关边连接类型 0：对等连接， 1：云连网
-    */
-    @SerializedName("ConnectType")
-    @Expose
-    private Long ConnectType;
+    private Long BypassStatus;
 
     /**
     * 连接ID
@@ -66,11 +54,18 @@ public class FwGroupSwitchShow extends AbstractModel {
     private String ConnectName;
 
     /**
-    * 源实例信息
+    * 开关边连接类型 0：对等连接， 1：云连网
     */
-    @SerializedName("SrcInstancesInfo")
+    @SerializedName("ConnectType")
     @Expose
-    private NetInstancesInfo [] SrcInstancesInfo;
+    private Long ConnectType;
+
+    /**
+    * 对等防火墙和开关状态 0：正常， 1：对等未创建防火墙，2：对等已创建防火墙，未打开开关
+    */
+    @SerializedName("CrossEdgeStatus")
+    @Expose
+    private Long CrossEdgeStatus;
 
     /**
     * 目的实例信息
@@ -78,6 +73,13 @@ public class FwGroupSwitchShow extends AbstractModel {
     @SerializedName("DstInstancesInfo")
     @Expose
     private NetInstancesInfo [] DstInstancesInfo;
+
+    /**
+    * 开关状态 0：关 ， 1：开
+    */
+    @SerializedName("Enable")
+    @Expose
+    private Long Enable;
 
     /**
     * 防火墙(组)数据
@@ -94,32 +96,11 @@ public class FwGroupSwitchShow extends AbstractModel {
     private String FwGroupName;
 
     /**
-    * 开关状态 0：关 ， 1：开
+    * 开关关联的防火墙实例列表
     */
-    @SerializedName("Enable")
+    @SerializedName("FwInsLst")
     @Expose
-    private Long Enable;
-
-    /**
-    * 开关的状态 0：正常， 1：转换中
-    */
-    @SerializedName("Status")
-    @Expose
-    private Long Status;
-
-    /**
-    * 0-非sase实例，忽略，1-未绑定状态，2-已绑定
-    */
-    @SerializedName("AttachWithEdge")
-    @Expose
-    private Long AttachWithEdge;
-
-    /**
-    * 对等防火墙和开关状态 0：正常， 1：对等未创建防火墙，2：对等已创建防火墙，未打开开关
-    */
-    @SerializedName("CrossEdgeStatus")
-    @Expose
-    private Long CrossEdgeStatus;
+    private VpcFwInstanceShow [] FwInsLst;
 
     /**
     * 网络经过VPC防火墙CVM所在地域
@@ -129,29 +110,6 @@ public class FwGroupSwitchShow extends AbstractModel {
     private String [] FwInsRegion;
 
     /**
-    * 0 观察 1 拦截 2 严格 3 关闭 4 不支持ips 前端展示tag
-    */
-    @SerializedName("IpsAction")
-    @Expose
-    private Long IpsAction;
-
-    /**
-    * 开关关联的防火墙实例列表
-    */
-    @SerializedName("FwInsLst")
-    @Expose
-    private VpcFwInstanceShow [] FwInsLst;
-
-    /**
-    * 开关是否处于bypass状态
-0：正常状态
-1：bypass状态
-    */
-    @SerializedName("BypassStatus")
-    @Expose
-    private Long BypassStatus;
-
-    /**
     * 0: ipv4 , 1:ipv6
     */
     @SerializedName("IpVersion")
@@ -159,67 +117,85 @@ public class FwGroupSwitchShow extends AbstractModel {
     private Long IpVersion;
 
     /**
-     * Get 防火墙开关ID 
-     * @return SwitchId 防火墙开关ID
+    * 0 观察 1 拦截 2 严格 3 关闭 4 不支持ips 前端展示tag
+    */
+    @SerializedName("IpsAction")
+    @Expose
+    private Long IpsAction;
+
+    /**
+    * 源实例信息
+    */
+    @SerializedName("SrcInstancesInfo")
+    @Expose
+    private NetInstancesInfo [] SrcInstancesInfo;
+
+    /**
+    * 开关的状态 0：正常， 1：转换中
+    */
+    @SerializedName("Status")
+    @Expose
+    private Long Status;
+
+    /**
+    * 防火墙开关ID
+    */
+    @SerializedName("SwitchId")
+    @Expose
+    private String SwitchId;
+
+    /**
+    * 互通模式
+    */
+    @SerializedName("SwitchMode")
+    @Expose
+    private Long SwitchMode;
+
+    /**
+    * 防火墙开关NAME
+    */
+    @SerializedName("SwitchName")
+    @Expose
+    private String SwitchName;
+
+    /**
+     * Get 0-非sase实例，忽略，1-未绑定状态，2-已绑定 
+     * @return AttachWithEdge 0-非sase实例，忽略，1-未绑定状态，2-已绑定
      */
-    public String getSwitchId() {
-        return this.SwitchId;
+    public Long getAttachWithEdge() {
+        return this.AttachWithEdge;
     }
 
     /**
-     * Set 防火墙开关ID
-     * @param SwitchId 防火墙开关ID
+     * Set 0-非sase实例，忽略，1-未绑定状态，2-已绑定
+     * @param AttachWithEdge 0-非sase实例，忽略，1-未绑定状态，2-已绑定
      */
-    public void setSwitchId(String SwitchId) {
-        this.SwitchId = SwitchId;
+    public void setAttachWithEdge(Long AttachWithEdge) {
+        this.AttachWithEdge = AttachWithEdge;
     }
 
     /**
-     * Get 防火墙开关NAME 
-     * @return SwitchName 防火墙开关NAME
+     * Get 开关是否处于bypass状态
+0：正常状态
+1：bypass状态 
+     * @return BypassStatus 开关是否处于bypass状态
+0：正常状态
+1：bypass状态
      */
-    public String getSwitchName() {
-        return this.SwitchName;
+    public Long getBypassStatus() {
+        return this.BypassStatus;
     }
 
     /**
-     * Set 防火墙开关NAME
-     * @param SwitchName 防火墙开关NAME
+     * Set 开关是否处于bypass状态
+0：正常状态
+1：bypass状态
+     * @param BypassStatus 开关是否处于bypass状态
+0：正常状态
+1：bypass状态
      */
-    public void setSwitchName(String SwitchName) {
-        this.SwitchName = SwitchName;
-    }
-
-    /**
-     * Get 互通模式 
-     * @return SwitchMode 互通模式
-     */
-    public Long getSwitchMode() {
-        return this.SwitchMode;
-    }
-
-    /**
-     * Set 互通模式
-     * @param SwitchMode 互通模式
-     */
-    public void setSwitchMode(Long SwitchMode) {
-        this.SwitchMode = SwitchMode;
-    }
-
-    /**
-     * Get 开关边连接类型 0：对等连接， 1：云连网 
-     * @return ConnectType 开关边连接类型 0：对等连接， 1：云连网
-     */
-    public Long getConnectType() {
-        return this.ConnectType;
-    }
-
-    /**
-     * Set 开关边连接类型 0：对等连接， 1：云连网
-     * @param ConnectType 开关边连接类型 0：对等连接， 1：云连网
-     */
-    public void setConnectType(Long ConnectType) {
-        this.ConnectType = ConnectType;
+    public void setBypassStatus(Long BypassStatus) {
+        this.BypassStatus = BypassStatus;
     }
 
     /**
@@ -255,19 +231,35 @@ public class FwGroupSwitchShow extends AbstractModel {
     }
 
     /**
-     * Get 源实例信息 
-     * @return SrcInstancesInfo 源实例信息
+     * Get 开关边连接类型 0：对等连接， 1：云连网 
+     * @return ConnectType 开关边连接类型 0：对等连接， 1：云连网
      */
-    public NetInstancesInfo [] getSrcInstancesInfo() {
-        return this.SrcInstancesInfo;
+    public Long getConnectType() {
+        return this.ConnectType;
     }
 
     /**
-     * Set 源实例信息
-     * @param SrcInstancesInfo 源实例信息
+     * Set 开关边连接类型 0：对等连接， 1：云连网
+     * @param ConnectType 开关边连接类型 0：对等连接， 1：云连网
      */
-    public void setSrcInstancesInfo(NetInstancesInfo [] SrcInstancesInfo) {
-        this.SrcInstancesInfo = SrcInstancesInfo;
+    public void setConnectType(Long ConnectType) {
+        this.ConnectType = ConnectType;
+    }
+
+    /**
+     * Get 对等防火墙和开关状态 0：正常， 1：对等未创建防火墙，2：对等已创建防火墙，未打开开关 
+     * @return CrossEdgeStatus 对等防火墙和开关状态 0：正常， 1：对等未创建防火墙，2：对等已创建防火墙，未打开开关
+     */
+    public Long getCrossEdgeStatus() {
+        return this.CrossEdgeStatus;
+    }
+
+    /**
+     * Set 对等防火墙和开关状态 0：正常， 1：对等未创建防火墙，2：对等已创建防火墙，未打开开关
+     * @param CrossEdgeStatus 对等防火墙和开关状态 0：正常， 1：对等未创建防火墙，2：对等已创建防火墙，未打开开关
+     */
+    public void setCrossEdgeStatus(Long CrossEdgeStatus) {
+        this.CrossEdgeStatus = CrossEdgeStatus;
     }
 
     /**
@@ -284,6 +276,22 @@ public class FwGroupSwitchShow extends AbstractModel {
      */
     public void setDstInstancesInfo(NetInstancesInfo [] DstInstancesInfo) {
         this.DstInstancesInfo = DstInstancesInfo;
+    }
+
+    /**
+     * Get 开关状态 0：关 ， 1：开 
+     * @return Enable 开关状态 0：关 ， 1：开
+     */
+    public Long getEnable() {
+        return this.Enable;
+    }
+
+    /**
+     * Set 开关状态 0：关 ， 1：开
+     * @param Enable 开关状态 0：关 ， 1：开
+     */
+    public void setEnable(Long Enable) {
+        this.Enable = Enable;
     }
 
     /**
@@ -319,67 +327,19 @@ public class FwGroupSwitchShow extends AbstractModel {
     }
 
     /**
-     * Get 开关状态 0：关 ， 1：开 
-     * @return Enable 开关状态 0：关 ， 1：开
+     * Get 开关关联的防火墙实例列表 
+     * @return FwInsLst 开关关联的防火墙实例列表
      */
-    public Long getEnable() {
-        return this.Enable;
+    public VpcFwInstanceShow [] getFwInsLst() {
+        return this.FwInsLst;
     }
 
     /**
-     * Set 开关状态 0：关 ， 1：开
-     * @param Enable 开关状态 0：关 ， 1：开
+     * Set 开关关联的防火墙实例列表
+     * @param FwInsLst 开关关联的防火墙实例列表
      */
-    public void setEnable(Long Enable) {
-        this.Enable = Enable;
-    }
-
-    /**
-     * Get 开关的状态 0：正常， 1：转换中 
-     * @return Status 开关的状态 0：正常， 1：转换中
-     */
-    public Long getStatus() {
-        return this.Status;
-    }
-
-    /**
-     * Set 开关的状态 0：正常， 1：转换中
-     * @param Status 开关的状态 0：正常， 1：转换中
-     */
-    public void setStatus(Long Status) {
-        this.Status = Status;
-    }
-
-    /**
-     * Get 0-非sase实例，忽略，1-未绑定状态，2-已绑定 
-     * @return AttachWithEdge 0-非sase实例，忽略，1-未绑定状态，2-已绑定
-     */
-    public Long getAttachWithEdge() {
-        return this.AttachWithEdge;
-    }
-
-    /**
-     * Set 0-非sase实例，忽略，1-未绑定状态，2-已绑定
-     * @param AttachWithEdge 0-非sase实例，忽略，1-未绑定状态，2-已绑定
-     */
-    public void setAttachWithEdge(Long AttachWithEdge) {
-        this.AttachWithEdge = AttachWithEdge;
-    }
-
-    /**
-     * Get 对等防火墙和开关状态 0：正常， 1：对等未创建防火墙，2：对等已创建防火墙，未打开开关 
-     * @return CrossEdgeStatus 对等防火墙和开关状态 0：正常， 1：对等未创建防火墙，2：对等已创建防火墙，未打开开关
-     */
-    public Long getCrossEdgeStatus() {
-        return this.CrossEdgeStatus;
-    }
-
-    /**
-     * Set 对等防火墙和开关状态 0：正常， 1：对等未创建防火墙，2：对等已创建防火墙，未打开开关
-     * @param CrossEdgeStatus 对等防火墙和开关状态 0：正常， 1：对等未创建防火墙，2：对等已创建防火墙，未打开开关
-     */
-    public void setCrossEdgeStatus(Long CrossEdgeStatus) {
-        this.CrossEdgeStatus = CrossEdgeStatus;
+    public void setFwInsLst(VpcFwInstanceShow [] FwInsLst) {
+        this.FwInsLst = FwInsLst;
     }
 
     /**
@@ -399,6 +359,22 @@ public class FwGroupSwitchShow extends AbstractModel {
     }
 
     /**
+     * Get 0: ipv4 , 1:ipv6 
+     * @return IpVersion 0: ipv4 , 1:ipv6
+     */
+    public Long getIpVersion() {
+        return this.IpVersion;
+    }
+
+    /**
+     * Set 0: ipv4 , 1:ipv6
+     * @param IpVersion 0: ipv4 , 1:ipv6
+     */
+    public void setIpVersion(Long IpVersion) {
+        this.IpVersion = IpVersion;
+    }
+
+    /**
      * Get 0 观察 1 拦截 2 严格 3 关闭 4 不支持ips 前端展示tag 
      * @return IpsAction 0 观察 1 拦截 2 严格 3 关闭 4 不支持ips 前端展示tag
      */
@@ -415,59 +391,83 @@ public class FwGroupSwitchShow extends AbstractModel {
     }
 
     /**
-     * Get 开关关联的防火墙实例列表 
-     * @return FwInsLst 开关关联的防火墙实例列表
+     * Get 源实例信息 
+     * @return SrcInstancesInfo 源实例信息
      */
-    public VpcFwInstanceShow [] getFwInsLst() {
-        return this.FwInsLst;
+    public NetInstancesInfo [] getSrcInstancesInfo() {
+        return this.SrcInstancesInfo;
     }
 
     /**
-     * Set 开关关联的防火墙实例列表
-     * @param FwInsLst 开关关联的防火墙实例列表
+     * Set 源实例信息
+     * @param SrcInstancesInfo 源实例信息
      */
-    public void setFwInsLst(VpcFwInstanceShow [] FwInsLst) {
-        this.FwInsLst = FwInsLst;
+    public void setSrcInstancesInfo(NetInstancesInfo [] SrcInstancesInfo) {
+        this.SrcInstancesInfo = SrcInstancesInfo;
     }
 
     /**
-     * Get 开关是否处于bypass状态
-0：正常状态
-1：bypass状态 
-     * @return BypassStatus 开关是否处于bypass状态
-0：正常状态
-1：bypass状态
+     * Get 开关的状态 0：正常， 1：转换中 
+     * @return Status 开关的状态 0：正常， 1：转换中
      */
-    public Long getBypassStatus() {
-        return this.BypassStatus;
+    public Long getStatus() {
+        return this.Status;
     }
 
     /**
-     * Set 开关是否处于bypass状态
-0：正常状态
-1：bypass状态
-     * @param BypassStatus 开关是否处于bypass状态
-0：正常状态
-1：bypass状态
+     * Set 开关的状态 0：正常， 1：转换中
+     * @param Status 开关的状态 0：正常， 1：转换中
      */
-    public void setBypassStatus(Long BypassStatus) {
-        this.BypassStatus = BypassStatus;
+    public void setStatus(Long Status) {
+        this.Status = Status;
     }
 
     /**
-     * Get 0: ipv4 , 1:ipv6 
-     * @return IpVersion 0: ipv4 , 1:ipv6
+     * Get 防火墙开关ID 
+     * @return SwitchId 防火墙开关ID
      */
-    public Long getIpVersion() {
-        return this.IpVersion;
+    public String getSwitchId() {
+        return this.SwitchId;
     }
 
     /**
-     * Set 0: ipv4 , 1:ipv6
-     * @param IpVersion 0: ipv4 , 1:ipv6
+     * Set 防火墙开关ID
+     * @param SwitchId 防火墙开关ID
      */
-    public void setIpVersion(Long IpVersion) {
-        this.IpVersion = IpVersion;
+    public void setSwitchId(String SwitchId) {
+        this.SwitchId = SwitchId;
+    }
+
+    /**
+     * Get 互通模式 
+     * @return SwitchMode 互通模式
+     */
+    public Long getSwitchMode() {
+        return this.SwitchMode;
+    }
+
+    /**
+     * Set 互通模式
+     * @param SwitchMode 互通模式
+     */
+    public void setSwitchMode(Long SwitchMode) {
+        this.SwitchMode = SwitchMode;
+    }
+
+    /**
+     * Get 防火墙开关NAME 
+     * @return SwitchName 防火墙开关NAME
+     */
+    public String getSwitchName() {
+        return this.SwitchName;
+    }
+
+    /**
+     * Set 防火墙开关NAME
+     * @param SwitchName 防火墙开关NAME
+     */
+    public void setSwitchName(String SwitchName) {
+        this.SwitchName = SwitchName;
     }
 
     public FwGroupSwitchShow() {
@@ -478,17 +478,11 @@ public class FwGroupSwitchShow extends AbstractModel {
      *       and any explicit key, i.e Foo, set via .setFoo("value") will be a deep copy.
      */
     public FwGroupSwitchShow(FwGroupSwitchShow source) {
-        if (source.SwitchId != null) {
-            this.SwitchId = new String(source.SwitchId);
+        if (source.AttachWithEdge != null) {
+            this.AttachWithEdge = new Long(source.AttachWithEdge);
         }
-        if (source.SwitchName != null) {
-            this.SwitchName = new String(source.SwitchName);
-        }
-        if (source.SwitchMode != null) {
-            this.SwitchMode = new Long(source.SwitchMode);
-        }
-        if (source.ConnectType != null) {
-            this.ConnectType = new Long(source.ConnectType);
+        if (source.BypassStatus != null) {
+            this.BypassStatus = new Long(source.BypassStatus);
         }
         if (source.ConnectId != null) {
             this.ConnectId = new String(source.ConnectId);
@@ -496,11 +490,11 @@ public class FwGroupSwitchShow extends AbstractModel {
         if (source.ConnectName != null) {
             this.ConnectName = new String(source.ConnectName);
         }
-        if (source.SrcInstancesInfo != null) {
-            this.SrcInstancesInfo = new NetInstancesInfo[source.SrcInstancesInfo.length];
-            for (int i = 0; i < source.SrcInstancesInfo.length; i++) {
-                this.SrcInstancesInfo[i] = new NetInstancesInfo(source.SrcInstancesInfo[i]);
-            }
+        if (source.ConnectType != null) {
+            this.ConnectType = new Long(source.ConnectType);
+        }
+        if (source.CrossEdgeStatus != null) {
+            this.CrossEdgeStatus = new Long(source.CrossEdgeStatus);
         }
         if (source.DstInstancesInfo != null) {
             this.DstInstancesInfo = new NetInstancesInfo[source.DstInstancesInfo.length];
@@ -508,32 +502,14 @@ public class FwGroupSwitchShow extends AbstractModel {
                 this.DstInstancesInfo[i] = new NetInstancesInfo(source.DstInstancesInfo[i]);
             }
         }
+        if (source.Enable != null) {
+            this.Enable = new Long(source.Enable);
+        }
         if (source.FwGroupId != null) {
             this.FwGroupId = new String(source.FwGroupId);
         }
         if (source.FwGroupName != null) {
             this.FwGroupName = new String(source.FwGroupName);
-        }
-        if (source.Enable != null) {
-            this.Enable = new Long(source.Enable);
-        }
-        if (source.Status != null) {
-            this.Status = new Long(source.Status);
-        }
-        if (source.AttachWithEdge != null) {
-            this.AttachWithEdge = new Long(source.AttachWithEdge);
-        }
-        if (source.CrossEdgeStatus != null) {
-            this.CrossEdgeStatus = new Long(source.CrossEdgeStatus);
-        }
-        if (source.FwInsRegion != null) {
-            this.FwInsRegion = new String[source.FwInsRegion.length];
-            for (int i = 0; i < source.FwInsRegion.length; i++) {
-                this.FwInsRegion[i] = new String(source.FwInsRegion[i]);
-            }
-        }
-        if (source.IpsAction != null) {
-            this.IpsAction = new Long(source.IpsAction);
         }
         if (source.FwInsLst != null) {
             this.FwInsLst = new VpcFwInstanceShow[source.FwInsLst.length];
@@ -541,11 +517,35 @@ public class FwGroupSwitchShow extends AbstractModel {
                 this.FwInsLst[i] = new VpcFwInstanceShow(source.FwInsLst[i]);
             }
         }
-        if (source.BypassStatus != null) {
-            this.BypassStatus = new Long(source.BypassStatus);
+        if (source.FwInsRegion != null) {
+            this.FwInsRegion = new String[source.FwInsRegion.length];
+            for (int i = 0; i < source.FwInsRegion.length; i++) {
+                this.FwInsRegion[i] = new String(source.FwInsRegion[i]);
+            }
         }
         if (source.IpVersion != null) {
             this.IpVersion = new Long(source.IpVersion);
+        }
+        if (source.IpsAction != null) {
+            this.IpsAction = new Long(source.IpsAction);
+        }
+        if (source.SrcInstancesInfo != null) {
+            this.SrcInstancesInfo = new NetInstancesInfo[source.SrcInstancesInfo.length];
+            for (int i = 0; i < source.SrcInstancesInfo.length; i++) {
+                this.SrcInstancesInfo[i] = new NetInstancesInfo(source.SrcInstancesInfo[i]);
+            }
+        }
+        if (source.Status != null) {
+            this.Status = new Long(source.Status);
+        }
+        if (source.SwitchId != null) {
+            this.SwitchId = new String(source.SwitchId);
+        }
+        if (source.SwitchMode != null) {
+            this.SwitchMode = new Long(source.SwitchMode);
+        }
+        if (source.SwitchName != null) {
+            this.SwitchName = new String(source.SwitchName);
         }
     }
 
@@ -554,25 +554,25 @@ public class FwGroupSwitchShow extends AbstractModel {
      * Internal implementation, normal users should not use it.
      */
     public void toMap(HashMap<String, String> map, String prefix) {
-        this.setParamSimple(map, prefix + "SwitchId", this.SwitchId);
-        this.setParamSimple(map, prefix + "SwitchName", this.SwitchName);
-        this.setParamSimple(map, prefix + "SwitchMode", this.SwitchMode);
-        this.setParamSimple(map, prefix + "ConnectType", this.ConnectType);
+        this.setParamSimple(map, prefix + "AttachWithEdge", this.AttachWithEdge);
+        this.setParamSimple(map, prefix + "BypassStatus", this.BypassStatus);
         this.setParamSimple(map, prefix + "ConnectId", this.ConnectId);
         this.setParamSimple(map, prefix + "ConnectName", this.ConnectName);
-        this.setParamArrayObj(map, prefix + "SrcInstancesInfo.", this.SrcInstancesInfo);
+        this.setParamSimple(map, prefix + "ConnectType", this.ConnectType);
+        this.setParamSimple(map, prefix + "CrossEdgeStatus", this.CrossEdgeStatus);
         this.setParamArrayObj(map, prefix + "DstInstancesInfo.", this.DstInstancesInfo);
+        this.setParamSimple(map, prefix + "Enable", this.Enable);
         this.setParamSimple(map, prefix + "FwGroupId", this.FwGroupId);
         this.setParamSimple(map, prefix + "FwGroupName", this.FwGroupName);
-        this.setParamSimple(map, prefix + "Enable", this.Enable);
-        this.setParamSimple(map, prefix + "Status", this.Status);
-        this.setParamSimple(map, prefix + "AttachWithEdge", this.AttachWithEdge);
-        this.setParamSimple(map, prefix + "CrossEdgeStatus", this.CrossEdgeStatus);
-        this.setParamArraySimple(map, prefix + "FwInsRegion.", this.FwInsRegion);
-        this.setParamSimple(map, prefix + "IpsAction", this.IpsAction);
         this.setParamArrayObj(map, prefix + "FwInsLst.", this.FwInsLst);
-        this.setParamSimple(map, prefix + "BypassStatus", this.BypassStatus);
+        this.setParamArraySimple(map, prefix + "FwInsRegion.", this.FwInsRegion);
         this.setParamSimple(map, prefix + "IpVersion", this.IpVersion);
+        this.setParamSimple(map, prefix + "IpsAction", this.IpsAction);
+        this.setParamArrayObj(map, prefix + "SrcInstancesInfo.", this.SrcInstancesInfo);
+        this.setParamSimple(map, prefix + "Status", this.Status);
+        this.setParamSimple(map, prefix + "SwitchId", this.SwitchId);
+        this.setParamSimple(map, prefix + "SwitchMode", this.SwitchMode);
+        this.setParamSimple(map, prefix + "SwitchName", this.SwitchName);
 
     }
 }

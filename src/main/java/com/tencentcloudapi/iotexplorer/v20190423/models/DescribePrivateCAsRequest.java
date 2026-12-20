@@ -23,6 +23,29 @@ import java.util.HashMap;
 
 public class DescribePrivateCAsRequest extends AbstractModel {
 
+    /**
+    * <p>实例 ID，选填。长度不超过 64 个字符。</p>
+    */
+    @SerializedName("InstanceId")
+    @Expose
+    private String InstanceId;
+
+    /**
+     * Get <p>实例 ID，选填。长度不超过 64 个字符。</p> 
+     * @return InstanceId <p>实例 ID，选填。长度不超过 64 个字符。</p>
+     */
+    public String getInstanceId() {
+        return this.InstanceId;
+    }
+
+    /**
+     * Set <p>实例 ID，选填。长度不超过 64 个字符。</p>
+     * @param InstanceId <p>实例 ID，选填。长度不超过 64 个字符。</p>
+     */
+    public void setInstanceId(String InstanceId) {
+        this.InstanceId = InstanceId;
+    }
+
     public DescribePrivateCAsRequest() {
     }
 
@@ -31,6 +54,9 @@ public class DescribePrivateCAsRequest extends AbstractModel {
      *       and any explicit key, i.e Foo, set via .setFoo("value") will be a deep copy.
      */
     public DescribePrivateCAsRequest(DescribePrivateCAsRequest source) {
+        if (source.InstanceId != null) {
+            this.InstanceId = new String(source.InstanceId);
+        }
     }
 
 
@@ -38,6 +64,7 @@ public class DescribePrivateCAsRequest extends AbstractModel {
      * Internal implementation, normal users should not use it.
      */
     public void toMap(HashMap<String, String> map, String prefix) {
+        this.setParamSimple(map, prefix + "InstanceId", this.InstanceId);
 
     }
 }

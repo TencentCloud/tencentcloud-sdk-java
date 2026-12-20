@@ -24,6 +24,13 @@ import java.util.HashMap;
 public class NetInstancesInfo extends AbstractModel {
 
     /**
+    * 网络cidr (多段以逗号分隔)
+    */
+    @SerializedName("InstanceCidr")
+    @Expose
+    private String InstanceCidr;
+
+    /**
     * 网络实例ID
     */
     @SerializedName("InstanceId")
@@ -38,18 +45,27 @@ public class NetInstancesInfo extends AbstractModel {
     private String InstanceName;
 
     /**
-    * 网络cidr (多段以逗号分隔)
-    */
-    @SerializedName("InstanceCidr")
-    @Expose
-    private String InstanceCidr;
-
-    /**
     * 网络实例所在地域
     */
     @SerializedName("Region")
     @Expose
     private String Region;
+
+    /**
+     * Get 网络cidr (多段以逗号分隔) 
+     * @return InstanceCidr 网络cidr (多段以逗号分隔)
+     */
+    public String getInstanceCidr() {
+        return this.InstanceCidr;
+    }
+
+    /**
+     * Set 网络cidr (多段以逗号分隔)
+     * @param InstanceCidr 网络cidr (多段以逗号分隔)
+     */
+    public void setInstanceCidr(String InstanceCidr) {
+        this.InstanceCidr = InstanceCidr;
+    }
 
     /**
      * Get 网络实例ID 
@@ -84,22 +100,6 @@ public class NetInstancesInfo extends AbstractModel {
     }
 
     /**
-     * Get 网络cidr (多段以逗号分隔) 
-     * @return InstanceCidr 网络cidr (多段以逗号分隔)
-     */
-    public String getInstanceCidr() {
-        return this.InstanceCidr;
-    }
-
-    /**
-     * Set 网络cidr (多段以逗号分隔)
-     * @param InstanceCidr 网络cidr (多段以逗号分隔)
-     */
-    public void setInstanceCidr(String InstanceCidr) {
-        this.InstanceCidr = InstanceCidr;
-    }
-
-    /**
      * Get 网络实例所在地域 
      * @return Region 网络实例所在地域
      */
@@ -123,14 +123,14 @@ public class NetInstancesInfo extends AbstractModel {
      *       and any explicit key, i.e Foo, set via .setFoo("value") will be a deep copy.
      */
     public NetInstancesInfo(NetInstancesInfo source) {
+        if (source.InstanceCidr != null) {
+            this.InstanceCidr = new String(source.InstanceCidr);
+        }
         if (source.InstanceId != null) {
             this.InstanceId = new String(source.InstanceId);
         }
         if (source.InstanceName != null) {
             this.InstanceName = new String(source.InstanceName);
-        }
-        if (source.InstanceCidr != null) {
-            this.InstanceCidr = new String(source.InstanceCidr);
         }
         if (source.Region != null) {
             this.Region = new String(source.Region);
@@ -142,9 +142,9 @@ public class NetInstancesInfo extends AbstractModel {
      * Internal implementation, normal users should not use it.
      */
     public void toMap(HashMap<String, String> map, String prefix) {
+        this.setParamSimple(map, prefix + "InstanceCidr", this.InstanceCidr);
         this.setParamSimple(map, prefix + "InstanceId", this.InstanceId);
         this.setParamSimple(map, prefix + "InstanceName", this.InstanceName);
-        this.setParamSimple(map, prefix + "InstanceCidr", this.InstanceCidr);
         this.setParamSimple(map, prefix + "Region", this.Region);
 
     }

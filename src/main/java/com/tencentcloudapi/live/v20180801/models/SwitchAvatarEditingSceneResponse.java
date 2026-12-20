@@ -38,6 +38,20 @@ public class SwitchAvatarEditingSceneResponse extends AbstractModel {
     private String LiveId;
 
     /**
+    * <p>本次切换编辑场景的ID</p><p>用于查询编辑结果</p>
+    */
+    @SerializedName("SwitchId")
+    @Expose
+    private String SwitchId;
+
+    /**
+    * <p>编辑状态</p><p>枚举值：</p><ul><li>pending： 已受理</li><li>success： 成功</li><li>failed： 失败</li><li>timeout： 超时</li><li>not_found： 无该 SwitchId</li></ul>
+    */
+    @SerializedName("Status")
+    @Expose
+    private String Status;
+
+    /**
     * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
     */
     @SerializedName("RequestId")
@@ -77,6 +91,38 @@ public class SwitchAvatarEditingSceneResponse extends AbstractModel {
     }
 
     /**
+     * Get <p>本次切换编辑场景的ID</p><p>用于查询编辑结果</p> 
+     * @return SwitchId <p>本次切换编辑场景的ID</p><p>用于查询编辑结果</p>
+     */
+    public String getSwitchId() {
+        return this.SwitchId;
+    }
+
+    /**
+     * Set <p>本次切换编辑场景的ID</p><p>用于查询编辑结果</p>
+     * @param SwitchId <p>本次切换编辑场景的ID</p><p>用于查询编辑结果</p>
+     */
+    public void setSwitchId(String SwitchId) {
+        this.SwitchId = SwitchId;
+    }
+
+    /**
+     * Get <p>编辑状态</p><p>枚举值：</p><ul><li>pending： 已受理</li><li>success： 成功</li><li>failed： 失败</li><li>timeout： 超时</li><li>not_found： 无该 SwitchId</li></ul> 
+     * @return Status <p>编辑状态</p><p>枚举值：</p><ul><li>pending： 已受理</li><li>success： 成功</li><li>failed： 失败</li><li>timeout： 超时</li><li>not_found： 无该 SwitchId</li></ul>
+     */
+    public String getStatus() {
+        return this.Status;
+    }
+
+    /**
+     * Set <p>编辑状态</p><p>枚举值：</p><ul><li>pending： 已受理</li><li>success： 成功</li><li>failed： 失败</li><li>timeout： 超时</li><li>not_found： 无该 SwitchId</li></ul>
+     * @param Status <p>编辑状态</p><p>枚举值：</p><ul><li>pending： 已受理</li><li>success： 成功</li><li>failed： 失败</li><li>timeout： 超时</li><li>not_found： 无该 SwitchId</li></ul>
+     */
+    public void setStatus(String Status) {
+        this.Status = Status;
+    }
+
+    /**
      * Get 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。 
      * @return RequestId 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
      */
@@ -106,6 +152,12 @@ public class SwitchAvatarEditingSceneResponse extends AbstractModel {
         if (source.LiveId != null) {
             this.LiveId = new String(source.LiveId);
         }
+        if (source.SwitchId != null) {
+            this.SwitchId = new String(source.SwitchId);
+        }
+        if (source.Status != null) {
+            this.Status = new String(source.Status);
+        }
         if (source.RequestId != null) {
             this.RequestId = new String(source.RequestId);
         }
@@ -118,6 +170,8 @@ public class SwitchAvatarEditingSceneResponse extends AbstractModel {
     public void toMap(HashMap<String, String> map, String prefix) {
         this.setParamSimple(map, prefix + "ChannelId", this.ChannelId);
         this.setParamSimple(map, prefix + "LiveId", this.LiveId);
+        this.setParamSimple(map, prefix + "SwitchId", this.SwitchId);
+        this.setParamSimple(map, prefix + "Status", this.Status);
         this.setParamSimple(map, prefix + "RequestId", this.RequestId);
 
     }
