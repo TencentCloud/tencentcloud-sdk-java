@@ -45,7 +45,7 @@ public class CreatePreCacheImageTaskResponse extends AbstractModel {
     private String ImageRegistryType;
 
     /**
-    * <p>镜像预热ID</p>
+    * <p>预热资源 ID。普通镜像以 pcimg- 开头，镜像卷以 pcvol- 开头。</p><p>使用此 ID 调用 DescribePreCacheImageTask 查询进度。查询镜像卷时，同时指定 PreCacheType 为 image_volume。</p>
     */
     @SerializedName("PreCacheImageId")
     @Expose
@@ -107,16 +107,16 @@ public class CreatePreCacheImageTaskResponse extends AbstractModel {
     }
 
     /**
-     * Get <p>镜像预热ID</p> 
-     * @return PreCacheImageId <p>镜像预热ID</p>
+     * Get <p>预热资源 ID。普通镜像以 pcimg- 开头，镜像卷以 pcvol- 开头。</p><p>使用此 ID 调用 DescribePreCacheImageTask 查询进度。查询镜像卷时，同时指定 PreCacheType 为 image_volume。</p> 
+     * @return PreCacheImageId <p>预热资源 ID。普通镜像以 pcimg- 开头，镜像卷以 pcvol- 开头。</p><p>使用此 ID 调用 DescribePreCacheImageTask 查询进度。查询镜像卷时，同时指定 PreCacheType 为 image_volume。</p>
      */
     public String getPreCacheImageId() {
         return this.PreCacheImageId;
     }
 
     /**
-     * Set <p>镜像预热ID</p>
-     * @param PreCacheImageId <p>镜像预热ID</p>
+     * Set <p>预热资源 ID。普通镜像以 pcimg- 开头，镜像卷以 pcvol- 开头。</p><p>使用此 ID 调用 DescribePreCacheImageTask 查询进度。查询镜像卷时，同时指定 PreCacheType 为 image_volume。</p>
+     * @param PreCacheImageId <p>预热资源 ID。普通镜像以 pcimg- 开头，镜像卷以 pcvol- 开头。</p><p>使用此 ID 调用 DescribePreCacheImageTask 查询进度。查询镜像卷时，同时指定 PreCacheType 为 image_volume。</p>
      */
     public void setPreCacheImageId(String PreCacheImageId) {
         this.PreCacheImageId = PreCacheImageId;

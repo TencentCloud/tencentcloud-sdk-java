@@ -178,6 +178,13 @@ public class CreateCfsFileSystemRequest extends AbstractModel {
     private String Scenario;
 
     /**
+    * <p>容量型文件系统的缓存（NVMe）容量，单位 GiB。仅 StorageType=TVOL 时生效，其余类型传入将被忽略。起售 80TiB（81920 GiB），步长 40TiB（40960 GiB）。不传时按起售值 81920 创建。示例值：81920</p><p>单位：GiB</p>
+    */
+    @SerializedName("CacheSize")
+    @Expose
+    private Long CacheSize;
+
+    /**
      * Get <p>可用区名称</p><p>取值参考：<a href="https://cloud.tencent.com/document/product/213/15707?">查询可用区列表</a></p> 
      * @return Zone <p>可用区名称</p><p>取值参考：<a href="https://cloud.tencent.com/document/product/213/15707?">查询可用区列表</a></p>
      */
@@ -529,6 +536,22 @@ public class CreateCfsFileSystemRequest extends AbstractModel {
         this.Scenario = Scenario;
     }
 
+    /**
+     * Get <p>容量型文件系统的缓存（NVMe）容量，单位 GiB。仅 StorageType=TVOL 时生效，其余类型传入将被忽略。起售 80TiB（81920 GiB），步长 40TiB（40960 GiB）。不传时按起售值 81920 创建。示例值：81920</p><p>单位：GiB</p> 
+     * @return CacheSize <p>容量型文件系统的缓存（NVMe）容量，单位 GiB。仅 StorageType=TVOL 时生效，其余类型传入将被忽略。起售 80TiB（81920 GiB），步长 40TiB（40960 GiB）。不传时按起售值 81920 创建。示例值：81920</p><p>单位：GiB</p>
+     */
+    public Long getCacheSize() {
+        return this.CacheSize;
+    }
+
+    /**
+     * Set <p>容量型文件系统的缓存（NVMe）容量，单位 GiB。仅 StorageType=TVOL 时生效，其余类型传入将被忽略。起售 80TiB（81920 GiB），步长 40TiB（40960 GiB）。不传时按起售值 81920 创建。示例值：81920</p><p>单位：GiB</p>
+     * @param CacheSize <p>容量型文件系统的缓存（NVMe）容量，单位 GiB。仅 StorageType=TVOL 时生效，其余类型传入将被忽略。起售 80TiB（81920 GiB），步长 40TiB（40960 GiB）。不传时按起售值 81920 创建。示例值：81920</p><p>单位：GiB</p>
+     */
+    public void setCacheSize(Long CacheSize) {
+        this.CacheSize = CacheSize;
+    }
+
     public CreateCfsFileSystemRequest() {
     }
 
@@ -606,6 +629,9 @@ public class CreateCfsFileSystemRequest extends AbstractModel {
         if (source.Scenario != null) {
             this.Scenario = new String(source.Scenario);
         }
+        if (source.CacheSize != null) {
+            this.CacheSize = new Long(source.CacheSize);
+        }
     }
 
 
@@ -635,6 +661,7 @@ public class CreateCfsFileSystemRequest extends AbstractModel {
         this.setParamSimple(map, prefix + "CfsVersion", this.CfsVersion);
         this.setParamSimple(map, prefix + "MetaType", this.MetaType);
         this.setParamSimple(map, prefix + "Scenario", this.Scenario);
+        this.setParamSimple(map, prefix + "CacheSize", this.CacheSize);
 
     }
 }

@@ -104,6 +104,38 @@ public class ScheduledTaskSummary extends AbstractModel {
     private AgentConfig AgentConfig;
 
     /**
+    * <p>任务描述，与 DescribeScheduledTask 详情同源；有描述返回原文，无描述返回空字符串并保留该键，最长 2000 字符</p>
+注意：此字段可能返回 null，表示取不到有效值。
+    */
+    @SerializedName("Description")
+    @Expose
+    private String Description;
+
+    /**
+    * <p>调度类型：CRON（周期）/ ONCE（单次）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+    */
+    @SerializedName("FrequencyType")
+    @Expose
+    private String FrequencyType;
+
+    /**
+    * <p>人类可读的调度描述，按请求语言本地化（如 每天 09:00 / Daily at 09:00）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+    */
+    @SerializedName("ScheduleDesc")
+    @Expose
+    private String ScheduleDesc;
+
+    /**
+    * <p>任务创建者（内部用户 UUID，与过滤条件 UserId 同源）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+    */
+    @SerializedName("Creator")
+    @Expose
+    private String Creator;
+
+    /**
      * Get <p>任务 ID</p>
 注意：此字段可能返回 null，表示取不到有效值。 
      * @return TaskId <p>任务 ID</p>
@@ -303,6 +335,86 @@ public class ScheduledTaskSummary extends AbstractModel {
         this.AgentConfig = AgentConfig;
     }
 
+    /**
+     * Get <p>任务描述，与 DescribeScheduledTask 详情同源；有描述返回原文，无描述返回空字符串并保留该键，最长 2000 字符</p>
+注意：此字段可能返回 null，表示取不到有效值。 
+     * @return Description <p>任务描述，与 DescribeScheduledTask 详情同源；有描述返回原文，无描述返回空字符串并保留该键，最长 2000 字符</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public String getDescription() {
+        return this.Description;
+    }
+
+    /**
+     * Set <p>任务描述，与 DescribeScheduledTask 详情同源；有描述返回原文，无描述返回空字符串并保留该键，最长 2000 字符</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     * @param Description <p>任务描述，与 DescribeScheduledTask 详情同源；有描述返回原文，无描述返回空字符串并保留该键，最长 2000 字符</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public void setDescription(String Description) {
+        this.Description = Description;
+    }
+
+    /**
+     * Get <p>调度类型：CRON（周期）/ ONCE（单次）</p>
+注意：此字段可能返回 null，表示取不到有效值。 
+     * @return FrequencyType <p>调度类型：CRON（周期）/ ONCE（单次）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public String getFrequencyType() {
+        return this.FrequencyType;
+    }
+
+    /**
+     * Set <p>调度类型：CRON（周期）/ ONCE（单次）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     * @param FrequencyType <p>调度类型：CRON（周期）/ ONCE（单次）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public void setFrequencyType(String FrequencyType) {
+        this.FrequencyType = FrequencyType;
+    }
+
+    /**
+     * Get <p>人类可读的调度描述，按请求语言本地化（如 每天 09:00 / Daily at 09:00）</p>
+注意：此字段可能返回 null，表示取不到有效值。 
+     * @return ScheduleDesc <p>人类可读的调度描述，按请求语言本地化（如 每天 09:00 / Daily at 09:00）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public String getScheduleDesc() {
+        return this.ScheduleDesc;
+    }
+
+    /**
+     * Set <p>人类可读的调度描述，按请求语言本地化（如 每天 09:00 / Daily at 09:00）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     * @param ScheduleDesc <p>人类可读的调度描述，按请求语言本地化（如 每天 09:00 / Daily at 09:00）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public void setScheduleDesc(String ScheduleDesc) {
+        this.ScheduleDesc = ScheduleDesc;
+    }
+
+    /**
+     * Get <p>任务创建者（内部用户 UUID，与过滤条件 UserId 同源）</p>
+注意：此字段可能返回 null，表示取不到有效值。 
+     * @return Creator <p>任务创建者（内部用户 UUID，与过滤条件 UserId 同源）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public String getCreator() {
+        return this.Creator;
+    }
+
+    /**
+     * Set <p>任务创建者（内部用户 UUID，与过滤条件 UserId 同源）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     * @param Creator <p>任务创建者（内部用户 UUID，与过滤条件 UserId 同源）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public void setCreator(String Creator) {
+        this.Creator = Creator;
+    }
+
     public ScheduledTaskSummary() {
     }
 
@@ -341,6 +453,18 @@ public class ScheduledTaskSummary extends AbstractModel {
         if (source.AgentConfig != null) {
             this.AgentConfig = new AgentConfig(source.AgentConfig);
         }
+        if (source.Description != null) {
+            this.Description = new String(source.Description);
+        }
+        if (source.FrequencyType != null) {
+            this.FrequencyType = new String(source.FrequencyType);
+        }
+        if (source.ScheduleDesc != null) {
+            this.ScheduleDesc = new String(source.ScheduleDesc);
+        }
+        if (source.Creator != null) {
+            this.Creator = new String(source.Creator);
+        }
     }
 
 
@@ -358,6 +482,10 @@ public class ScheduledTaskSummary extends AbstractModel {
         this.setParamSimple(map, prefix + "NextRunTime", this.NextRunTime);
         this.setParamSimple(map, prefix + "CreatedTime", this.CreatedTime);
         this.setParamObj(map, prefix + "AgentConfig.", this.AgentConfig);
+        this.setParamSimple(map, prefix + "Description", this.Description);
+        this.setParamSimple(map, prefix + "FrequencyType", this.FrequencyType);
+        this.setParamSimple(map, prefix + "ScheduleDesc", this.ScheduleDesc);
+        this.setParamSimple(map, prefix + "Creator", this.Creator);
 
     }
 }

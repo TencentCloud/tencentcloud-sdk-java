@@ -45,7 +45,7 @@ public class DescribePreCacheImageTaskResponse extends AbstractModel {
     private String ImageRegistryType;
 
     /**
-    * <p>镜像预热状态</p>
+    * <p>普通镜像或镜像卷的预热状态。</p><p>枚举值：</p><ul><li>Pending： 等待预热</li><li>Processing： 预热中</li><li>Success： 预热成功</li><li>Failed： 预热失败</li><li>Cancelled： 已取消</li><li>Deleted： 已删除或已卸载</li><li>Isolated： 已隔离，仅适用于普通镜像</li></ul>
     */
     @SerializedName("Status")
     @Expose
@@ -66,7 +66,7 @@ public class DescribePreCacheImageTaskResponse extends AbstractModel {
     private String CreateTime;
 
     /**
-    * <p>镜像预热ID</p>
+    * <p>预热资源 ID。普通镜像以 pcimg- 开头，镜像卷以 pcvol- 开头。</p><p>命中已登记的预热资源时返回。仅按镜像参数查到尚未登记的结果时，不返回此字段。</p>
     */
     @SerializedName("PreCacheImageId")
     @Expose
@@ -170,16 +170,16 @@ public class DescribePreCacheImageTaskResponse extends AbstractModel {
     }
 
     /**
-     * Get <p>镜像预热状态</p> 
-     * @return Status <p>镜像预热状态</p>
+     * Get <p>普通镜像或镜像卷的预热状态。</p><p>枚举值：</p><ul><li>Pending： 等待预热</li><li>Processing： 预热中</li><li>Success： 预热成功</li><li>Failed： 预热失败</li><li>Cancelled： 已取消</li><li>Deleted： 已删除或已卸载</li><li>Isolated： 已隔离，仅适用于普通镜像</li></ul> 
+     * @return Status <p>普通镜像或镜像卷的预热状态。</p><p>枚举值：</p><ul><li>Pending： 等待预热</li><li>Processing： 预热中</li><li>Success： 预热成功</li><li>Failed： 预热失败</li><li>Cancelled： 已取消</li><li>Deleted： 已删除或已卸载</li><li>Isolated： 已隔离，仅适用于普通镜像</li></ul>
      */
     public String getStatus() {
         return this.Status;
     }
 
     /**
-     * Set <p>镜像预热状态</p>
-     * @param Status <p>镜像预热状态</p>
+     * Set <p>普通镜像或镜像卷的预热状态。</p><p>枚举值：</p><ul><li>Pending： 等待预热</li><li>Processing： 预热中</li><li>Success： 预热成功</li><li>Failed： 预热失败</li><li>Cancelled： 已取消</li><li>Deleted： 已删除或已卸载</li><li>Isolated： 已隔离，仅适用于普通镜像</li></ul>
+     * @param Status <p>普通镜像或镜像卷的预热状态。</p><p>枚举值：</p><ul><li>Pending： 等待预热</li><li>Processing： 预热中</li><li>Success： 预热成功</li><li>Failed： 预热失败</li><li>Cancelled： 已取消</li><li>Deleted： 已删除或已卸载</li><li>Isolated： 已隔离，仅适用于普通镜像</li></ul>
      */
     public void setStatus(String Status) {
         this.Status = Status;
@@ -218,16 +218,16 @@ public class DescribePreCacheImageTaskResponse extends AbstractModel {
     }
 
     /**
-     * Get <p>镜像预热ID</p> 
-     * @return PreCacheImageId <p>镜像预热ID</p>
+     * Get <p>预热资源 ID。普通镜像以 pcimg- 开头，镜像卷以 pcvol- 开头。</p><p>命中已登记的预热资源时返回。仅按镜像参数查到尚未登记的结果时，不返回此字段。</p> 
+     * @return PreCacheImageId <p>预热资源 ID。普通镜像以 pcimg- 开头，镜像卷以 pcvol- 开头。</p><p>命中已登记的预热资源时返回。仅按镜像参数查到尚未登记的结果时，不返回此字段。</p>
      */
     public String getPreCacheImageId() {
         return this.PreCacheImageId;
     }
 
     /**
-     * Set <p>镜像预热ID</p>
-     * @param PreCacheImageId <p>镜像预热ID</p>
+     * Set <p>预热资源 ID。普通镜像以 pcimg- 开头，镜像卷以 pcvol- 开头。</p><p>命中已登记的预热资源时返回。仅按镜像参数查到尚未登记的结果时，不返回此字段。</p>
+     * @param PreCacheImageId <p>预热资源 ID。普通镜像以 pcimg- 开头，镜像卷以 pcvol- 开头。</p><p>命中已登记的预热资源时返回。仅按镜像参数查到尚未登记的结果时，不返回此字段。</p>
      */
     public void setPreCacheImageId(String PreCacheImageId) {
         this.PreCacheImageId = PreCacheImageId;

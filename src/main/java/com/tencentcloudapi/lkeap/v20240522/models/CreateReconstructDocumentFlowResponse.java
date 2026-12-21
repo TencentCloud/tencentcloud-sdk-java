@@ -24,7 +24,7 @@ import java.util.HashMap;
 public class CreateReconstructDocumentFlowResponse extends AbstractModel {
 
     /**
-    * 任务唯一id。30天内可以通过GetReconstructDocumentResult接口查询TaskId对应的处理结果。
+    * <p>任务唯一id。30天内可以通过GetReconstructDocumentResult接口查询TaskId对应的处理结果。</p>
     */
     @SerializedName("TaskId")
     @Expose
@@ -38,16 +38,16 @@ public class CreateReconstructDocumentFlowResponse extends AbstractModel {
     private String RequestId;
 
     /**
-     * Get 任务唯一id。30天内可以通过GetReconstructDocumentResult接口查询TaskId对应的处理结果。 
-     * @return TaskId 任务唯一id。30天内可以通过GetReconstructDocumentResult接口查询TaskId对应的处理结果。
+     * Get <p>任务唯一id。30天内可以通过GetReconstructDocumentResult接口查询TaskId对应的处理结果。</p> 
+     * @return TaskId <p>任务唯一id。30天内可以通过GetReconstructDocumentResult接口查询TaskId对应的处理结果。</p>
      */
     public String getTaskId() {
         return this.TaskId;
     }
 
     /**
-     * Set 任务唯一id。30天内可以通过GetReconstructDocumentResult接口查询TaskId对应的处理结果。
-     * @param TaskId 任务唯一id。30天内可以通过GetReconstructDocumentResult接口查询TaskId对应的处理结果。
+     * Set <p>任务唯一id。30天内可以通过GetReconstructDocumentResult接口查询TaskId对应的处理结果。</p>
+     * @param TaskId <p>任务唯一id。30天内可以通过GetReconstructDocumentResult接口查询TaskId对应的处理结果。</p>
      */
     public void setTaskId(String TaskId) {
         this.TaskId = TaskId;

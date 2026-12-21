@@ -213,6 +213,13 @@ public class EventDetail extends AbstractModel {
     private AccountSecurityEvent AccountSecurity;
 
     /**
+    * <p>激活</p>
+    */
+    @SerializedName("Activate")
+    @Expose
+    private Activate Activate;
+
+    /**
      * Get <p>登录</p> 
      * @return Login <p>登录</p>
      */
@@ -644,6 +651,22 @@ public class EventDetail extends AbstractModel {
         this.AccountSecurity = AccountSecurity;
     }
 
+    /**
+     * Get <p>激活</p> 
+     * @return Activate <p>激活</p>
+     */
+    public Activate getActivate() {
+        return this.Activate;
+    }
+
+    /**
+     * Set <p>激活</p>
+     * @param Activate <p>激活</p>
+     */
+    public void setActivate(Activate Activate) {
+        this.Activate = Activate;
+    }
+
     public EventDetail() {
     }
 
@@ -733,6 +756,9 @@ public class EventDetail extends AbstractModel {
         if (source.AccountSecurity != null) {
             this.AccountSecurity = new AccountSecurityEvent(source.AccountSecurity);
         }
+        if (source.Activate != null) {
+            this.Activate = new Activate(source.Activate);
+        }
     }
 
 
@@ -767,6 +793,7 @@ public class EventDetail extends AbstractModel {
         this.setParamObj(map, prefix + "Search.", this.Search);
         this.setParamObj(map, prefix + "Booking.", this.Booking);
         this.setParamObj(map, prefix + "AccountSecurity.", this.AccountSecurity);
+        this.setParamObj(map, prefix + "Activate.", this.Activate);
 
     }
 }

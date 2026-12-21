@@ -94,6 +94,13 @@ public class DescribeUserJourneySanKeyRequest extends AbstractModel {
     private Boolean HasStruggle;
 
     /**
+    * <p>是否仅返回全局统计数据</p><p>枚举值：</p><ul><li>true： 不返回节点、连线及步骤明细</li><li>false： 返回全量数据</li></ul><p>默认值：false</p>
+    */
+    @SerializedName("StatsOnly")
+    @Expose
+    private Boolean StatsOnly;
+
+    /**
      * Get <p>应用id</p> 
      * @return AppId <p>应用id</p>
      */
@@ -253,6 +260,22 @@ public class DescribeUserJourneySanKeyRequest extends AbstractModel {
         this.HasStruggle = HasStruggle;
     }
 
+    /**
+     * Get <p>是否仅返回全局统计数据</p><p>枚举值：</p><ul><li>true： 不返回节点、连线及步骤明细</li><li>false： 返回全量数据</li></ul><p>默认值：false</p> 
+     * @return StatsOnly <p>是否仅返回全局统计数据</p><p>枚举值：</p><ul><li>true： 不返回节点、连线及步骤明细</li><li>false： 返回全量数据</li></ul><p>默认值：false</p>
+     */
+    public Boolean getStatsOnly() {
+        return this.StatsOnly;
+    }
+
+    /**
+     * Set <p>是否仅返回全局统计数据</p><p>枚举值：</p><ul><li>true： 不返回节点、连线及步骤明细</li><li>false： 返回全量数据</li></ul><p>默认值：false</p>
+     * @param StatsOnly <p>是否仅返回全局统计数据</p><p>枚举值：</p><ul><li>true： 不返回节点、连线及步骤明细</li><li>false： 返回全量数据</li></ul><p>默认值：false</p>
+     */
+    public void setStatsOnly(Boolean StatsOnly) {
+        this.StatsOnly = StatsOnly;
+    }
+
     public DescribeUserJourneySanKeyRequest() {
     }
 
@@ -291,6 +314,9 @@ public class DescribeUserJourneySanKeyRequest extends AbstractModel {
         if (source.HasStruggle != null) {
             this.HasStruggle = new Boolean(source.HasStruggle);
         }
+        if (source.StatsOnly != null) {
+            this.StatsOnly = new Boolean(source.StatsOnly);
+        }
     }
 
 
@@ -308,6 +334,7 @@ public class DescribeUserJourneySanKeyRequest extends AbstractModel {
         this.setParamSimple(map, prefix + "StartPage", this.StartPage);
         this.setParamSimple(map, prefix + "EndPage", this.EndPage);
         this.setParamSimple(map, prefix + "HasStruggle", this.HasStruggle);
+        this.setParamSimple(map, prefix + "StatsOnly", this.StatsOnly);
 
     }
 }

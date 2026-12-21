@@ -24,14 +24,14 @@ import java.util.HashMap;
 public class AssessRiskRequest extends AbstractModel {
 
     /**
-    * <p>事件码。用于指定业务接入的场景节点。</p><p> 账号保护产品下的标准事件包含：</p><ul><li> login： 登录<p></p></li> <li>register： 注册 </li><li>sms： 短信 </li><li>logout： 登出 </li><li>modify_account： 修改账号 </li> <li>account_security： 账号安全 </li><li>modify_password： 修改密码 </li><li>security_verification： 安全验证</li></ul><p>交易保护产品下的标准事件包含：</p><ul><li>create_order： 创建订单 </li><li>transaction： 交易支付 </li><li>charge_back： 拒付</li></ul><p>营销保护产品下的标准事件包含：</p><ul><li>add_promotion： 参加营销活动 </li><li>redeem： 兑奖 </li><li>withdraw： 提现 </li><li>cust_event： 自定义事件，cust_xxx </li><li>scan_code： 扫码 </li><li>lucky_draw： 抽奖 </li><li>task： 做任务 </li><li>invitation： 邀请 </li><li>claim_red_packet： 领红包 </li><li>browse： 浏览</li></ul><p>自定义事件可与RCE约定后进行风险评估</p>
+    * <p>事件码。用于指定业务接入的场景节点。</p><p>账号保护产品下的标准事件包含：</p><ul><li>login：登录</li><li>register：注册</li><li>sms：短信</li><li>logout：登出</li><li>modify_account：修改账号</li><li>account_security：账号安全</li><li>modify_password：修改密码</li><li>security_verification：安全验证</li></ul><p>交易保护产品下的标准事件包含：</p><ul><li>create_order：创建订单</li><li>transaction：交易支付</li><li>charge_back：拒付</li></ul><p>营销保护产品下的标准事件包含：</p><ul><li>add_promotion：参加营销活动</li><li>redeem：兑奖</li><li>withdraw：提现</li><li>cust_event：自定义事件，cust_xxx</li><li>scan_code：扫码</li><li>lucky_draw：抽奖</li><li>task：做任务</li><li>invitation：邀请</li><li>claim_red_packet：领红包</li><li>browse：浏览</li></ul><p>广告保护产品下的标准事件包含：</p><ul><li>activate：激活</li></ul><p>自定义事件可与RCE约定后进行风险评估</p>
     */
     @SerializedName("EventCode")
     @Expose
     private String EventCode;
 
     /**
-    * <p>事件的发生时间</p><p>参数格式：符合ISO 8601标准的带UTC时区的毫秒级时间</p>
+    * <p>事件的发生时间</p><p>参数格式：符合ISO 8601标准的带相对UTC时区偏移的毫秒级时间</p>
     */
     @SerializedName("EventTime")
     @Expose
@@ -59,7 +59,7 @@ public class AssessRiskRequest extends AbstractModel {
     private String UserIp;
 
     /**
-    * <p>事件详情，根据您输入的事件码传入对应的事件信息。 注意：除&quot;account_security&quot;事件外，其他事件中该字段必填。</p>
+    * <p>事件详情，根据您输入的事件码传入对应的事件信息。注意：除 account_security 事件外，其他事件中该字段必填。</p>
     */
     @SerializedName("EventDetail")
     @Expose
@@ -143,32 +143,32 @@ public class AssessRiskRequest extends AbstractModel {
     private String BusinessId;
 
     /**
-     * Get <p>事件码。用于指定业务接入的场景节点。</p><p> 账号保护产品下的标准事件包含：</p><ul><li> login： 登录<p></p></li> <li>register： 注册 </li><li>sms： 短信 </li><li>logout： 登出 </li><li>modify_account： 修改账号 </li> <li>account_security： 账号安全 </li><li>modify_password： 修改密码 </li><li>security_verification： 安全验证</li></ul><p>交易保护产品下的标准事件包含：</p><ul><li>create_order： 创建订单 </li><li>transaction： 交易支付 </li><li>charge_back： 拒付</li></ul><p>营销保护产品下的标准事件包含：</p><ul><li>add_promotion： 参加营销活动 </li><li>redeem： 兑奖 </li><li>withdraw： 提现 </li><li>cust_event： 自定义事件，cust_xxx </li><li>scan_code： 扫码 </li><li>lucky_draw： 抽奖 </li><li>task： 做任务 </li><li>invitation： 邀请 </li><li>claim_red_packet： 领红包 </li><li>browse： 浏览</li></ul><p>自定义事件可与RCE约定后进行风险评估</p> 
-     * @return EventCode <p>事件码。用于指定业务接入的场景节点。</p><p> 账号保护产品下的标准事件包含：</p><ul><li> login： 登录<p></p></li> <li>register： 注册 </li><li>sms： 短信 </li><li>logout： 登出 </li><li>modify_account： 修改账号 </li> <li>account_security： 账号安全 </li><li>modify_password： 修改密码 </li><li>security_verification： 安全验证</li></ul><p>交易保护产品下的标准事件包含：</p><ul><li>create_order： 创建订单 </li><li>transaction： 交易支付 </li><li>charge_back： 拒付</li></ul><p>营销保护产品下的标准事件包含：</p><ul><li>add_promotion： 参加营销活动 </li><li>redeem： 兑奖 </li><li>withdraw： 提现 </li><li>cust_event： 自定义事件，cust_xxx </li><li>scan_code： 扫码 </li><li>lucky_draw： 抽奖 </li><li>task： 做任务 </li><li>invitation： 邀请 </li><li>claim_red_packet： 领红包 </li><li>browse： 浏览</li></ul><p>自定义事件可与RCE约定后进行风险评估</p>
+     * Get <p>事件码。用于指定业务接入的场景节点。</p><p>账号保护产品下的标准事件包含：</p><ul><li>login：登录</li><li>register：注册</li><li>sms：短信</li><li>logout：登出</li><li>modify_account：修改账号</li><li>account_security：账号安全</li><li>modify_password：修改密码</li><li>security_verification：安全验证</li></ul><p>交易保护产品下的标准事件包含：</p><ul><li>create_order：创建订单</li><li>transaction：交易支付</li><li>charge_back：拒付</li></ul><p>营销保护产品下的标准事件包含：</p><ul><li>add_promotion：参加营销活动</li><li>redeem：兑奖</li><li>withdraw：提现</li><li>cust_event：自定义事件，cust_xxx</li><li>scan_code：扫码</li><li>lucky_draw：抽奖</li><li>task：做任务</li><li>invitation：邀请</li><li>claim_red_packet：领红包</li><li>browse：浏览</li></ul><p>广告保护产品下的标准事件包含：</p><ul><li>activate：激活</li></ul><p>自定义事件可与RCE约定后进行风险评估</p> 
+     * @return EventCode <p>事件码。用于指定业务接入的场景节点。</p><p>账号保护产品下的标准事件包含：</p><ul><li>login：登录</li><li>register：注册</li><li>sms：短信</li><li>logout：登出</li><li>modify_account：修改账号</li><li>account_security：账号安全</li><li>modify_password：修改密码</li><li>security_verification：安全验证</li></ul><p>交易保护产品下的标准事件包含：</p><ul><li>create_order：创建订单</li><li>transaction：交易支付</li><li>charge_back：拒付</li></ul><p>营销保护产品下的标准事件包含：</p><ul><li>add_promotion：参加营销活动</li><li>redeem：兑奖</li><li>withdraw：提现</li><li>cust_event：自定义事件，cust_xxx</li><li>scan_code：扫码</li><li>lucky_draw：抽奖</li><li>task：做任务</li><li>invitation：邀请</li><li>claim_red_packet：领红包</li><li>browse：浏览</li></ul><p>广告保护产品下的标准事件包含：</p><ul><li>activate：激活</li></ul><p>自定义事件可与RCE约定后进行风险评估</p>
      */
     public String getEventCode() {
         return this.EventCode;
     }
 
     /**
-     * Set <p>事件码。用于指定业务接入的场景节点。</p><p> 账号保护产品下的标准事件包含：</p><ul><li> login： 登录<p></p></li> <li>register： 注册 </li><li>sms： 短信 </li><li>logout： 登出 </li><li>modify_account： 修改账号 </li> <li>account_security： 账号安全 </li><li>modify_password： 修改密码 </li><li>security_verification： 安全验证</li></ul><p>交易保护产品下的标准事件包含：</p><ul><li>create_order： 创建订单 </li><li>transaction： 交易支付 </li><li>charge_back： 拒付</li></ul><p>营销保护产品下的标准事件包含：</p><ul><li>add_promotion： 参加营销活动 </li><li>redeem： 兑奖 </li><li>withdraw： 提现 </li><li>cust_event： 自定义事件，cust_xxx </li><li>scan_code： 扫码 </li><li>lucky_draw： 抽奖 </li><li>task： 做任务 </li><li>invitation： 邀请 </li><li>claim_red_packet： 领红包 </li><li>browse： 浏览</li></ul><p>自定义事件可与RCE约定后进行风险评估</p>
-     * @param EventCode <p>事件码。用于指定业务接入的场景节点。</p><p> 账号保护产品下的标准事件包含：</p><ul><li> login： 登录<p></p></li> <li>register： 注册 </li><li>sms： 短信 </li><li>logout： 登出 </li><li>modify_account： 修改账号 </li> <li>account_security： 账号安全 </li><li>modify_password： 修改密码 </li><li>security_verification： 安全验证</li></ul><p>交易保护产品下的标准事件包含：</p><ul><li>create_order： 创建订单 </li><li>transaction： 交易支付 </li><li>charge_back： 拒付</li></ul><p>营销保护产品下的标准事件包含：</p><ul><li>add_promotion： 参加营销活动 </li><li>redeem： 兑奖 </li><li>withdraw： 提现 </li><li>cust_event： 自定义事件，cust_xxx </li><li>scan_code： 扫码 </li><li>lucky_draw： 抽奖 </li><li>task： 做任务 </li><li>invitation： 邀请 </li><li>claim_red_packet： 领红包 </li><li>browse： 浏览</li></ul><p>自定义事件可与RCE约定后进行风险评估</p>
+     * Set <p>事件码。用于指定业务接入的场景节点。</p><p>账号保护产品下的标准事件包含：</p><ul><li>login：登录</li><li>register：注册</li><li>sms：短信</li><li>logout：登出</li><li>modify_account：修改账号</li><li>account_security：账号安全</li><li>modify_password：修改密码</li><li>security_verification：安全验证</li></ul><p>交易保护产品下的标准事件包含：</p><ul><li>create_order：创建订单</li><li>transaction：交易支付</li><li>charge_back：拒付</li></ul><p>营销保护产品下的标准事件包含：</p><ul><li>add_promotion：参加营销活动</li><li>redeem：兑奖</li><li>withdraw：提现</li><li>cust_event：自定义事件，cust_xxx</li><li>scan_code：扫码</li><li>lucky_draw：抽奖</li><li>task：做任务</li><li>invitation：邀请</li><li>claim_red_packet：领红包</li><li>browse：浏览</li></ul><p>广告保护产品下的标准事件包含：</p><ul><li>activate：激活</li></ul><p>自定义事件可与RCE约定后进行风险评估</p>
+     * @param EventCode <p>事件码。用于指定业务接入的场景节点。</p><p>账号保护产品下的标准事件包含：</p><ul><li>login：登录</li><li>register：注册</li><li>sms：短信</li><li>logout：登出</li><li>modify_account：修改账号</li><li>account_security：账号安全</li><li>modify_password：修改密码</li><li>security_verification：安全验证</li></ul><p>交易保护产品下的标准事件包含：</p><ul><li>create_order：创建订单</li><li>transaction：交易支付</li><li>charge_back：拒付</li></ul><p>营销保护产品下的标准事件包含：</p><ul><li>add_promotion：参加营销活动</li><li>redeem：兑奖</li><li>withdraw：提现</li><li>cust_event：自定义事件，cust_xxx</li><li>scan_code：扫码</li><li>lucky_draw：抽奖</li><li>task：做任务</li><li>invitation：邀请</li><li>claim_red_packet：领红包</li><li>browse：浏览</li></ul><p>广告保护产品下的标准事件包含：</p><ul><li>activate：激活</li></ul><p>自定义事件可与RCE约定后进行风险评估</p>
      */
     public void setEventCode(String EventCode) {
         this.EventCode = EventCode;
     }
 
     /**
-     * Get <p>事件的发生时间</p><p>参数格式：符合ISO 8601标准的带UTC时区的毫秒级时间</p> 
-     * @return EventTime <p>事件的发生时间</p><p>参数格式：符合ISO 8601标准的带UTC时区的毫秒级时间</p>
+     * Get <p>事件的发生时间</p><p>参数格式：符合ISO 8601标准的带相对UTC时区偏移的毫秒级时间</p> 
+     * @return EventTime <p>事件的发生时间</p><p>参数格式：符合ISO 8601标准的带相对UTC时区偏移的毫秒级时间</p>
      */
     public String getEventTime() {
         return this.EventTime;
     }
 
     /**
-     * Set <p>事件的发生时间</p><p>参数格式：符合ISO 8601标准的带UTC时区的毫秒级时间</p>
-     * @param EventTime <p>事件的发生时间</p><p>参数格式：符合ISO 8601标准的带UTC时区的毫秒级时间</p>
+     * Set <p>事件的发生时间</p><p>参数格式：符合ISO 8601标准的带相对UTC时区偏移的毫秒级时间</p>
+     * @param EventTime <p>事件的发生时间</p><p>参数格式：符合ISO 8601标准的带相对UTC时区偏移的毫秒级时间</p>
      */
     public void setEventTime(String EventTime) {
         this.EventTime = EventTime;
@@ -223,16 +223,16 @@ public class AssessRiskRequest extends AbstractModel {
     }
 
     /**
-     * Get <p>事件详情，根据您输入的事件码传入对应的事件信息。 注意：除&quot;account_security&quot;事件外，其他事件中该字段必填。</p> 
-     * @return EventDetail <p>事件详情，根据您输入的事件码传入对应的事件信息。 注意：除&quot;account_security&quot;事件外，其他事件中该字段必填。</p>
+     * Get <p>事件详情，根据您输入的事件码传入对应的事件信息。注意：除 account_security 事件外，其他事件中该字段必填。</p> 
+     * @return EventDetail <p>事件详情，根据您输入的事件码传入对应的事件信息。注意：除 account_security 事件外，其他事件中该字段必填。</p>
      */
     public EventDetail getEventDetail() {
         return this.EventDetail;
     }
 
     /**
-     * Set <p>事件详情，根据您输入的事件码传入对应的事件信息。 注意：除&quot;account_security&quot;事件外，其他事件中该字段必填。</p>
-     * @param EventDetail <p>事件详情，根据您输入的事件码传入对应的事件信息。 注意：除&quot;account_security&quot;事件外，其他事件中该字段必填。</p>
+     * Set <p>事件详情，根据您输入的事件码传入对应的事件信息。注意：除 account_security 事件外，其他事件中该字段必填。</p>
+     * @param EventDetail <p>事件详情，根据您输入的事件码传入对应的事件信息。注意：除 account_security 事件外，其他事件中该字段必填。</p>
      */
     public void setEventDetail(EventDetail EventDetail) {
         this.EventDetail = EventDetail;

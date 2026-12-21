@@ -2684,6 +2684,17 @@ public class CsipClient extends AbstractClient{
     }
 
     /**
+     *查询密码破解配置，包含判定规则、三个阻断开关、阻断时长以及自定义规则与内置规则各自的生效资产范围；租户未保存过判定规则时返回默认规则（未落库，IsDefault=true）
+     * @param req DescribeBruteAttackConfigEDRRequest
+     * @return DescribeBruteAttackConfigEDRResponse
+     * @throws TencentCloudSDKException
+     */
+    public DescribeBruteAttackConfigEDRResponse DescribeBruteAttackConfigEDR(DescribeBruteAttackConfigEDRRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DescribeBruteAttackConfigEDR", DescribeBruteAttackConfigEDRResponse.class);
+    }
+
+    /**
      *获取爆破破解规则
      * @param req DescribeBruteAttackRulesRequest
      * @return DescribeBruteAttackRulesResponse
@@ -6045,6 +6056,17 @@ public class CsipClient extends AbstractClient{
     }
 
     /**
+     *查询异常登录检测设置；租户无配置记录时返回按付费等级构造的默认配置（不落库）
+     * @param req DescribeRiskLoginDetectConfigEDRRequest
+     * @return DescribeRiskLoginDetectConfigEDRResponse
+     * @throws TencentCloudSDKException
+     */
+    public DescribeRiskLoginDetectConfigEDRResponse DescribeRiskLoginDetectConfigEDR(DescribeRiskLoginDetectConfigEDRRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DescribeRiskLoginDetectConfigEDR", DescribeRiskLoginDetectConfigEDRResponse.class);
+    }
+
+    /**
      *查询风险规则详情示例
      * @param req DescribeRiskRuleDetailRequest
      * @return DescribeRiskRuleDetailResponse
@@ -7223,6 +7245,17 @@ capi 层处理流程：
     }
 
     /**
+     *修改密码破解配置，按AppId全量覆盖保存；判定规则支持1-5条，按5档全量覆盖、未使用档位置0；支持按安全中心标签选择资产范围，Scope=0时标签与对应Quuids为或关系
+     * @param req ModifyBruteAttackConfigEDRRequest
+     * @return ModifyBruteAttackConfigEDRResponse
+     * @throws TencentCloudSDKException
+     */
+    public ModifyBruteAttackConfigEDRResponse ModifyBruteAttackConfigEDR(ModifyBruteAttackConfigEDRRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "ModifyBruteAttackConfigEDR", ModifyBruteAttackConfigEDRResponse.class);
+    }
+
+    /**
      *修改暴力破解规则
      * @param req ModifyBruteAttackRulesRequest
      * @return ModifyBruteAttackRulesResponse
@@ -8186,6 +8219,17 @@ capi 层处理流程：
     public ModifyRiskCenterScanTaskResponse ModifyRiskCenterScanTask(ModifyRiskCenterScanTaskRequest req) throws TencentCloudSDKException{
         req.setSkipSign(false);
         return this.internalRequest(req, "ModifyRiskCenterScanTask", ModifyRiskCenterScanTaskResponse.class);
+    }
+
+    /**
+     *修改异常登录检测设置，按AppId全量覆盖保存配置
+     * @param req ModifyRiskLoginDetectConfigEDRRequest
+     * @return ModifyRiskLoginDetectConfigEDRResponse
+     * @throws TencentCloudSDKException
+     */
+    public ModifyRiskLoginDetectConfigEDRResponse ModifyRiskLoginDetectConfigEDR(ModifyRiskLoginDetectConfigEDRRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "ModifyRiskLoginDetectConfigEDR", ModifyRiskLoginDetectConfigEDRResponse.class);
     }
 
     /**

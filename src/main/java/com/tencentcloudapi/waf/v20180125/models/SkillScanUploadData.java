@@ -24,7 +24,7 @@ import java.util.HashMap;
 public class SkillScanUploadData extends AbstractModel {
 
     /**
-    * <p>文件的 SHA256 Hash，用于轮询查询接口</p>
+    * <p>检测任务唯一标识，用于轮询查询接口 DescribeSkillSecScanResult</p>
     */
     @SerializedName("ContentHash")
     @Expose
@@ -45,16 +45,16 @@ public class SkillScanUploadData extends AbstractModel {
     private String Message;
 
     /**
-     * Get <p>文件的 SHA256 Hash，用于轮询查询接口</p> 
-     * @return ContentHash <p>文件的 SHA256 Hash，用于轮询查询接口</p>
+     * Get <p>检测任务唯一标识，用于轮询查询接口 DescribeSkillSecScanResult</p> 
+     * @return ContentHash <p>检测任务唯一标识，用于轮询查询接口 DescribeSkillSecScanResult</p>
      */
     public String getContentHash() {
         return this.ContentHash;
     }
 
     /**
-     * Set <p>文件的 SHA256 Hash，用于轮询查询接口</p>
-     * @param ContentHash <p>文件的 SHA256 Hash，用于轮询查询接口</p>
+     * Set <p>检测任务唯一标识，用于轮询查询接口 DescribeSkillSecScanResult</p>
+     * @param ContentHash <p>检测任务唯一标识，用于轮询查询接口 DescribeSkillSecScanResult</p>
      */
     public void setContentHash(String ContentHash) {
         this.ContentHash = ContentHash;

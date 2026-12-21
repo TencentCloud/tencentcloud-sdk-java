@@ -120,6 +120,14 @@ public class ScheduledTaskLogSummary extends AbstractModel {
     private String Result;
 
     /**
+    * <p>日志所属任务的创建者（内部用户 UUID，与过滤条件 UserId 同源）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+    */
+    @SerializedName("Creator")
+    @Expose
+    private String Creator;
+
+    /**
      * Get <p>执行日志 ID</p>
 注意：此字段可能返回 null，表示取不到有效值。 
      * @return LogId <p>执行日志 ID</p>
@@ -359,6 +367,26 @@ public class ScheduledTaskLogSummary extends AbstractModel {
         this.Result = Result;
     }
 
+    /**
+     * Get <p>日志所属任务的创建者（内部用户 UUID，与过滤条件 UserId 同源）</p>
+注意：此字段可能返回 null，表示取不到有效值。 
+     * @return Creator <p>日志所属任务的创建者（内部用户 UUID，与过滤条件 UserId 同源）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public String getCreator() {
+        return this.Creator;
+    }
+
+    /**
+     * Set <p>日志所属任务的创建者（内部用户 UUID，与过滤条件 UserId 同源）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     * @param Creator <p>日志所属任务的创建者（内部用户 UUID，与过滤条件 UserId 同源）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public void setCreator(String Creator) {
+        this.Creator = Creator;
+    }
+
     public ScheduledTaskLogSummary() {
     }
 
@@ -403,6 +431,9 @@ public class ScheduledTaskLogSummary extends AbstractModel {
         if (source.Result != null) {
             this.Result = new String(source.Result);
         }
+        if (source.Creator != null) {
+            this.Creator = new String(source.Creator);
+        }
     }
 
 
@@ -422,6 +453,7 @@ public class ScheduledTaskLogSummary extends AbstractModel {
         this.setParamSimple(map, prefix + "ErrorMessage", this.ErrorMessage);
         this.setParamSimple(map, prefix + "SessionName", this.SessionName);
         this.setParamSimple(map, prefix + "Result", this.Result);
+        this.setParamSimple(map, prefix + "Creator", this.Creator);
 
     }
 }

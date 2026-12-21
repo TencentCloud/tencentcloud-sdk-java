@@ -83,6 +83,14 @@ public class SmartRouterComponent extends AbstractModel {
     private String BillingInfo;
 
     /**
+    * <p>组件 Pod 列表。Gateway、Scheduler 各自返回未驱逐的实例，结构与 ServiceInfo.PodInfos 相同。IP 取 Pod 状态里的 PodIP，未调度时为空。只在查询响应里返回，创建和修改不读取本字段。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+    */
+    @SerializedName("PodInfos")
+    @Expose
+    private Pod [] PodInfos;
+
+    /**
      * Get <p>组件名称：{ServiceGroupId}-gateway / {ServiceGroupId}-scheduler</p> 
      * @return Name <p>组件名称：{ServiceGroupId}-gateway / {ServiceGroupId}-scheduler</p>
      */
@@ -222,6 +230,26 @@ public class SmartRouterComponent extends AbstractModel {
         this.BillingInfo = BillingInfo;
     }
 
+    /**
+     * Get <p>组件 Pod 列表。Gateway、Scheduler 各自返回未驱逐的实例，结构与 ServiceInfo.PodInfos 相同。IP 取 Pod 状态里的 PodIP，未调度时为空。只在查询响应里返回，创建和修改不读取本字段。</p>
+注意：此字段可能返回 null，表示取不到有效值。 
+     * @return PodInfos <p>组件 Pod 列表。Gateway、Scheduler 各自返回未驱逐的实例，结构与 ServiceInfo.PodInfos 相同。IP 取 Pod 状态里的 PodIP，未调度时为空。只在查询响应里返回，创建和修改不读取本字段。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public Pod [] getPodInfos() {
+        return this.PodInfos;
+    }
+
+    /**
+     * Set <p>组件 Pod 列表。Gateway、Scheduler 各自返回未驱逐的实例，结构与 ServiceInfo.PodInfos 相同。IP 取 Pod 状态里的 PodIP，未调度时为空。只在查询响应里返回，创建和修改不读取本字段。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     * @param PodInfos <p>组件 Pod 列表。Gateway、Scheduler 各自返回未驱逐的实例，结构与 ServiceInfo.PodInfos 相同。IP 取 Pod 状态里的 PodIP，未调度时为空。只在查询响应里返回，创建和修改不读取本字段。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public void setPodInfos(Pod [] PodInfos) {
+        this.PodInfos = PodInfos;
+    }
+
     public SmartRouterComponent() {
     }
 
@@ -254,6 +282,12 @@ public class SmartRouterComponent extends AbstractModel {
         if (source.BillingInfo != null) {
             this.BillingInfo = new String(source.BillingInfo);
         }
+        if (source.PodInfos != null) {
+            this.PodInfos = new Pod[source.PodInfos.length];
+            for (int i = 0; i < source.PodInfos.length; i++) {
+                this.PodInfos[i] = new Pod(source.PodInfos[i]);
+            }
+        }
     }
 
 
@@ -269,6 +303,7 @@ public class SmartRouterComponent extends AbstractModel {
         this.setParamObj(map, prefix + "ResourceSpec.", this.ResourceSpec);
         this.setParamSimple(map, prefix + "BusinessStatus", this.BusinessStatus);
         this.setParamSimple(map, prefix + "BillingInfo", this.BillingInfo);
+        this.setParamArrayObj(map, prefix + "PodInfos.", this.PodInfos);
 
     }
 }

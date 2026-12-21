@@ -24,69 +24,74 @@ import java.util.HashMap;
 public class VulFixItem extends AbstractModel {
 
     /**
-    * <p>需要修复的主机实例ID列表<br>入参限制：单项最多1000个实例ID</p>
+    * 需要修复的主机实例ID列表
+入参限制：单项最多3000个实例ID
     */
     @SerializedName("InstanceIds")
     @Expose
     private String [] InstanceIds;
 
     /**
-    * <p>漏洞ID，VulId和KBId二选一</p>
+    * 漏洞ID，与KBId二选一
     */
     @SerializedName("VulId")
     @Expose
     private Long VulId;
 
     /**
-    * <p>KB补丁ID，VulId和KBId二选一</p>
+    * KB补丁ID，与VulId二选一
     */
     @SerializedName("KBId")
     @Expose
     private Long KBId;
 
     /**
-     * Get <p>需要修复的主机实例ID列表<br>入参限制：单项最多1000个实例ID</p> 
-     * @return InstanceIds <p>需要修复的主机实例ID列表<br>入参限制：单项最多1000个实例ID</p>
+     * Get 需要修复的主机实例ID列表
+入参限制：单项最多3000个实例ID 
+     * @return InstanceIds 需要修复的主机实例ID列表
+入参限制：单项最多3000个实例ID
      */
     public String [] getInstanceIds() {
         return this.InstanceIds;
     }
 
     /**
-     * Set <p>需要修复的主机实例ID列表<br>入参限制：单项最多1000个实例ID</p>
-     * @param InstanceIds <p>需要修复的主机实例ID列表<br>入参限制：单项最多1000个实例ID</p>
+     * Set 需要修复的主机实例ID列表
+入参限制：单项最多3000个实例ID
+     * @param InstanceIds 需要修复的主机实例ID列表
+入参限制：单项最多3000个实例ID
      */
     public void setInstanceIds(String [] InstanceIds) {
         this.InstanceIds = InstanceIds;
     }
 
     /**
-     * Get <p>漏洞ID，VulId和KBId二选一</p> 
-     * @return VulId <p>漏洞ID，VulId和KBId二选一</p>
+     * Get 漏洞ID，与KBId二选一 
+     * @return VulId 漏洞ID，与KBId二选一
      */
     public Long getVulId() {
         return this.VulId;
     }
 
     /**
-     * Set <p>漏洞ID，VulId和KBId二选一</p>
-     * @param VulId <p>漏洞ID，VulId和KBId二选一</p>
+     * Set 漏洞ID，与KBId二选一
+     * @param VulId 漏洞ID，与KBId二选一
      */
     public void setVulId(Long VulId) {
         this.VulId = VulId;
     }
 
     /**
-     * Get <p>KB补丁ID，VulId和KBId二选一</p> 
-     * @return KBId <p>KB补丁ID，VulId和KBId二选一</p>
+     * Get KB补丁ID，与VulId二选一 
+     * @return KBId KB补丁ID，与VulId二选一
      */
     public Long getKBId() {
         return this.KBId;
     }
 
     /**
-     * Set <p>KB补丁ID，VulId和KBId二选一</p>
-     * @param KBId <p>KB补丁ID，VulId和KBId二选一</p>
+     * Set KB补丁ID，与VulId二选一
+     * @param KBId KB补丁ID，与VulId二选一
      */
     public void setKBId(Long KBId) {
         this.KBId = KBId;

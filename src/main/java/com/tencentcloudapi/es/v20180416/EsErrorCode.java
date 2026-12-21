@@ -330,6 +330,9 @@ public enum EsErrorCode {
      /* 更新类型UpdateType的取值和预期不符。 */
      INVALIDPARAMETER_INVALIDUPDATETYPE("InvalidParameter.InvalidUpdateType"),
      
+     /* user的权限选择错误 */
+     INVALIDPARAMETER_INVALIDUSERROLETYPE("InvalidParameter.InvalidUserRoleType"),
+     
      /* 代金券ID列表VoucherIds的取值和预期不符。 */
      INVALIDPARAMETER_INVALIDVOUCHERIDS("InvalidParameter.InvalidVoucherIds"),
      
@@ -467,6 +470,9 @@ public enum EsErrorCode {
      
      /* 空间每日创建数超过配额。 */
      LIMITEXCEEDED_SPACECREATE("LimitExceeded.SpaceCreate"),
+     
+     /* 空间子用户数量超过可创建配额 */
+     LIMITEXCEEDED_SPACEUSERCREATE("LimitExceeded.SpaceUserCreate"),
      
      /* 更新参数值过多，超过限制。 */
      LIMITEXCEEDED_UPDATEITEMLIMIT("LimitExceeded.UpdateItemLimit"),

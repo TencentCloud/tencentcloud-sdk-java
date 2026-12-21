@@ -24,72 +24,95 @@ import java.util.HashMap;
 public class CreateVulFixRequest extends AbstractModel {
 
     /**
-    * 漏洞对应要修复的主机列表
+    * <p>漏洞对应要修复的主机列表</p>
     */
     @SerializedName("CreateVulFixTaskQuuids")
     @Expose
     private CreateVulFixTaskQuuids [] CreateVulFixTaskQuuids;
 
     /**
-    * 快照保存天数，  0 天表示不创建快照。24小时没有快照的主机必须要创建快照才能修复
+    * <p>快照保存天数，  0 天表示不创建快照。24小时没有快照的主机必须要创建快照才能修复</p>
     */
     @SerializedName("SaveDays")
     @Expose
     private Long SaveDays;
 
     /**
-    * 快照名称
+    * <p>快照名称</p>
     */
     @SerializedName("SnapshotName")
     @Expose
     private String SnapshotName;
 
     /**
-     * Get 漏洞对应要修复的主机列表 
-     * @return CreateVulFixTaskQuuids 漏洞对应要修复的主机列表
+    * <p>主机跳过快照并直接修复</p>
+    */
+    @SerializedName("SnapshotExceptionQuuids")
+    @Expose
+    private String [] SnapshotExceptionQuuids;
+
+    /**
+     * Get <p>漏洞对应要修复的主机列表</p> 
+     * @return CreateVulFixTaskQuuids <p>漏洞对应要修复的主机列表</p>
      */
     public CreateVulFixTaskQuuids [] getCreateVulFixTaskQuuids() {
         return this.CreateVulFixTaskQuuids;
     }
 
     /**
-     * Set 漏洞对应要修复的主机列表
-     * @param CreateVulFixTaskQuuids 漏洞对应要修复的主机列表
+     * Set <p>漏洞对应要修复的主机列表</p>
+     * @param CreateVulFixTaskQuuids <p>漏洞对应要修复的主机列表</p>
      */
     public void setCreateVulFixTaskQuuids(CreateVulFixTaskQuuids [] CreateVulFixTaskQuuids) {
         this.CreateVulFixTaskQuuids = CreateVulFixTaskQuuids;
     }
 
     /**
-     * Get 快照保存天数，  0 天表示不创建快照。24小时没有快照的主机必须要创建快照才能修复 
-     * @return SaveDays 快照保存天数，  0 天表示不创建快照。24小时没有快照的主机必须要创建快照才能修复
+     * Get <p>快照保存天数，  0 天表示不创建快照。24小时没有快照的主机必须要创建快照才能修复</p> 
+     * @return SaveDays <p>快照保存天数，  0 天表示不创建快照。24小时没有快照的主机必须要创建快照才能修复</p>
      */
     public Long getSaveDays() {
         return this.SaveDays;
     }
 
     /**
-     * Set 快照保存天数，  0 天表示不创建快照。24小时没有快照的主机必须要创建快照才能修复
-     * @param SaveDays 快照保存天数，  0 天表示不创建快照。24小时没有快照的主机必须要创建快照才能修复
+     * Set <p>快照保存天数，  0 天表示不创建快照。24小时没有快照的主机必须要创建快照才能修复</p>
+     * @param SaveDays <p>快照保存天数，  0 天表示不创建快照。24小时没有快照的主机必须要创建快照才能修复</p>
      */
     public void setSaveDays(Long SaveDays) {
         this.SaveDays = SaveDays;
     }
 
     /**
-     * Get 快照名称 
-     * @return SnapshotName 快照名称
+     * Get <p>快照名称</p> 
+     * @return SnapshotName <p>快照名称</p>
      */
     public String getSnapshotName() {
         return this.SnapshotName;
     }
 
     /**
-     * Set 快照名称
-     * @param SnapshotName 快照名称
+     * Set <p>快照名称</p>
+     * @param SnapshotName <p>快照名称</p>
      */
     public void setSnapshotName(String SnapshotName) {
         this.SnapshotName = SnapshotName;
+    }
+
+    /**
+     * Get <p>主机跳过快照并直接修复</p> 
+     * @return SnapshotExceptionQuuids <p>主机跳过快照并直接修复</p>
+     */
+    public String [] getSnapshotExceptionQuuids() {
+        return this.SnapshotExceptionQuuids;
+    }
+
+    /**
+     * Set <p>主机跳过快照并直接修复</p>
+     * @param SnapshotExceptionQuuids <p>主机跳过快照并直接修复</p>
+     */
+    public void setSnapshotExceptionQuuids(String [] SnapshotExceptionQuuids) {
+        this.SnapshotExceptionQuuids = SnapshotExceptionQuuids;
     }
 
     public CreateVulFixRequest() {
@@ -112,6 +135,12 @@ public class CreateVulFixRequest extends AbstractModel {
         if (source.SnapshotName != null) {
             this.SnapshotName = new String(source.SnapshotName);
         }
+        if (source.SnapshotExceptionQuuids != null) {
+            this.SnapshotExceptionQuuids = new String[source.SnapshotExceptionQuuids.length];
+            for (int i = 0; i < source.SnapshotExceptionQuuids.length; i++) {
+                this.SnapshotExceptionQuuids[i] = new String(source.SnapshotExceptionQuuids[i]);
+            }
+        }
     }
 
 
@@ -122,6 +151,7 @@ public class CreateVulFixRequest extends AbstractModel {
         this.setParamArrayObj(map, prefix + "CreateVulFixTaskQuuids.", this.CreateVulFixTaskQuuids);
         this.setParamSimple(map, prefix + "SaveDays", this.SaveDays);
         this.setParamSimple(map, prefix + "SnapshotName", this.SnapshotName);
+        this.setParamArraySimple(map, prefix + "SnapshotExceptionQuuids.", this.SnapshotExceptionQuuids);
 
     }
 }

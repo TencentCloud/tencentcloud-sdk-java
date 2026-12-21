@@ -24,14 +24,14 @@ import java.util.HashMap;
 public class DescribeSkillSecScanResultRequest extends AbstractModel {
 
     /**
-    * <p>服务ID</p>
+    * <p>服务ID，可通过查询大模型SDK接入列表接口（DescribeLLMSdkAccess）获取或在控制台查看</p>
     */
     @SerializedName("ServiceId")
     @Expose
     private String ServiceId;
 
     /**
-    * <p>ZIP 文件的 SHA256 哈希值，格式为 sha256:hex_digest，请严格遵循文档中的zip打包规范</p>
+    * <p>上传接口 UploadSkillSecScan 返回的检测任务唯一标识</p>
     */
     @SerializedName("ContentHash")
     @Expose
@@ -45,32 +45,32 @@ public class DescribeSkillSecScanResultRequest extends AbstractModel {
     private String Lang;
 
     /**
-     * Get <p>服务ID</p> 
-     * @return ServiceId <p>服务ID</p>
+     * Get <p>服务ID，可通过查询大模型SDK接入列表接口（DescribeLLMSdkAccess）获取或在控制台查看</p> 
+     * @return ServiceId <p>服务ID，可通过查询大模型SDK接入列表接口（DescribeLLMSdkAccess）获取或在控制台查看</p>
      */
     public String getServiceId() {
         return this.ServiceId;
     }
 
     /**
-     * Set <p>服务ID</p>
-     * @param ServiceId <p>服务ID</p>
+     * Set <p>服务ID，可通过查询大模型SDK接入列表接口（DescribeLLMSdkAccess）获取或在控制台查看</p>
+     * @param ServiceId <p>服务ID，可通过查询大模型SDK接入列表接口（DescribeLLMSdkAccess）获取或在控制台查看</p>
      */
     public void setServiceId(String ServiceId) {
         this.ServiceId = ServiceId;
     }
 
     /**
-     * Get <p>ZIP 文件的 SHA256 哈希值，格式为 sha256:hex_digest，请严格遵循文档中的zip打包规范</p> 
-     * @return ContentHash <p>ZIP 文件的 SHA256 哈希值，格式为 sha256:hex_digest，请严格遵循文档中的zip打包规范</p>
+     * Get <p>上传接口 UploadSkillSecScan 返回的检测任务唯一标识</p> 
+     * @return ContentHash <p>上传接口 UploadSkillSecScan 返回的检测任务唯一标识</p>
      */
     public String getContentHash() {
         return this.ContentHash;
     }
 
     /**
-     * Set <p>ZIP 文件的 SHA256 哈希值，格式为 sha256:hex_digest，请严格遵循文档中的zip打包规范</p>
-     * @param ContentHash <p>ZIP 文件的 SHA256 哈希值，格式为 sha256:hex_digest，请严格遵循文档中的zip打包规范</p>
+     * Set <p>上传接口 UploadSkillSecScan 返回的检测任务唯一标识</p>
+     * @param ContentHash <p>上传接口 UploadSkillSecScan 返回的检测任务唯一标识</p>
      */
     public void setContentHash(String ContentHash) {
         this.ContentHash = ContentHash;

@@ -24,138 +24,138 @@ import java.util.HashMap;
 public class ModifyDBInstanceSSLRequest extends AbstractModel {
 
     /**
-    * 实例ID
+    * <p>实例ID</p>
     */
     @SerializedName("InstanceId")
     @Expose
     private String InstanceId;
 
     /**
-    * 操作类型。enable-开启SSL，disable-关闭SSL，renew-更新证书有效期
+    * <p>操作类型。enable-开启SSL，disable-关闭SSL，renew-更新证书有效期</p>
     */
     @SerializedName("Type")
     @Expose
     private String Type;
 
     /**
-    * 操作设置。0-立即执行，1- 维护时间内执行，默认取值0。
+    * <p>操作设置。0-立即执行，1- 维护时间内执行，默认取值0。</p>
     */
     @SerializedName("WaitSwitch")
     @Expose
     private Long WaitSwitch;
 
     /**
-    * 是否被KMS加密保护，0-表示否，1表示被KMS保护，默认取值0
+    * <p>是否被KMS加密保护，0-表示否，1表示被KMS保护，默认取值0</p>
     */
     @SerializedName("IsKMS")
     @Expose
     private Long IsKMS;
 
     /**
-    * IsKMS为1时必填
+    * <p>IsKMS为1时必填</p>
     */
     @SerializedName("KeyId")
     @Expose
     private String KeyId;
 
     /**
-    * IsKMS为1时必填
+    * <p>IsKMS为1时必填</p>
     */
     @SerializedName("KeyRegion")
     @Expose
     private String KeyRegion;
 
     /**
-     * Get 实例ID 
-     * @return InstanceId 实例ID
+     * Get <p>实例ID</p> 
+     * @return InstanceId <p>实例ID</p>
      */
     public String getInstanceId() {
         return this.InstanceId;
     }
 
     /**
-     * Set 实例ID
-     * @param InstanceId 实例ID
+     * Set <p>实例ID</p>
+     * @param InstanceId <p>实例ID</p>
      */
     public void setInstanceId(String InstanceId) {
         this.InstanceId = InstanceId;
     }
 
     /**
-     * Get 操作类型。enable-开启SSL，disable-关闭SSL，renew-更新证书有效期 
-     * @return Type 操作类型。enable-开启SSL，disable-关闭SSL，renew-更新证书有效期
+     * Get <p>操作类型。enable-开启SSL，disable-关闭SSL，renew-更新证书有效期</p> 
+     * @return Type <p>操作类型。enable-开启SSL，disable-关闭SSL，renew-更新证书有效期</p>
      */
     public String getType() {
         return this.Type;
     }
 
     /**
-     * Set 操作类型。enable-开启SSL，disable-关闭SSL，renew-更新证书有效期
-     * @param Type 操作类型。enable-开启SSL，disable-关闭SSL，renew-更新证书有效期
+     * Set <p>操作类型。enable-开启SSL，disable-关闭SSL，renew-更新证书有效期</p>
+     * @param Type <p>操作类型。enable-开启SSL，disable-关闭SSL，renew-更新证书有效期</p>
      */
     public void setType(String Type) {
         this.Type = Type;
     }
 
     /**
-     * Get 操作设置。0-立即执行，1- 维护时间内执行，默认取值0。 
-     * @return WaitSwitch 操作设置。0-立即执行，1- 维护时间内执行，默认取值0。
+     * Get <p>操作设置。0-立即执行，1- 维护时间内执行，默认取值0。</p> 
+     * @return WaitSwitch <p>操作设置。0-立即执行，1- 维护时间内执行，默认取值0。</p>
      */
     public Long getWaitSwitch() {
         return this.WaitSwitch;
     }
 
     /**
-     * Set 操作设置。0-立即执行，1- 维护时间内执行，默认取值0。
-     * @param WaitSwitch 操作设置。0-立即执行，1- 维护时间内执行，默认取值0。
+     * Set <p>操作设置。0-立即执行，1- 维护时间内执行，默认取值0。</p>
+     * @param WaitSwitch <p>操作设置。0-立即执行，1- 维护时间内执行，默认取值0。</p>
      */
     public void setWaitSwitch(Long WaitSwitch) {
         this.WaitSwitch = WaitSwitch;
     }
 
     /**
-     * Get 是否被KMS加密保护，0-表示否，1表示被KMS保护，默认取值0 
-     * @return IsKMS 是否被KMS加密保护，0-表示否，1表示被KMS保护，默认取值0
+     * Get <p>是否被KMS加密保护，0-表示否，1表示被KMS保护，默认取值0</p> 
+     * @return IsKMS <p>是否被KMS加密保护，0-表示否，1表示被KMS保护，默认取值0</p>
      */
     public Long getIsKMS() {
         return this.IsKMS;
     }
 
     /**
-     * Set 是否被KMS加密保护，0-表示否，1表示被KMS保护，默认取值0
-     * @param IsKMS 是否被KMS加密保护，0-表示否，1表示被KMS保护，默认取值0
+     * Set <p>是否被KMS加密保护，0-表示否，1表示被KMS保护，默认取值0</p>
+     * @param IsKMS <p>是否被KMS加密保护，0-表示否，1表示被KMS保护，默认取值0</p>
      */
     public void setIsKMS(Long IsKMS) {
         this.IsKMS = IsKMS;
     }
 
     /**
-     * Get IsKMS为1时必填 
-     * @return KeyId IsKMS为1时必填
+     * Get <p>IsKMS为1时必填</p> 
+     * @return KeyId <p>IsKMS为1时必填</p>
      */
     public String getKeyId() {
         return this.KeyId;
     }
 
     /**
-     * Set IsKMS为1时必填
-     * @param KeyId IsKMS为1时必填
+     * Set <p>IsKMS为1时必填</p>
+     * @param KeyId <p>IsKMS为1时必填</p>
      */
     public void setKeyId(String KeyId) {
         this.KeyId = KeyId;
     }
 
     /**
-     * Get IsKMS为1时必填 
-     * @return KeyRegion IsKMS为1时必填
+     * Get <p>IsKMS为1时必填</p> 
+     * @return KeyRegion <p>IsKMS为1时必填</p>
      */
     public String getKeyRegion() {
         return this.KeyRegion;
     }
 
     /**
-     * Set IsKMS为1时必填
-     * @param KeyRegion IsKMS为1时必填
+     * Set <p>IsKMS为1时必填</p>
+     * @param KeyRegion <p>IsKMS为1时必填</p>
      */
     public void setKeyRegion(String KeyRegion) {
         this.KeyRegion = KeyRegion;

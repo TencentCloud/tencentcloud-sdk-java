@@ -141,6 +141,22 @@ public class DescribeScheduledTaskResponse extends AbstractModel {
     private DeliveryTarget [] DeliveryTargetSet;
 
     /**
+    * <p>调度类型：CRON（周期）/ ONCE（单次）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+    */
+    @SerializedName("FrequencyType")
+    @Expose
+    private String FrequencyType;
+
+    /**
+    * <p>人类可读的调度描述，按请求语言本地化（如 每天 09:00 / Daily at 09:00）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+    */
+    @SerializedName("ScheduleDesc")
+    @Expose
+    private String ScheduleDesc;
+
+    /**
     * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
     */
     @SerializedName("RequestId")
@@ -436,6 +452,46 @@ public class DescribeScheduledTaskResponse extends AbstractModel {
     }
 
     /**
+     * Get <p>调度类型：CRON（周期）/ ONCE（单次）</p>
+注意：此字段可能返回 null，表示取不到有效值。 
+     * @return FrequencyType <p>调度类型：CRON（周期）/ ONCE（单次）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public String getFrequencyType() {
+        return this.FrequencyType;
+    }
+
+    /**
+     * Set <p>调度类型：CRON（周期）/ ONCE（单次）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     * @param FrequencyType <p>调度类型：CRON（周期）/ ONCE（单次）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public void setFrequencyType(String FrequencyType) {
+        this.FrequencyType = FrequencyType;
+    }
+
+    /**
+     * Get <p>人类可读的调度描述，按请求语言本地化（如 每天 09:00 / Daily at 09:00）</p>
+注意：此字段可能返回 null，表示取不到有效值。 
+     * @return ScheduleDesc <p>人类可读的调度描述，按请求语言本地化（如 每天 09:00 / Daily at 09:00）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public String getScheduleDesc() {
+        return this.ScheduleDesc;
+    }
+
+    /**
+     * Set <p>人类可读的调度描述，按请求语言本地化（如 每天 09:00 / Daily at 09:00）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     * @param ScheduleDesc <p>人类可读的调度描述，按请求语言本地化（如 每天 09:00 / Daily at 09:00）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public void setScheduleDesc(String ScheduleDesc) {
+        this.ScheduleDesc = ScheduleDesc;
+    }
+
+    /**
      * Get 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。 
      * @return RequestId 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
      */
@@ -507,6 +563,12 @@ public class DescribeScheduledTaskResponse extends AbstractModel {
                 this.DeliveryTargetSet[i] = new DeliveryTarget(source.DeliveryTargetSet[i]);
             }
         }
+        if (source.FrequencyType != null) {
+            this.FrequencyType = new String(source.FrequencyType);
+        }
+        if (source.ScheduleDesc != null) {
+            this.ScheduleDesc = new String(source.ScheduleDesc);
+        }
         if (source.RequestId != null) {
             this.RequestId = new String(source.RequestId);
         }
@@ -532,6 +594,8 @@ public class DescribeScheduledTaskResponse extends AbstractModel {
         this.setParamSimple(map, prefix + "EffectiveStart", this.EffectiveStart);
         this.setParamSimple(map, prefix + "EffectiveEnd", this.EffectiveEnd);
         this.setParamArrayObj(map, prefix + "DeliveryTargetSet.", this.DeliveryTargetSet);
+        this.setParamSimple(map, prefix + "FrequencyType", this.FrequencyType);
+        this.setParamSimple(map, prefix + "ScheduleDesc", this.ScheduleDesc);
         this.setParamSimple(map, prefix + "RequestId", this.RequestId);
 
     }

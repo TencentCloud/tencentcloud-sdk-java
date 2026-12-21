@@ -24,349 +24,351 @@ import java.util.HashMap;
 public class ModifyOutputInfo extends AbstractModel {
 
     /**
-    * 需要修改的Output的Id。
+    * <p>需要修改的Output的Id。</p>
     */
     @SerializedName("OutputId")
     @Expose
     private String OutputId;
 
     /**
-    * 输出的名称。
+    * <p>输出的名称。</p>
     */
     @SerializedName("OutputName")
     @Expose
     private String OutputName;
 
     /**
-    * 输出的描述。
+    * <p>输出的描述。</p>
     */
     @SerializedName("Description")
     @Expose
     private String Description;
 
     /**
-    * 输出的转推协议，支持SRT|RTP|RTMP|RTMP_PULL|RTSP_PULL|RIST。
+    * <p>输出的转推协议，支持SRT|RTP|RTMP|RTMP_PULL|RTSP_PULL|RIST。</p>
     */
     @SerializedName("Protocol")
     @Expose
     private String Protocol;
 
     /**
-    * 输出模块类型，包括Pinpoint（单点输出，最多支持四路并发输出）；MultiMesh（多路输出，支持大于四路的并发输出，目前可以达到200路）。默认类型为 Pinpoint 输出。对于单个 Flow 一个区域最多只能有一个 MultiMesh 输出。
+    * <p>输出模块类型，包括Pinpoint（单点输出，最多支持四路并发输出）；MultiMesh（多路输出，支持大于四路的并发输出，目前可以达到200路）。默认类型为 Pinpoint 输出。对于单个 Flow 一个区域最多只能有一个 MultiMesh 输出。</p>
     */
     @SerializedName("OutputKind")
     @Expose
     private String OutputKind;
 
     /**
-    * 转推SRT的配置。
+    * <p>转推SRT的配置。</p>
     */
     @SerializedName("SRTSettings")
     @Expose
     private CreateOutputSRTSettings SRTSettings;
 
     /**
-    * 转推RTP的配置。
+    * <p>转推RTP的配置。</p>
     */
     @SerializedName("RTPSettings")
     @Expose
     private CreateOutputInfoRTPSettings RTPSettings;
 
     /**
-    * 转推RTMP的配置。
+    * <p>转推RTMP的配置。</p>
     */
     @SerializedName("RTMPSettings")
     @Expose
     private CreateOutputRTMPSettings RTMPSettings;
 
     /**
-    * IP白名单列表，格式为CIDR，如0.0.0.0/0。
-当Protocol为RTMP_PULL有效，为空代表不限制客户端IP。
+    * <p>IP白名单列表，格式为CIDR，如0.0.0.0/0。<br>当Protocol为RTMP_PULL有效，为空代表不限制客户端IP。</p>
     */
     @SerializedName("AllowIpList")
     @Expose
     private String [] AllowIpList;
 
     /**
-    * 最大拉流并发数，最大4，默认4。
+    * <p>最大拉流并发数，最大4，默认4。</p>
     */
     @SerializedName("MaxConcurrent")
     @Expose
     private Long MaxConcurrent;
 
     /**
-    * 绑定的安全组 ID。 仅支持关联一组安全组。	
+    * <p>绑定的安全组 ID。 仅支持关联一组安全组。</p>
     */
     @SerializedName("SecurityGroupIds")
     @Expose
     private String [] SecurityGroupIds;
 
     /**
-    * 可用区
+    * <p>可用区</p>
     */
     @SerializedName("Zones")
     @Expose
     private String [] Zones;
 
     /**
-    * 转推RIST的配置。
+    * <p>转推RIST的配置。</p>
     */
     @SerializedName("RISTSettings")
     @Expose
     private CreateOutputRistSettings RISTSettings;
 
     /**
-    * 输出类型：Internet/TencentCSS/StreamLive
+    * <p>输出类型：Internet/TencentCSS/StreamLive</p>
     */
     @SerializedName("OutputType")
     @Expose
     private String OutputType;
 
     /**
-    * 对于含有多个音/视频轨的流，可以指定需要使用的轨道
+    * <p>对于含有多个音/视频轨的流，可以指定需要使用的轨道</p>
     */
     @SerializedName("PidSelector")
     @Expose
     private PidSelector PidSelector;
 
     /**
-    * 对于含有多个音/视频轨的流，可以指定需要使用的轨道
+    * <p>对于含有多个音/视频轨的流，可以指定需要使用的轨道</p>
     */
     @SerializedName("StreamSelector")
     @Expose
     private StreamSelector StreamSelector;
 
     /**
-     * Get 需要修改的Output的Id。 
-     * @return OutputId 需要修改的Output的Id。
+    * <p>描述当前输出是禁用状态还是启用状态</p><p>枚举值：</p><ul><li>ENABLED： 启用</li><li>DISABLED： 禁用</li></ul><p>默认值：ENABLED</p>
+    */
+    @SerializedName("State")
+    @Expose
+    private String State;
+
+    /**
+     * Get <p>需要修改的Output的Id。</p> 
+     * @return OutputId <p>需要修改的Output的Id。</p>
      */
     public String getOutputId() {
         return this.OutputId;
     }
 
     /**
-     * Set 需要修改的Output的Id。
-     * @param OutputId 需要修改的Output的Id。
+     * Set <p>需要修改的Output的Id。</p>
+     * @param OutputId <p>需要修改的Output的Id。</p>
      */
     public void setOutputId(String OutputId) {
         this.OutputId = OutputId;
     }
 
     /**
-     * Get 输出的名称。 
-     * @return OutputName 输出的名称。
+     * Get <p>输出的名称。</p> 
+     * @return OutputName <p>输出的名称。</p>
      */
     public String getOutputName() {
         return this.OutputName;
     }
 
     /**
-     * Set 输出的名称。
-     * @param OutputName 输出的名称。
+     * Set <p>输出的名称。</p>
+     * @param OutputName <p>输出的名称。</p>
      */
     public void setOutputName(String OutputName) {
         this.OutputName = OutputName;
     }
 
     /**
-     * Get 输出的描述。 
-     * @return Description 输出的描述。
+     * Get <p>输出的描述。</p> 
+     * @return Description <p>输出的描述。</p>
      */
     public String getDescription() {
         return this.Description;
     }
 
     /**
-     * Set 输出的描述。
-     * @param Description 输出的描述。
+     * Set <p>输出的描述。</p>
+     * @param Description <p>输出的描述。</p>
      */
     public void setDescription(String Description) {
         this.Description = Description;
     }
 
     /**
-     * Get 输出的转推协议，支持SRT|RTP|RTMP|RTMP_PULL|RTSP_PULL|RIST。 
-     * @return Protocol 输出的转推协议，支持SRT|RTP|RTMP|RTMP_PULL|RTSP_PULL|RIST。
+     * Get <p>输出的转推协议，支持SRT|RTP|RTMP|RTMP_PULL|RTSP_PULL|RIST。</p> 
+     * @return Protocol <p>输出的转推协议，支持SRT|RTP|RTMP|RTMP_PULL|RTSP_PULL|RIST。</p>
      */
     public String getProtocol() {
         return this.Protocol;
     }
 
     /**
-     * Set 输出的转推协议，支持SRT|RTP|RTMP|RTMP_PULL|RTSP_PULL|RIST。
-     * @param Protocol 输出的转推协议，支持SRT|RTP|RTMP|RTMP_PULL|RTSP_PULL|RIST。
+     * Set <p>输出的转推协议，支持SRT|RTP|RTMP|RTMP_PULL|RTSP_PULL|RIST。</p>
+     * @param Protocol <p>输出的转推协议，支持SRT|RTP|RTMP|RTMP_PULL|RTSP_PULL|RIST。</p>
      */
     public void setProtocol(String Protocol) {
         this.Protocol = Protocol;
     }
 
     /**
-     * Get 输出模块类型，包括Pinpoint（单点输出，最多支持四路并发输出）；MultiMesh（多路输出，支持大于四路的并发输出，目前可以达到200路）。默认类型为 Pinpoint 输出。对于单个 Flow 一个区域最多只能有一个 MultiMesh 输出。 
-     * @return OutputKind 输出模块类型，包括Pinpoint（单点输出，最多支持四路并发输出）；MultiMesh（多路输出，支持大于四路的并发输出，目前可以达到200路）。默认类型为 Pinpoint 输出。对于单个 Flow 一个区域最多只能有一个 MultiMesh 输出。
+     * Get <p>输出模块类型，包括Pinpoint（单点输出，最多支持四路并发输出）；MultiMesh（多路输出，支持大于四路的并发输出，目前可以达到200路）。默认类型为 Pinpoint 输出。对于单个 Flow 一个区域最多只能有一个 MultiMesh 输出。</p> 
+     * @return OutputKind <p>输出模块类型，包括Pinpoint（单点输出，最多支持四路并发输出）；MultiMesh（多路输出，支持大于四路的并发输出，目前可以达到200路）。默认类型为 Pinpoint 输出。对于单个 Flow 一个区域最多只能有一个 MultiMesh 输出。</p>
      */
     public String getOutputKind() {
         return this.OutputKind;
     }
 
     /**
-     * Set 输出模块类型，包括Pinpoint（单点输出，最多支持四路并发输出）；MultiMesh（多路输出，支持大于四路的并发输出，目前可以达到200路）。默认类型为 Pinpoint 输出。对于单个 Flow 一个区域最多只能有一个 MultiMesh 输出。
-     * @param OutputKind 输出模块类型，包括Pinpoint（单点输出，最多支持四路并发输出）；MultiMesh（多路输出，支持大于四路的并发输出，目前可以达到200路）。默认类型为 Pinpoint 输出。对于单个 Flow 一个区域最多只能有一个 MultiMesh 输出。
+     * Set <p>输出模块类型，包括Pinpoint（单点输出，最多支持四路并发输出）；MultiMesh（多路输出，支持大于四路的并发输出，目前可以达到200路）。默认类型为 Pinpoint 输出。对于单个 Flow 一个区域最多只能有一个 MultiMesh 输出。</p>
+     * @param OutputKind <p>输出模块类型，包括Pinpoint（单点输出，最多支持四路并发输出）；MultiMesh（多路输出，支持大于四路的并发输出，目前可以达到200路）。默认类型为 Pinpoint 输出。对于单个 Flow 一个区域最多只能有一个 MultiMesh 输出。</p>
      */
     public void setOutputKind(String OutputKind) {
         this.OutputKind = OutputKind;
     }
 
     /**
-     * Get 转推SRT的配置。 
-     * @return SRTSettings 转推SRT的配置。
+     * Get <p>转推SRT的配置。</p> 
+     * @return SRTSettings <p>转推SRT的配置。</p>
      */
     public CreateOutputSRTSettings getSRTSettings() {
         return this.SRTSettings;
     }
 
     /**
-     * Set 转推SRT的配置。
-     * @param SRTSettings 转推SRT的配置。
+     * Set <p>转推SRT的配置。</p>
+     * @param SRTSettings <p>转推SRT的配置。</p>
      */
     public void setSRTSettings(CreateOutputSRTSettings SRTSettings) {
         this.SRTSettings = SRTSettings;
     }
 
     /**
-     * Get 转推RTP的配置。 
-     * @return RTPSettings 转推RTP的配置。
+     * Get <p>转推RTP的配置。</p> 
+     * @return RTPSettings <p>转推RTP的配置。</p>
      */
     public CreateOutputInfoRTPSettings getRTPSettings() {
         return this.RTPSettings;
     }
 
     /**
-     * Set 转推RTP的配置。
-     * @param RTPSettings 转推RTP的配置。
+     * Set <p>转推RTP的配置。</p>
+     * @param RTPSettings <p>转推RTP的配置。</p>
      */
     public void setRTPSettings(CreateOutputInfoRTPSettings RTPSettings) {
         this.RTPSettings = RTPSettings;
     }
 
     /**
-     * Get 转推RTMP的配置。 
-     * @return RTMPSettings 转推RTMP的配置。
+     * Get <p>转推RTMP的配置。</p> 
+     * @return RTMPSettings <p>转推RTMP的配置。</p>
      */
     public CreateOutputRTMPSettings getRTMPSettings() {
         return this.RTMPSettings;
     }
 
     /**
-     * Set 转推RTMP的配置。
-     * @param RTMPSettings 转推RTMP的配置。
+     * Set <p>转推RTMP的配置。</p>
+     * @param RTMPSettings <p>转推RTMP的配置。</p>
      */
     public void setRTMPSettings(CreateOutputRTMPSettings RTMPSettings) {
         this.RTMPSettings = RTMPSettings;
     }
 
     /**
-     * Get IP白名单列表，格式为CIDR，如0.0.0.0/0。
-当Protocol为RTMP_PULL有效，为空代表不限制客户端IP。 
-     * @return AllowIpList IP白名单列表，格式为CIDR，如0.0.0.0/0。
-当Protocol为RTMP_PULL有效，为空代表不限制客户端IP。
+     * Get <p>IP白名单列表，格式为CIDR，如0.0.0.0/0。<br>当Protocol为RTMP_PULL有效，为空代表不限制客户端IP。</p> 
+     * @return AllowIpList <p>IP白名单列表，格式为CIDR，如0.0.0.0/0。<br>当Protocol为RTMP_PULL有效，为空代表不限制客户端IP。</p>
      */
     public String [] getAllowIpList() {
         return this.AllowIpList;
     }
 
     /**
-     * Set IP白名单列表，格式为CIDR，如0.0.0.0/0。
-当Protocol为RTMP_PULL有效，为空代表不限制客户端IP。
-     * @param AllowIpList IP白名单列表，格式为CIDR，如0.0.0.0/0。
-当Protocol为RTMP_PULL有效，为空代表不限制客户端IP。
+     * Set <p>IP白名单列表，格式为CIDR，如0.0.0.0/0。<br>当Protocol为RTMP_PULL有效，为空代表不限制客户端IP。</p>
+     * @param AllowIpList <p>IP白名单列表，格式为CIDR，如0.0.0.0/0。<br>当Protocol为RTMP_PULL有效，为空代表不限制客户端IP。</p>
      */
     public void setAllowIpList(String [] AllowIpList) {
         this.AllowIpList = AllowIpList;
     }
 
     /**
-     * Get 最大拉流并发数，最大4，默认4。 
-     * @return MaxConcurrent 最大拉流并发数，最大4，默认4。
+     * Get <p>最大拉流并发数，最大4，默认4。</p> 
+     * @return MaxConcurrent <p>最大拉流并发数，最大4，默认4。</p>
      */
     public Long getMaxConcurrent() {
         return this.MaxConcurrent;
     }
 
     /**
-     * Set 最大拉流并发数，最大4，默认4。
-     * @param MaxConcurrent 最大拉流并发数，最大4，默认4。
+     * Set <p>最大拉流并发数，最大4，默认4。</p>
+     * @param MaxConcurrent <p>最大拉流并发数，最大4，默认4。</p>
      */
     public void setMaxConcurrent(Long MaxConcurrent) {
         this.MaxConcurrent = MaxConcurrent;
     }
 
     /**
-     * Get 绑定的安全组 ID。 仅支持关联一组安全组。	 
-     * @return SecurityGroupIds 绑定的安全组 ID。 仅支持关联一组安全组。	
+     * Get <p>绑定的安全组 ID。 仅支持关联一组安全组。</p> 
+     * @return SecurityGroupIds <p>绑定的安全组 ID。 仅支持关联一组安全组。</p>
      */
     public String [] getSecurityGroupIds() {
         return this.SecurityGroupIds;
     }
 
     /**
-     * Set 绑定的安全组 ID。 仅支持关联一组安全组。	
-     * @param SecurityGroupIds 绑定的安全组 ID。 仅支持关联一组安全组。	
+     * Set <p>绑定的安全组 ID。 仅支持关联一组安全组。</p>
+     * @param SecurityGroupIds <p>绑定的安全组 ID。 仅支持关联一组安全组。</p>
      */
     public void setSecurityGroupIds(String [] SecurityGroupIds) {
         this.SecurityGroupIds = SecurityGroupIds;
     }
 
     /**
-     * Get 可用区 
-     * @return Zones 可用区
+     * Get <p>可用区</p> 
+     * @return Zones <p>可用区</p>
      */
     public String [] getZones() {
         return this.Zones;
     }
 
     /**
-     * Set 可用区
-     * @param Zones 可用区
+     * Set <p>可用区</p>
+     * @param Zones <p>可用区</p>
      */
     public void setZones(String [] Zones) {
         this.Zones = Zones;
     }
 
     /**
-     * Get 转推RIST的配置。 
-     * @return RISTSettings 转推RIST的配置。
+     * Get <p>转推RIST的配置。</p> 
+     * @return RISTSettings <p>转推RIST的配置。</p>
      */
     public CreateOutputRistSettings getRISTSettings() {
         return this.RISTSettings;
     }
 
     /**
-     * Set 转推RIST的配置。
-     * @param RISTSettings 转推RIST的配置。
+     * Set <p>转推RIST的配置。</p>
+     * @param RISTSettings <p>转推RIST的配置。</p>
      */
     public void setRISTSettings(CreateOutputRistSettings RISTSettings) {
         this.RISTSettings = RISTSettings;
     }
 
     /**
-     * Get 输出类型：Internet/TencentCSS/StreamLive 
-     * @return OutputType 输出类型：Internet/TencentCSS/StreamLive
+     * Get <p>输出类型：Internet/TencentCSS/StreamLive</p> 
+     * @return OutputType <p>输出类型：Internet/TencentCSS/StreamLive</p>
      */
     public String getOutputType() {
         return this.OutputType;
     }
 
     /**
-     * Set 输出类型：Internet/TencentCSS/StreamLive
-     * @param OutputType 输出类型：Internet/TencentCSS/StreamLive
+     * Set <p>输出类型：Internet/TencentCSS/StreamLive</p>
+     * @param OutputType <p>输出类型：Internet/TencentCSS/StreamLive</p>
      */
     public void setOutputType(String OutputType) {
         this.OutputType = OutputType;
     }
 
     /**
-     * Get 对于含有多个音/视频轨的流，可以指定需要使用的轨道 
-     * @return PidSelector 对于含有多个音/视频轨的流，可以指定需要使用的轨道
+     * Get <p>对于含有多个音/视频轨的流，可以指定需要使用的轨道</p> 
+     * @return PidSelector <p>对于含有多个音/视频轨的流，可以指定需要使用的轨道</p>
      * @deprecated
      */
     @Deprecated
@@ -375,8 +377,8 @@ public class ModifyOutputInfo extends AbstractModel {
     }
 
     /**
-     * Set 对于含有多个音/视频轨的流，可以指定需要使用的轨道
-     * @param PidSelector 对于含有多个音/视频轨的流，可以指定需要使用的轨道
+     * Set <p>对于含有多个音/视频轨的流，可以指定需要使用的轨道</p>
+     * @param PidSelector <p>对于含有多个音/视频轨的流，可以指定需要使用的轨道</p>
      * @deprecated
      */
     @Deprecated
@@ -385,19 +387,35 @@ public class ModifyOutputInfo extends AbstractModel {
     }
 
     /**
-     * Get 对于含有多个音/视频轨的流，可以指定需要使用的轨道 
-     * @return StreamSelector 对于含有多个音/视频轨的流，可以指定需要使用的轨道
+     * Get <p>对于含有多个音/视频轨的流，可以指定需要使用的轨道</p> 
+     * @return StreamSelector <p>对于含有多个音/视频轨的流，可以指定需要使用的轨道</p>
      */
     public StreamSelector getStreamSelector() {
         return this.StreamSelector;
     }
 
     /**
-     * Set 对于含有多个音/视频轨的流，可以指定需要使用的轨道
-     * @param StreamSelector 对于含有多个音/视频轨的流，可以指定需要使用的轨道
+     * Set <p>对于含有多个音/视频轨的流，可以指定需要使用的轨道</p>
+     * @param StreamSelector <p>对于含有多个音/视频轨的流，可以指定需要使用的轨道</p>
      */
     public void setStreamSelector(StreamSelector StreamSelector) {
         this.StreamSelector = StreamSelector;
+    }
+
+    /**
+     * Get <p>描述当前输出是禁用状态还是启用状态</p><p>枚举值：</p><ul><li>ENABLED： 启用</li><li>DISABLED： 禁用</li></ul><p>默认值：ENABLED</p> 
+     * @return State <p>描述当前输出是禁用状态还是启用状态</p><p>枚举值：</p><ul><li>ENABLED： 启用</li><li>DISABLED： 禁用</li></ul><p>默认值：ENABLED</p>
+     */
+    public String getState() {
+        return this.State;
+    }
+
+    /**
+     * Set <p>描述当前输出是禁用状态还是启用状态</p><p>枚举值：</p><ul><li>ENABLED： 启用</li><li>DISABLED： 禁用</li></ul><p>默认值：ENABLED</p>
+     * @param State <p>描述当前输出是禁用状态还是启用状态</p><p>枚举值：</p><ul><li>ENABLED： 启用</li><li>DISABLED： 禁用</li></ul><p>默认值：ENABLED</p>
+     */
+    public void setState(String State) {
+        this.State = State;
     }
 
     public ModifyOutputInfo() {
@@ -465,6 +483,9 @@ public class ModifyOutputInfo extends AbstractModel {
         if (source.StreamSelector != null) {
             this.StreamSelector = new StreamSelector(source.StreamSelector);
         }
+        if (source.State != null) {
+            this.State = new String(source.State);
+        }
     }
 
 
@@ -488,6 +509,7 @@ public class ModifyOutputInfo extends AbstractModel {
         this.setParamSimple(map, prefix + "OutputType", this.OutputType);
         this.setParamObj(map, prefix + "PidSelector.", this.PidSelector);
         this.setParamObj(map, prefix + "StreamSelector.", this.StreamSelector);
+        this.setParamSimple(map, prefix + "State", this.State);
 
     }
 }

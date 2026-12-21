@@ -31,11 +31,18 @@ public class UploadSkillSecScanRequest extends AbstractModel {
     private String ServiceId;
 
     /**
-    * <p>zip压缩包base64编码后的数据</p>
+    * <p>zip压缩包base64编码后的数据（大小不超过10MB），与FileUrl二选一互斥；超过10MB请使用FileUrl传入COS公网下载链接</p>
     */
     @SerializedName("FileData")
     @Expose
     private String FileData;
+
+    /**
+    * <p>腾讯云COS公网HTTPS预签名下载链接，与FileData二选一互斥</p>
+    */
+    @SerializedName("FileUrl")
+    @Expose
+    private String FileUrl;
 
     /**
     * <p>skills文件压缩之后的文件名，.zip结尾</p>
@@ -61,19 +68,35 @@ public class UploadSkillSecScanRequest extends AbstractModel {
     }
 
     /**
-     * Get <p>zip压缩包base64编码后的数据</p> 
-     * @return FileData <p>zip压缩包base64编码后的数据</p>
+     * Get <p>zip压缩包base64编码后的数据（大小不超过10MB），与FileUrl二选一互斥；超过10MB请使用FileUrl传入COS公网下载链接</p> 
+     * @return FileData <p>zip压缩包base64编码后的数据（大小不超过10MB），与FileUrl二选一互斥；超过10MB请使用FileUrl传入COS公网下载链接</p>
      */
     public String getFileData() {
         return this.FileData;
     }
 
     /**
-     * Set <p>zip压缩包base64编码后的数据</p>
-     * @param FileData <p>zip压缩包base64编码后的数据</p>
+     * Set <p>zip压缩包base64编码后的数据（大小不超过10MB），与FileUrl二选一互斥；超过10MB请使用FileUrl传入COS公网下载链接</p>
+     * @param FileData <p>zip压缩包base64编码后的数据（大小不超过10MB），与FileUrl二选一互斥；超过10MB请使用FileUrl传入COS公网下载链接</p>
      */
     public void setFileData(String FileData) {
         this.FileData = FileData;
+    }
+
+    /**
+     * Get <p>腾讯云COS公网HTTPS预签名下载链接，与FileData二选一互斥</p> 
+     * @return FileUrl <p>腾讯云COS公网HTTPS预签名下载链接，与FileData二选一互斥</p>
+     */
+    public String getFileUrl() {
+        return this.FileUrl;
+    }
+
+    /**
+     * Set <p>腾讯云COS公网HTTPS预签名下载链接，与FileData二选一互斥</p>
+     * @param FileUrl <p>腾讯云COS公网HTTPS预签名下载链接，与FileData二选一互斥</p>
+     */
+    public void setFileUrl(String FileUrl) {
+        this.FileUrl = FileUrl;
     }
 
     /**
@@ -106,6 +129,9 @@ public class UploadSkillSecScanRequest extends AbstractModel {
         if (source.FileData != null) {
             this.FileData = new String(source.FileData);
         }
+        if (source.FileUrl != null) {
+            this.FileUrl = new String(source.FileUrl);
+        }
         if (source.FileName != null) {
             this.FileName = new String(source.FileName);
         }
@@ -118,6 +144,7 @@ public class UploadSkillSecScanRequest extends AbstractModel {
     public void toMap(HashMap<String, String> map, String prefix) {
         this.setParamSimple(map, prefix + "ServiceId", this.ServiceId);
         this.setParamSimple(map, prefix + "FileData", this.FileData);
+        this.setParamSimple(map, prefix + "FileUrl", this.FileUrl);
         this.setParamSimple(map, prefix + "FileName", this.FileName);
 
     }

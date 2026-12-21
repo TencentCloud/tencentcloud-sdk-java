@@ -149,6 +149,17 @@ public class EsClient extends AbstractClient{
     }
 
     /**
+     *创建Serverless空间子用户
+     * @param req CreateServerlessSpaceUserRequest
+     * @return CreateServerlessSpaceUserResponse
+     * @throws TencentCloudSDKException
+     */
+    public CreateServerlessSpaceUserResponse CreateServerlessSpaceUser(CreateServerlessSpaceUserRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "CreateServerlessSpaceUser", CreateServerlessSpaceUserResponse.class);
+    }
+
+    /**
      *创建Serverless索引空间
      * @param req CreateServerlessSpaceV2Request
      * @return CreateServerlessSpaceV2Response

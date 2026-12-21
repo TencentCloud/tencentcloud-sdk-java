@@ -24,57 +24,56 @@ import java.util.HashMap;
 public class ReconstructDocumentSSEResponse extends SSEResponseModel {
 
     /**
-    * 任务ID。本次请求的唯一标识
+    * <p>任务ID。本次请求的唯一标识</p>
     */
     @SerializedName("TaskId")
     @Expose
     private String TaskId;
 
     /**
-    * 响应类型。1：返回进度信息， 2：返回解析结果
+    * <p>响应类型。1：返回进度信息， 2：返回解析结果</p>
     */
     @SerializedName("ResponseType")
     @Expose
     private String ResponseType;
 
     /**
-    * 进度。0~100
+    * <p>进度。0~100</p>
     */
     @SerializedName("Progress")
     @Expose
     private String Progress;
 
     /**
-    * 进度信息。
+    * <p>进度信息。</p>
     */
     @SerializedName("ProgressMessage")
     @Expose
     private String ProgressMessage;
 
     /**
-    * 文档解析结果的临时下载地址。文件类型为zip压缩包，下载链接有效期30分钟。压缩包内包含*.md、*.json以及images文件夹。
-
+    * <p>文档解析结果的临时下载地址。文件类型为zip压缩包，下载链接有效期30分钟。压缩包内包含<em>.md、</em>.json以及images文件夹。</p>
     */
     @SerializedName("DocumentRecognizeResultUrl")
     @Expose
     private String DocumentRecognizeResultUrl;
 
     /**
-    * 文档解析失败的页码。
+    * <p>文档解析失败的页码。</p>
     */
     @SerializedName("FailedPages")
     @Expose
     private ReconstructDocumentFailedPage [] FailedPages;
 
     /**
-    * 文档解析失败页数
+    * <p>文档解析失败页数</p>
     */
     @SerializedName("FailPageNum")
     @Expose
     private Long FailPageNum;
 
     /**
-    * 文档解析成功页数
+    * <p>文档解析成功页数</p>
     */
     @SerializedName("SuccessPageNum")
     @Expose
@@ -88,132 +87,128 @@ public class ReconstructDocumentSSEResponse extends SSEResponseModel {
     private String RequestId;
 
     /**
-     * Get 任务ID。本次请求的唯一标识 
-     * @return TaskId 任务ID。本次请求的唯一标识
+     * Get <p>任务ID。本次请求的唯一标识</p> 
+     * @return TaskId <p>任务ID。本次请求的唯一标识</p>
      */
     public String getTaskId() {
         return this.TaskId;
     }
 
     /**
-     * Set 任务ID。本次请求的唯一标识
-     * @param TaskId 任务ID。本次请求的唯一标识
+     * Set <p>任务ID。本次请求的唯一标识</p>
+     * @param TaskId <p>任务ID。本次请求的唯一标识</p>
      */
     public void setTaskId(String TaskId) {
         this.TaskId = TaskId;
     }
 
     /**
-     * Get 响应类型。1：返回进度信息， 2：返回解析结果 
-     * @return ResponseType 响应类型。1：返回进度信息， 2：返回解析结果
+     * Get <p>响应类型。1：返回进度信息， 2：返回解析结果</p> 
+     * @return ResponseType <p>响应类型。1：返回进度信息， 2：返回解析结果</p>
      */
     public String getResponseType() {
         return this.ResponseType;
     }
 
     /**
-     * Set 响应类型。1：返回进度信息， 2：返回解析结果
-     * @param ResponseType 响应类型。1：返回进度信息， 2：返回解析结果
+     * Set <p>响应类型。1：返回进度信息， 2：返回解析结果</p>
+     * @param ResponseType <p>响应类型。1：返回进度信息， 2：返回解析结果</p>
      */
     public void setResponseType(String ResponseType) {
         this.ResponseType = ResponseType;
     }
 
     /**
-     * Get 进度。0~100 
-     * @return Progress 进度。0~100
+     * Get <p>进度。0~100</p> 
+     * @return Progress <p>进度。0~100</p>
      */
     public String getProgress() {
         return this.Progress;
     }
 
     /**
-     * Set 进度。0~100
-     * @param Progress 进度。0~100
+     * Set <p>进度。0~100</p>
+     * @param Progress <p>进度。0~100</p>
      */
     public void setProgress(String Progress) {
         this.Progress = Progress;
     }
 
     /**
-     * Get 进度信息。 
-     * @return ProgressMessage 进度信息。
+     * Get <p>进度信息。</p> 
+     * @return ProgressMessage <p>进度信息。</p>
      */
     public String getProgressMessage() {
         return this.ProgressMessage;
     }
 
     /**
-     * Set 进度信息。
-     * @param ProgressMessage 进度信息。
+     * Set <p>进度信息。</p>
+     * @param ProgressMessage <p>进度信息。</p>
      */
     public void setProgressMessage(String ProgressMessage) {
         this.ProgressMessage = ProgressMessage;
     }
 
     /**
-     * Get 文档解析结果的临时下载地址。文件类型为zip压缩包，下载链接有效期30分钟。压缩包内包含*.md、*.json以及images文件夹。
- 
-     * @return DocumentRecognizeResultUrl 文档解析结果的临时下载地址。文件类型为zip压缩包，下载链接有效期30分钟。压缩包内包含*.md、*.json以及images文件夹。
-
+     * Get <p>文档解析结果的临时下载地址。文件类型为zip压缩包，下载链接有效期30分钟。压缩包内包含<em>.md、</em>.json以及images文件夹。</p> 
+     * @return DocumentRecognizeResultUrl <p>文档解析结果的临时下载地址。文件类型为zip压缩包，下载链接有效期30分钟。压缩包内包含<em>.md、</em>.json以及images文件夹。</p>
      */
     public String getDocumentRecognizeResultUrl() {
         return this.DocumentRecognizeResultUrl;
     }
 
     /**
-     * Set 文档解析结果的临时下载地址。文件类型为zip压缩包，下载链接有效期30分钟。压缩包内包含*.md、*.json以及images文件夹。
-
-     * @param DocumentRecognizeResultUrl 文档解析结果的临时下载地址。文件类型为zip压缩包，下载链接有效期30分钟。压缩包内包含*.md、*.json以及images文件夹。
-
+     * Set <p>文档解析结果的临时下载地址。文件类型为zip压缩包，下载链接有效期30分钟。压缩包内包含<em>.md、</em>.json以及images文件夹。</p>
+     * @param DocumentRecognizeResultUrl <p>文档解析结果的临时下载地址。文件类型为zip压缩包，下载链接有效期30分钟。压缩包内包含<em>.md、</em>.json以及images文件夹。</p>
      */
     public void setDocumentRecognizeResultUrl(String DocumentRecognizeResultUrl) {
         this.DocumentRecognizeResultUrl = DocumentRecognizeResultUrl;
     }
 
     /**
-     * Get 文档解析失败的页码。 
-     * @return FailedPages 文档解析失败的页码。
+     * Get <p>文档解析失败的页码。</p> 
+     * @return FailedPages <p>文档解析失败的页码。</p>
      */
     public ReconstructDocumentFailedPage [] getFailedPages() {
         return this.FailedPages;
     }
 
     /**
-     * Set 文档解析失败的页码。
-     * @param FailedPages 文档解析失败的页码。
+     * Set <p>文档解析失败的页码。</p>
+     * @param FailedPages <p>文档解析失败的页码。</p>
      */
     public void setFailedPages(ReconstructDocumentFailedPage [] FailedPages) {
         this.FailedPages = FailedPages;
     }
 
     /**
-     * Get 文档解析失败页数 
-     * @return FailPageNum 文档解析失败页数
+     * Get <p>文档解析失败页数</p> 
+     * @return FailPageNum <p>文档解析失败页数</p>
      */
     public Long getFailPageNum() {
         return this.FailPageNum;
     }
 
     /**
-     * Set 文档解析失败页数
-     * @param FailPageNum 文档解析失败页数
+     * Set <p>文档解析失败页数</p>
+     * @param FailPageNum <p>文档解析失败页数</p>
      */
     public void setFailPageNum(Long FailPageNum) {
         this.FailPageNum = FailPageNum;
     }
 
     /**
-     * Get 文档解析成功页数 
-     * @return SuccessPageNum 文档解析成功页数
+     * Get <p>文档解析成功页数</p> 
+     * @return SuccessPageNum <p>文档解析成功页数</p>
      */
     public Long getSuccessPageNum() {
         return this.SuccessPageNum;
     }
 
     /**
-     * Set 文档解析成功页数
-     * @param SuccessPageNum 文档解析成功页数
+     * Set <p>文档解析成功页数</p>
+     * @param SuccessPageNum <p>文档解析成功页数</p>
      */
     public void setSuccessPageNum(Long SuccessPageNum) {
         this.SuccessPageNum = SuccessPageNum;

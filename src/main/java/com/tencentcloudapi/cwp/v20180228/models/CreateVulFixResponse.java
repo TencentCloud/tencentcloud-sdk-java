@@ -24,7 +24,7 @@ import java.util.HashMap;
 public class CreateVulFixResponse extends AbstractModel {
 
     /**
-    * 任务id
+    * <p>任务id</p>
     */
     @SerializedName("FixId")
     @Expose
@@ -38,16 +38,16 @@ public class CreateVulFixResponse extends AbstractModel {
     private String RequestId;
 
     /**
-     * Get 任务id 
-     * @return FixId 任务id
+     * Get <p>任务id</p> 
+     * @return FixId <p>任务id</p>
      */
     public Long getFixId() {
         return this.FixId;
     }
 
     /**
-     * Set 任务id
-     * @param FixId 任务id
+     * Set <p>任务id</p>
+     * @param FixId <p>任务id</p>
      */
     public void setFixId(Long FixId) {
         this.FixId = FixId;

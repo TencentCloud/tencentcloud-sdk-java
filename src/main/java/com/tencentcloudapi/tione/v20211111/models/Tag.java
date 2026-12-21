@@ -24,7 +24,7 @@ import java.util.HashMap;
 public class Tag extends AbstractModel {
 
     /**
-    * 标签键
+    * <p>标签键</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("TagKey")
@@ -32,7 +32,7 @@ public class Tag extends AbstractModel {
     private String TagKey;
 
     /**
-    * 标签值
+    * <p>标签值</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("TagValue")
@@ -40,9 +40,9 @@ public class Tag extends AbstractModel {
     private String TagValue;
 
     /**
-     * Get 标签键
+     * Get <p>标签键</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return TagKey 标签键
+     * @return TagKey <p>标签键</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public String getTagKey() {
@@ -50,9 +50,9 @@ public class Tag extends AbstractModel {
     }
 
     /**
-     * Set 标签键
+     * Set <p>标签键</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param TagKey 标签键
+     * @param TagKey <p>标签键</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setTagKey(String TagKey) {
@@ -60,9 +60,9 @@ public class Tag extends AbstractModel {
     }
 
     /**
-     * Get 标签值
+     * Get <p>标签值</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return TagValue 标签值
+     * @return TagValue <p>标签值</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public String getTagValue() {
@@ -70,9 +70,9 @@ public class Tag extends AbstractModel {
     }
 
     /**
-     * Set 标签值
+     * Set <p>标签值</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param TagValue 标签值
+     * @param TagValue <p>标签值</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setTagValue(String TagValue) {

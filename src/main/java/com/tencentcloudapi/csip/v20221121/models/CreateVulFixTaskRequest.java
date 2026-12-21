@@ -31,6 +31,13 @@ public class CreateVulFixTaskRequest extends AbstractModel {
     private VulFixItem [] FixItems;
 
     /**
+    * <p>集团账号的成员id</p>
+    */
+    @SerializedName("MemberId")
+    @Expose
+    private String [] MemberId;
+
+    /**
     * <p>最大修复时间<br>单位：秒<br>默认值：3600</p>
     */
     @SerializedName("Timeout")
@@ -59,11 +66,11 @@ public class CreateVulFixTaskRequest extends AbstractModel {
     private Long SaveDays;
 
     /**
-    * 集团账号的成员id
+    * <p>不打快照的实例ID</p>
     */
-    @SerializedName("MemberId")
+    @SerializedName("SkipSnapshotInstanceIds")
     @Expose
-    private String [] MemberId;
+    private String [] SkipSnapshotInstanceIds;
 
     /**
      * Get <p>修复项列表，每项指定一个漏洞/KB补丁及其需要修复的主机<br>入参限制：最多100项，总实例数不超过5000</p> 
@@ -79,6 +86,22 @@ public class CreateVulFixTaskRequest extends AbstractModel {
      */
     public void setFixItems(VulFixItem [] FixItems) {
         this.FixItems = FixItems;
+    }
+
+    /**
+     * Get <p>集团账号的成员id</p> 
+     * @return MemberId <p>集团账号的成员id</p>
+     */
+    public String [] getMemberId() {
+        return this.MemberId;
+    }
+
+    /**
+     * Set <p>集团账号的成员id</p>
+     * @param MemberId <p>集团账号的成员id</p>
+     */
+    public void setMemberId(String [] MemberId) {
+        this.MemberId = MemberId;
     }
 
     /**
@@ -146,19 +169,19 @@ public class CreateVulFixTaskRequest extends AbstractModel {
     }
 
     /**
-     * Get 集团账号的成员id 
-     * @return MemberId 集团账号的成员id
+     * Get <p>不打快照的实例ID</p> 
+     * @return SkipSnapshotInstanceIds <p>不打快照的实例ID</p>
      */
-    public String [] getMemberId() {
-        return this.MemberId;
+    public String [] getSkipSnapshotInstanceIds() {
+        return this.SkipSnapshotInstanceIds;
     }
 
     /**
-     * Set 集团账号的成员id
-     * @param MemberId 集团账号的成员id
+     * Set <p>不打快照的实例ID</p>
+     * @param SkipSnapshotInstanceIds <p>不打快照的实例ID</p>
      */
-    public void setMemberId(String [] MemberId) {
-        this.MemberId = MemberId;
+    public void setSkipSnapshotInstanceIds(String [] SkipSnapshotInstanceIds) {
+        this.SkipSnapshotInstanceIds = SkipSnapshotInstanceIds;
     }
 
     public CreateVulFixTaskRequest() {
@@ -175,6 +198,12 @@ public class CreateVulFixTaskRequest extends AbstractModel {
                 this.FixItems[i] = new VulFixItem(source.FixItems[i]);
             }
         }
+        if (source.MemberId != null) {
+            this.MemberId = new String[source.MemberId.length];
+            for (int i = 0; i < source.MemberId.length; i++) {
+                this.MemberId[i] = new String(source.MemberId[i]);
+            }
+        }
         if (source.Timeout != null) {
             this.Timeout = new Long(source.Timeout);
         }
@@ -187,10 +216,10 @@ public class CreateVulFixTaskRequest extends AbstractModel {
         if (source.SaveDays != null) {
             this.SaveDays = new Long(source.SaveDays);
         }
-        if (source.MemberId != null) {
-            this.MemberId = new String[source.MemberId.length];
-            for (int i = 0; i < source.MemberId.length; i++) {
-                this.MemberId[i] = new String(source.MemberId[i]);
+        if (source.SkipSnapshotInstanceIds != null) {
+            this.SkipSnapshotInstanceIds = new String[source.SkipSnapshotInstanceIds.length];
+            for (int i = 0; i < source.SkipSnapshotInstanceIds.length; i++) {
+                this.SkipSnapshotInstanceIds[i] = new String(source.SkipSnapshotInstanceIds[i]);
             }
         }
     }
@@ -201,11 +230,12 @@ public class CreateVulFixTaskRequest extends AbstractModel {
      */
     public void toMap(HashMap<String, String> map, String prefix) {
         this.setParamArrayObj(map, prefix + "FixItems.", this.FixItems);
+        this.setParamArraySimple(map, prefix + "MemberId.", this.MemberId);
         this.setParamSimple(map, prefix + "Timeout", this.Timeout);
         this.setParamSimple(map, prefix + "CreateSnapshot", this.CreateSnapshot);
         this.setParamSimple(map, prefix + "SnapshotName", this.SnapshotName);
         this.setParamSimple(map, prefix + "SaveDays", this.SaveDays);
-        this.setParamArraySimple(map, prefix + "MemberId.", this.MemberId);
+        this.setParamArraySimple(map, prefix + "SkipSnapshotInstanceIds.", this.SkipSnapshotInstanceIds);
 
     }
 }

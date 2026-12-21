@@ -126,6 +126,13 @@ public class AiScheduleTaskInfo extends AbstractModel {
     private String Prompts;
 
     /**
+    * <p>任务类型</p><p>枚举值：</p><ul><li>HUNT： 狩猎分析定时任务</li><li>SELFDEF： 自定义定时任务</li></ul>
+    */
+    @SerializedName("ScheduleType")
+    @Expose
+    private String ScheduleType;
+
+    /**
      * Get <p>任务 ID。</p>
 注意：此字段可能返回 null，表示取不到有效值。 
      * @return TaskId <p>任务 ID。</p>
@@ -377,6 +384,22 @@ public class AiScheduleTaskInfo extends AbstractModel {
         this.Prompts = Prompts;
     }
 
+    /**
+     * Get <p>任务类型</p><p>枚举值：</p><ul><li>HUNT： 狩猎分析定时任务</li><li>SELFDEF： 自定义定时任务</li></ul> 
+     * @return ScheduleType <p>任务类型</p><p>枚举值：</p><ul><li>HUNT： 狩猎分析定时任务</li><li>SELFDEF： 自定义定时任务</li></ul>
+     */
+    public String getScheduleType() {
+        return this.ScheduleType;
+    }
+
+    /**
+     * Set <p>任务类型</p><p>枚举值：</p><ul><li>HUNT： 狩猎分析定时任务</li><li>SELFDEF： 自定义定时任务</li></ul>
+     * @param ScheduleType <p>任务类型</p><p>枚举值：</p><ul><li>HUNT： 狩猎分析定时任务</li><li>SELFDEF： 自定义定时任务</li></ul>
+     */
+    public void setScheduleType(String ScheduleType) {
+        this.ScheduleType = ScheduleType;
+    }
+
     public AiScheduleTaskInfo() {
     }
 
@@ -424,6 +447,9 @@ public class AiScheduleTaskInfo extends AbstractModel {
         if (source.Prompts != null) {
             this.Prompts = new String(source.Prompts);
         }
+        if (source.ScheduleType != null) {
+            this.ScheduleType = new String(source.ScheduleType);
+        }
     }
 
 
@@ -444,6 +470,7 @@ public class AiScheduleTaskInfo extends AbstractModel {
         this.setParamSimple(map, prefix + "UpdateTime", this.UpdateTime);
         this.setParamSimple(map, prefix + "TaskName", this.TaskName);
         this.setParamSimple(map, prefix + "Prompts", this.Prompts);
+        this.setParamSimple(map, prefix + "ScheduleType", this.ScheduleType);
 
     }
 }

@@ -108,6 +108,20 @@ public class AiScheduleInfo extends AbstractModel {
     private AIScheduleUserIdentity Identity;
 
     /**
+    * <p>定时任务类型：HUNT=狩猎分析定时任务；普通任务不返回该字段（缺省按普通任务处理）</p><p>枚举值：</p><ul><li>HUNT： 狩猎分析定时任务</li></ul><p>默认值：GENERAL</p>
+    */
+    @SerializedName("ScheduleType")
+    @Expose
+    private String ScheduleType;
+
+    /**
+    * <p>狩猎分析定时任务的配置主键，仅 ScheduleType=HUNT 时返回；供编辑态回显与修改任务定位配置记录</p>
+    */
+    @SerializedName("ConfigId")
+    @Expose
+    private String ConfigId;
+
+    /**
      * Get <p>AI 定时任务 ID。</p> 
      * @return ScheduleId <p>AI 定时任务 ID。</p>
      */
@@ -299,6 +313,38 @@ public class AiScheduleInfo extends AbstractModel {
         this.Identity = Identity;
     }
 
+    /**
+     * Get <p>定时任务类型：HUNT=狩猎分析定时任务；普通任务不返回该字段（缺省按普通任务处理）</p><p>枚举值：</p><ul><li>HUNT： 狩猎分析定时任务</li></ul><p>默认值：GENERAL</p> 
+     * @return ScheduleType <p>定时任务类型：HUNT=狩猎分析定时任务；普通任务不返回该字段（缺省按普通任务处理）</p><p>枚举值：</p><ul><li>HUNT： 狩猎分析定时任务</li></ul><p>默认值：GENERAL</p>
+     */
+    public String getScheduleType() {
+        return this.ScheduleType;
+    }
+
+    /**
+     * Set <p>定时任务类型：HUNT=狩猎分析定时任务；普通任务不返回该字段（缺省按普通任务处理）</p><p>枚举值：</p><ul><li>HUNT： 狩猎分析定时任务</li></ul><p>默认值：GENERAL</p>
+     * @param ScheduleType <p>定时任务类型：HUNT=狩猎分析定时任务；普通任务不返回该字段（缺省按普通任务处理）</p><p>枚举值：</p><ul><li>HUNT： 狩猎分析定时任务</li></ul><p>默认值：GENERAL</p>
+     */
+    public void setScheduleType(String ScheduleType) {
+        this.ScheduleType = ScheduleType;
+    }
+
+    /**
+     * Get <p>狩猎分析定时任务的配置主键，仅 ScheduleType=HUNT 时返回；供编辑态回显与修改任务定位配置记录</p> 
+     * @return ConfigId <p>狩猎分析定时任务的配置主键，仅 ScheduleType=HUNT 时返回；供编辑态回显与修改任务定位配置记录</p>
+     */
+    public String getConfigId() {
+        return this.ConfigId;
+    }
+
+    /**
+     * Set <p>狩猎分析定时任务的配置主键，仅 ScheduleType=HUNT 时返回；供编辑态回显与修改任务定位配置记录</p>
+     * @param ConfigId <p>狩猎分析定时任务的配置主键，仅 ScheduleType=HUNT 时返回；供编辑态回显与修改任务定位配置记录</p>
+     */
+    public void setConfigId(String ConfigId) {
+        this.ConfigId = ConfigId;
+    }
+
     public AiScheduleInfo() {
     }
 
@@ -346,6 +392,12 @@ public class AiScheduleInfo extends AbstractModel {
         if (source.Identity != null) {
             this.Identity = new AIScheduleUserIdentity(source.Identity);
         }
+        if (source.ScheduleType != null) {
+            this.ScheduleType = new String(source.ScheduleType);
+        }
+        if (source.ConfigId != null) {
+            this.ConfigId = new String(source.ConfigId);
+        }
     }
 
 
@@ -365,6 +417,8 @@ public class AiScheduleInfo extends AbstractModel {
         this.setParamSimple(map, prefix + "CreateTime", this.CreateTime);
         this.setParamSimple(map, prefix + "UpdateTime", this.UpdateTime);
         this.setParamObj(map, prefix + "Identity.", this.Identity);
+        this.setParamSimple(map, prefix + "ScheduleType", this.ScheduleType);
+        this.setParamSimple(map, prefix + "ConfigId", this.ConfigId);
 
     }
 }

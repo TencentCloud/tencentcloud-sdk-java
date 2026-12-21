@@ -3038,6 +3038,17 @@ DomainName+AppName+StreamName+TemplateId唯一标识单个转码规则，如需�
 
     /**
      *调用该接口，用于临时驱动数字人播报。
+     * @param req SendAvatarRealtimeCommandRequest
+     * @return SendAvatarRealtimeCommandResponse
+     * @throws TencentCloudSDKException
+     */
+    public SendAvatarRealtimeCommandResponse SendAvatarRealtimeCommand(SendAvatarRealtimeCommandRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "SendAvatarRealtimeCommand", SendAvatarRealtimeCommandResponse.class);
+    }
+
+    /**
+     *调用该接口，用于临时驱动数字人播报。
      * @param req SendAvatarRealtimeTextRequest
      * @return SendAvatarRealtimeTextResponse
      * @throws TencentCloudSDKException

@@ -493,6 +493,17 @@ Manifest v2.0结构见数据结构 AgentManifest，字段明细与校验规则�
     }
 
     /**
+     *修改会话名称、更新会话级配置，或两者同时进行。
+     * @param req ModifyAgentSessionRequest
+     * @return ModifyAgentSessionResponse
+     * @throws TencentCloudSDKException
+     */
+    public ModifyAgentSessionResponse ModifyAgentSession(ModifyAgentSessionRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "ModifyAgentSession", ModifyAgentSessionResponse.class);
+    }
+
+    /**
      *原地更新 default 或 test 版本的 Manifest / Model / Description / SandboxTemplateId / ConnectorSet，五个可选字段至少提供一个。ConnectorSet 为全量覆盖语义：缺省表示不改动连接器绑定；空数组表示解绑全部连接器。
 Manifest v2.0结构见数据结构 AgentManifest，字段明细与校验规则见[《Agent Manifest 字段说明》](https://cloud.tencent.com/document/product/1831/139534)。
      * @param req ModifyAgentVersionRequest

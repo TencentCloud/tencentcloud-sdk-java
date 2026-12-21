@@ -63,6 +63,17 @@ public class VodClient extends AbstractClient{
     }
 
     /**
+     *创建爆款复刻任务。
+     * @param req CloneViralRequest
+     * @return CloneViralResponse
+     * @throws TencentCloudSDKException
+     */
+    public CloneViralResponse CloneViral(CloneViralRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "CloneViral", CloneViralResponse.class);
+    }
+
+    /**
      *发起音色克隆任务，基于参考音频克隆生成专属音色，生成的音色可供后续语音合成使用。音色克隆为异步任务，音色 ID 及试听音频在任务完成后产出。
      * @param req CloneVoiceAsyncRequest
      * @return CloneVoiceAsyncResponse

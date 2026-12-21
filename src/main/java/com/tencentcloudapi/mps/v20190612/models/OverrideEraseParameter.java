@@ -125,7 +125,9 @@ public class OverrideEraseParameter extends AbstractModel {
     /**
      * Get <p>擦除压制字幕模板id。</p> 
      * @return SubtitleEmbedId <p>擦除压制字幕模板id。</p>
+     * @deprecated
      */
+    @Deprecated
     public Long getSubtitleEmbedId() {
         return this.SubtitleEmbedId;
     }
@@ -133,7 +135,9 @@ public class OverrideEraseParameter extends AbstractModel {
     /**
      * Set <p>擦除压制字幕模板id。</p>
      * @param SubtitleEmbedId <p>擦除压制字幕模板id。</p>
+     * @deprecated
      */
+    @Deprecated
     public void setSubtitleEmbedId(Long SubtitleEmbedId) {
         this.SubtitleEmbedId = SubtitleEmbedId;
     }

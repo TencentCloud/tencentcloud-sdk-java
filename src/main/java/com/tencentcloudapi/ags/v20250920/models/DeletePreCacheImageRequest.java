@@ -31,7 +31,7 @@ public class DeletePreCacheImageRequest extends AbstractModel {
     private String Image;
 
     /**
-    * <p>镜像仓库配置</p>
+    * <p>镜像摘要。按镜像参数定位时，请使用创建预热任务返回的 ImageDigest。</p>
     */
     @SerializedName("ImageDigest")
     @Expose
@@ -45,11 +45,18 @@ public class DeletePreCacheImageRequest extends AbstractModel {
     private String ImageRegistryType;
 
     /**
-    * <p>镜像预热ID</p>
+    * <p>预热资源 ID。普通镜像以 pcimg- 开头，镜像卷以 pcvol- 开头。</p><p>按 ID 卸载镜像卷须同时指定 PreCacheType 为 image_volume。也可改用 Image、ImageDigest 和 ImageRegistryType 三个参数定位，两种方式互斥。</p>
     */
     @SerializedName("PreCacheImageId")
     @Expose
     private String PreCacheImageId;
+
+    /**
+    * <p>预热资源类型</p><p>枚举值：</p><ul><li>image： 普通镜像</li><li>image_volume： 镜像卷</li></ul><p>默认值：image</p><p>卸载镜像卷时请指定 image_volume。仅卸载当前账号的预热记录，保留底层镜像卷，资源被引用时不能卸载。</p>
+    */
+    @SerializedName("PreCacheType")
+    @Expose
+    private String PreCacheType;
 
     /**
      * Get <p>镜像地址</p> 
@@ -68,16 +75,16 @@ public class DeletePreCacheImageRequest extends AbstractModel {
     }
 
     /**
-     * Get <p>镜像仓库配置</p> 
-     * @return ImageDigest <p>镜像仓库配置</p>
+     * Get <p>镜像摘要。按镜像参数定位时，请使用创建预热任务返回的 ImageDigest。</p> 
+     * @return ImageDigest <p>镜像摘要。按镜像参数定位时，请使用创建预热任务返回的 ImageDigest。</p>
      */
     public String getImageDigest() {
         return this.ImageDigest;
     }
 
     /**
-     * Set <p>镜像仓库配置</p>
-     * @param ImageDigest <p>镜像仓库配置</p>
+     * Set <p>镜像摘要。按镜像参数定位时，请使用创建预热任务返回的 ImageDigest。</p>
+     * @param ImageDigest <p>镜像摘要。按镜像参数定位时，请使用创建预热任务返回的 ImageDigest。</p>
      */
     public void setImageDigest(String ImageDigest) {
         this.ImageDigest = ImageDigest;
@@ -100,19 +107,35 @@ public class DeletePreCacheImageRequest extends AbstractModel {
     }
 
     /**
-     * Get <p>镜像预热ID</p> 
-     * @return PreCacheImageId <p>镜像预热ID</p>
+     * Get <p>预热资源 ID。普通镜像以 pcimg- 开头，镜像卷以 pcvol- 开头。</p><p>按 ID 卸载镜像卷须同时指定 PreCacheType 为 image_volume。也可改用 Image、ImageDigest 和 ImageRegistryType 三个参数定位，两种方式互斥。</p> 
+     * @return PreCacheImageId <p>预热资源 ID。普通镜像以 pcimg- 开头，镜像卷以 pcvol- 开头。</p><p>按 ID 卸载镜像卷须同时指定 PreCacheType 为 image_volume。也可改用 Image、ImageDigest 和 ImageRegistryType 三个参数定位，两种方式互斥。</p>
      */
     public String getPreCacheImageId() {
         return this.PreCacheImageId;
     }
 
     /**
-     * Set <p>镜像预热ID</p>
-     * @param PreCacheImageId <p>镜像预热ID</p>
+     * Set <p>预热资源 ID。普通镜像以 pcimg- 开头，镜像卷以 pcvol- 开头。</p><p>按 ID 卸载镜像卷须同时指定 PreCacheType 为 image_volume。也可改用 Image、ImageDigest 和 ImageRegistryType 三个参数定位，两种方式互斥。</p>
+     * @param PreCacheImageId <p>预热资源 ID。普通镜像以 pcimg- 开头，镜像卷以 pcvol- 开头。</p><p>按 ID 卸载镜像卷须同时指定 PreCacheType 为 image_volume。也可改用 Image、ImageDigest 和 ImageRegistryType 三个参数定位，两种方式互斥。</p>
      */
     public void setPreCacheImageId(String PreCacheImageId) {
         this.PreCacheImageId = PreCacheImageId;
+    }
+
+    /**
+     * Get <p>预热资源类型</p><p>枚举值：</p><ul><li>image： 普通镜像</li><li>image_volume： 镜像卷</li></ul><p>默认值：image</p><p>卸载镜像卷时请指定 image_volume。仅卸载当前账号的预热记录，保留底层镜像卷，资源被引用时不能卸载。</p> 
+     * @return PreCacheType <p>预热资源类型</p><p>枚举值：</p><ul><li>image： 普通镜像</li><li>image_volume： 镜像卷</li></ul><p>默认值：image</p><p>卸载镜像卷时请指定 image_volume。仅卸载当前账号的预热记录，保留底层镜像卷，资源被引用时不能卸载。</p>
+     */
+    public String getPreCacheType() {
+        return this.PreCacheType;
+    }
+
+    /**
+     * Set <p>预热资源类型</p><p>枚举值：</p><ul><li>image： 普通镜像</li><li>image_volume： 镜像卷</li></ul><p>默认值：image</p><p>卸载镜像卷时请指定 image_volume。仅卸载当前账号的预热记录，保留底层镜像卷，资源被引用时不能卸载。</p>
+     * @param PreCacheType <p>预热资源类型</p><p>枚举值：</p><ul><li>image： 普通镜像</li><li>image_volume： 镜像卷</li></ul><p>默认值：image</p><p>卸载镜像卷时请指定 image_volume。仅卸载当前账号的预热记录，保留底层镜像卷，资源被引用时不能卸载。</p>
+     */
+    public void setPreCacheType(String PreCacheType) {
+        this.PreCacheType = PreCacheType;
     }
 
     public DeletePreCacheImageRequest() {
@@ -135,6 +158,9 @@ public class DeletePreCacheImageRequest extends AbstractModel {
         if (source.PreCacheImageId != null) {
             this.PreCacheImageId = new String(source.PreCacheImageId);
         }
+        if (source.PreCacheType != null) {
+            this.PreCacheType = new String(source.PreCacheType);
+        }
     }
 
 
@@ -146,6 +172,7 @@ public class DeletePreCacheImageRequest extends AbstractModel {
         this.setParamSimple(map, prefix + "ImageDigest", this.ImageDigest);
         this.setParamSimple(map, prefix + "ImageRegistryType", this.ImageRegistryType);
         this.setParamSimple(map, prefix + "PreCacheImageId", this.PreCacheImageId);
+        this.setParamSimple(map, prefix + "PreCacheType", this.PreCacheType);
 
     }
 }

@@ -31,7 +31,7 @@ public class ReportEventRequest extends AbstractModel {
     private String EventCode;
 
     /**
-    * <p>事件的发生时间</p><p>参数格式：符合ISO 8601标准的带UTC时区的毫秒级时间</p>
+    * <p>事件的发生时间</p><p>参数格式：符合ISO 8601标准的带相对UTC时区偏移的毫秒级时间</p>
     */
     @SerializedName("EventTime")
     @Expose
@@ -159,16 +159,16 @@ public class ReportEventRequest extends AbstractModel {
     }
 
     /**
-     * Get <p>事件的发生时间</p><p>参数格式：符合ISO 8601标准的带UTC时区的毫秒级时间</p> 
-     * @return EventTime <p>事件的发生时间</p><p>参数格式：符合ISO 8601标准的带UTC时区的毫秒级时间</p>
+     * Get <p>事件的发生时间</p><p>参数格式：符合ISO 8601标准的带相对UTC时区偏移的毫秒级时间</p> 
+     * @return EventTime <p>事件的发生时间</p><p>参数格式：符合ISO 8601标准的带相对UTC时区偏移的毫秒级时间</p>
      */
     public String getEventTime() {
         return this.EventTime;
     }
 
     /**
-     * Set <p>事件的发生时间</p><p>参数格式：符合ISO 8601标准的带UTC时区的毫秒级时间</p>
-     * @param EventTime <p>事件的发生时间</p><p>参数格式：符合ISO 8601标准的带UTC时区的毫秒级时间</p>
+     * Set <p>事件的发生时间</p><p>参数格式：符合ISO 8601标准的带相对UTC时区偏移的毫秒级时间</p>
+     * @param EventTime <p>事件的发生时间</p><p>参数格式：符合ISO 8601标准的带相对UTC时区偏移的毫秒级时间</p>
      */
     public void setEventTime(String EventTime) {
         this.EventTime = EventTime;

@@ -45,6 +45,13 @@ public class UpdateServiceConfigsRequest extends AbstractModel {
     private DeploymentConfig [] DeploymentConfigs;
 
     /**
+    * <p>服务名称</p>
+    */
+    @SerializedName("ServiceName")
+    @Expose
+    private String ServiceName;
+
+    /**
      * Get <p>服务ID</p> 
      * @return ServiceId <p>服务ID</p>
      */
@@ -92,6 +99,22 @@ public class UpdateServiceConfigsRequest extends AbstractModel {
         this.DeploymentConfigs = DeploymentConfigs;
     }
 
+    /**
+     * Get <p>服务名称</p> 
+     * @return ServiceName <p>服务名称</p>
+     */
+    public String getServiceName() {
+        return this.ServiceName;
+    }
+
+    /**
+     * Set <p>服务名称</p>
+     * @param ServiceName <p>服务名称</p>
+     */
+    public void setServiceName(String ServiceName) {
+        this.ServiceName = ServiceName;
+    }
+
     public UpdateServiceConfigsRequest() {
     }
 
@@ -112,6 +135,9 @@ public class UpdateServiceConfigsRequest extends AbstractModel {
                 this.DeploymentConfigs[i] = new DeploymentConfig(source.DeploymentConfigs[i]);
             }
         }
+        if (source.ServiceName != null) {
+            this.ServiceName = new String(source.ServiceName);
+        }
     }
 
 
@@ -122,6 +148,7 @@ public class UpdateServiceConfigsRequest extends AbstractModel {
         this.setParamSimple(map, prefix + "ServiceId", this.ServiceId);
         this.setParamSimple(map, prefix + "TargetReplicas", this.TargetReplicas);
         this.setParamArrayObj(map, prefix + "DeploymentConfigs.", this.DeploymentConfigs);
+        this.setParamSimple(map, prefix + "ServiceName", this.ServiceName);
 
     }
 }
