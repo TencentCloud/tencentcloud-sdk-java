@@ -86,6 +86,14 @@ public class ImageInfo extends AbstractModel {
     private ImageSecret ImageSecret;
 
     /**
+    * <p>镜像ID</p>
+注意：此字段可能返回 null，表示取不到有效值。
+    */
+    @SerializedName("ImageId")
+    @Expose
+    private String ImageId;
+
+    /**
      * Get <p>镜像类型：TCR为腾讯云TCR镜像; CCR为腾讯云TCR个人版镜像，PreSet为平台预置镜像，CUSTOM为第三方自定义镜像</p> 
      * @return ImageType <p>镜像类型：TCR为腾讯云TCR镜像; CCR为腾讯云TCR个人版镜像，PreSet为平台预置镜像，CUSTOM为第三方自定义镜像</p>
      */
@@ -237,6 +245,26 @@ public class ImageInfo extends AbstractModel {
         this.ImageSecret = ImageSecret;
     }
 
+    /**
+     * Get <p>镜像ID</p>
+注意：此字段可能返回 null，表示取不到有效值。 
+     * @return ImageId <p>镜像ID</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public String getImageId() {
+        return this.ImageId;
+    }
+
+    /**
+     * Set <p>镜像ID</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     * @param ImageId <p>镜像ID</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public void setImageId(String ImageId) {
+        this.ImageId = ImageId;
+    }
+
     public ImageInfo() {
     }
 
@@ -269,6 +297,9 @@ public class ImageInfo extends AbstractModel {
         if (source.ImageSecret != null) {
             this.ImageSecret = new ImageSecret(source.ImageSecret);
         }
+        if (source.ImageId != null) {
+            this.ImageId = new String(source.ImageId);
+        }
     }
 
 
@@ -284,6 +315,7 @@ public class ImageInfo extends AbstractModel {
         this.setParamSimple(map, prefix + "ImageName", this.ImageName);
         this.setParamSimple(map, prefix + "SupportDataPipeline", this.SupportDataPipeline);
         this.setParamObj(map, prefix + "ImageSecret.", this.ImageSecret);
+        this.setParamSimple(map, prefix + "ImageId", this.ImageId);
 
     }
 }

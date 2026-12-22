@@ -13,7 +13,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package com.tencentcloudapi.ess.v20201111.models;
+package com.tencentcloudapi.tione.v20211111.models;
 
 import com.tencentcloudapi.common.AbstractModel;
 import com.tencentcloudapi.common.SSEResponseModel;
@@ -21,16 +21,7 @@ import com.google.gson.annotations.SerializedName;
 import com.google.gson.annotations.Expose;
 import java.util.HashMap;
 
-public class RenewAutoSignLicenseResponse extends AbstractModel {
-
-    /**
-    * 续期成功后新的自动签许可到期时间。当且仅当已通过许可开通自动签时有值。
-
-值为unix时间戳,单位为秒。
-    */
-    @SerializedName("LicenseTo")
-    @Expose
-    private Long LicenseTo;
+public class ModifyBillingResourceGroupQuotaResponse extends AbstractModel {
 
     /**
     * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
@@ -38,30 +29,6 @@ public class RenewAutoSignLicenseResponse extends AbstractModel {
     @SerializedName("RequestId")
     @Expose
     private String RequestId;
-
-    /**
-     * Get 续期成功后新的自动签许可到期时间。当且仅当已通过许可开通自动签时有值。
-
-值为unix时间戳,单位为秒。 
-     * @return LicenseTo 续期成功后新的自动签许可到期时间。当且仅当已通过许可开通自动签时有值。
-
-值为unix时间戳,单位为秒。
-     */
-    public Long getLicenseTo() {
-        return this.LicenseTo;
-    }
-
-    /**
-     * Set 续期成功后新的自动签许可到期时间。当且仅当已通过许可开通自动签时有值。
-
-值为unix时间戳,单位为秒。
-     * @param LicenseTo 续期成功后新的自动签许可到期时间。当且仅当已通过许可开通自动签时有值。
-
-值为unix时间戳,单位为秒。
-     */
-    public void setLicenseTo(Long LicenseTo) {
-        this.LicenseTo = LicenseTo;
-    }
 
     /**
      * Get 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。 
@@ -79,17 +46,14 @@ public class RenewAutoSignLicenseResponse extends AbstractModel {
         this.RequestId = RequestId;
     }
 
-    public RenewAutoSignLicenseResponse() {
+    public ModifyBillingResourceGroupQuotaResponse() {
     }
 
     /**
      * NOTE: Any ambiguous key set via .set("AnyKey", "value") will be a shallow copy,
      *       and any explicit key, i.e Foo, set via .setFoo("value") will be a deep copy.
      */
-    public RenewAutoSignLicenseResponse(RenewAutoSignLicenseResponse source) {
-        if (source.LicenseTo != null) {
-            this.LicenseTo = new Long(source.LicenseTo);
-        }
+    public ModifyBillingResourceGroupQuotaResponse(ModifyBillingResourceGroupQuotaResponse source) {
         if (source.RequestId != null) {
             this.RequestId = new String(source.RequestId);
         }
@@ -100,7 +64,6 @@ public class RenewAutoSignLicenseResponse extends AbstractModel {
      * Internal implementation, normal users should not use it.
      */
     public void toMap(HashMap<String, String> map, String prefix) {
-        this.setParamSimple(map, prefix + "LicenseTo", this.LicenseTo);
         this.setParamSimple(map, prefix + "RequestId", this.RequestId);
 
     }

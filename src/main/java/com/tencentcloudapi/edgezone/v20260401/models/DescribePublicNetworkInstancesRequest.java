@@ -24,115 +24,115 @@ import java.util.HashMap;
 public class DescribePublicNetworkInstancesRequest extends AbstractModel {
 
     /**
-    * 公网实例ID
+    * <p>公网实例ID</p>
     */
     @SerializedName("NetworkInstanceId")
     @Expose
     private String NetworkInstanceId;
 
     /**
-    * 公网实例名称
+    * <p>公网实例名称</p>
     */
     @SerializedName("NetworkInstanceName")
     @Expose
     private String NetworkInstanceName;
 
     /**
-    * 可用区Id
+    * <p>可用区ID</p>
     */
     @SerializedName("ZoneId")
     @Expose
     private String ZoneId;
 
     /**
-    * 分页偏移量，默认 0
+    * <p>分页偏移量，默认 0</p>
     */
     @SerializedName("Offset")
     @Expose
     private Long Offset;
 
     /**
-    * 每页数量，默认 20，最大 100
+    * <p>每页数量，默认 20，最大 100</p>
     */
     @SerializedName("Limit")
     @Expose
     private Long Limit;
 
     /**
-     * Get 公网实例ID 
-     * @return NetworkInstanceId 公网实例ID
+     * Get <p>公网实例ID</p> 
+     * @return NetworkInstanceId <p>公网实例ID</p>
      */
     public String getNetworkInstanceId() {
         return this.NetworkInstanceId;
     }
 
     /**
-     * Set 公网实例ID
-     * @param NetworkInstanceId 公网实例ID
+     * Set <p>公网实例ID</p>
+     * @param NetworkInstanceId <p>公网实例ID</p>
      */
     public void setNetworkInstanceId(String NetworkInstanceId) {
         this.NetworkInstanceId = NetworkInstanceId;
     }
 
     /**
-     * Get 公网实例名称 
-     * @return NetworkInstanceName 公网实例名称
+     * Get <p>公网实例名称</p> 
+     * @return NetworkInstanceName <p>公网实例名称</p>
      */
     public String getNetworkInstanceName() {
         return this.NetworkInstanceName;
     }
 
     /**
-     * Set 公网实例名称
-     * @param NetworkInstanceName 公网实例名称
+     * Set <p>公网实例名称</p>
+     * @param NetworkInstanceName <p>公网实例名称</p>
      */
     public void setNetworkInstanceName(String NetworkInstanceName) {
         this.NetworkInstanceName = NetworkInstanceName;
     }
 
     /**
-     * Get 可用区Id 
-     * @return ZoneId 可用区Id
+     * Get <p>可用区ID</p> 
+     * @return ZoneId <p>可用区ID</p>
      */
     public String getZoneId() {
         return this.ZoneId;
     }
 
     /**
-     * Set 可用区Id
-     * @param ZoneId 可用区Id
+     * Set <p>可用区ID</p>
+     * @param ZoneId <p>可用区ID</p>
      */
     public void setZoneId(String ZoneId) {
         this.ZoneId = ZoneId;
     }
 
     /**
-     * Get 分页偏移量，默认 0 
-     * @return Offset 分页偏移量，默认 0
+     * Get <p>分页偏移量，默认 0</p> 
+     * @return Offset <p>分页偏移量，默认 0</p>
      */
     public Long getOffset() {
         return this.Offset;
     }
 
     /**
-     * Set 分页偏移量，默认 0
-     * @param Offset 分页偏移量，默认 0
+     * Set <p>分页偏移量，默认 0</p>
+     * @param Offset <p>分页偏移量，默认 0</p>
      */
     public void setOffset(Long Offset) {
         this.Offset = Offset;
     }
 
     /**
-     * Get 每页数量，默认 20，最大 100 
-     * @return Limit 每页数量，默认 20，最大 100
+     * Get <p>每页数量，默认 20，最大 100</p> 
+     * @return Limit <p>每页数量，默认 20，最大 100</p>
      */
     public Long getLimit() {
         return this.Limit;
     }
 
     /**
-     * Set 每页数量，默认 20，最大 100
-     * @param Limit 每页数量，默认 20，最大 100
+     * Set <p>每页数量，默认 20，最大 100</p>
+     * @param Limit <p>每页数量，默认 20，最大 100</p>
      */
     public void setLimit(Long Limit) {
         this.Limit = Limit;

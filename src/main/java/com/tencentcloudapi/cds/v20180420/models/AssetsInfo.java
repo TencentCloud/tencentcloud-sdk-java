@@ -185,7 +185,7 @@ public class AssetsInfo extends AbstractModel {
     private String Available;
 
     /**
-    * <p>cdbOn</p>
+    * <p>是否开启 CDB 资产接入，1-开启，0-关闭</p>
     */
     @SerializedName("CdbOn")
     @Expose
@@ -274,6 +274,13 @@ public class AssetsInfo extends AbstractModel {
     @SerializedName("DsgcBindingInfo")
     @Expose
     private DsgcBindingInfo DsgcBindingInfo;
+
+    /**
+    * <p>云原生审计开通失败/超时原因（cdb_on=0 且本字段非空表示上次开通失败/超时）</p>
+    */
+    @SerializedName("CdbOnMsg")
+    @Expose
+    private String CdbOnMsg;
 
     /**
     * <p>绑定的规则Ids</p>
@@ -707,16 +714,16 @@ public class AssetsInfo extends AbstractModel {
     }
 
     /**
-     * Get <p>cdbOn</p> 
-     * @return CdbOn <p>cdbOn</p>
+     * Get <p>是否开启 CDB 资产接入，1-开启，0-关闭</p> 
+     * @return CdbOn <p>是否开启 CDB 资产接入，1-开启，0-关闭</p>
      */
     public Long getCdbOn() {
         return this.CdbOn;
     }
 
     /**
-     * Set <p>cdbOn</p>
-     * @param CdbOn <p>cdbOn</p>
+     * Set <p>是否开启 CDB 资产接入，1-开启，0-关闭</p>
+     * @param CdbOn <p>是否开启 CDB 资产接入，1-开启，0-关闭</p>
      */
     public void setCdbOn(Long CdbOn) {
         this.CdbOn = CdbOn;
@@ -912,6 +919,22 @@ public class AssetsInfo extends AbstractModel {
      */
     public void setDsgcBindingInfo(DsgcBindingInfo DsgcBindingInfo) {
         this.DsgcBindingInfo = DsgcBindingInfo;
+    }
+
+    /**
+     * Get <p>云原生审计开通失败/超时原因（cdb_on=0 且本字段非空表示上次开通失败/超时）</p> 
+     * @return CdbOnMsg <p>云原生审计开通失败/超时原因（cdb_on=0 且本字段非空表示上次开通失败/超时）</p>
+     */
+    public String getCdbOnMsg() {
+        return this.CdbOnMsg;
+    }
+
+    /**
+     * Set <p>云原生审计开通失败/超时原因（cdb_on=0 且本字段非空表示上次开通失败/超时）</p>
+     * @param CdbOnMsg <p>云原生审计开通失败/超时原因（cdb_on=0 且本字段非空表示上次开通失败/超时）</p>
+     */
+    public void setCdbOnMsg(String CdbOnMsg) {
+        this.CdbOnMsg = CdbOnMsg;
     }
 
     /**
@@ -1174,6 +1197,9 @@ public class AssetsInfo extends AbstractModel {
         if (source.DsgcBindingInfo != null) {
             this.DsgcBindingInfo = new DsgcBindingInfo(source.DsgcBindingInfo);
         }
+        if (source.CdbOnMsg != null) {
+            this.CdbOnMsg = new String(source.CdbOnMsg);
+        }
         if (source.BindingRules != null) {
             this.BindingRules = new IdWithName[source.BindingRules.length];
             for (int i = 0; i < source.BindingRules.length; i++) {
@@ -1253,6 +1279,7 @@ public class AssetsInfo extends AbstractModel {
         this.setParamSimple(map, prefix + "AgentBound", this.AgentBound);
         this.setParamSimple(map, prefix + "CdbErrorMsg", this.CdbErrorMsg);
         this.setParamObj(map, prefix + "DsgcBindingInfo.", this.DsgcBindingInfo);
+        this.setParamSimple(map, prefix + "CdbOnMsg", this.CdbOnMsg);
         this.setParamArrayObj(map, prefix + "BindingRules.", this.BindingRules);
         this.setParamArrayObj(map, prefix + "BindingModels.", this.BindingModels);
         this.setParamSimple(map, prefix + "GroupName", this.GroupName);

@@ -52,14 +52,14 @@ public class SearchProRequest extends AbstractModel {
     private Long Cnt;
 
     /**
-    * <p>垂直领域搜索。（<strong>通用版不支持该参数</strong>）</p><p>枚举值：</p><ul><li>gov： 政府</li><li>news： 新闻</li><li>acad： 学术</li><li>finance： 财经</li></ul>
+    * <p>垂直领域搜索。（<strong>仅旗舰版支持该参数</strong>）</p><p>枚举值：</p><ul><li>gov： 政府</li><li>news： 新闻</li><li>acad： 学术</li><li>finance： 财经</li></ul>
     */
     @SerializedName("Industry")
     @Expose
     private String Industry;
 
     /**
-    * <p>取值为open_summary 时，passage摘要字段升级为模型友好摘要，提供经过模型提炼的与query更加相关的内容片段</p>
+    * <p>大模型友好摘要开关字段</p><p>枚举值：</p><ul><li>open_summary： 【<strong>默认开启</strong>】passage 摘要升级为模型友好摘要，模型根据 query 相关性，从原文中抽取最相关的片段组成摘要，内容均来自原文，更简洁、更相关、更省 token。</li><li>close_summary： passage 摘要关闭模型提炼抽取，回退为原始摘要，可节省约 30ms 耗时。</li></ul>
     */
     @SerializedName("Switch")
     @Expose
@@ -151,32 +151,32 @@ public class SearchProRequest extends AbstractModel {
     }
 
     /**
-     * Get <p>垂直领域搜索。（<strong>通用版不支持该参数</strong>）</p><p>枚举值：</p><ul><li>gov： 政府</li><li>news： 新闻</li><li>acad： 学术</li><li>finance： 财经</li></ul> 
-     * @return Industry <p>垂直领域搜索。（<strong>通用版不支持该参数</strong>）</p><p>枚举值：</p><ul><li>gov： 政府</li><li>news： 新闻</li><li>acad： 学术</li><li>finance： 财经</li></ul>
+     * Get <p>垂直领域搜索。（<strong>仅旗舰版支持该参数</strong>）</p><p>枚举值：</p><ul><li>gov： 政府</li><li>news： 新闻</li><li>acad： 学术</li><li>finance： 财经</li></ul> 
+     * @return Industry <p>垂直领域搜索。（<strong>仅旗舰版支持该参数</strong>）</p><p>枚举值：</p><ul><li>gov： 政府</li><li>news： 新闻</li><li>acad： 学术</li><li>finance： 财经</li></ul>
      */
     public String getIndustry() {
         return this.Industry;
     }
 
     /**
-     * Set <p>垂直领域搜索。（<strong>通用版不支持该参数</strong>）</p><p>枚举值：</p><ul><li>gov： 政府</li><li>news： 新闻</li><li>acad： 学术</li><li>finance： 财经</li></ul>
-     * @param Industry <p>垂直领域搜索。（<strong>通用版不支持该参数</strong>）</p><p>枚举值：</p><ul><li>gov： 政府</li><li>news： 新闻</li><li>acad： 学术</li><li>finance： 财经</li></ul>
+     * Set <p>垂直领域搜索。（<strong>仅旗舰版支持该参数</strong>）</p><p>枚举值：</p><ul><li>gov： 政府</li><li>news： 新闻</li><li>acad： 学术</li><li>finance： 财经</li></ul>
+     * @param Industry <p>垂直领域搜索。（<strong>仅旗舰版支持该参数</strong>）</p><p>枚举值：</p><ul><li>gov： 政府</li><li>news： 新闻</li><li>acad： 学术</li><li>finance： 财经</li></ul>
      */
     public void setIndustry(String Industry) {
         this.Industry = Industry;
     }
 
     /**
-     * Get <p>取值为open_summary 时，passage摘要字段升级为模型友好摘要，提供经过模型提炼的与query更加相关的内容片段</p> 
-     * @return Switch <p>取值为open_summary 时，passage摘要字段升级为模型友好摘要，提供经过模型提炼的与query更加相关的内容片段</p>
+     * Get <p>大模型友好摘要开关字段</p><p>枚举值：</p><ul><li>open_summary： 【<strong>默认开启</strong>】passage 摘要升级为模型友好摘要，模型根据 query 相关性，从原文中抽取最相关的片段组成摘要，内容均来自原文，更简洁、更相关、更省 token。</li><li>close_summary： passage 摘要关闭模型提炼抽取，回退为原始摘要，可节省约 30ms 耗时。</li></ul> 
+     * @return Switch <p>大模型友好摘要开关字段</p><p>枚举值：</p><ul><li>open_summary： 【<strong>默认开启</strong>】passage 摘要升级为模型友好摘要，模型根据 query 相关性，从原文中抽取最相关的片段组成摘要，内容均来自原文，更简洁、更相关、更省 token。</li><li>close_summary： passage 摘要关闭模型提炼抽取，回退为原始摘要，可节省约 30ms 耗时。</li></ul>
      */
     public String getSwitch() {
         return this.Switch;
     }
 
     /**
-     * Set <p>取值为open_summary 时，passage摘要字段升级为模型友好摘要，提供经过模型提炼的与query更加相关的内容片段</p>
-     * @param Switch <p>取值为open_summary 时，passage摘要字段升级为模型友好摘要，提供经过模型提炼的与query更加相关的内容片段</p>
+     * Set <p>大模型友好摘要开关字段</p><p>枚举值：</p><ul><li>open_summary： 【<strong>默认开启</strong>】passage 摘要升级为模型友好摘要，模型根据 query 相关性，从原文中抽取最相关的片段组成摘要，内容均来自原文，更简洁、更相关、更省 token。</li><li>close_summary： passage 摘要关闭模型提炼抽取，回退为原始摘要，可节省约 30ms 耗时。</li></ul>
+     * @param Switch <p>大模型友好摘要开关字段</p><p>枚举值：</p><ul><li>open_summary： 【<strong>默认开启</strong>】passage 摘要升级为模型友好摘要，模型根据 query 相关性，从原文中抽取最相关的片段组成摘要，内容均来自原文，更简洁、更相关、更省 token。</li><li>close_summary： passage 摘要关闭模型提炼抽取，回退为原始摘要，可节省约 30ms 耗时。</li></ul>
      */
     public void setSwitch(String Switch) {
         this.Switch = Switch;

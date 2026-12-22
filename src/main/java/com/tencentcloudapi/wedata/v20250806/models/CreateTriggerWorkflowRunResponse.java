@@ -24,7 +24,7 @@ import java.util.HashMap;
 public class CreateTriggerWorkflowRunResponse extends AbstractModel {
 
     /**
-    * 操作结果信息
+    * <p>操作结果信息</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("Data")
@@ -39,9 +39,9 @@ public class CreateTriggerWorkflowRunResponse extends AbstractModel {
     private String RequestId;
 
     /**
-     * Get 操作结果信息
+     * Get <p>操作结果信息</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return Data 操作结果信息
+     * @return Data <p>操作结果信息</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public CreateTriggerWorkflowRunResult getData() {
@@ -49,9 +49,9 @@ public class CreateTriggerWorkflowRunResponse extends AbstractModel {
     }
 
     /**
-     * Set 操作结果信息
+     * Set <p>操作结果信息</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param Data 操作结果信息
+     * @param Data <p>操作结果信息</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setData(CreateTriggerWorkflowRunResult Data) {

@@ -1719,6 +1719,17 @@ public class VpcClient extends AbstractClient{
     }
 
     /**
+     *批量删除安全组
+     * @param req DeleteSecurityGroupsRequest
+     * @return DeleteSecurityGroupsResponse
+     * @throws TencentCloudSDKException
+     */
+    public DeleteSecurityGroupsResponse DeleteSecurityGroups(DeleteSecurityGroupsRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DeleteSecurityGroups", DeleteSecurityGroupsResponse.class);
+    }
+
+    /**
      *本接口（DeleteServiceTemplate）用于删除协议端口模板。
 >?本接口为异步接口，可调用 [DescribeVpcTaskResult](https://cloud.tencent.com/document/api/215/59037) 接口查询任务执行结果，待任务执行成功后再进行其他操作。
 >

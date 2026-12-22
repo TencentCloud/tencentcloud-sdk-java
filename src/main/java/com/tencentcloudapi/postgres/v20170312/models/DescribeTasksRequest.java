@@ -80,6 +80,20 @@ public class DescribeTasksRequest extends AbstractModel {
     private String OrderByType;
 
     /**
+    * <p>按任务类型过滤</p><p>取值参考：<a href="https://cloud.tencent.com/document/api/409/116177">DescribeTasks</a> 返回值 <code>TaskSet</code></p>
+    */
+    @SerializedName("TaskType")
+    @Expose
+    private String [] TaskType;
+
+    /**
+    * <p>按任务状态过滤</p><p>取值参考：Initial-初始状态<br>Running-运行中<br>Success-成功<br>WaitSwitch-等待切换<br>Fail-失败</p>
+    */
+    @SerializedName("Status")
+    @Expose
+    private String [] Status;
+
+    /**
      * Get <p>按照任务ID进行查询。其余云API中返回的FlowId和TaskId等价。</p> 
      * @return TaskId <p>按照任务ID进行查询。其余云API中返回的FlowId和TaskId等价。</p>
      */
@@ -207,6 +221,38 @@ public class DescribeTasksRequest extends AbstractModel {
         this.OrderByType = OrderByType;
     }
 
+    /**
+     * Get <p>按任务类型过滤</p><p>取值参考：<a href="https://cloud.tencent.com/document/api/409/116177">DescribeTasks</a> 返回值 <code>TaskSet</code></p> 
+     * @return TaskType <p>按任务类型过滤</p><p>取值参考：<a href="https://cloud.tencent.com/document/api/409/116177">DescribeTasks</a> 返回值 <code>TaskSet</code></p>
+     */
+    public String [] getTaskType() {
+        return this.TaskType;
+    }
+
+    /**
+     * Set <p>按任务类型过滤</p><p>取值参考：<a href="https://cloud.tencent.com/document/api/409/116177">DescribeTasks</a> 返回值 <code>TaskSet</code></p>
+     * @param TaskType <p>按任务类型过滤</p><p>取值参考：<a href="https://cloud.tencent.com/document/api/409/116177">DescribeTasks</a> 返回值 <code>TaskSet</code></p>
+     */
+    public void setTaskType(String [] TaskType) {
+        this.TaskType = TaskType;
+    }
+
+    /**
+     * Get <p>按任务状态过滤</p><p>取值参考：Initial-初始状态<br>Running-运行中<br>Success-成功<br>WaitSwitch-等待切换<br>Fail-失败</p> 
+     * @return Status <p>按任务状态过滤</p><p>取值参考：Initial-初始状态<br>Running-运行中<br>Success-成功<br>WaitSwitch-等待切换<br>Fail-失败</p>
+     */
+    public String [] getStatus() {
+        return this.Status;
+    }
+
+    /**
+     * Set <p>按任务状态过滤</p><p>取值参考：Initial-初始状态<br>Running-运行中<br>Success-成功<br>WaitSwitch-等待切换<br>Fail-失败</p>
+     * @param Status <p>按任务状态过滤</p><p>取值参考：Initial-初始状态<br>Running-运行中<br>Success-成功<br>WaitSwitch-等待切换<br>Fail-失败</p>
+     */
+    public void setStatus(String [] Status) {
+        this.Status = Status;
+    }
+
     public DescribeTasksRequest() {
     }
 
@@ -239,6 +285,18 @@ public class DescribeTasksRequest extends AbstractModel {
         if (source.OrderByType != null) {
             this.OrderByType = new String(source.OrderByType);
         }
+        if (source.TaskType != null) {
+            this.TaskType = new String[source.TaskType.length];
+            for (int i = 0; i < source.TaskType.length; i++) {
+                this.TaskType[i] = new String(source.TaskType[i]);
+            }
+        }
+        if (source.Status != null) {
+            this.Status = new String[source.Status.length];
+            for (int i = 0; i < source.Status.length; i++) {
+                this.Status[i] = new String(source.Status[i]);
+            }
+        }
     }
 
 
@@ -254,6 +312,8 @@ public class DescribeTasksRequest extends AbstractModel {
         this.setParamSimple(map, prefix + "Offset", this.Offset);
         this.setParamSimple(map, prefix + "OrderBy", this.OrderBy);
         this.setParamSimple(map, prefix + "OrderByType", this.OrderByType);
+        this.setParamArraySimple(map, prefix + "TaskType.", this.TaskType);
+        this.setParamArraySimple(map, prefix + "Status.", this.Status);
 
     }
 }

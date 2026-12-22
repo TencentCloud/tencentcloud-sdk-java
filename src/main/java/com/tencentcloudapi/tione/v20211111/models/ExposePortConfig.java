@@ -24,7 +24,7 @@ import java.util.HashMap;
 public class ExposePortConfig extends AbstractModel {
 
     /**
-    * 是否开启暴露容器服务端口
+    * <p>是否开启暴露容器服务端口</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("Enable")
@@ -32,7 +32,7 @@ public class ExposePortConfig extends AbstractModel {
     private Boolean Enable;
 
     /**
-    * vpc id
+    * <p>vpc id</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("VpcId")
@@ -40,7 +40,7 @@ public class ExposePortConfig extends AbstractModel {
     private String VpcId;
 
     /**
-    * clb id
+    * <p>clb id</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("ClbId")
@@ -48,7 +48,7 @@ public class ExposePortConfig extends AbstractModel {
     private String ClbId;
 
     /**
-    * clb domain
+    * <p>clb domain</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("ClbHost")
@@ -56,9 +56,17 @@ public class ExposePortConfig extends AbstractModel {
     private String ClbHost;
 
     /**
-     * Get 是否开启暴露容器服务端口
+    * <p>单条暴露端口信息</p>
+注意：此字段可能返回 null，表示取不到有效值。
+    */
+    @SerializedName("PortElements")
+    @Expose
+    private PortElement [] PortElements;
+
+    /**
+     * Get <p>是否开启暴露容器服务端口</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return Enable 是否开启暴露容器服务端口
+     * @return Enable <p>是否开启暴露容器服务端口</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public Boolean getEnable() {
@@ -66,9 +74,9 @@ public class ExposePortConfig extends AbstractModel {
     }
 
     /**
-     * Set 是否开启暴露容器服务端口
+     * Set <p>是否开启暴露容器服务端口</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param Enable 是否开启暴露容器服务端口
+     * @param Enable <p>是否开启暴露容器服务端口</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setEnable(Boolean Enable) {
@@ -76,9 +84,9 @@ public class ExposePortConfig extends AbstractModel {
     }
 
     /**
-     * Get vpc id
+     * Get <p>vpc id</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return VpcId vpc id
+     * @return VpcId <p>vpc id</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public String getVpcId() {
@@ -86,9 +94,9 @@ public class ExposePortConfig extends AbstractModel {
     }
 
     /**
-     * Set vpc id
+     * Set <p>vpc id</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param VpcId vpc id
+     * @param VpcId <p>vpc id</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setVpcId(String VpcId) {
@@ -96,9 +104,9 @@ public class ExposePortConfig extends AbstractModel {
     }
 
     /**
-     * Get clb id
+     * Get <p>clb id</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return ClbId clb id
+     * @return ClbId <p>clb id</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public String getClbId() {
@@ -106,9 +114,9 @@ public class ExposePortConfig extends AbstractModel {
     }
 
     /**
-     * Set clb id
+     * Set <p>clb id</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param ClbId clb id
+     * @param ClbId <p>clb id</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setClbId(String ClbId) {
@@ -116,9 +124,9 @@ public class ExposePortConfig extends AbstractModel {
     }
 
     /**
-     * Get clb domain
+     * Get <p>clb domain</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return ClbHost clb domain
+     * @return ClbHost <p>clb domain</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public String getClbHost() {
@@ -126,13 +134,33 @@ public class ExposePortConfig extends AbstractModel {
     }
 
     /**
-     * Set clb domain
+     * Set <p>clb domain</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param ClbHost clb domain
+     * @param ClbHost <p>clb domain</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setClbHost(String ClbHost) {
         this.ClbHost = ClbHost;
+    }
+
+    /**
+     * Get <p>单条暴露端口信息</p>
+注意：此字段可能返回 null，表示取不到有效值。 
+     * @return PortElements <p>单条暴露端口信息</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public PortElement [] getPortElements() {
+        return this.PortElements;
+    }
+
+    /**
+     * Set <p>单条暴露端口信息</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     * @param PortElements <p>单条暴露端口信息</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public void setPortElements(PortElement [] PortElements) {
+        this.PortElements = PortElements;
     }
 
     public ExposePortConfig() {
@@ -155,6 +183,12 @@ public class ExposePortConfig extends AbstractModel {
         if (source.ClbHost != null) {
             this.ClbHost = new String(source.ClbHost);
         }
+        if (source.PortElements != null) {
+            this.PortElements = new PortElement[source.PortElements.length];
+            for (int i = 0; i < source.PortElements.length; i++) {
+                this.PortElements[i] = new PortElement(source.PortElements[i]);
+            }
+        }
     }
 
 
@@ -166,6 +200,7 @@ public class ExposePortConfig extends AbstractModel {
         this.setParamSimple(map, prefix + "VpcId", this.VpcId);
         this.setParamSimple(map, prefix + "ClbId", this.ClbId);
         this.setParamSimple(map, prefix + "ClbHost", this.ClbHost);
+        this.setParamArrayObj(map, prefix + "PortElements.", this.PortElements);
 
     }
 }

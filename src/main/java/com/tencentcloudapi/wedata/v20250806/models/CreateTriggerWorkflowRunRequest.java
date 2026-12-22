@@ -24,141 +24,164 @@ import java.util.HashMap;
 public class CreateTriggerWorkflowRunRequest extends AbstractModel {
 
     /**
-    * 项目ID
+    * <p>项目ID</p>
     */
     @SerializedName("ProjectId")
     @Expose
     private String ProjectId;
 
     /**
-    * 工作流ID
+    * <p>工作流ID</p>
     */
     @SerializedName("WorkflowId")
     @Expose
     private String WorkflowId;
 
     /**
-    * 自定义运行参数，如果为空或者null则使用工作流最新配置
+    * <p>自定义运行参数，如果为空或者null则使用工作流最新配置</p>
     */
     @SerializedName("AdvancedParams")
     @Expose
     private SchedulingParameter [] AdvancedParams;
 
     /**
-    * 本次需要运行指定的任务ID集合，如果为null或为空则运行全部
+    * <p>本次需要运行指定的任务ID集合，如果为null或为空则运行全部</p>
     */
     @SerializedName("TaskIds")
     @Expose
     private String [] TaskIds;
 
     /**
-    * 指定的调度资源组id，为空默认原资源组
+    * <p>指定的调度资源组id，为空默认原资源组</p>
     */
     @SerializedName("SchedulingResourceGroupId")
     @Expose
     private String SchedulingResourceGroupId;
 
     /**
-    * 指定的集成资源组id，为空默认原资源组
+    * <p>指定的集成资源组id，为空默认原资源组</p>
     */
     @SerializedName("IntegrationResourceGroupId")
     @Expose
     private String IntegrationResourceGroupId;
 
     /**
-     * Get 项目ID 
-     * @return ProjectId 项目ID
+    * <p>运行类型</p><p>枚举值：</p><ul><li>1： 普通运行</li><li>2： 高级运行</li><li>3： 重新启动持续运行的工作流</li></ul><p>普通运行和高级运行无需传入，系统根据 AdvancedParams 是否传入自动推断。重新启动(3)必须显式传入</p>
+    */
+    @SerializedName("ExecuteType")
+    @Expose
+    private Long ExecuteType;
+
+    /**
+     * Get <p>项目ID</p> 
+     * @return ProjectId <p>项目ID</p>
      */
     public String getProjectId() {
         return this.ProjectId;
     }
 
     /**
-     * Set 项目ID
-     * @param ProjectId 项目ID
+     * Set <p>项目ID</p>
+     * @param ProjectId <p>项目ID</p>
      */
     public void setProjectId(String ProjectId) {
         this.ProjectId = ProjectId;
     }
 
     /**
-     * Get 工作流ID 
-     * @return WorkflowId 工作流ID
+     * Get <p>工作流ID</p> 
+     * @return WorkflowId <p>工作流ID</p>
      */
     public String getWorkflowId() {
         return this.WorkflowId;
     }
 
     /**
-     * Set 工作流ID
-     * @param WorkflowId 工作流ID
+     * Set <p>工作流ID</p>
+     * @param WorkflowId <p>工作流ID</p>
      */
     public void setWorkflowId(String WorkflowId) {
         this.WorkflowId = WorkflowId;
     }
 
     /**
-     * Get 自定义运行参数，如果为空或者null则使用工作流最新配置 
-     * @return AdvancedParams 自定义运行参数，如果为空或者null则使用工作流最新配置
+     * Get <p>自定义运行参数，如果为空或者null则使用工作流最新配置</p> 
+     * @return AdvancedParams <p>自定义运行参数，如果为空或者null则使用工作流最新配置</p>
      */
     public SchedulingParameter [] getAdvancedParams() {
         return this.AdvancedParams;
     }
 
     /**
-     * Set 自定义运行参数，如果为空或者null则使用工作流最新配置
-     * @param AdvancedParams 自定义运行参数，如果为空或者null则使用工作流最新配置
+     * Set <p>自定义运行参数，如果为空或者null则使用工作流最新配置</p>
+     * @param AdvancedParams <p>自定义运行参数，如果为空或者null则使用工作流最新配置</p>
      */
     public void setAdvancedParams(SchedulingParameter [] AdvancedParams) {
         this.AdvancedParams = AdvancedParams;
     }
 
     /**
-     * Get 本次需要运行指定的任务ID集合，如果为null或为空则运行全部 
-     * @return TaskIds 本次需要运行指定的任务ID集合，如果为null或为空则运行全部
+     * Get <p>本次需要运行指定的任务ID集合，如果为null或为空则运行全部</p> 
+     * @return TaskIds <p>本次需要运行指定的任务ID集合，如果为null或为空则运行全部</p>
      */
     public String [] getTaskIds() {
         return this.TaskIds;
     }
 
     /**
-     * Set 本次需要运行指定的任务ID集合，如果为null或为空则运行全部
-     * @param TaskIds 本次需要运行指定的任务ID集合，如果为null或为空则运行全部
+     * Set <p>本次需要运行指定的任务ID集合，如果为null或为空则运行全部</p>
+     * @param TaskIds <p>本次需要运行指定的任务ID集合，如果为null或为空则运行全部</p>
      */
     public void setTaskIds(String [] TaskIds) {
         this.TaskIds = TaskIds;
     }
 
     /**
-     * Get 指定的调度资源组id，为空默认原资源组 
-     * @return SchedulingResourceGroupId 指定的调度资源组id，为空默认原资源组
+     * Get <p>指定的调度资源组id，为空默认原资源组</p> 
+     * @return SchedulingResourceGroupId <p>指定的调度资源组id，为空默认原资源组</p>
      */
     public String getSchedulingResourceGroupId() {
         return this.SchedulingResourceGroupId;
     }
 
     /**
-     * Set 指定的调度资源组id，为空默认原资源组
-     * @param SchedulingResourceGroupId 指定的调度资源组id，为空默认原资源组
+     * Set <p>指定的调度资源组id，为空默认原资源组</p>
+     * @param SchedulingResourceGroupId <p>指定的调度资源组id，为空默认原资源组</p>
      */
     public void setSchedulingResourceGroupId(String SchedulingResourceGroupId) {
         this.SchedulingResourceGroupId = SchedulingResourceGroupId;
     }
 
     /**
-     * Get 指定的集成资源组id，为空默认原资源组 
-     * @return IntegrationResourceGroupId 指定的集成资源组id，为空默认原资源组
+     * Get <p>指定的集成资源组id，为空默认原资源组</p> 
+     * @return IntegrationResourceGroupId <p>指定的集成资源组id，为空默认原资源组</p>
      */
     public String getIntegrationResourceGroupId() {
         return this.IntegrationResourceGroupId;
     }
 
     /**
-     * Set 指定的集成资源组id，为空默认原资源组
-     * @param IntegrationResourceGroupId 指定的集成资源组id，为空默认原资源组
+     * Set <p>指定的集成资源组id，为空默认原资源组</p>
+     * @param IntegrationResourceGroupId <p>指定的集成资源组id，为空默认原资源组</p>
      */
     public void setIntegrationResourceGroupId(String IntegrationResourceGroupId) {
         this.IntegrationResourceGroupId = IntegrationResourceGroupId;
+    }
+
+    /**
+     * Get <p>运行类型</p><p>枚举值：</p><ul><li>1： 普通运行</li><li>2： 高级运行</li><li>3： 重新启动持续运行的工作流</li></ul><p>普通运行和高级运行无需传入，系统根据 AdvancedParams 是否传入自动推断。重新启动(3)必须显式传入</p> 
+     * @return ExecuteType <p>运行类型</p><p>枚举值：</p><ul><li>1： 普通运行</li><li>2： 高级运行</li><li>3： 重新启动持续运行的工作流</li></ul><p>普通运行和高级运行无需传入，系统根据 AdvancedParams 是否传入自动推断。重新启动(3)必须显式传入</p>
+     */
+    public Long getExecuteType() {
+        return this.ExecuteType;
+    }
+
+    /**
+     * Set <p>运行类型</p><p>枚举值：</p><ul><li>1： 普通运行</li><li>2： 高级运行</li><li>3： 重新启动持续运行的工作流</li></ul><p>普通运行和高级运行无需传入，系统根据 AdvancedParams 是否传入自动推断。重新启动(3)必须显式传入</p>
+     * @param ExecuteType <p>运行类型</p><p>枚举值：</p><ul><li>1： 普通运行</li><li>2： 高级运行</li><li>3： 重新启动持续运行的工作流</li></ul><p>普通运行和高级运行无需传入，系统根据 AdvancedParams 是否传入自动推断。重新启动(3)必须显式传入</p>
+     */
+    public void setExecuteType(Long ExecuteType) {
+        this.ExecuteType = ExecuteType;
     }
 
     public CreateTriggerWorkflowRunRequest() {
@@ -193,6 +216,9 @@ public class CreateTriggerWorkflowRunRequest extends AbstractModel {
         if (source.IntegrationResourceGroupId != null) {
             this.IntegrationResourceGroupId = new String(source.IntegrationResourceGroupId);
         }
+        if (source.ExecuteType != null) {
+            this.ExecuteType = new Long(source.ExecuteType);
+        }
     }
 
 
@@ -206,6 +232,7 @@ public class CreateTriggerWorkflowRunRequest extends AbstractModel {
         this.setParamArraySimple(map, prefix + "TaskIds.", this.TaskIds);
         this.setParamSimple(map, prefix + "SchedulingResourceGroupId", this.SchedulingResourceGroupId);
         this.setParamSimple(map, prefix + "IntegrationResourceGroupId", this.IntegrationResourceGroupId);
+        this.setParamSimple(map, prefix + "ExecuteType", this.ExecuteType);
 
     }
 }

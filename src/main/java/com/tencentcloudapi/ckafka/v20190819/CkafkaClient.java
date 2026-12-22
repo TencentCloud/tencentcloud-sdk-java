@@ -281,6 +281,17 @@ public class CkafkaClient extends AbstractClient{
     }
 
     /**
+     *创建，变更系统维护时间
+     * @param req CreateSystemMaintenanceTimeRequest
+     * @return CreateSystemMaintenanceTimeResponse
+     * @throws TencentCloudSDKException
+     */
+    public CreateSystemMaintenanceTimeResponse CreateSystemMaintenanceTime(CreateSystemMaintenanceTimeRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "CreateSystemMaintenanceTime", CreateSystemMaintenanceTimeResponse.class);
+    }
+
+    /**
      *实例限流规则相关接口
      * @param req CreateThrottleRuleRequest
      * @return CreateThrottleRuleResponse

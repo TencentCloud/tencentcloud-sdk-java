@@ -143,6 +143,13 @@ public class CreateBatchQuickSignUrlRequest extends AbstractModel {
     private Long ExpiredOn;
 
     /**
+    * <p>批量签署场景下，是否跳过列表页，直接展示合同详情页。<br> <ul><li>false：(默认) 展示列表页 </li> <li>true : 跳过列表页。</li></ul></p>
+    */
+    @SerializedName("JumpToDetail")
+    @Expose
+    private Boolean JumpToDetail;
+
+    /**
      * Get <p>批量签署的流程签署人，其中姓名(ApproverName)、参与人类型(ApproverType)必传，手机号(ApproverMobile)和证件信息(ApproverIdCardType、ApproverIdCardNumber)可任选一种或全部传入。</p><ul><li>若为个人参与方：ApproverType=1</li><li>若为企业参与方：ApproverType=0。同时 OrganizationName 参数需传入参与方企业名称。 </li></ul>注:<code>1. 暂不支持签署人拖动签署控件功能，以及签批控件。</code><code>2. 当需要通过短信验证码签署时，手机号ApproverMobile需要与发起合同时填写的用户手机号一致。</code> 
      * @return FlowApproverInfo <p>批量签署的流程签署人，其中姓名(ApproverName)、参与人类型(ApproverType)必传，手机号(ApproverMobile)和证件信息(ApproverIdCardType、ApproverIdCardNumber)可任选一种或全部传入。</p><ul><li>若为个人参与方：ApproverType=1</li><li>若为企业参与方：ApproverType=0。同时 OrganizationName 参数需传入参与方企业名称。 </li></ul>注:<code>1. 暂不支持签署人拖动签署控件功能，以及签批控件。</code><code>2. 当需要通过短信验证码签署时，手机号ApproverMobile需要与发起合同时填写的用户手机号一致。</code>
      */
@@ -414,6 +421,22 @@ public class CreateBatchQuickSignUrlRequest extends AbstractModel {
         this.ExpiredOn = ExpiredOn;
     }
 
+    /**
+     * Get <p>批量签署场景下，是否跳过列表页，直接展示合同详情页。<br> <ul><li>false：(默认) 展示列表页 </li> <li>true : 跳过列表页。</li></ul></p> 
+     * @return JumpToDetail <p>批量签署场景下，是否跳过列表页，直接展示合同详情页。<br> <ul><li>false：(默认) 展示列表页 </li> <li>true : 跳过列表页。</li></ul></p>
+     */
+    public Boolean getJumpToDetail() {
+        return this.JumpToDetail;
+    }
+
+    /**
+     * Set <p>批量签署场景下，是否跳过列表页，直接展示合同详情页。<br> <ul><li>false：(默认) 展示列表页 </li> <li>true : 跳过列表页。</li></ul></p>
+     * @param JumpToDetail <p>批量签署场景下，是否跳过列表页，直接展示合同详情页。<br> <ul><li>false：(默认) 展示列表页 </li> <li>true : 跳过列表页。</li></ul></p>
+     */
+    public void setJumpToDetail(Boolean JumpToDetail) {
+        this.JumpToDetail = JumpToDetail;
+    }
+
     public CreateBatchQuickSignUrlRequest() {
     }
 
@@ -482,6 +505,9 @@ public class CreateBatchQuickSignUrlRequest extends AbstractModel {
         if (source.ExpiredOn != null) {
             this.ExpiredOn = new Long(source.ExpiredOn);
         }
+        if (source.JumpToDetail != null) {
+            this.JumpToDetail = new Boolean(source.JumpToDetail);
+        }
     }
 
 
@@ -506,6 +532,7 @@ public class CreateBatchQuickSignUrlRequest extends AbstractModel {
         this.setParamObj(map, prefix + "PresetApproverInfo.", this.PresetApproverInfo);
         this.setParamSimple(map, prefix + "CanSkipReadFlow", this.CanSkipReadFlow);
         this.setParamSimple(map, prefix + "ExpiredOn", this.ExpiredOn);
+        this.setParamSimple(map, prefix + "JumpToDetail", this.JumpToDetail);
 
     }
 }

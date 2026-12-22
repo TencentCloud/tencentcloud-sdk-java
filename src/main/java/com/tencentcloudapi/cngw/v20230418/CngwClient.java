@@ -142,6 +142,17 @@ public class CngwClient extends AbstractClient{
     }
 
     /**
+     *创建指定网关实例的 AUTO 路由推荐。
+     * @param req CreateAIGWLLMAutoRouteRecommendationRequest
+     * @return CreateAIGWLLMAutoRouteRecommendationResponse
+     * @throws TencentCloudSDKException
+     */
+    public CreateAIGWLLMAutoRouteRecommendationResponse CreateAIGWLLMAutoRouteRecommendation(CreateAIGWLLMAutoRouteRecommendationRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "CreateAIGWLLMAutoRouteRecommendation", CreateAIGWLLMAutoRouteRecommendationResponse.class);
+    }
+
+    /**
      *创建AI网关模型访问组。
      * @param req CreateAIGWMAGRequest
      * @return CreateAIGWMAGResponse
@@ -300,6 +311,17 @@ public class CngwClient extends AbstractClient{
     public DeleteAIGWCustomGuardrailPolicyResponse DeleteAIGWCustomGuardrailPolicy(DeleteAIGWCustomGuardrailPolicyRequest req) throws TencentCloudSDKException{
         req.setSkipSign(false);
         return this.internalRequest(req, "DeleteAIGWCustomGuardrailPolicy", DeleteAIGWCustomGuardrailPolicyResponse.class);
+    }
+
+    /**
+     *删除指定网关实例下的自定义模型。
+     * @param req DeleteAIGWLLMCustomModelRequest
+     * @return DeleteAIGWLLMCustomModelResponse
+     * @throws TencentCloudSDKException
+     */
+    public DeleteAIGWLLMCustomModelResponse DeleteAIGWLLMCustomModel(DeleteAIGWLLMCustomModelRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DeleteAIGWLLMCustomModel", DeleteAIGWLLMCustomModelResponse.class);
     }
 
     /**

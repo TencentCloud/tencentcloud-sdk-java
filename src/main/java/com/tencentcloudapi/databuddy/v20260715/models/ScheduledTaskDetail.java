@@ -150,6 +150,41 @@ public class ScheduledTaskDetail extends AbstractModel {
     private String MCPIds;
 
     /**
+    * <p>标准时区</p>
+    */
+    @SerializedName("Timezone")
+    @Expose
+    private String Timezone;
+
+    /**
+    * <p>失败告警开关</p>
+    */
+    @SerializedName("AlarmEnabled")
+    @Expose
+    private Boolean AlarmEnabled;
+
+    /**
+    * <p>告警渠道</p><p>参数格式：合法 JSON 数组（元素含 <code>notificationId</code>），≤512 字符</p>
+    */
+    @SerializedName("AlarmChannels")
+    @Expose
+    private String AlarmChannels;
+
+    /**
+    * 结构化提示词块（块模式返回原始存储态：resource_link/image 块 Uri 为空、展示靠 Name/MimeType/MetaJson；外链块 Uri 为原值；string 模式不返回）
+    */
+    @SerializedName("Prompts")
+    @Expose
+    private ScheduledTaskPromptBlock [] Prompts;
+
+    /**
+    * <p>任务标签，英文逗号分隔；无标签时为空。</p>
+    */
+    @SerializedName("Tags")
+    @Expose
+    private String Tags;
+
+    /**
      * Get <p>定时任务唯一标识</p> 
      * @return ScheduledTaskId <p>定时任务唯一标识</p>
      */
@@ -437,6 +472,86 @@ public class ScheduledTaskDetail extends AbstractModel {
         this.MCPIds = MCPIds;
     }
 
+    /**
+     * Get <p>标准时区</p> 
+     * @return Timezone <p>标准时区</p>
+     */
+    public String getTimezone() {
+        return this.Timezone;
+    }
+
+    /**
+     * Set <p>标准时区</p>
+     * @param Timezone <p>标准时区</p>
+     */
+    public void setTimezone(String Timezone) {
+        this.Timezone = Timezone;
+    }
+
+    /**
+     * Get <p>失败告警开关</p> 
+     * @return AlarmEnabled <p>失败告警开关</p>
+     */
+    public Boolean getAlarmEnabled() {
+        return this.AlarmEnabled;
+    }
+
+    /**
+     * Set <p>失败告警开关</p>
+     * @param AlarmEnabled <p>失败告警开关</p>
+     */
+    public void setAlarmEnabled(Boolean AlarmEnabled) {
+        this.AlarmEnabled = AlarmEnabled;
+    }
+
+    /**
+     * Get <p>告警渠道</p><p>参数格式：合法 JSON 数组（元素含 <code>notificationId</code>），≤512 字符</p> 
+     * @return AlarmChannels <p>告警渠道</p><p>参数格式：合法 JSON 数组（元素含 <code>notificationId</code>），≤512 字符</p>
+     */
+    public String getAlarmChannels() {
+        return this.AlarmChannels;
+    }
+
+    /**
+     * Set <p>告警渠道</p><p>参数格式：合法 JSON 数组（元素含 <code>notificationId</code>），≤512 字符</p>
+     * @param AlarmChannels <p>告警渠道</p><p>参数格式：合法 JSON 数组（元素含 <code>notificationId</code>），≤512 字符</p>
+     */
+    public void setAlarmChannels(String AlarmChannels) {
+        this.AlarmChannels = AlarmChannels;
+    }
+
+    /**
+     * Get 结构化提示词块（块模式返回原始存储态：resource_link/image 块 Uri 为空、展示靠 Name/MimeType/MetaJson；外链块 Uri 为原值；string 模式不返回） 
+     * @return Prompts 结构化提示词块（块模式返回原始存储态：resource_link/image 块 Uri 为空、展示靠 Name/MimeType/MetaJson；外链块 Uri 为原值；string 模式不返回）
+     */
+    public ScheduledTaskPromptBlock [] getPrompts() {
+        return this.Prompts;
+    }
+
+    /**
+     * Set 结构化提示词块（块模式返回原始存储态：resource_link/image 块 Uri 为空、展示靠 Name/MimeType/MetaJson；外链块 Uri 为原值；string 模式不返回）
+     * @param Prompts 结构化提示词块（块模式返回原始存储态：resource_link/image 块 Uri 为空、展示靠 Name/MimeType/MetaJson；外链块 Uri 为原值；string 模式不返回）
+     */
+    public void setPrompts(ScheduledTaskPromptBlock [] Prompts) {
+        this.Prompts = Prompts;
+    }
+
+    /**
+     * Get <p>任务标签，英文逗号分隔；无标签时为空。</p> 
+     * @return Tags <p>任务标签，英文逗号分隔；无标签时为空。</p>
+     */
+    public String getTags() {
+        return this.Tags;
+    }
+
+    /**
+     * Set <p>任务标签，英文逗号分隔；无标签时为空。</p>
+     * @param Tags <p>任务标签，英文逗号分隔；无标签时为空。</p>
+     */
+    public void setTags(String Tags) {
+        this.Tags = Tags;
+    }
+
     public ScheduledTaskDetail() {
     }
 
@@ -499,6 +614,24 @@ public class ScheduledTaskDetail extends AbstractModel {
         if (source.MCPIds != null) {
             this.MCPIds = new String(source.MCPIds);
         }
+        if (source.Timezone != null) {
+            this.Timezone = new String(source.Timezone);
+        }
+        if (source.AlarmEnabled != null) {
+            this.AlarmEnabled = new Boolean(source.AlarmEnabled);
+        }
+        if (source.AlarmChannels != null) {
+            this.AlarmChannels = new String(source.AlarmChannels);
+        }
+        if (source.Prompts != null) {
+            this.Prompts = new ScheduledTaskPromptBlock[source.Prompts.length];
+            for (int i = 0; i < source.Prompts.length; i++) {
+                this.Prompts[i] = new ScheduledTaskPromptBlock(source.Prompts[i]);
+            }
+        }
+        if (source.Tags != null) {
+            this.Tags = new String(source.Tags);
+        }
     }
 
 
@@ -524,6 +657,11 @@ public class ScheduledTaskDetail extends AbstractModel {
         this.setParamSimple(map, prefix + "ScheduleType", this.ScheduleType);
         this.setParamSimple(map, prefix + "UpdateUserUin", this.UpdateUserUin);
         this.setParamSimple(map, prefix + "MCPIds", this.MCPIds);
+        this.setParamSimple(map, prefix + "Timezone", this.Timezone);
+        this.setParamSimple(map, prefix + "AlarmEnabled", this.AlarmEnabled);
+        this.setParamSimple(map, prefix + "AlarmChannels", this.AlarmChannels);
+        this.setParamArrayObj(map, prefix + "Prompts.", this.Prompts);
+        this.setParamSimple(map, prefix + "Tags", this.Tags);
 
     }
 }

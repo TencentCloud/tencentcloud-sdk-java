@@ -75,6 +75,63 @@ https://cloud.tencent.com/document/product/1278/85305
     }
 
     /**
+     *创建纳管预检查任务
+     * @param req CreateBillingInstanceSemiCheckTaskRequest
+     * @return CreateBillingInstanceSemiCheckTaskResponse
+     * @throws TencentCloudSDKException
+     */
+    public CreateBillingInstanceSemiCheckTaskResponse CreateBillingInstanceSemiCheckTask(CreateBillingInstanceSemiCheckTaskRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "CreateBillingInstanceSemiCheckTask", CreateBillingInstanceSemiCheckTaskResponse.class);
+    }
+
+    /**
+     *创建按量计费的资源组纳管节点
+     * @param req CreateBillingPostpaidSWInstancesRequest
+     * @return CreateBillingPostpaidSWInstancesResponse
+     * @throws TencentCloudSDKException
+     */
+    public CreateBillingPostpaidSWInstancesResponse CreateBillingPostpaidSWInstances(CreateBillingPostpaidSWInstancesRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "CreateBillingPostpaidSWInstances", CreateBillingPostpaidSWInstancesResponse.class);
+    }
+
+    /**
+     *创建资源组
+     * @param req CreateBillingResourceGroupRequest
+     * @return CreateBillingResourceGroupResponse
+     * @throws TencentCloudSDKException
+     */
+    public CreateBillingResourceGroupResponse CreateBillingResourceGroup(CreateBillingResourceGroupRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "CreateBillingResourceGroup", CreateBillingResourceGroupResponse.class);
+    }
+
+    /**
+     *真实下单购买节点请至控制台！
+此接口仅用于校验子账号添加资源组节点资格(CAM鉴权)；
+支持场景(资源组添加节点);
+     * @param req CreateBillingResourceInstanceRequest
+     * @return CreateBillingResourceInstanceResponse
+     * @throws TencentCloudSDKException
+     */
+    public CreateBillingResourceInstanceResponse CreateBillingResourceInstance(CreateBillingResourceInstanceRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "CreateBillingResourceInstance", CreateBillingResourceInstanceResponse.class);
+    }
+
+    /**
+     *创建资源组节点健康检测任务
+     * @param req CreateBillingResourceInstanceHealthCheckTaskRequest
+     * @return CreateBillingResourceInstanceHealthCheckTaskResponse
+     * @throws TencentCloudSDKException
+     */
+    public CreateBillingResourceInstanceHealthCheckTaskResponse CreateBillingResourceInstanceHealthCheckTask(CreateBillingResourceInstanceHealthCheckTaskRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "CreateBillingResourceInstanceHealthCheckTask", CreateBillingResourceInstanceHealthCheckTaskResponse.class);
+    }
+
+    /**
      *创建数据源
      * @param req CreateDataSourceRequest
      * @return CreateDataSourceResponse
@@ -638,6 +695,17 @@ https://cloud.tencent.com/document/product/1278/85305
     }
 
     /**
+     *获取可纳管实例
+     * @param req DescribeAvailableSWInstancesRequest
+     * @return DescribeAvailableSWInstancesResponse
+     * @throws TencentCloudSDKException
+     */
+    public DescribeAvailableSWInstancesResponse DescribeAvailableSWInstances(DescribeAvailableSWInstancesRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DescribeAvailableSWInstances", DescribeAvailableSWInstancesResponse.class);
+    }
+
+    /**
      *按已选基线查询可对比的评测项、指标选项和基线指标值；任一基线不存在、无权限或类别为 CAPABILITY 时整体失败，不返回部分结果
      * @param req DescribeBaselineComparisonDataRequest
      * @return DescribeBaselineComparisonDataResponse
@@ -671,6 +739,17 @@ https://cloud.tencent.com/document/product/1278/85305
     }
 
     /**
+     *获取有权限的资源组
+     * @param req DescribeBillingPermissionResourceGroupsRequest
+     * @return DescribeBillingPermissionResourceGroupsResponse
+     * @throws TencentCloudSDKException
+     */
+    public DescribeBillingPermissionResourceGroupsResponse DescribeBillingPermissionResourceGroups(DescribeBillingPermissionResourceGroupsRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DescribeBillingPermissionResourceGroups", DescribeBillingPermissionResourceGroupsResponse.class);
+    }
+
+    /**
      *查询资源组节点列表
      * @param req DescribeBillingResourceGroupRequest
      * @return DescribeBillingResourceGroupResponse
@@ -693,6 +772,17 @@ https://cloud.tencent.com/document/product/1278/85305
     }
 
     /**
+     *查询资源组运行中的任务
+     * @param req DescribeBillingResourceGroupRunningJobsRequest
+     * @return DescribeBillingResourceGroupRunningJobsResponse
+     * @throws TencentCloudSDKException
+     */
+    public DescribeBillingResourceGroupRunningJobsResponse DescribeBillingResourceGroupRunningJobs(DescribeBillingResourceGroupRunningJobsRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DescribeBillingResourceGroupRunningJobs", DescribeBillingResourceGroupRunningJobsResponse.class);
+    }
+
+    /**
      *查询资源组列表
      * @param req DescribeBillingResourceGroupsRequest
      * @return DescribeBillingResourceGroupsResponse
@@ -712,6 +802,17 @@ https://cloud.tencent.com/document/product/1278/85305
     public DescribeBillingResourceInstanceRunningJobsResponse DescribeBillingResourceInstanceRunningJobs(DescribeBillingResourceInstanceRunningJobsRequest req) throws TencentCloudSDKException{
         req.setSkipSign(false);
         return this.internalRequest(req, "DescribeBillingResourceInstanceRunningJobs", DescribeBillingResourceInstanceRunningJobsResponse.class);
+    }
+
+    /**
+     *查询资源组节点状态统计
+     * @param req DescribeBillingResourceInstanceStatusStatisticRequest
+     * @return DescribeBillingResourceInstanceStatusStatisticResponse
+     * @throws TencentCloudSDKException
+     */
+    public DescribeBillingResourceInstanceStatusStatisticResponse DescribeBillingResourceInstanceStatusStatistic(DescribeBillingResourceInstanceStatusStatisticRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DescribeBillingResourceInstanceStatusStatistic", DescribeBillingResourceInstanceStatusStatisticResponse.class);
     }
 
     /**
@@ -745,6 +846,17 @@ https://cloud.tencent.com/document/product/1278/85305
     public DescribeBuildInImagesResponse DescribeBuildInImages(DescribeBuildInImagesRequest req) throws TencentCloudSDKException{
         req.setSkipSign(false);
         return this.internalRequest(req, "DescribeBuildInImages", DescribeBuildInImagesResponse.class);
+    }
+
+    /**
+     *在纳管CVM节点前，检查CVM节点的配置是否符合纳管要求
+     * @param req DescribeCVMSemiPrecheckRequest
+     * @return DescribeCVMSemiPrecheckResponse
+     * @throws TencentCloudSDKException
+     */
+    public DescribeCVMSemiPrecheckResponse DescribeCVMSemiPrecheck(DescribeCVMSemiPrecheckRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DescribeCVMSemiPrecheck", DescribeCVMSemiPrecheckResponse.class);
     }
 
     /**
@@ -1991,6 +2103,105 @@ X-TC-ProjectId: 123456
     }
 
     /**
+     *更新资源组名称以及标签绑定
+     * @param req ModifyBillingResourceGroupRequest
+     * @return ModifyBillingResourceGroupResponse
+     * @throws TencentCloudSDKException
+     */
+    public ModifyBillingResourceGroupResponse ModifyBillingResourceGroup(ModifyBillingResourceGroupRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "ModifyBillingResourceGroup", ModifyBillingResourceGroupResponse.class);
+    }
+
+    /**
+     *修改资源组关联的工作空间列表
+     * @param req ModifyBillingResourceGroupAttachedWorkspacesRequest
+     * @return ModifyBillingResourceGroupAttachedWorkspacesResponse
+     * @throws TencentCloudSDKException
+     */
+    public ModifyBillingResourceGroupAttachedWorkspacesResponse ModifyBillingResourceGroupAttachedWorkspaces(ModifyBillingResourceGroupAttachedWorkspacesRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "ModifyBillingResourceGroupAttachedWorkspaces", ModifyBillingResourceGroupAttachedWorkspacesResponse.class);
+    }
+
+    /**
+     *更新第三方资源组独立容器网络配置
+     * @param req ModifyBillingResourceGroupContainerNetworkRequest
+     * @return ModifyBillingResourceGroupContainerNetworkResponse
+     * @throws TencentCloudSDKException
+     */
+    public ModifyBillingResourceGroupContainerNetworkResponse ModifyBillingResourceGroupContainerNetwork(ModifyBillingResourceGroupContainerNetworkRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "ModifyBillingResourceGroupContainerNetwork", ModifyBillingResourceGroupContainerNetworkResponse.class);
+    }
+
+    /**
+     *更新资源组可用模块
+     * @param req ModifyBillingResourceGroupEnableModelsRequest
+     * @return ModifyBillingResourceGroupEnableModelsResponse
+     * @throws TencentCloudSDKException
+     */
+    public ModifyBillingResourceGroupEnableModelsResponse ModifyBillingResourceGroupEnableModels(ModifyBillingResourceGroupEnableModelsRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "ModifyBillingResourceGroupEnableModels", ModifyBillingResourceGroupEnableModelsResponse.class);
+    }
+
+    /**
+     *更新是否热备资源组
+     * @param req ModifyBillingResourceGroupHotBackupRequest
+     * @return ModifyBillingResourceGroupHotBackupResponse
+     * @throws TencentCloudSDKException
+     */
+    public ModifyBillingResourceGroupHotBackupResponse ModifyBillingResourceGroupHotBackup(ModifyBillingResourceGroupHotBackupRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "ModifyBillingResourceGroupHotBackup", ModifyBillingResourceGroupHotBackupResponse.class);
+    }
+
+    /**
+     *更新资源组预设资源
+     * @param req ModifyBillingResourceGroupPresetResourceRequest
+     * @return ModifyBillingResourceGroupPresetResourceResponse
+     * @throws TencentCloudSDKException
+     */
+    public ModifyBillingResourceGroupPresetResourceResponse ModifyBillingResourceGroupPresetResource(ModifyBillingResourceGroupPresetResourceRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "ModifyBillingResourceGroupPresetResource", ModifyBillingResourceGroupPresetResourceResponse.class);
+    }
+
+    /**
+     *修改资源组配额
+     * @param req ModifyBillingResourceGroupQuotaRequest
+     * @return ModifyBillingResourceGroupQuotaResponse
+     * @throws TencentCloudSDKException
+     */
+    public ModifyBillingResourceGroupQuotaResponse ModifyBillingResourceGroupQuota(ModifyBillingResourceGroupQuotaRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "ModifyBillingResourceGroupQuota", ModifyBillingResourceGroupQuotaResponse.class);
+    }
+
+    /**
+     *更新资源组资源出借范围、调度策略、回收策略
+     * @param req ModifyBillingResourceGroupScheduleStrategyRequest
+     * @return ModifyBillingResourceGroupScheduleStrategyResponse
+     * @throws TencentCloudSDKException
+     */
+    public ModifyBillingResourceGroupScheduleStrategyResponse ModifyBillingResourceGroupScheduleStrategy(ModifyBillingResourceGroupScheduleStrategyRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "ModifyBillingResourceGroupScheduleStrategy", ModifyBillingResourceGroupScheduleStrategyResponse.class);
+    }
+
+    /**
+     *修改资源组空间内编辑开关
+     * @param req ModifyBillingResourceGroupSpaceEditEnabledRequest
+     * @return ModifyBillingResourceGroupSpaceEditEnabledResponse
+     * @throws TencentCloudSDKException
+     */
+    public ModifyBillingResourceGroupSpaceEditEnabledResponse ModifyBillingResourceGroupSpaceEditEnabled(ModifyBillingResourceGroupSpaceEditEnabledRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "ModifyBillingResourceGroupSpaceEditEnabled", ModifyBillingResourceGroupSpaceEditEnabledResponse.class);
+    }
+
+    /**
      *编辑待评测模型服务配置；按供应商编辑与单独编辑模型互斥，Supplier 与 ModelInfo 必须且只能填写一个
      * @param req ModifyEvaluationModelInfoRequest
      * @return ModifyEvaluationModelInfoResponse
@@ -2263,6 +2474,17 @@ X-TC-ProjectId: 123456
     public PushTrainingMetricsResponse PushTrainingMetrics(PushTrainingMetricsRequest req) throws TencentCloudSDKException{
         req.setSkipSign(false);
         return this.internalRequest(req, "PushTrainingMetrics", PushTrainingMetricsResponse.class);
+    }
+
+    /**
+     *释放按量计费的纳管节点
+     * @param req ReleaseBillingPostpaidSWInstancesRequest
+     * @return ReleaseBillingPostpaidSWInstancesResponse
+     * @throws TencentCloudSDKException
+     */
+    public ReleaseBillingPostpaidSWInstancesResponse ReleaseBillingPostpaidSWInstances(ReleaseBillingPostpaidSWInstancesRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "ReleaseBillingPostpaidSWInstances", ReleaseBillingPostpaidSWInstancesResponse.class);
     }
 
     /**

@@ -32,6 +32,14 @@ public class StaffInfo extends AbstractModel {
     private String [] StaffIDs;
 
     /**
+    * 班次持续天数，仅 RotationType 为 custom 时生效，取值 1-365
+注意：此字段可能返回 null，表示取不到有效值。
+    */
+    @SerializedName("ShiftDays")
+    @Expose
+    private Long ShiftDays;
+
+    /**
      * Get 值班人员id组
 注意：此字段可能返回 null，表示取不到有效值。 
      * @return StaffIDs 值班人员id组
@@ -51,6 +59,26 @@ public class StaffInfo extends AbstractModel {
         this.StaffIDs = StaffIDs;
     }
 
+    /**
+     * Get 班次持续天数，仅 RotationType 为 custom 时生效，取值 1-365
+注意：此字段可能返回 null，表示取不到有效值。 
+     * @return ShiftDays 班次持续天数，仅 RotationType 为 custom 时生效，取值 1-365
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public Long getShiftDays() {
+        return this.ShiftDays;
+    }
+
+    /**
+     * Set 班次持续天数，仅 RotationType 为 custom 时生效，取值 1-365
+注意：此字段可能返回 null，表示取不到有效值。
+     * @param ShiftDays 班次持续天数，仅 RotationType 为 custom 时生效，取值 1-365
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public void setShiftDays(Long ShiftDays) {
+        this.ShiftDays = ShiftDays;
+    }
+
     public StaffInfo() {
     }
 
@@ -65,6 +93,9 @@ public class StaffInfo extends AbstractModel {
                 this.StaffIDs[i] = new String(source.StaffIDs[i]);
             }
         }
+        if (source.ShiftDays != null) {
+            this.ShiftDays = new Long(source.ShiftDays);
+        }
     }
 
 
@@ -73,6 +104,7 @@ public class StaffInfo extends AbstractModel {
      */
     public void toMap(HashMap<String, String> map, String prefix) {
         this.setParamArraySimple(map, prefix + "StaffIDs.", this.StaffIDs);
+        this.setParamSimple(map, prefix + "ShiftDays", this.ShiftDays);
 
     }
 }

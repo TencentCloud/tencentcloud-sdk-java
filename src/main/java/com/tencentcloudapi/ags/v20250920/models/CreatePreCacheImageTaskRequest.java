@@ -38,6 +38,13 @@ public class CreatePreCacheImageTaskRequest extends AbstractModel {
     private String ImageRegistryType;
 
     /**
+    * <p>镜像仓库配置</p>
+    */
+    @SerializedName("ImageRegistryConfig")
+    @Expose
+    private ImageRegistryConfig ImageRegistryConfig;
+
+    /**
     * <p>镜像预热类型</p><p>枚举值：</p><ul><li>image： 镜像预热</li><li>image_volume： 镜像卷预热</li></ul><p>默认值：image</p>
     */
     @SerializedName("PreCacheType")
@@ -81,6 +88,22 @@ public class CreatePreCacheImageTaskRequest extends AbstractModel {
      */
     public void setImageRegistryType(String ImageRegistryType) {
         this.ImageRegistryType = ImageRegistryType;
+    }
+
+    /**
+     * Get <p>镜像仓库配置</p> 
+     * @return ImageRegistryConfig <p>镜像仓库配置</p>
+     */
+    public ImageRegistryConfig getImageRegistryConfig() {
+        return this.ImageRegistryConfig;
+    }
+
+    /**
+     * Set <p>镜像仓库配置</p>
+     * @param ImageRegistryConfig <p>镜像仓库配置</p>
+     */
+    public void setImageRegistryConfig(ImageRegistryConfig ImageRegistryConfig) {
+        this.ImageRegistryConfig = ImageRegistryConfig;
     }
 
     /**
@@ -129,6 +152,9 @@ public class CreatePreCacheImageTaskRequest extends AbstractModel {
         if (source.ImageRegistryType != null) {
             this.ImageRegistryType = new String(source.ImageRegistryType);
         }
+        if (source.ImageRegistryConfig != null) {
+            this.ImageRegistryConfig = new ImageRegistryConfig(source.ImageRegistryConfig);
+        }
         if (source.PreCacheType != null) {
             this.PreCacheType = new String(source.PreCacheType);
         }
@@ -144,6 +170,7 @@ public class CreatePreCacheImageTaskRequest extends AbstractModel {
     public void toMap(HashMap<String, String> map, String prefix) {
         this.setParamSimple(map, prefix + "Image", this.Image);
         this.setParamSimple(map, prefix + "ImageRegistryType", this.ImageRegistryType);
+        this.setParamObj(map, prefix + "ImageRegistryConfig.", this.ImageRegistryConfig);
         this.setParamSimple(map, prefix + "PreCacheType", this.PreCacheType);
         this.setParamSimple(map, prefix + "IdleTTL", this.IdleTTL);
 

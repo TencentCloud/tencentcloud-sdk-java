@@ -101,6 +101,13 @@ public class CreateTaskVersionDsRequest extends AbstractModel {
     private String MissingInstanceStrategy;
 
     /**
+    * foreach 任务本次要提交的子任务ID。不传表示提交全部子任务（与历史行为一致）；空数组表示只提交父任务（start/end 恒定提交）
+    */
+    @SerializedName("SelectedSonTaskIds")
+    @Expose
+    private String [] SelectedSonTaskIds;
+
+    /**
      * Get <p>任务id</p> 
      * @return Task <p>任务id</p>
      */
@@ -276,6 +283,22 @@ public class CreateTaskVersionDsRequest extends AbstractModel {
         this.MissingInstanceStrategy = MissingInstanceStrategy;
     }
 
+    /**
+     * Get foreach 任务本次要提交的子任务ID。不传表示提交全部子任务（与历史行为一致）；空数组表示只提交父任务（start/end 恒定提交） 
+     * @return SelectedSonTaskIds foreach 任务本次要提交的子任务ID。不传表示提交全部子任务（与历史行为一致）；空数组表示只提交父任务（start/end 恒定提交）
+     */
+    public String [] getSelectedSonTaskIds() {
+        return this.SelectedSonTaskIds;
+    }
+
+    /**
+     * Set foreach 任务本次要提交的子任务ID。不传表示提交全部子任务（与历史行为一致）；空数组表示只提交父任务（start/end 恒定提交）
+     * @param SelectedSonTaskIds foreach 任务本次要提交的子任务ID。不传表示提交全部子任务（与历史行为一致）；空数组表示只提交父任务（start/end 恒定提交）
+     */
+    public void setSelectedSonTaskIds(String [] SelectedSonTaskIds) {
+        this.SelectedSonTaskIds = SelectedSonTaskIds;
+    }
+
     public CreateTaskVersionDsRequest() {
     }
 
@@ -320,6 +343,12 @@ public class CreateTaskVersionDsRequest extends AbstractModel {
         if (source.MissingInstanceStrategy != null) {
             this.MissingInstanceStrategy = new String(source.MissingInstanceStrategy);
         }
+        if (source.SelectedSonTaskIds != null) {
+            this.SelectedSonTaskIds = new String[source.SelectedSonTaskIds.length];
+            for (int i = 0; i < source.SelectedSonTaskIds.length; i++) {
+                this.SelectedSonTaskIds[i] = new String(source.SelectedSonTaskIds[i]);
+            }
+        }
     }
 
 
@@ -338,6 +367,7 @@ public class CreateTaskVersionDsRequest extends AbstractModel {
         this.setParamSimple(map, prefix + "EnableMakeUp", this.EnableMakeUp);
         this.setParamArraySimple(map, prefix + "AssignApprovalList.", this.AssignApprovalList);
         this.setParamSimple(map, prefix + "MissingInstanceStrategy", this.MissingInstanceStrategy);
+        this.setParamArraySimple(map, prefix + "SelectedSonTaskIds.", this.SelectedSonTaskIds);
 
     }
 }

@@ -96,6 +96,13 @@ public class TriggerWorkflowInfo extends AbstractModel {
     private String ExecuteUserUin;
 
     /**
+    * <p>工作流标签列表</p>
+    */
+    @SerializedName("WorkflowLabels")
+    @Expose
+    private WorkflowLabel [] WorkflowLabels;
+
+    /**
      * Get <p>工作流ID</p>
 注意：此字段可能返回 null，表示取不到有效值。 
      * @return WorkflowId <p>工作流ID</p>
@@ -275,6 +282,22 @@ public class TriggerWorkflowInfo extends AbstractModel {
         this.ExecuteUserUin = ExecuteUserUin;
     }
 
+    /**
+     * Get <p>工作流标签列表</p> 
+     * @return WorkflowLabels <p>工作流标签列表</p>
+     */
+    public WorkflowLabel [] getWorkflowLabels() {
+        return this.WorkflowLabels;
+    }
+
+    /**
+     * Set <p>工作流标签列表</p>
+     * @param WorkflowLabels <p>工作流标签列表</p>
+     */
+    public void setWorkflowLabels(WorkflowLabel [] WorkflowLabels) {
+        this.WorkflowLabels = WorkflowLabels;
+    }
+
     public TriggerWorkflowInfo() {
     }
 
@@ -310,6 +333,12 @@ public class TriggerWorkflowInfo extends AbstractModel {
         if (source.ExecuteUserUin != null) {
             this.ExecuteUserUin = new String(source.ExecuteUserUin);
         }
+        if (source.WorkflowLabels != null) {
+            this.WorkflowLabels = new WorkflowLabel[source.WorkflowLabels.length];
+            for (int i = 0; i < source.WorkflowLabels.length; i++) {
+                this.WorkflowLabels[i] = new WorkflowLabel(source.WorkflowLabels[i]);
+            }
+        }
     }
 
 
@@ -326,6 +355,7 @@ public class TriggerWorkflowInfo extends AbstractModel {
         this.setParamSimple(map, prefix + "WorkflowDesc", this.WorkflowDesc);
         this.setParamSimple(map, prefix + "CreateUserUin", this.CreateUserUin);
         this.setParamSimple(map, prefix + "ExecuteUserUin", this.ExecuteUserUin);
+        this.setParamArrayObj(map, prefix + "WorkflowLabels.", this.WorkflowLabels);
 
     }
 }

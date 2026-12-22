@@ -24,125 +24,116 @@ import java.util.HashMap;
 public class CreateAudioModerationSyncTaskResponse extends AbstractModel {
 
     /**
-    * 请求接口时传入的数据标识
+    * <p>请求接口时传入的数据标识</p>
     */
     @SerializedName("DataId")
     @Expose
     private String DataId;
 
     /**
-    * 文件名称，可以由英文字母、数字、下划线、-、@#组成，不超过64个字符
-注意：此字段可能返回 null，表示取不到有效值。
+    * <p>文件名称，可以由英文字母、数字、下划线、-、@#组成，不超过64个字符</p>
     */
     @SerializedName("Name")
     @Expose
     private String Name;
 
     /**
-    * Biztype为策略的具体的编号，用于接口调度，在内容安全控制台中可配置。不同Biztype关联不同的业务场景与识别能力策略，调用前请确认正确的Biztype。Biztype仅为数字、字母与下划线的组合，长度为3-32个字符；调用时不传入Biztype代表采用默认的识别策略。
+    * <p>Biztype为策略的具体的编号，用于接口调度，在内容安全控制台中可配置。不同Biztype关联不同的业务场景与识别能力策略，调用前请确认正确的Biztype。Biztype仅为数字、字母与下划线的组合，长度为3-32个字符；调用时不传入Biztype代表采用默认的识别策略。</p>
     */
     @SerializedName("BizType")
     @Expose
     private String BizType;
 
     /**
-    * 智能审核服务对于内容违规类型的等级，可选值：
-Pass 建议通过；
-Reveiw 建议复审；
-Block 建议屏蔽；
-注意：此字段可能返回 null，表示取不到有效值。
+    * <p>智能审核服务对于内容违规类型的等级，可选值：<br>Pass 建议通过；<br>Review 建议复审；<br>Block 建议屏蔽；</p>
     */
     @SerializedName("Suggestion")
     @Expose
     private String Suggestion;
 
     /**
-    * 智能审核服务对于内容违规类型的判断，详见返回值列表
-如：Label：Porn（色情）；
-注意：此字段可能返回 null，表示取不到有效值。
+    * <p>智能审核服务对于内容违规类型的判断，详见返回值列表<br>如：Label：Porn（色情）；</p>
     */
     @SerializedName("Label")
     @Expose
     private String Label;
 
     /**
-    * 音频文本，备注：这里的文本最大只返回前1000个字符
-注意：此字段可能返回 null，表示取不到有效值。
+    * <p>音频文本，备注：这里的文本最大只返回前1000个字符</p>
     */
     @SerializedName("AsrText")
     @Expose
     private String AsrText;
 
     /**
-    * 音频中对话内容审核结果；
-注意：此字段可能返回 null，表示取不到有效值。
+    * <p>音频中对话内容审核结果；</p>
     */
     @SerializedName("TextResults")
     @Expose
     private TextResult [] TextResults;
 
     /**
-    * 音频中低俗内容审核结果；
-注意：此字段可能返回 null，表示取不到有效值。
+    * <p>音频中低俗内容审核结果；</p>
     */
     @SerializedName("MoanResults")
     @Expose
     private MoanResult [] MoanResults;
 
     /**
-    * 该字段用于返回当前标签（Lable）下的二级标签。
-注意：此字段可能返回null，表示取不到有效值。
-注意：此字段可能返回 null，表示取不到有效值。
+    * <p>该字段用于返回当前标签（Lable）下的二级标签。</p>
     */
     @SerializedName("SubLabel")
     @Expose
     private String SubLabel;
 
     /**
-    * 该字段用于返回音频小语种检测的详细审核结果。具体结果内容请参见AudioResultDetailLanguageResult数据结构的细节描述。
-注意：此字段可能返回 null，表示取不到有效值。
+    * <p>该字段用于返回音频小语种检测的详细审核结果。具体结果内容请参见AudioResultDetailLanguageResult数据结构的细节描述。</p>
     */
     @SerializedName("LanguageResults")
     @Expose
     private AudioResultDetailLanguageResult [] LanguageResults;
 
     /**
-    * 音频中说话人识别返回结果；
-注意：此字段可能返回 null，表示取不到有效值。
+    * <p>音频中说话人识别返回结果；</p>
     */
     @SerializedName("SpeakerResults")
     @Expose
     private AudioResultDetailSpeakerResult [] SpeakerResults;
 
     /**
-    * 识别类标签结果信息列表
-注意：此字段可能返回 null，表示取不到有效值。
+    * <p>识别类标签结果信息列表</p>
     */
     @SerializedName("RecognitionResults")
     @Expose
     private RecognitionResult [] RecognitionResults;
 
     /**
-    * 识别音频时长，单位为毫秒；
-注意：此字段可能返回 null，表示取不到有效值。
+    * <p>识别音频时长，单位为毫秒；</p>
     */
     @SerializedName("Duration")
     @Expose
     private String Duration;
 
     /**
-    * 是否命中(0:否, 1: 是)
+    * <p>是否命中(0:否, 1: 是)</p>
     */
     @SerializedName("HitFlag")
     @Expose
     private Long HitFlag;
 
     /**
-    * 得分
+    * <p>得分</p>
     */
     @SerializedName("Score")
     @Expose
     private Long Score;
+
+    /**
+    * <p>三级标签</p>
+    */
+    @SerializedName("SubTag")
+    @Expose
+    private String SubTag;
 
     /**
     * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
@@ -152,307 +143,259 @@ Block 建议屏蔽；
     private String RequestId;
 
     /**
-     * Get 请求接口时传入的数据标识 
-     * @return DataId 请求接口时传入的数据标识
+     * Get <p>请求接口时传入的数据标识</p> 
+     * @return DataId <p>请求接口时传入的数据标识</p>
      */
     public String getDataId() {
         return this.DataId;
     }
 
     /**
-     * Set 请求接口时传入的数据标识
-     * @param DataId 请求接口时传入的数据标识
+     * Set <p>请求接口时传入的数据标识</p>
+     * @param DataId <p>请求接口时传入的数据标识</p>
      */
     public void setDataId(String DataId) {
         this.DataId = DataId;
     }
 
     /**
-     * Get 文件名称，可以由英文字母、数字、下划线、-、@#组成，不超过64个字符
-注意：此字段可能返回 null，表示取不到有效值。 
-     * @return Name 文件名称，可以由英文字母、数字、下划线、-、@#组成，不超过64个字符
-注意：此字段可能返回 null，表示取不到有效值。
+     * Get <p>文件名称，可以由英文字母、数字、下划线、-、@#组成，不超过64个字符</p> 
+     * @return Name <p>文件名称，可以由英文字母、数字、下划线、-、@#组成，不超过64个字符</p>
      */
     public String getName() {
         return this.Name;
     }
 
     /**
-     * Set 文件名称，可以由英文字母、数字、下划线、-、@#组成，不超过64个字符
-注意：此字段可能返回 null，表示取不到有效值。
-     * @param Name 文件名称，可以由英文字母、数字、下划线、-、@#组成，不超过64个字符
-注意：此字段可能返回 null，表示取不到有效值。
+     * Set <p>文件名称，可以由英文字母、数字、下划线、-、@#组成，不超过64个字符</p>
+     * @param Name <p>文件名称，可以由英文字母、数字、下划线、-、@#组成，不超过64个字符</p>
      */
     public void setName(String Name) {
         this.Name = Name;
     }
 
     /**
-     * Get Biztype为策略的具体的编号，用于接口调度，在内容安全控制台中可配置。不同Biztype关联不同的业务场景与识别能力策略，调用前请确认正确的Biztype。Biztype仅为数字、字母与下划线的组合，长度为3-32个字符；调用时不传入Biztype代表采用默认的识别策略。 
-     * @return BizType Biztype为策略的具体的编号，用于接口调度，在内容安全控制台中可配置。不同Biztype关联不同的业务场景与识别能力策略，调用前请确认正确的Biztype。Biztype仅为数字、字母与下划线的组合，长度为3-32个字符；调用时不传入Biztype代表采用默认的识别策略。
+     * Get <p>Biztype为策略的具体的编号，用于接口调度，在内容安全控制台中可配置。不同Biztype关联不同的业务场景与识别能力策略，调用前请确认正确的Biztype。Biztype仅为数字、字母与下划线的组合，长度为3-32个字符；调用时不传入Biztype代表采用默认的识别策略。</p> 
+     * @return BizType <p>Biztype为策略的具体的编号，用于接口调度，在内容安全控制台中可配置。不同Biztype关联不同的业务场景与识别能力策略，调用前请确认正确的Biztype。Biztype仅为数字、字母与下划线的组合，长度为3-32个字符；调用时不传入Biztype代表采用默认的识别策略。</p>
      */
     public String getBizType() {
         return this.BizType;
     }
 
     /**
-     * Set Biztype为策略的具体的编号，用于接口调度，在内容安全控制台中可配置。不同Biztype关联不同的业务场景与识别能力策略，调用前请确认正确的Biztype。Biztype仅为数字、字母与下划线的组合，长度为3-32个字符；调用时不传入Biztype代表采用默认的识别策略。
-     * @param BizType Biztype为策略的具体的编号，用于接口调度，在内容安全控制台中可配置。不同Biztype关联不同的业务场景与识别能力策略，调用前请确认正确的Biztype。Biztype仅为数字、字母与下划线的组合，长度为3-32个字符；调用时不传入Biztype代表采用默认的识别策略。
+     * Set <p>Biztype为策略的具体的编号，用于接口调度，在内容安全控制台中可配置。不同Biztype关联不同的业务场景与识别能力策略，调用前请确认正确的Biztype。Biztype仅为数字、字母与下划线的组合，长度为3-32个字符；调用时不传入Biztype代表采用默认的识别策略。</p>
+     * @param BizType <p>Biztype为策略的具体的编号，用于接口调度，在内容安全控制台中可配置。不同Biztype关联不同的业务场景与识别能力策略，调用前请确认正确的Biztype。Biztype仅为数字、字母与下划线的组合，长度为3-32个字符；调用时不传入Biztype代表采用默认的识别策略。</p>
      */
     public void setBizType(String BizType) {
         this.BizType = BizType;
     }
 
     /**
-     * Get 智能审核服务对于内容违规类型的等级，可选值：
-Pass 建议通过；
-Reveiw 建议复审；
-Block 建议屏蔽；
-注意：此字段可能返回 null，表示取不到有效值。 
-     * @return Suggestion 智能审核服务对于内容违规类型的等级，可选值：
-Pass 建议通过；
-Reveiw 建议复审；
-Block 建议屏蔽；
-注意：此字段可能返回 null，表示取不到有效值。
+     * Get <p>智能审核服务对于内容违规类型的等级，可选值：<br>Pass 建议通过；<br>Review 建议复审；<br>Block 建议屏蔽；</p> 
+     * @return Suggestion <p>智能审核服务对于内容违规类型的等级，可选值：<br>Pass 建议通过；<br>Review 建议复审；<br>Block 建议屏蔽；</p>
      */
     public String getSuggestion() {
         return this.Suggestion;
     }
 
     /**
-     * Set 智能审核服务对于内容违规类型的等级，可选值：
-Pass 建议通过；
-Reveiw 建议复审；
-Block 建议屏蔽；
-注意：此字段可能返回 null，表示取不到有效值。
-     * @param Suggestion 智能审核服务对于内容违规类型的等级，可选值：
-Pass 建议通过；
-Reveiw 建议复审；
-Block 建议屏蔽；
-注意：此字段可能返回 null，表示取不到有效值。
+     * Set <p>智能审核服务对于内容违规类型的等级，可选值：<br>Pass 建议通过；<br>Review 建议复审；<br>Block 建议屏蔽；</p>
+     * @param Suggestion <p>智能审核服务对于内容违规类型的等级，可选值：<br>Pass 建议通过；<br>Review 建议复审；<br>Block 建议屏蔽；</p>
      */
     public void setSuggestion(String Suggestion) {
         this.Suggestion = Suggestion;
     }
 
     /**
-     * Get 智能审核服务对于内容违规类型的判断，详见返回值列表
-如：Label：Porn（色情）；
-注意：此字段可能返回 null，表示取不到有效值。 
-     * @return Label 智能审核服务对于内容违规类型的判断，详见返回值列表
-如：Label：Porn（色情）；
-注意：此字段可能返回 null，表示取不到有效值。
+     * Get <p>智能审核服务对于内容违规类型的判断，详见返回值列表<br>如：Label：Porn（色情）；</p> 
+     * @return Label <p>智能审核服务对于内容违规类型的判断，详见返回值列表<br>如：Label：Porn（色情）；</p>
      */
     public String getLabel() {
         return this.Label;
     }
 
     /**
-     * Set 智能审核服务对于内容违规类型的判断，详见返回值列表
-如：Label：Porn（色情）；
-注意：此字段可能返回 null，表示取不到有效值。
-     * @param Label 智能审核服务对于内容违规类型的判断，详见返回值列表
-如：Label：Porn（色情）；
-注意：此字段可能返回 null，表示取不到有效值。
+     * Set <p>智能审核服务对于内容违规类型的判断，详见返回值列表<br>如：Label：Porn（色情）；</p>
+     * @param Label <p>智能审核服务对于内容违规类型的判断，详见返回值列表<br>如：Label：Porn（色情）；</p>
      */
     public void setLabel(String Label) {
         this.Label = Label;
     }
 
     /**
-     * Get 音频文本，备注：这里的文本最大只返回前1000个字符
-注意：此字段可能返回 null，表示取不到有效值。 
-     * @return AsrText 音频文本，备注：这里的文本最大只返回前1000个字符
-注意：此字段可能返回 null，表示取不到有效值。
+     * Get <p>音频文本，备注：这里的文本最大只返回前1000个字符</p> 
+     * @return AsrText <p>音频文本，备注：这里的文本最大只返回前1000个字符</p>
      */
     public String getAsrText() {
         return this.AsrText;
     }
 
     /**
-     * Set 音频文本，备注：这里的文本最大只返回前1000个字符
-注意：此字段可能返回 null，表示取不到有效值。
-     * @param AsrText 音频文本，备注：这里的文本最大只返回前1000个字符
-注意：此字段可能返回 null，表示取不到有效值。
+     * Set <p>音频文本，备注：这里的文本最大只返回前1000个字符</p>
+     * @param AsrText <p>音频文本，备注：这里的文本最大只返回前1000个字符</p>
      */
     public void setAsrText(String AsrText) {
         this.AsrText = AsrText;
     }
 
     /**
-     * Get 音频中对话内容审核结果；
-注意：此字段可能返回 null，表示取不到有效值。 
-     * @return TextResults 音频中对话内容审核结果；
-注意：此字段可能返回 null，表示取不到有效值。
+     * Get <p>音频中对话内容审核结果；</p> 
+     * @return TextResults <p>音频中对话内容审核结果；</p>
      */
     public TextResult [] getTextResults() {
         return this.TextResults;
     }
 
     /**
-     * Set 音频中对话内容审核结果；
-注意：此字段可能返回 null，表示取不到有效值。
-     * @param TextResults 音频中对话内容审核结果；
-注意：此字段可能返回 null，表示取不到有效值。
+     * Set <p>音频中对话内容审核结果；</p>
+     * @param TextResults <p>音频中对话内容审核结果；</p>
      */
     public void setTextResults(TextResult [] TextResults) {
         this.TextResults = TextResults;
     }
 
     /**
-     * Get 音频中低俗内容审核结果；
-注意：此字段可能返回 null，表示取不到有效值。 
-     * @return MoanResults 音频中低俗内容审核结果；
-注意：此字段可能返回 null，表示取不到有效值。
+     * Get <p>音频中低俗内容审核结果；</p> 
+     * @return MoanResults <p>音频中低俗内容审核结果；</p>
      */
     public MoanResult [] getMoanResults() {
         return this.MoanResults;
     }
 
     /**
-     * Set 音频中低俗内容审核结果；
-注意：此字段可能返回 null，表示取不到有效值。
-     * @param MoanResults 音频中低俗内容审核结果；
-注意：此字段可能返回 null，表示取不到有效值。
+     * Set <p>音频中低俗内容审核结果；</p>
+     * @param MoanResults <p>音频中低俗内容审核结果；</p>
      */
     public void setMoanResults(MoanResult [] MoanResults) {
         this.MoanResults = MoanResults;
     }
 
     /**
-     * Get 该字段用于返回当前标签（Lable）下的二级标签。
-注意：此字段可能返回null，表示取不到有效值。
-注意：此字段可能返回 null，表示取不到有效值。 
-     * @return SubLabel 该字段用于返回当前标签（Lable）下的二级标签。
-注意：此字段可能返回null，表示取不到有效值。
-注意：此字段可能返回 null，表示取不到有效值。
+     * Get <p>该字段用于返回当前标签（Lable）下的二级标签。</p> 
+     * @return SubLabel <p>该字段用于返回当前标签（Lable）下的二级标签。</p>
      */
     public String getSubLabel() {
         return this.SubLabel;
     }
 
     /**
-     * Set 该字段用于返回当前标签（Lable）下的二级标签。
-注意：此字段可能返回null，表示取不到有效值。
-注意：此字段可能返回 null，表示取不到有效值。
-     * @param SubLabel 该字段用于返回当前标签（Lable）下的二级标签。
-注意：此字段可能返回null，表示取不到有效值。
-注意：此字段可能返回 null，表示取不到有效值。
+     * Set <p>该字段用于返回当前标签（Lable）下的二级标签。</p>
+     * @param SubLabel <p>该字段用于返回当前标签（Lable）下的二级标签。</p>
      */
     public void setSubLabel(String SubLabel) {
         this.SubLabel = SubLabel;
     }
 
     /**
-     * Get 该字段用于返回音频小语种检测的详细审核结果。具体结果内容请参见AudioResultDetailLanguageResult数据结构的细节描述。
-注意：此字段可能返回 null，表示取不到有效值。 
-     * @return LanguageResults 该字段用于返回音频小语种检测的详细审核结果。具体结果内容请参见AudioResultDetailLanguageResult数据结构的细节描述。
-注意：此字段可能返回 null，表示取不到有效值。
+     * Get <p>该字段用于返回音频小语种检测的详细审核结果。具体结果内容请参见AudioResultDetailLanguageResult数据结构的细节描述。</p> 
+     * @return LanguageResults <p>该字段用于返回音频小语种检测的详细审核结果。具体结果内容请参见AudioResultDetailLanguageResult数据结构的细节描述。</p>
      */
     public AudioResultDetailLanguageResult [] getLanguageResults() {
         return this.LanguageResults;
     }
 
     /**
-     * Set 该字段用于返回音频小语种检测的详细审核结果。具体结果内容请参见AudioResultDetailLanguageResult数据结构的细节描述。
-注意：此字段可能返回 null，表示取不到有效值。
-     * @param LanguageResults 该字段用于返回音频小语种检测的详细审核结果。具体结果内容请参见AudioResultDetailLanguageResult数据结构的细节描述。
-注意：此字段可能返回 null，表示取不到有效值。
+     * Set <p>该字段用于返回音频小语种检测的详细审核结果。具体结果内容请参见AudioResultDetailLanguageResult数据结构的细节描述。</p>
+     * @param LanguageResults <p>该字段用于返回音频小语种检测的详细审核结果。具体结果内容请参见AudioResultDetailLanguageResult数据结构的细节描述。</p>
      */
     public void setLanguageResults(AudioResultDetailLanguageResult [] LanguageResults) {
         this.LanguageResults = LanguageResults;
     }
 
     /**
-     * Get 音频中说话人识别返回结果；
-注意：此字段可能返回 null，表示取不到有效值。 
-     * @return SpeakerResults 音频中说话人识别返回结果；
-注意：此字段可能返回 null，表示取不到有效值。
+     * Get <p>音频中说话人识别返回结果；</p> 
+     * @return SpeakerResults <p>音频中说话人识别返回结果；</p>
      */
     public AudioResultDetailSpeakerResult [] getSpeakerResults() {
         return this.SpeakerResults;
     }
 
     /**
-     * Set 音频中说话人识别返回结果；
-注意：此字段可能返回 null，表示取不到有效值。
-     * @param SpeakerResults 音频中说话人识别返回结果；
-注意：此字段可能返回 null，表示取不到有效值。
+     * Set <p>音频中说话人识别返回结果；</p>
+     * @param SpeakerResults <p>音频中说话人识别返回结果；</p>
      */
     public void setSpeakerResults(AudioResultDetailSpeakerResult [] SpeakerResults) {
         this.SpeakerResults = SpeakerResults;
     }
 
     /**
-     * Get 识别类标签结果信息列表
-注意：此字段可能返回 null，表示取不到有效值。 
-     * @return RecognitionResults 识别类标签结果信息列表
-注意：此字段可能返回 null，表示取不到有效值。
+     * Get <p>识别类标签结果信息列表</p> 
+     * @return RecognitionResults <p>识别类标签结果信息列表</p>
      */
     public RecognitionResult [] getRecognitionResults() {
         return this.RecognitionResults;
     }
 
     /**
-     * Set 识别类标签结果信息列表
-注意：此字段可能返回 null，表示取不到有效值。
-     * @param RecognitionResults 识别类标签结果信息列表
-注意：此字段可能返回 null，表示取不到有效值。
+     * Set <p>识别类标签结果信息列表</p>
+     * @param RecognitionResults <p>识别类标签结果信息列表</p>
      */
     public void setRecognitionResults(RecognitionResult [] RecognitionResults) {
         this.RecognitionResults = RecognitionResults;
     }
 
     /**
-     * Get 识别音频时长，单位为毫秒；
-注意：此字段可能返回 null，表示取不到有效值。 
-     * @return Duration 识别音频时长，单位为毫秒；
-注意：此字段可能返回 null，表示取不到有效值。
+     * Get <p>识别音频时长，单位为毫秒；</p> 
+     * @return Duration <p>识别音频时长，单位为毫秒；</p>
      */
     public String getDuration() {
         return this.Duration;
     }
 
     /**
-     * Set 识别音频时长，单位为毫秒；
-注意：此字段可能返回 null，表示取不到有效值。
-     * @param Duration 识别音频时长，单位为毫秒；
-注意：此字段可能返回 null，表示取不到有效值。
+     * Set <p>识别音频时长，单位为毫秒；</p>
+     * @param Duration <p>识别音频时长，单位为毫秒；</p>
      */
     public void setDuration(String Duration) {
         this.Duration = Duration;
     }
 
     /**
-     * Get 是否命中(0:否, 1: 是) 
-     * @return HitFlag 是否命中(0:否, 1: 是)
+     * Get <p>是否命中(0:否, 1: 是)</p> 
+     * @return HitFlag <p>是否命中(0:否, 1: 是)</p>
      */
     public Long getHitFlag() {
         return this.HitFlag;
     }
 
     /**
-     * Set 是否命中(0:否, 1: 是)
-     * @param HitFlag 是否命中(0:否, 1: 是)
+     * Set <p>是否命中(0:否, 1: 是)</p>
+     * @param HitFlag <p>是否命中(0:否, 1: 是)</p>
      */
     public void setHitFlag(Long HitFlag) {
         this.HitFlag = HitFlag;
     }
 
     /**
-     * Get 得分 
-     * @return Score 得分
+     * Get <p>得分</p> 
+     * @return Score <p>得分</p>
      */
     public Long getScore() {
         return this.Score;
     }
 
     /**
-     * Set 得分
-     * @param Score 得分
+     * Set <p>得分</p>
+     * @param Score <p>得分</p>
      */
     public void setScore(Long Score) {
         this.Score = Score;
+    }
+
+    /**
+     * Get <p>三级标签</p> 
+     * @return SubTag <p>三级标签</p>
+     */
+    public String getSubTag() {
+        return this.SubTag;
+    }
+
+    /**
+     * Set <p>三级标签</p>
+     * @param SubTag <p>三级标签</p>
+     */
+    public void setSubTag(String SubTag) {
+        this.SubTag = SubTag;
     }
 
     /**
@@ -539,6 +482,9 @@ Block 建议屏蔽；
         if (source.Score != null) {
             this.Score = new Long(source.Score);
         }
+        if (source.SubTag != null) {
+            this.SubTag = new String(source.SubTag);
+        }
         if (source.RequestId != null) {
             this.RequestId = new String(source.RequestId);
         }
@@ -564,6 +510,7 @@ Block 建议屏蔽；
         this.setParamSimple(map, prefix + "Duration", this.Duration);
         this.setParamSimple(map, prefix + "HitFlag", this.HitFlag);
         this.setParamSimple(map, prefix + "Score", this.Score);
+        this.setParamSimple(map, prefix + "SubTag", this.SubTag);
         this.setParamSimple(map, prefix + "RequestId", this.RequestId);
 
     }

@@ -241,6 +241,13 @@ public class CreateOrganizationAuthUrlRequest extends AbstractModel {
     private Boolean BizLicenseSame;
 
     /**
+    * <p>指定企业认证时超管（经办人）的实名认证方式，支持多选:<br>注： 数组的第一位表示默认认证方式，如果失败会让用户选择设置的认证方式</p><p><img src="https://qcloudimg.tencent-cloud.cn/raw/afd9aae15cbb94f9e6096f2080d4c403.png" alt="image"></p><p>枚举值：</p><ul><li>1： 人脸认证</li><li>11：  微信授权认证（仅微信小程序端支持）</li><li>3： 运营商三要素，需到运营商处比对手机号实名信息（名字、手机号、证件号）校验一致才能成功进行实名认证。（如果是港澳台客户，不支持该参数）</li></ul>
+    */
+    @SerializedName("AdminVerifyTypes")
+    @Expose
+    private Long [] AdminVerifyTypes;
+
+    /**
      * Get <p>操作人信息</p> 
      * @return Operator <p>操作人信息</p>
      */
@@ -736,6 +743,22 @@ public class CreateOrganizationAuthUrlRequest extends AbstractModel {
         this.BizLicenseSame = BizLicenseSame;
     }
 
+    /**
+     * Get <p>指定企业认证时超管（经办人）的实名认证方式，支持多选:<br>注： 数组的第一位表示默认认证方式，如果失败会让用户选择设置的认证方式</p><p><img src="https://qcloudimg.tencent-cloud.cn/raw/afd9aae15cbb94f9e6096f2080d4c403.png" alt="image"></p><p>枚举值：</p><ul><li>1： 人脸认证</li><li>11：  微信授权认证（仅微信小程序端支持）</li><li>3： 运营商三要素，需到运营商处比对手机号实名信息（名字、手机号、证件号）校验一致才能成功进行实名认证。（如果是港澳台客户，不支持该参数）</li></ul> 
+     * @return AdminVerifyTypes <p>指定企业认证时超管（经办人）的实名认证方式，支持多选:<br>注： 数组的第一位表示默认认证方式，如果失败会让用户选择设置的认证方式</p><p><img src="https://qcloudimg.tencent-cloud.cn/raw/afd9aae15cbb94f9e6096f2080d4c403.png" alt="image"></p><p>枚举值：</p><ul><li>1： 人脸认证</li><li>11：  微信授权认证（仅微信小程序端支持）</li><li>3： 运营商三要素，需到运营商处比对手机号实名信息（名字、手机号、证件号）校验一致才能成功进行实名认证。（如果是港澳台客户，不支持该参数）</li></ul>
+     */
+    public Long [] getAdminVerifyTypes() {
+        return this.AdminVerifyTypes;
+    }
+
+    /**
+     * Set <p>指定企业认证时超管（经办人）的实名认证方式，支持多选:<br>注： 数组的第一位表示默认认证方式，如果失败会让用户选择设置的认证方式</p><p><img src="https://qcloudimg.tencent-cloud.cn/raw/afd9aae15cbb94f9e6096f2080d4c403.png" alt="image"></p><p>枚举值：</p><ul><li>1： 人脸认证</li><li>11：  微信授权认证（仅微信小程序端支持）</li><li>3： 运营商三要素，需到运营商处比对手机号实名信息（名字、手机号、证件号）校验一致才能成功进行实名认证。（如果是港澳台客户，不支持该参数）</li></ul>
+     * @param AdminVerifyTypes <p>指定企业认证时超管（经办人）的实名认证方式，支持多选:<br>注： 数组的第一位表示默认认证方式，如果失败会让用户选择设置的认证方式</p><p><img src="https://qcloudimg.tencent-cloud.cn/raw/afd9aae15cbb94f9e6096f2080d4c403.png" alt="image"></p><p>枚举值：</p><ul><li>1： 人脸认证</li><li>11：  微信授权认证（仅微信小程序端支持）</li><li>3： 运营商三要素，需到运营商处比对手机号实名信息（名字、手机号、证件号）校验一致才能成功进行实名认证。（如果是港澳台客户，不支持该参数）</li></ul>
+     */
+    public void setAdminVerifyTypes(Long [] AdminVerifyTypes) {
+        this.AdminVerifyTypes = AdminVerifyTypes;
+    }
+
     public CreateOrganizationAuthUrlRequest() {
     }
 
@@ -852,6 +875,12 @@ public class CreateOrganizationAuthUrlRequest extends AbstractModel {
         if (source.BizLicenseSame != null) {
             this.BizLicenseSame = new Boolean(source.BizLicenseSame);
         }
+        if (source.AdminVerifyTypes != null) {
+            this.AdminVerifyTypes = new Long[source.AdminVerifyTypes.length];
+            for (int i = 0; i < source.AdminVerifyTypes.length; i++) {
+                this.AdminVerifyTypes[i] = new Long(source.AdminVerifyTypes[i]);
+            }
+        }
     }
 
 
@@ -890,6 +919,7 @@ public class CreateOrganizationAuthUrlRequest extends AbstractModel {
         this.setParamSimple(map, prefix + "HideBizLicense", this.HideBizLicense);
         this.setParamSimple(map, prefix + "AddressSame", this.AddressSame);
         this.setParamSimple(map, prefix + "BizLicenseSame", this.BizLicenseSame);
+        this.setParamArraySimple(map, prefix + "AdminVerifyTypes.", this.AdminVerifyTypes);
 
     }
 }

@@ -24,14 +24,14 @@ import java.util.HashMap;
 public class RegisterInfo extends AbstractModel {
 
     /**
-    * 法人姓名
+    * <p>法人姓名</p>
     */
     @SerializedName("LegalName")
     @Expose
     private String LegalName;
 
     /**
-    * 社会统一信用代码
+    * <p>社会统一信用代码</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("Uscc")
@@ -39,98 +39,81 @@ public class RegisterInfo extends AbstractModel {
     private String Uscc;
 
     /**
-    * 社会统一信用代码
+    * <p>社会统一信用代码</p>
     */
     @SerializedName("UnifiedSocialCreditCode")
     @Expose
     private String UnifiedSocialCreditCode;
 
     /**
-    * 组织机构企业注册地址。 请确认该企业注册地址与企业营业执照中注册的地址一致。
+    * <p>组织机构企业注册地址。 请确认该企业注册地址与企业营业执照中注册的地址一致。</p>
     */
     @SerializedName("OrganizationAddress")
     @Expose
     private String OrganizationAddress;
 
     /**
-    * 指定企业认证的授权方式 支持多选:
-
-<ul>
-<li><strong>2</strong>: 法人授权方式</li>
-<li><strong>5</strong>: 授权书+对公打款方式</li>
-</ul>
+    * <p>指定企业认证的授权方式 支持多选:</p><ul><li><strong>2</strong>: 法人授权方式</li><li><strong>5</strong>: 授权书+对公打款方式</li></ul>
     */
     @SerializedName("AuthorizationTypes")
     @Expose
     private Long [] AuthorizationTypes;
 
     /**
-    * 指定企业认证的授权方式:
-
-<ul>
-<li><strong>2</strong>: 法人授权方式</li>
-<li><strong>5</strong>: 授权书+对公打款方式</li>
-</ul>
+    * <p>指定企业认证的授权方式:</p><ul><li><strong>2</strong>: 法人授权方式</li><li><strong>5</strong>: 授权书+对公打款方式</li></ul>
     */
     @SerializedName("AuthorizationType")
     @Expose
     private Long AuthorizationType;
 
     /**
-    * 指定企业认证的授权方式 支持多选:
-
-<ul>
-<li><strong>1</strong>: 上传营业执照</li>
-<li><strong>2</strong>: 腾讯云快速认证</li>
-<li><strong>3</strong>: 腾讯商户号授权<font color="red">（仅支持小程序端）</font></li>
-</ul>
+    * <p>指定企业认证的授权方式 支持多选:</p><ul><li><strong>1</strong>: 上传营业执照</li><li><strong>2</strong>: 腾讯云快速认证</li><li><strong>3</strong>: 腾讯商户号授权<font color="red">（仅支持小程序端）</font></li></ul>
     */
     @SerializedName("AuthorizationMethods")
     @Expose
     private Long [] AuthorizationMethods;
 
     /**
-    * 企业证照类型：
-
-USCC :(默认)工商组织营业执照
-PRACTICELICENSEOFMEDICALINSTITUTION :医疗机构执业许可证
-CLINICFILLINGCERTIFICATE:诊所备案证
+    * <p>企业证照类型：</p><p>USCC :(默认)工商组织营业执照<br>PRACTICELICENSEOFMEDICALINSTITUTION :医疗机构执业许可证<br>CLINICFILLINGCERTIFICATE:诊所备案证</p>
     */
     @SerializedName("OrganizationIdCardType")
     @Expose
     private String OrganizationIdCardType;
 
     /**
-    * 企业创建时候的个性化参数。
-其中，包括一下内容：
-LegalNameSame  是否可以编辑法人。
-UnifiedSocialCreditCodeSame  是否可以编辑证件号码。
-OrganizationIdCardTypeSame  是否可以更改证照类型。
+    * <p>企业创建时候的个性化参数。<br>其中，包括一下内容：<br>LegalNameSame  是否可以编辑法人。<br>UnifiedSocialCreditCodeSame  是否可以编辑证件号码。<br>OrganizationIdCardTypeSame  是否可以更改证照类型。</p>
     */
     @SerializedName("RegisterInfoOption")
     @Expose
     private RegisterInfoOption RegisterInfoOption;
 
     /**
-     * Get 法人姓名 
-     * @return LegalName 法人姓名
+    * <p>指定企业认证时超管（经办人）的实名认证方式，支持多选:<br>注： 数组的第一位表示默认认证方式，如果失败会让用户选择设置的认证方式</p><p><img src="https://qcloudimg.tencent-cloud.cn/raw/afd9aae15cbb94f9e6096f2080d4c403.png" alt="image"></p><p>枚举值：</p><ul><li>1： 人脸认证</li><li>11：  微信授权认证（仅微信小程序端支持）</li><li>3： 运营商三要素，需到运营商处比对手机号实名信息（名字、手机号、证件号）校验一致才能成功进行实名认证。（如果是港澳台客户，不支持该参数）</li></ul>
+    */
+    @SerializedName("AdminVerifyTypes")
+    @Expose
+    private Long [] AdminVerifyTypes;
+
+    /**
+     * Get <p>法人姓名</p> 
+     * @return LegalName <p>法人姓名</p>
      */
     public String getLegalName() {
         return this.LegalName;
     }
 
     /**
-     * Set 法人姓名
-     * @param LegalName 法人姓名
+     * Set <p>法人姓名</p>
+     * @param LegalName <p>法人姓名</p>
      */
     public void setLegalName(String LegalName) {
         this.LegalName = LegalName;
     }
 
     /**
-     * Get 社会统一信用代码
+     * Get <p>社会统一信用代码</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return Uscc 社会统一信用代码
+     * @return Uscc <p>社会统一信用代码</p>
 注意：此字段可能返回 null，表示取不到有效值。
      * @deprecated
      */
@@ -140,9 +123,9 @@ OrganizationIdCardTypeSame  是否可以更改证照类型。
     }
 
     /**
-     * Set 社会统一信用代码
+     * Set <p>社会统一信用代码</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param Uscc 社会统一信用代码
+     * @param Uscc <p>社会统一信用代码</p>
 注意：此字段可能返回 null，表示取不到有效值。
      * @deprecated
      */
@@ -152,86 +135,56 @@ OrganizationIdCardTypeSame  是否可以更改证照类型。
     }
 
     /**
-     * Get 社会统一信用代码 
-     * @return UnifiedSocialCreditCode 社会统一信用代码
+     * Get <p>社会统一信用代码</p> 
+     * @return UnifiedSocialCreditCode <p>社会统一信用代码</p>
      */
     public String getUnifiedSocialCreditCode() {
         return this.UnifiedSocialCreditCode;
     }
 
     /**
-     * Set 社会统一信用代码
-     * @param UnifiedSocialCreditCode 社会统一信用代码
+     * Set <p>社会统一信用代码</p>
+     * @param UnifiedSocialCreditCode <p>社会统一信用代码</p>
      */
     public void setUnifiedSocialCreditCode(String UnifiedSocialCreditCode) {
         this.UnifiedSocialCreditCode = UnifiedSocialCreditCode;
     }
 
     /**
-     * Get 组织机构企业注册地址。 请确认该企业注册地址与企业营业执照中注册的地址一致。 
-     * @return OrganizationAddress 组织机构企业注册地址。 请确认该企业注册地址与企业营业执照中注册的地址一致。
+     * Get <p>组织机构企业注册地址。 请确认该企业注册地址与企业营业执照中注册的地址一致。</p> 
+     * @return OrganizationAddress <p>组织机构企业注册地址。 请确认该企业注册地址与企业营业执照中注册的地址一致。</p>
      */
     public String getOrganizationAddress() {
         return this.OrganizationAddress;
     }
 
     /**
-     * Set 组织机构企业注册地址。 请确认该企业注册地址与企业营业执照中注册的地址一致。
-     * @param OrganizationAddress 组织机构企业注册地址。 请确认该企业注册地址与企业营业执照中注册的地址一致。
+     * Set <p>组织机构企业注册地址。 请确认该企业注册地址与企业营业执照中注册的地址一致。</p>
+     * @param OrganizationAddress <p>组织机构企业注册地址。 请确认该企业注册地址与企业营业执照中注册的地址一致。</p>
      */
     public void setOrganizationAddress(String OrganizationAddress) {
         this.OrganizationAddress = OrganizationAddress;
     }
 
     /**
-     * Get 指定企业认证的授权方式 支持多选:
-
-<ul>
-<li><strong>2</strong>: 法人授权方式</li>
-<li><strong>5</strong>: 授权书+对公打款方式</li>
-</ul> 
-     * @return AuthorizationTypes 指定企业认证的授权方式 支持多选:
-
-<ul>
-<li><strong>2</strong>: 法人授权方式</li>
-<li><strong>5</strong>: 授权书+对公打款方式</li>
-</ul>
+     * Get <p>指定企业认证的授权方式 支持多选:</p><ul><li><strong>2</strong>: 法人授权方式</li><li><strong>5</strong>: 授权书+对公打款方式</li></ul> 
+     * @return AuthorizationTypes <p>指定企业认证的授权方式 支持多选:</p><ul><li><strong>2</strong>: 法人授权方式</li><li><strong>5</strong>: 授权书+对公打款方式</li></ul>
      */
     public Long [] getAuthorizationTypes() {
         return this.AuthorizationTypes;
     }
 
     /**
-     * Set 指定企业认证的授权方式 支持多选:
-
-<ul>
-<li><strong>2</strong>: 法人授权方式</li>
-<li><strong>5</strong>: 授权书+对公打款方式</li>
-</ul>
-     * @param AuthorizationTypes 指定企业认证的授权方式 支持多选:
-
-<ul>
-<li><strong>2</strong>: 法人授权方式</li>
-<li><strong>5</strong>: 授权书+对公打款方式</li>
-</ul>
+     * Set <p>指定企业认证的授权方式 支持多选:</p><ul><li><strong>2</strong>: 法人授权方式</li><li><strong>5</strong>: 授权书+对公打款方式</li></ul>
+     * @param AuthorizationTypes <p>指定企业认证的授权方式 支持多选:</p><ul><li><strong>2</strong>: 法人授权方式</li><li><strong>5</strong>: 授权书+对公打款方式</li></ul>
      */
     public void setAuthorizationTypes(Long [] AuthorizationTypes) {
         this.AuthorizationTypes = AuthorizationTypes;
     }
 
     /**
-     * Get 指定企业认证的授权方式:
-
-<ul>
-<li><strong>2</strong>: 法人授权方式</li>
-<li><strong>5</strong>: 授权书+对公打款方式</li>
-</ul> 
-     * @return AuthorizationType 指定企业认证的授权方式:
-
-<ul>
-<li><strong>2</strong>: 法人授权方式</li>
-<li><strong>5</strong>: 授权书+对公打款方式</li>
-</ul>
+     * Get <p>指定企业认证的授权方式:</p><ul><li><strong>2</strong>: 法人授权方式</li><li><strong>5</strong>: 授权书+对公打款方式</li></ul> 
+     * @return AuthorizationType <p>指定企业认证的授权方式:</p><ul><li><strong>2</strong>: 法人授权方式</li><li><strong>5</strong>: 授权书+对公打款方式</li></ul>
      * @deprecated
      */
     @Deprecated
@@ -240,18 +193,8 @@ OrganizationIdCardTypeSame  是否可以更改证照类型。
     }
 
     /**
-     * Set 指定企业认证的授权方式:
-
-<ul>
-<li><strong>2</strong>: 法人授权方式</li>
-<li><strong>5</strong>: 授权书+对公打款方式</li>
-</ul>
-     * @param AuthorizationType 指定企业认证的授权方式:
-
-<ul>
-<li><strong>2</strong>: 法人授权方式</li>
-<li><strong>5</strong>: 授权书+对公打款方式</li>
-</ul>
+     * Set <p>指定企业认证的授权方式:</p><ul><li><strong>2</strong>: 法人授权方式</li><li><strong>5</strong>: 授权书+对公打款方式</li></ul>
+     * @param AuthorizationType <p>指定企业认证的授权方式:</p><ul><li><strong>2</strong>: 法人授权方式</li><li><strong>5</strong>: 授权书+对公打款方式</li></ul>
      * @deprecated
      */
     @Deprecated
@@ -260,107 +203,67 @@ OrganizationIdCardTypeSame  是否可以更改证照类型。
     }
 
     /**
-     * Get 指定企业认证的授权方式 支持多选:
-
-<ul>
-<li><strong>1</strong>: 上传营业执照</li>
-<li><strong>2</strong>: 腾讯云快速认证</li>
-<li><strong>3</strong>: 腾讯商户号授权<font color="red">（仅支持小程序端）</font></li>
-</ul> 
-     * @return AuthorizationMethods 指定企业认证的授权方式 支持多选:
-
-<ul>
-<li><strong>1</strong>: 上传营业执照</li>
-<li><strong>2</strong>: 腾讯云快速认证</li>
-<li><strong>3</strong>: 腾讯商户号授权<font color="red">（仅支持小程序端）</font></li>
-</ul>
+     * Get <p>指定企业认证的授权方式 支持多选:</p><ul><li><strong>1</strong>: 上传营业执照</li><li><strong>2</strong>: 腾讯云快速认证</li><li><strong>3</strong>: 腾讯商户号授权<font color="red">（仅支持小程序端）</font></li></ul> 
+     * @return AuthorizationMethods <p>指定企业认证的授权方式 支持多选:</p><ul><li><strong>1</strong>: 上传营业执照</li><li><strong>2</strong>: 腾讯云快速认证</li><li><strong>3</strong>: 腾讯商户号授权<font color="red">（仅支持小程序端）</font></li></ul>
      */
     public Long [] getAuthorizationMethods() {
         return this.AuthorizationMethods;
     }
 
     /**
-     * Set 指定企业认证的授权方式 支持多选:
-
-<ul>
-<li><strong>1</strong>: 上传营业执照</li>
-<li><strong>2</strong>: 腾讯云快速认证</li>
-<li><strong>3</strong>: 腾讯商户号授权<font color="red">（仅支持小程序端）</font></li>
-</ul>
-     * @param AuthorizationMethods 指定企业认证的授权方式 支持多选:
-
-<ul>
-<li><strong>1</strong>: 上传营业执照</li>
-<li><strong>2</strong>: 腾讯云快速认证</li>
-<li><strong>3</strong>: 腾讯商户号授权<font color="red">（仅支持小程序端）</font></li>
-</ul>
+     * Set <p>指定企业认证的授权方式 支持多选:</p><ul><li><strong>1</strong>: 上传营业执照</li><li><strong>2</strong>: 腾讯云快速认证</li><li><strong>3</strong>: 腾讯商户号授权<font color="red">（仅支持小程序端）</font></li></ul>
+     * @param AuthorizationMethods <p>指定企业认证的授权方式 支持多选:</p><ul><li><strong>1</strong>: 上传营业执照</li><li><strong>2</strong>: 腾讯云快速认证</li><li><strong>3</strong>: 腾讯商户号授权<font color="red">（仅支持小程序端）</font></li></ul>
      */
     public void setAuthorizationMethods(Long [] AuthorizationMethods) {
         this.AuthorizationMethods = AuthorizationMethods;
     }
 
     /**
-     * Get 企业证照类型：
-
-USCC :(默认)工商组织营业执照
-PRACTICELICENSEOFMEDICALINSTITUTION :医疗机构执业许可证
-CLINICFILLINGCERTIFICATE:诊所备案证 
-     * @return OrganizationIdCardType 企业证照类型：
-
-USCC :(默认)工商组织营业执照
-PRACTICELICENSEOFMEDICALINSTITUTION :医疗机构执业许可证
-CLINICFILLINGCERTIFICATE:诊所备案证
+     * Get <p>企业证照类型：</p><p>USCC :(默认)工商组织营业执照<br>PRACTICELICENSEOFMEDICALINSTITUTION :医疗机构执业许可证<br>CLINICFILLINGCERTIFICATE:诊所备案证</p> 
+     * @return OrganizationIdCardType <p>企业证照类型：</p><p>USCC :(默认)工商组织营业执照<br>PRACTICELICENSEOFMEDICALINSTITUTION :医疗机构执业许可证<br>CLINICFILLINGCERTIFICATE:诊所备案证</p>
      */
     public String getOrganizationIdCardType() {
         return this.OrganizationIdCardType;
     }
 
     /**
-     * Set 企业证照类型：
-
-USCC :(默认)工商组织营业执照
-PRACTICELICENSEOFMEDICALINSTITUTION :医疗机构执业许可证
-CLINICFILLINGCERTIFICATE:诊所备案证
-     * @param OrganizationIdCardType 企业证照类型：
-
-USCC :(默认)工商组织营业执照
-PRACTICELICENSEOFMEDICALINSTITUTION :医疗机构执业许可证
-CLINICFILLINGCERTIFICATE:诊所备案证
+     * Set <p>企业证照类型：</p><p>USCC :(默认)工商组织营业执照<br>PRACTICELICENSEOFMEDICALINSTITUTION :医疗机构执业许可证<br>CLINICFILLINGCERTIFICATE:诊所备案证</p>
+     * @param OrganizationIdCardType <p>企业证照类型：</p><p>USCC :(默认)工商组织营业执照<br>PRACTICELICENSEOFMEDICALINSTITUTION :医疗机构执业许可证<br>CLINICFILLINGCERTIFICATE:诊所备案证</p>
      */
     public void setOrganizationIdCardType(String OrganizationIdCardType) {
         this.OrganizationIdCardType = OrganizationIdCardType;
     }
 
     /**
-     * Get 企业创建时候的个性化参数。
-其中，包括一下内容：
-LegalNameSame  是否可以编辑法人。
-UnifiedSocialCreditCodeSame  是否可以编辑证件号码。
-OrganizationIdCardTypeSame  是否可以更改证照类型。 
-     * @return RegisterInfoOption 企业创建时候的个性化参数。
-其中，包括一下内容：
-LegalNameSame  是否可以编辑法人。
-UnifiedSocialCreditCodeSame  是否可以编辑证件号码。
-OrganizationIdCardTypeSame  是否可以更改证照类型。
+     * Get <p>企业创建时候的个性化参数。<br>其中，包括一下内容：<br>LegalNameSame  是否可以编辑法人。<br>UnifiedSocialCreditCodeSame  是否可以编辑证件号码。<br>OrganizationIdCardTypeSame  是否可以更改证照类型。</p> 
+     * @return RegisterInfoOption <p>企业创建时候的个性化参数。<br>其中，包括一下内容：<br>LegalNameSame  是否可以编辑法人。<br>UnifiedSocialCreditCodeSame  是否可以编辑证件号码。<br>OrganizationIdCardTypeSame  是否可以更改证照类型。</p>
      */
     public RegisterInfoOption getRegisterInfoOption() {
         return this.RegisterInfoOption;
     }
 
     /**
-     * Set 企业创建时候的个性化参数。
-其中，包括一下内容：
-LegalNameSame  是否可以编辑法人。
-UnifiedSocialCreditCodeSame  是否可以编辑证件号码。
-OrganizationIdCardTypeSame  是否可以更改证照类型。
-     * @param RegisterInfoOption 企业创建时候的个性化参数。
-其中，包括一下内容：
-LegalNameSame  是否可以编辑法人。
-UnifiedSocialCreditCodeSame  是否可以编辑证件号码。
-OrganizationIdCardTypeSame  是否可以更改证照类型。
+     * Set <p>企业创建时候的个性化参数。<br>其中，包括一下内容：<br>LegalNameSame  是否可以编辑法人。<br>UnifiedSocialCreditCodeSame  是否可以编辑证件号码。<br>OrganizationIdCardTypeSame  是否可以更改证照类型。</p>
+     * @param RegisterInfoOption <p>企业创建时候的个性化参数。<br>其中，包括一下内容：<br>LegalNameSame  是否可以编辑法人。<br>UnifiedSocialCreditCodeSame  是否可以编辑证件号码。<br>OrganizationIdCardTypeSame  是否可以更改证照类型。</p>
      */
     public void setRegisterInfoOption(RegisterInfoOption RegisterInfoOption) {
         this.RegisterInfoOption = RegisterInfoOption;
+    }
+
+    /**
+     * Get <p>指定企业认证时超管（经办人）的实名认证方式，支持多选:<br>注： 数组的第一位表示默认认证方式，如果失败会让用户选择设置的认证方式</p><p><img src="https://qcloudimg.tencent-cloud.cn/raw/afd9aae15cbb94f9e6096f2080d4c403.png" alt="image"></p><p>枚举值：</p><ul><li>1： 人脸认证</li><li>11：  微信授权认证（仅微信小程序端支持）</li><li>3： 运营商三要素，需到运营商处比对手机号实名信息（名字、手机号、证件号）校验一致才能成功进行实名认证。（如果是港澳台客户，不支持该参数）</li></ul> 
+     * @return AdminVerifyTypes <p>指定企业认证时超管（经办人）的实名认证方式，支持多选:<br>注： 数组的第一位表示默认认证方式，如果失败会让用户选择设置的认证方式</p><p><img src="https://qcloudimg.tencent-cloud.cn/raw/afd9aae15cbb94f9e6096f2080d4c403.png" alt="image"></p><p>枚举值：</p><ul><li>1： 人脸认证</li><li>11：  微信授权认证（仅微信小程序端支持）</li><li>3： 运营商三要素，需到运营商处比对手机号实名信息（名字、手机号、证件号）校验一致才能成功进行实名认证。（如果是港澳台客户，不支持该参数）</li></ul>
+     */
+    public Long [] getAdminVerifyTypes() {
+        return this.AdminVerifyTypes;
+    }
+
+    /**
+     * Set <p>指定企业认证时超管（经办人）的实名认证方式，支持多选:<br>注： 数组的第一位表示默认认证方式，如果失败会让用户选择设置的认证方式</p><p><img src="https://qcloudimg.tencent-cloud.cn/raw/afd9aae15cbb94f9e6096f2080d4c403.png" alt="image"></p><p>枚举值：</p><ul><li>1： 人脸认证</li><li>11：  微信授权认证（仅微信小程序端支持）</li><li>3： 运营商三要素，需到运营商处比对手机号实名信息（名字、手机号、证件号）校验一致才能成功进行实名认证。（如果是港澳台客户，不支持该参数）</li></ul>
+     * @param AdminVerifyTypes <p>指定企业认证时超管（经办人）的实名认证方式，支持多选:<br>注： 数组的第一位表示默认认证方式，如果失败会让用户选择设置的认证方式</p><p><img src="https://qcloudimg.tencent-cloud.cn/raw/afd9aae15cbb94f9e6096f2080d4c403.png" alt="image"></p><p>枚举值：</p><ul><li>1： 人脸认证</li><li>11：  微信授权认证（仅微信小程序端支持）</li><li>3： 运营商三要素，需到运营商处比对手机号实名信息（名字、手机号、证件号）校验一致才能成功进行实名认证。（如果是港澳台客户，不支持该参数）</li></ul>
+     */
+    public void setAdminVerifyTypes(Long [] AdminVerifyTypes) {
+        this.AdminVerifyTypes = AdminVerifyTypes;
     }
 
     public RegisterInfo() {
@@ -404,6 +307,12 @@ OrganizationIdCardTypeSame  是否可以更改证照类型。
         if (source.RegisterInfoOption != null) {
             this.RegisterInfoOption = new RegisterInfoOption(source.RegisterInfoOption);
         }
+        if (source.AdminVerifyTypes != null) {
+            this.AdminVerifyTypes = new Long[source.AdminVerifyTypes.length];
+            for (int i = 0; i < source.AdminVerifyTypes.length; i++) {
+                this.AdminVerifyTypes[i] = new Long(source.AdminVerifyTypes[i]);
+            }
+        }
     }
 
 
@@ -420,6 +329,7 @@ OrganizationIdCardTypeSame  是否可以更改证照类型。
         this.setParamArraySimple(map, prefix + "AuthorizationMethods.", this.AuthorizationMethods);
         this.setParamSimple(map, prefix + "OrganizationIdCardType", this.OrganizationIdCardType);
         this.setParamObj(map, prefix + "RegisterInfoOption.", this.RegisterInfoOption);
+        this.setParamArraySimple(map, prefix + "AdminVerifyTypes.", this.AdminVerifyTypes);
 
     }
 }

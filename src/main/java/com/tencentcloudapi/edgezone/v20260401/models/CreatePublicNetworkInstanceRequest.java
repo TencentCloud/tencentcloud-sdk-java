@@ -80,6 +80,27 @@ public class CreatePublicNetworkInstanceRequest extends AbstractModel {
     private String InstanceType;
 
     /**
+    * <p>OSPF Area ID，十进制整数。下发时转成点分格式（如 100 → 0.0.0.100），用于 OSPFv2/OSPFv3 接口的 area 配置</p>
+    */
+    @SerializedName("OspfAreaId")
+    @Expose
+    private Long OspfAreaId;
+
+    /**
+    * <p>OSPF hello 报文间隔（秒）。dead 间隔不单独入参，由它派生：dead = hello × 10</p><p>默认值：1</p>
+    */
+    @SerializedName("OspfHelloInterval")
+    @Expose
+    private Long OspfHelloInterval;
+
+    /**
+    * <p>OSPF 接口 MD5 认证密码</p><p>入参限制：只能用于 OSPF 模式，可打印非空白 ASCII（码值 33 到 126），不能含空格和 &lt; &gt; &amp; &#39; &quot;  空字符串在 OSPF 模式内视同未设置</p>
+    */
+    @SerializedName("OspfMd5Password")
+    @Expose
+    private String OspfMd5Password;
+
+    /**
      * Get <p>可用区</p> 
      * @return ZoneId <p>可用区</p>
      */
@@ -207,6 +228,54 @@ public class CreatePublicNetworkInstanceRequest extends AbstractModel {
         this.InstanceType = InstanceType;
     }
 
+    /**
+     * Get <p>OSPF Area ID，十进制整数。下发时转成点分格式（如 100 → 0.0.0.100），用于 OSPFv2/OSPFv3 接口的 area 配置</p> 
+     * @return OspfAreaId <p>OSPF Area ID，十进制整数。下发时转成点分格式（如 100 → 0.0.0.100），用于 OSPFv2/OSPFv3 接口的 area 配置</p>
+     */
+    public Long getOspfAreaId() {
+        return this.OspfAreaId;
+    }
+
+    /**
+     * Set <p>OSPF Area ID，十进制整数。下发时转成点分格式（如 100 → 0.0.0.100），用于 OSPFv2/OSPFv3 接口的 area 配置</p>
+     * @param OspfAreaId <p>OSPF Area ID，十进制整数。下发时转成点分格式（如 100 → 0.0.0.100），用于 OSPFv2/OSPFv3 接口的 area 配置</p>
+     */
+    public void setOspfAreaId(Long OspfAreaId) {
+        this.OspfAreaId = OspfAreaId;
+    }
+
+    /**
+     * Get <p>OSPF hello 报文间隔（秒）。dead 间隔不单独入参，由它派生：dead = hello × 10</p><p>默认值：1</p> 
+     * @return OspfHelloInterval <p>OSPF hello 报文间隔（秒）。dead 间隔不单独入参，由它派生：dead = hello × 10</p><p>默认值：1</p>
+     */
+    public Long getOspfHelloInterval() {
+        return this.OspfHelloInterval;
+    }
+
+    /**
+     * Set <p>OSPF hello 报文间隔（秒）。dead 间隔不单独入参，由它派生：dead = hello × 10</p><p>默认值：1</p>
+     * @param OspfHelloInterval <p>OSPF hello 报文间隔（秒）。dead 间隔不单独入参，由它派生：dead = hello × 10</p><p>默认值：1</p>
+     */
+    public void setOspfHelloInterval(Long OspfHelloInterval) {
+        this.OspfHelloInterval = OspfHelloInterval;
+    }
+
+    /**
+     * Get <p>OSPF 接口 MD5 认证密码</p><p>入参限制：只能用于 OSPF 模式，可打印非空白 ASCII（码值 33 到 126），不能含空格和 &lt; &gt; &amp; &#39; &quot;  空字符串在 OSPF 模式内视同未设置</p> 
+     * @return OspfMd5Password <p>OSPF 接口 MD5 认证密码</p><p>入参限制：只能用于 OSPF 模式，可打印非空白 ASCII（码值 33 到 126），不能含空格和 &lt; &gt; &amp; &#39; &quot;  空字符串在 OSPF 模式内视同未设置</p>
+     */
+    public String getOspfMd5Password() {
+        return this.OspfMd5Password;
+    }
+
+    /**
+     * Set <p>OSPF 接口 MD5 认证密码</p><p>入参限制：只能用于 OSPF 模式，可打印非空白 ASCII（码值 33 到 126），不能含空格和 &lt; &gt; &amp; &#39; &quot;  空字符串在 OSPF 模式内视同未设置</p>
+     * @param OspfMd5Password <p>OSPF 接口 MD5 认证密码</p><p>入参限制：只能用于 OSPF 模式，可打印非空白 ASCII（码值 33 到 126），不能含空格和 &lt; &gt; &amp; &#39; &quot;  空字符串在 OSPF 模式内视同未设置</p>
+     */
+    public void setOspfMd5Password(String OspfMd5Password) {
+        this.OspfMd5Password = OspfMd5Password;
+    }
+
     public CreatePublicNetworkInstanceRequest() {
     }
 
@@ -239,6 +308,15 @@ public class CreatePublicNetworkInstanceRequest extends AbstractModel {
         if (source.InstanceType != null) {
             this.InstanceType = new String(source.InstanceType);
         }
+        if (source.OspfAreaId != null) {
+            this.OspfAreaId = new Long(source.OspfAreaId);
+        }
+        if (source.OspfHelloInterval != null) {
+            this.OspfHelloInterval = new Long(source.OspfHelloInterval);
+        }
+        if (source.OspfMd5Password != null) {
+            this.OspfMd5Password = new String(source.OspfMd5Password);
+        }
     }
 
 
@@ -254,6 +332,9 @@ public class CreatePublicNetworkInstanceRequest extends AbstractModel {
         this.setParamSimple(map, prefix + "BgpAsNumber", this.BgpAsNumber);
         this.setParamSimple(map, prefix + "BgpPassword", this.BgpPassword);
         this.setParamSimple(map, prefix + "InstanceType", this.InstanceType);
+        this.setParamSimple(map, prefix + "OspfAreaId", this.OspfAreaId);
+        this.setParamSimple(map, prefix + "OspfHelloInterval", this.OspfHelloInterval);
+        this.setParamSimple(map, prefix + "OspfMd5Password", this.OspfMd5Password);
 
     }
 }

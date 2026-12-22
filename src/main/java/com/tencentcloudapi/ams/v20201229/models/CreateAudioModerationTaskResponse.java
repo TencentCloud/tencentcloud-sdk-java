@@ -24,7 +24,7 @@ import java.util.HashMap;
 public class CreateAudioModerationTaskResponse extends AbstractModel {
 
     /**
-    * 该字段用于返回任务创建的结果，具体输出内容请参见TaskResult数据结构的详细描述。
+    * <p>该字段用于返回任务创建的结果，具体输出内容请参见TaskResult数据结构的详细描述。</p>
     */
     @SerializedName("Results")
     @Expose
@@ -38,16 +38,16 @@ public class CreateAudioModerationTaskResponse extends AbstractModel {
     private String RequestId;
 
     /**
-     * Get 该字段用于返回任务创建的结果，具体输出内容请参见TaskResult数据结构的详细描述。 
-     * @return Results 该字段用于返回任务创建的结果，具体输出内容请参见TaskResult数据结构的详细描述。
+     * Get <p>该字段用于返回任务创建的结果，具体输出内容请参见TaskResult数据结构的详细描述。</p> 
+     * @return Results <p>该字段用于返回任务创建的结果，具体输出内容请参见TaskResult数据结构的详细描述。</p>
      */
     public TaskResult [] getResults() {
         return this.Results;
     }
 
     /**
-     * Set 该字段用于返回任务创建的结果，具体输出内容请参见TaskResult数据结构的详细描述。
-     * @param Results 该字段用于返回任务创建的结果，具体输出内容请参见TaskResult数据结构的详细描述。
+     * Set <p>该字段用于返回任务创建的结果，具体输出内容请参见TaskResult数据结构的详细描述。</p>
+     * @param Results <p>该字段用于返回任务创建的结果，具体输出内容请参见TaskResult数据结构的详细描述。</p>
      */
     public void setResults(TaskResult [] Results) {
         this.Results = Results;

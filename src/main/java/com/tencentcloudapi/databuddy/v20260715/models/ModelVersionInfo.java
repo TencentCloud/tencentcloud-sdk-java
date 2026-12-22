@@ -24,253 +24,253 @@ import java.util.HashMap;
 public class ModelVersionInfo extends AbstractModel {
 
     /**
-    * 版本号
+    * <p>版本号</p>
     */
     @SerializedName("Version")
     @Expose
     private String Version;
 
     /**
-    * 模型版本uri
+    * <p>模型版本uri</p>
     */
     @SerializedName("Uri")
     @Expose
     private String Uri;
 
     /**
-    * 描述信息
+    * <p>描述信息</p>
     */
     @SerializedName("Comment")
     @Expose
     private String Comment;
 
     /**
-    * 扩展参数
+    * <p>扩展参数</p>
     */
     @SerializedName("Properties")
     @Expose
     private KVPair [] Properties;
 
     /**
-    * 别名
+    * <p>别名</p>
     */
     @SerializedName("Aliases")
     @Expose
     private String [] Aliases;
 
     /**
-    * 审计信息
+    * <p>审计信息</p>
     */
     @SerializedName("Audit")
     @Expose
     private Audit Audit;
 
     /**
-    * Catalog Name
+    * <p>数据目录名</p>
     */
     @SerializedName("CatalogName")
     @Expose
     private String CatalogName;
 
     /**
-    * Schema Name
+    * <p>Schema名</p>
     */
     @SerializedName("SchemaName")
     @Expose
     private String SchemaName;
 
     /**
-    * Model Name
+    * <p>模型名字</p>
     */
     @SerializedName("ModelName")
     @Expose
     private String ModelName;
 
     /**
-    * 标签列表
+    * <p>标签列表</p>
     */
     @SerializedName("Tags")
     @Expose
     private AssetTagVote [] Tags;
 
     /**
-    * 资产全局唯一ID
+    * <p>资产全局唯一ID</p>
     */
     @SerializedName("AssetGuid")
     @Expose
     private String AssetGuid;
 
     /**
-     * Get 版本号 
-     * @return Version 版本号
+     * Get <p>版本号</p> 
+     * @return Version <p>版本号</p>
      */
     public String getVersion() {
         return this.Version;
     }
 
     /**
-     * Set 版本号
-     * @param Version 版本号
+     * Set <p>版本号</p>
+     * @param Version <p>版本号</p>
      */
     public void setVersion(String Version) {
         this.Version = Version;
     }
 
     /**
-     * Get 模型版本uri 
-     * @return Uri 模型版本uri
+     * Get <p>模型版本uri</p> 
+     * @return Uri <p>模型版本uri</p>
      */
     public String getUri() {
         return this.Uri;
     }
 
     /**
-     * Set 模型版本uri
-     * @param Uri 模型版本uri
+     * Set <p>模型版本uri</p>
+     * @param Uri <p>模型版本uri</p>
      */
     public void setUri(String Uri) {
         this.Uri = Uri;
     }
 
     /**
-     * Get 描述信息 
-     * @return Comment 描述信息
+     * Get <p>描述信息</p> 
+     * @return Comment <p>描述信息</p>
      */
     public String getComment() {
         return this.Comment;
     }
 
     /**
-     * Set 描述信息
-     * @param Comment 描述信息
+     * Set <p>描述信息</p>
+     * @param Comment <p>描述信息</p>
      */
     public void setComment(String Comment) {
         this.Comment = Comment;
     }
 
     /**
-     * Get 扩展参数 
-     * @return Properties 扩展参数
+     * Get <p>扩展参数</p> 
+     * @return Properties <p>扩展参数</p>
      */
     public KVPair [] getProperties() {
         return this.Properties;
     }
 
     /**
-     * Set 扩展参数
-     * @param Properties 扩展参数
+     * Set <p>扩展参数</p>
+     * @param Properties <p>扩展参数</p>
      */
     public void setProperties(KVPair [] Properties) {
         this.Properties = Properties;
     }
 
     /**
-     * Get 别名 
-     * @return Aliases 别名
+     * Get <p>别名</p> 
+     * @return Aliases <p>别名</p>
      */
     public String [] getAliases() {
         return this.Aliases;
     }
 
     /**
-     * Set 别名
-     * @param Aliases 别名
+     * Set <p>别名</p>
+     * @param Aliases <p>别名</p>
      */
     public void setAliases(String [] Aliases) {
         this.Aliases = Aliases;
     }
 
     /**
-     * Get 审计信息 
-     * @return Audit 审计信息
+     * Get <p>审计信息</p> 
+     * @return Audit <p>审计信息</p>
      */
     public Audit getAudit() {
         return this.Audit;
     }
 
     /**
-     * Set 审计信息
-     * @param Audit 审计信息
+     * Set <p>审计信息</p>
+     * @param Audit <p>审计信息</p>
      */
     public void setAudit(Audit Audit) {
         this.Audit = Audit;
     }
 
     /**
-     * Get Catalog Name 
-     * @return CatalogName Catalog Name
+     * Get <p>数据目录名</p> 
+     * @return CatalogName <p>数据目录名</p>
      */
     public String getCatalogName() {
         return this.CatalogName;
     }
 
     /**
-     * Set Catalog Name
-     * @param CatalogName Catalog Name
+     * Set <p>数据目录名</p>
+     * @param CatalogName <p>数据目录名</p>
      */
     public void setCatalogName(String CatalogName) {
         this.CatalogName = CatalogName;
     }
 
     /**
-     * Get Schema Name 
-     * @return SchemaName Schema Name
+     * Get <p>Schema名</p> 
+     * @return SchemaName <p>Schema名</p>
      */
     public String getSchemaName() {
         return this.SchemaName;
     }
 
     /**
-     * Set Schema Name
-     * @param SchemaName Schema Name
+     * Set <p>Schema名</p>
+     * @param SchemaName <p>Schema名</p>
      */
     public void setSchemaName(String SchemaName) {
         this.SchemaName = SchemaName;
     }
 
     /**
-     * Get Model Name 
-     * @return ModelName Model Name
+     * Get <p>模型名字</p> 
+     * @return ModelName <p>模型名字</p>
      */
     public String getModelName() {
         return this.ModelName;
     }
 
     /**
-     * Set Model Name
-     * @param ModelName Model Name
+     * Set <p>模型名字</p>
+     * @param ModelName <p>模型名字</p>
      */
     public void setModelName(String ModelName) {
         this.ModelName = ModelName;
     }
 
     /**
-     * Get 标签列表 
-     * @return Tags 标签列表
+     * Get <p>标签列表</p> 
+     * @return Tags <p>标签列表</p>
      */
     public AssetTagVote [] getTags() {
         return this.Tags;
     }
 
     /**
-     * Set 标签列表
-     * @param Tags 标签列表
+     * Set <p>标签列表</p>
+     * @param Tags <p>标签列表</p>
      */
     public void setTags(AssetTagVote [] Tags) {
         this.Tags = Tags;
     }
 
     /**
-     * Get 资产全局唯一ID 
-     * @return AssetGuid 资产全局唯一ID
+     * Get <p>资产全局唯一ID</p> 
+     * @return AssetGuid <p>资产全局唯一ID</p>
      */
     public String getAssetGuid() {
         return this.AssetGuid;
     }
 
     /**
-     * Set 资产全局唯一ID
-     * @param AssetGuid 资产全局唯一ID
+     * Set <p>资产全局唯一ID</p>
+     * @param AssetGuid <p>资产全局唯一ID</p>
      */
     public void setAssetGuid(String AssetGuid) {
         this.AssetGuid = AssetGuid;

@@ -39,6 +39,17 @@ public class TbaasClient extends AbstractClient{
     }
 
     /**
+     *为联盟成员分配组织
+     * @param req AllocateGrouptoMemberRequest
+     * @return AllocateGrouptoMemberResponse
+     * @throws TencentCloudSDKException
+     */
+    public AllocateGrouptoMemberResponse AllocateGrouptoMember(AllocateGrouptoMemberRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "AllocateGrouptoMember", AllocateGrouptoMemberResponse.class);
+    }
+
+    /**
      *批量申请长安链用户签名证书
      * @param req ApplyChainMakerBatchUserCertRequest
      * @return ApplyChainMakerBatchUserCertResponse
@@ -91,6 +102,17 @@ public class TbaasClient extends AbstractClient{
     public DownloadUserCertResponse DownloadUserCert(DownloadUserCertRequest req) throws TencentCloudSDKException{
         req.setSkipSign(false);
         return this.internalRequest(req, "DownloadUserCert", DownloadUserCertResponse.class);
+    }
+
+    /**
+     *导出跨域互联本地配置文件
+     * @param req ExportCrossRegionLocalConfigFileRequest
+     * @return ExportCrossRegionLocalConfigFileResponse
+     * @throws TencentCloudSDKException
+     */
+    public ExportCrossRegionLocalConfigFileResponse ExportCrossRegionLocalConfigFile(ExportCrossRegionLocalConfigFileRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "ExportCrossRegionLocalConfigFile", ExportCrossRegionLocalConfigFileResponse.class);
     }
 
     /**
@@ -157,6 +179,28 @@ public class TbaasClient extends AbstractClient{
     public GetTransactionDetailForUserResponse GetTransactionDetailForUser(GetTransactionDetailForUserRequest req) throws TencentCloudSDKException{
         req.setSkipSign(false);
         return this.internalRequest(req, "GetTransactionDetailForUser", GetTransactionDetailForUserResponse.class);
+    }
+
+    /**
+     *邀请联盟成员加入Fabric通道
+     * @param req InviteConsortiumMemberJoinFabricChannelRequest
+     * @return InviteConsortiumMemberJoinFabricChannelResponse
+     * @throws TencentCloudSDKException
+     */
+    public InviteConsortiumMemberJoinFabricChannelResponse InviteConsortiumMemberJoinFabricChannel(InviteConsortiumMemberJoinFabricChannelRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "InviteConsortiumMemberJoinFabricChannel", InviteConsortiumMemberJoinFabricChannelResponse.class);
+    }
+
+    /**
+     *邀请外部成员加入Fabric通道
+     * @param req InviteExternalMemberJoinFabricChannelRequest
+     * @return InviteExternalMemberJoinFabricChannelResponse
+     * @throws TencentCloudSDKException
+     */
+    public InviteExternalMemberJoinFabricChannelResponse InviteExternalMemberJoinFabricChannel(InviteExternalMemberJoinFabricChannelRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "InviteExternalMemberJoinFabricChannel", InviteExternalMemberJoinFabricChannelResponse.class);
     }
 
     /**

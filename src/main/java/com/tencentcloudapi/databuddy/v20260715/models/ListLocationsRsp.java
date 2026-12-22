@@ -52,6 +52,20 @@ public class ListLocationsRsp extends AbstractModel {
     private ListLocationItem [] Items;
 
     /**
+    * 当前页码，与请求 PageNumber 一致，从1开始；请求未设置时回填默认值1
+    */
+    @SerializedName("PageNumber")
+    @Expose
+    private Long PageNumber;
+
+    /**
+    * 当前页大小，与请求 PageSize 一致；请求未设置时回填默认值10
+    */
+    @SerializedName("PageSize")
+    @Expose
+    private Long PageSize;
+
+    /**
      * Get 存储位置详情列表（Deprecated: 请使用 Items，平铺含订阅状态；前端切换完成后移除） 
      * @return Locations 存储位置详情列表（Deprecated: 请使用 Items，平铺含订阅状态；前端切换完成后移除）
      */
@@ -115,6 +129,38 @@ public class ListLocationsRsp extends AbstractModel {
         this.Items = Items;
     }
 
+    /**
+     * Get 当前页码，与请求 PageNumber 一致，从1开始；请求未设置时回填默认值1 
+     * @return PageNumber 当前页码，与请求 PageNumber 一致，从1开始；请求未设置时回填默认值1
+     */
+    public Long getPageNumber() {
+        return this.PageNumber;
+    }
+
+    /**
+     * Set 当前页码，与请求 PageNumber 一致，从1开始；请求未设置时回填默认值1
+     * @param PageNumber 当前页码，与请求 PageNumber 一致，从1开始；请求未设置时回填默认值1
+     */
+    public void setPageNumber(Long PageNumber) {
+        this.PageNumber = PageNumber;
+    }
+
+    /**
+     * Get 当前页大小，与请求 PageSize 一致；请求未设置时回填默认值10 
+     * @return PageSize 当前页大小，与请求 PageSize 一致；请求未设置时回填默认值10
+     */
+    public Long getPageSize() {
+        return this.PageSize;
+    }
+
+    /**
+     * Set 当前页大小，与请求 PageSize 一致；请求未设置时回填默认值10
+     * @param PageSize 当前页大小，与请求 PageSize 一致；请求未设置时回填默认值10
+     */
+    public void setPageSize(Long PageSize) {
+        this.PageSize = PageSize;
+    }
+
     public ListLocationsRsp() {
     }
 
@@ -141,6 +187,12 @@ public class ListLocationsRsp extends AbstractModel {
                 this.Items[i] = new ListLocationItem(source.Items[i]);
             }
         }
+        if (source.PageNumber != null) {
+            this.PageNumber = new Long(source.PageNumber);
+        }
+        if (source.PageSize != null) {
+            this.PageSize = new Long(source.PageSize);
+        }
     }
 
 
@@ -152,6 +204,8 @@ public class ListLocationsRsp extends AbstractModel {
         this.setParamSimple(map, prefix + "TotalCount", this.TotalCount);
         this.setParamSimple(map, prefix + "SnapshotId", this.SnapshotId);
         this.setParamArrayObj(map, prefix + "Items.", this.Items);
+        this.setParamSimple(map, prefix + "PageNumber", this.PageNumber);
+        this.setParamSimple(map, prefix + "PageSize", this.PageSize);
 
     }
 }

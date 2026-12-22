@@ -73,6 +73,20 @@ public class HasAuthOrganization extends AbstractModel {
     private Long AuthorizeTime;
 
     /**
+    * <p>授权印章id（仅当授权方式为印章授权时有值）</p>
+    */
+    @SerializedName("SealIds")
+    @Expose
+    private String [] SealIds;
+
+    /**
+    * <p>授权印章类型（仅当授权方式为印章类型授权时有值）</p>
+    */
+    @SerializedName("SealTypes")
+    @Expose
+    private String [] SealTypes;
+
+    /**
      * Get <p>授权企业id</p> 
      * @return OrganizationId <p>授权企业id</p>
      */
@@ -184,6 +198,38 @@ public class HasAuthOrganization extends AbstractModel {
         this.AuthorizeTime = AuthorizeTime;
     }
 
+    /**
+     * Get <p>授权印章id（仅当授权方式为印章授权时有值）</p> 
+     * @return SealIds <p>授权印章id（仅当授权方式为印章授权时有值）</p>
+     */
+    public String [] getSealIds() {
+        return this.SealIds;
+    }
+
+    /**
+     * Set <p>授权印章id（仅当授权方式为印章授权时有值）</p>
+     * @param SealIds <p>授权印章id（仅当授权方式为印章授权时有值）</p>
+     */
+    public void setSealIds(String [] SealIds) {
+        this.SealIds = SealIds;
+    }
+
+    /**
+     * Get <p>授权印章类型（仅当授权方式为印章类型授权时有值）</p> 
+     * @return SealTypes <p>授权印章类型（仅当授权方式为印章类型授权时有值）</p>
+     */
+    public String [] getSealTypes() {
+        return this.SealTypes;
+    }
+
+    /**
+     * Set <p>授权印章类型（仅当授权方式为印章类型授权时有值）</p>
+     * @param SealTypes <p>授权印章类型（仅当授权方式为印章类型授权时有值）</p>
+     */
+    public void setSealTypes(String [] SealTypes) {
+        this.SealTypes = SealTypes;
+    }
+
     public HasAuthOrganization() {
     }
 
@@ -213,6 +259,18 @@ public class HasAuthOrganization extends AbstractModel {
         if (source.AuthorizeTime != null) {
             this.AuthorizeTime = new Long(source.AuthorizeTime);
         }
+        if (source.SealIds != null) {
+            this.SealIds = new String[source.SealIds.length];
+            for (int i = 0; i < source.SealIds.length; i++) {
+                this.SealIds[i] = new String(source.SealIds[i]);
+            }
+        }
+        if (source.SealTypes != null) {
+            this.SealTypes = new String[source.SealTypes.length];
+            for (int i = 0; i < source.SealTypes.length; i++) {
+                this.SealTypes[i] = new String(source.SealTypes[i]);
+            }
+        }
     }
 
 
@@ -227,6 +285,8 @@ public class HasAuthOrganization extends AbstractModel {
         this.setParamSimple(map, prefix + "TemplateId", this.TemplateId);
         this.setParamSimple(map, prefix + "TemplateName", this.TemplateName);
         this.setParamSimple(map, prefix + "AuthorizeTime", this.AuthorizeTime);
+        this.setParamArraySimple(map, prefix + "SealIds.", this.SealIds);
+        this.setParamArraySimple(map, prefix + "SealTypes.", this.SealTypes);
 
     }
 }

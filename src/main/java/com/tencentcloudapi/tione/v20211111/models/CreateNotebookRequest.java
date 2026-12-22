@@ -199,11 +199,46 @@ public class CreateNotebookRequest extends AbstractModel {
     private GooseFS VolumeSourceGooseFS;
 
     /**
+    * <p>自定义环境变量</p>
+    */
+    @SerializedName("Envs")
+    @Expose
+    private EnvVar [] Envs;
+
+    /**
+    * <p>暴露开发机服务端口信息</p>
+    */
+    @SerializedName("ExposePortConfig")
+    @Expose
+    private ExposePortConfig ExposePortConfig;
+
+    /**
+    * <p>系统盘信息</p>
+    */
+    @SerializedName("SystemDiskConfig")
+    @Expose
+    private SystemDiskConfig SystemDiskConfig;
+
+    /**
     * <p>描述</p>
     */
     @SerializedName("Description")
     @Expose
     private String Description;
+
+    /**
+    * <p>Isaac Sim GUI 配置</p>
+    */
+    @SerializedName("IsaacSimConfig")
+    @Expose
+    private IsaacSimConfig IsaacSimConfig;
+
+    /**
+    * <p>开发机 worker 配置</p>
+    */
+    @SerializedName("WorkerConfig")
+    @Expose
+    private WorkerConfig WorkerConfig;
 
     /**
     * <p>资源供应属性</p>
@@ -620,6 +655,54 @@ public class CreateNotebookRequest extends AbstractModel {
     }
 
     /**
+     * Get <p>自定义环境变量</p> 
+     * @return Envs <p>自定义环境变量</p>
+     */
+    public EnvVar [] getEnvs() {
+        return this.Envs;
+    }
+
+    /**
+     * Set <p>自定义环境变量</p>
+     * @param Envs <p>自定义环境变量</p>
+     */
+    public void setEnvs(EnvVar [] Envs) {
+        this.Envs = Envs;
+    }
+
+    /**
+     * Get <p>暴露开发机服务端口信息</p> 
+     * @return ExposePortConfig <p>暴露开发机服务端口信息</p>
+     */
+    public ExposePortConfig getExposePortConfig() {
+        return this.ExposePortConfig;
+    }
+
+    /**
+     * Set <p>暴露开发机服务端口信息</p>
+     * @param ExposePortConfig <p>暴露开发机服务端口信息</p>
+     */
+    public void setExposePortConfig(ExposePortConfig ExposePortConfig) {
+        this.ExposePortConfig = ExposePortConfig;
+    }
+
+    /**
+     * Get <p>系统盘信息</p> 
+     * @return SystemDiskConfig <p>系统盘信息</p>
+     */
+    public SystemDiskConfig getSystemDiskConfig() {
+        return this.SystemDiskConfig;
+    }
+
+    /**
+     * Set <p>系统盘信息</p>
+     * @param SystemDiskConfig <p>系统盘信息</p>
+     */
+    public void setSystemDiskConfig(SystemDiskConfig SystemDiskConfig) {
+        this.SystemDiskConfig = SystemDiskConfig;
+    }
+
+    /**
      * Get <p>描述</p> 
      * @return Description <p>描述</p>
      */
@@ -633,6 +716,38 @@ public class CreateNotebookRequest extends AbstractModel {
      */
     public void setDescription(String Description) {
         this.Description = Description;
+    }
+
+    /**
+     * Get <p>Isaac Sim GUI 配置</p> 
+     * @return IsaacSimConfig <p>Isaac Sim GUI 配置</p>
+     */
+    public IsaacSimConfig getIsaacSimConfig() {
+        return this.IsaacSimConfig;
+    }
+
+    /**
+     * Set <p>Isaac Sim GUI 配置</p>
+     * @param IsaacSimConfig <p>Isaac Sim GUI 配置</p>
+     */
+    public void setIsaacSimConfig(IsaacSimConfig IsaacSimConfig) {
+        this.IsaacSimConfig = IsaacSimConfig;
+    }
+
+    /**
+     * Get <p>开发机 worker 配置</p> 
+     * @return WorkerConfig <p>开发机 worker 配置</p>
+     */
+    public WorkerConfig getWorkerConfig() {
+        return this.WorkerConfig;
+    }
+
+    /**
+     * Set <p>开发机 worker 配置</p>
+     * @param WorkerConfig <p>开发机 worker 配置</p>
+     */
+    public void setWorkerConfig(WorkerConfig WorkerConfig) {
+        this.WorkerConfig = WorkerConfig;
     }
 
     /**
@@ -759,8 +874,26 @@ public class CreateNotebookRequest extends AbstractModel {
         if (source.VolumeSourceGooseFS != null) {
             this.VolumeSourceGooseFS = new GooseFS(source.VolumeSourceGooseFS);
         }
+        if (source.Envs != null) {
+            this.Envs = new EnvVar[source.Envs.length];
+            for (int i = 0; i < source.Envs.length; i++) {
+                this.Envs[i] = new EnvVar(source.Envs[i]);
+            }
+        }
+        if (source.ExposePortConfig != null) {
+            this.ExposePortConfig = new ExposePortConfig(source.ExposePortConfig);
+        }
+        if (source.SystemDiskConfig != null) {
+            this.SystemDiskConfig = new SystemDiskConfig(source.SystemDiskConfig);
+        }
         if (source.Description != null) {
             this.Description = new String(source.Description);
+        }
+        if (source.IsaacSimConfig != null) {
+            this.IsaacSimConfig = new IsaacSimConfig(source.IsaacSimConfig);
+        }
+        if (source.WorkerConfig != null) {
+            this.WorkerConfig = new WorkerConfig(source.WorkerConfig);
         }
         if (source.ResourceSupplyAttribute != null) {
             this.ResourceSupplyAttribute = new ResourceSupplyAttribute(source.ResourceSupplyAttribute);
@@ -803,7 +936,12 @@ public class CreateNotebookRequest extends AbstractModel {
         this.setParamSimple(map, prefix + "ImageType", this.ImageType);
         this.setParamObj(map, prefix + "SSHConfig.", this.SSHConfig);
         this.setParamObj(map, prefix + "VolumeSourceGooseFS.", this.VolumeSourceGooseFS);
+        this.setParamArrayObj(map, prefix + "Envs.", this.Envs);
+        this.setParamObj(map, prefix + "ExposePortConfig.", this.ExposePortConfig);
+        this.setParamObj(map, prefix + "SystemDiskConfig.", this.SystemDiskConfig);
         this.setParamSimple(map, prefix + "Description", this.Description);
+        this.setParamObj(map, prefix + "IsaacSimConfig.", this.IsaacSimConfig);
+        this.setParamObj(map, prefix + "WorkerConfig.", this.WorkerConfig);
         this.setParamObj(map, prefix + "ResourceSupplyAttribute.", this.ResourceSupplyAttribute);
         this.setParamArraySimple(map, prefix + "Queues.", this.Queues);
 

@@ -101,6 +101,20 @@ public class ListTriggerWorkflowsRequest extends AbstractModel {
     private String [] CreateTime;
 
     /**
+    * <p>标签Key ID列表，与LabelValueIds之间、元素之间均为OR，最多20个</p>
+    */
+    @SerializedName("LabelKeyIds")
+    @Expose
+    private Long [] LabelKeyIds;
+
+    /**
+    * <p>标签Value ID列表，语义同LabelKeyIds，最多50个</p>
+    */
+    @SerializedName("LabelValueIds")
+    @Expose
+    private Long [] LabelValueIds;
+
+    /**
      * Get <p>项目ID</p> 
      * @return ProjectId <p>项目ID</p>
      */
@@ -276,6 +290,38 @@ public class ListTriggerWorkflowsRequest extends AbstractModel {
         this.CreateTime = CreateTime;
     }
 
+    /**
+     * Get <p>标签Key ID列表，与LabelValueIds之间、元素之间均为OR，最多20个</p> 
+     * @return LabelKeyIds <p>标签Key ID列表，与LabelValueIds之间、元素之间均为OR，最多20个</p>
+     */
+    public Long [] getLabelKeyIds() {
+        return this.LabelKeyIds;
+    }
+
+    /**
+     * Set <p>标签Key ID列表，与LabelValueIds之间、元素之间均为OR，最多20个</p>
+     * @param LabelKeyIds <p>标签Key ID列表，与LabelValueIds之间、元素之间均为OR，最多20个</p>
+     */
+    public void setLabelKeyIds(Long [] LabelKeyIds) {
+        this.LabelKeyIds = LabelKeyIds;
+    }
+
+    /**
+     * Get <p>标签Value ID列表，语义同LabelKeyIds，最多50个</p> 
+     * @return LabelValueIds <p>标签Value ID列表，语义同LabelKeyIds，最多50个</p>
+     */
+    public Long [] getLabelValueIds() {
+        return this.LabelValueIds;
+    }
+
+    /**
+     * Set <p>标签Value ID列表，语义同LabelKeyIds，最多50个</p>
+     * @param LabelValueIds <p>标签Value ID列表，语义同LabelKeyIds，最多50个</p>
+     */
+    public void setLabelValueIds(Long [] LabelValueIds) {
+        this.LabelValueIds = LabelValueIds;
+    }
+
     public ListTriggerWorkflowsRequest() {
     }
 
@@ -323,6 +369,18 @@ public class ListTriggerWorkflowsRequest extends AbstractModel {
                 this.CreateTime[i] = new String(source.CreateTime[i]);
             }
         }
+        if (source.LabelKeyIds != null) {
+            this.LabelKeyIds = new Long[source.LabelKeyIds.length];
+            for (int i = 0; i < source.LabelKeyIds.length; i++) {
+                this.LabelKeyIds[i] = new Long(source.LabelKeyIds[i]);
+            }
+        }
+        if (source.LabelValueIds != null) {
+            this.LabelValueIds = new Long[source.LabelValueIds.length];
+            for (int i = 0; i < source.LabelValueIds.length; i++) {
+                this.LabelValueIds[i] = new Long(source.LabelValueIds[i]);
+            }
+        }
     }
 
 
@@ -341,6 +399,8 @@ public class ListTriggerWorkflowsRequest extends AbstractModel {
         this.setParamSimple(map, prefix + "ExecuteUserUin", this.ExecuteUserUin);
         this.setParamArraySimple(map, prefix + "ModifyTime.", this.ModifyTime);
         this.setParamArraySimple(map, prefix + "CreateTime.", this.CreateTime);
+        this.setParamArraySimple(map, prefix + "LabelKeyIds.", this.LabelKeyIds);
+        this.setParamArraySimple(map, prefix + "LabelValueIds.", this.LabelValueIds);
 
     }
 }

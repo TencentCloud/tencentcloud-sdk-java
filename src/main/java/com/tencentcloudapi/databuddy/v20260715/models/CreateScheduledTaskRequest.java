@@ -38,13 +38,6 @@ public class CreateScheduledTaskRequest extends AbstractModel {
     private String Name;
 
     /**
-    * <p>任务提示词</p>
-    */
-    @SerializedName("Prompt")
-    @Expose
-    private String Prompt;
-
-    /**
     * <p>六段 cron 表达式</p>
     */
     @SerializedName("Schedule")
@@ -66,7 +59,14 @@ public class CreateScheduledTaskRequest extends AbstractModel {
     private Long ScheduleType;
 
     /**
-    * <p>数据分析任务关联的分析空间 ID（通过listAnalysisSpaces接口获取）</p>
+    * <p>任务提示词（与 Prompts 二选一——结构化块模式下可不传本字段）</p><p>任务提示词</p>
+    */
+    @SerializedName("Prompt")
+    @Expose
+    private String Prompt;
+
+    /**
+    * <p>分析空间 ID（可选，含数据分析任务；通过 listAnalysisSpaces 接口获取）。不传时，执行前由后端默认创建隐藏智能体；传了则必须是当前工作空间下存在的分析空间</p>
     */
     @SerializedName("AnalysisSpaceId")
     @Expose
@@ -115,6 +115,41 @@ public class CreateScheduledTaskRequest extends AbstractModel {
     private ScheduledTaskFile [] Files;
 
     /**
+    * <p>标准时区，如 <code>Asia/Shanghai</code></p>
+    */
+    @SerializedName("Timezone")
+    @Expose
+    private String Timezone;
+
+    /**
+    * <p>是否开启失败告警</p>
+    */
+    @SerializedName("AlarmEnabled")
+    @Expose
+    private Boolean AlarmEnabled;
+
+    /**
+    * <p>告警渠道</p><p>参数格式：<code>AlarmEnabled=true</code> 时必填且必须是合法 JSON 数组（元素含 <code>notificationId</code>），≤512 字符</p>
+    */
+    @SerializedName("AlarmChannels")
+    @Expose
+    private String AlarmChannels;
+
+    /**
+    * <p>结构化提示词块（与 ChatDataClaw prompt[] 对齐；与 Prompt 互斥，同传报错；文件类块的临时 URL 不可持久化，按 Name 与 Files 匹配转稳定引用）</p>
+    */
+    @SerializedName("Prompts")
+    @Expose
+    private ScheduledTaskPromptBlock [] Prompts;
+
+    /**
+    * <p>模板 Tags，英文逗号分隔，整体最多 256 字符；不传表示无标签。</p>
+    */
+    @SerializedName("Tags")
+    @Expose
+    private String Tags;
+
+    /**
      * Get <p>工作空间 ID（通过listWorkSpaces接口获取）</p> 
      * @return WorkspaceId <p>工作空间 ID（通过listWorkSpaces接口获取）</p>
      */
@@ -144,22 +179,6 @@ public class CreateScheduledTaskRequest extends AbstractModel {
      */
     public void setName(String Name) {
         this.Name = Name;
-    }
-
-    /**
-     * Get <p>任务提示词</p> 
-     * @return Prompt <p>任务提示词</p>
-     */
-    public String getPrompt() {
-        return this.Prompt;
-    }
-
-    /**
-     * Set <p>任务提示词</p>
-     * @param Prompt <p>任务提示词</p>
-     */
-    public void setPrompt(String Prompt) {
-        this.Prompt = Prompt;
     }
 
     /**
@@ -211,16 +230,32 @@ public class CreateScheduledTaskRequest extends AbstractModel {
     }
 
     /**
-     * Get <p>数据分析任务关联的分析空间 ID（通过listAnalysisSpaces接口获取）</p> 
-     * @return AnalysisSpaceId <p>数据分析任务关联的分析空间 ID（通过listAnalysisSpaces接口获取）</p>
+     * Get <p>任务提示词（与 Prompts 二选一——结构化块模式下可不传本字段）</p><p>任务提示词</p> 
+     * @return Prompt <p>任务提示词（与 Prompts 二选一——结构化块模式下可不传本字段）</p><p>任务提示词</p>
+     */
+    public String getPrompt() {
+        return this.Prompt;
+    }
+
+    /**
+     * Set <p>任务提示词（与 Prompts 二选一——结构化块模式下可不传本字段）</p><p>任务提示词</p>
+     * @param Prompt <p>任务提示词（与 Prompts 二选一——结构化块模式下可不传本字段）</p><p>任务提示词</p>
+     */
+    public void setPrompt(String Prompt) {
+        this.Prompt = Prompt;
+    }
+
+    /**
+     * Get <p>分析空间 ID（可选，含数据分析任务；通过 listAnalysisSpaces 接口获取）。不传时，执行前由后端默认创建隐藏智能体；传了则必须是当前工作空间下存在的分析空间</p> 
+     * @return AnalysisSpaceId <p>分析空间 ID（可选，含数据分析任务；通过 listAnalysisSpaces 接口获取）。不传时，执行前由后端默认创建隐藏智能体；传了则必须是当前工作空间下存在的分析空间</p>
      */
     public String getAnalysisSpaceId() {
         return this.AnalysisSpaceId;
     }
 
     /**
-     * Set <p>数据分析任务关联的分析空间 ID（通过listAnalysisSpaces接口获取）</p>
-     * @param AnalysisSpaceId <p>数据分析任务关联的分析空间 ID（通过listAnalysisSpaces接口获取）</p>
+     * Set <p>分析空间 ID（可选，含数据分析任务；通过 listAnalysisSpaces 接口获取）。不传时，执行前由后端默认创建隐藏智能体；传了则必须是当前工作空间下存在的分析空间</p>
+     * @param AnalysisSpaceId <p>分析空间 ID（可选，含数据分析任务；通过 listAnalysisSpaces 接口获取）。不传时，执行前由后端默认创建隐藏智能体；传了则必须是当前工作空间下存在的分析空间</p>
      */
     public void setAnalysisSpaceId(String AnalysisSpaceId) {
         this.AnalysisSpaceId = AnalysisSpaceId;
@@ -322,6 +357,86 @@ public class CreateScheduledTaskRequest extends AbstractModel {
         this.Files = Files;
     }
 
+    /**
+     * Get <p>标准时区，如 <code>Asia/Shanghai</code></p> 
+     * @return Timezone <p>标准时区，如 <code>Asia/Shanghai</code></p>
+     */
+    public String getTimezone() {
+        return this.Timezone;
+    }
+
+    /**
+     * Set <p>标准时区，如 <code>Asia/Shanghai</code></p>
+     * @param Timezone <p>标准时区，如 <code>Asia/Shanghai</code></p>
+     */
+    public void setTimezone(String Timezone) {
+        this.Timezone = Timezone;
+    }
+
+    /**
+     * Get <p>是否开启失败告警</p> 
+     * @return AlarmEnabled <p>是否开启失败告警</p>
+     */
+    public Boolean getAlarmEnabled() {
+        return this.AlarmEnabled;
+    }
+
+    /**
+     * Set <p>是否开启失败告警</p>
+     * @param AlarmEnabled <p>是否开启失败告警</p>
+     */
+    public void setAlarmEnabled(Boolean AlarmEnabled) {
+        this.AlarmEnabled = AlarmEnabled;
+    }
+
+    /**
+     * Get <p>告警渠道</p><p>参数格式：<code>AlarmEnabled=true</code> 时必填且必须是合法 JSON 数组（元素含 <code>notificationId</code>），≤512 字符</p> 
+     * @return AlarmChannels <p>告警渠道</p><p>参数格式：<code>AlarmEnabled=true</code> 时必填且必须是合法 JSON 数组（元素含 <code>notificationId</code>），≤512 字符</p>
+     */
+    public String getAlarmChannels() {
+        return this.AlarmChannels;
+    }
+
+    /**
+     * Set <p>告警渠道</p><p>参数格式：<code>AlarmEnabled=true</code> 时必填且必须是合法 JSON 数组（元素含 <code>notificationId</code>），≤512 字符</p>
+     * @param AlarmChannels <p>告警渠道</p><p>参数格式：<code>AlarmEnabled=true</code> 时必填且必须是合法 JSON 数组（元素含 <code>notificationId</code>），≤512 字符</p>
+     */
+    public void setAlarmChannels(String AlarmChannels) {
+        this.AlarmChannels = AlarmChannels;
+    }
+
+    /**
+     * Get <p>结构化提示词块（与 ChatDataClaw prompt[] 对齐；与 Prompt 互斥，同传报错；文件类块的临时 URL 不可持久化，按 Name 与 Files 匹配转稳定引用）</p> 
+     * @return Prompts <p>结构化提示词块（与 ChatDataClaw prompt[] 对齐；与 Prompt 互斥，同传报错；文件类块的临时 URL 不可持久化，按 Name 与 Files 匹配转稳定引用）</p>
+     */
+    public ScheduledTaskPromptBlock [] getPrompts() {
+        return this.Prompts;
+    }
+
+    /**
+     * Set <p>结构化提示词块（与 ChatDataClaw prompt[] 对齐；与 Prompt 互斥，同传报错；文件类块的临时 URL 不可持久化，按 Name 与 Files 匹配转稳定引用）</p>
+     * @param Prompts <p>结构化提示词块（与 ChatDataClaw prompt[] 对齐；与 Prompt 互斥，同传报错；文件类块的临时 URL 不可持久化，按 Name 与 Files 匹配转稳定引用）</p>
+     */
+    public void setPrompts(ScheduledTaskPromptBlock [] Prompts) {
+        this.Prompts = Prompts;
+    }
+
+    /**
+     * Get <p>模板 Tags，英文逗号分隔，整体最多 256 字符；不传表示无标签。</p> 
+     * @return Tags <p>模板 Tags，英文逗号分隔，整体最多 256 字符；不传表示无标签。</p>
+     */
+    public String getTags() {
+        return this.Tags;
+    }
+
+    /**
+     * Set <p>模板 Tags，英文逗号分隔，整体最多 256 字符；不传表示无标签。</p>
+     * @param Tags <p>模板 Tags，英文逗号分隔，整体最多 256 字符；不传表示无标签。</p>
+     */
+    public void setTags(String Tags) {
+        this.Tags = Tags;
+    }
+
     public CreateScheduledTaskRequest() {
     }
 
@@ -336,9 +451,6 @@ public class CreateScheduledTaskRequest extends AbstractModel {
         if (source.Name != null) {
             this.Name = new String(source.Name);
         }
-        if (source.Prompt != null) {
-            this.Prompt = new String(source.Prompt);
-        }
         if (source.Schedule != null) {
             this.Schedule = new String(source.Schedule);
         }
@@ -347,6 +459,9 @@ public class CreateScheduledTaskRequest extends AbstractModel {
         }
         if (source.ScheduleType != null) {
             this.ScheduleType = new Long(source.ScheduleType);
+        }
+        if (source.Prompt != null) {
+            this.Prompt = new String(source.Prompt);
         }
         if (source.AnalysisSpaceId != null) {
             this.AnalysisSpaceId = new String(source.AnalysisSpaceId);
@@ -372,6 +487,24 @@ public class CreateScheduledTaskRequest extends AbstractModel {
                 this.Files[i] = new ScheduledTaskFile(source.Files[i]);
             }
         }
+        if (source.Timezone != null) {
+            this.Timezone = new String(source.Timezone);
+        }
+        if (source.AlarmEnabled != null) {
+            this.AlarmEnabled = new Boolean(source.AlarmEnabled);
+        }
+        if (source.AlarmChannels != null) {
+            this.AlarmChannels = new String(source.AlarmChannels);
+        }
+        if (source.Prompts != null) {
+            this.Prompts = new ScheduledTaskPromptBlock[source.Prompts.length];
+            for (int i = 0; i < source.Prompts.length; i++) {
+                this.Prompts[i] = new ScheduledTaskPromptBlock(source.Prompts[i]);
+            }
+        }
+        if (source.Tags != null) {
+            this.Tags = new String(source.Tags);
+        }
     }
 
 
@@ -381,10 +514,10 @@ public class CreateScheduledTaskRequest extends AbstractModel {
     public void toMap(HashMap<String, String> map, String prefix) {
         this.setParamSimple(map, prefix + "WorkspaceId", this.WorkspaceId);
         this.setParamSimple(map, prefix + "Name", this.Name);
-        this.setParamSimple(map, prefix + "Prompt", this.Prompt);
         this.setParamSimple(map, prefix + "Schedule", this.Schedule);
         this.setParamSimple(map, prefix + "SessionType", this.SessionType);
         this.setParamSimple(map, prefix + "ScheduleType", this.ScheduleType);
+        this.setParamSimple(map, prefix + "Prompt", this.Prompt);
         this.setParamSimple(map, prefix + "AnalysisSpaceId", this.AnalysisSpaceId);
         this.setParamSimple(map, prefix + "SkillIds", this.SkillIds);
         this.setParamSimple(map, prefix + "ModelId", this.ModelId);
@@ -392,6 +525,11 @@ public class CreateScheduledTaskRequest extends AbstractModel {
         this.setParamSimple(map, prefix + "EndTime", this.EndTime);
         this.setParamSimple(map, prefix + "MCPIds", this.MCPIds);
         this.setParamArrayObj(map, prefix + "Files.", this.Files);
+        this.setParamSimple(map, prefix + "Timezone", this.Timezone);
+        this.setParamSimple(map, prefix + "AlarmEnabled", this.AlarmEnabled);
+        this.setParamSimple(map, prefix + "AlarmChannels", this.AlarmChannels);
+        this.setParamArrayObj(map, prefix + "Prompts.", this.Prompts);
+        this.setParamSimple(map, prefix + "Tags", this.Tags);
 
     }
 }

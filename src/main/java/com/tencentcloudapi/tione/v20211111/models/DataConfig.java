@@ -126,6 +126,20 @@ public class DataConfig extends AbstractModel {
     private PublicDataSourceFS PublicDataSource;
 
     /**
+    * <p>预加载文件</p>
+    */
+    @SerializedName("PreloadFileSource")
+    @Expose
+    private PreloadFileSource PreloadFileSource;
+
+    /**
+    * <p>goosefsx client id</p>
+    */
+    @SerializedName("GooseFSxClientClusterId")
+    @Expose
+    private String GooseFSxClientClusterId;
+
+    /**
     * <p>是否是只读存储</p>
     */
     @SerializedName("ReadOnly")
@@ -385,6 +399,38 @@ public class DataConfig extends AbstractModel {
     }
 
     /**
+     * Get <p>预加载文件</p> 
+     * @return PreloadFileSource <p>预加载文件</p>
+     */
+    public PreloadFileSource getPreloadFileSource() {
+        return this.PreloadFileSource;
+    }
+
+    /**
+     * Set <p>预加载文件</p>
+     * @param PreloadFileSource <p>预加载文件</p>
+     */
+    public void setPreloadFileSource(PreloadFileSource PreloadFileSource) {
+        this.PreloadFileSource = PreloadFileSource;
+    }
+
+    /**
+     * Get <p>goosefsx client id</p> 
+     * @return GooseFSxClientClusterId <p>goosefsx client id</p>
+     */
+    public String getGooseFSxClientClusterId() {
+        return this.GooseFSxClientClusterId;
+    }
+
+    /**
+     * Set <p>goosefsx client id</p>
+     * @param GooseFSxClientClusterId <p>goosefsx client id</p>
+     */
+    public void setGooseFSxClientClusterId(String GooseFSxClientClusterId) {
+        this.GooseFSxClientClusterId = GooseFSxClientClusterId;
+    }
+
+    /**
      * Get <p>是否是只读存储</p> 
      * @return ReadOnly <p>是否是只读存储</p>
      */
@@ -447,6 +493,12 @@ public class DataConfig extends AbstractModel {
         if (source.PublicDataSource != null) {
             this.PublicDataSource = new PublicDataSourceFS(source.PublicDataSource);
         }
+        if (source.PreloadFileSource != null) {
+            this.PreloadFileSource = new PreloadFileSource(source.PreloadFileSource);
+        }
+        if (source.GooseFSxClientClusterId != null) {
+            this.GooseFSxClientClusterId = new String(source.GooseFSxClientClusterId);
+        }
         if (source.ReadOnly != null) {
             this.ReadOnly = new Boolean(source.ReadOnly);
         }
@@ -470,6 +522,8 @@ public class DataConfig extends AbstractModel {
         this.setParamObj(map, prefix + "CBSSource.", this.CBSSource);
         this.setParamObj(map, prefix + "HostPathSource.", this.HostPathSource);
         this.setParamObj(map, prefix + "PublicDataSource.", this.PublicDataSource);
+        this.setParamObj(map, prefix + "PreloadFileSource.", this.PreloadFileSource);
+        this.setParamSimple(map, prefix + "GooseFSxClientClusterId", this.GooseFSxClientClusterId);
         this.setParamSimple(map, prefix + "ReadOnly", this.ReadOnly);
 
     }

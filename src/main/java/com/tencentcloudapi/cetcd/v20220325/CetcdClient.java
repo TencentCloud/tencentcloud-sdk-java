@@ -72,6 +72,17 @@ public class CetcdClient extends AbstractClient{
     }
 
     /**
+     *删除etcd实例
+     * @param req DeleteEtcdInstanceRequest
+     * @return DeleteEtcdInstanceResponse
+     * @throws TencentCloudSDKException
+     */
+    public DeleteEtcdInstanceResponse DeleteEtcdInstance(DeleteEtcdInstanceRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DeleteEtcdInstance", DeleteEtcdInstanceResponse.class);
+    }
+
+    /**
      *查看etcd可用版本
      * @param req DescribeEtcdAvailableVersionsRequest
      * @return DescribeEtcdAvailableVersionsResponse

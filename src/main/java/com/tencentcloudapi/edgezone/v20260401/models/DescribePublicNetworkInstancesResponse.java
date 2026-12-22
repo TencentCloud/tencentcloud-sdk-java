@@ -24,14 +24,14 @@ import java.util.HashMap;
 public class DescribePublicNetworkInstancesResponse extends AbstractModel {
 
     /**
-    * 公网实例总数
+    * <p>公网实例总数</p>
     */
     @SerializedName("TotalCount")
     @Expose
     private Long TotalCount;
 
     /**
-    * 公网实例集合
+    * <p>公网实例集合</p>
     */
     @SerializedName("PublicNetworkInstanceSet")
     @Expose
@@ -45,32 +45,32 @@ public class DescribePublicNetworkInstancesResponse extends AbstractModel {
     private String RequestId;
 
     /**
-     * Get 公网实例总数 
-     * @return TotalCount 公网实例总数
+     * Get <p>公网实例总数</p> 
+     * @return TotalCount <p>公网实例总数</p>
      */
     public Long getTotalCount() {
         return this.TotalCount;
     }
 
     /**
-     * Set 公网实例总数
-     * @param TotalCount 公网实例总数
+     * Set <p>公网实例总数</p>
+     * @param TotalCount <p>公网实例总数</p>
      */
     public void setTotalCount(Long TotalCount) {
         this.TotalCount = TotalCount;
     }
 
     /**
-     * Get 公网实例集合 
-     * @return PublicNetworkInstanceSet 公网实例集合
+     * Get <p>公网实例集合</p> 
+     * @return PublicNetworkInstanceSet <p>公网实例集合</p>
      */
     public PublicNetworkInstanceInfo [] getPublicNetworkInstanceSet() {
         return this.PublicNetworkInstanceSet;
     }
 
     /**
-     * Set 公网实例集合
-     * @param PublicNetworkInstanceSet 公网实例集合
+     * Set <p>公网实例集合</p>
+     * @param PublicNetworkInstanceSet <p>公网实例集合</p>
      */
     public void setPublicNetworkInstanceSet(PublicNetworkInstanceInfo [] PublicNetworkInstanceSet) {
         this.PublicNetworkInstanceSet = PublicNetworkInstanceSet;

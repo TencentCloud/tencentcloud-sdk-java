@@ -150,6 +150,13 @@ public class DescribeTaskDetailResponse extends AbstractModel {
     private HitSnippetInfos [] HitSnippetInfos;
 
     /**
+    * <p>业务自定义Tag</p>
+    */
+    @SerializedName("BizTag")
+    @Expose
+    private String BizTag;
+
+    /**
     * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
     */
     @SerializedName("RequestId")
@@ -445,6 +452,22 @@ public class DescribeTaskDetailResponse extends AbstractModel {
     }
 
     /**
+     * Get <p>业务自定义Tag</p> 
+     * @return BizTag <p>业务自定义Tag</p>
+     */
+    public String getBizTag() {
+        return this.BizTag;
+    }
+
+    /**
+     * Set <p>业务自定义Tag</p>
+     * @param BizTag <p>业务自定义Tag</p>
+     */
+    public void setBizTag(String BizTag) {
+        this.BizTag = BizTag;
+    }
+
+    /**
      * Get 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。 
      * @return RequestId 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
      */
@@ -531,6 +554,9 @@ public class DescribeTaskDetailResponse extends AbstractModel {
                 this.HitSnippetInfos[i] = new HitSnippetInfos(source.HitSnippetInfos[i]);
             }
         }
+        if (source.BizTag != null) {
+            this.BizTag = new String(source.BizTag);
+        }
         if (source.RequestId != null) {
             this.RequestId = new String(source.RequestId);
         }
@@ -559,6 +585,7 @@ public class DescribeTaskDetailResponse extends AbstractModel {
         this.setParamSimple(map, prefix + "Label", this.Label);
         this.setParamObj(map, prefix + "MediaInfo.", this.MediaInfo);
         this.setParamArrayObj(map, prefix + "HitSnippetInfos.", this.HitSnippetInfos);
+        this.setParamSimple(map, prefix + "BizTag", this.BizTag);
         this.setParamSimple(map, prefix + "RequestId", this.RequestId);
 
     }

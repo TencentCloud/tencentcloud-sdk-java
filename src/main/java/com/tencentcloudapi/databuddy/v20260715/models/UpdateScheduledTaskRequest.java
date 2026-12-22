@@ -45,6 +45,41 @@ public class UpdateScheduledTaskRequest extends AbstractModel {
     private ScheduledTaskFile [] Files;
 
     /**
+    * <p>标准时区</p>
+    */
+    @SerializedName("Timezone")
+    @Expose
+    private String Timezone;
+
+    /**
+    * <p>失败告警开关</p>
+    */
+    @SerializedName("AlarmEnabled")
+    @Expose
+    private Boolean AlarmEnabled;
+
+    /**
+    * <p>告警渠道</p>
+    */
+    @SerializedName("AlarmChannels")
+    @Expose
+    private String AlarmChannels;
+
+    /**
+    * <p>结构化提示词块（PATCH：非空数组=块模式全量替换并按块引用重算附件；空/未传=不更新；与 Prompt 互斥）</p>
+    */
+    @SerializedName("Prompts")
+    @Expose
+    private ScheduledTaskPromptBlock [] Prompts;
+
+    /**
+    * <p>分析空间 ID（不传=保持原值；传空串=解除绑定，数据分析任务解除后执行时默认使用隐藏智能体；非空=改为该分析空间，须为当前工作空间下存在的分析空间）</p>
+    */
+    @SerializedName("AnalysisSpaceId")
+    @Expose
+    private String AnalysisSpaceId;
+
+    /**
      * Get <p>工作空间 ID</p> 
      * @return WorkspaceId <p>工作空间 ID</p>
      */
@@ -92,6 +127,86 @@ public class UpdateScheduledTaskRequest extends AbstractModel {
         this.Files = Files;
     }
 
+    /**
+     * Get <p>标准时区</p> 
+     * @return Timezone <p>标准时区</p>
+     */
+    public String getTimezone() {
+        return this.Timezone;
+    }
+
+    /**
+     * Set <p>标准时区</p>
+     * @param Timezone <p>标准时区</p>
+     */
+    public void setTimezone(String Timezone) {
+        this.Timezone = Timezone;
+    }
+
+    /**
+     * Get <p>失败告警开关</p> 
+     * @return AlarmEnabled <p>失败告警开关</p>
+     */
+    public Boolean getAlarmEnabled() {
+        return this.AlarmEnabled;
+    }
+
+    /**
+     * Set <p>失败告警开关</p>
+     * @param AlarmEnabled <p>失败告警开关</p>
+     */
+    public void setAlarmEnabled(Boolean AlarmEnabled) {
+        this.AlarmEnabled = AlarmEnabled;
+    }
+
+    /**
+     * Get <p>告警渠道</p> 
+     * @return AlarmChannels <p>告警渠道</p>
+     */
+    public String getAlarmChannels() {
+        return this.AlarmChannels;
+    }
+
+    /**
+     * Set <p>告警渠道</p>
+     * @param AlarmChannels <p>告警渠道</p>
+     */
+    public void setAlarmChannels(String AlarmChannels) {
+        this.AlarmChannels = AlarmChannels;
+    }
+
+    /**
+     * Get <p>结构化提示词块（PATCH：非空数组=块模式全量替换并按块引用重算附件；空/未传=不更新；与 Prompt 互斥）</p> 
+     * @return Prompts <p>结构化提示词块（PATCH：非空数组=块模式全量替换并按块引用重算附件；空/未传=不更新；与 Prompt 互斥）</p>
+     */
+    public ScheduledTaskPromptBlock [] getPrompts() {
+        return this.Prompts;
+    }
+
+    /**
+     * Set <p>结构化提示词块（PATCH：非空数组=块模式全量替换并按块引用重算附件；空/未传=不更新；与 Prompt 互斥）</p>
+     * @param Prompts <p>结构化提示词块（PATCH：非空数组=块模式全量替换并按块引用重算附件；空/未传=不更新；与 Prompt 互斥）</p>
+     */
+    public void setPrompts(ScheduledTaskPromptBlock [] Prompts) {
+        this.Prompts = Prompts;
+    }
+
+    /**
+     * Get <p>分析空间 ID（不传=保持原值；传空串=解除绑定，数据分析任务解除后执行时默认使用隐藏智能体；非空=改为该分析空间，须为当前工作空间下存在的分析空间）</p> 
+     * @return AnalysisSpaceId <p>分析空间 ID（不传=保持原值；传空串=解除绑定，数据分析任务解除后执行时默认使用隐藏智能体；非空=改为该分析空间，须为当前工作空间下存在的分析空间）</p>
+     */
+    public String getAnalysisSpaceId() {
+        return this.AnalysisSpaceId;
+    }
+
+    /**
+     * Set <p>分析空间 ID（不传=保持原值；传空串=解除绑定，数据分析任务解除后执行时默认使用隐藏智能体；非空=改为该分析空间，须为当前工作空间下存在的分析空间）</p>
+     * @param AnalysisSpaceId <p>分析空间 ID（不传=保持原值；传空串=解除绑定，数据分析任务解除后执行时默认使用隐藏智能体；非空=改为该分析空间，须为当前工作空间下存在的分析空间）</p>
+     */
+    public void setAnalysisSpaceId(String AnalysisSpaceId) {
+        this.AnalysisSpaceId = AnalysisSpaceId;
+    }
+
     public UpdateScheduledTaskRequest() {
     }
 
@@ -112,6 +227,24 @@ public class UpdateScheduledTaskRequest extends AbstractModel {
                 this.Files[i] = new ScheduledTaskFile(source.Files[i]);
             }
         }
+        if (source.Timezone != null) {
+            this.Timezone = new String(source.Timezone);
+        }
+        if (source.AlarmEnabled != null) {
+            this.AlarmEnabled = new Boolean(source.AlarmEnabled);
+        }
+        if (source.AlarmChannels != null) {
+            this.AlarmChannels = new String(source.AlarmChannels);
+        }
+        if (source.Prompts != null) {
+            this.Prompts = new ScheduledTaskPromptBlock[source.Prompts.length];
+            for (int i = 0; i < source.Prompts.length; i++) {
+                this.Prompts[i] = new ScheduledTaskPromptBlock(source.Prompts[i]);
+            }
+        }
+        if (source.AnalysisSpaceId != null) {
+            this.AnalysisSpaceId = new String(source.AnalysisSpaceId);
+        }
     }
 
 
@@ -122,6 +255,11 @@ public class UpdateScheduledTaskRequest extends AbstractModel {
         this.setParamSimple(map, prefix + "WorkspaceId", this.WorkspaceId);
         this.setParamSimple(map, prefix + "ScheduledTaskId", this.ScheduledTaskId);
         this.setParamArrayObj(map, prefix + "Files.", this.Files);
+        this.setParamSimple(map, prefix + "Timezone", this.Timezone);
+        this.setParamSimple(map, prefix + "AlarmEnabled", this.AlarmEnabled);
+        this.setParamSimple(map, prefix + "AlarmChannels", this.AlarmChannels);
+        this.setParamArrayObj(map, prefix + "Prompts.", this.Prompts);
+        this.setParamSimple(map, prefix + "AnalysisSpaceId", this.AnalysisSpaceId);
 
     }
 }

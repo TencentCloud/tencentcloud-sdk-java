@@ -24,156 +24,164 @@ import java.util.HashMap;
 public class CreateAudioModerationSyncTaskRequest extends AbstractModel {
 
     /**
-    * Biztype为策略的具体的编号，用于接口调度，在内容安全控制台中可配置。不同Biztype关联不同的业务场景与识别能力策略，调用前请确认正确的Biztype。Biztype仅为数字、字母与下划线的组合，长度为3-32个字符；调用时不传入Biztype代表采用默认的识别策略。
+    * <p>Biztype为策略的具体的编号，用于接口调度，在内容安全控制台中可配置。不同Biztype关联不同的业务场景与识别能力策略，调用前请确认正确的Biztype。Biztype仅为数字、字母与下划线的组合，长度为3-32个字符；调用时不传入Biztype代表采用默认的识别策略。</p>
     */
     @SerializedName("BizType")
     @Expose
     private String BizType;
 
     /**
-    * 数据标识，可以由英文字母、数字、下划线、-、@#组成，不超过64个字符
+    * <p>数据标识，可以由英文字母、数字、下划线、-、@#组成，不超过64个字符</p>
     */
     @SerializedName("DataId")
     @Expose
     private String DataId;
 
     /**
-    * 音频文件资源格式，当前支持格式：wav、mp3、m4a，请按照实际文件格式填入。
+    * <p>音频文件资源格式，当前支持格式：wav、mp3、m4a，请按照实际文件格式填入。</p>
     */
     @SerializedName("FileFormat")
     @Expose
     private String FileFormat;
 
     /**
-    * 文件名称，可以由英文字母、数字、下划线、-、@#组成，不超过64个字符
+    * <p>文件名称，可以由英文字母、数字、下划线、-、@#组成，不超过64个字符</p>
     */
     @SerializedName("Name")
     @Expose
     private String Name;
 
     /**
-    * 数据Base64编码，短音频同步接口仅传入可音频内容；
-支持范围：文件大小不能超过5M，时长不可超过60s；
-支持格式：wav (PCM编码)、mp3、m4a (采样率：16kHz~48kHz，位深：16bit 小端，声道数：单声道/双声道，建议格式：16kHz/16bit/单声道)。
+    * <p>数据Base64编码，短音频同步接口仅支持传入音频内容；<br>支持范围：文件大小不能超过5M，时长不可超过60s；<br>支持格式：wav (PCM编码)、mp3、m4a (采样率：16kHz~48kHz，位深：16bit 小端，声道数：单声道/双声道，建议格式：16kHz/16bit/单声道)。</p>
     */
     @SerializedName("FileContent")
     @Expose
     private String FileContent;
 
     /**
-    * 音频资源访问链接，与FileContent参数必须二选一输入；
-支持范围及格式：同FileContent；
+    * <p>音频资源访问链接，与FileContent参数必须二选一输入；<br>支持范围及格式：同FileContent；</p>
     */
     @SerializedName("FileUrl")
     @Expose
     private String FileUrl;
 
     /**
-     * Get Biztype为策略的具体的编号，用于接口调度，在内容安全控制台中可配置。不同Biztype关联不同的业务场景与识别能力策略，调用前请确认正确的Biztype。Biztype仅为数字、字母与下划线的组合，长度为3-32个字符；调用时不传入Biztype代表采用默认的识别策略。 
-     * @return BizType Biztype为策略的具体的编号，用于接口调度，在内容安全控制台中可配置。不同Biztype关联不同的业务场景与识别能力策略，调用前请确认正确的Biztype。Biztype仅为数字、字母与下划线的组合，长度为3-32个字符；调用时不传入Biztype代表采用默认的识别策略。
+    * <p>业务自定的业务Tag</p>
+    */
+    @SerializedName("BizTag")
+    @Expose
+    private String BizTag;
+
+    /**
+     * Get <p>Biztype为策略的具体的编号，用于接口调度，在内容安全控制台中可配置。不同Biztype关联不同的业务场景与识别能力策略，调用前请确认正确的Biztype。Biztype仅为数字、字母与下划线的组合，长度为3-32个字符；调用时不传入Biztype代表采用默认的识别策略。</p> 
+     * @return BizType <p>Biztype为策略的具体的编号，用于接口调度，在内容安全控制台中可配置。不同Biztype关联不同的业务场景与识别能力策略，调用前请确认正确的Biztype。Biztype仅为数字、字母与下划线的组合，长度为3-32个字符；调用时不传入Biztype代表采用默认的识别策略。</p>
      */
     public String getBizType() {
         return this.BizType;
     }
 
     /**
-     * Set Biztype为策略的具体的编号，用于接口调度，在内容安全控制台中可配置。不同Biztype关联不同的业务场景与识别能力策略，调用前请确认正确的Biztype。Biztype仅为数字、字母与下划线的组合，长度为3-32个字符；调用时不传入Biztype代表采用默认的识别策略。
-     * @param BizType Biztype为策略的具体的编号，用于接口调度，在内容安全控制台中可配置。不同Biztype关联不同的业务场景与识别能力策略，调用前请确认正确的Biztype。Biztype仅为数字、字母与下划线的组合，长度为3-32个字符；调用时不传入Biztype代表采用默认的识别策略。
+     * Set <p>Biztype为策略的具体的编号，用于接口调度，在内容安全控制台中可配置。不同Biztype关联不同的业务场景与识别能力策略，调用前请确认正确的Biztype。Biztype仅为数字、字母与下划线的组合，长度为3-32个字符；调用时不传入Biztype代表采用默认的识别策略。</p>
+     * @param BizType <p>Biztype为策略的具体的编号，用于接口调度，在内容安全控制台中可配置。不同Biztype关联不同的业务场景与识别能力策略，调用前请确认正确的Biztype。Biztype仅为数字、字母与下划线的组合，长度为3-32个字符；调用时不传入Biztype代表采用默认的识别策略。</p>
      */
     public void setBizType(String BizType) {
         this.BizType = BizType;
     }
 
     /**
-     * Get 数据标识，可以由英文字母、数字、下划线、-、@#组成，不超过64个字符 
-     * @return DataId 数据标识，可以由英文字母、数字、下划线、-、@#组成，不超过64个字符
+     * Get <p>数据标识，可以由英文字母、数字、下划线、-、@#组成，不超过64个字符</p> 
+     * @return DataId <p>数据标识，可以由英文字母、数字、下划线、-、@#组成，不超过64个字符</p>
      */
     public String getDataId() {
         return this.DataId;
     }
 
     /**
-     * Set 数据标识，可以由英文字母、数字、下划线、-、@#组成，不超过64个字符
-     * @param DataId 数据标识，可以由英文字母、数字、下划线、-、@#组成，不超过64个字符
+     * Set <p>数据标识，可以由英文字母、数字、下划线、-、@#组成，不超过64个字符</p>
+     * @param DataId <p>数据标识，可以由英文字母、数字、下划线、-、@#组成，不超过64个字符</p>
      */
     public void setDataId(String DataId) {
         this.DataId = DataId;
     }
 
     /**
-     * Get 音频文件资源格式，当前支持格式：wav、mp3、m4a，请按照实际文件格式填入。 
-     * @return FileFormat 音频文件资源格式，当前支持格式：wav、mp3、m4a，请按照实际文件格式填入。
+     * Get <p>音频文件资源格式，当前支持格式：wav、mp3、m4a，请按照实际文件格式填入。</p> 
+     * @return FileFormat <p>音频文件资源格式，当前支持格式：wav、mp3、m4a，请按照实际文件格式填入。</p>
      */
     public String getFileFormat() {
         return this.FileFormat;
     }
 
     /**
-     * Set 音频文件资源格式，当前支持格式：wav、mp3、m4a，请按照实际文件格式填入。
-     * @param FileFormat 音频文件资源格式，当前支持格式：wav、mp3、m4a，请按照实际文件格式填入。
+     * Set <p>音频文件资源格式，当前支持格式：wav、mp3、m4a，请按照实际文件格式填入。</p>
+     * @param FileFormat <p>音频文件资源格式，当前支持格式：wav、mp3、m4a，请按照实际文件格式填入。</p>
      */
     public void setFileFormat(String FileFormat) {
         this.FileFormat = FileFormat;
     }
 
     /**
-     * Get 文件名称，可以由英文字母、数字、下划线、-、@#组成，不超过64个字符 
-     * @return Name 文件名称，可以由英文字母、数字、下划线、-、@#组成，不超过64个字符
+     * Get <p>文件名称，可以由英文字母、数字、下划线、-、@#组成，不超过64个字符</p> 
+     * @return Name <p>文件名称，可以由英文字母、数字、下划线、-、@#组成，不超过64个字符</p>
      */
     public String getName() {
         return this.Name;
     }
 
     /**
-     * Set 文件名称，可以由英文字母、数字、下划线、-、@#组成，不超过64个字符
-     * @param Name 文件名称，可以由英文字母、数字、下划线、-、@#组成，不超过64个字符
+     * Set <p>文件名称，可以由英文字母、数字、下划线、-、@#组成，不超过64个字符</p>
+     * @param Name <p>文件名称，可以由英文字母、数字、下划线、-、@#组成，不超过64个字符</p>
      */
     public void setName(String Name) {
         this.Name = Name;
     }
 
     /**
-     * Get 数据Base64编码，短音频同步接口仅传入可音频内容；
-支持范围：文件大小不能超过5M，时长不可超过60s；
-支持格式：wav (PCM编码)、mp3、m4a (采样率：16kHz~48kHz，位深：16bit 小端，声道数：单声道/双声道，建议格式：16kHz/16bit/单声道)。 
-     * @return FileContent 数据Base64编码，短音频同步接口仅传入可音频内容；
-支持范围：文件大小不能超过5M，时长不可超过60s；
-支持格式：wav (PCM编码)、mp3、m4a (采样率：16kHz~48kHz，位深：16bit 小端，声道数：单声道/双声道，建议格式：16kHz/16bit/单声道)。
+     * Get <p>数据Base64编码，短音频同步接口仅支持传入音频内容；<br>支持范围：文件大小不能超过5M，时长不可超过60s；<br>支持格式：wav (PCM编码)、mp3、m4a (采样率：16kHz~48kHz，位深：16bit 小端，声道数：单声道/双声道，建议格式：16kHz/16bit/单声道)。</p> 
+     * @return FileContent <p>数据Base64编码，短音频同步接口仅支持传入音频内容；<br>支持范围：文件大小不能超过5M，时长不可超过60s；<br>支持格式：wav (PCM编码)、mp3、m4a (采样率：16kHz~48kHz，位深：16bit 小端，声道数：单声道/双声道，建议格式：16kHz/16bit/单声道)。</p>
      */
     public String getFileContent() {
         return this.FileContent;
     }
 
     /**
-     * Set 数据Base64编码，短音频同步接口仅传入可音频内容；
-支持范围：文件大小不能超过5M，时长不可超过60s；
-支持格式：wav (PCM编码)、mp3、m4a (采样率：16kHz~48kHz，位深：16bit 小端，声道数：单声道/双声道，建议格式：16kHz/16bit/单声道)。
-     * @param FileContent 数据Base64编码，短音频同步接口仅传入可音频内容；
-支持范围：文件大小不能超过5M，时长不可超过60s；
-支持格式：wav (PCM编码)、mp3、m4a (采样率：16kHz~48kHz，位深：16bit 小端，声道数：单声道/双声道，建议格式：16kHz/16bit/单声道)。
+     * Set <p>数据Base64编码，短音频同步接口仅支持传入音频内容；<br>支持范围：文件大小不能超过5M，时长不可超过60s；<br>支持格式：wav (PCM编码)、mp3、m4a (采样率：16kHz~48kHz，位深：16bit 小端，声道数：单声道/双声道，建议格式：16kHz/16bit/单声道)。</p>
+     * @param FileContent <p>数据Base64编码，短音频同步接口仅支持传入音频内容；<br>支持范围：文件大小不能超过5M，时长不可超过60s；<br>支持格式：wav (PCM编码)、mp3、m4a (采样率：16kHz~48kHz，位深：16bit 小端，声道数：单声道/双声道，建议格式：16kHz/16bit/单声道)。</p>
      */
     public void setFileContent(String FileContent) {
         this.FileContent = FileContent;
     }
 
     /**
-     * Get 音频资源访问链接，与FileContent参数必须二选一输入；
-支持范围及格式：同FileContent； 
-     * @return FileUrl 音频资源访问链接，与FileContent参数必须二选一输入；
-支持范围及格式：同FileContent；
+     * Get <p>音频资源访问链接，与FileContent参数必须二选一输入；<br>支持范围及格式：同FileContent；</p> 
+     * @return FileUrl <p>音频资源访问链接，与FileContent参数必须二选一输入；<br>支持范围及格式：同FileContent；</p>
      */
     public String getFileUrl() {
         return this.FileUrl;
     }
 
     /**
-     * Set 音频资源访问链接，与FileContent参数必须二选一输入；
-支持范围及格式：同FileContent；
-     * @param FileUrl 音频资源访问链接，与FileContent参数必须二选一输入；
-支持范围及格式：同FileContent；
+     * Set <p>音频资源访问链接，与FileContent参数必须二选一输入；<br>支持范围及格式：同FileContent；</p>
+     * @param FileUrl <p>音频资源访问链接，与FileContent参数必须二选一输入；<br>支持范围及格式：同FileContent；</p>
      */
     public void setFileUrl(String FileUrl) {
         this.FileUrl = FileUrl;
+    }
+
+    /**
+     * Get <p>业务自定的业务Tag</p> 
+     * @return BizTag <p>业务自定的业务Tag</p>
+     */
+    public String getBizTag() {
+        return this.BizTag;
+    }
+
+    /**
+     * Set <p>业务自定的业务Tag</p>
+     * @param BizTag <p>业务自定的业务Tag</p>
+     */
+    public void setBizTag(String BizTag) {
+        this.BizTag = BizTag;
     }
 
     public CreateAudioModerationSyncTaskRequest() {
@@ -202,6 +210,9 @@ public class CreateAudioModerationSyncTaskRequest extends AbstractModel {
         if (source.FileUrl != null) {
             this.FileUrl = new String(source.FileUrl);
         }
+        if (source.BizTag != null) {
+            this.BizTag = new String(source.BizTag);
+        }
     }
 
 
@@ -215,6 +226,7 @@ public class CreateAudioModerationSyncTaskRequest extends AbstractModel {
         this.setParamSimple(map, prefix + "Name", this.Name);
         this.setParamSimple(map, prefix + "FileContent", this.FileContent);
         this.setParamSimple(map, prefix + "FileUrl", this.FileUrl);
+        this.setParamSimple(map, prefix + "BizTag", this.BizTag);
 
     }
 }

@@ -2222,6 +2222,17 @@ public class CsipClient extends AbstractClient{
     }
 
     /**
+     *返回客户端自定义运行参数和业务优先、安全优先、自定义三组主机的独立分页列表。
+     * @param req DescribeAgentRunModePolicyRequest
+     * @return DescribeAgentRunModePolicyResponse
+     * @throws TencentCloudSDKException
+     */
+    public DescribeAgentRunModePolicyResponse DescribeAgentRunModePolicy(DescribeAgentRunModePolicyRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DescribeAgentRunModePolicy", DescribeAgentRunModePolicyResponse.class);
+    }
+
+    /**
      *查询客户端运行策略（策略组），从DescribeAgentRunMode拆分出的独立接口
      * @param req DescribeAgentRunPolicyRequest
      * @return DescribeAgentRunPolicyResponse
@@ -2230,6 +2241,17 @@ public class CsipClient extends AbstractClient{
     public DescribeAgentRunPolicyResponse DescribeAgentRunPolicy(DescribeAgentRunPolicyRequest req) throws TencentCloudSDKException{
         req.setSkipSign(false);
         return this.internalRequest(req, "DescribeAgentRunPolicy", DescribeAgentRunPolicyResponse.class);
+    }
+
+    /**
+     *查询 CSC 独立客户端配置和日志采集资产范围，与 ModifyAgentSecurityConfig 配套使用。
+     * @param req DescribeAgentSecurityConfigRequest
+     * @return DescribeAgentSecurityConfigResponse
+     * @throws TencentCloudSDKException
+     */
+    public DescribeAgentSecurityConfigResponse DescribeAgentSecurityConfig(DescribeAgentSecurityConfigRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DescribeAgentSecurityConfig", DescribeAgentSecurityConfigResponse.class);
     }
 
     /**
@@ -2714,6 +2736,17 @@ public class CsipClient extends AbstractClient{
     public DescribeBucketInvokeIpListResponse DescribeBucketInvokeIpList(DescribeBucketInvokeIpListRequest req) throws TencentCloudSDKException{
         req.setSkipSign(false);
         return this.internalRequest(req, "DescribeBucketInvokeIpList", DescribeBucketInvokeIpListResponse.class);
+    }
+
+    /**
+     *云资源配置风险按处置分类统计趋势
+     * @param req DescribeCFGRiskClassifyTrendRequest
+     * @return DescribeCFGRiskClassifyTrendResponse
+     * @throws TencentCloudSDKException
+     */
+    public DescribeCFGRiskClassifyTrendResponse DescribeCFGRiskClassifyTrend(DescribeCFGRiskClassifyTrendRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DescribeCFGRiskClassifyTrend", DescribeCFGRiskClassifyTrendResponse.class);
     }
 
     /**
@@ -5440,6 +5473,17 @@ public class CsipClient extends AbstractClient{
     }
 
     /**
+     *查询当前集团的日志存储配置自动同步策略。开启后，源账号的日志接入与存储配置将自动同步给存量及新纳管的集团成员账号。
+     * @param req DescribeLogAnalysisAccessAutoSyncConfigRequest
+     * @return DescribeLogAnalysisAccessAutoSyncConfigResponse
+     * @throws TencentCloudSDKException
+     */
+    public DescribeLogAnalysisAccessAutoSyncConfigResponse DescribeLogAnalysisAccessAutoSyncConfig(DescribeLogAnalysisAccessAutoSyncConfigRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DescribeLogAnalysisAccessAutoSyncConfig", DescribeLogAnalysisAccessAutoSyncConfigResponse.class);
+    }
+
+    /**
      *查询日志接入概览信息列表。返回当前版本配置、检索页的 V1 栏，以及存储页和投递页使用的可配置产品列表。
      * @param req DescribeLogAnalysisAccessConfigRequest
      * @return DescribeLogAnalysisAccessConfigResponse
@@ -5448,6 +5492,28 @@ public class CsipClient extends AbstractClient{
     public DescribeLogAnalysisAccessConfigResponse DescribeLogAnalysisAccessConfig(DescribeLogAnalysisAccessConfigRequest req) throws TencentCloudSDKException{
         req.setSkipSign(false);
         return this.internalRequest(req, "DescribeLogAnalysisAccessConfig", DescribeLogAnalysisAccessConfigResponse.class);
+    }
+
+    /**
+     *查询日志中心存储语言配置列表
+     * @param req DescribeLogAnalysisStorageLanguageRequest
+     * @return DescribeLogAnalysisStorageLanguageResponse
+     * @throws TencentCloudSDKException
+     */
+    public DescribeLogAnalysisStorageLanguageResponse DescribeLogAnalysisStorageLanguage(DescribeLogAnalysisStorageLanguageRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DescribeLogAnalysisStorageLanguage", DescribeLogAnalysisStorageLanguageResponse.class);
+    }
+
+    /**
+     *获取用户日志存储地域
+     * @param req DescribeLogAnalysisStoreRegionRequest
+     * @return DescribeLogAnalysisStoreRegionResponse
+     * @throws TencentCloudSDKException
+     */
+    public DescribeLogAnalysisStoreRegionResponse DescribeLogAnalysisStoreRegion(DescribeLogAnalysisStoreRegionRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DescribeLogAnalysisStoreRegion", DescribeLogAnalysisStoreRegionResponse.class);
     }
 
     /**
@@ -5646,6 +5712,28 @@ public class CsipClient extends AbstractClient{
     public DescribeNetAttackSettingResponse DescribeNetAttackSetting(DescribeNetAttackSettingRequest req) throws TencentCloudSDKException{
         req.setSkipSign(false);
         return this.internalRequest(req, "DescribeNetAttackSetting", DescribeNetAttackSettingResponse.class);
+    }
+
+    /**
+     *网络扫描用户配额信息
+     * @param req DescribeNetScanQuotaInfoRequest
+     * @return DescribeNetScanQuotaInfoResponse
+     * @throws TencentCloudSDKException
+     */
+    public DescribeNetScanQuotaInfoResponse DescribeNetScanQuotaInfo(DescribeNetScanQuotaInfoRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DescribeNetScanQuotaInfo", DescribeNetScanQuotaInfoResponse.class);
+    }
+
+    /**
+     *查询单条漏洞风险详情
+     * @param req DescribeNetScanVulRiskDetailRequest
+     * @return DescribeNetScanVulRiskDetailResponse
+     * @throws TencentCloudSDKException
+     */
+    public DescribeNetScanVulRiskDetailResponse DescribeNetScanVulRiskDetail(DescribeNetScanVulRiskDetailRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DescribeNetScanVulRiskDetail", DescribeNetScanVulRiskDetailResponse.class);
     }
 
     /**
@@ -6001,6 +6089,17 @@ public class CsipClient extends AbstractClient{
     }
 
     /**
+     *风险中心周期扫描计划
+     * @param req DescribeRiskCenterScanPlansRequest
+     * @return DescribeRiskCenterScanPlansResponse
+     * @throws TencentCloudSDKException
+     */
+    public DescribeRiskCenterScanPlansResponse DescribeRiskCenterScanPlans(DescribeRiskCenterScanPlansRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DescribeRiskCenterScanPlans", DescribeRiskCenterScanPlansResponse.class);
+    }
+
+    /**
      *获取风险服务列表
      * @param req DescribeRiskCenterServerRiskListRequest
      * @return DescribeRiskCenterServerRiskListResponse
@@ -6075,6 +6174,17 @@ public class CsipClient extends AbstractClient{
     public DescribeRiskRuleDetailResponse DescribeRiskRuleDetail(DescribeRiskRuleDetailRequest req) throws TencentCloudSDKException{
         req.setSkipSign(false);
         return this.internalRequest(req, "DescribeRiskRuleDetail", DescribeRiskRuleDetailResponse.class);
+    }
+
+    /**
+     *查询风险规则自定义阈值表单及所选账号的当前配置
+     * @param req DescribeRiskRuleParamsRequest
+     * @return DescribeRiskRuleParamsResponse
+     * @throws TencentCloudSDKException
+     */
+    public DescribeRiskRuleParamsResponse DescribeRiskRuleParams(DescribeRiskRuleParamsRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DescribeRiskRuleParams", DescribeRiskRuleParamsResponse.class);
     }
 
     /**
@@ -6309,6 +6419,17 @@ public class CsipClient extends AbstractClient{
     }
 
     /**
+     *获取指定扫描任务ID对应任务信息
+     * @param req DescribeScanTaskStatusRequest
+     * @return DescribeScanTaskStatusResponse
+     * @throws TencentCloudSDKException
+     */
+    public DescribeScanTaskStatusResponse DescribeScanTaskStatus(DescribeScanTaskStatusRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DescribeScanTaskStatus", DescribeScanTaskStatusResponse.class);
+    }
+
+    /**
      *查询腾讯云SCF自定义域名端点列表
      * @param req DescribeScfCustomDomainEndpointsRequest
      * @return DescribeScfCustomDomainEndpointsResponse
@@ -6328,6 +6449,17 @@ public class CsipClient extends AbstractClient{
     public DescribeSearchBugInfoResponse DescribeSearchBugInfo(DescribeSearchBugInfoRequest req) throws TencentCloudSDKException{
         req.setSkipSign(false);
         return this.internalRequest(req, "DescribeSearchBugInfo", DescribeSearchBugInfoResponse.class);
+    }
+
+    /**
+     *根据安全组ID查询绑定了该安全组的云服务器（CVM）实例ID列表，用于安全组详情展示“关联实例”场景。仅支持腾讯云，结果按当前账号（含集团账号成员）可见范围过滤，单次最多返回2000个实例ID。
+     * @param req DescribeSecurityGroupBindCVMsRequest
+     * @return DescribeSecurityGroupBindCVMsResponse
+     * @throws TencentCloudSDKException
+     */
+    public DescribeSecurityGroupBindCVMsResponse DescribeSecurityGroupBindCVMs(DescribeSecurityGroupBindCVMsRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DescribeSecurityGroupBindCVMs", DescribeSecurityGroupBindCVMsResponse.class);
     }
 
     /**
@@ -7080,6 +7212,17 @@ capi 层处理流程：
     }
 
     /**
+     *按需修改自定义参数和两类模式的机器归属；四组 实例 ID 合计去重后最多 3000 台。
+     * @param req ModifyAgentRunModePolicyRequest
+     * @return ModifyAgentRunModePolicyResponse
+     * @throws TencentCloudSDKException
+     */
+    public ModifyAgentRunModePolicyResponse ModifyAgentRunModePolicy(ModifyAgentRunModePolicyRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "ModifyAgentRunModePolicy", ModifyAgentRunModePolicyResponse.class);
+    }
+
+    /**
      *修改客户端运行策略（策略组），支持设置自定义策略及关联机器列表
      * @param req ModifyAgentRunPolicyRequest
      * @return ModifyAgentRunPolicyResponse
@@ -7088,6 +7231,17 @@ capi 层处理流程：
     public ModifyAgentRunPolicyResponse ModifyAgentRunPolicy(ModifyAgentRunPolicyRequest req) throws TencentCloudSDKException{
         req.setSkipSign(false);
         return this.internalRequest(req, "ModifyAgentRunPolicy", ModifyAgentRunPolicyResponse.class);
+    }
+
+    /**
+     *按需修改 CSC 独立客户端配置和日志采集资产范围，与 DescribeAgentSecurityConfig 配套使用。
+     * @param req ModifyAgentSecurityConfigRequest
+     * @return ModifyAgentSecurityConfigResponse
+     * @throws TencentCloudSDKException
+     */
+    public ModifyAgentSecurityConfigResponse ModifyAgentSecurityConfig(ModifyAgentSecurityConfigRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "ModifyAgentSecurityConfig", ModifyAgentSecurityConfigResponse.class);
     }
 
     /**
@@ -7916,6 +8070,17 @@ capi 层处理流程：
     }
 
     /**
+     *开启、修改或关闭当前集团的日志存储配置自动同步策略。开启后，除对当前符合条件的成员账号执行同步外，后续新纳管进集团的账号也将由后台定时任务自动同步源账号配置。关闭时仅需传入 Enabled=false。
+     * @param req ModifyLogAnalysisAccessAutoSyncConfigRequest
+     * @return ModifyLogAnalysisAccessAutoSyncConfigResponse
+     * @throws TencentCloudSDKException
+     */
+    public ModifyLogAnalysisAccessAutoSyncConfigResponse ModifyLogAnalysisAccessAutoSyncConfig(ModifyLogAnalysisAccessAutoSyncConfigRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "ModifyLogAnalysisAccessAutoSyncConfig", ModifyLogAnalysisAccessAutoSyncConfigResponse.class);
+    }
+
+    /**
      *修改日志接入概览信息
      * @param req ModifyLogAnalysisAccessConfigRequest
      * @return ModifyLogAnalysisAccessConfigResponse
@@ -7927,6 +8092,17 @@ capi 层处理流程：
     }
 
     /**
+     *保存CLS接入配置，只写接入账号；未接入时按当前用户建接入配置（即首次接入），已接入时更新member_appids
+     * @param req ModifyLogAnalysisCLSDeliveryConfigRequest
+     * @return ModifyLogAnalysisCLSDeliveryConfigResponse
+     * @throws TencentCloudSDKException
+     */
+    public ModifyLogAnalysisCLSDeliveryConfigResponse ModifyLogAnalysisCLSDeliveryConfig(ModifyLogAnalysisCLSDeliveryConfigRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "ModifyLogAnalysisCLSDeliveryConfig", ModifyLogAnalysisCLSDeliveryConfigResponse.class);
+    }
+
+    /**
      *保存CLS投递规则
      * @param req ModifyLogAnalysisCLSDeliveryDetailRequest
      * @return ModifyLogAnalysisCLSDeliveryDetailResponse
@@ -7935,6 +8111,50 @@ capi 层处理流程：
     public ModifyLogAnalysisCLSDeliveryDetailResponse ModifyLogAnalysisCLSDeliveryDetail(ModifyLogAnalysisCLSDeliveryDetailRequest req) throws TencentCloudSDKException{
         req.setSkipSign(false);
         return this.internalRequest(req, "ModifyLogAnalysisCLSDeliveryDetail", ModifyLogAnalysisCLSDeliveryDetailResponse.class);
+    }
+
+    /**
+     *保存Kafka接入配置及投递规则
+     * @param req ModifyLogAnalysisKafkaDeliveryConfigRequest
+     * @return ModifyLogAnalysisKafkaDeliveryConfigResponse
+     * @throws TencentCloudSDKException
+     */
+    public ModifyLogAnalysisKafkaDeliveryConfigResponse ModifyLogAnalysisKafkaDeliveryConfig(ModifyLogAnalysisKafkaDeliveryConfigRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "ModifyLogAnalysisKafkaDeliveryConfig", ModifyLogAnalysisKafkaDeliveryConfigResponse.class);
+    }
+
+    /**
+     *保存Kafka投递规则
+     * @param req ModifyLogAnalysisKafkaDeliveryDetailRequest
+     * @return ModifyLogAnalysisKafkaDeliveryDetailResponse
+     * @throws TencentCloudSDKException
+     */
+    public ModifyLogAnalysisKafkaDeliveryDetailResponse ModifyLogAnalysisKafkaDeliveryDetail(ModifyLogAnalysisKafkaDeliveryDetailRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "ModifyLogAnalysisKafkaDeliveryDetail", ModifyLogAnalysisKafkaDeliveryDetailResponse.class);
+    }
+
+    /**
+     *保存 SPLUNK 投递配置
+     * @param req ModifyLogAnalysisSplunkDeliveryConfigRequest
+     * @return ModifyLogAnalysisSplunkDeliveryConfigResponse
+     * @throws TencentCloudSDKException
+     */
+    public ModifyLogAnalysisSplunkDeliveryConfigResponse ModifyLogAnalysisSplunkDeliveryConfig(ModifyLogAnalysisSplunkDeliveryConfigRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "ModifyLogAnalysisSplunkDeliveryConfig", ModifyLogAnalysisSplunkDeliveryConfigResponse.class);
+    }
+
+    /**
+     *修改日志中心存储语言配置
+     * @param req ModifyLogAnalysisStorageLanguageRequest
+     * @return ModifyLogAnalysisStorageLanguageResponse
+     * @throws TencentCloudSDKException
+     */
+    public ModifyLogAnalysisStorageLanguageResponse ModifyLogAnalysisStorageLanguage(ModifyLogAnalysisStorageLanguageRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "ModifyLogAnalysisStorageLanguage", ModifyLogAnalysisStorageLanguageResponse.class);
     }
 
     /**
@@ -8230,6 +8450,17 @@ capi 层处理流程：
     public ModifyRiskLoginDetectConfigEDRResponse ModifyRiskLoginDetectConfigEDR(ModifyRiskLoginDetectConfigEDRRequest req) throws TencentCloudSDKException{
         req.setSkipSign(false);
         return this.internalRequest(req, "ModifyRiskLoginDetectConfigEDR", ModifyRiskLoginDetectConfigEDRResponse.class);
+    }
+
+    /**
+     *修改风险规则自定义阈值
+     * @param req ModifyRiskRuleParamsRequest
+     * @return ModifyRiskRuleParamsResponse
+     * @throws TencentCloudSDKException
+     */
+    public ModifyRiskRuleParamsResponse ModifyRiskRuleParams(ModifyRiskRuleParamsRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "ModifyRiskRuleParams", ModifyRiskRuleParamsResponse.class);
     }
 
     /**

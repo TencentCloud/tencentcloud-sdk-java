@@ -96,7 +96,7 @@ public class TriggerTaskRunBrief extends AbstractModel {
     private String TriggerType;
 
     /**
-    * <p>等待时长，单位秒</p>
+    * <p>等待时长，单位毫秒</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("WaitTime")
@@ -496,7 +496,7 @@ public class TriggerTaskRunBrief extends AbstractModel {
     private String ScheduleRunType;
 
     /**
-    * <p>权限</p><p>枚举值：</p><ul><li>CAN_MANAGE： 可管理</li><li>CAN_VIEW： 可见</li><li>NO_PERMISSION： 无权限</li></ul>
+    * <p>权限</p><p>枚举值：</p><ul><li>CAN_MANAGE： 可管理</li><li>CAN_VIEW： 可见</li><li>NO_PERMISSIONS： 无权限</li></ul>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("Privilege")
@@ -510,6 +510,30 @@ public class TriggerTaskRunBrief extends AbstractModel {
     @SerializedName("TriggerTableUpdateRecords")
     @Expose
     private TriggerTableUpdateRecord [] TriggerTableUpdateRecords;
+
+    /**
+    * <p>Serverless 资源规格（CU）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+    */
+    @SerializedName("ServerlessResourceSpec")
+    @Expose
+    private String ServerlessResourceSpec;
+
+    /**
+    * <p>Serverless 镜像 ID</p>
+注意：此字段可能返回 null，表示取不到有效值。
+    */
+    @SerializedName("ServerlessImageId")
+    @Expose
+    private String ServerlessImageId;
+
+    /**
+    * <p>Serverless 镜像名称，按镜像 ID 查询执行平台最新值</p>
+注意：此字段可能返回 null，表示取不到有效值。
+    */
+    @SerializedName("ServerlessImageName")
+    @Expose
+    private String ServerlessImageName;
 
     /**
      * Get <p>任务运行ID</p>
@@ -692,9 +716,9 @@ public class TriggerTaskRunBrief extends AbstractModel {
     }
 
     /**
-     * Get <p>等待时长，单位秒</p>
+     * Get <p>等待时长，单位毫秒</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return WaitTime <p>等待时长，单位秒</p>
+     * @return WaitTime <p>等待时长，单位毫秒</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public String getWaitTime() {
@@ -702,9 +726,9 @@ public class TriggerTaskRunBrief extends AbstractModel {
     }
 
     /**
-     * Set <p>等待时长，单位秒</p>
+     * Set <p>等待时长，单位毫秒</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param WaitTime <p>等待时长，单位秒</p>
+     * @param WaitTime <p>等待时长，单位毫秒</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setWaitTime(String WaitTime) {
@@ -1692,9 +1716,9 @@ public class TriggerTaskRunBrief extends AbstractModel {
     }
 
     /**
-     * Get <p>权限</p><p>枚举值：</p><ul><li>CAN_MANAGE： 可管理</li><li>CAN_VIEW： 可见</li><li>NO_PERMISSION： 无权限</li></ul>
+     * Get <p>权限</p><p>枚举值：</p><ul><li>CAN_MANAGE： 可管理</li><li>CAN_VIEW： 可见</li><li>NO_PERMISSIONS： 无权限</li></ul>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return Privilege <p>权限</p><p>枚举值：</p><ul><li>CAN_MANAGE： 可管理</li><li>CAN_VIEW： 可见</li><li>NO_PERMISSION： 无权限</li></ul>
+     * @return Privilege <p>权限</p><p>枚举值：</p><ul><li>CAN_MANAGE： 可管理</li><li>CAN_VIEW： 可见</li><li>NO_PERMISSIONS： 无权限</li></ul>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public String getPrivilege() {
@@ -1702,9 +1726,9 @@ public class TriggerTaskRunBrief extends AbstractModel {
     }
 
     /**
-     * Set <p>权限</p><p>枚举值：</p><ul><li>CAN_MANAGE： 可管理</li><li>CAN_VIEW： 可见</li><li>NO_PERMISSION： 无权限</li></ul>
+     * Set <p>权限</p><p>枚举值：</p><ul><li>CAN_MANAGE： 可管理</li><li>CAN_VIEW： 可见</li><li>NO_PERMISSIONS： 无权限</li></ul>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param Privilege <p>权限</p><p>枚举值：</p><ul><li>CAN_MANAGE： 可管理</li><li>CAN_VIEW： 可见</li><li>NO_PERMISSION： 无权限</li></ul>
+     * @param Privilege <p>权限</p><p>枚举值：</p><ul><li>CAN_MANAGE： 可管理</li><li>CAN_VIEW： 可见</li><li>NO_PERMISSIONS： 无权限</li></ul>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setPrivilege(String Privilege) {
@@ -1729,6 +1753,66 @@ public class TriggerTaskRunBrief extends AbstractModel {
      */
     public void setTriggerTableUpdateRecords(TriggerTableUpdateRecord [] TriggerTableUpdateRecords) {
         this.TriggerTableUpdateRecords = TriggerTableUpdateRecords;
+    }
+
+    /**
+     * Get <p>Serverless 资源规格（CU）</p>
+注意：此字段可能返回 null，表示取不到有效值。 
+     * @return ServerlessResourceSpec <p>Serverless 资源规格（CU）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public String getServerlessResourceSpec() {
+        return this.ServerlessResourceSpec;
+    }
+
+    /**
+     * Set <p>Serverless 资源规格（CU）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     * @param ServerlessResourceSpec <p>Serverless 资源规格（CU）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public void setServerlessResourceSpec(String ServerlessResourceSpec) {
+        this.ServerlessResourceSpec = ServerlessResourceSpec;
+    }
+
+    /**
+     * Get <p>Serverless 镜像 ID</p>
+注意：此字段可能返回 null，表示取不到有效值。 
+     * @return ServerlessImageId <p>Serverless 镜像 ID</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public String getServerlessImageId() {
+        return this.ServerlessImageId;
+    }
+
+    /**
+     * Set <p>Serverless 镜像 ID</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     * @param ServerlessImageId <p>Serverless 镜像 ID</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public void setServerlessImageId(String ServerlessImageId) {
+        this.ServerlessImageId = ServerlessImageId;
+    }
+
+    /**
+     * Get <p>Serverless 镜像名称，按镜像 ID 查询执行平台最新值</p>
+注意：此字段可能返回 null，表示取不到有效值。 
+     * @return ServerlessImageName <p>Serverless 镜像名称，按镜像 ID 查询执行平台最新值</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public String getServerlessImageName() {
+        return this.ServerlessImageName;
+    }
+
+    /**
+     * Set <p>Serverless 镜像名称，按镜像 ID 查询执行平台最新值</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     * @param ServerlessImageName <p>Serverless 镜像名称，按镜像 ID 查询执行平台最新值</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public void setServerlessImageName(String ServerlessImageName) {
+        this.ServerlessImageName = ServerlessImageName;
     }
 
     public TriggerTaskRunBrief() {
@@ -1928,6 +2012,15 @@ public class TriggerTaskRunBrief extends AbstractModel {
                 this.TriggerTableUpdateRecords[i] = new TriggerTableUpdateRecord(source.TriggerTableUpdateRecords[i]);
             }
         }
+        if (source.ServerlessResourceSpec != null) {
+            this.ServerlessResourceSpec = new String(source.ServerlessResourceSpec);
+        }
+        if (source.ServerlessImageId != null) {
+            this.ServerlessImageId = new String(source.ServerlessImageId);
+        }
+        if (source.ServerlessImageName != null) {
+            this.ServerlessImageName = new String(source.ServerlessImageName);
+        }
     }
 
 
@@ -1996,6 +2089,9 @@ public class TriggerTaskRunBrief extends AbstractModel {
         this.setParamSimple(map, prefix + "ScheduleRunType", this.ScheduleRunType);
         this.setParamSimple(map, prefix + "Privilege", this.Privilege);
         this.setParamArrayObj(map, prefix + "TriggerTableUpdateRecords.", this.TriggerTableUpdateRecords);
+        this.setParamSimple(map, prefix + "ServerlessResourceSpec", this.ServerlessResourceSpec);
+        this.setParamSimple(map, prefix + "ServerlessImageId", this.ServerlessImageId);
+        this.setParamSimple(map, prefix + "ServerlessImageName", this.ServerlessImageName);
 
     }
 }

@@ -54,6 +54,9 @@ public enum EssErrorCode {
      /* 企业名称与工商局信息不符,需要超管修改。 */
      FAILEDOPERATION_ORGANIZATIONNAMENEEDCHANGE("FailedOperation.OrganizationNameNeedChange"),
      
+     /* 企业信息未变更 */
+     FAILEDOPERATION_ORGANIZATIONNOTCHANGE("FailedOperation.OrganizationNotChange"),
+     
      /* 路径类型错误 */
      FAILEDOPERATION_PATHTYPEERROR("FailedOperation.PathTypeError"),
      

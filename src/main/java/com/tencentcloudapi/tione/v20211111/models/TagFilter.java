@@ -24,46 +24,46 @@ import java.util.HashMap;
 public class TagFilter extends AbstractModel {
 
     /**
-    * 标签键
+    * <p>标签键</p>
     */
     @SerializedName("TagKey")
     @Expose
     private String TagKey;
 
     /**
-    * 多个标签值
+    * <p>多个标签值</p>
     */
     @SerializedName("TagValues")
     @Expose
     private String [] TagValues;
 
     /**
-     * Get 标签键 
-     * @return TagKey 标签键
+     * Get <p>标签键</p> 
+     * @return TagKey <p>标签键</p>
      */
     public String getTagKey() {
         return this.TagKey;
     }
 
     /**
-     * Set 标签键
-     * @param TagKey 标签键
+     * Set <p>标签键</p>
+     * @param TagKey <p>标签键</p>
      */
     public void setTagKey(String TagKey) {
         this.TagKey = TagKey;
     }
 
     /**
-     * Get 多个标签值 
-     * @return TagValues 多个标签值
+     * Get <p>多个标签值</p> 
+     * @return TagValues <p>多个标签值</p>
      */
     public String [] getTagValues() {
         return this.TagValues;
     }
 
     /**
-     * Set 多个标签值
-     * @param TagValues 多个标签值
+     * Set <p>多个标签值</p>
+     * @param TagValues <p>多个标签值</p>
      */
     public void setTagValues(String [] TagValues) {
         this.TagValues = TagValues;

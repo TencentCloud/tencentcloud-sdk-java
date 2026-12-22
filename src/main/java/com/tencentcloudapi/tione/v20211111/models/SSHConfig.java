@@ -72,6 +72,13 @@ public class SSHConfig extends AbstractModel {
     private PodSSHInfo PodSSHInfo;
 
     /**
+    * <p>SSH凭证列表</p>
+    */
+    @SerializedName("UserCredentialIdList")
+    @Expose
+    private String [] UserCredentialIdList;
+
+    /**
     * <p>是否关闭 SSH 共享公网访问。仅在 SSHConfig.Enable=true 时生效。false 或未传表示使用共享公网入口；true 表示只开启任务 SSH，不申请共享公网入口。</p><p>默认值：false</p>
     */
     @SerializedName("DisableSharedPublicAccess")
@@ -199,6 +206,22 @@ public class SSHConfig extends AbstractModel {
     }
 
     /**
+     * Get <p>SSH凭证列表</p> 
+     * @return UserCredentialIdList <p>SSH凭证列表</p>
+     */
+    public String [] getUserCredentialIdList() {
+        return this.UserCredentialIdList;
+    }
+
+    /**
+     * Set <p>SSH凭证列表</p>
+     * @param UserCredentialIdList <p>SSH凭证列表</p>
+     */
+    public void setUserCredentialIdList(String [] UserCredentialIdList) {
+        this.UserCredentialIdList = UserCredentialIdList;
+    }
+
+    /**
      * Get <p>是否关闭 SSH 共享公网访问。仅在 SSHConfig.Enable=true 时生效。false 或未传表示使用共享公网入口；true 表示只开启任务 SSH，不申请共享公网入口。</p><p>默认值：false</p> 
      * @return DisableSharedPublicAccess <p>是否关闭 SSH 共享公网访问。仅在 SSHConfig.Enable=true 时生效。false 或未传表示使用共享公网入口；true 表示只开启任务 SSH，不申请共享公网入口。</p><p>默认值：false</p>
      */
@@ -240,6 +263,12 @@ public class SSHConfig extends AbstractModel {
         if (source.PodSSHInfo != null) {
             this.PodSSHInfo = new PodSSHInfo(source.PodSSHInfo);
         }
+        if (source.UserCredentialIdList != null) {
+            this.UserCredentialIdList = new String[source.UserCredentialIdList.length];
+            for (int i = 0; i < source.UserCredentialIdList.length; i++) {
+                this.UserCredentialIdList[i] = new String(source.UserCredentialIdList[i]);
+            }
+        }
         if (source.DisableSharedPublicAccess != null) {
             this.DisableSharedPublicAccess = new Boolean(source.DisableSharedPublicAccess);
         }
@@ -256,6 +285,7 @@ public class SSHConfig extends AbstractModel {
         this.setParamSimple(map, prefix + "LoginCommand", this.LoginCommand);
         this.setParamSimple(map, prefix + "IsAddressChanged", this.IsAddressChanged);
         this.setParamObj(map, prefix + "PodSSHInfo.", this.PodSSHInfo);
+        this.setParamArraySimple(map, prefix + "UserCredentialIdList.", this.UserCredentialIdList);
         this.setParamSimple(map, prefix + "DisableSharedPublicAccess", this.DisableSharedPublicAccess);
 
     }

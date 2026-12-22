@@ -94,7 +94,7 @@ public class UpdateTriggerWorkflowPartially extends AbstractModel {
     private String SchedulerStatus;
 
     /**
-    * <p>触发方式：定时触发：TIME_TRIGGER ，文件到达：FILE_ARRIVAL。配置完之后，内部的TriggerMode状态可不配置，如果配置，内容会被该值覆盖。</p><p>枚举值：</p><ul><li>TIME_TRIGGER： 定时触发</li><li>FILE_ARRIVAL： 文件到达</li></ul>
+    * <p>触发方式：定时触发：TIME_TRIGGER ，文件到达：FILE_ARRIVAL，持续运行：CONTINUE_RUN  。配置完之后，内部的TriggerMode状态可不配置，如果配置，内容会被该值覆盖。</p><p>枚举值：</p><ul><li>TIME_TRIGGER： 定时触发</li><li>FILE_ARRIVAL： 文件到达</li><li>CONTINUE_RUN： 持续运行</li></ul>
     */
     @SerializedName("TriggerMode")
     @Expose
@@ -113,6 +113,13 @@ public class UpdateTriggerWorkflowPartially extends AbstractModel {
     @SerializedName("WorkflowLabels")
     @Expose
     private WorkflowLabel [] WorkflowLabels;
+
+    /**
+    * <p>工作流级统一重试模式</p>
+    */
+    @SerializedName("RetryConfig")
+    @Expose
+    private WorkflowRetryConfig RetryConfig;
 
     /**
      * Get <p>工作流名称</p> 
@@ -275,16 +282,16 @@ public class UpdateTriggerWorkflowPartially extends AbstractModel {
     }
 
     /**
-     * Get <p>触发方式：定时触发：TIME_TRIGGER ，文件到达：FILE_ARRIVAL。配置完之后，内部的TriggerMode状态可不配置，如果配置，内容会被该值覆盖。</p><p>枚举值：</p><ul><li>TIME_TRIGGER： 定时触发</li><li>FILE_ARRIVAL： 文件到达</li></ul> 
-     * @return TriggerMode <p>触发方式：定时触发：TIME_TRIGGER ，文件到达：FILE_ARRIVAL。配置完之后，内部的TriggerMode状态可不配置，如果配置，内容会被该值覆盖。</p><p>枚举值：</p><ul><li>TIME_TRIGGER： 定时触发</li><li>FILE_ARRIVAL： 文件到达</li></ul>
+     * Get <p>触发方式：定时触发：TIME_TRIGGER ，文件到达：FILE_ARRIVAL，持续运行：CONTINUE_RUN  。配置完之后，内部的TriggerMode状态可不配置，如果配置，内容会被该值覆盖。</p><p>枚举值：</p><ul><li>TIME_TRIGGER： 定时触发</li><li>FILE_ARRIVAL： 文件到达</li><li>CONTINUE_RUN： 持续运行</li></ul> 
+     * @return TriggerMode <p>触发方式：定时触发：TIME_TRIGGER ，文件到达：FILE_ARRIVAL，持续运行：CONTINUE_RUN  。配置完之后，内部的TriggerMode状态可不配置，如果配置，内容会被该值覆盖。</p><p>枚举值：</p><ul><li>TIME_TRIGGER： 定时触发</li><li>FILE_ARRIVAL： 文件到达</li><li>CONTINUE_RUN： 持续运行</li></ul>
      */
     public String getTriggerMode() {
         return this.TriggerMode;
     }
 
     /**
-     * Set <p>触发方式：定时触发：TIME_TRIGGER ，文件到达：FILE_ARRIVAL。配置完之后，内部的TriggerMode状态可不配置，如果配置，内容会被该值覆盖。</p><p>枚举值：</p><ul><li>TIME_TRIGGER： 定时触发</li><li>FILE_ARRIVAL： 文件到达</li></ul>
-     * @param TriggerMode <p>触发方式：定时触发：TIME_TRIGGER ，文件到达：FILE_ARRIVAL。配置完之后，内部的TriggerMode状态可不配置，如果配置，内容会被该值覆盖。</p><p>枚举值：</p><ul><li>TIME_TRIGGER： 定时触发</li><li>FILE_ARRIVAL： 文件到达</li></ul>
+     * Set <p>触发方式：定时触发：TIME_TRIGGER ，文件到达：FILE_ARRIVAL，持续运行：CONTINUE_RUN  。配置完之后，内部的TriggerMode状态可不配置，如果配置，内容会被该值覆盖。</p><p>枚举值：</p><ul><li>TIME_TRIGGER： 定时触发</li><li>FILE_ARRIVAL： 文件到达</li><li>CONTINUE_RUN： 持续运行</li></ul>
+     * @param TriggerMode <p>触发方式：定时触发：TIME_TRIGGER ，文件到达：FILE_ARRIVAL，持续运行：CONTINUE_RUN  。配置完之后，内部的TriggerMode状态可不配置，如果配置，内容会被该值覆盖。</p><p>枚举值：</p><ul><li>TIME_TRIGGER： 定时触发</li><li>FILE_ARRIVAL： 文件到达</li><li>CONTINUE_RUN： 持续运行</li></ul>
      */
     public void setTriggerMode(String TriggerMode) {
         this.TriggerMode = TriggerMode;
@@ -320,6 +327,22 @@ public class UpdateTriggerWorkflowPartially extends AbstractModel {
      */
     public void setWorkflowLabels(WorkflowLabel [] WorkflowLabels) {
         this.WorkflowLabels = WorkflowLabels;
+    }
+
+    /**
+     * Get <p>工作流级统一重试模式</p> 
+     * @return RetryConfig <p>工作流级统一重试模式</p>
+     */
+    public WorkflowRetryConfig getRetryConfig() {
+        return this.RetryConfig;
+    }
+
+    /**
+     * Set <p>工作流级统一重试模式</p>
+     * @param RetryConfig <p>工作流级统一重试模式</p>
+     */
+    public void setRetryConfig(WorkflowRetryConfig RetryConfig) {
+        this.RetryConfig = RetryConfig;
     }
 
     public UpdateTriggerWorkflowPartially() {
@@ -381,6 +404,9 @@ public class UpdateTriggerWorkflowPartially extends AbstractModel {
                 this.WorkflowLabels[i] = new WorkflowLabel(source.WorkflowLabels[i]);
             }
         }
+        if (source.RetryConfig != null) {
+            this.RetryConfig = new WorkflowRetryConfig(source.RetryConfig);
+        }
     }
 
 
@@ -401,6 +427,7 @@ public class UpdateTriggerWorkflowPartially extends AbstractModel {
         this.setParamSimple(map, prefix + "TriggerMode", this.TriggerMode);
         this.setParamSimple(map, prefix + "ExecuteUserUin", this.ExecuteUserUin);
         this.setParamArrayObj(map, prefix + "WorkflowLabels.", this.WorkflowLabels);
+        this.setParamObj(map, prefix + "RetryConfig.", this.RetryConfig);
 
     }
 }

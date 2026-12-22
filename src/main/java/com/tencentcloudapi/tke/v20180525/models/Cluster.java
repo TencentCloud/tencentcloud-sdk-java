@@ -222,6 +222,20 @@ public class Cluster extends AbstractModel {
     private SecurityModeConfig SecurityModeConfig;
 
     /**
+    * <p>集群核心安全组</p>
+    */
+    @SerializedName("MasterUSG")
+    @Expose
+    private String MasterUSG;
+
+    /**
+    * <p>负载均衡Id</p>
+    */
+    @SerializedName("ClbId")
+    @Expose
+    private String ClbId;
+
+    /**
      * Get <p>集群ID</p> 
      * @return ClusterId <p>集群ID</p>
      */
@@ -677,6 +691,38 @@ public class Cluster extends AbstractModel {
         this.SecurityModeConfig = SecurityModeConfig;
     }
 
+    /**
+     * Get <p>集群核心安全组</p> 
+     * @return MasterUSG <p>集群核心安全组</p>
+     */
+    public String getMasterUSG() {
+        return this.MasterUSG;
+    }
+
+    /**
+     * Set <p>集群核心安全组</p>
+     * @param MasterUSG <p>集群核心安全组</p>
+     */
+    public void setMasterUSG(String MasterUSG) {
+        this.MasterUSG = MasterUSG;
+    }
+
+    /**
+     * Get <p>负载均衡Id</p> 
+     * @return ClbId <p>负载均衡Id</p>
+     */
+    public String getClbId() {
+        return this.ClbId;
+    }
+
+    /**
+     * Set <p>负载均衡Id</p>
+     * @param ClbId <p>负载均衡Id</p>
+     */
+    public void setClbId(String ClbId) {
+        this.ClbId = ClbId;
+    }
+
     public Cluster() {
     }
 
@@ -772,6 +818,12 @@ public class Cluster extends AbstractModel {
         if (source.SecurityModeConfig != null) {
             this.SecurityModeConfig = new SecurityModeConfig(source.SecurityModeConfig);
         }
+        if (source.MasterUSG != null) {
+            this.MasterUSG = new String(source.MasterUSG);
+        }
+        if (source.ClbId != null) {
+            this.ClbId = new String(source.ClbId);
+        }
     }
 
 
@@ -807,6 +859,8 @@ public class Cluster extends AbstractModel {
         this.setParamSimple(map, prefix + "IsHighAvailability", this.IsHighAvailability);
         this.setParamSimple(map, prefix + "ClusterCategory", this.ClusterCategory);
         this.setParamObj(map, prefix + "SecurityModeConfig.", this.SecurityModeConfig);
+        this.setParamSimple(map, prefix + "MasterUSG", this.MasterUSG);
+        this.setParamSimple(map, prefix + "ClbId", this.ClbId);
 
     }
 }

@@ -24,49 +24,77 @@ import java.util.HashMap;
 public class PublicNetworkSegment extends AbstractModel {
 
     /**
-    * 网段Cidr
+    * <p>网段Cidr</p>
     */
     @SerializedName("Cidr")
     @Expose
     private String Cidr;
 
     /**
-    * 网关Ip
+    * <p>网关Ip</p>
     */
     @SerializedName("Gateway")
     @Expose
     private String Gateway;
 
     /**
-     * Get 网段Cidr 
-     * @return Cidr 网段Cidr
+    * <p>VlanId</p>
+注意：此字段可能返回 null，表示取不到有效值。
+    */
+    @SerializedName("VlanId")
+    @Expose
+    private Long VlanId;
+
+    /**
+     * Get <p>网段Cidr</p> 
+     * @return Cidr <p>网段Cidr</p>
      */
     public String getCidr() {
         return this.Cidr;
     }
 
     /**
-     * Set 网段Cidr
-     * @param Cidr 网段Cidr
+     * Set <p>网段Cidr</p>
+     * @param Cidr <p>网段Cidr</p>
      */
     public void setCidr(String Cidr) {
         this.Cidr = Cidr;
     }
 
     /**
-     * Get 网关Ip 
-     * @return Gateway 网关Ip
+     * Get <p>网关Ip</p> 
+     * @return Gateway <p>网关Ip</p>
      */
     public String getGateway() {
         return this.Gateway;
     }
 
     /**
-     * Set 网关Ip
-     * @param Gateway 网关Ip
+     * Set <p>网关Ip</p>
+     * @param Gateway <p>网关Ip</p>
      */
     public void setGateway(String Gateway) {
         this.Gateway = Gateway;
+    }
+
+    /**
+     * Get <p>VlanId</p>
+注意：此字段可能返回 null，表示取不到有效值。 
+     * @return VlanId <p>VlanId</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public Long getVlanId() {
+        return this.VlanId;
+    }
+
+    /**
+     * Set <p>VlanId</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     * @param VlanId <p>VlanId</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public void setVlanId(Long VlanId) {
+        this.VlanId = VlanId;
     }
 
     public PublicNetworkSegment() {
@@ -83,6 +111,9 @@ public class PublicNetworkSegment extends AbstractModel {
         if (source.Gateway != null) {
             this.Gateway = new String(source.Gateway);
         }
+        if (source.VlanId != null) {
+            this.VlanId = new Long(source.VlanId);
+        }
     }
 
 
@@ -92,6 +123,7 @@ public class PublicNetworkSegment extends AbstractModel {
     public void toMap(HashMap<String, String> map, String prefix) {
         this.setParamSimple(map, prefix + "Cidr", this.Cidr);
         this.setParamSimple(map, prefix + "Gateway", this.Gateway);
+        this.setParamSimple(map, prefix + "VlanId", this.VlanId);
 
     }
 }

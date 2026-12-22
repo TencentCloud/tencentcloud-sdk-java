@@ -200,6 +200,14 @@ public class WorkflowDsDTO extends AbstractModel {
     private WorkflowLabel [] WorkflowLabels;
 
     /**
+    * <p>工作流调度触发方式</p><p>枚举值：</p><ul><li>TIME_TRIGGER： 定时触发</li><li>CONTINUE_RUN： 持续运行</li></ul>
+注意：此字段可能返回 null，表示取不到有效值。
+    */
+    @SerializedName("TriggerMode")
+    @Expose
+    private String TriggerMode;
+
+    /**
      * Get <p>工作流ID</p>
 注意：此字段可能返回 null，表示取不到有效值。 
      * @return WorkflowId <p>工作流ID</p>
@@ -639,6 +647,26 @@ public class WorkflowDsDTO extends AbstractModel {
         this.WorkflowLabels = WorkflowLabels;
     }
 
+    /**
+     * Get <p>工作流调度触发方式</p><p>枚举值：</p><ul><li>TIME_TRIGGER： 定时触发</li><li>CONTINUE_RUN： 持续运行</li></ul>
+注意：此字段可能返回 null，表示取不到有效值。 
+     * @return TriggerMode <p>工作流调度触发方式</p><p>枚举值：</p><ul><li>TIME_TRIGGER： 定时触发</li><li>CONTINUE_RUN： 持续运行</li></ul>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public String getTriggerMode() {
+        return this.TriggerMode;
+    }
+
+    /**
+     * Set <p>工作流调度触发方式</p><p>枚举值：</p><ul><li>TIME_TRIGGER： 定时触发</li><li>CONTINUE_RUN： 持续运行</li></ul>
+注意：此字段可能返回 null，表示取不到有效值。
+     * @param TriggerMode <p>工作流调度触发方式</p><p>枚举值：</p><ul><li>TIME_TRIGGER： 定时触发</li><li>CONTINUE_RUN： 持续运行</li></ul>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public void setTriggerMode(String TriggerMode) {
+        this.TriggerMode = TriggerMode;
+    }
+
     public WorkflowDsDTO() {
     }
 
@@ -725,6 +753,9 @@ public class WorkflowDsDTO extends AbstractModel {
                 this.WorkflowLabels[i] = new WorkflowLabel(source.WorkflowLabels[i]);
             }
         }
+        if (source.TriggerMode != null) {
+            this.TriggerMode = new String(source.TriggerMode);
+        }
     }
 
 
@@ -754,6 +785,7 @@ public class WorkflowDsDTO extends AbstractModel {
         this.setParamSimple(map, prefix + "ExecuteUserName", this.ExecuteUserName);
         this.setParamSimple(map, prefix + "Privilege", this.Privilege);
         this.setParamArrayObj(map, prefix + "WorkflowLabels.", this.WorkflowLabels);
+        this.setParamSimple(map, prefix + "TriggerMode", this.TriggerMode);
 
     }
 }

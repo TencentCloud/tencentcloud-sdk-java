@@ -87,6 +87,13 @@ public class CreateUserVerifyUrlRequest extends AbstractModel {
     private String UserData;
 
     /**
+    * <p>用户的实名认证方式，支持多选。<br>注： 数组的第一位表示默认认证方式，如果失败会让用户选择设置的认证方式<br><img src="https://qcloudimg.tencent-cloud.cn/raw/afd9aae15cbb94f9e6096f2080d4c403.png" alt="image"></p><p>枚举值：</p><ul><li>1： 人脸认证</li><li>11：  微信授权认证（仅微信小程序端支持）</li><li>3： 运营商三要素，需到运营商处比对手机号实名信息（名字、手机号、证件号）校验一致才能成功进行实名认证。（如果是港澳台客户，不支持该参数）</li></ul>
+    */
+    @SerializedName("UserVerifyTypes")
+    @Expose
+    private Long [] UserVerifyTypes;
+
+    /**
      * Get <p>操作人信息</p> 
      * @return Operator <p>操作人信息</p>
      */
@@ -230,6 +237,22 @@ public class CreateUserVerifyUrlRequest extends AbstractModel {
         this.UserData = UserData;
     }
 
+    /**
+     * Get <p>用户的实名认证方式，支持多选。<br>注： 数组的第一位表示默认认证方式，如果失败会让用户选择设置的认证方式<br><img src="https://qcloudimg.tencent-cloud.cn/raw/afd9aae15cbb94f9e6096f2080d4c403.png" alt="image"></p><p>枚举值：</p><ul><li>1： 人脸认证</li><li>11：  微信授权认证（仅微信小程序端支持）</li><li>3： 运营商三要素，需到运营商处比对手机号实名信息（名字、手机号、证件号）校验一致才能成功进行实名认证。（如果是港澳台客户，不支持该参数）</li></ul> 
+     * @return UserVerifyTypes <p>用户的实名认证方式，支持多选。<br>注： 数组的第一位表示默认认证方式，如果失败会让用户选择设置的认证方式<br><img src="https://qcloudimg.tencent-cloud.cn/raw/afd9aae15cbb94f9e6096f2080d4c403.png" alt="image"></p><p>枚举值：</p><ul><li>1： 人脸认证</li><li>11：  微信授权认证（仅微信小程序端支持）</li><li>3： 运营商三要素，需到运营商处比对手机号实名信息（名字、手机号、证件号）校验一致才能成功进行实名认证。（如果是港澳台客户，不支持该参数）</li></ul>
+     */
+    public Long [] getUserVerifyTypes() {
+        return this.UserVerifyTypes;
+    }
+
+    /**
+     * Set <p>用户的实名认证方式，支持多选。<br>注： 数组的第一位表示默认认证方式，如果失败会让用户选择设置的认证方式<br><img src="https://qcloudimg.tencent-cloud.cn/raw/afd9aae15cbb94f9e6096f2080d4c403.png" alt="image"></p><p>枚举值：</p><ul><li>1： 人脸认证</li><li>11：  微信授权认证（仅微信小程序端支持）</li><li>3： 运营商三要素，需到运营商处比对手机号实名信息（名字、手机号、证件号）校验一致才能成功进行实名认证。（如果是港澳台客户，不支持该参数）</li></ul>
+     * @param UserVerifyTypes <p>用户的实名认证方式，支持多选。<br>注： 数组的第一位表示默认认证方式，如果失败会让用户选择设置的认证方式<br><img src="https://qcloudimg.tencent-cloud.cn/raw/afd9aae15cbb94f9e6096f2080d4c403.png" alt="image"></p><p>枚举值：</p><ul><li>1： 人脸认证</li><li>11：  微信授权认证（仅微信小程序端支持）</li><li>3： 运营商三要素，需到运营商处比对手机号实名信息（名字、手机号、证件号）校验一致才能成功进行实名认证。（如果是港澳台客户，不支持该参数）</li></ul>
+     */
+    public void setUserVerifyTypes(Long [] UserVerifyTypes) {
+        this.UserVerifyTypes = UserVerifyTypes;
+    }
+
     public CreateUserVerifyUrlRequest() {
     }
 
@@ -265,6 +288,12 @@ public class CreateUserVerifyUrlRequest extends AbstractModel {
         if (source.UserData != null) {
             this.UserData = new String(source.UserData);
         }
+        if (source.UserVerifyTypes != null) {
+            this.UserVerifyTypes = new Long[source.UserVerifyTypes.length];
+            for (int i = 0; i < source.UserVerifyTypes.length; i++) {
+                this.UserVerifyTypes[i] = new Long(source.UserVerifyTypes[i]);
+            }
+        }
     }
 
 
@@ -281,6 +310,7 @@ public class CreateUserVerifyUrlRequest extends AbstractModel {
         this.setParamSimple(map, prefix + "Endpoint", this.Endpoint);
         this.setParamSimple(map, prefix + "AutoJumpBack", this.AutoJumpBack);
         this.setParamSimple(map, prefix + "UserData", this.UserData);
+        this.setParamArraySimple(map, prefix + "UserVerifyTypes.", this.UserVerifyTypes);
 
     }
 }

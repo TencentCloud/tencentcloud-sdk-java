@@ -120,7 +120,7 @@ public class TriggerWorkflowDetail extends AbstractModel {
     private WorkflowRunConfig TriggerWorkflowRunConfiguration;
 
     /**
-    * <p>触发方式：定时触发：TIME_TRIGGER 。这里配置之后，内部的触发方式可不填，否则需要保持一致</p><p>枚举值：</p><ul><li>TIME_TRIGGER： 定时触发</li></ul>
+    * <p>触发方式：定时触发：TIME_TRIGGER ，持续运行：CONTINUE_RUN 。这里配置之后，内部的触发方式可不填，否则需要保持一致</p><p>枚举值：</p><ul><li>TIME_TRIGGER： 定时触发</li><li>CONTINUE_RUN： 持续运行</li></ul>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("TriggerMode")
@@ -142,6 +142,14 @@ public class TriggerWorkflowDetail extends AbstractModel {
     @SerializedName("WorkflowLabels")
     @Expose
     private WorkflowLabel [] WorkflowLabels;
+
+    /**
+    * <p>工作流级统一重试模式</p>
+注意：此字段可能返回 null，表示取不到有效值。
+    */
+    @SerializedName("RetryConfig")
+    @Expose
+    private WorkflowRetryConfig RetryConfig;
 
     /**
      * Get <p>工作流名称</p>
@@ -384,9 +392,9 @@ public class TriggerWorkflowDetail extends AbstractModel {
     }
 
     /**
-     * Get <p>触发方式：定时触发：TIME_TRIGGER 。这里配置之后，内部的触发方式可不填，否则需要保持一致</p><p>枚举值：</p><ul><li>TIME_TRIGGER： 定时触发</li></ul>
+     * Get <p>触发方式：定时触发：TIME_TRIGGER ，持续运行：CONTINUE_RUN 。这里配置之后，内部的触发方式可不填，否则需要保持一致</p><p>枚举值：</p><ul><li>TIME_TRIGGER： 定时触发</li><li>CONTINUE_RUN： 持续运行</li></ul>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return TriggerMode <p>触发方式：定时触发：TIME_TRIGGER 。这里配置之后，内部的触发方式可不填，否则需要保持一致</p><p>枚举值：</p><ul><li>TIME_TRIGGER： 定时触发</li></ul>
+     * @return TriggerMode <p>触发方式：定时触发：TIME_TRIGGER ，持续运行：CONTINUE_RUN 。这里配置之后，内部的触发方式可不填，否则需要保持一致</p><p>枚举值：</p><ul><li>TIME_TRIGGER： 定时触发</li><li>CONTINUE_RUN： 持续运行</li></ul>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public String getTriggerMode() {
@@ -394,9 +402,9 @@ public class TriggerWorkflowDetail extends AbstractModel {
     }
 
     /**
-     * Set <p>触发方式：定时触发：TIME_TRIGGER 。这里配置之后，内部的触发方式可不填，否则需要保持一致</p><p>枚举值：</p><ul><li>TIME_TRIGGER： 定时触发</li></ul>
+     * Set <p>触发方式：定时触发：TIME_TRIGGER ，持续运行：CONTINUE_RUN 。这里配置之后，内部的触发方式可不填，否则需要保持一致</p><p>枚举值：</p><ul><li>TIME_TRIGGER： 定时触发</li><li>CONTINUE_RUN： 持续运行</li></ul>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param TriggerMode <p>触发方式：定时触发：TIME_TRIGGER 。这里配置之后，内部的触发方式可不填，否则需要保持一致</p><p>枚举值：</p><ul><li>TIME_TRIGGER： 定时触发</li></ul>
+     * @param TriggerMode <p>触发方式：定时触发：TIME_TRIGGER ，持续运行：CONTINUE_RUN 。这里配置之后，内部的触发方式可不填，否则需要保持一致</p><p>枚举值：</p><ul><li>TIME_TRIGGER： 定时触发</li><li>CONTINUE_RUN： 持续运行</li></ul>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setTriggerMode(String TriggerMode) {
@@ -441,6 +449,26 @@ public class TriggerWorkflowDetail extends AbstractModel {
      */
     public void setWorkflowLabels(WorkflowLabel [] WorkflowLabels) {
         this.WorkflowLabels = WorkflowLabels;
+    }
+
+    /**
+     * Get <p>工作流级统一重试模式</p>
+注意：此字段可能返回 null，表示取不到有效值。 
+     * @return RetryConfig <p>工作流级统一重试模式</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public WorkflowRetryConfig getRetryConfig() {
+        return this.RetryConfig;
+    }
+
+    /**
+     * Set <p>工作流级统一重试模式</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     * @param RetryConfig <p>工作流级统一重试模式</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public void setRetryConfig(WorkflowRetryConfig RetryConfig) {
+        this.RetryConfig = RetryConfig;
     }
 
     public TriggerWorkflowDetail() {
@@ -508,6 +536,9 @@ public class TriggerWorkflowDetail extends AbstractModel {
                 this.WorkflowLabels[i] = new WorkflowLabel(source.WorkflowLabels[i]);
             }
         }
+        if (source.RetryConfig != null) {
+            this.RetryConfig = new WorkflowRetryConfig(source.RetryConfig);
+        }
     }
 
 
@@ -530,6 +561,7 @@ public class TriggerWorkflowDetail extends AbstractModel {
         this.setParamSimple(map, prefix + "TriggerMode", this.TriggerMode);
         this.setParamSimple(map, prefix + "ExecuteUserUin", this.ExecuteUserUin);
         this.setParamArrayObj(map, prefix + "WorkflowLabels.", this.WorkflowLabels);
+        this.setParamObj(map, prefix + "RetryConfig.", this.RetryConfig);
 
     }
 }
