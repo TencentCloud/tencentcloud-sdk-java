@@ -94,11 +94,18 @@ public class DescribeConversationListRequest extends AbstractModel {
     private String UserId;
 
     /**
-    * <p>用户端 AgentId，当需要查询基于用户端 AgentId 创建的会话时使用</p>
+    * <p>用户端 AgentId，当需要查询基于用户端 AgentId 创建的会话时使用。传空表示查默认配置下的会话</p>
     */
     @SerializedName("AgentId")
     @Expose
     private String AgentId;
+
+    /**
+    * <p>是否使用AgentId筛选会话</p>
+    */
+    @SerializedName("IgnoreAgentId")
+    @Expose
+    private Boolean IgnoreAgentId;
 
     /**
      * Get <p>会话类型，传 CONVERSATION_TYPE_UNSPECIFIED 表示全部 枚举值: 0-CONVERSATION_TYPE_UNSPECIFIED(未指定；列表查询时表示全部), 1-CONVERSATION_TYPE_VISITOR(访客端体验), 2-CONVERSATION_TYPE_EVALUATION(评测), 5-CONVERSATION_TYPE_API(API 接入), 10-CONVERSATION_TYPE_WORKFLOW(工作流调试), 20-CONVERSATION_TYPE_SHARE(分享链接)</p> 
@@ -261,19 +268,35 @@ public class DescribeConversationListRequest extends AbstractModel {
     }
 
     /**
-     * Get <p>用户端 AgentId，当需要查询基于用户端 AgentId 创建的会话时使用</p> 
-     * @return AgentId <p>用户端 AgentId，当需要查询基于用户端 AgentId 创建的会话时使用</p>
+     * Get <p>用户端 AgentId，当需要查询基于用户端 AgentId 创建的会话时使用。传空表示查默认配置下的会话</p> 
+     * @return AgentId <p>用户端 AgentId，当需要查询基于用户端 AgentId 创建的会话时使用。传空表示查默认配置下的会话</p>
      */
     public String getAgentId() {
         return this.AgentId;
     }
 
     /**
-     * Set <p>用户端 AgentId，当需要查询基于用户端 AgentId 创建的会话时使用</p>
-     * @param AgentId <p>用户端 AgentId，当需要查询基于用户端 AgentId 创建的会话时使用</p>
+     * Set <p>用户端 AgentId，当需要查询基于用户端 AgentId 创建的会话时使用。传空表示查默认配置下的会话</p>
+     * @param AgentId <p>用户端 AgentId，当需要查询基于用户端 AgentId 创建的会话时使用。传空表示查默认配置下的会话</p>
      */
     public void setAgentId(String AgentId) {
         this.AgentId = AgentId;
+    }
+
+    /**
+     * Get <p>是否使用AgentId筛选会话</p> 
+     * @return IgnoreAgentId <p>是否使用AgentId筛选会话</p>
+     */
+    public Boolean getIgnoreAgentId() {
+        return this.IgnoreAgentId;
+    }
+
+    /**
+     * Set <p>是否使用AgentId筛选会话</p>
+     * @param IgnoreAgentId <p>是否使用AgentId筛选会话</p>
+     */
+    public void setIgnoreAgentId(Boolean IgnoreAgentId) {
+        this.IgnoreAgentId = IgnoreAgentId;
     }
 
     public DescribeConversationListRequest() {
@@ -317,6 +340,9 @@ public class DescribeConversationListRequest extends AbstractModel {
         if (source.AgentId != null) {
             this.AgentId = new String(source.AgentId);
         }
+        if (source.IgnoreAgentId != null) {
+            this.IgnoreAgentId = new Boolean(source.IgnoreAgentId);
+        }
     }
 
 
@@ -335,6 +361,7 @@ public class DescribeConversationListRequest extends AbstractModel {
         this.setParamSimple(map, prefix + "ShareCode", this.ShareCode);
         this.setParamSimple(map, prefix + "UserId", this.UserId);
         this.setParamSimple(map, prefix + "AgentId", this.AgentId);
+        this.setParamSimple(map, prefix + "IgnoreAgentId", this.IgnoreAgentId);
 
     }
 }

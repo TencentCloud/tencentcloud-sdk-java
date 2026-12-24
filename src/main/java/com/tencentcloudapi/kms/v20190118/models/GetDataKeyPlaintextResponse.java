@@ -31,6 +31,27 @@ public class GetDataKeyPlaintextResponse extends AbstractModel {
     private String Plaintext;
 
     /**
+    * <p>ML-KEM 封装密文的 Base64 编码，用于接收方解封装共享密钥。</p>
+    */
+    @SerializedName("KemCiphertext")
+    @Expose
+    private String KemCiphertext;
+
+    /**
+    * <p>实际使用的 ML-KEM 算法（ML_KEM_768 或 ML_KEM_1024）。</p>
+    */
+    @SerializedName("KemAlgorithm")
+    @Expose
+    private String KemAlgorithm;
+
+    /**
+    * <p>实际使用的 ML-KEM 算法（ML_KEM_768 或 ML_KEM_1024）。</p>
+    */
+    @SerializedName("DekWrapAlgorithm")
+    @Expose
+    private String DekWrapAlgorithm;
+
+    /**
     * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
     */
     @SerializedName("RequestId")
@@ -51,6 +72,54 @@ public class GetDataKeyPlaintextResponse extends AbstractModel {
      */
     public void setPlaintext(String Plaintext) {
         this.Plaintext = Plaintext;
+    }
+
+    /**
+     * Get <p>ML-KEM 封装密文的 Base64 编码，用于接收方解封装共享密钥。</p> 
+     * @return KemCiphertext <p>ML-KEM 封装密文的 Base64 编码，用于接收方解封装共享密钥。</p>
+     */
+    public String getKemCiphertext() {
+        return this.KemCiphertext;
+    }
+
+    /**
+     * Set <p>ML-KEM 封装密文的 Base64 编码，用于接收方解封装共享密钥。</p>
+     * @param KemCiphertext <p>ML-KEM 封装密文的 Base64 编码，用于接收方解封装共享密钥。</p>
+     */
+    public void setKemCiphertext(String KemCiphertext) {
+        this.KemCiphertext = KemCiphertext;
+    }
+
+    /**
+     * Get <p>实际使用的 ML-KEM 算法（ML_KEM_768 或 ML_KEM_1024）。</p> 
+     * @return KemAlgorithm <p>实际使用的 ML-KEM 算法（ML_KEM_768 或 ML_KEM_1024）。</p>
+     */
+    public String getKemAlgorithm() {
+        return this.KemAlgorithm;
+    }
+
+    /**
+     * Set <p>实际使用的 ML-KEM 算法（ML_KEM_768 或 ML_KEM_1024）。</p>
+     * @param KemAlgorithm <p>实际使用的 ML-KEM 算法（ML_KEM_768 或 ML_KEM_1024）。</p>
+     */
+    public void setKemAlgorithm(String KemAlgorithm) {
+        this.KemAlgorithm = KemAlgorithm;
+    }
+
+    /**
+     * Get <p>实际使用的 ML-KEM 算法（ML_KEM_768 或 ML_KEM_1024）。</p> 
+     * @return DekWrapAlgorithm <p>实际使用的 ML-KEM 算法（ML_KEM_768 或 ML_KEM_1024）。</p>
+     */
+    public String getDekWrapAlgorithm() {
+        return this.DekWrapAlgorithm;
+    }
+
+    /**
+     * Set <p>实际使用的 ML-KEM 算法（ML_KEM_768 或 ML_KEM_1024）。</p>
+     * @param DekWrapAlgorithm <p>实际使用的 ML-KEM 算法（ML_KEM_768 或 ML_KEM_1024）。</p>
+     */
+    public void setDekWrapAlgorithm(String DekWrapAlgorithm) {
+        this.DekWrapAlgorithm = DekWrapAlgorithm;
     }
 
     /**
@@ -80,6 +149,15 @@ public class GetDataKeyPlaintextResponse extends AbstractModel {
         if (source.Plaintext != null) {
             this.Plaintext = new String(source.Plaintext);
         }
+        if (source.KemCiphertext != null) {
+            this.KemCiphertext = new String(source.KemCiphertext);
+        }
+        if (source.KemAlgorithm != null) {
+            this.KemAlgorithm = new String(source.KemAlgorithm);
+        }
+        if (source.DekWrapAlgorithm != null) {
+            this.DekWrapAlgorithm = new String(source.DekWrapAlgorithm);
+        }
         if (source.RequestId != null) {
             this.RequestId = new String(source.RequestId);
         }
@@ -91,6 +169,9 @@ public class GetDataKeyPlaintextResponse extends AbstractModel {
      */
     public void toMap(HashMap<String, String> map, String prefix) {
         this.setParamSimple(map, prefix + "Plaintext", this.Plaintext);
+        this.setParamSimple(map, prefix + "KemCiphertext", this.KemCiphertext);
+        this.setParamSimple(map, prefix + "KemAlgorithm", this.KemAlgorithm);
+        this.setParamSimple(map, prefix + "DekWrapAlgorithm", this.DekWrapAlgorithm);
         this.setParamSimple(map, prefix + "RequestId", this.RequestId);
 
     }

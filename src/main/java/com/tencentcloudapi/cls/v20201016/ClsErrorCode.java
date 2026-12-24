@@ -72,6 +72,9 @@ public enum ClsErrorCode {
      /* 读qps超过限制。 */
      FAILEDOPERATION_READQPSLIMIT("FailedOperation.ReadQpsLimit"),
      
+     /* 资源图谱当前状态不允许该操作。 */
+     FAILEDOPERATION_RESOURCEGRAPHINVALIDSTATE("FailedOperation.ResourceGraphInvalidState"),
+     
      /* 查询超时。 */
      FAILEDOPERATION_SEARCHTIMEOUT("FailedOperation.SearchTimeout"),
      
@@ -341,6 +344,9 @@ public enum ClsErrorCode {
      
      /* 记录不存在 */
      RESOURCENOTFOUND_RECORDNOTEXIST("ResourceNotFound.RecordNotExist"),
+     
+     /* 预聚合任务不存在。 */
+     RESOURCENOTFOUND_RECORDINGRULETASKNOTEXIST("ResourceNotFound.RecordingRuleTaskNotExist"),
      
      /* 投递规则不存在。 */
      RESOURCENOTFOUND_SHIPPERNOTEXIST("ResourceNotFound.ShipperNotExist"),

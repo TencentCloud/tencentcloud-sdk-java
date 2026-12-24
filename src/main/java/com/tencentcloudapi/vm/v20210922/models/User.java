@@ -143,7 +143,9 @@ public class User extends AbstractModel {
 该字段与账号ID参数（UserId）配合使用可确定唯一账号。 
      * @return AccountType 该字段表示业务用户ID对应的账号类型，取值：1-微信uin，2-QQ号，3-微信群uin，4-qq群号，5-微信openid，6-QQopenid，7-其它string。
 该字段与账号ID参数（UserId）配合使用可确定唯一账号。
+     * @deprecated
      */
+    @Deprecated
     public String getAccountType() {
         return this.AccountType;
     }
@@ -153,7 +155,9 @@ public class User extends AbstractModel {
 该字段与账号ID参数（UserId）配合使用可确定唯一账号。
      * @param AccountType 该字段表示业务用户ID对应的账号类型，取值：1-微信uin，2-QQ号，3-微信群uin，4-qq群号，5-微信openid，6-QQopenid，7-其它string。
 该字段与账号ID参数（UserId）配合使用可确定唯一账号。
+     * @deprecated
      */
+    @Deprecated
     public void setAccountType(String AccountType) {
         this.AccountType = AccountType;
     }
@@ -161,7 +165,9 @@ public class User extends AbstractModel {
     /**
      * Get 用户昵称 
      * @return Nickname 用户昵称
+     * @deprecated
      */
+    @Deprecated
     public String getNickname() {
         return this.Nickname;
     }
@@ -169,7 +175,9 @@ public class User extends AbstractModel {
     /**
      * Set 用户昵称
      * @param Nickname 用户昵称
+     * @deprecated
      */
+    @Deprecated
     public void setNickname(String Nickname) {
         this.Nickname = Nickname;
     }
@@ -177,7 +185,9 @@ public class User extends AbstractModel {
     /**
      * Get 性别 默认0 未知 1 男性 2 女性 
      * @return Gender 性别 默认0 未知 1 男性 2 女性
+     * @deprecated
      */
+    @Deprecated
     public Long getGender() {
         return this.Gender;
     }
@@ -185,7 +195,9 @@ public class User extends AbstractModel {
     /**
      * Set 性别 默认0 未知 1 男性 2 女性
      * @param Gender 性别 默认0 未知 1 男性 2 女性
+     * @deprecated
      */
+    @Deprecated
     public void setGender(Long Gender) {
         this.Gender = Gender;
     }
@@ -193,7 +205,9 @@ public class User extends AbstractModel {
     /**
      * Get 年龄 默认0 未知 
      * @return Age 年龄 默认0 未知
+     * @deprecated
      */
+    @Deprecated
     public Long getAge() {
         return this.Age;
     }
@@ -201,7 +215,9 @@ public class User extends AbstractModel {
     /**
      * Set 年龄 默认0 未知
      * @param Age 年龄 默认0 未知
+     * @deprecated
      */
+    @Deprecated
     public void setAge(Long Age) {
         this.Age = Age;
     }
@@ -209,7 +225,9 @@ public class User extends AbstractModel {
     /**
      * Get 用户等级，默认0 未知 1 低 2 中 3 高 
      * @return Level 用户等级，默认0 未知 1 低 2 中 3 高
+     * @deprecated
      */
+    @Deprecated
     public Long getLevel() {
         return this.Level;
     }
@@ -217,7 +235,9 @@ public class User extends AbstractModel {
     /**
      * Set 用户等级，默认0 未知 1 低 2 中 3 高
      * @param Level 用户等级，默认0 未知 1 低 2 中 3 高
+     * @deprecated
      */
+    @Deprecated
     public void setLevel(Long Level) {
         this.Level = Level;
     }
@@ -225,7 +245,9 @@ public class User extends AbstractModel {
     /**
      * Get 手机号 
      * @return Phone 手机号
+     * @deprecated
      */
+    @Deprecated
     public String getPhone() {
         return this.Phone;
     }
@@ -233,7 +255,9 @@ public class User extends AbstractModel {
     /**
      * Set 手机号
      * @param Phone 手机号
+     * @deprecated
      */
+    @Deprecated
     public void setPhone(String Phone) {
         this.Phone = Phone;
     }
@@ -241,7 +265,9 @@ public class User extends AbstractModel {
     /**
      * Get 用户简介，长度不超过5000字 
      * @return Desc 用户简介，长度不超过5000字
+     * @deprecated
      */
+    @Deprecated
     public String getDesc() {
         return this.Desc;
     }
@@ -249,7 +275,9 @@ public class User extends AbstractModel {
     /**
      * Set 用户简介，长度不超过5000字
      * @param Desc 用户简介，长度不超过5000字
+     * @deprecated
      */
+    @Deprecated
     public void setDesc(String Desc) {
         this.Desc = Desc;
     }
@@ -257,7 +285,9 @@ public class User extends AbstractModel {
     /**
      * Get 用户头像图片链接 
      * @return HeadUrl 用户头像图片链接
+     * @deprecated
      */
+    @Deprecated
     public String getHeadUrl() {
         return this.HeadUrl;
     }
@@ -265,7 +295,9 @@ public class User extends AbstractModel {
     /**
      * Set 用户头像图片链接
      * @param HeadUrl 用户头像图片链接
+     * @deprecated
      */
+    @Deprecated
     public void setHeadUrl(String HeadUrl) {
         this.HeadUrl = HeadUrl;
     }
@@ -273,7 +305,9 @@ public class User extends AbstractModel {
     /**
      * Get 群聊场景房间ID 
      * @return RoomId 群聊场景房间ID
+     * @deprecated
      */
+    @Deprecated
     public String getRoomId() {
         return this.RoomId;
     }
@@ -281,7 +315,9 @@ public class User extends AbstractModel {
     /**
      * Set 群聊场景房间ID
      * @param RoomId 群聊场景房间ID
+     * @deprecated
      */
+    @Deprecated
     public void setRoomId(String RoomId) {
         this.RoomId = RoomId;
     }
@@ -289,7 +325,9 @@ public class User extends AbstractModel {
     /**
      * Get 群聊场景群ID 
      * @return GroupId 群聊场景群ID
+     * @deprecated
      */
+    @Deprecated
     public String getGroupId() {
         return this.GroupId;
     }
@@ -297,7 +335,9 @@ public class User extends AbstractModel {
     /**
      * Set 群聊场景群ID
      * @param GroupId 群聊场景群ID
+     * @deprecated
      */
+    @Deprecated
     public void setGroupId(String GroupId) {
         this.GroupId = GroupId;
     }
@@ -305,7 +345,9 @@ public class User extends AbstractModel {
     /**
      * Get 群聊场景群用户数 
      * @return GroupSize 群聊场景群用户数
+     * @deprecated
      */
+    @Deprecated
     public Long getGroupSize() {
         return this.GroupSize;
     }
@@ -313,7 +355,9 @@ public class User extends AbstractModel {
     /**
      * Set 群聊场景群用户数
      * @param GroupSize 群聊场景群用户数
+     * @deprecated
      */
+    @Deprecated
     public void setGroupSize(Long GroupSize) {
         this.GroupSize = GroupSize;
     }
@@ -321,7 +365,9 @@ public class User extends AbstractModel {
     /**
      * Get 消息接收者ID 
      * @return ReceiverId 消息接收者ID
+     * @deprecated
      */
+    @Deprecated
     public String getReceiverId() {
         return this.ReceiverId;
     }
@@ -329,7 +375,9 @@ public class User extends AbstractModel {
     /**
      * Set 消息接收者ID
      * @param ReceiverId 消息接收者ID
+     * @deprecated
      */
+    @Deprecated
     public void setReceiverId(String ReceiverId) {
         this.ReceiverId = ReceiverId;
     }
@@ -337,7 +385,9 @@ public class User extends AbstractModel {
     /**
      * Get 消息生成时间，毫秒 
      * @return SendTime 消息生成时间，毫秒
+     * @deprecated
      */
+    @Deprecated
     public String getSendTime() {
         return this.SendTime;
     }
@@ -345,7 +395,9 @@ public class User extends AbstractModel {
     /**
      * Set 消息生成时间，毫秒
      * @param SendTime 消息生成时间，毫秒
+     * @deprecated
      */
+    @Deprecated
     public void setSendTime(String SendTime) {
         this.SendTime = SendTime;
     }

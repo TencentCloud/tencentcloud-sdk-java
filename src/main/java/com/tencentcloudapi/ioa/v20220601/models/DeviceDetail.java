@@ -367,6 +367,20 @@ public class DeviceDetail extends AbstractModel {
     private Long AccountGroupId;
 
     /**
+    * <p>活跃状态 ，1： 活跃、 0： 不活跃</p>
+    */
+    @SerializedName("ActiveStatus")
+    @Expose
+    private Long ActiveStatus;
+
+    /**
+    * <p>最新登录时间</p>
+    */
+    @SerializedName("LatestLoginTime")
+    @Expose
+    private String LatestLoginTime;
+
+    /**
     * <p>是否开启录屏权限，仅macOS， 0： 未开启 、1： 开启</p>
     */
     @SerializedName("ScreenRecordingPermission")
@@ -1186,6 +1200,38 @@ public class DeviceDetail extends AbstractModel {
     }
 
     /**
+     * Get <p>活跃状态 ，1： 活跃、 0： 不活跃</p> 
+     * @return ActiveStatus <p>活跃状态 ，1： 活跃、 0： 不活跃</p>
+     */
+    public Long getActiveStatus() {
+        return this.ActiveStatus;
+    }
+
+    /**
+     * Set <p>活跃状态 ，1： 活跃、 0： 不活跃</p>
+     * @param ActiveStatus <p>活跃状态 ，1： 活跃、 0： 不活跃</p>
+     */
+    public void setActiveStatus(Long ActiveStatus) {
+        this.ActiveStatus = ActiveStatus;
+    }
+
+    /**
+     * Get <p>最新登录时间</p> 
+     * @return LatestLoginTime <p>最新登录时间</p>
+     */
+    public String getLatestLoginTime() {
+        return this.LatestLoginTime;
+    }
+
+    /**
+     * Set <p>最新登录时间</p>
+     * @param LatestLoginTime <p>最新登录时间</p>
+     */
+    public void setLatestLoginTime(String LatestLoginTime) {
+        this.LatestLoginTime = LatestLoginTime;
+    }
+
+    /**
      * Get <p>是否开启录屏权限，仅macOS， 0： 未开启 、1： 开启</p> 
      * @return ScreenRecordingPermission <p>是否开启录屏权限，仅macOS， 0： 未开启 、1： 开启</p>
      */
@@ -1426,6 +1472,12 @@ public class DeviceDetail extends AbstractModel {
         if (source.AccountGroupId != null) {
             this.AccountGroupId = new Long(source.AccountGroupId);
         }
+        if (source.ActiveStatus != null) {
+            this.ActiveStatus = new Long(source.ActiveStatus);
+        }
+        if (source.LatestLoginTime != null) {
+            this.LatestLoginTime = new String(source.LatestLoginTime);
+        }
         if (source.ScreenRecordingPermission != null) {
             this.ScreenRecordingPermission = new Long(source.ScreenRecordingPermission);
         }
@@ -1497,6 +1549,8 @@ public class DeviceDetail extends AbstractModel {
         this.setParamSimple(map, prefix + "AccountGroupName", this.AccountGroupName);
         this.setParamSimple(map, prefix + "AccountName", this.AccountName);
         this.setParamSimple(map, prefix + "AccountGroupId", this.AccountGroupId);
+        this.setParamSimple(map, prefix + "ActiveStatus", this.ActiveStatus);
+        this.setParamSimple(map, prefix + "LatestLoginTime", this.LatestLoginTime);
         this.setParamSimple(map, prefix + "ScreenRecordingPermission", this.ScreenRecordingPermission);
         this.setParamSimple(map, prefix + "DiskAccessPermission", this.DiskAccessPermission);
         this.setParamSimple(map, prefix + "InstallationStatus", this.InstallationStatus);

@@ -24,74 +24,69 @@ import java.util.HashMap;
 public class InputCryptoManageMarketingRisk extends AbstractModel {
 
     /**
-    * 是否授权：1已授权，否则未授权。
- 调用全栈式风控引擎接口服务时，客户需先明确授权。
+    * <p>是否授权：1已授权，否则未授权。 调用风险识别RCE接口服务时，客户需先明确授权。</p>
     */
     @SerializedName("IsAuthorized")
     @Expose
     private String IsAuthorized;
 
     /**
-    * 加密类型：1AES加密
+    * <p>加密类型：1AES加密</p>
     */
     @SerializedName("CryptoType")
     @Expose
     private String CryptoType;
 
     /**
-    * 加密内容，非空时接口采用加密模式。
+    * <p>加密内容，非空时接口采用加密模式。</p>
     */
     @SerializedName("CryptoContent")
     @Expose
     private String CryptoContent;
 
     /**
-     * Get 是否授权：1已授权，否则未授权。
- 调用全栈式风控引擎接口服务时，客户需先明确授权。 
-     * @return IsAuthorized 是否授权：1已授权，否则未授权。
- 调用全栈式风控引擎接口服务时，客户需先明确授权。
+     * Get <p>是否授权：1已授权，否则未授权。 调用风险识别RCE接口服务时，客户需先明确授权。</p> 
+     * @return IsAuthorized <p>是否授权：1已授权，否则未授权。 调用风险识别RCE接口服务时，客户需先明确授权。</p>
      */
     public String getIsAuthorized() {
         return this.IsAuthorized;
     }
 
     /**
-     * Set 是否授权：1已授权，否则未授权。
- 调用全栈式风控引擎接口服务时，客户需先明确授权。
-     * @param IsAuthorized 是否授权：1已授权，否则未授权。
- 调用全栈式风控引擎接口服务时，客户需先明确授权。
+     * Set <p>是否授权：1已授权，否则未授权。 调用风险识别RCE接口服务时，客户需先明确授权。</p>
+     * @param IsAuthorized <p>是否授权：1已授权，否则未授权。 调用风险识别RCE接口服务时，客户需先明确授权。</p>
      */
     public void setIsAuthorized(String IsAuthorized) {
         this.IsAuthorized = IsAuthorized;
     }
 
     /**
-     * Get 加密类型：1AES加密 
-     * @return CryptoType 加密类型：1AES加密
+     * Get <p>加密类型：1AES加密</p> 
+     * @return CryptoType <p>加密类型：1AES加密</p>
      */
     public String getCryptoType() {
         return this.CryptoType;
     }
 
     /**
-     * Set 加密类型：1AES加密
-     * @param CryptoType 加密类型：1AES加密
+     * Set <p>加密类型：1AES加密</p>
+     * @param CryptoType <p>加密类型：1AES加密</p>
      */
     public void setCryptoType(String CryptoType) {
         this.CryptoType = CryptoType;
     }
 
     /**
-     * Get 加密内容，非空时接口采用加密模式。 
-     * @return CryptoContent 加密内容，非空时接口采用加密模式。
+     * Get <p>加密内容，非空时接口采用加密模式。</p> 
+     * @return CryptoContent <p>加密内容，非空时接口采用加密模式。</p>
      */
     public String getCryptoContent() {
         return this.CryptoContent;
     }
 
     /**
-     * Set 加密内容，非空时接口采用加密模式。
-     * @param CryptoContent 加密内容，非空时接口采用加密模式。
+     * Set <p>加密内容，非空时接口采用加密模式。</p>
+     * @param CryptoContent <p>加密内容，非空时接口采用加密模式。</p>
      */
     public void setCryptoContent(String CryptoContent) {
         this.CryptoContent = CryptoContent;

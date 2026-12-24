@@ -24,14 +24,14 @@ import java.util.HashMap;
 public class CreateNatGatewayResponse extends AbstractModel {
 
     /**
-    * NAT网关对象数组。
+    * <p>NAT网关对象数组。</p>
     */
     @SerializedName("NatGatewaySet")
     @Expose
     private NatGateway [] NatGatewaySet;
 
     /**
-    * 符合条件的 NAT网关对象数量。
+    * <p>符合条件的 NAT网关对象数量。</p>
     */
     @SerializedName("TotalCount")
     @Expose
@@ -45,32 +45,32 @@ public class CreateNatGatewayResponse extends AbstractModel {
     private String RequestId;
 
     /**
-     * Get NAT网关对象数组。 
-     * @return NatGatewaySet NAT网关对象数组。
+     * Get <p>NAT网关对象数组。</p> 
+     * @return NatGatewaySet <p>NAT网关对象数组。</p>
      */
     public NatGateway [] getNatGatewaySet() {
         return this.NatGatewaySet;
     }
 
     /**
-     * Set NAT网关对象数组。
-     * @param NatGatewaySet NAT网关对象数组。
+     * Set <p>NAT网关对象数组。</p>
+     * @param NatGatewaySet <p>NAT网关对象数组。</p>
      */
     public void setNatGatewaySet(NatGateway [] NatGatewaySet) {
         this.NatGatewaySet = NatGatewaySet;
     }
 
     /**
-     * Get 符合条件的 NAT网关对象数量。 
-     * @return TotalCount 符合条件的 NAT网关对象数量。
+     * Get <p>符合条件的 NAT网关对象数量。</p> 
+     * @return TotalCount <p>符合条件的 NAT网关对象数量。</p>
      */
     public Long getTotalCount() {
         return this.TotalCount;
     }
 
     /**
-     * Set 符合条件的 NAT网关对象数量。
-     * @param TotalCount 符合条件的 NAT网关对象数量。
+     * Set <p>符合条件的 NAT网关对象数量。</p>
+     * @param TotalCount <p>符合条件的 NAT网关对象数量。</p>
      */
     public void setTotalCount(Long TotalCount) {
         this.TotalCount = TotalCount;

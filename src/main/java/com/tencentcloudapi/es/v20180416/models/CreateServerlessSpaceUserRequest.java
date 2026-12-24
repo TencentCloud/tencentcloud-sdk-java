@@ -52,6 +52,13 @@ public class CreateServerlessSpaceUserRequest extends AbstractModel {
     private Long PrivilegeType;
 
     /**
+    * <p>子用户角色类型</p><p>枚举值：</p><ul><li>0： 指定索引 / 部分索引（用户设置）</li><li>1： 所有索引（当前及未来创建的，用户设置）</li></ul>
+    */
+    @SerializedName("RoleType")
+    @Expose
+    private Long RoleType;
+
+    /**
     * <p>索引名称数组</p>
     */
     @SerializedName("IndicesScope")
@@ -123,6 +130,22 @@ public class CreateServerlessSpaceUserRequest extends AbstractModel {
     }
 
     /**
+     * Get <p>子用户角色类型</p><p>枚举值：</p><ul><li>0： 指定索引 / 部分索引（用户设置）</li><li>1： 所有索引（当前及未来创建的，用户设置）</li></ul> 
+     * @return RoleType <p>子用户角色类型</p><p>枚举值：</p><ul><li>0： 指定索引 / 部分索引（用户设置）</li><li>1： 所有索引（当前及未来创建的，用户设置）</li></ul>
+     */
+    public Long getRoleType() {
+        return this.RoleType;
+    }
+
+    /**
+     * Set <p>子用户角色类型</p><p>枚举值：</p><ul><li>0： 指定索引 / 部分索引（用户设置）</li><li>1： 所有索引（当前及未来创建的，用户设置）</li></ul>
+     * @param RoleType <p>子用户角色类型</p><p>枚举值：</p><ul><li>0： 指定索引 / 部分索引（用户设置）</li><li>1： 所有索引（当前及未来创建的，用户设置）</li></ul>
+     */
+    public void setRoleType(Long RoleType) {
+        this.RoleType = RoleType;
+    }
+
+    /**
      * Get <p>索引名称数组</p> 
      * @return IndicesScope <p>索引名称数组</p>
      */
@@ -158,6 +181,9 @@ public class CreateServerlessSpaceUserRequest extends AbstractModel {
         if (source.PrivilegeType != null) {
             this.PrivilegeType = new Long(source.PrivilegeType);
         }
+        if (source.RoleType != null) {
+            this.RoleType = new Long(source.RoleType);
+        }
         if (source.IndicesScope != null) {
             this.IndicesScope = new String[source.IndicesScope.length];
             for (int i = 0; i < source.IndicesScope.length; i++) {
@@ -175,6 +201,7 @@ public class CreateServerlessSpaceUserRequest extends AbstractModel {
         this.setParamSimple(map, prefix + "Username", this.Username);
         this.setParamSimple(map, prefix + "Password", this.Password);
         this.setParamSimple(map, prefix + "PrivilegeType", this.PrivilegeType);
+        this.setParamSimple(map, prefix + "RoleType", this.RoleType);
         this.setParamArraySimple(map, prefix + "IndicesScope.", this.IndicesScope);
 
     }

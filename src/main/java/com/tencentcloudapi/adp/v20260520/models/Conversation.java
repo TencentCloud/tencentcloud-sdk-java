@@ -73,6 +73,13 @@ public class Conversation extends AbstractModel {
     private String AgentId;
 
     /**
+    * <p>最后一次消息时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
+    */
+    @SerializedName("LastMessageTime")
+    @Expose
+    private String LastMessageTime;
+
+    /**
      * Get <p>应用 ID</p> 
      * @return AppId <p>应用 ID</p>
      */
@@ -184,6 +191,22 @@ public class Conversation extends AbstractModel {
         this.AgentId = AgentId;
     }
 
+    /**
+     * Get <p>最后一次消息时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p> 
+     * @return LastMessageTime <p>最后一次消息时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
+     */
+    public String getLastMessageTime() {
+        return this.LastMessageTime;
+    }
+
+    /**
+     * Set <p>最后一次消息时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
+     * @param LastMessageTime <p>最后一次消息时间</p><p>参数格式：YYYY-MM-DD hh:mm:ss</p>
+     */
+    public void setLastMessageTime(String LastMessageTime) {
+        this.LastMessageTime = LastMessageTime;
+    }
+
     public Conversation() {
     }
 
@@ -213,6 +236,9 @@ public class Conversation extends AbstractModel {
         if (source.AgentId != null) {
             this.AgentId = new String(source.AgentId);
         }
+        if (source.LastMessageTime != null) {
+            this.LastMessageTime = new String(source.LastMessageTime);
+        }
     }
 
 
@@ -227,6 +253,7 @@ public class Conversation extends AbstractModel {
         this.setParamSimple(map, prefix + "UpdateTime", this.UpdateTime);
         this.setParamSimple(map, prefix + "Title", this.Title);
         this.setParamSimple(map, prefix + "AgentId", this.AgentId);
+        this.setParamSimple(map, prefix + "LastMessageTime", this.LastMessageTime);
 
     }
 }

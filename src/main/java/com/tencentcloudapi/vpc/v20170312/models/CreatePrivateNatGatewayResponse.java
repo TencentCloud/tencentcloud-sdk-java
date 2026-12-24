@@ -24,14 +24,14 @@ import java.util.HashMap;
 public class CreatePrivateNatGatewayResponse extends AbstractModel {
 
     /**
-    * 私网网关对象。
+    * <p>私网网关对象。</p>
     */
     @SerializedName("PrivateNatGatewaySet")
     @Expose
     private PrivateNatGateway [] PrivateNatGatewaySet;
 
     /**
-    * 创建实例个数
+    * <p>创建实例个数</p>
     */
     @SerializedName("TotalCount")
     @Expose
@@ -45,32 +45,32 @@ public class CreatePrivateNatGatewayResponse extends AbstractModel {
     private String RequestId;
 
     /**
-     * Get 私网网关对象。 
-     * @return PrivateNatGatewaySet 私网网关对象。
+     * Get <p>私网网关对象。</p> 
+     * @return PrivateNatGatewaySet <p>私网网关对象。</p>
      */
     public PrivateNatGateway [] getPrivateNatGatewaySet() {
         return this.PrivateNatGatewaySet;
     }
 
     /**
-     * Set 私网网关对象。
-     * @param PrivateNatGatewaySet 私网网关对象。
+     * Set <p>私网网关对象。</p>
+     * @param PrivateNatGatewaySet <p>私网网关对象。</p>
      */
     public void setPrivateNatGatewaySet(PrivateNatGateway [] PrivateNatGatewaySet) {
         this.PrivateNatGatewaySet = PrivateNatGatewaySet;
     }
 
     /**
-     * Get 创建实例个数 
-     * @return TotalCount 创建实例个数
+     * Get <p>创建实例个数</p> 
+     * @return TotalCount <p>创建实例个数</p>
      */
     public Long getTotalCount() {
         return this.TotalCount;
     }
 
     /**
-     * Set 创建实例个数
-     * @param TotalCount 创建实例个数
+     * Set <p>创建实例个数</p>
+     * @param TotalCount <p>创建实例个数</p>
      */
     public void setTotalCount(Long TotalCount) {
         this.TotalCount = TotalCount;

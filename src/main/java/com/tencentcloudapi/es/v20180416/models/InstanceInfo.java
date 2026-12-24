@@ -853,6 +853,13 @@ public class InstanceInfo extends AbstractModel {
     private Long LvmSwitchFlowId;
 
     /**
+    * <p>TLS版本</p>
+    */
+    @SerializedName("TlsVersion")
+    @Expose
+    private String TlsVersion;
+
+    /**
      * Get <p>实例ID</p> 
      * @return InstanceId <p>实例ID</p>
      */
@@ -2848,6 +2855,22 @@ public class InstanceInfo extends AbstractModel {
         this.LvmSwitchFlowId = LvmSwitchFlowId;
     }
 
+    /**
+     * Get <p>TLS版本</p> 
+     * @return TlsVersion <p>TLS版本</p>
+     */
+    public String getTlsVersion() {
+        return this.TlsVersion;
+    }
+
+    /**
+     * Set <p>TLS版本</p>
+     * @param TlsVersion <p>TLS版本</p>
+     */
+    public void setTlsVersion(String TlsVersion) {
+        this.TlsVersion = TlsVersion;
+    }
+
     public InstanceInfo() {
     }
 
@@ -3207,6 +3230,9 @@ public class InstanceInfo extends AbstractModel {
         if (source.LvmSwitchFlowId != null) {
             this.LvmSwitchFlowId = new Long(source.LvmSwitchFlowId);
         }
+        if (source.TlsVersion != null) {
+            this.TlsVersion = new String(source.TlsVersion);
+        }
     }
 
 
@@ -3324,6 +3350,7 @@ public class InstanceInfo extends AbstractModel {
         this.setParamSimple(map, prefix + "NeedOfflineOldNodesNotify", this.NeedOfflineOldNodesNotify);
         this.setParamSimple(map, prefix + "LvmStatus", this.LvmStatus);
         this.setParamSimple(map, prefix + "LvmSwitchFlowId", this.LvmSwitchFlowId);
+        this.setParamSimple(map, prefix + "TlsVersion", this.TlsVersion);
 
     }
 }

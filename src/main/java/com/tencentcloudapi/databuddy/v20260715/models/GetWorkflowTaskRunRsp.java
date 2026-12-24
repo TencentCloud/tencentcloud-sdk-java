@@ -344,6 +344,14 @@ public class GetWorkflowTaskRunRsp extends AbstractModel {
     private FileArrivalConfig FileArrivalConfig;
 
     /**
+    * <p>任务输出参数（JSON 字符串）。物理任务来自执行平台 BatchDescribeJobMetaData 的 ParamJson，质量任务取 RunResult。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+    */
+    @SerializedName("OutputParams")
+    @Expose
+    private String OutputParams;
+
+    /**
      * Get <p>任务名称</p>
 注意：此字段可能返回 null，表示取不到有效值。 
      * @return TaskName <p>任务名称</p>
@@ -1143,6 +1151,26 @@ public class GetWorkflowTaskRunRsp extends AbstractModel {
         this.FileArrivalConfig = FileArrivalConfig;
     }
 
+    /**
+     * Get <p>任务输出参数（JSON 字符串）。物理任务来自执行平台 BatchDescribeJobMetaData 的 ParamJson，质量任务取 RunResult。</p>
+注意：此字段可能返回 null，表示取不到有效值。 
+     * @return OutputParams <p>任务输出参数（JSON 字符串）。物理任务来自执行平台 BatchDescribeJobMetaData 的 ParamJson，质量任务取 RunResult。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public String getOutputParams() {
+        return this.OutputParams;
+    }
+
+    /**
+     * Set <p>任务输出参数（JSON 字符串）。物理任务来自执行平台 BatchDescribeJobMetaData 的 ParamJson，质量任务取 RunResult。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     * @param OutputParams <p>任务输出参数（JSON 字符串）。物理任务来自执行平台 BatchDescribeJobMetaData 的 ParamJson，质量任务取 RunResult。</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public void setOutputParams(String OutputParams) {
+        this.OutputParams = OutputParams;
+    }
+
     public GetWorkflowTaskRunRsp() {
     }
 
@@ -1277,6 +1305,9 @@ public class GetWorkflowTaskRunRsp extends AbstractModel {
         if (source.FileArrivalConfig != null) {
             this.FileArrivalConfig = new FileArrivalConfig(source.FileArrivalConfig);
         }
+        if (source.OutputParams != null) {
+            this.OutputParams = new String(source.OutputParams);
+        }
     }
 
 
@@ -1324,6 +1355,7 @@ public class GetWorkflowTaskRunRsp extends AbstractModel {
         this.setParamObj(map, prefix + "InnerWorkflowTaskRun.", this.InnerWorkflowTaskRun);
         this.setParamSimple(map, prefix + "ScheduledTime", this.ScheduledTime);
         this.setParamObj(map, prefix + "FileArrivalConfig.", this.FileArrivalConfig);
+        this.setParamSimple(map, prefix + "OutputParams", this.OutputParams);
 
     }
 }

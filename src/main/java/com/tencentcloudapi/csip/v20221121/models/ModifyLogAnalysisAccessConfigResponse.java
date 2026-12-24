@@ -24,6 +24,13 @@ import java.util.HashMap;
 public class ModifyLogAnalysisAccessConfigResponse extends AbstractModel {
 
     /**
+    * <p>修改结果码</p>
+    */
+    @SerializedName("ReturnCode")
+    @Expose
+    private Long ReturnCode;
+
+    /**
     * <p>修改结果信息</p>
     */
     @SerializedName("ReturnMessage")
@@ -36,6 +43,22 @@ public class ModifyLogAnalysisAccessConfigResponse extends AbstractModel {
     @SerializedName("RequestId")
     @Expose
     private String RequestId;
+
+    /**
+     * Get <p>修改结果码</p> 
+     * @return ReturnCode <p>修改结果码</p>
+     */
+    public Long getReturnCode() {
+        return this.ReturnCode;
+    }
+
+    /**
+     * Set <p>修改结果码</p>
+     * @param ReturnCode <p>修改结果码</p>
+     */
+    public void setReturnCode(Long ReturnCode) {
+        this.ReturnCode = ReturnCode;
+    }
 
     /**
      * Get <p>修改结果信息</p> 
@@ -77,6 +100,9 @@ public class ModifyLogAnalysisAccessConfigResponse extends AbstractModel {
      *       and any explicit key, i.e Foo, set via .setFoo("value") will be a deep copy.
      */
     public ModifyLogAnalysisAccessConfigResponse(ModifyLogAnalysisAccessConfigResponse source) {
+        if (source.ReturnCode != null) {
+            this.ReturnCode = new Long(source.ReturnCode);
+        }
         if (source.ReturnMessage != null) {
             this.ReturnMessage = new String(source.ReturnMessage);
         }
@@ -90,6 +116,7 @@ public class ModifyLogAnalysisAccessConfigResponse extends AbstractModel {
      * Internal implementation, normal users should not use it.
      */
     public void toMap(HashMap<String, String> map, String prefix) {
+        this.setParamSimple(map, prefix + "ReturnCode", this.ReturnCode);
         this.setParamSimple(map, prefix + "ReturnMessage", this.ReturnMessage);
         this.setParamSimple(map, prefix + "RequestId", this.RequestId);
 

@@ -242,6 +242,13 @@ public class TrainingTaskSetItem extends AbstractModel {
     private OperatorInfo LatestOperatorInfo;
 
     /**
+    * <p>训练任务最新实例ID</p>
+    */
+    @SerializedName("LatestInstanceId")
+    @Expose
+    private String LatestInstanceId;
+
+    /**
      * Get <p>训练任务ID</p> 
      * @return Id <p>训练任务ID</p>
      */
@@ -765,6 +772,22 @@ public class TrainingTaskSetItem extends AbstractModel {
         this.LatestOperatorInfo = LatestOperatorInfo;
     }
 
+    /**
+     * Get <p>训练任务最新实例ID</p> 
+     * @return LatestInstanceId <p>训练任务最新实例ID</p>
+     */
+    public String getLatestInstanceId() {
+        return this.LatestInstanceId;
+    }
+
+    /**
+     * Set <p>训练任务最新实例ID</p>
+     * @param LatestInstanceId <p>训练任务最新实例ID</p>
+     */
+    public void setLatestInstanceId(String LatestInstanceId) {
+        this.LatestInstanceId = LatestInstanceId;
+    }
+
     public TrainingTaskSetItem() {
     }
 
@@ -869,6 +892,9 @@ public class TrainingTaskSetItem extends AbstractModel {
         if (source.LatestOperatorInfo != null) {
             this.LatestOperatorInfo = new OperatorInfo(source.LatestOperatorInfo);
         }
+        if (source.LatestInstanceId != null) {
+            this.LatestInstanceId = new String(source.LatestInstanceId);
+        }
     }
 
 
@@ -905,6 +931,7 @@ public class TrainingTaskSetItem extends AbstractModel {
         this.setParamSimple(map, prefix + "AppId", this.AppId);
         this.setParamArrayObj(map, prefix + "Envs.", this.Envs);
         this.setParamObj(map, prefix + "LatestOperatorInfo.", this.LatestOperatorInfo);
+        this.setParamSimple(map, prefix + "LatestInstanceId", this.LatestInstanceId);
 
     }
 }

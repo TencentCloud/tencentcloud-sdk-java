@@ -25,17 +25,14 @@ public class CreateBusinessResourceData extends AbstractModel {
 
     /**
     * 创建成功的业务资源数据id
-注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("ServiceId")
     @Expose
     private Long ServiceId;
 
     /**
-     * Get 创建成功的业务资源数据id
-注意：此字段可能返回 null，表示取不到有效值。 
+     * Get 创建成功的业务资源数据id 
      * @return ServiceId 创建成功的业务资源数据id
-注意：此字段可能返回 null，表示取不到有效值。
      */
     public Long getServiceId() {
         return this.ServiceId;
@@ -43,9 +40,7 @@ public class CreateBusinessResourceData extends AbstractModel {
 
     /**
      * Set 创建成功的业务资源数据id
-注意：此字段可能返回 null，表示取不到有效值。
      * @param ServiceId 创建成功的业务资源数据id
-注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setServiceId(Long ServiceId) {
         this.ServiceId = ServiceId;

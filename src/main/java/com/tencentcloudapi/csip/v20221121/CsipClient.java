@@ -2805,6 +2805,17 @@ public class CsipClient extends AbstractClient{
     }
 
     /**
+     *获取cls地域信息
+     * @param req DescribeCLSRegionsRequest
+     * @return DescribeCLSRegionsResponse
+     * @throws TencentCloudSDKException
+     */
+    public DescribeCLSRegionsResponse DescribeCLSRegions(DescribeCLSRegionsRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DescribeCLSRegions", DescribeCLSRegionsResponse.class);
+    }
+
+    /**
      *查询当前账号的合并版计费信息，包括订单状态、付费模式以及配额等详细信息。
 
 补充说明：
@@ -5495,6 +5506,127 @@ public class CsipClient extends AbstractClient{
     }
 
     /**
+     *查询管理员管辖的集团成员日志接入配置。集团管理员查看整个集团，委派管理员只查看其管辖账号。仅管理员或委派管理员可调用，否则返回 UnauthorizedOperation。
+     * @param req DescribeLogAnalysisAccessOrganizationRequest
+     * @return DescribeLogAnalysisAccessOrganizationResponse
+     * @throws TencentCloudSDKException
+     */
+    public DescribeLogAnalysisAccessOrganizationResponse DescribeLogAnalysisAccessOrganization(DescribeLogAnalysisAccessOrganizationRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DescribeLogAnalysisAccessOrganization", DescribeLogAnalysisAccessOrganizationResponse.class);
+    }
+
+    /**
+     *查询可同步日志接入配置的管辖账号，不包含公共参数 MemberAppIDs 的第一个账号。集团管理员查看整个集团，委派管理员只查看其管辖账号。仅管理员或委派管理员可调用，否则返回 UnauthorizedOperation。
+     * @param req DescribeLogAnalysisAccessSyncListRequest
+     * @return DescribeLogAnalysisAccessSyncListResponse
+     * @throws TencentCloudSDKException
+     */
+    public DescribeLogAnalysisAccessSyncListResponse DescribeLogAnalysisAccessSyncList(DescribeLogAnalysisAccessSyncListRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DescribeLogAnalysisAccessSyncList", DescribeLogAnalysisAccessSyncListResponse.class);
+    }
+
+    /**
+     *查询当前运行中的日志接入配置同步任务。仅管理员或委派管理员可调用，否则返回 UnauthorizedOperation。没有运行中任务时返回空结果。
+     * @param req DescribeLogAnalysisAccessSyncTaskRequest
+     * @return DescribeLogAnalysisAccessSyncTaskResponse
+     * @throws TencentCloudSDKException
+     */
+    public DescribeLogAnalysisAccessSyncTaskResponse DescribeLogAnalysisAccessSyncTask(DescribeLogAnalysisAccessSyncTaskRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DescribeLogAnalysisAccessSyncTask", DescribeLogAnalysisAccessSyncTaskResponse.class);
+    }
+
+    /**
+     *查询 CLS 日志投递配置，按日志分类聚合，规则组嵌在分类下。
+     * @param req DescribeLogAnalysisCLSDeliveryRequest
+     * @return DescribeLogAnalysisCLSDeliveryResponse
+     * @throws TencentCloudSDKException
+     */
+    public DescribeLogAnalysisCLSDeliveryResponse DescribeLogAnalysisCLSDelivery(DescribeLogAnalysisCLSDeliveryRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DescribeLogAnalysisCLSDelivery", DescribeLogAnalysisCLSDeliveryResponse.class);
+    }
+
+    /**
+     *查询日志类型
+     * @param req DescribeLogAnalysisCategoryTreeRequest
+     * @return DescribeLogAnalysisCategoryTreeResponse
+     * @throws TencentCloudSDKException
+     */
+    public DescribeLogAnalysisCategoryTreeResponse DescribeLogAnalysisCategoryTree(DescribeLogAnalysisCategoryTreeRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DescribeLogAnalysisCategoryTree", DescribeLogAnalysisCategoryTreeResponse.class);
+    }
+
+    /**
+     *查询 Kafka 日志投递配置
+     * @param req DescribeLogAnalysisKafkaDeliveryRequest
+     * @return DescribeLogAnalysisKafkaDeliveryResponse
+     * @throws TencentCloudSDKException
+     */
+    public DescribeLogAnalysisKafkaDeliveryResponse DescribeLogAnalysisKafkaDelivery(DescribeLogAnalysisKafkaDeliveryRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DescribeLogAnalysisKafkaDelivery", DescribeLogAnalysisKafkaDeliveryResponse.class);
+    }
+
+    /**
+     *查询当前账号下运行中的 CKafka 实例列表，结果覆盖 CKafka 支持的多个地域。
+     * @param req DescribeLogAnalysisKafkaInstancesRequest
+     * @return DescribeLogAnalysisKafkaInstancesResponse
+     * @throws TencentCloudSDKException
+     */
+    public DescribeLogAnalysisKafkaInstancesResponse DescribeLogAnalysisKafkaInstances(DescribeLogAnalysisKafkaInstancesRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DescribeLogAnalysisKafkaInstances", DescribeLogAnalysisKafkaInstancesResponse.class);
+    }
+
+    /**
+     *查询指定地域 CKafka 实例的路由配置，并按接入方式返回接入地址及认证信息。
+     * @param req DescribeLogAnalysisKafkaRoutersRequest
+     * @return DescribeLogAnalysisKafkaRoutersResponse
+     * @throws TencentCloudSDKException
+     */
+    public DescribeLogAnalysisKafkaRoutersResponse DescribeLogAnalysisKafkaRouters(DescribeLogAnalysisKafkaRoutersRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DescribeLogAnalysisKafkaRouters", DescribeLogAnalysisKafkaRoutersResponse.class);
+    }
+
+    /**
+     *查询指定地域 CKafka 实例中的 Topic 列表。
+     * @param req DescribeLogAnalysisKafkaTopicsRequest
+     * @return DescribeLogAnalysisKafkaTopicsResponse
+     * @throws TencentCloudSDKException
+     */
+    public DescribeLogAnalysisKafkaTopicsResponse DescribeLogAnalysisKafkaTopics(DescribeLogAnalysisKafkaTopicsRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DescribeLogAnalysisKafkaTopics", DescribeLogAnalysisKafkaTopicsResponse.class);
+    }
+
+    /**
+     *查询日志分析的整体权益信息
+     * @param req DescribeLogAnalysisPayInfoRequest
+     * @return DescribeLogAnalysisPayInfoResponse
+     * @throws TencentCloudSDKException
+     */
+    public DescribeLogAnalysisPayInfoResponse DescribeLogAnalysisPayInfo(DescribeLogAnalysisPayInfoRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DescribeLogAnalysisPayInfo", DescribeLogAnalysisPayInfoResponse.class);
+    }
+
+    /**
+     *获取当前账号的 SPLUNK 投递配置（仅目标地址类配置）及投递的日志类型开关
+     * @param req DescribeLogAnalysisSplunkDeliveryRequest
+     * @return DescribeLogAnalysisSplunkDeliveryResponse
+     * @throws TencentCloudSDKException
+     */
+    public DescribeLogAnalysisSplunkDeliveryResponse DescribeLogAnalysisSplunkDelivery(DescribeLogAnalysisSplunkDeliveryRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DescribeLogAnalysisSplunkDelivery", DescribeLogAnalysisSplunkDeliveryResponse.class);
+    }
+
+    /**
      *查询日志中心存储语言配置列表
      * @param req DescribeLogAnalysisStorageLanguageRequest
      * @return DescribeLogAnalysisStorageLanguageResponse
@@ -5789,6 +5921,25 @@ public class CsipClient extends AbstractClient{
     public DescribeNotifySettingAlertResponse DescribeNotifySettingAlert(DescribeNotifySettingAlertRequest req) throws TencentCloudSDKException{
         req.setSkipSign(false);
         return this.internalRequest(req, "DescribeNotifySettingAlert", DescribeNotifySettingAlertResponse.class);
+    }
+
+    /**
+     *查询当前账号所属集团的自动共享配置，用于「集团自动共享」配置弹窗回显。
+
+返回自动共享开关、作为共享来源的订单账号、共享账号范围，以及统一共享模块的开启状态与可选的订单账号列表。共享配额的配额数值与共享关系请调用 DescribeShareQuotaInfo 查询。
+
+补充说明：
+1. 仅管理员或委派管理员可调用，普通成员调用返回操作无权限；当前账号未加入任何集团时返回参数错误；
+2. 配置归属集团由当前登录账号定位，无需传入成员；
+3. 未保存过配置时不报错，返回关闭状态及以当前账号为订单账号的默认配置，查询不会创建配置记录；
+4. 已保存的订单账号退出集团或不再是管理员时，OwnerInvalidReason 返回失效原因，自动共享暂停执行，原配置照常回显，需重新选择订单账号后保存。
+     * @param req DescribeOrganizationAutoShareConfigRequest
+     * @return DescribeOrganizationAutoShareConfigResponse
+     * @throws TencentCloudSDKException
+     */
+    public DescribeOrganizationAutoShareConfigResponse DescribeOrganizationAutoShareConfig(DescribeOrganizationAutoShareConfigRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DescribeOrganizationAutoShareConfig", DescribeOrganizationAutoShareConfigResponse.class);
     }
 
     /**
@@ -6760,6 +6911,17 @@ public class CsipClient extends AbstractClient{
     }
 
     /**
+     *获取账号安全湖信息
+     * @param req DescribeUserSecurityLakeInfoListRequest
+     * @return DescribeUserSecurityLakeInfoListResponse
+     * @throws TencentCloudSDKException
+     */
+    public DescribeUserSecurityLakeInfoListResponse DescribeUserSecurityLakeInfoList(DescribeUserSecurityLakeInfoListRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DescribeUserSecurityLakeInfoList", DescribeUserSecurityLakeInfoListResponse.class);
+    }
+
+    /**
      *新安全中心风险中心-漏洞列表
      * @param req DescribeVULListRequest
      * @return DescribeVULListResponse
@@ -6845,6 +7007,17 @@ public class CsipClient extends AbstractClient{
     public DescribeVulFixRecommendListResponse DescribeVulFixRecommendList(DescribeVulFixRecommendListRequest req) throws TencentCloudSDKException{
         req.setSkipSign(false);
         return this.internalRequest(req, "DescribeVulFixRecommendList", DescribeVulFixRecommendListResponse.class);
+    }
+
+    /**
+     *在提交漏洞修复任务前，检查所选LH主机的快照套餐能力、主账号共享快照配额及近期可复用快照。CVM不做快照数量配额检查。
+     * @param req DescribeVulFixSnapshotPreCheckRequest
+     * @return DescribeVulFixSnapshotPreCheckResponse
+     * @throws TencentCloudSDKException
+     */
+    public DescribeVulFixSnapshotPreCheckResponse DescribeVulFixSnapshotPreCheck(DescribeVulFixSnapshotPreCheckRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DescribeVulFixSnapshotPreCheck", DescribeVulFixSnapshotPreCheckResponse.class);
     }
 
     /**
@@ -7553,6 +7726,17 @@ capi 层处理流程：
     }
 
     /**
+     *编辑sdl共享账号
+     * @param req ModifyDisableShareSecurityLakeRequest
+     * @return ModifyDisableShareSecurityLakeResponse
+     * @throws TencentCloudSDKException
+     */
+    public ModifyDisableShareSecurityLakeResponse ModifyDisableShareSecurityLake(ModifyDisableShareSecurityLakeRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "ModifyDisableShareSecurityLake", ModifyDisableShareSecurityLakeResponse.class);
+    }
+
+    /**
      *修改Dspm访问管理信息
      * @param req ModifyDspmAccessRecordRequest
      * @return ModifyDspmAccessRecordResponse
@@ -7971,6 +8155,17 @@ capi 层处理流程：
     }
 
     /**
+     *编辑sdl共享账号
+     * @param req ModifyEnableShareSecurityLakeRequest
+     * @return ModifyEnableShareSecurityLakeResponse
+     * @throws TencentCloudSDKException
+     */
+    public ModifyEnableShareSecurityLakeResponse ModifyEnableShareSecurityLake(ModifyEnableShareSecurityLakeRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "ModifyEnableShareSecurityLake", ModifyEnableShareSecurityLakeResponse.class);
+    }
+
+    /**
      *云边界自动打标-更新规则
      * @param req ModifyExposureAutoTagRuleRequest
      * @return ModifyExposureAutoTagRuleResponse
@@ -8111,6 +8306,17 @@ capi 层处理流程：
     public ModifyLogAnalysisCLSDeliveryDetailResponse ModifyLogAnalysisCLSDeliveryDetail(ModifyLogAnalysisCLSDeliveryDetailRequest req) throws TencentCloudSDKException{
         req.setSkipSign(false);
         return this.internalRequest(req, "ModifyLogAnalysisCLSDeliveryDetail", ModifyLogAnalysisCLSDeliveryDetailResponse.class);
+    }
+
+    /**
+     *修改日志分类的投递开关（kafka / cls / splunk），每个分类下全部投递规则组一起生效。
+     * @param req ModifyLogAnalysisDeliverySwitchRequest
+     * @return ModifyLogAnalysisDeliverySwitchResponse
+     * @throws TencentCloudSDKException
+     */
+    public ModifyLogAnalysisDeliverySwitchResponse ModifyLogAnalysisDeliverySwitch(ModifyLogAnalysisDeliverySwitchRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "ModifyLogAnalysisDeliverySwitch", ModifyLogAnalysisDeliverySwitchResponse.class);
     }
 
     /**
@@ -8356,6 +8562,29 @@ capi 层处理流程：
     }
 
     /**
+     *保存当前账号所属集团的自动共享配置，用于「集团自动共享」配置弹窗提交。
+
+开启或修改后，由后台按配置将指定订单账号的模块配额自动共享给范围内的集团成员账号；关闭仅停止后续自动共享，不撤销已产生的共享。
+
+补充说明：
+1. 仅管理员或委派管理员可调用，普通成员调用返回操作无权限；当前账号未加入任何集团时返回参数错误；
+2. 配置归属集团由当前登录账号定位，无需传入成员；
+3. 关闭时仅传入 Enabled=false，已保存的共享范围与模块配置会保留，重复关闭返回成功；
+4. 开启或修改时，OwnerAppID 需为当前集团的管理员或委派管理员账号，且可管理全部集团成员，仅管理部分成员的委派管理员返回操作无权限；AccountScope 为 ALL 时共享给全部集团账号，为 ADMIN 时仅共享给管理员和委派管理员；
+5. 提交的配置与已保存配置完全一致时不重复保存，直接返回成功；修改配置按提交内容整体生效，不追溯处理已产生的共享；
+6. 同一集团的配置同时被多个管理员修改时，后提交的请求可能因配置已被其他管理员修改而失败，请重新查询后再提交；
+7. 保存成功仅表示配置已保存，自动共享按配置逐步执行；再次调用 DescribeOrganizationAutoShareConfig 可确认最新配置；
+8. 仅支持上述统一共享模块，不支持 COS_AUDIT；请求包含不支持的模块时整体返回参数错误，不保存任何配置。COS 审计共享请通过 ModifyCosAuditMonitorAccount 接口维护。
+     * @param req ModifyOrganizationAutoShareConfigRequest
+     * @return ModifyOrganizationAutoShareConfigResponse
+     * @throws TencentCloudSDKException
+     */
+    public ModifyOrganizationAutoShareConfigResponse ModifyOrganizationAutoShareConfig(ModifyOrganizationAutoShareConfigRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "ModifyOrganizationAutoShareConfig", ModifyOrganizationAutoShareConfigResponse.class);
+    }
+
+    /**
      *修改自动扩容配置（多模块可扩展，本期仅主机安全模块）。
 
 「自动扩容」为面向用户的对外概念，等价于底层自动加购(auto_repurchase)：当账号有新增资产时，自动加购所需授权。
@@ -8505,6 +8734,17 @@ capi 层处理流程：
     public ModifySandboxAlertStatusResponse ModifySandboxAlertStatus(ModifySandboxAlertStatusRequest req) throws TencentCloudSDKException{
         req.setSkipSign(false);
         return this.internalRequest(req, "ModifySandboxAlertStatus", ModifySandboxAlertStatusResponse.class);
+    }
+
+    /**
+     *批量设置主机 AI Agent 的沙箱 hook 自动注入开关，控制策略是否下发启用 hook 的配置。
+     * @param req ModifySandboxAutoHookSwitchRequest
+     * @return ModifySandboxAutoHookSwitchResponse
+     * @throws TencentCloudSDKException
+     */
+    public ModifySandboxAutoHookSwitchResponse ModifySandboxAutoHookSwitch(ModifySandboxAutoHookSwitchRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "ModifySandboxAutoHookSwitch", ModifySandboxAutoHookSwitchResponse.class);
     }
 
     /**
@@ -8989,6 +9229,17 @@ capi 层处理流程：
     public SyncImageRegistryResponse SyncImageRegistry(SyncImageRegistryRequest req) throws TencentCloudSDKException{
         req.setSkipSign(false);
         return this.internalRequest(req, "SyncImageRegistry", SyncImageRegistryResponse.class);
+    }
+
+    /**
+     *同步日志接入配置
+     * @param req SyncLogAnalysisAccessConfigRequest
+     * @return SyncLogAnalysisAccessConfigResponse
+     * @throws TencentCloudSDKException
+     */
+    public SyncLogAnalysisAccessConfigResponse SyncLogAnalysisAccessConfig(SyncLogAnalysisAccessConfigRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "SyncLogAnalysisAccessConfig", SyncLogAnalysisAccessConfigResponse.class);
     }
 
     /**

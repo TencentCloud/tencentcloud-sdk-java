@@ -31,6 +31,13 @@ public class DescribeRemoteDisksRequest extends AbstractModel {
     private Filter [] Filters;
 
     /**
+    * <p>一个或多个单副本SSD硬盘ID。此参数不支持与 Filters 同时指定。一次最多传入100个。</p>
+    */
+    @SerializedName("RemoteDiskIds")
+    @Expose
+    private String [] RemoteDiskIds;
+
+    /**
      * Get <p>过滤条件。此参数不支持与 RemoteDiskIds 同时指定。</p> 
      * @return Filters <p>过滤条件。此参数不支持与 RemoteDiskIds 同时指定。</p>
      */
@@ -44,6 +51,22 @@ public class DescribeRemoteDisksRequest extends AbstractModel {
      */
     public void setFilters(Filter [] Filters) {
         this.Filters = Filters;
+    }
+
+    /**
+     * Get <p>一个或多个单副本SSD硬盘ID。此参数不支持与 Filters 同时指定。一次最多传入100个。</p> 
+     * @return RemoteDiskIds <p>一个或多个单副本SSD硬盘ID。此参数不支持与 Filters 同时指定。一次最多传入100个。</p>
+     */
+    public String [] getRemoteDiskIds() {
+        return this.RemoteDiskIds;
+    }
+
+    /**
+     * Set <p>一个或多个单副本SSD硬盘ID。此参数不支持与 Filters 同时指定。一次最多传入100个。</p>
+     * @param RemoteDiskIds <p>一个或多个单副本SSD硬盘ID。此参数不支持与 Filters 同时指定。一次最多传入100个。</p>
+     */
+    public void setRemoteDiskIds(String [] RemoteDiskIds) {
+        this.RemoteDiskIds = RemoteDiskIds;
     }
 
     public DescribeRemoteDisksRequest() {
@@ -60,6 +83,12 @@ public class DescribeRemoteDisksRequest extends AbstractModel {
                 this.Filters[i] = new Filter(source.Filters[i]);
             }
         }
+        if (source.RemoteDiskIds != null) {
+            this.RemoteDiskIds = new String[source.RemoteDiskIds.length];
+            for (int i = 0; i < source.RemoteDiskIds.length; i++) {
+                this.RemoteDiskIds[i] = new String(source.RemoteDiskIds[i]);
+            }
+        }
     }
 
 
@@ -68,6 +97,7 @@ public class DescribeRemoteDisksRequest extends AbstractModel {
      */
     public void toMap(HashMap<String, String> map, String prefix) {
         this.setParamArrayObj(map, prefix + "Filters.", this.Filters);
+        this.setParamArraySimple(map, prefix + "RemoteDiskIds.", this.RemoteDiskIds);
 
     }
 }

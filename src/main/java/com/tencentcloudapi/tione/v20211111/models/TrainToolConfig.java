@@ -45,6 +45,13 @@ public class TrainToolConfig extends AbstractModel {
     private Long LogHangTimeoutInMinute;
 
     /**
+    * <p>是否开启训练诊断</p><p>默认值：false</p><p>只能在创建任务时指定，运行中不可修改；任务重启沿用创建时的值。</p>
+    */
+    @SerializedName("EnableProfiling")
+    @Expose
+    private Boolean EnableProfiling;
+
+    /**
      * Get <p>是否开启 Hang 检测</p><p>默认值：false</p> 
      * @return EnableHangMonitor <p>是否开启 Hang 检测</p><p>默认值：false</p>
      */
@@ -92,6 +99,22 @@ public class TrainToolConfig extends AbstractModel {
         this.LogHangTimeoutInMinute = LogHangTimeoutInMinute;
     }
 
+    /**
+     * Get <p>是否开启训练诊断</p><p>默认值：false</p><p>只能在创建任务时指定，运行中不可修改；任务重启沿用创建时的值。</p> 
+     * @return EnableProfiling <p>是否开启训练诊断</p><p>默认值：false</p><p>只能在创建任务时指定，运行中不可修改；任务重启沿用创建时的值。</p>
+     */
+    public Boolean getEnableProfiling() {
+        return this.EnableProfiling;
+    }
+
+    /**
+     * Set <p>是否开启训练诊断</p><p>默认值：false</p><p>只能在创建任务时指定，运行中不可修改；任务重启沿用创建时的值。</p>
+     * @param EnableProfiling <p>是否开启训练诊断</p><p>默认值：false</p><p>只能在创建任务时指定，运行中不可修改；任务重启沿用创建时的值。</p>
+     */
+    public void setEnableProfiling(Boolean EnableProfiling) {
+        this.EnableProfiling = EnableProfiling;
+    }
+
     public TrainToolConfig() {
     }
 
@@ -112,6 +135,9 @@ public class TrainToolConfig extends AbstractModel {
         if (source.LogHangTimeoutInMinute != null) {
             this.LogHangTimeoutInMinute = new Long(source.LogHangTimeoutInMinute);
         }
+        if (source.EnableProfiling != null) {
+            this.EnableProfiling = new Boolean(source.EnableProfiling);
+        }
     }
 
 
@@ -122,6 +148,7 @@ public class TrainToolConfig extends AbstractModel {
         this.setParamSimple(map, prefix + "EnableHangMonitor", this.EnableHangMonitor);
         this.setParamArraySimple(map, prefix + "HangMonitorNodes.", this.HangMonitorNodes);
         this.setParamSimple(map, prefix + "LogHangTimeoutInMinute", this.LogHangTimeoutInMinute);
+        this.setParamSimple(map, prefix + "EnableProfiling", this.EnableProfiling);
 
     }
 }

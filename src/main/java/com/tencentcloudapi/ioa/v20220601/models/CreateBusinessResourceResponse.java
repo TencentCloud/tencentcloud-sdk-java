@@ -25,7 +25,6 @@ public class CreateBusinessResourceResponse extends AbstractModel {
 
     /**
     * <p>创建业务资源响应的数据</p>
-注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("Data")
     @Expose
@@ -39,10 +38,8 @@ public class CreateBusinessResourceResponse extends AbstractModel {
     private String RequestId;
 
     /**
-     * Get <p>创建业务资源响应的数据</p>
-注意：此字段可能返回 null，表示取不到有效值。 
+     * Get <p>创建业务资源响应的数据</p> 
      * @return Data <p>创建业务资源响应的数据</p>
-注意：此字段可能返回 null，表示取不到有效值。
      */
     public CreateBusinessResourceData getData() {
         return this.Data;
@@ -50,9 +47,7 @@ public class CreateBusinessResourceResponse extends AbstractModel {
 
     /**
      * Set <p>创建业务资源响应的数据</p>
-注意：此字段可能返回 null，表示取不到有效值。
      * @param Data <p>创建业务资源响应的数据</p>
-注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setData(CreateBusinessResourceData Data) {
         this.Data = Data;

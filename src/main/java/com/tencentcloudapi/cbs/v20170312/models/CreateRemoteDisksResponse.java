@@ -24,11 +24,34 @@ import java.util.HashMap;
 public class CreateRemoteDisksResponse extends AbstractModel {
 
     /**
+    * <p>创建的单副本SSD硬盘ID列表</p>
+    */
+    @SerializedName("RemoteDiskIdSet")
+    @Expose
+    private String [] RemoteDiskIdSet;
+
+    /**
     * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
     */
     @SerializedName("RequestId")
     @Expose
     private String RequestId;
+
+    /**
+     * Get <p>创建的单副本SSD硬盘ID列表</p> 
+     * @return RemoteDiskIdSet <p>创建的单副本SSD硬盘ID列表</p>
+     */
+    public String [] getRemoteDiskIdSet() {
+        return this.RemoteDiskIdSet;
+    }
+
+    /**
+     * Set <p>创建的单副本SSD硬盘ID列表</p>
+     * @param RemoteDiskIdSet <p>创建的单副本SSD硬盘ID列表</p>
+     */
+    public void setRemoteDiskIdSet(String [] RemoteDiskIdSet) {
+        this.RemoteDiskIdSet = RemoteDiskIdSet;
+    }
 
     /**
      * Get 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。 
@@ -54,6 +77,12 @@ public class CreateRemoteDisksResponse extends AbstractModel {
      *       and any explicit key, i.e Foo, set via .setFoo("value") will be a deep copy.
      */
     public CreateRemoteDisksResponse(CreateRemoteDisksResponse source) {
+        if (source.RemoteDiskIdSet != null) {
+            this.RemoteDiskIdSet = new String[source.RemoteDiskIdSet.length];
+            for (int i = 0; i < source.RemoteDiskIdSet.length; i++) {
+                this.RemoteDiskIdSet[i] = new String(source.RemoteDiskIdSet[i]);
+            }
+        }
         if (source.RequestId != null) {
             this.RequestId = new String(source.RequestId);
         }
@@ -64,6 +93,7 @@ public class CreateRemoteDisksResponse extends AbstractModel {
      * Internal implementation, normal users should not use it.
      */
     public void toMap(HashMap<String, String> map, String prefix) {
+        this.setParamArraySimple(map, prefix + "RemoteDiskIdSet.", this.RemoteDiskIdSet);
         this.setParamSimple(map, prefix + "RequestId", this.RequestId);
 
     }

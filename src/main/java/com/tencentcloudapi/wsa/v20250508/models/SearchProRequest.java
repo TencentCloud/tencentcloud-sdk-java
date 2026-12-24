@@ -87,6 +87,20 @@ public class SearchProRequest extends AbstractModel {
     private Boolean NeedContent;
 
     /**
+    * <p>请求版本</p><p>枚举值：</p><ul><li>general： 通用版</li><li>flagship： 旗舰版</li></ul><p>默认值：不传时使用账号在控制台设置的默认版本</p>
+    */
+    @SerializedName("VersionID")
+    @Expose
+    private String VersionID;
+
+    /**
+    * <p>信源范围控制</p><p>枚举值：</p><ul><li>global_acc： 召回境内+境外低风险站点</li><li>cn_only： 只召回境内站点，过滤全部境外站点</li><li>icp_only： 只召回境内有ICP备案站点</li></ul>
+    */
+    @SerializedName("SourceScope")
+    @Expose
+    private String SourceScope;
+
+    /**
      * Get <p>搜索词</p> 
      * @return Query <p>搜索词</p>
      */
@@ -230,6 +244,38 @@ public class SearchProRequest extends AbstractModel {
         this.NeedContent = NeedContent;
     }
 
+    /**
+     * Get <p>请求版本</p><p>枚举值：</p><ul><li>general： 通用版</li><li>flagship： 旗舰版</li></ul><p>默认值：不传时使用账号在控制台设置的默认版本</p> 
+     * @return VersionID <p>请求版本</p><p>枚举值：</p><ul><li>general： 通用版</li><li>flagship： 旗舰版</li></ul><p>默认值：不传时使用账号在控制台设置的默认版本</p>
+     */
+    public String getVersionID() {
+        return this.VersionID;
+    }
+
+    /**
+     * Set <p>请求版本</p><p>枚举值：</p><ul><li>general： 通用版</li><li>flagship： 旗舰版</li></ul><p>默认值：不传时使用账号在控制台设置的默认版本</p>
+     * @param VersionID <p>请求版本</p><p>枚举值：</p><ul><li>general： 通用版</li><li>flagship： 旗舰版</li></ul><p>默认值：不传时使用账号在控制台设置的默认版本</p>
+     */
+    public void setVersionID(String VersionID) {
+        this.VersionID = VersionID;
+    }
+
+    /**
+     * Get <p>信源范围控制</p><p>枚举值：</p><ul><li>global_acc： 召回境内+境外低风险站点</li><li>cn_only： 只召回境内站点，过滤全部境外站点</li><li>icp_only： 只召回境内有ICP备案站点</li></ul> 
+     * @return SourceScope <p>信源范围控制</p><p>枚举值：</p><ul><li>global_acc： 召回境内+境外低风险站点</li><li>cn_only： 只召回境内站点，过滤全部境外站点</li><li>icp_only： 只召回境内有ICP备案站点</li></ul>
+     */
+    public String getSourceScope() {
+        return this.SourceScope;
+    }
+
+    /**
+     * Set <p>信源范围控制</p><p>枚举值：</p><ul><li>global_acc： 召回境内+境外低风险站点</li><li>cn_only： 只召回境内站点，过滤全部境外站点</li><li>icp_only： 只召回境内有ICP备案站点</li></ul>
+     * @param SourceScope <p>信源范围控制</p><p>枚举值：</p><ul><li>global_acc： 召回境内+境外低风险站点</li><li>cn_only： 只召回境内站点，过滤全部境外站点</li><li>icp_only： 只召回境内有ICP备案站点</li></ul>
+     */
+    public void setSourceScope(String SourceScope) {
+        this.SourceScope = SourceScope;
+    }
+
     public SearchProRequest() {
     }
 
@@ -265,6 +311,12 @@ public class SearchProRequest extends AbstractModel {
         if (source.NeedContent != null) {
             this.NeedContent = new Boolean(source.NeedContent);
         }
+        if (source.VersionID != null) {
+            this.VersionID = new String(source.VersionID);
+        }
+        if (source.SourceScope != null) {
+            this.SourceScope = new String(source.SourceScope);
+        }
     }
 
 
@@ -281,6 +333,8 @@ public class SearchProRequest extends AbstractModel {
         this.setParamSimple(map, prefix + "Freshness", this.Freshness);
         this.setParamSimple(map, prefix + "Deeplinks", this.Deeplinks);
         this.setParamSimple(map, prefix + "NeedContent", this.NeedContent);
+        this.setParamSimple(map, prefix + "VersionID", this.VersionID);
+        this.setParamSimple(map, prefix + "SourceScope", this.SourceScope);
 
     }
 }

@@ -138,6 +138,13 @@ public class SpaceInfo extends AbstractModel {
     private String [] PrivateIpAddresses;
 
     /**
+    * <p>竞价工作空间实例回收的时间</p><p>参数格式：2026-12-02 17:46:11</p>
+    */
+    @SerializedName("SpotTerminationTime")
+    @Expose
+    private String SpotTerminationTime;
+
+    /**
      * Get <p>工作空间ID</p> 
      * @return SpaceId <p>工作空间ID</p>
      */
@@ -401,6 +408,22 @@ public class SpaceInfo extends AbstractModel {
         this.PrivateIpAddresses = PrivateIpAddresses;
     }
 
+    /**
+     * Get <p>竞价工作空间实例回收的时间</p><p>参数格式：2026-12-02 17:46:11</p> 
+     * @return SpotTerminationTime <p>竞价工作空间实例回收的时间</p><p>参数格式：2026-12-02 17:46:11</p>
+     */
+    public String getSpotTerminationTime() {
+        return this.SpotTerminationTime;
+    }
+
+    /**
+     * Set <p>竞价工作空间实例回收的时间</p><p>参数格式：2026-12-02 17:46:11</p>
+     * @param SpotTerminationTime <p>竞价工作空间实例回收的时间</p><p>参数格式：2026-12-02 17:46:11</p>
+     */
+    public void setSpotTerminationTime(String SpotTerminationTime) {
+        this.SpotTerminationTime = SpotTerminationTime;
+    }
+
     public SpaceInfo() {
     }
 
@@ -463,6 +486,9 @@ public class SpaceInfo extends AbstractModel {
                 this.PrivateIpAddresses[i] = new String(source.PrivateIpAddresses[i]);
             }
         }
+        if (source.SpotTerminationTime != null) {
+            this.SpotTerminationTime = new String(source.SpotTerminationTime);
+        }
     }
 
 
@@ -486,6 +512,7 @@ public class SpaceInfo extends AbstractModel {
         this.setParamSimple(map, prefix + "LatestOperation", this.LatestOperation);
         this.setParamSimple(map, prefix + "LatestOperationState", this.LatestOperationState);
         this.setParamArraySimple(map, prefix + "PrivateIpAddresses.", this.PrivateIpAddresses);
+        this.setParamSimple(map, prefix + "SpotTerminationTime", this.SpotTerminationTime);
 
     }
 }

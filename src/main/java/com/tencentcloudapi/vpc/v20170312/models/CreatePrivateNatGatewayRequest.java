@@ -24,164 +24,187 @@ import java.util.HashMap;
 public class CreatePrivateNatGatewayRequest extends AbstractModel {
 
     /**
-    * 私网网关名称，限制60个字符
+    * <p>私网网关名称，限制60个字符</p>
     */
     @SerializedName("NatGatewayName")
     @Expose
     private String NatGatewayName;
 
     /**
-    * 私有网络实例ID。当创建VPC类型私网NAT网关或者专线网关类型私网NAT网关时，此参数必填。
+    * <p>私有网络实例ID。当创建VPC类型私网NAT网关或者专线网关类型私网NAT网关时，此参数必填。</p>
     */
     @SerializedName("VpcId")
     @Expose
     private String VpcId;
 
     /**
-    * 跨域参数。仅当取值为True时，才会支持跨域绑定VPC。
+    * <p>跨域参数。仅当取值为True时，才会支持跨域绑定VPC。</p>
     */
     @SerializedName("CrossDomain")
     @Expose
     private Boolean CrossDomain;
 
     /**
-    * 实例标签
+    * <p>实例标签</p>
     */
     @SerializedName("Tags")
     @Expose
     private Tag [] Tags;
 
     /**
-    * VPC类型私网NAT网关。仅当取值为True时，才会创建VPC类型私网NAT网关。
+    * <p>VPC类型私网NAT网关。仅当取值为True时，才会创建VPC类型私网NAT网关。</p>
     */
     @SerializedName("VpcType")
     @Expose
     private Boolean VpcType;
 
     /**
-    * 云联网类型私网NAT网关需要绑定的云联网实例ID。
+    * <p>云联网类型私网NAT网关需要绑定的云联网实例ID。</p>
     */
     @SerializedName("CcnId")
     @Expose
     private String CcnId;
 
     /**
-    * 私网NAT实例是否开启删除保护
+    * <p>私网NAT实例是否开启删除保护</p>
     */
     @SerializedName("DeletionProtectionEnabled")
     @Expose
     private Boolean DeletionProtectionEnabled;
 
     /**
-     * Get 私网网关名称，限制60个字符 
-     * @return NatGatewayName 私网网关名称，限制60个字符
+    * <p>客户端创建请求的幂等标识，相同账号下使用相同ClientToken和相同请求参数重复请求时，仅创建一个私网NAT实例。</p><p>入参限制：限制64个字符</p>
+    */
+    @SerializedName("ClientToken")
+    @Expose
+    private String ClientToken;
+
+    /**
+     * Get <p>私网网关名称，限制60个字符</p> 
+     * @return NatGatewayName <p>私网网关名称，限制60个字符</p>
      */
     public String getNatGatewayName() {
         return this.NatGatewayName;
     }
 
     /**
-     * Set 私网网关名称，限制60个字符
-     * @param NatGatewayName 私网网关名称，限制60个字符
+     * Set <p>私网网关名称，限制60个字符</p>
+     * @param NatGatewayName <p>私网网关名称，限制60个字符</p>
      */
     public void setNatGatewayName(String NatGatewayName) {
         this.NatGatewayName = NatGatewayName;
     }
 
     /**
-     * Get 私有网络实例ID。当创建VPC类型私网NAT网关或者专线网关类型私网NAT网关时，此参数必填。 
-     * @return VpcId 私有网络实例ID。当创建VPC类型私网NAT网关或者专线网关类型私网NAT网关时，此参数必填。
+     * Get <p>私有网络实例ID。当创建VPC类型私网NAT网关或者专线网关类型私网NAT网关时，此参数必填。</p> 
+     * @return VpcId <p>私有网络实例ID。当创建VPC类型私网NAT网关或者专线网关类型私网NAT网关时，此参数必填。</p>
      */
     public String getVpcId() {
         return this.VpcId;
     }
 
     /**
-     * Set 私有网络实例ID。当创建VPC类型私网NAT网关或者专线网关类型私网NAT网关时，此参数必填。
-     * @param VpcId 私有网络实例ID。当创建VPC类型私网NAT网关或者专线网关类型私网NAT网关时，此参数必填。
+     * Set <p>私有网络实例ID。当创建VPC类型私网NAT网关或者专线网关类型私网NAT网关时，此参数必填。</p>
+     * @param VpcId <p>私有网络实例ID。当创建VPC类型私网NAT网关或者专线网关类型私网NAT网关时，此参数必填。</p>
      */
     public void setVpcId(String VpcId) {
         this.VpcId = VpcId;
     }
 
     /**
-     * Get 跨域参数。仅当取值为True时，才会支持跨域绑定VPC。 
-     * @return CrossDomain 跨域参数。仅当取值为True时，才会支持跨域绑定VPC。
+     * Get <p>跨域参数。仅当取值为True时，才会支持跨域绑定VPC。</p> 
+     * @return CrossDomain <p>跨域参数。仅当取值为True时，才会支持跨域绑定VPC。</p>
      */
     public Boolean getCrossDomain() {
         return this.CrossDomain;
     }
 
     /**
-     * Set 跨域参数。仅当取值为True时，才会支持跨域绑定VPC。
-     * @param CrossDomain 跨域参数。仅当取值为True时，才会支持跨域绑定VPC。
+     * Set <p>跨域参数。仅当取值为True时，才会支持跨域绑定VPC。</p>
+     * @param CrossDomain <p>跨域参数。仅当取值为True时，才会支持跨域绑定VPC。</p>
      */
     public void setCrossDomain(Boolean CrossDomain) {
         this.CrossDomain = CrossDomain;
     }
 
     /**
-     * Get 实例标签 
-     * @return Tags 实例标签
+     * Get <p>实例标签</p> 
+     * @return Tags <p>实例标签</p>
      */
     public Tag [] getTags() {
         return this.Tags;
     }
 
     /**
-     * Set 实例标签
-     * @param Tags 实例标签
+     * Set <p>实例标签</p>
+     * @param Tags <p>实例标签</p>
      */
     public void setTags(Tag [] Tags) {
         this.Tags = Tags;
     }
 
     /**
-     * Get VPC类型私网NAT网关。仅当取值为True时，才会创建VPC类型私网NAT网关。 
-     * @return VpcType VPC类型私网NAT网关。仅当取值为True时，才会创建VPC类型私网NAT网关。
+     * Get <p>VPC类型私网NAT网关。仅当取值为True时，才会创建VPC类型私网NAT网关。</p> 
+     * @return VpcType <p>VPC类型私网NAT网关。仅当取值为True时，才会创建VPC类型私网NAT网关。</p>
      */
     public Boolean getVpcType() {
         return this.VpcType;
     }
 
     /**
-     * Set VPC类型私网NAT网关。仅当取值为True时，才会创建VPC类型私网NAT网关。
-     * @param VpcType VPC类型私网NAT网关。仅当取值为True时，才会创建VPC类型私网NAT网关。
+     * Set <p>VPC类型私网NAT网关。仅当取值为True时，才会创建VPC类型私网NAT网关。</p>
+     * @param VpcType <p>VPC类型私网NAT网关。仅当取值为True时，才会创建VPC类型私网NAT网关。</p>
      */
     public void setVpcType(Boolean VpcType) {
         this.VpcType = VpcType;
     }
 
     /**
-     * Get 云联网类型私网NAT网关需要绑定的云联网实例ID。 
-     * @return CcnId 云联网类型私网NAT网关需要绑定的云联网实例ID。
+     * Get <p>云联网类型私网NAT网关需要绑定的云联网实例ID。</p> 
+     * @return CcnId <p>云联网类型私网NAT网关需要绑定的云联网实例ID。</p>
      */
     public String getCcnId() {
         return this.CcnId;
     }
 
     /**
-     * Set 云联网类型私网NAT网关需要绑定的云联网实例ID。
-     * @param CcnId 云联网类型私网NAT网关需要绑定的云联网实例ID。
+     * Set <p>云联网类型私网NAT网关需要绑定的云联网实例ID。</p>
+     * @param CcnId <p>云联网类型私网NAT网关需要绑定的云联网实例ID。</p>
      */
     public void setCcnId(String CcnId) {
         this.CcnId = CcnId;
     }
 
     /**
-     * Get 私网NAT实例是否开启删除保护 
-     * @return DeletionProtectionEnabled 私网NAT实例是否开启删除保护
+     * Get <p>私网NAT实例是否开启删除保护</p> 
+     * @return DeletionProtectionEnabled <p>私网NAT实例是否开启删除保护</p>
      */
     public Boolean getDeletionProtectionEnabled() {
         return this.DeletionProtectionEnabled;
     }
 
     /**
-     * Set 私网NAT实例是否开启删除保护
-     * @param DeletionProtectionEnabled 私网NAT实例是否开启删除保护
+     * Set <p>私网NAT实例是否开启删除保护</p>
+     * @param DeletionProtectionEnabled <p>私网NAT实例是否开启删除保护</p>
      */
     public void setDeletionProtectionEnabled(Boolean DeletionProtectionEnabled) {
         this.DeletionProtectionEnabled = DeletionProtectionEnabled;
+    }
+
+    /**
+     * Get <p>客户端创建请求的幂等标识，相同账号下使用相同ClientToken和相同请求参数重复请求时，仅创建一个私网NAT实例。</p><p>入参限制：限制64个字符</p> 
+     * @return ClientToken <p>客户端创建请求的幂等标识，相同账号下使用相同ClientToken和相同请求参数重复请求时，仅创建一个私网NAT实例。</p><p>入参限制：限制64个字符</p>
+     */
+    public String getClientToken() {
+        return this.ClientToken;
+    }
+
+    /**
+     * Set <p>客户端创建请求的幂等标识，相同账号下使用相同ClientToken和相同请求参数重复请求时，仅创建一个私网NAT实例。</p><p>入参限制：限制64个字符</p>
+     * @param ClientToken <p>客户端创建请求的幂等标识，相同账号下使用相同ClientToken和相同请求参数重复请求时，仅创建一个私网NAT实例。</p><p>入参限制：限制64个字符</p>
+     */
+    public void setClientToken(String ClientToken) {
+        this.ClientToken = ClientToken;
     }
 
     public CreatePrivateNatGatewayRequest() {
@@ -216,6 +239,9 @@ public class CreatePrivateNatGatewayRequest extends AbstractModel {
         if (source.DeletionProtectionEnabled != null) {
             this.DeletionProtectionEnabled = new Boolean(source.DeletionProtectionEnabled);
         }
+        if (source.ClientToken != null) {
+            this.ClientToken = new String(source.ClientToken);
+        }
     }
 
 
@@ -230,6 +256,7 @@ public class CreatePrivateNatGatewayRequest extends AbstractModel {
         this.setParamSimple(map, prefix + "VpcType", this.VpcType);
         this.setParamSimple(map, prefix + "CcnId", this.CcnId);
         this.setParamSimple(map, prefix + "DeletionProtectionEnabled", this.DeletionProtectionEnabled);
+        this.setParamSimple(map, prefix + "ClientToken", this.ClientToken);
 
     }
 }

@@ -115,6 +115,13 @@ public class StartSandboxInstanceRequest extends AbstractModel {
     private ComputerConfiguration ComputerConfiguration;
 
     /**
+    * <p>指定配额组</p>
+    */
+    @SerializedName("QuotaGroupId")
+    @Expose
+    private String QuotaGroupId;
+
+    /**
      * Get <p>沙箱工具 ID，与 ToolName 至少有一个要填</p> 
      * @return ToolId <p>沙箱工具 ID，与 ToolName 至少有一个要填</p>
      */
@@ -322,6 +329,22 @@ public class StartSandboxInstanceRequest extends AbstractModel {
         this.ComputerConfiguration = ComputerConfiguration;
     }
 
+    /**
+     * Get <p>指定配额组</p> 
+     * @return QuotaGroupId <p>指定配额组</p>
+     */
+    public String getQuotaGroupId() {
+        return this.QuotaGroupId;
+    }
+
+    /**
+     * Set <p>指定配额组</p>
+     * @param QuotaGroupId <p>指定配额组</p>
+     */
+    public void setQuotaGroupId(String QuotaGroupId) {
+        this.QuotaGroupId = QuotaGroupId;
+    }
+
     public StartSandboxInstanceRequest() {
     }
 
@@ -378,6 +401,9 @@ public class StartSandboxInstanceRequest extends AbstractModel {
         if (source.ComputerConfiguration != null) {
             this.ComputerConfiguration = new ComputerConfiguration(source.ComputerConfiguration);
         }
+        if (source.QuotaGroupId != null) {
+            this.QuotaGroupId = new String(source.QuotaGroupId);
+        }
     }
 
 
@@ -398,6 +424,7 @@ public class StartSandboxInstanceRequest extends AbstractModel {
         this.setParamArrayObj(map, prefix + "StorageMounts.", this.StorageMounts);
         this.setParamSimple(map, prefix + "StartMode", this.StartMode);
         this.setParamObj(map, prefix + "ComputerConfiguration.", this.ComputerConfiguration);
+        this.setParamSimple(map, prefix + "QuotaGroupId", this.QuotaGroupId);
 
     }
 }

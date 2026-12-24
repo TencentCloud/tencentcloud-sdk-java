@@ -38,6 +38,13 @@ public class FunctionVpcConfig extends AbstractModel {
     private String SubnetId;
 
     /**
+    * <p>安全组的 id</p>
+    */
+    @SerializedName("SecurityGroupId")
+    @Expose
+    private String SecurityGroupId;
+
+    /**
      * Get <p>私有网络 的 id</p> 
      * @return VpcId <p>私有网络 的 id</p>
      */
@@ -69,6 +76,22 @@ public class FunctionVpcConfig extends AbstractModel {
         this.SubnetId = SubnetId;
     }
 
+    /**
+     * Get <p>安全组的 id</p> 
+     * @return SecurityGroupId <p>安全组的 id</p>
+     */
+    public String getSecurityGroupId() {
+        return this.SecurityGroupId;
+    }
+
+    /**
+     * Set <p>安全组的 id</p>
+     * @param SecurityGroupId <p>安全组的 id</p>
+     */
+    public void setSecurityGroupId(String SecurityGroupId) {
+        this.SecurityGroupId = SecurityGroupId;
+    }
+
     public FunctionVpcConfig() {
     }
 
@@ -83,6 +106,9 @@ public class FunctionVpcConfig extends AbstractModel {
         if (source.SubnetId != null) {
             this.SubnetId = new String(source.SubnetId);
         }
+        if (source.SecurityGroupId != null) {
+            this.SecurityGroupId = new String(source.SecurityGroupId);
+        }
     }
 
 
@@ -92,6 +118,7 @@ public class FunctionVpcConfig extends AbstractModel {
     public void toMap(HashMap<String, String> map, String prefix) {
         this.setParamSimple(map, prefix + "VpcId", this.VpcId);
         this.setParamSimple(map, prefix + "SubnetId", this.SubnetId);
+        this.setParamSimple(map, prefix + "SecurityGroupId", this.SecurityGroupId);
 
     }
 }

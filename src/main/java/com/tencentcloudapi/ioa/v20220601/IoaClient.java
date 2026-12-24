@@ -61,7 +61,7 @@ public class IoaClient extends AbstractClient{
     }
 
     /**
-     *创建业务资源
+     *创建业务资源，会对一些必填参数进行校验和参数合法性校验，创建业务资源时，先调用下校验相同业务资源接口，看资源是不是有冲突。创建时也会做校验，但没有返回对应的异常信息
      * @param req CreateBusinessResourceRequest
      * @return CreateBusinessResourceResponse
      * @throws TencentCloudSDKException
@@ -124,6 +124,17 @@ public class IoaClient extends AbstractClient{
     public CreateDeviceVirtualGroupResponse CreateDeviceVirtualGroup(CreateDeviceVirtualGroupRequest req) throws TencentCloudSDKException{
         req.setSkipSign(false);
         return this.internalRequest(req, "CreateDeviceVirtualGroup", CreateDeviceVirtualGroupResponse.class);
+    }
+
+    /**
+     *创建网络设备
+     * @param req CreateINacNetDevRequest
+     * @return CreateINacNetDevResponse
+     * @throws TencentCloudSDKException
+     */
+    public CreateINacNetDevResponse CreateINacNetDev(CreateINacNetDevRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "CreateINacNetDev", CreateINacNetDevResponse.class);
     }
 
     /**
@@ -204,7 +215,18 @@ public class IoaClient extends AbstractClient{
     }
 
     /**
-     *以分页的方式查询账号分组列表，私有化调用path为：/capi/Assets/DescribeAccountGroups
+     *删除网络设备
+     * @param req DeleteINacNetDevRequest
+     * @return DeleteINacNetDevResponse
+     * @throws TencentCloudSDKException
+     */
+    public DeleteINacNetDevResponse DeleteINacNetDev(DeleteINacNetDevRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DeleteINacNetDev", DeleteINacNetDevResponse.class);
+    }
+
+    /**
+     *以分页的方式查询账号分组列表
      * @param req DescribeAccountGroupsRequest
      * @return DescribeAccountGroupsResponse
      * @throws TencentCloudSDKException
@@ -437,6 +459,17 @@ public class IoaClient extends AbstractClient{
     }
 
     /**
+     *获取网络设备列表
+     * @param req DescribeINacNetDeviceListRequest
+     * @return DescribeINacNetDeviceListResponse
+     * @throws TencentCloudSDKException
+     */
+    public DescribeINacNetDeviceListResponse DescribeINacNetDeviceList(DescribeINacNetDeviceListRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DescribeINacNetDeviceList", DescribeINacNetDeviceListResponse.class);
+    }
+
+    /**
      *获取账号列表，支持分页，模糊搜索，私有化调用path为：/capi/Assets/Account/DescribeLocalAccounts
      * @param req DescribeLocalAccountsRequest
      * @return DescribeLocalAccountsResponse
@@ -536,7 +569,7 @@ public class IoaClient extends AbstractClient{
     }
 
     /**
-     *列表虚拟组的账户，私有化调用path为：/capi/Assets/AccountVirtualGroup/DescribeVirtualAccounts，从7.x版本开始支持
+     *列表虚拟组的账户
      * @param req DescribeVirtualAccountsRequest
      * @return DescribeVirtualAccountsResponse
      * @throws TencentCloudSDKException
@@ -613,7 +646,7 @@ public class IoaClient extends AbstractClient{
     }
 
     /**
-     *修改业务资源
+     *修改业务资源，会对一些必填参数进行校验和参数合法性校验，修改业务资源时，先调用下校验相同业务资源接口，看资源是不是有冲突。修改时也会做校验，但没有返回对应的异常信息
      * @param req ModifyBusinessResourceRequest
      * @return ModifyBusinessResourceResponse
      * @throws TencentCloudSDKException
@@ -665,6 +698,17 @@ public class IoaClient extends AbstractClient{
     public ModifyDeviceTrustStatusResponse ModifyDeviceTrustStatus(ModifyDeviceTrustStatusRequest req) throws TencentCloudSDKException{
         req.setSkipSign(false);
         return this.internalRequest(req, "ModifyDeviceTrustStatus", ModifyDeviceTrustStatusResponse.class);
+    }
+
+    /**
+     *修改网络设备配置
+     * @param req ModifyINacNetDevConfigRequest
+     * @return ModifyINacNetDevConfigResponse
+     * @throws TencentCloudSDKException
+     */
+    public ModifyINacNetDevConfigResponse ModifyINacNetDevConfig(ModifyINacNetDevConfigRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "ModifyINacNetDevConfig", ModifyINacNetDevConfigResponse.class);
     }
 
     /**

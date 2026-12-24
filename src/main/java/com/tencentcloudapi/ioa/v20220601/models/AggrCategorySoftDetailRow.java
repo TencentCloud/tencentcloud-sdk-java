@@ -24,7 +24,7 @@ import java.util.HashMap;
 public class AggrCategorySoftDetailRow extends AbstractModel {
 
     /**
-    * ID
+    * <p>软件列表行序号（从 0 开始递增）</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("ID")
@@ -32,7 +32,7 @@ public class AggrCategorySoftDetailRow extends AbstractModel {
     private Long ID;
 
     /**
-    * 软件名称
+    * <p>软件名称</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("Name")
@@ -40,7 +40,7 @@ public class AggrCategorySoftDetailRow extends AbstractModel {
     private String Name;
 
     /**
-    * 盗版风险
+    * <p>盗版风险</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("PiracyRisk")
@@ -48,7 +48,7 @@ public class AggrCategorySoftDetailRow extends AbstractModel {
     private Long PiracyRisk;
 
     /**
-    * 系统平台
+    * <p>系统平台</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("OsType")
@@ -56,7 +56,7 @@ public class AggrCategorySoftDetailRow extends AbstractModel {
     private Long OsType;
 
     /**
-    * 企业名
+    * <p>企业名</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("CorpName")
@@ -64,7 +64,7 @@ public class AggrCategorySoftDetailRow extends AbstractModel {
     private String CorpName;
 
     /**
-    * 安装设备数量(只支持32位)
+    * <p>安装设备数量(只支持32位)</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("InstalledDeviceNum")
@@ -72,7 +72,7 @@ public class AggrCategorySoftDetailRow extends AbstractModel {
     private Long InstalledDeviceNum;
 
     /**
-    * 盗版安装设备数
+    * <p>盗版安装设备数</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("PiracyInstalledDeviceNum")
@@ -80,7 +80,7 @@ public class AggrCategorySoftDetailRow extends AbstractModel {
     private Long PiracyInstalledDeviceNum;
 
     /**
-    * 已安装用户数
+    * <p>已安装用户数</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("InstalledUserNum")
@@ -88,7 +88,7 @@ public class AggrCategorySoftDetailRow extends AbstractModel {
     private Long InstalledUserNum;
 
     /**
-    * 盗版软件用户数
+    * <p>盗版软件用户数</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("PiracyInstalledUserNum")
@@ -96,7 +96,7 @@ public class AggrCategorySoftDetailRow extends AbstractModel {
     private Long PiracyInstalledUserNum;
 
     /**
-    * 授权总数
+    * <p>授权总数</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("AuthNum")
@@ -104,7 +104,7 @@ public class AggrCategorySoftDetailRow extends AbstractModel {
     private Long AuthNum;
 
     /**
-    * 正版率
+    * <p>正版率</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("GenuineRate")
@@ -112,23 +112,23 @@ public class AggrCategorySoftDetailRow extends AbstractModel {
     private Float GenuineRate;
 
     /**
-    * 有新版本可升级的设备数量
+    * <p>有新版本可升级的设备数量</p>
     */
     @SerializedName("UpgradableDeviceNum")
     @Expose
     private Long UpgradableDeviceNum;
 
     /**
-    * 有新版本可升级的设备数量
+    * <p>有新版本可升级的设备数量（下线废弃）</p>
     */
     @SerializedName("UpgradeDeviceNum")
     @Expose
     private Long UpgradeDeviceNum;
 
     /**
-     * Get ID
+     * Get <p>软件列表行序号（从 0 开始递增）</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return ID ID
+     * @return ID <p>软件列表行序号（从 0 开始递增）</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public Long getID() {
@@ -136,9 +136,9 @@ public class AggrCategorySoftDetailRow extends AbstractModel {
     }
 
     /**
-     * Set ID
+     * Set <p>软件列表行序号（从 0 开始递增）</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param ID ID
+     * @param ID <p>软件列表行序号（从 0 开始递增）</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setID(Long ID) {
@@ -146,9 +146,9 @@ public class AggrCategorySoftDetailRow extends AbstractModel {
     }
 
     /**
-     * Get 软件名称
+     * Get <p>软件名称</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return Name 软件名称
+     * @return Name <p>软件名称</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public String getName() {
@@ -156,9 +156,9 @@ public class AggrCategorySoftDetailRow extends AbstractModel {
     }
 
     /**
-     * Set 软件名称
+     * Set <p>软件名称</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param Name 软件名称
+     * @param Name <p>软件名称</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setName(String Name) {
@@ -166,9 +166,9 @@ public class AggrCategorySoftDetailRow extends AbstractModel {
     }
 
     /**
-     * Get 盗版风险
+     * Get <p>盗版风险</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return PiracyRisk 盗版风险
+     * @return PiracyRisk <p>盗版风险</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public Long getPiracyRisk() {
@@ -176,9 +176,9 @@ public class AggrCategorySoftDetailRow extends AbstractModel {
     }
 
     /**
-     * Set 盗版风险
+     * Set <p>盗版风险</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param PiracyRisk 盗版风险
+     * @param PiracyRisk <p>盗版风险</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setPiracyRisk(Long PiracyRisk) {
@@ -186,9 +186,9 @@ public class AggrCategorySoftDetailRow extends AbstractModel {
     }
 
     /**
-     * Get 系统平台
+     * Get <p>系统平台</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return OsType 系统平台
+     * @return OsType <p>系统平台</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public Long getOsType() {
@@ -196,9 +196,9 @@ public class AggrCategorySoftDetailRow extends AbstractModel {
     }
 
     /**
-     * Set 系统平台
+     * Set <p>系统平台</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param OsType 系统平台
+     * @param OsType <p>系统平台</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setOsType(Long OsType) {
@@ -206,9 +206,9 @@ public class AggrCategorySoftDetailRow extends AbstractModel {
     }
 
     /**
-     * Get 企业名
+     * Get <p>企业名</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return CorpName 企业名
+     * @return CorpName <p>企业名</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public String getCorpName() {
@@ -216,9 +216,9 @@ public class AggrCategorySoftDetailRow extends AbstractModel {
     }
 
     /**
-     * Set 企业名
+     * Set <p>企业名</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param CorpName 企业名
+     * @param CorpName <p>企业名</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setCorpName(String CorpName) {
@@ -226,9 +226,9 @@ public class AggrCategorySoftDetailRow extends AbstractModel {
     }
 
     /**
-     * Get 安装设备数量(只支持32位)
+     * Get <p>安装设备数量(只支持32位)</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return InstalledDeviceNum 安装设备数量(只支持32位)
+     * @return InstalledDeviceNum <p>安装设备数量(只支持32位)</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public Long getInstalledDeviceNum() {
@@ -236,9 +236,9 @@ public class AggrCategorySoftDetailRow extends AbstractModel {
     }
 
     /**
-     * Set 安装设备数量(只支持32位)
+     * Set <p>安装设备数量(只支持32位)</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param InstalledDeviceNum 安装设备数量(只支持32位)
+     * @param InstalledDeviceNum <p>安装设备数量(只支持32位)</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setInstalledDeviceNum(Long InstalledDeviceNum) {
@@ -246,9 +246,9 @@ public class AggrCategorySoftDetailRow extends AbstractModel {
     }
 
     /**
-     * Get 盗版安装设备数
+     * Get <p>盗版安装设备数</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return PiracyInstalledDeviceNum 盗版安装设备数
+     * @return PiracyInstalledDeviceNum <p>盗版安装设备数</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public Long getPiracyInstalledDeviceNum() {
@@ -256,9 +256,9 @@ public class AggrCategorySoftDetailRow extends AbstractModel {
     }
 
     /**
-     * Set 盗版安装设备数
+     * Set <p>盗版安装设备数</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param PiracyInstalledDeviceNum 盗版安装设备数
+     * @param PiracyInstalledDeviceNum <p>盗版安装设备数</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setPiracyInstalledDeviceNum(Long PiracyInstalledDeviceNum) {
@@ -266,9 +266,9 @@ public class AggrCategorySoftDetailRow extends AbstractModel {
     }
 
     /**
-     * Get 已安装用户数
+     * Get <p>已安装用户数</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return InstalledUserNum 已安装用户数
+     * @return InstalledUserNum <p>已安装用户数</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public Long getInstalledUserNum() {
@@ -276,9 +276,9 @@ public class AggrCategorySoftDetailRow extends AbstractModel {
     }
 
     /**
-     * Set 已安装用户数
+     * Set <p>已安装用户数</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param InstalledUserNum 已安装用户数
+     * @param InstalledUserNum <p>已安装用户数</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setInstalledUserNum(Long InstalledUserNum) {
@@ -286,9 +286,9 @@ public class AggrCategorySoftDetailRow extends AbstractModel {
     }
 
     /**
-     * Get 盗版软件用户数
+     * Get <p>盗版软件用户数</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return PiracyInstalledUserNum 盗版软件用户数
+     * @return PiracyInstalledUserNum <p>盗版软件用户数</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public Long getPiracyInstalledUserNum() {
@@ -296,9 +296,9 @@ public class AggrCategorySoftDetailRow extends AbstractModel {
     }
 
     /**
-     * Set 盗版软件用户数
+     * Set <p>盗版软件用户数</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param PiracyInstalledUserNum 盗版软件用户数
+     * @param PiracyInstalledUserNum <p>盗版软件用户数</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setPiracyInstalledUserNum(Long PiracyInstalledUserNum) {
@@ -306,9 +306,9 @@ public class AggrCategorySoftDetailRow extends AbstractModel {
     }
 
     /**
-     * Get 授权总数
+     * Get <p>授权总数</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return AuthNum 授权总数
+     * @return AuthNum <p>授权总数</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public Long getAuthNum() {
@@ -316,9 +316,9 @@ public class AggrCategorySoftDetailRow extends AbstractModel {
     }
 
     /**
-     * Set 授权总数
+     * Set <p>授权总数</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param AuthNum 授权总数
+     * @param AuthNum <p>授权总数</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setAuthNum(Long AuthNum) {
@@ -326,9 +326,9 @@ public class AggrCategorySoftDetailRow extends AbstractModel {
     }
 
     /**
-     * Get 正版率
+     * Get <p>正版率</p>
 注意：此字段可能返回 null，表示取不到有效值。 
-     * @return GenuineRate 正版率
+     * @return GenuineRate <p>正版率</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public Float getGenuineRate() {
@@ -336,9 +336,9 @@ public class AggrCategorySoftDetailRow extends AbstractModel {
     }
 
     /**
-     * Set 正版率
+     * Set <p>正版率</p>
 注意：此字段可能返回 null，表示取不到有效值。
-     * @param GenuineRate 正版率
+     * @param GenuineRate <p>正版率</p>
 注意：此字段可能返回 null，表示取不到有效值。
      */
     public void setGenuineRate(Float GenuineRate) {
@@ -346,32 +346,32 @@ public class AggrCategorySoftDetailRow extends AbstractModel {
     }
 
     /**
-     * Get 有新版本可升级的设备数量 
-     * @return UpgradableDeviceNum 有新版本可升级的设备数量
+     * Get <p>有新版本可升级的设备数量</p> 
+     * @return UpgradableDeviceNum <p>有新版本可升级的设备数量</p>
      */
     public Long getUpgradableDeviceNum() {
         return this.UpgradableDeviceNum;
     }
 
     /**
-     * Set 有新版本可升级的设备数量
-     * @param UpgradableDeviceNum 有新版本可升级的设备数量
+     * Set <p>有新版本可升级的设备数量</p>
+     * @param UpgradableDeviceNum <p>有新版本可升级的设备数量</p>
      */
     public void setUpgradableDeviceNum(Long UpgradableDeviceNum) {
         this.UpgradableDeviceNum = UpgradableDeviceNum;
     }
 
     /**
-     * Get 有新版本可升级的设备数量 
-     * @return UpgradeDeviceNum 有新版本可升级的设备数量
+     * Get <p>有新版本可升级的设备数量（下线废弃）</p> 
+     * @return UpgradeDeviceNum <p>有新版本可升级的设备数量（下线废弃）</p>
      */
     public Long getUpgradeDeviceNum() {
         return this.UpgradeDeviceNum;
     }
 
     /**
-     * Set 有新版本可升级的设备数量
-     * @param UpgradeDeviceNum 有新版本可升级的设备数量
+     * Set <p>有新版本可升级的设备数量（下线废弃）</p>
+     * @param UpgradeDeviceNum <p>有新版本可升级的设备数量（下线废弃）</p>
      */
     public void setUpgradeDeviceNum(Long UpgradeDeviceNum) {
         this.UpgradeDeviceNum = UpgradeDeviceNum;

@@ -165,6 +165,9 @@ public enum AgsErrorCode {
      /* MountOption部分参数填写错误 */
      INVALIDPARAMETERVALUE_MOUNTOPTION("InvalidParameterValue.MountOption"),
      
+     /* InvalidParameterValue.NetworkConnectorId */
+     INVALIDPARAMETERVALUE_NETWORKCONNECTORID("InvalidParameterValue.NetworkConnectorId"),
+     
      /* 分页偏移量 Offset 不合法，必须大于或等于 0，且不能超过允许的最大偏移量。 */
      INVALIDPARAMETERVALUE_OFFSET("InvalidParameterValue.Offset"),
      
@@ -258,6 +261,9 @@ public enum AgsErrorCode {
      /* VPC网络模式缺少必需参数 */
      MISSINGPARAMETER_VPCPARAMETERS("MissingParameter.VPCParameters"),
      
+     /* OperationDenied.NetworkConnector */
+     OPERATIONDENIED_NETWORKCONNECTOR("OperationDenied.NetworkConnector"),
+     
      /* 请求的次数超过了频率限制。 */
      REQUESTLIMITEXCEEDED("RequestLimitExceeded"),
      
@@ -284,6 +290,9 @@ public enum AgsErrorCode {
      
      /* 镜像不存在 */
      RESOURCENOTFOUND_IMAGE("ResourceNotFound.Image"),
+     
+     /* ResourceNotFound.NetworkConnector */
+     RESOURCENOTFOUND_NETWORKCONNECTOR("ResourceNotFound.NetworkConnector"),
      
      /* ResourceNotFound.RegistryRecord */
      RESOURCENOTFOUND_REGISTRYRECORD("ResourceNotFound.RegistryRecord"),
@@ -321,6 +330,9 @@ public enum AgsErrorCode {
      /* 镜像预热仍在处理中 */
      RESOURCEUNAVAILABLE_IMAGEPREHEATING("ResourceUnavailable.ImagePreheating"),
      
+     /* ResourceUnavailable.NetworkConnector */
+     RESOURCEUNAVAILABLE_NETWORKCONNECTOR("ResourceUnavailable.NetworkConnector"),
+     
      /* 沙箱工具不可用 */
      RESOURCEUNAVAILABLE_SANDBOXTOOL("ResourceUnavailable.SandboxTool"),
      
@@ -335,6 +347,9 @@ public enum AgsErrorCode {
      
      /* 操作不支持。 */
      UNSUPPORTEDOPERATION("UnsupportedOperation"),
+     
+     /* UnsupportedOperation.NetworkConnector */
+     UNSUPPORTEDOPERATION_NETWORKCONNECTOR("UnsupportedOperation.NetworkConnector"),
      
      /* 实例状态不允许修改（只有RUNNING状态的实例可以修改） */
      UNSUPPORTEDOPERATION_SANDBOXINSTANCE("UnsupportedOperation.SandboxInstance");

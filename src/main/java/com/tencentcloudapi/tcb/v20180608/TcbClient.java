@@ -982,6 +982,17 @@ public class TcbClient extends AbstractClient{
     }
 
     /**
+     *查询 Realtime 配置信息，包括冻结状态，连接数量、消息频率、消息大小等设置
+     * @param req DescribePGRealtimeSettingsRequest
+     * @return DescribePGRealtimeSettingsResponse
+     * @throws TencentCloudSDKException
+     */
+    public DescribePGRealtimeSettingsResponse DescribePGRealtimeSettings(DescribePGRealtimeSettingsRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DescribePGRealtimeSettings", DescribePGRealtimeSettingsResponse.class);
+    }
+
+    /**
      *本接口（DescribePGUserMigration）用于查询目标环境指定 migration 详情。
      * @param req DescribePGUserMigrationRequest
      * @return DescribePGUserMigrationResponse
@@ -1513,6 +1524,21 @@ Id、Secret、CreatedAt、Meta 等字段在该接口中不可修改，当客户�
     public ModifyPGInstanceSpecResponse ModifyPGInstanceSpec(ModifyPGInstanceSpecRequest req) throws TencentCloudSDKException{
         req.setSkipSign(false);
         return this.internalRequest(req, "ModifyPGInstanceSpec", ModifyPGInstanceSpecResponse.class);
+    }
+
+    /**
+     *修改 Realtime 配置信息，可开启/关闭 Realtime 能力，关闭后断开所有已有连接。可更改 连接数、消息频率、消息体积等限制。
+
+使用时可配合 DescribePGRealtimeSettings 获取目前配置，基于当前配置可按需增量调整。
+
+资源描述六段式为 `qcs::tcb:${Region}:uin/:env/${EnvId}`
+     * @param req ModifyPGRealtimeSettingsRequest
+     * @return ModifyPGRealtimeSettingsResponse
+     * @throws TencentCloudSDKException
+     */
+    public ModifyPGRealtimeSettingsResponse ModifyPGRealtimeSettings(ModifyPGRealtimeSettingsRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "ModifyPGRealtimeSettings", ModifyPGRealtimeSettingsResponse.class);
     }
 
     /**
