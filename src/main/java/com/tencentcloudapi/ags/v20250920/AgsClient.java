@@ -389,6 +389,17 @@ public class AgsClient extends AbstractClient{
     }
 
     /**
+     *通用异步任务查询接口，用于查询指定异步任务的相关信息
+     * @param req DescribeAsyncTaskRequest
+     * @return DescribeAsyncTaskResponse
+     * @throws TencentCloudSDKException
+     */
+    public DescribeAsyncTaskResponse DescribeAsyncTask(DescribeAsyncTaskRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DescribeAsyncTask", DescribeAsyncTaskResponse.class);
+    }
+
+    /**
      *查询 Deployment 信息
      * @param req DescribeDeploymentRequest
      * @return DescribeDeploymentResponse
@@ -789,6 +800,17 @@ public class AgsClient extends AbstractClient{
     public RejectRegistryRecordResponse RejectRegistryRecord(RejectRegistryRecordRequest req) throws TencentCloudSDKException{
         req.setSkipSign(false);
         return this.internalRequest(req, "RejectRegistryRecord", RejectRegistryRecordResponse.class);
+    }
+
+    /**
+     *沙箱实例资源升降配
+     * @param req ResizeSandboxInstanceRequest
+     * @return ResizeSandboxInstanceResponse
+     * @throws TencentCloudSDKException
+     */
+    public ResizeSandboxInstanceResponse ResizeSandboxInstance(ResizeSandboxInstanceRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "ResizeSandboxInstance", ResizeSandboxInstanceResponse.class);
     }
 
     /**

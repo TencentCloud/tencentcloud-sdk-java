@@ -138,14 +138,14 @@ public class StageInfoDetail extends AbstractModel {
     private Long Id;
 
     /**
-    * <p>开始时间</p>
+    * <p>结束时间</p>
     */
     @SerializedName("EndTime")
     @Expose
     private String EndTime;
 
     /**
-    * <p>结束时间</p>
+    * <p>开始时间</p>
     */
     @SerializedName("StartTime")
     @Expose
@@ -416,32 +416,32 @@ public class StageInfoDetail extends AbstractModel {
     }
 
     /**
-     * Get <p>开始时间</p> 
-     * @return EndTime <p>开始时间</p>
+     * Get <p>结束时间</p> 
+     * @return EndTime <p>结束时间</p>
      */
     public String getEndTime() {
         return this.EndTime;
     }
 
     /**
-     * Set <p>开始时间</p>
-     * @param EndTime <p>开始时间</p>
+     * Set <p>结束时间</p>
+     * @param EndTime <p>结束时间</p>
      */
     public void setEndTime(String EndTime) {
         this.EndTime = EndTime;
     }
 
     /**
-     * Get <p>结束时间</p> 
-     * @return StartTime <p>结束时间</p>
+     * Get <p>开始时间</p> 
+     * @return StartTime <p>开始时间</p>
      */
     public String getStartTime() {
         return this.StartTime;
     }
 
     /**
-     * Set <p>结束时间</p>
-     * @param StartTime <p>结束时间</p>
+     * Set <p>开始时间</p>
+     * @param StartTime <p>开始时间</p>
      */
     public void setStartTime(String StartTime) {
         this.StartTime = StartTime;

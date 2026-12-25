@@ -24,7 +24,7 @@ import java.util.HashMap;
 public class CreateVideoModerationTaskResponse extends AbstractModel {
 
     /**
-    * 任务创建结果
+    * <p>任务创建结果</p>
     */
     @SerializedName("Results")
     @Expose
@@ -38,16 +38,16 @@ public class CreateVideoModerationTaskResponse extends AbstractModel {
     private String RequestId;
 
     /**
-     * Get 任务创建结果 
-     * @return Results 任务创建结果
+     * Get <p>任务创建结果</p> 
+     * @return Results <p>任务创建结果</p>
      */
     public TaskResult [] getResults() {
         return this.Results;
     }
 
     /**
-     * Set 任务创建结果
-     * @param Results 任务创建结果
+     * Set <p>任务创建结果</p>
+     * @param Results <p>任务创建结果</p>
      */
     public void setResults(TaskResult [] Results) {
         this.Results = Results;

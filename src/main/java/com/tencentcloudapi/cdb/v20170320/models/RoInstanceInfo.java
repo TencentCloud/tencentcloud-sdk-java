@@ -24,552 +24,552 @@ import java.util.HashMap;
 public class RoInstanceInfo extends AbstractModel {
 
     /**
-    * RO组对应的主实例的ID
+    * <p>RO组对应的主实例的ID</p>
     */
     @SerializedName("MasterInstanceId")
     @Expose
     private String MasterInstanceId;
 
     /**
-    * RO实例在RO组内的状态，可能的值：online-在线，offline-下线
+    * <p>RO实例在RO组内的状态，可能的值：online-在线，offline-下线</p>
     */
     @SerializedName("RoStatus")
     @Expose
     private String RoStatus;
 
     /**
-    * RO实例在RO组内上一次下线的时间
+    * <p>RO实例在RO组内上一次下线的时间</p>
     */
     @SerializedName("OfflineTime")
     @Expose
     private String OfflineTime;
 
     /**
-    * RO实例在RO组内的权重
+    * <p>RO实例在RO组内的权重</p>
     */
     @SerializedName("Weight")
     @Expose
     private Long Weight;
 
     /**
-    * RO实例所在区域名称，如ap-shanghai
+    * <p>RO实例所在区域名称，如ap-shanghai</p>
     */
     @SerializedName("Region")
     @Expose
     private String Region;
 
     /**
-    * RO可用区的正式名称，如 ap-shanghai-2
+    * <p>RO可用区的正式名称，如 ap-shanghai-2</p>
     */
     @SerializedName("Zone")
     @Expose
     private String Zone;
 
     /**
-    * RO实例ID，格式如：cdbro-c1nl9rpv
+    * <p>RO实例ID，格式如：cdbro-c1nl9rpv</p>
     */
     @SerializedName("InstanceId")
     @Expose
     private String InstanceId;
 
     /**
-    * RO实例状态，可能返回值：0-创建中，1-运行中，3-异地RO（仅在使用DescribeDBInstances查询主实例信息时，返回值中异地RO的状态恒等于3，其他场景下无此值），4-删除中
+    * <p>RO实例状态，可能返回值：0-创建中，1-运行中，3-异地RO（仅在使用DescribeDBInstances查询主实例信息时，返回值中异地RO的状态恒等于3，其他场景下无此值），4-删除中</p>
     */
     @SerializedName("Status")
     @Expose
     private Long Status;
 
     /**
-    * 实例类型，可能返回值：1-主实例，2-灾备实例，3-只读实例
+    * <p>实例类型，可能返回值：1-主实例，2-灾备实例，3-只读实例</p>
     */
     @SerializedName("InstanceType")
     @Expose
     private Long InstanceType;
 
     /**
-    * RO实例名称
+    * <p>RO实例名称</p>
     */
     @SerializedName("InstanceName")
     @Expose
     private String InstanceName;
 
     /**
-    * 按量计费状态，可能的取值：1-正常，2-欠费
+    * <p>按量计费状态，可能的取值：1-正常，2-欠费</p>
     */
     @SerializedName("HourFeeStatus")
     @Expose
     private Long HourFeeStatus;
 
     /**
-    * RO实例任务状态，可能返回值：<br>0-没有任务<br>1-升级中<br>2-数据导入中<br>3-开放Slave中<br>4-外网访问开通中<br>5-批量操作执行中<br>6-回档中<br>7-外网访问关闭中<br>8-密码修改中<br>9-实例名修改中<br>10-重启中<br>12-自建迁移中<br>13-删除库表中<br>14-灾备实例创建同步中
+    * <p>RO实例任务状态，可能返回值：<br>0-没有任务<br>1-升级中<br>2-数据导入中<br>3-开放Slave中<br>4-外网访问开通中<br>5-批量操作执行中<br>6-回档中<br>7-外网访问关闭中<br>8-密码修改中<br>9-实例名修改中<br>10-重启中<br>12-自建迁移中<br>13-删除库表中<br>14-灾备实例创建同步中</p>
     */
     @SerializedName("TaskStatus")
     @Expose
     private Long TaskStatus;
 
     /**
-    * RO实例内存大小，单位：MB
+    * <p>RO实例内存大小，单位：MB</p>
     */
     @SerializedName("Memory")
     @Expose
     private Long Memory;
 
     /**
-    * RO实例硬盘大小，单位：GB
+    * <p>RO实例硬盘大小，单位：GB</p>
     */
     @SerializedName("Volume")
     @Expose
     private Long Volume;
 
     /**
-    * 每次查询数量
+    * <p>每次查询数量</p>
     */
     @SerializedName("Qps")
     @Expose
     private Long Qps;
 
     /**
-    * RO实例的内网IP地址
+    * <p>RO实例的内网IP地址</p>
     */
     @SerializedName("Vip")
     @Expose
     private String Vip;
 
     /**
-    * RO实例访问端口
+    * <p>RO实例访问端口</p>
     */
     @SerializedName("Vport")
     @Expose
     private Long Vport;
 
     /**
-    * RO实例所在私有网络ID
+    * <p>RO实例所在私有网络ID</p>
     */
     @SerializedName("VpcId")
     @Expose
     private Long VpcId;
 
     /**
-    * RO实例所在私有网络子网ID
+    * <p>RO实例所在私有网络子网ID</p>
     */
     @SerializedName("SubnetId")
     @Expose
     private Long SubnetId;
 
     /**
-    * RO实例规格描述，目前可取值 CUSTOM
+    * <p>RO实例规格描述，目前可取值 CUSTOM</p>
     */
     @SerializedName("DeviceType")
     @Expose
     private String DeviceType;
 
     /**
-    * RO实例数据库引擎版本，可能返回值：5.1、5.5、5.6、5.7、8.0
+    * <p>RO实例数据库引擎版本，可能返回值：5.1、5.5、5.6、5.7、8.0</p>
     */
     @SerializedName("EngineVersion")
     @Expose
     private String EngineVersion;
 
     /**
-    * RO实例到期时间，时间格式：yyyy-mm-dd hh:mm:ss，如实例为按量计费模式，则此字段值为0000-00-00 00:00:00
+    * <p>RO实例到期时间，时间格式：yyyy-mm-dd hh:mm:ss，如实例为按量计费模式，则此字段值为0000-00-00 00:00:00</p>
     */
     @SerializedName("DeadlineTime")
     @Expose
     private String DeadlineTime;
 
     /**
-    * RO实例计费类型，可能返回值：0-包年包月，1-按量计费，2-后付费月结
+    * <p>RO实例计费类型，可能返回值：0-包年包月，1-按量计费，2-后付费月结</p>
     */
     @SerializedName("PayType")
     @Expose
     private Long PayType;
 
     /**
-    * RO延迟复制状态。
+    * <p>RO延迟复制状态。</p>
     */
     @SerializedName("ReplicationStatus")
     @Expose
     private String ReplicationStatus;
 
     /**
-     * Get RO组对应的主实例的ID 
-     * @return MasterInstanceId RO组对应的主实例的ID
+     * Get <p>RO组对应的主实例的ID</p> 
+     * @return MasterInstanceId <p>RO组对应的主实例的ID</p>
      */
     public String getMasterInstanceId() {
         return this.MasterInstanceId;
     }
 
     /**
-     * Set RO组对应的主实例的ID
-     * @param MasterInstanceId RO组对应的主实例的ID
+     * Set <p>RO组对应的主实例的ID</p>
+     * @param MasterInstanceId <p>RO组对应的主实例的ID</p>
      */
     public void setMasterInstanceId(String MasterInstanceId) {
         this.MasterInstanceId = MasterInstanceId;
     }
 
     /**
-     * Get RO实例在RO组内的状态，可能的值：online-在线，offline-下线 
-     * @return RoStatus RO实例在RO组内的状态，可能的值：online-在线，offline-下线
+     * Get <p>RO实例在RO组内的状态，可能的值：online-在线，offline-下线</p> 
+     * @return RoStatus <p>RO实例在RO组内的状态，可能的值：online-在线，offline-下线</p>
      */
     public String getRoStatus() {
         return this.RoStatus;
     }
 
     /**
-     * Set RO实例在RO组内的状态，可能的值：online-在线，offline-下线
-     * @param RoStatus RO实例在RO组内的状态，可能的值：online-在线，offline-下线
+     * Set <p>RO实例在RO组内的状态，可能的值：online-在线，offline-下线</p>
+     * @param RoStatus <p>RO实例在RO组内的状态，可能的值：online-在线，offline-下线</p>
      */
     public void setRoStatus(String RoStatus) {
         this.RoStatus = RoStatus;
     }
 
     /**
-     * Get RO实例在RO组内上一次下线的时间 
-     * @return OfflineTime RO实例在RO组内上一次下线的时间
+     * Get <p>RO实例在RO组内上一次下线的时间</p> 
+     * @return OfflineTime <p>RO实例在RO组内上一次下线的时间</p>
      */
     public String getOfflineTime() {
         return this.OfflineTime;
     }
 
     /**
-     * Set RO实例在RO组内上一次下线的时间
-     * @param OfflineTime RO实例在RO组内上一次下线的时间
+     * Set <p>RO实例在RO组内上一次下线的时间</p>
+     * @param OfflineTime <p>RO实例在RO组内上一次下线的时间</p>
      */
     public void setOfflineTime(String OfflineTime) {
         this.OfflineTime = OfflineTime;
     }
 
     /**
-     * Get RO实例在RO组内的权重 
-     * @return Weight RO实例在RO组内的权重
+     * Get <p>RO实例在RO组内的权重</p> 
+     * @return Weight <p>RO实例在RO组内的权重</p>
      */
     public Long getWeight() {
         return this.Weight;
     }
 
     /**
-     * Set RO实例在RO组内的权重
-     * @param Weight RO实例在RO组内的权重
+     * Set <p>RO实例在RO组内的权重</p>
+     * @param Weight <p>RO实例在RO组内的权重</p>
      */
     public void setWeight(Long Weight) {
         this.Weight = Weight;
     }
 
     /**
-     * Get RO实例所在区域名称，如ap-shanghai 
-     * @return Region RO实例所在区域名称，如ap-shanghai
+     * Get <p>RO实例所在区域名称，如ap-shanghai</p> 
+     * @return Region <p>RO实例所在区域名称，如ap-shanghai</p>
      */
     public String getRegion() {
         return this.Region;
     }
 
     /**
-     * Set RO实例所在区域名称，如ap-shanghai
-     * @param Region RO实例所在区域名称，如ap-shanghai
+     * Set <p>RO实例所在区域名称，如ap-shanghai</p>
+     * @param Region <p>RO实例所在区域名称，如ap-shanghai</p>
      */
     public void setRegion(String Region) {
         this.Region = Region;
     }
 
     /**
-     * Get RO可用区的正式名称，如 ap-shanghai-2 
-     * @return Zone RO可用区的正式名称，如 ap-shanghai-2
+     * Get <p>RO可用区的正式名称，如 ap-shanghai-2</p> 
+     * @return Zone <p>RO可用区的正式名称，如 ap-shanghai-2</p>
      */
     public String getZone() {
         return this.Zone;
     }
 
     /**
-     * Set RO可用区的正式名称，如 ap-shanghai-2
-     * @param Zone RO可用区的正式名称，如 ap-shanghai-2
+     * Set <p>RO可用区的正式名称，如 ap-shanghai-2</p>
+     * @param Zone <p>RO可用区的正式名称，如 ap-shanghai-2</p>
      */
     public void setZone(String Zone) {
         this.Zone = Zone;
     }
 
     /**
-     * Get RO实例ID，格式如：cdbro-c1nl9rpv 
-     * @return InstanceId RO实例ID，格式如：cdbro-c1nl9rpv
+     * Get <p>RO实例ID，格式如：cdbro-c1nl9rpv</p> 
+     * @return InstanceId <p>RO实例ID，格式如：cdbro-c1nl9rpv</p>
      */
     public String getInstanceId() {
         return this.InstanceId;
     }
 
     /**
-     * Set RO实例ID，格式如：cdbro-c1nl9rpv
-     * @param InstanceId RO实例ID，格式如：cdbro-c1nl9rpv
+     * Set <p>RO实例ID，格式如：cdbro-c1nl9rpv</p>
+     * @param InstanceId <p>RO实例ID，格式如：cdbro-c1nl9rpv</p>
      */
     public void setInstanceId(String InstanceId) {
         this.InstanceId = InstanceId;
     }
 
     /**
-     * Get RO实例状态，可能返回值：0-创建中，1-运行中，3-异地RO（仅在使用DescribeDBInstances查询主实例信息时，返回值中异地RO的状态恒等于3，其他场景下无此值），4-删除中 
-     * @return Status RO实例状态，可能返回值：0-创建中，1-运行中，3-异地RO（仅在使用DescribeDBInstances查询主实例信息时，返回值中异地RO的状态恒等于3，其他场景下无此值），4-删除中
+     * Get <p>RO实例状态，可能返回值：0-创建中，1-运行中，3-异地RO（仅在使用DescribeDBInstances查询主实例信息时，返回值中异地RO的状态恒等于3，其他场景下无此值），4-删除中</p> 
+     * @return Status <p>RO实例状态，可能返回值：0-创建中，1-运行中，3-异地RO（仅在使用DescribeDBInstances查询主实例信息时，返回值中异地RO的状态恒等于3，其他场景下无此值），4-删除中</p>
      */
     public Long getStatus() {
         return this.Status;
     }
 
     /**
-     * Set RO实例状态，可能返回值：0-创建中，1-运行中，3-异地RO（仅在使用DescribeDBInstances查询主实例信息时，返回值中异地RO的状态恒等于3，其他场景下无此值），4-删除中
-     * @param Status RO实例状态，可能返回值：0-创建中，1-运行中，3-异地RO（仅在使用DescribeDBInstances查询主实例信息时，返回值中异地RO的状态恒等于3，其他场景下无此值），4-删除中
+     * Set <p>RO实例状态，可能返回值：0-创建中，1-运行中，3-异地RO（仅在使用DescribeDBInstances查询主实例信息时，返回值中异地RO的状态恒等于3，其他场景下无此值），4-删除中</p>
+     * @param Status <p>RO实例状态，可能返回值：0-创建中，1-运行中，3-异地RO（仅在使用DescribeDBInstances查询主实例信息时，返回值中异地RO的状态恒等于3，其他场景下无此值），4-删除中</p>
      */
     public void setStatus(Long Status) {
         this.Status = Status;
     }
 
     /**
-     * Get 实例类型，可能返回值：1-主实例，2-灾备实例，3-只读实例 
-     * @return InstanceType 实例类型，可能返回值：1-主实例，2-灾备实例，3-只读实例
+     * Get <p>实例类型，可能返回值：1-主实例，2-灾备实例，3-只读实例</p> 
+     * @return InstanceType <p>实例类型，可能返回值：1-主实例，2-灾备实例，3-只读实例</p>
      */
     public Long getInstanceType() {
         return this.InstanceType;
     }
 
     /**
-     * Set 实例类型，可能返回值：1-主实例，2-灾备实例，3-只读实例
-     * @param InstanceType 实例类型，可能返回值：1-主实例，2-灾备实例，3-只读实例
+     * Set <p>实例类型，可能返回值：1-主实例，2-灾备实例，3-只读实例</p>
+     * @param InstanceType <p>实例类型，可能返回值：1-主实例，2-灾备实例，3-只读实例</p>
      */
     public void setInstanceType(Long InstanceType) {
         this.InstanceType = InstanceType;
     }
 
     /**
-     * Get RO实例名称 
-     * @return InstanceName RO实例名称
+     * Get <p>RO实例名称</p> 
+     * @return InstanceName <p>RO实例名称</p>
      */
     public String getInstanceName() {
         return this.InstanceName;
     }
 
     /**
-     * Set RO实例名称
-     * @param InstanceName RO实例名称
+     * Set <p>RO实例名称</p>
+     * @param InstanceName <p>RO实例名称</p>
      */
     public void setInstanceName(String InstanceName) {
         this.InstanceName = InstanceName;
     }
 
     /**
-     * Get 按量计费状态，可能的取值：1-正常，2-欠费 
-     * @return HourFeeStatus 按量计费状态，可能的取值：1-正常，2-欠费
+     * Get <p>按量计费状态，可能的取值：1-正常，2-欠费</p> 
+     * @return HourFeeStatus <p>按量计费状态，可能的取值：1-正常，2-欠费</p>
      */
     public Long getHourFeeStatus() {
         return this.HourFeeStatus;
     }
 
     /**
-     * Set 按量计费状态，可能的取值：1-正常，2-欠费
-     * @param HourFeeStatus 按量计费状态，可能的取值：1-正常，2-欠费
+     * Set <p>按量计费状态，可能的取值：1-正常，2-欠费</p>
+     * @param HourFeeStatus <p>按量计费状态，可能的取值：1-正常，2-欠费</p>
      */
     public void setHourFeeStatus(Long HourFeeStatus) {
         this.HourFeeStatus = HourFeeStatus;
     }
 
     /**
-     * Get RO实例任务状态，可能返回值：<br>0-没有任务<br>1-升级中<br>2-数据导入中<br>3-开放Slave中<br>4-外网访问开通中<br>5-批量操作执行中<br>6-回档中<br>7-外网访问关闭中<br>8-密码修改中<br>9-实例名修改中<br>10-重启中<br>12-自建迁移中<br>13-删除库表中<br>14-灾备实例创建同步中 
-     * @return TaskStatus RO实例任务状态，可能返回值：<br>0-没有任务<br>1-升级中<br>2-数据导入中<br>3-开放Slave中<br>4-外网访问开通中<br>5-批量操作执行中<br>6-回档中<br>7-外网访问关闭中<br>8-密码修改中<br>9-实例名修改中<br>10-重启中<br>12-自建迁移中<br>13-删除库表中<br>14-灾备实例创建同步中
+     * Get <p>RO实例任务状态，可能返回值：<br>0-没有任务<br>1-升级中<br>2-数据导入中<br>3-开放Slave中<br>4-外网访问开通中<br>5-批量操作执行中<br>6-回档中<br>7-外网访问关闭中<br>8-密码修改中<br>9-实例名修改中<br>10-重启中<br>12-自建迁移中<br>13-删除库表中<br>14-灾备实例创建同步中</p> 
+     * @return TaskStatus <p>RO实例任务状态，可能返回值：<br>0-没有任务<br>1-升级中<br>2-数据导入中<br>3-开放Slave中<br>4-外网访问开通中<br>5-批量操作执行中<br>6-回档中<br>7-外网访问关闭中<br>8-密码修改中<br>9-实例名修改中<br>10-重启中<br>12-自建迁移中<br>13-删除库表中<br>14-灾备实例创建同步中</p>
      */
     public Long getTaskStatus() {
         return this.TaskStatus;
     }
 
     /**
-     * Set RO实例任务状态，可能返回值：<br>0-没有任务<br>1-升级中<br>2-数据导入中<br>3-开放Slave中<br>4-外网访问开通中<br>5-批量操作执行中<br>6-回档中<br>7-外网访问关闭中<br>8-密码修改中<br>9-实例名修改中<br>10-重启中<br>12-自建迁移中<br>13-删除库表中<br>14-灾备实例创建同步中
-     * @param TaskStatus RO实例任务状态，可能返回值：<br>0-没有任务<br>1-升级中<br>2-数据导入中<br>3-开放Slave中<br>4-外网访问开通中<br>5-批量操作执行中<br>6-回档中<br>7-外网访问关闭中<br>8-密码修改中<br>9-实例名修改中<br>10-重启中<br>12-自建迁移中<br>13-删除库表中<br>14-灾备实例创建同步中
+     * Set <p>RO实例任务状态，可能返回值：<br>0-没有任务<br>1-升级中<br>2-数据导入中<br>3-开放Slave中<br>4-外网访问开通中<br>5-批量操作执行中<br>6-回档中<br>7-外网访问关闭中<br>8-密码修改中<br>9-实例名修改中<br>10-重启中<br>12-自建迁移中<br>13-删除库表中<br>14-灾备实例创建同步中</p>
+     * @param TaskStatus <p>RO实例任务状态，可能返回值：<br>0-没有任务<br>1-升级中<br>2-数据导入中<br>3-开放Slave中<br>4-外网访问开通中<br>5-批量操作执行中<br>6-回档中<br>7-外网访问关闭中<br>8-密码修改中<br>9-实例名修改中<br>10-重启中<br>12-自建迁移中<br>13-删除库表中<br>14-灾备实例创建同步中</p>
      */
     public void setTaskStatus(Long TaskStatus) {
         this.TaskStatus = TaskStatus;
     }
 
     /**
-     * Get RO实例内存大小，单位：MB 
-     * @return Memory RO实例内存大小，单位：MB
+     * Get <p>RO实例内存大小，单位：MB</p> 
+     * @return Memory <p>RO实例内存大小，单位：MB</p>
      */
     public Long getMemory() {
         return this.Memory;
     }
 
     /**
-     * Set RO实例内存大小，单位：MB
-     * @param Memory RO实例内存大小，单位：MB
+     * Set <p>RO实例内存大小，单位：MB</p>
+     * @param Memory <p>RO实例内存大小，单位：MB</p>
      */
     public void setMemory(Long Memory) {
         this.Memory = Memory;
     }
 
     /**
-     * Get RO实例硬盘大小，单位：GB 
-     * @return Volume RO实例硬盘大小，单位：GB
+     * Get <p>RO实例硬盘大小，单位：GB</p> 
+     * @return Volume <p>RO实例硬盘大小，单位：GB</p>
      */
     public Long getVolume() {
         return this.Volume;
     }
 
     /**
-     * Set RO实例硬盘大小，单位：GB
-     * @param Volume RO实例硬盘大小，单位：GB
+     * Set <p>RO实例硬盘大小，单位：GB</p>
+     * @param Volume <p>RO实例硬盘大小，单位：GB</p>
      */
     public void setVolume(Long Volume) {
         this.Volume = Volume;
     }
 
     /**
-     * Get 每次查询数量 
-     * @return Qps 每次查询数量
+     * Get <p>每次查询数量</p> 
+     * @return Qps <p>每次查询数量</p>
      */
     public Long getQps() {
         return this.Qps;
     }
 
     /**
-     * Set 每次查询数量
-     * @param Qps 每次查询数量
+     * Set <p>每次查询数量</p>
+     * @param Qps <p>每次查询数量</p>
      */
     public void setQps(Long Qps) {
         this.Qps = Qps;
     }
 
     /**
-     * Get RO实例的内网IP地址 
-     * @return Vip RO实例的内网IP地址
+     * Get <p>RO实例的内网IP地址</p> 
+     * @return Vip <p>RO实例的内网IP地址</p>
      */
     public String getVip() {
         return this.Vip;
     }
 
     /**
-     * Set RO实例的内网IP地址
-     * @param Vip RO实例的内网IP地址
+     * Set <p>RO实例的内网IP地址</p>
+     * @param Vip <p>RO实例的内网IP地址</p>
      */
     public void setVip(String Vip) {
         this.Vip = Vip;
     }
 
     /**
-     * Get RO实例访问端口 
-     * @return Vport RO实例访问端口
+     * Get <p>RO实例访问端口</p> 
+     * @return Vport <p>RO实例访问端口</p>
      */
     public Long getVport() {
         return this.Vport;
     }
 
     /**
-     * Set RO实例访问端口
-     * @param Vport RO实例访问端口
+     * Set <p>RO实例访问端口</p>
+     * @param Vport <p>RO实例访问端口</p>
      */
     public void setVport(Long Vport) {
         this.Vport = Vport;
     }
 
     /**
-     * Get RO实例所在私有网络ID 
-     * @return VpcId RO实例所在私有网络ID
+     * Get <p>RO实例所在私有网络ID</p> 
+     * @return VpcId <p>RO实例所在私有网络ID</p>
      */
     public Long getVpcId() {
         return this.VpcId;
     }
 
     /**
-     * Set RO实例所在私有网络ID
-     * @param VpcId RO实例所在私有网络ID
+     * Set <p>RO实例所在私有网络ID</p>
+     * @param VpcId <p>RO实例所在私有网络ID</p>
      */
     public void setVpcId(Long VpcId) {
         this.VpcId = VpcId;
     }
 
     /**
-     * Get RO实例所在私有网络子网ID 
-     * @return SubnetId RO实例所在私有网络子网ID
+     * Get <p>RO实例所在私有网络子网ID</p> 
+     * @return SubnetId <p>RO实例所在私有网络子网ID</p>
      */
     public Long getSubnetId() {
         return this.SubnetId;
     }
 
     /**
-     * Set RO实例所在私有网络子网ID
-     * @param SubnetId RO实例所在私有网络子网ID
+     * Set <p>RO实例所在私有网络子网ID</p>
+     * @param SubnetId <p>RO实例所在私有网络子网ID</p>
      */
     public void setSubnetId(Long SubnetId) {
         this.SubnetId = SubnetId;
     }
 
     /**
-     * Get RO实例规格描述，目前可取值 CUSTOM 
-     * @return DeviceType RO实例规格描述，目前可取值 CUSTOM
+     * Get <p>RO实例规格描述，目前可取值 CUSTOM</p> 
+     * @return DeviceType <p>RO实例规格描述，目前可取值 CUSTOM</p>
      */
     public String getDeviceType() {
         return this.DeviceType;
     }
 
     /**
-     * Set RO实例规格描述，目前可取值 CUSTOM
-     * @param DeviceType RO实例规格描述，目前可取值 CUSTOM
+     * Set <p>RO实例规格描述，目前可取值 CUSTOM</p>
+     * @param DeviceType <p>RO实例规格描述，目前可取值 CUSTOM</p>
      */
     public void setDeviceType(String DeviceType) {
         this.DeviceType = DeviceType;
     }
 
     /**
-     * Get RO实例数据库引擎版本，可能返回值：5.1、5.5、5.6、5.7、8.0 
-     * @return EngineVersion RO实例数据库引擎版本，可能返回值：5.1、5.5、5.6、5.7、8.0
+     * Get <p>RO实例数据库引擎版本，可能返回值：5.1、5.5、5.6、5.7、8.0</p> 
+     * @return EngineVersion <p>RO实例数据库引擎版本，可能返回值：5.1、5.5、5.6、5.7、8.0</p>
      */
     public String getEngineVersion() {
         return this.EngineVersion;
     }
 
     /**
-     * Set RO实例数据库引擎版本，可能返回值：5.1、5.5、5.6、5.7、8.0
-     * @param EngineVersion RO实例数据库引擎版本，可能返回值：5.1、5.5、5.6、5.7、8.0
+     * Set <p>RO实例数据库引擎版本，可能返回值：5.1、5.5、5.6、5.7、8.0</p>
+     * @param EngineVersion <p>RO实例数据库引擎版本，可能返回值：5.1、5.5、5.6、5.7、8.0</p>
      */
     public void setEngineVersion(String EngineVersion) {
         this.EngineVersion = EngineVersion;
     }
 
     /**
-     * Get RO实例到期时间，时间格式：yyyy-mm-dd hh:mm:ss，如实例为按量计费模式，则此字段值为0000-00-00 00:00:00 
-     * @return DeadlineTime RO实例到期时间，时间格式：yyyy-mm-dd hh:mm:ss，如实例为按量计费模式，则此字段值为0000-00-00 00:00:00
+     * Get <p>RO实例到期时间，时间格式：yyyy-mm-dd hh:mm:ss，如实例为按量计费模式，则此字段值为0000-00-00 00:00:00</p> 
+     * @return DeadlineTime <p>RO实例到期时间，时间格式：yyyy-mm-dd hh:mm:ss，如实例为按量计费模式，则此字段值为0000-00-00 00:00:00</p>
      */
     public String getDeadlineTime() {
         return this.DeadlineTime;
     }
 
     /**
-     * Set RO实例到期时间，时间格式：yyyy-mm-dd hh:mm:ss，如实例为按量计费模式，则此字段值为0000-00-00 00:00:00
-     * @param DeadlineTime RO实例到期时间，时间格式：yyyy-mm-dd hh:mm:ss，如实例为按量计费模式，则此字段值为0000-00-00 00:00:00
+     * Set <p>RO实例到期时间，时间格式：yyyy-mm-dd hh:mm:ss，如实例为按量计费模式，则此字段值为0000-00-00 00:00:00</p>
+     * @param DeadlineTime <p>RO实例到期时间，时间格式：yyyy-mm-dd hh:mm:ss，如实例为按量计费模式，则此字段值为0000-00-00 00:00:00</p>
      */
     public void setDeadlineTime(String DeadlineTime) {
         this.DeadlineTime = DeadlineTime;
     }
 
     /**
-     * Get RO实例计费类型，可能返回值：0-包年包月，1-按量计费，2-后付费月结 
-     * @return PayType RO实例计费类型，可能返回值：0-包年包月，1-按量计费，2-后付费月结
+     * Get <p>RO实例计费类型，可能返回值：0-包年包月，1-按量计费，2-后付费月结</p> 
+     * @return PayType <p>RO实例计费类型，可能返回值：0-包年包月，1-按量计费，2-后付费月结</p>
      */
     public Long getPayType() {
         return this.PayType;
     }
 
     /**
-     * Set RO实例计费类型，可能返回值：0-包年包月，1-按量计费，2-后付费月结
-     * @param PayType RO实例计费类型，可能返回值：0-包年包月，1-按量计费，2-后付费月结
+     * Set <p>RO实例计费类型，可能返回值：0-包年包月，1-按量计费，2-后付费月结</p>
+     * @param PayType <p>RO实例计费类型，可能返回值：0-包年包月，1-按量计费，2-后付费月结</p>
      */
     public void setPayType(Long PayType) {
         this.PayType = PayType;
     }
 
     /**
-     * Get RO延迟复制状态。 
-     * @return ReplicationStatus RO延迟复制状态。
+     * Get <p>RO延迟复制状态。</p> 
+     * @return ReplicationStatus <p>RO延迟复制状态。</p>
      */
     public String getReplicationStatus() {
         return this.ReplicationStatus;
     }
 
     /**
-     * Set RO延迟复制状态。
-     * @param ReplicationStatus RO延迟复制状态。
+     * Set <p>RO延迟复制状态。</p>
+     * @param ReplicationStatus <p>RO延迟复制状态。</p>
      */
     public void setReplicationStatus(String ReplicationStatus) {
         this.ReplicationStatus = ReplicationStatus;

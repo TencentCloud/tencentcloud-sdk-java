@@ -83,12 +83,109 @@ public class Spec extends AbstractModel {
     private String GpuType;
 
     /**
+    * <p>计费项pid</p>
+注意：此字段可能返回 null，表示取不到有效值。
+    */
+    @SerializedName("Pid")
+    @Expose
+    private String Pid;
+
+    /**
     * <p>计费项CategoryId</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("CategoryId")
     @Expose
     private String CategoryId;
+
+    /**
+    * <p>CPU核数; 单位为1/1000核，比如100表示0.1核</p>
+注意：此字段可能返回 null，表示取不到有效值。
+    */
+    @SerializedName("Cpu")
+    @Expose
+    private Long Cpu;
+
+    /**
+    * <p>内存；单位为1MB</p>
+注意：此字段可能返回 null，表示取不到有效值。
+    */
+    @SerializedName("Memory")
+    @Expose
+    private Long Memory;
+
+    /**
+    * <p>总卡数；单位为1/100卡，比如100代表1卡</p>
+注意：此字段可能返回 null，表示取不到有效值。
+    */
+    @SerializedName("Gpu")
+    @Expose
+    private Long Gpu;
+
+    /**
+    * <p>显存；单位为1/100GB，比如100代表1GB</p>
+注意：此字段可能返回 null，表示取不到有效值。
+    */
+    @SerializedName("GpuMemory")
+    @Expose
+    private Long GpuMemory;
+
+    /**
+    * <p>cvm类型</p>
+注意：此字段可能返回 null，表示取不到有效值。
+    */
+    @SerializedName("CVMInstanceType")
+    @Expose
+    private String CVMInstanceType;
+
+    /**
+    * <p>是否被配额限制</p>
+    */
+    @SerializedName("QuotaAllowed")
+    @Expose
+    private Boolean QuotaAllowed;
+
+    /**
+    * <p>CVM机型实例族</p>
+    */
+    @SerializedName("InstanceFamily")
+    @Expose
+    private String InstanceFamily;
+
+    /**
+    * <p>本地磁盘信息</p>
+    */
+    @SerializedName("LocalDiskTypeList")
+    @Expose
+    private LocalDiskType [] LocalDiskTypeList;
+
+    /**
+    * <p>规格对应的额度(非精确)</p>
+    */
+    @SerializedName("Quota")
+    @Expose
+    private Long Quota;
+
+    /**
+    * <p>支持的集群队列列表</p>
+    */
+    @SerializedName("SupportedClusterList")
+    @Expose
+    private ClusterRoomInfo [] SupportedClusterList;
+
+    /**
+    * <p>可供货的可用区列表</p>
+    */
+    @SerializedName("AvailableZones")
+    @Expose
+    private ZoneInfo [] AvailableZones;
+
+    /**
+    * <p>售罄原因</p>
+    */
+    @SerializedName("SoldOutReason")
+    @Expose
+    private String SoldOutReason;
 
     /**
      * Get <p>计费项标签</p> 
@@ -231,6 +328,26 @@ public class Spec extends AbstractModel {
     }
 
     /**
+     * Get <p>计费项pid</p>
+注意：此字段可能返回 null，表示取不到有效值。 
+     * @return Pid <p>计费项pid</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public String getPid() {
+        return this.Pid;
+    }
+
+    /**
+     * Set <p>计费项pid</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     * @param Pid <p>计费项pid</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public void setPid(String Pid) {
+        this.Pid = Pid;
+    }
+
+    /**
      * Get <p>计费项CategoryId</p>
 注意：此字段可能返回 null，表示取不到有效值。 
      * @return CategoryId <p>计费项CategoryId</p>
@@ -248,6 +365,218 @@ public class Spec extends AbstractModel {
      */
     public void setCategoryId(String CategoryId) {
         this.CategoryId = CategoryId;
+    }
+
+    /**
+     * Get <p>CPU核数; 单位为1/1000核，比如100表示0.1核</p>
+注意：此字段可能返回 null，表示取不到有效值。 
+     * @return Cpu <p>CPU核数; 单位为1/1000核，比如100表示0.1核</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public Long getCpu() {
+        return this.Cpu;
+    }
+
+    /**
+     * Set <p>CPU核数; 单位为1/1000核，比如100表示0.1核</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     * @param Cpu <p>CPU核数; 单位为1/1000核，比如100表示0.1核</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public void setCpu(Long Cpu) {
+        this.Cpu = Cpu;
+    }
+
+    /**
+     * Get <p>内存；单位为1MB</p>
+注意：此字段可能返回 null，表示取不到有效值。 
+     * @return Memory <p>内存；单位为1MB</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public Long getMemory() {
+        return this.Memory;
+    }
+
+    /**
+     * Set <p>内存；单位为1MB</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     * @param Memory <p>内存；单位为1MB</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public void setMemory(Long Memory) {
+        this.Memory = Memory;
+    }
+
+    /**
+     * Get <p>总卡数；单位为1/100卡，比如100代表1卡</p>
+注意：此字段可能返回 null，表示取不到有效值。 
+     * @return Gpu <p>总卡数；单位为1/100卡，比如100代表1卡</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public Long getGpu() {
+        return this.Gpu;
+    }
+
+    /**
+     * Set <p>总卡数；单位为1/100卡，比如100代表1卡</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     * @param Gpu <p>总卡数；单位为1/100卡，比如100代表1卡</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public void setGpu(Long Gpu) {
+        this.Gpu = Gpu;
+    }
+
+    /**
+     * Get <p>显存；单位为1/100GB，比如100代表1GB</p>
+注意：此字段可能返回 null，表示取不到有效值。 
+     * @return GpuMemory <p>显存；单位为1/100GB，比如100代表1GB</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public Long getGpuMemory() {
+        return this.GpuMemory;
+    }
+
+    /**
+     * Set <p>显存；单位为1/100GB，比如100代表1GB</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     * @param GpuMemory <p>显存；单位为1/100GB，比如100代表1GB</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public void setGpuMemory(Long GpuMemory) {
+        this.GpuMemory = GpuMemory;
+    }
+
+    /**
+     * Get <p>cvm类型</p>
+注意：此字段可能返回 null，表示取不到有效值。 
+     * @return CVMInstanceType <p>cvm类型</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public String getCVMInstanceType() {
+        return this.CVMInstanceType;
+    }
+
+    /**
+     * Set <p>cvm类型</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     * @param CVMInstanceType <p>cvm类型</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public void setCVMInstanceType(String CVMInstanceType) {
+        this.CVMInstanceType = CVMInstanceType;
+    }
+
+    /**
+     * Get <p>是否被配额限制</p> 
+     * @return QuotaAllowed <p>是否被配额限制</p>
+     */
+    public Boolean getQuotaAllowed() {
+        return this.QuotaAllowed;
+    }
+
+    /**
+     * Set <p>是否被配额限制</p>
+     * @param QuotaAllowed <p>是否被配额限制</p>
+     */
+    public void setQuotaAllowed(Boolean QuotaAllowed) {
+        this.QuotaAllowed = QuotaAllowed;
+    }
+
+    /**
+     * Get <p>CVM机型实例族</p> 
+     * @return InstanceFamily <p>CVM机型实例族</p>
+     */
+    public String getInstanceFamily() {
+        return this.InstanceFamily;
+    }
+
+    /**
+     * Set <p>CVM机型实例族</p>
+     * @param InstanceFamily <p>CVM机型实例族</p>
+     */
+    public void setInstanceFamily(String InstanceFamily) {
+        this.InstanceFamily = InstanceFamily;
+    }
+
+    /**
+     * Get <p>本地磁盘信息</p> 
+     * @return LocalDiskTypeList <p>本地磁盘信息</p>
+     */
+    public LocalDiskType [] getLocalDiskTypeList() {
+        return this.LocalDiskTypeList;
+    }
+
+    /**
+     * Set <p>本地磁盘信息</p>
+     * @param LocalDiskTypeList <p>本地磁盘信息</p>
+     */
+    public void setLocalDiskTypeList(LocalDiskType [] LocalDiskTypeList) {
+        this.LocalDiskTypeList = LocalDiskTypeList;
+    }
+
+    /**
+     * Get <p>规格对应的额度(非精确)</p> 
+     * @return Quota <p>规格对应的额度(非精确)</p>
+     */
+    public Long getQuota() {
+        return this.Quota;
+    }
+
+    /**
+     * Set <p>规格对应的额度(非精确)</p>
+     * @param Quota <p>规格对应的额度(非精确)</p>
+     */
+    public void setQuota(Long Quota) {
+        this.Quota = Quota;
+    }
+
+    /**
+     * Get <p>支持的集群队列列表</p> 
+     * @return SupportedClusterList <p>支持的集群队列列表</p>
+     */
+    public ClusterRoomInfo [] getSupportedClusterList() {
+        return this.SupportedClusterList;
+    }
+
+    /**
+     * Set <p>支持的集群队列列表</p>
+     * @param SupportedClusterList <p>支持的集群队列列表</p>
+     */
+    public void setSupportedClusterList(ClusterRoomInfo [] SupportedClusterList) {
+        this.SupportedClusterList = SupportedClusterList;
+    }
+
+    /**
+     * Get <p>可供货的可用区列表</p> 
+     * @return AvailableZones <p>可供货的可用区列表</p>
+     */
+    public ZoneInfo [] getAvailableZones() {
+        return this.AvailableZones;
+    }
+
+    /**
+     * Set <p>可供货的可用区列表</p>
+     * @param AvailableZones <p>可供货的可用区列表</p>
+     */
+    public void setAvailableZones(ZoneInfo [] AvailableZones) {
+        this.AvailableZones = AvailableZones;
+    }
+
+    /**
+     * Get <p>售罄原因</p> 
+     * @return SoldOutReason <p>售罄原因</p>
+     */
+    public String getSoldOutReason() {
+        return this.SoldOutReason;
+    }
+
+    /**
+     * Set <p>售罄原因</p>
+     * @param SoldOutReason <p>售罄原因</p>
+     */
+    public void setSoldOutReason(String SoldOutReason) {
+        this.SoldOutReason = SoldOutReason;
     }
 
     public Spec() {
@@ -288,8 +617,56 @@ public class Spec extends AbstractModel {
         if (source.GpuType != null) {
             this.GpuType = new String(source.GpuType);
         }
+        if (source.Pid != null) {
+            this.Pid = new String(source.Pid);
+        }
         if (source.CategoryId != null) {
             this.CategoryId = new String(source.CategoryId);
+        }
+        if (source.Cpu != null) {
+            this.Cpu = new Long(source.Cpu);
+        }
+        if (source.Memory != null) {
+            this.Memory = new Long(source.Memory);
+        }
+        if (source.Gpu != null) {
+            this.Gpu = new Long(source.Gpu);
+        }
+        if (source.GpuMemory != null) {
+            this.GpuMemory = new Long(source.GpuMemory);
+        }
+        if (source.CVMInstanceType != null) {
+            this.CVMInstanceType = new String(source.CVMInstanceType);
+        }
+        if (source.QuotaAllowed != null) {
+            this.QuotaAllowed = new Boolean(source.QuotaAllowed);
+        }
+        if (source.InstanceFamily != null) {
+            this.InstanceFamily = new String(source.InstanceFamily);
+        }
+        if (source.LocalDiskTypeList != null) {
+            this.LocalDiskTypeList = new LocalDiskType[source.LocalDiskTypeList.length];
+            for (int i = 0; i < source.LocalDiskTypeList.length; i++) {
+                this.LocalDiskTypeList[i] = new LocalDiskType(source.LocalDiskTypeList[i]);
+            }
+        }
+        if (source.Quota != null) {
+            this.Quota = new Long(source.Quota);
+        }
+        if (source.SupportedClusterList != null) {
+            this.SupportedClusterList = new ClusterRoomInfo[source.SupportedClusterList.length];
+            for (int i = 0; i < source.SupportedClusterList.length; i++) {
+                this.SupportedClusterList[i] = new ClusterRoomInfo(source.SupportedClusterList[i]);
+            }
+        }
+        if (source.AvailableZones != null) {
+            this.AvailableZones = new ZoneInfo[source.AvailableZones.length];
+            for (int i = 0; i < source.AvailableZones.length; i++) {
+                this.AvailableZones[i] = new ZoneInfo(source.AvailableZones[i]);
+            }
+        }
+        if (source.SoldOutReason != null) {
+            this.SoldOutReason = new String(source.SoldOutReason);
         }
     }
 
@@ -306,7 +683,20 @@ public class Spec extends AbstractModel {
         this.setParamArraySimple(map, prefix + "SpecFeatures.", this.SpecFeatures);
         this.setParamSimple(map, prefix + "SpecType", this.SpecType);
         this.setParamSimple(map, prefix + "GpuType", this.GpuType);
+        this.setParamSimple(map, prefix + "Pid", this.Pid);
         this.setParamSimple(map, prefix + "CategoryId", this.CategoryId);
+        this.setParamSimple(map, prefix + "Cpu", this.Cpu);
+        this.setParamSimple(map, prefix + "Memory", this.Memory);
+        this.setParamSimple(map, prefix + "Gpu", this.Gpu);
+        this.setParamSimple(map, prefix + "GpuMemory", this.GpuMemory);
+        this.setParamSimple(map, prefix + "CVMInstanceType", this.CVMInstanceType);
+        this.setParamSimple(map, prefix + "QuotaAllowed", this.QuotaAllowed);
+        this.setParamSimple(map, prefix + "InstanceFamily", this.InstanceFamily);
+        this.setParamArrayObj(map, prefix + "LocalDiskTypeList.", this.LocalDiskTypeList);
+        this.setParamSimple(map, prefix + "Quota", this.Quota);
+        this.setParamArrayObj(map, prefix + "SupportedClusterList.", this.SupportedClusterList);
+        this.setParamArrayObj(map, prefix + "AvailableZones.", this.AvailableZones);
+        this.setParamSimple(map, prefix + "SoldOutReason", this.SoldOutReason);
 
     }
 }

@@ -39,6 +39,39 @@ public class CngwClient extends AbstractClient{
     }
 
     /**
+     *批量授权指定消费者可访问的资源列表
+     * @param req AddAIGWAuthResourceToConsumerRequest
+     * @return AddAIGWAuthResourceToConsumerResponse
+     * @throws TencentCloudSDKException
+     */
+    public AddAIGWAuthResourceToConsumerResponse AddAIGWAuthResourceToConsumer(AddAIGWAuthResourceToConsumerRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "AddAIGWAuthResourceToConsumer", AddAIGWAuthResourceToConsumerResponse.class);
+    }
+
+    /**
+     *将消费者（Consumer）授权到指定资源，实现消费者维度认证。
+     * @param req AddAIGWConsumerAuthToResourceRequest
+     * @return AddAIGWConsumerAuthToResourceResponse
+     * @throws TencentCloudSDKException
+     */
+    public AddAIGWConsumerAuthToResourceResponse AddAIGWConsumerAuthToResource(AddAIGWConsumerAuthToResourceRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "AddAIGWConsumerAuthToResource", AddAIGWConsumerAuthToResourceResponse.class);
+    }
+
+    /**
+     *消费者组添加授权资源
+     * @param req AddCloudNativeAPIGatewayAuthResourceToConsumerGroupRequest
+     * @return AddCloudNativeAPIGatewayAuthResourceToConsumerGroupResponse
+     * @throws TencentCloudSDKException
+     */
+    public AddCloudNativeAPIGatewayAuthResourceToConsumerGroupResponse AddCloudNativeAPIGatewayAuthResourceToConsumerGroup(AddCloudNativeAPIGatewayAuthResourceToConsumerGroupRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "AddCloudNativeAPIGatewayAuthResourceToConsumerGroup", AddCloudNativeAPIGatewayAuthResourceToConsumerGroupResponse.class);
+    }
+
+    /**
      *为资源（模型 API / MCP Server）添加消费者组授权。
      * @param req AddCloudNativeAPIGatewayConsumerGroupAuthRequest
      * @return AddCloudNativeAPIGatewayConsumerGroupAuthResponse
@@ -58,6 +91,17 @@ public class CngwClient extends AbstractClient{
     public AddCloudNativeAPIGatewayConsumerInGroupResponse AddCloudNativeAPIGatewayConsumerInGroup(AddCloudNativeAPIGatewayConsumerInGroupRequest req) throws TencentCloudSDKException{
         req.setSkipSign(false);
         return this.internalRequest(req, "AddCloudNativeAPIGatewayConsumerInGroup", AddCloudNativeAPIGatewayConsumerInGroupResponse.class);
+    }
+
+    /**
+     *添加Tools到MCP Tool分组
+     * @param req AddCloudNativeAPIGatewayToolsToMCPToolGroupRequest
+     * @return AddCloudNativeAPIGatewayToolsToMCPToolGroupResponse
+     * @throws TencentCloudSDKException
+     */
+    public AddCloudNativeAPIGatewayToolsToMCPToolGroupResponse AddCloudNativeAPIGatewayToolsToMCPToolGroup(AddCloudNativeAPIGatewayToolsToMCPToolGroupRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "AddCloudNativeAPIGatewayToolsToMCPToolGroup", AddCloudNativeAPIGatewayToolsToMCPToolGroupResponse.class);
     }
 
     /**
@@ -164,6 +208,17 @@ public class CngwClient extends AbstractClient{
     }
 
     /**
+     *创建云原生API网关实例
+     * @param req CreateCloudNativeAPIGatewayRequest
+     * @return CreateCloudNativeAPIGatewayResponse
+     * @throws TencentCloudSDKException
+     */
+    public CreateCloudNativeAPIGatewayResponse CreateCloudNativeAPIGateway(CreateCloudNativeAPIGatewayRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "CreateCloudNativeAPIGateway", CreateCloudNativeAPIGatewayResponse.class);
+    }
+
+    /**
      *创建AI网关配额
 
 支持消费者和消费者组配额。组配额要求网关版本不低于 3.9.8、组处于 active 且不是系统未分组节点；允许超过上下级预算建议保存。
@@ -185,6 +240,17 @@ public class CngwClient extends AbstractClient{
     public CreateCloudNativeAPIGatewayAIServiceSourceResponse CreateCloudNativeAPIGatewayAIServiceSource(CreateCloudNativeAPIGatewayAIServiceSourceRequest req) throws TencentCloudSDKException{
         req.setSkipSign(false);
         return this.internalRequest(req, "CreateCloudNativeAPIGatewayAIServiceSource", CreateCloudNativeAPIGatewayAIServiceSourceResponse.class);
+    }
+
+    /**
+     *创建云原生网关证书
+     * @param req CreateCloudNativeAPIGatewayCertificateRequest
+     * @return CreateCloudNativeAPIGatewayCertificateResponse
+     * @throws TencentCloudSDKException
+     */
+    public CreateCloudNativeAPIGatewayCertificateResponse CreateCloudNativeAPIGatewayCertificate(CreateCloudNativeAPIGatewayCertificateRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "CreateCloudNativeAPIGatewayCertificate", CreateCloudNativeAPIGatewayCertificateResponse.class);
     }
 
     /**
@@ -219,6 +285,17 @@ public class CngwClient extends AbstractClient{
     public CreateCloudNativeAPIGatewayLLMModelAPIResponse CreateCloudNativeAPIGatewayLLMModelAPI(CreateCloudNativeAPIGatewayLLMModelAPIRequest req) throws TencentCloudSDKException{
         req.setSkipSign(false);
         return this.internalRequest(req, "CreateCloudNativeAPIGatewayLLMModelAPI", CreateCloudNativeAPIGatewayLLMModelAPIResponse.class);
+    }
+
+    /**
+     *创建模型 API 和模型服务的关联关系
+     * @param req CreateCloudNativeAPIGatewayLLMModelAPIBindModelServiceRequest
+     * @return CreateCloudNativeAPIGatewayLLMModelAPIBindModelServiceResponse
+     * @throws TencentCloudSDKException
+     */
+    public CreateCloudNativeAPIGatewayLLMModelAPIBindModelServiceResponse CreateCloudNativeAPIGatewayLLMModelAPIBindModelService(CreateCloudNativeAPIGatewayLLMModelAPIBindModelServiceRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "CreateCloudNativeAPIGatewayLLMModelAPIBindModelService", CreateCloudNativeAPIGatewayLLMModelAPIBindModelServiceResponse.class);
     }
 
     /**
@@ -274,6 +351,17 @@ public class CngwClient extends AbstractClient{
     public CreateCloudNativeAPIGatewayMCPToolResponse CreateCloudNativeAPIGatewayMCPTool(CreateCloudNativeAPIGatewayMCPToolRequest req) throws TencentCloudSDKException{
         req.setSkipSign(false);
         return this.internalRequest(req, "CreateCloudNativeAPIGatewayMCPTool", CreateCloudNativeAPIGatewayMCPToolResponse.class);
+    }
+
+    /**
+     *创建MCP Tool分组
+     * @param req CreateCloudNativeAPIGatewayMCPToolGroupRequest
+     * @return CreateCloudNativeAPIGatewayMCPToolGroupResponse
+     * @throws TencentCloudSDKException
+     */
+    public CreateCloudNativeAPIGatewayMCPToolGroupResponse CreateCloudNativeAPIGatewayMCPToolGroup(CreateCloudNativeAPIGatewayMCPToolGroupRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "CreateCloudNativeAPIGatewayMCPToolGroup", CreateCloudNativeAPIGatewayMCPToolGroupResponse.class);
     }
 
     /**
@@ -336,6 +424,17 @@ public class CngwClient extends AbstractClient{
     }
 
     /**
+     *删除云原生API网关实例
+     * @param req DeleteCloudNativeAPIGatewayRequest
+     * @return DeleteCloudNativeAPIGatewayResponse
+     * @throws TencentCloudSDKException
+     */
+    public DeleteCloudNativeAPIGatewayResponse DeleteCloudNativeAPIGateway(DeleteCloudNativeAPIGatewayRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DeleteCloudNativeAPIGateway", DeleteCloudNativeAPIGatewayResponse.class);
+    }
+
+    /**
      *删除AI网关配额
 
 按规则 Id 删除 Consumer 或 ConsumerGroup 配额；组织失效后仍可删除其规则。成功无业务 Result 字段。
@@ -357,6 +456,17 @@ public class CngwClient extends AbstractClient{
     public DeleteCloudNativeAPIGatewayAIServiceSourceResponse DeleteCloudNativeAPIGatewayAIServiceSource(DeleteCloudNativeAPIGatewayAIServiceSourceRequest req) throws TencentCloudSDKException{
         req.setSkipSign(false);
         return this.internalRequest(req, "DeleteCloudNativeAPIGatewayAIServiceSource", DeleteCloudNativeAPIGatewayAIServiceSourceResponse.class);
+    }
+
+    /**
+     *删除云原生网关证书
+     * @param req DeleteCloudNativeAPIGatewayCertificateRequest
+     * @return DeleteCloudNativeAPIGatewayCertificateResponse
+     * @throws TencentCloudSDKException
+     */
+    public DeleteCloudNativeAPIGatewayCertificateResponse DeleteCloudNativeAPIGatewayCertificate(DeleteCloudNativeAPIGatewayCertificateRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DeleteCloudNativeAPIGatewayCertificate", DeleteCloudNativeAPIGatewayCertificateResponse.class);
     }
 
     /**
@@ -417,6 +527,17 @@ public class CngwClient extends AbstractClient{
     }
 
     /**
+     *删除模型 API 和模型服务的关联关系
+     * @param req DeleteCloudNativeAPIGatewayLLMModelAPIBindModelServiceRequest
+     * @return DeleteCloudNativeAPIGatewayLLMModelAPIBindModelServiceResponse
+     * @throws TencentCloudSDKException
+     */
+    public DeleteCloudNativeAPIGatewayLLMModelAPIBindModelServiceResponse DeleteCloudNativeAPIGatewayLLMModelAPIBindModelService(DeleteCloudNativeAPIGatewayLLMModelAPIBindModelServiceRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DeleteCloudNativeAPIGatewayLLMModelAPIBindModelService", DeleteCloudNativeAPIGatewayLLMModelAPIBindModelServiceResponse.class);
+    }
+
+    /**
      *删除AI网关LLM模型单价配置
      * @param req DeleteCloudNativeAPIGatewayLLMModelPriceRequest
      * @return DeleteCloudNativeAPIGatewayLLMModelPriceResponse
@@ -469,6 +590,17 @@ public class CngwClient extends AbstractClient{
     public DeleteCloudNativeAPIGatewayMCPToolResponse DeleteCloudNativeAPIGatewayMCPTool(DeleteCloudNativeAPIGatewayMCPToolRequest req) throws TencentCloudSDKException{
         req.setSkipSign(false);
         return this.internalRequest(req, "DeleteCloudNativeAPIGatewayMCPTool", DeleteCloudNativeAPIGatewayMCPToolResponse.class);
+    }
+
+    /**
+     *删除MCP Tool 分组
+     * @param req DeleteCloudNativeAPIGatewayMCPToolGroupRequest
+     * @return DeleteCloudNativeAPIGatewayMCPToolGroupResponse
+     * @throws TencentCloudSDKException
+     */
+    public DeleteCloudNativeAPIGatewayMCPToolGroupResponse DeleteCloudNativeAPIGatewayMCPToolGroup(DeleteCloudNativeAPIGatewayMCPToolGroupRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DeleteCloudNativeAPIGatewayMCPToolGroup", DeleteCloudNativeAPIGatewayMCPToolGroupResponse.class);
     }
 
     /**
@@ -640,6 +772,17 @@ public class CngwClient extends AbstractClient{
     }
 
     /**
+     *获取云原生API网关实例信息
+     * @param req DescribeCloudNativeAPIGatewayRequest
+     * @return DescribeCloudNativeAPIGatewayResponse
+     * @throws TencentCloudSDKException
+     */
+    public DescribeCloudNativeAPIGatewayResponse DescribeCloudNativeAPIGateway(DescribeCloudNativeAPIGatewayRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DescribeCloudNativeAPIGateway", DescribeCloudNativeAPIGatewayResponse.class);
+    }
+
+    /**
      *查询AI网关配额
 
 支持 ConsumerGroup 配额，返回 ConsumerGroupPath、ConsumerGroupActive 及实际用量；失效组的规则仍可查询。
@@ -677,6 +820,28 @@ public class CngwClient extends AbstractClient{
     }
 
     /**
+     *查询云原生网关单个证书详情
+     * @param req DescribeCloudNativeAPIGatewayCertificateDetailsRequest
+     * @return DescribeCloudNativeAPIGatewayCertificateDetailsResponse
+     * @throws TencentCloudSDKException
+     */
+    public DescribeCloudNativeAPIGatewayCertificateDetailsResponse DescribeCloudNativeAPIGatewayCertificateDetails(DescribeCloudNativeAPIGatewayCertificateDetailsRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DescribeCloudNativeAPIGatewayCertificateDetails", DescribeCloudNativeAPIGatewayCertificateDetailsResponse.class);
+    }
+
+    /**
+     *查询云原生网关证书列表
+     * @param req DescribeCloudNativeAPIGatewayCertificatesRequest
+     * @return DescribeCloudNativeAPIGatewayCertificatesResponse
+     * @throws TencentCloudSDKException
+     */
+    public DescribeCloudNativeAPIGatewayCertificatesResponse DescribeCloudNativeAPIGatewayCertificates(DescribeCloudNativeAPIGatewayCertificatesRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DescribeCloudNativeAPIGatewayCertificates", DescribeCloudNativeAPIGatewayCertificatesResponse.class);
+    }
+
+    /**
      *查询云原生消费者详情
 
 组织架构扩展：保留原消费者详情与完整字段，ConsumerGroups 补齐对应组织成员关系；同步成员保持目录归属隔离。
@@ -700,6 +865,30 @@ public class CngwClient extends AbstractClient{
     public DescribeCloudNativeAPIGatewayConsumerGroupResponse DescribeCloudNativeAPIGatewayConsumerGroup(DescribeCloudNativeAPIGatewayConsumerGroupRequest req) throws TencentCloudSDKException{
         req.setSkipSign(false);
         return this.internalRequest(req, "DescribeCloudNativeAPIGatewayConsumerGroup", DescribeCloudNativeAPIGatewayConsumerGroupResponse.class);
+    }
+
+    /**
+     *查询消费者组平铺列表。普通查询在 GatewayVersion≥3.9.8 的 AI 网关中合并存量组、自定义部门和已配置同步源的部门（含暂停源）；其他网关保留原查询。默认排除系统根、未归属、软删除及旧组的重复投影，Status=soft_deleted 可显式查询暂留部门。UseToBind=true 或指定 ResourceId 时仍只查询原授权消费者组。统一分页顺序：存量组原 id 倒序、自定义部门、按 SourceId 字典序的同步部门；各来源内按 Name、ExternalId、ID 升序。组织变化导致本次查询无法一致读取时返回 OperationDenied（OrganizationSnapshotChanged），应重试本次请求。不新增 Revision 或跨请求快照保证。新行为需配套发布管控及 Kong common 插件。
+     * @param req DescribeCloudNativeAPIGatewayConsumerGroupListRequest
+     * @return DescribeCloudNativeAPIGatewayConsumerGroupListResponse
+     * @throws TencentCloudSDKException
+     */
+    public DescribeCloudNativeAPIGatewayConsumerGroupListResponse DescribeCloudNativeAPIGatewayConsumerGroupList(DescribeCloudNativeAPIGatewayConsumerGroupListRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DescribeCloudNativeAPIGatewayConsumerGroupList", DescribeCloudNativeAPIGatewayConsumerGroupListResponse.class);
+    }
+
+    /**
+     *查询消费者列表。
+
+组织架构扩展：支持 SyncSourceId、WithoutSyncSource、Origin、Status；Origin 使用 manual/sync，Status 使用 active/disabled/soft_deleted。保留原筛选、分页、返回模型及字段。
+     * @param req DescribeCloudNativeAPIGatewayConsumerListRequest
+     * @return DescribeCloudNativeAPIGatewayConsumerListResponse
+     * @throws TencentCloudSDKException
+     */
+    public DescribeCloudNativeAPIGatewayConsumerListResponse DescribeCloudNativeAPIGatewayConsumerList(DescribeCloudNativeAPIGatewayConsumerListRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DescribeCloudNativeAPIGatewayConsumerList", DescribeCloudNativeAPIGatewayConsumerListResponse.class);
     }
 
     /**
@@ -802,6 +991,19 @@ public class CngwClient extends AbstractClient{
     }
 
     /**
+     *查询指定模型 API 或模型服务的有序参数改写规则。
+
+资源上仍是旧结构时，本次响应转换成有序规则返回，不会改写已保存的配置。未配置或配置不可读时不返回 Result。Schema 为 v2。Legacy 为 true 表示该配置或动作来自旧结构。
+     * @param req DescribeCloudNativeAPIGatewayLLMParamRewritesV2Request
+     * @return DescribeCloudNativeAPIGatewayLLMParamRewritesV2Response
+     * @throws TencentCloudSDKException
+     */
+    public DescribeCloudNativeAPIGatewayLLMParamRewritesV2Response DescribeCloudNativeAPIGatewayLLMParamRewritesV2(DescribeCloudNativeAPIGatewayLLMParamRewritesV2Request req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DescribeCloudNativeAPIGatewayLLMParamRewritesV2", DescribeCloudNativeAPIGatewayLLMParamRewritesV2Response.class);
+    }
+
+    /**
      *查询 AI 网关 Token 用量列表。网关版本不低于 3.9.8 且 Dimension=ConsumerGroup 时，未指定节点筛选则列出 Kong CP 当前目录的全部真实节点，包含同步、自定义、禁用及保留中的软删节点，排除合成展示节点。按当前名称、节点 UUID 升序，先分页节点再查询历史指标；无调用节点仍返回，Token 与请求数补零。节点指标包含历史下属，同一请求可计入多个组行，不能逐行相加作为网关总量。 网关版本不低于 3.9.8 时，所有支持维度的消费者组筛选统一为 ConsumerGroupId / ConsumerGroupName，均按历史归属查询；旧 OrganizationNodeId / OrganizationNodeName 筛选不再接受。
      * @param req DescribeCloudNativeAPIGatewayLLMTokenUsageListRequest
      * @return DescribeCloudNativeAPIGatewayLLMTokenUsageListResponse
@@ -898,6 +1100,28 @@ public class CngwClient extends AbstractClient{
     public DescribeCloudNativeAPIGatewayMCPToolACLListResponse DescribeCloudNativeAPIGatewayMCPToolACLList(DescribeCloudNativeAPIGatewayMCPToolACLListRequest req) throws TencentCloudSDKException{
         req.setSkipSign(false);
         return this.internalRequest(req, "DescribeCloudNativeAPIGatewayMCPToolACLList", DescribeCloudNativeAPIGatewayMCPToolACLListResponse.class);
+    }
+
+    /**
+     *查询MCP Tool分组的详情
+     * @param req DescribeCloudNativeAPIGatewayMCPToolGroupRequest
+     * @return DescribeCloudNativeAPIGatewayMCPToolGroupResponse
+     * @throws TencentCloudSDKException
+     */
+    public DescribeCloudNativeAPIGatewayMCPToolGroupResponse DescribeCloudNativeAPIGatewayMCPToolGroup(DescribeCloudNativeAPIGatewayMCPToolGroupRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DescribeCloudNativeAPIGatewayMCPToolGroup", DescribeCloudNativeAPIGatewayMCPToolGroupResponse.class);
+    }
+
+    /**
+     *查询MCP Tool分组内 Tool 列表（分页）
+     * @param req DescribeCloudNativeAPIGatewayMCPToolGroupToolListRequest
+     * @return DescribeCloudNativeAPIGatewayMCPToolGroupToolListResponse
+     * @throws TencentCloudSDKException
+     */
+    public DescribeCloudNativeAPIGatewayMCPToolGroupToolListResponse DescribeCloudNativeAPIGatewayMCPToolGroupToolList(DescribeCloudNativeAPIGatewayMCPToolGroupToolListRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DescribeCloudNativeAPIGatewayMCPToolGroupToolList", DescribeCloudNativeAPIGatewayMCPToolGroupToolListResponse.class);
     }
 
     /**
@@ -1042,6 +1266,17 @@ public class CngwClient extends AbstractClient{
     }
 
     /**
+     *修改云原生API网关实例基础信息
+     * @param req ModifyCloudNativeAPIGatewayRequest
+     * @return ModifyCloudNativeAPIGatewayResponse
+     * @throws TencentCloudSDKException
+     */
+    public ModifyCloudNativeAPIGatewayResponse ModifyCloudNativeAPIGateway(ModifyCloudNativeAPIGatewayRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "ModifyCloudNativeAPIGateway", ModifyCloudNativeAPIGatewayResponse.class);
+    }
+
+    /**
      *修改AI网关配额
 
 根据规则 Id 修改，不能更换资源绑定。除 GatewayId、Id 外均可选；仅停用时可清理失效组规则。ConsumerGroup 只支持 Reject，修改规则不强校验上下级分配预算。
@@ -1063,6 +1298,21 @@ public class CngwClient extends AbstractClient{
     public ModifyCloudNativeAPIGatewayAIServiceSourceResponse ModifyCloudNativeAPIGatewayAIServiceSource(ModifyCloudNativeAPIGatewayAIServiceSourceRequest req) throws TencentCloudSDKException{
         req.setSkipSign(false);
         return this.internalRequest(req, "ModifyCloudNativeAPIGatewayAIServiceSource", ModifyCloudNativeAPIGatewayAIServiceSourceResponse.class);
+    }
+
+    /**
+     *本接口用于更新云原生API网关中的SSL/TLS证书。支持两种证书来源：
+- SSL平台证书（ssl）：通过指定CertId更新，证书由SSL证书平台统一管理
+- 自定义证书（native）：通过直接上传证书私钥（Key）和证书PEM内容（Crt）进行更新
+
+更新证书后，网关会自动加载新证书配置，已有路由的HTTPS配置不受影响。如需修改证书的绑定域名或名称，请使用UpdateCloudNativeAPIGatewayCertificateInfo接口。
+     * @param req ModifyCloudNativeAPIGatewayCertificateRequest
+     * @return ModifyCloudNativeAPIGatewayCertificateResponse
+     * @throws TencentCloudSDKException
+     */
+    public ModifyCloudNativeAPIGatewayCertificateResponse ModifyCloudNativeAPIGatewayCertificate(ModifyCloudNativeAPIGatewayCertificateRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "ModifyCloudNativeAPIGatewayCertificate", ModifyCloudNativeAPIGatewayCertificateResponse.class);
     }
 
     /**
@@ -1118,6 +1368,17 @@ public class CngwClient extends AbstractClient{
     public ModifyCloudNativeAPIGatewayLLMModelServiceResponse ModifyCloudNativeAPIGatewayLLMModelService(ModifyCloudNativeAPIGatewayLLMModelServiceRequest req) throws TencentCloudSDKException{
         req.setSkipSign(false);
         return this.internalRequest(req, "ModifyCloudNativeAPIGatewayLLMModelService", ModifyCloudNativeAPIGatewayLLMModelServiceResponse.class);
+    }
+
+    /**
+     *编辑配置参数改写规则
+     * @param req ModifyCloudNativeAPIGatewayLLMParamRewritesV2Request
+     * @return ModifyCloudNativeAPIGatewayLLMParamRewritesV2Response
+     * @throws TencentCloudSDKException
+     */
+    public ModifyCloudNativeAPIGatewayLLMParamRewritesV2Response ModifyCloudNativeAPIGatewayLLMParamRewritesV2(ModifyCloudNativeAPIGatewayLLMParamRewritesV2Request req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "ModifyCloudNativeAPIGatewayLLMParamRewritesV2", ModifyCloudNativeAPIGatewayLLMParamRewritesV2Response.class);
     }
 
     /**
@@ -1209,6 +1470,17 @@ public class CngwClient extends AbstractClient{
     }
 
     /**
+     *修改MCP Tool分组的信息
+     * @param req ModifyCloudNativeAPIGatewayMCPToolGroupRequest
+     * @return ModifyCloudNativeAPIGatewayMCPToolGroupResponse
+     * @throws TencentCloudSDKException
+     */
+    public ModifyCloudNativeAPIGatewayMCPToolGroupResponse ModifyCloudNativeAPIGatewayMCPToolGroup(ModifyCloudNativeAPIGatewayMCPToolGroupRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "ModifyCloudNativeAPIGatewayMCPToolGroup", ModifyCloudNativeAPIGatewayMCPToolGroupResponse.class);
+    }
+
+    /**
      *AI网关修改MCP Tool上下线状态
      * @param req ModifyCloudNativeAPIGatewayMCPToolStatusRequest
      * @return ModifyCloudNativeAPIGatewayMCPToolStatusResponse
@@ -1233,6 +1505,39 @@ public class CngwClient extends AbstractClient{
     }
 
     /**
+     *批量解除消费者与资源的授权关系
+     * @param req RemoveAIGWAuthResourceFromConsumerRequest
+     * @return RemoveAIGWAuthResourceFromConsumerResponse
+     * @throws TencentCloudSDKException
+     */
+    public RemoveAIGWAuthResourceFromConsumerResponse RemoveAIGWAuthResourceFromConsumer(RemoveAIGWAuthResourceFromConsumerRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "RemoveAIGWAuthResourceFromConsumer", RemoveAIGWAuthResourceFromConsumerResponse.class);
+    }
+
+    /**
+     *解除消费者与指定资源的认证授权关系。
+     * @param req RemoveAIGWConsumerAuthFromResourceRequest
+     * @return RemoveAIGWConsumerAuthFromResourceResponse
+     * @throws TencentCloudSDKException
+     */
+    public RemoveAIGWConsumerAuthFromResourceResponse RemoveAIGWConsumerAuthFromResource(RemoveAIGWConsumerAuthFromResourceRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "RemoveAIGWConsumerAuthFromResource", RemoveAIGWConsumerAuthFromResourceResponse.class);
+    }
+
+    /**
+     *消费者组移除授权资源
+     * @param req RemoveCloudNativeAPIGatewayAuthResourceFromConsumerGroupRequest
+     * @return RemoveCloudNativeAPIGatewayAuthResourceFromConsumerGroupResponse
+     * @throws TencentCloudSDKException
+     */
+    public RemoveCloudNativeAPIGatewayAuthResourceFromConsumerGroupResponse RemoveCloudNativeAPIGatewayAuthResourceFromConsumerGroup(RemoveCloudNativeAPIGatewayAuthResourceFromConsumerGroupRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "RemoveCloudNativeAPIGatewayAuthResourceFromConsumerGroup", RemoveCloudNativeAPIGatewayAuthResourceFromConsumerGroupResponse.class);
+    }
+
+    /**
      *从资源（模型 API / MCP Server）移除消费者组授权。
      * @param req RemoveCloudNativeAPIGatewayConsumerGroupAuthRequest
      * @return RemoveCloudNativeAPIGatewayConsumerGroupAuthResponse
@@ -1252,6 +1557,17 @@ public class CngwClient extends AbstractClient{
     public RemoveCloudNativeAPIGatewayConsumerInGroupResponse RemoveCloudNativeAPIGatewayConsumerInGroup(RemoveCloudNativeAPIGatewayConsumerInGroupRequest req) throws TencentCloudSDKException{
         req.setSkipSign(false);
         return this.internalRequest(req, "RemoveCloudNativeAPIGatewayConsumerInGroup", RemoveCloudNativeAPIGatewayConsumerInGroupResponse.class);
+    }
+
+    /**
+     *移除MCP Tool分组的Tools
+     * @param req RemoveCloudNativeAPIGatewayToolsFromMCPToolGroupRequest
+     * @return RemoveCloudNativeAPIGatewayToolsFromMCPToolGroupResponse
+     * @throws TencentCloudSDKException
+     */
+    public RemoveCloudNativeAPIGatewayToolsFromMCPToolGroupResponse RemoveCloudNativeAPIGatewayToolsFromMCPToolGroup(RemoveCloudNativeAPIGatewayToolsFromMCPToolGroupRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "RemoveCloudNativeAPIGatewayToolsFromMCPToolGroup", RemoveCloudNativeAPIGatewayToolsFromMCPToolGroupResponse.class);
     }
 
     /**

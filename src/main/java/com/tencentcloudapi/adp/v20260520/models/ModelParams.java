@@ -100,19 +100,19 @@ public class ModelParams extends AbstractModel {
     private Float Temperature;
 
     /**
+    * <p>top_k</p>
+    */
+    @SerializedName("TopK")
+    @Expose
+    private Long TopK;
+
+    /**
     * <p>top_p</p>
 注意：此字段可能返回 null，表示取不到有效值。
     */
     @SerializedName("TopP")
     @Expose
     private Float TopP;
-
-    /**
-    * <p>top_k</p>
-    */
-    @SerializedName("TopK")
-    @Expose
-    private Long TopK;
 
     /**
      * Get <p>是否开启深度思考</p> 
@@ -299,6 +299,22 @@ public class ModelParams extends AbstractModel {
     }
 
     /**
+     * Get <p>top_k</p> 
+     * @return TopK <p>top_k</p>
+     */
+    public Long getTopK() {
+        return this.TopK;
+    }
+
+    /**
+     * Set <p>top_k</p>
+     * @param TopK <p>top_k</p>
+     */
+    public void setTopK(Long TopK) {
+        this.TopK = TopK;
+    }
+
+    /**
      * Get <p>top_p</p>
 注意：此字段可能返回 null，表示取不到有效值。 
      * @return TopP <p>top_p</p>
@@ -316,22 +332,6 @@ public class ModelParams extends AbstractModel {
      */
     public void setTopP(Float TopP) {
         this.TopP = TopP;
-    }
-
-    /**
-     * Get <p>top_k</p> 
-     * @return TopK <p>top_k</p>
-     */
-    public Long getTopK() {
-        return this.TopK;
-    }
-
-    /**
-     * Set <p>top_k</p>
-     * @param TopK <p>top_k</p>
-     */
-    public void setTopK(Long TopK) {
-        this.TopK = TopK;
     }
 
     public ModelParams() {
@@ -375,11 +375,11 @@ public class ModelParams extends AbstractModel {
         if (source.Temperature != null) {
             this.Temperature = new Float(source.Temperature);
         }
-        if (source.TopP != null) {
-            this.TopP = new Float(source.TopP);
-        }
         if (source.TopK != null) {
             this.TopK = new Long(source.TopK);
+        }
+        if (source.TopP != null) {
+            this.TopP = new Float(source.TopP);
         }
     }
 
@@ -398,8 +398,8 @@ public class ModelParams extends AbstractModel {
         this.setParamSimple(map, prefix + "Seed", this.Seed);
         this.setParamArraySimple(map, prefix + "StopSequenceList.", this.StopSequenceList);
         this.setParamSimple(map, prefix + "Temperature", this.Temperature);
-        this.setParamSimple(map, prefix + "TopP", this.TopP);
         this.setParamSimple(map, prefix + "TopK", this.TopK);
+        this.setParamSimple(map, prefix + "TopP", this.TopP);
 
     }
 }

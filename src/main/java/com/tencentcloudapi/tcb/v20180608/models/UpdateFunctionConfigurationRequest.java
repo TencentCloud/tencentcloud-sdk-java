@@ -80,6 +80,13 @@ public class UpdateFunctionConfigurationRequest extends AbstractModel {
     private FunctionPublicNetConfig PublicNetConfig;
 
     /**
+    * <p>单实例多并发配置。只支持Web函数。</p>
+    */
+    @SerializedName("InstanceConcurrencyConfig")
+    @Expose
+    private InstanceConcurrencyConfig InstanceConcurrencyConfig;
+
+    /**
     * <p>函数运行环境，创建时指定，目前不支持修改。</p>
     */
     @SerializedName("Runtime")
@@ -136,11 +143,32 @@ public class UpdateFunctionConfigurationRequest extends AbstractModel {
     private FunctionLayer [] Layers;
 
     /**
+    * <p>函数关联的死信队列信息</p>
+    */
+    @SerializedName("DeadLetterConfig")
+    @Expose
+    private DeadLetterConfig DeadLetterConfig;
+
+    /**
+    * <p>文件系统配置入参，用于云函数绑定CFS文件系统</p>
+    */
+    @SerializedName("CfsConfig")
+    @Expose
+    private CfsConfig CfsConfig;
+
+    /**
     * <p>函数初始化执行超时时间</p>
     */
     @SerializedName("InitTimeout")
     @Expose
     private Long InitTimeout;
+
+    /**
+    * <p>HTTP函数配置ProtocolType访问协议，当前协议可配置的参数</p>
+    */
+    @SerializedName("ProtocolParams")
+    @Expose
+    private ProtocolParams ProtocolParams;
 
     /**
     * <p>是否开启Dns缓存能力。只支持EVENT函数。</p><p>默认值：FALSE</p>
@@ -150,11 +178,32 @@ public class UpdateFunctionConfigurationRequest extends AbstractModel {
     private String DnsCache;
 
     /**
+    * <p>内网访问配置</p>
+    */
+    @SerializedName("IntranetConfig")
+    @Expose
+    private IntranetConfigIn IntranetConfig;
+
+    /**
     * <p>忽略系统日志上报</p>
     */
     @SerializedName("IgnoreSysLog")
     @Expose
     private String IgnoreSysLog;
+
+    /**
+    * <p>session源配置</p>
+    */
+    @SerializedName("SessionSourceConfig")
+    @Expose
+    private SessionSourceInfo [] SessionSourceConfig;
+
+    /**
+    * <p>请求类型</p><p>枚举值：</p><ul><li>Session-Based： 基于会话</li><li>Request-Based： 基于请求</li></ul>
+    */
+    @SerializedName("RequestType")
+    @Expose
+    private String RequestType;
 
     /**
      * Get <p>环境ID</p> 
@@ -282,6 +331,22 @@ public class UpdateFunctionConfigurationRequest extends AbstractModel {
      */
     public void setPublicNetConfig(FunctionPublicNetConfig PublicNetConfig) {
         this.PublicNetConfig = PublicNetConfig;
+    }
+
+    /**
+     * Get <p>单实例多并发配置。只支持Web函数。</p> 
+     * @return InstanceConcurrencyConfig <p>单实例多并发配置。只支持Web函数。</p>
+     */
+    public InstanceConcurrencyConfig getInstanceConcurrencyConfig() {
+        return this.InstanceConcurrencyConfig;
+    }
+
+    /**
+     * Set <p>单实例多并发配置。只支持Web函数。</p>
+     * @param InstanceConcurrencyConfig <p>单实例多并发配置。只支持Web函数。</p>
+     */
+    public void setInstanceConcurrencyConfig(InstanceConcurrencyConfig InstanceConcurrencyConfig) {
+        this.InstanceConcurrencyConfig = InstanceConcurrencyConfig;
     }
 
     /**
@@ -413,6 +478,38 @@ public class UpdateFunctionConfigurationRequest extends AbstractModel {
     }
 
     /**
+     * Get <p>函数关联的死信队列信息</p> 
+     * @return DeadLetterConfig <p>函数关联的死信队列信息</p>
+     */
+    public DeadLetterConfig getDeadLetterConfig() {
+        return this.DeadLetterConfig;
+    }
+
+    /**
+     * Set <p>函数关联的死信队列信息</p>
+     * @param DeadLetterConfig <p>函数关联的死信队列信息</p>
+     */
+    public void setDeadLetterConfig(DeadLetterConfig DeadLetterConfig) {
+        this.DeadLetterConfig = DeadLetterConfig;
+    }
+
+    /**
+     * Get <p>文件系统配置入参，用于云函数绑定CFS文件系统</p> 
+     * @return CfsConfig <p>文件系统配置入参，用于云函数绑定CFS文件系统</p>
+     */
+    public CfsConfig getCfsConfig() {
+        return this.CfsConfig;
+    }
+
+    /**
+     * Set <p>文件系统配置入参，用于云函数绑定CFS文件系统</p>
+     * @param CfsConfig <p>文件系统配置入参，用于云函数绑定CFS文件系统</p>
+     */
+    public void setCfsConfig(CfsConfig CfsConfig) {
+        this.CfsConfig = CfsConfig;
+    }
+
+    /**
      * Get <p>函数初始化执行超时时间</p> 
      * @return InitTimeout <p>函数初始化执行超时时间</p>
      */
@@ -426,6 +523,22 @@ public class UpdateFunctionConfigurationRequest extends AbstractModel {
      */
     public void setInitTimeout(Long InitTimeout) {
         this.InitTimeout = InitTimeout;
+    }
+
+    /**
+     * Get <p>HTTP函数配置ProtocolType访问协议，当前协议可配置的参数</p> 
+     * @return ProtocolParams <p>HTTP函数配置ProtocolType访问协议，当前协议可配置的参数</p>
+     */
+    public ProtocolParams getProtocolParams() {
+        return this.ProtocolParams;
+    }
+
+    /**
+     * Set <p>HTTP函数配置ProtocolType访问协议，当前协议可配置的参数</p>
+     * @param ProtocolParams <p>HTTP函数配置ProtocolType访问协议，当前协议可配置的参数</p>
+     */
+    public void setProtocolParams(ProtocolParams ProtocolParams) {
+        this.ProtocolParams = ProtocolParams;
     }
 
     /**
@@ -445,6 +558,22 @@ public class UpdateFunctionConfigurationRequest extends AbstractModel {
     }
 
     /**
+     * Get <p>内网访问配置</p> 
+     * @return IntranetConfig <p>内网访问配置</p>
+     */
+    public IntranetConfigIn getIntranetConfig() {
+        return this.IntranetConfig;
+    }
+
+    /**
+     * Set <p>内网访问配置</p>
+     * @param IntranetConfig <p>内网访问配置</p>
+     */
+    public void setIntranetConfig(IntranetConfigIn IntranetConfig) {
+        this.IntranetConfig = IntranetConfig;
+    }
+
+    /**
      * Get <p>忽略系统日志上报</p> 
      * @return IgnoreSysLog <p>忽略系统日志上报</p>
      */
@@ -458,6 +587,38 @@ public class UpdateFunctionConfigurationRequest extends AbstractModel {
      */
     public void setIgnoreSysLog(String IgnoreSysLog) {
         this.IgnoreSysLog = IgnoreSysLog;
+    }
+
+    /**
+     * Get <p>session源配置</p> 
+     * @return SessionSourceConfig <p>session源配置</p>
+     */
+    public SessionSourceInfo [] getSessionSourceConfig() {
+        return this.SessionSourceConfig;
+    }
+
+    /**
+     * Set <p>session源配置</p>
+     * @param SessionSourceConfig <p>session源配置</p>
+     */
+    public void setSessionSourceConfig(SessionSourceInfo [] SessionSourceConfig) {
+        this.SessionSourceConfig = SessionSourceConfig;
+    }
+
+    /**
+     * Get <p>请求类型</p><p>枚举值：</p><ul><li>Session-Based： 基于会话</li><li>Request-Based： 基于请求</li></ul> 
+     * @return RequestType <p>请求类型</p><p>枚举值：</p><ul><li>Session-Based： 基于会话</li><li>Request-Based： 基于请求</li></ul>
+     */
+    public String getRequestType() {
+        return this.RequestType;
+    }
+
+    /**
+     * Set <p>请求类型</p><p>枚举值：</p><ul><li>Session-Based： 基于会话</li><li>Request-Based： 基于请求</li></ul>
+     * @param RequestType <p>请求类型</p><p>枚举值：</p><ul><li>Session-Based： 基于会话</li><li>Request-Based： 基于请求</li></ul>
+     */
+    public void setRequestType(String RequestType) {
+        this.RequestType = RequestType;
     }
 
     public UpdateFunctionConfigurationRequest() {
@@ -492,6 +653,9 @@ public class UpdateFunctionConfigurationRequest extends AbstractModel {
         if (source.PublicNetConfig != null) {
             this.PublicNetConfig = new FunctionPublicNetConfig(source.PublicNetConfig);
         }
+        if (source.InstanceConcurrencyConfig != null) {
+            this.InstanceConcurrencyConfig = new InstanceConcurrencyConfig(source.InstanceConcurrencyConfig);
+        }
         if (source.Runtime != null) {
             this.Runtime = new String(source.Runtime);
         }
@@ -519,14 +683,35 @@ public class UpdateFunctionConfigurationRequest extends AbstractModel {
                 this.Layers[i] = new FunctionLayer(source.Layers[i]);
             }
         }
+        if (source.DeadLetterConfig != null) {
+            this.DeadLetterConfig = new DeadLetterConfig(source.DeadLetterConfig);
+        }
+        if (source.CfsConfig != null) {
+            this.CfsConfig = new CfsConfig(source.CfsConfig);
+        }
         if (source.InitTimeout != null) {
             this.InitTimeout = new Long(source.InitTimeout);
+        }
+        if (source.ProtocolParams != null) {
+            this.ProtocolParams = new ProtocolParams(source.ProtocolParams);
         }
         if (source.DnsCache != null) {
             this.DnsCache = new String(source.DnsCache);
         }
+        if (source.IntranetConfig != null) {
+            this.IntranetConfig = new IntranetConfigIn(source.IntranetConfig);
+        }
         if (source.IgnoreSysLog != null) {
             this.IgnoreSysLog = new String(source.IgnoreSysLog);
+        }
+        if (source.SessionSourceConfig != null) {
+            this.SessionSourceConfig = new SessionSourceInfo[source.SessionSourceConfig.length];
+            for (int i = 0; i < source.SessionSourceConfig.length; i++) {
+                this.SessionSourceConfig[i] = new SessionSourceInfo(source.SessionSourceConfig[i]);
+            }
+        }
+        if (source.RequestType != null) {
+            this.RequestType = new String(source.RequestType);
         }
     }
 
@@ -543,6 +728,7 @@ public class UpdateFunctionConfigurationRequest extends AbstractModel {
         this.setParamObj(map, prefix + "Environment.", this.Environment);
         this.setParamObj(map, prefix + "VpcConfig.", this.VpcConfig);
         this.setParamObj(map, prefix + "PublicNetConfig.", this.PublicNetConfig);
+        this.setParamObj(map, prefix + "InstanceConcurrencyConfig.", this.InstanceConcurrencyConfig);
         this.setParamSimple(map, prefix + "Runtime", this.Runtime);
         this.setParamSimple(map, prefix + "Role", this.Role);
         this.setParamSimple(map, prefix + "InstallDependency", this.InstallDependency);
@@ -551,9 +737,15 @@ public class UpdateFunctionConfigurationRequest extends AbstractModel {
         this.setParamSimple(map, prefix + "Publish", this.Publish);
         this.setParamSimple(map, prefix + "L5Enable", this.L5Enable);
         this.setParamArrayObj(map, prefix + "Layers.", this.Layers);
+        this.setParamObj(map, prefix + "DeadLetterConfig.", this.DeadLetterConfig);
+        this.setParamObj(map, prefix + "CfsConfig.", this.CfsConfig);
         this.setParamSimple(map, prefix + "InitTimeout", this.InitTimeout);
+        this.setParamObj(map, prefix + "ProtocolParams.", this.ProtocolParams);
         this.setParamSimple(map, prefix + "DnsCache", this.DnsCache);
+        this.setParamObj(map, prefix + "IntranetConfig.", this.IntranetConfig);
         this.setParamSimple(map, prefix + "IgnoreSysLog", this.IgnoreSysLog);
+        this.setParamArrayObj(map, prefix + "SessionSourceConfig.", this.SessionSourceConfig);
+        this.setParamSimple(map, prefix + "RequestType", this.RequestType);
 
     }
 }

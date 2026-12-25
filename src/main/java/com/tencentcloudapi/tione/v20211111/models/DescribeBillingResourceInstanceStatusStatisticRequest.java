@@ -38,6 +38,13 @@ public class DescribeBillingResourceInstanceStatusStatisticRequest extends Abstr
     private String TiProjectId;
 
     /**
+    * 是否用在现实历史节点
+    */
+    @SerializedName("HistoryInstances")
+    @Expose
+    private Boolean HistoryInstances;
+
+    /**
      * Get 资源组id 
      * @return ResourceGroupId 资源组id
      */
@@ -69,6 +76,22 @@ public class DescribeBillingResourceInstanceStatusStatisticRequest extends Abstr
         this.TiProjectId = TiProjectId;
     }
 
+    /**
+     * Get 是否用在现实历史节点 
+     * @return HistoryInstances 是否用在现实历史节点
+     */
+    public Boolean getHistoryInstances() {
+        return this.HistoryInstances;
+    }
+
+    /**
+     * Set 是否用在现实历史节点
+     * @param HistoryInstances 是否用在现实历史节点
+     */
+    public void setHistoryInstances(Boolean HistoryInstances) {
+        this.HistoryInstances = HistoryInstances;
+    }
+
     public DescribeBillingResourceInstanceStatusStatisticRequest() {
     }
 
@@ -83,6 +106,9 @@ public class DescribeBillingResourceInstanceStatusStatisticRequest extends Abstr
         if (source.TiProjectId != null) {
             this.TiProjectId = new String(source.TiProjectId);
         }
+        if (source.HistoryInstances != null) {
+            this.HistoryInstances = new Boolean(source.HistoryInstances);
+        }
     }
 
 
@@ -92,6 +118,7 @@ public class DescribeBillingResourceInstanceStatusStatisticRequest extends Abstr
     public void toMap(HashMap<String, String> map, String prefix) {
         this.setParamSimple(map, prefix + "ResourceGroupId", this.ResourceGroupId);
         this.setParamSimple(map, prefix + "TiProjectId", this.TiProjectId);
+        this.setParamSimple(map, prefix + "HistoryInstances", this.HistoryInstances);
 
     }
 }

@@ -24,7 +24,7 @@ import java.util.HashMap;
 public class DescribeCosActionListResponse extends AbstractModel {
 
     /**
-    * 列表
+    * <p>列表</p>
     */
     @SerializedName("Data")
     @Expose
@@ -38,16 +38,16 @@ public class DescribeCosActionListResponse extends AbstractModel {
     private String RequestId;
 
     /**
-     * Get 列表 
-     * @return Data 列表
+     * Get <p>列表</p> 
+     * @return Data <p>列表</p>
      */
     public CosActionInfo [] getData() {
         return this.Data;
     }
 
     /**
-     * Set 列表
-     * @param Data 列表
+     * Set <p>列表</p>
+     * @param Data <p>列表</p>
      */
     public void setData(CosActionInfo [] Data) {
         this.Data = Data;

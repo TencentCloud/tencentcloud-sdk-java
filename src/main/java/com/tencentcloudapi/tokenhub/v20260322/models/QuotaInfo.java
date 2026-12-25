@@ -24,164 +24,187 @@ import java.util.HashMap;
 public class QuotaInfo extends AbstractModel {
 
     /**
-    * 限额包 ID。
+    * <p>限额包 ID。</p>
     */
     @SerializedName("PkgId")
     @Expose
     private String PkgId;
 
     /**
-    * 限额包状态。取值：1（正常）、3（已耗尽）、4（已销毁）。
+    * <p>限额包状态。取值：1（正常）、3（已耗尽）、4（已销毁）。</p>
     */
     @SerializedName("Status")
     @Expose
     private Long Status;
 
     /**
-    * 限额周期。取值：d（按日）、m（按月）、lifetime（总额度，不重置）。
+    * <p>限额周期。取值：d（按日）、m（按月）、lifetime（总额度，不重置）。</p>
     */
     @SerializedName("CycleUnit")
     @Expose
     private String CycleUnit;
 
     /**
-    * 维度当期限额总量（Token 数）。使用字符串避免大数精度丢失。
+    * <p>维度当期限额总量（Token 数）。使用字符串避免大数精度丢失。</p>
     */
     @SerializedName("CycleCredits")
     @Expose
     private String CycleCredits;
 
     /**
-    * 维度当期已使用量（Token 数）。使用字符串避免大数精度丢失。
+    * <p>维度当期已使用量（Token 数）。使用字符串避免大数精度丢失。</p>
     */
     @SerializedName("CycleUsed")
     @Expose
     private String CycleUsed;
 
     /**
-    * 限额生效起始时间。
+    * <p>限额生效起始时间。</p>
     */
     @SerializedName("StartTime")
     @Expose
     private String StartTime;
 
     /**
-    * 限额过期时间。
+    * <p>限额过期时间。</p>
     */
     @SerializedName("ExpireTime")
     @Expose
     private String ExpireTime;
 
     /**
-     * Get 限额包 ID。 
-     * @return PkgId 限额包 ID。
+    * <p>月度重置日，1–31；仅月度周期返回。</p>
+    */
+    @SerializedName("MonthStartDay")
+    @Expose
+    private Long MonthStartDay;
+
+    /**
+     * Get <p>限额包 ID。</p> 
+     * @return PkgId <p>限额包 ID。</p>
      */
     public String getPkgId() {
         return this.PkgId;
     }
 
     /**
-     * Set 限额包 ID。
-     * @param PkgId 限额包 ID。
+     * Set <p>限额包 ID。</p>
+     * @param PkgId <p>限额包 ID。</p>
      */
     public void setPkgId(String PkgId) {
         this.PkgId = PkgId;
     }
 
     /**
-     * Get 限额包状态。取值：1（正常）、3（已耗尽）、4（已销毁）。 
-     * @return Status 限额包状态。取值：1（正常）、3（已耗尽）、4（已销毁）。
+     * Get <p>限额包状态。取值：1（正常）、3（已耗尽）、4（已销毁）。</p> 
+     * @return Status <p>限额包状态。取值：1（正常）、3（已耗尽）、4（已销毁）。</p>
      */
     public Long getStatus() {
         return this.Status;
     }
 
     /**
-     * Set 限额包状态。取值：1（正常）、3（已耗尽）、4（已销毁）。
-     * @param Status 限额包状态。取值：1（正常）、3（已耗尽）、4（已销毁）。
+     * Set <p>限额包状态。取值：1（正常）、3（已耗尽）、4（已销毁）。</p>
+     * @param Status <p>限额包状态。取值：1（正常）、3（已耗尽）、4（已销毁）。</p>
      */
     public void setStatus(Long Status) {
         this.Status = Status;
     }
 
     /**
-     * Get 限额周期。取值：d（按日）、m（按月）、lifetime（总额度，不重置）。 
-     * @return CycleUnit 限额周期。取值：d（按日）、m（按月）、lifetime（总额度，不重置）。
+     * Get <p>限额周期。取值：d（按日）、m（按月）、lifetime（总额度，不重置）。</p> 
+     * @return CycleUnit <p>限额周期。取值：d（按日）、m（按月）、lifetime（总额度，不重置）。</p>
      */
     public String getCycleUnit() {
         return this.CycleUnit;
     }
 
     /**
-     * Set 限额周期。取值：d（按日）、m（按月）、lifetime（总额度，不重置）。
-     * @param CycleUnit 限额周期。取值：d（按日）、m（按月）、lifetime（总额度，不重置）。
+     * Set <p>限额周期。取值：d（按日）、m（按月）、lifetime（总额度，不重置）。</p>
+     * @param CycleUnit <p>限额周期。取值：d（按日）、m（按月）、lifetime（总额度，不重置）。</p>
      */
     public void setCycleUnit(String CycleUnit) {
         this.CycleUnit = CycleUnit;
     }
 
     /**
-     * Get 维度当期限额总量（Token 数）。使用字符串避免大数精度丢失。 
-     * @return CycleCredits 维度当期限额总量（Token 数）。使用字符串避免大数精度丢失。
+     * Get <p>维度当期限额总量（Token 数）。使用字符串避免大数精度丢失。</p> 
+     * @return CycleCredits <p>维度当期限额总量（Token 数）。使用字符串避免大数精度丢失。</p>
      */
     public String getCycleCredits() {
         return this.CycleCredits;
     }
 
     /**
-     * Set 维度当期限额总量（Token 数）。使用字符串避免大数精度丢失。
-     * @param CycleCredits 维度当期限额总量（Token 数）。使用字符串避免大数精度丢失。
+     * Set <p>维度当期限额总量（Token 数）。使用字符串避免大数精度丢失。</p>
+     * @param CycleCredits <p>维度当期限额总量（Token 数）。使用字符串避免大数精度丢失。</p>
      */
     public void setCycleCredits(String CycleCredits) {
         this.CycleCredits = CycleCredits;
     }
 
     /**
-     * Get 维度当期已使用量（Token 数）。使用字符串避免大数精度丢失。 
-     * @return CycleUsed 维度当期已使用量（Token 数）。使用字符串避免大数精度丢失。
+     * Get <p>维度当期已使用量（Token 数）。使用字符串避免大数精度丢失。</p> 
+     * @return CycleUsed <p>维度当期已使用量（Token 数）。使用字符串避免大数精度丢失。</p>
      */
     public String getCycleUsed() {
         return this.CycleUsed;
     }
 
     /**
-     * Set 维度当期已使用量（Token 数）。使用字符串避免大数精度丢失。
-     * @param CycleUsed 维度当期已使用量（Token 数）。使用字符串避免大数精度丢失。
+     * Set <p>维度当期已使用量（Token 数）。使用字符串避免大数精度丢失。</p>
+     * @param CycleUsed <p>维度当期已使用量（Token 数）。使用字符串避免大数精度丢失。</p>
      */
     public void setCycleUsed(String CycleUsed) {
         this.CycleUsed = CycleUsed;
     }
 
     /**
-     * Get 限额生效起始时间。 
-     * @return StartTime 限额生效起始时间。
+     * Get <p>限额生效起始时间。</p> 
+     * @return StartTime <p>限额生效起始时间。</p>
      */
     public String getStartTime() {
         return this.StartTime;
     }
 
     /**
-     * Set 限额生效起始时间。
-     * @param StartTime 限额生效起始时间。
+     * Set <p>限额生效起始时间。</p>
+     * @param StartTime <p>限额生效起始时间。</p>
      */
     public void setStartTime(String StartTime) {
         this.StartTime = StartTime;
     }
 
     /**
-     * Get 限额过期时间。 
-     * @return ExpireTime 限额过期时间。
+     * Get <p>限额过期时间。</p> 
+     * @return ExpireTime <p>限额过期时间。</p>
      */
     public String getExpireTime() {
         return this.ExpireTime;
     }
 
     /**
-     * Set 限额过期时间。
-     * @param ExpireTime 限额过期时间。
+     * Set <p>限额过期时间。</p>
+     * @param ExpireTime <p>限额过期时间。</p>
      */
     public void setExpireTime(String ExpireTime) {
         this.ExpireTime = ExpireTime;
+    }
+
+    /**
+     * Get <p>月度重置日，1–31；仅月度周期返回。</p> 
+     * @return MonthStartDay <p>月度重置日，1–31；仅月度周期返回。</p>
+     */
+    public Long getMonthStartDay() {
+        return this.MonthStartDay;
+    }
+
+    /**
+     * Set <p>月度重置日，1–31；仅月度周期返回。</p>
+     * @param MonthStartDay <p>月度重置日，1–31；仅月度周期返回。</p>
+     */
+    public void setMonthStartDay(Long MonthStartDay) {
+        this.MonthStartDay = MonthStartDay;
     }
 
     public QuotaInfo() {
@@ -213,6 +236,9 @@ public class QuotaInfo extends AbstractModel {
         if (source.ExpireTime != null) {
             this.ExpireTime = new String(source.ExpireTime);
         }
+        if (source.MonthStartDay != null) {
+            this.MonthStartDay = new Long(source.MonthStartDay);
+        }
     }
 
 
@@ -227,6 +253,7 @@ public class QuotaInfo extends AbstractModel {
         this.setParamSimple(map, prefix + "CycleUsed", this.CycleUsed);
         this.setParamSimple(map, prefix + "StartTime", this.StartTime);
         this.setParamSimple(map, prefix + "ExpireTime", this.ExpireTime);
+        this.setParamSimple(map, prefix + "MonthStartDay", this.MonthStartDay);
 
     }
 }

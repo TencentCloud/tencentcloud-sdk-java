@@ -24,161 +24,161 @@ import java.util.HashMap;
 public class AddressInfo extends AbstractModel {
 
     /**
-    * 地址的资源id标识。
+    * <p>地址的资源id标识。</p>
     */
     @SerializedName("ResourceId")
     @Expose
     private String ResourceId;
 
     /**
-    * 地址所在的vpc。
+    * <p>地址所在的vpc。</p>
     */
     @SerializedName("UniqVpcId")
     @Expose
     private String UniqVpcId;
 
     /**
-    * 地址所在的子网。
+    * <p>地址所在的子网。</p>
     */
     @SerializedName("UniqSubnetId")
     @Expose
     private String UniqSubnetId;
 
     /**
-    * 地址的vip。
+    * <p>地址的vip。</p>
     */
     @SerializedName("Vip")
     @Expose
     private String Vip;
 
     /**
-    * 地址的端口。
+    * <p>地址的端口。</p>
     */
     @SerializedName("VPort")
     @Expose
     private Long VPort;
 
     /**
-    * 外网地址域名。
+    * <p>外网地址域名。</p>
     */
     @SerializedName("WanDomain")
     @Expose
     private String WanDomain;
 
     /**
-    * 外网地址端口。
+    * <p>外网地址端口。</p>
     */
     @SerializedName("WanPort")
     @Expose
     private Long WanPort;
 
     /**
-     * Get 地址的资源id标识。 
-     * @return ResourceId 地址的资源id标识。
+     * Get <p>地址的资源id标识。</p> 
+     * @return ResourceId <p>地址的资源id标识。</p>
      */
     public String getResourceId() {
         return this.ResourceId;
     }
 
     /**
-     * Set 地址的资源id标识。
-     * @param ResourceId 地址的资源id标识。
+     * Set <p>地址的资源id标识。</p>
+     * @param ResourceId <p>地址的资源id标识。</p>
      */
     public void setResourceId(String ResourceId) {
         this.ResourceId = ResourceId;
     }
 
     /**
-     * Get 地址所在的vpc。 
-     * @return UniqVpcId 地址所在的vpc。
+     * Get <p>地址所在的vpc。</p> 
+     * @return UniqVpcId <p>地址所在的vpc。</p>
      */
     public String getUniqVpcId() {
         return this.UniqVpcId;
     }
 
     /**
-     * Set 地址所在的vpc。
-     * @param UniqVpcId 地址所在的vpc。
+     * Set <p>地址所在的vpc。</p>
+     * @param UniqVpcId <p>地址所在的vpc。</p>
      */
     public void setUniqVpcId(String UniqVpcId) {
         this.UniqVpcId = UniqVpcId;
     }
 
     /**
-     * Get 地址所在的子网。 
-     * @return UniqSubnetId 地址所在的子网。
+     * Get <p>地址所在的子网。</p> 
+     * @return UniqSubnetId <p>地址所在的子网。</p>
      */
     public String getUniqSubnetId() {
         return this.UniqSubnetId;
     }
 
     /**
-     * Set 地址所在的子网。
-     * @param UniqSubnetId 地址所在的子网。
+     * Set <p>地址所在的子网。</p>
+     * @param UniqSubnetId <p>地址所在的子网。</p>
      */
     public void setUniqSubnetId(String UniqSubnetId) {
         this.UniqSubnetId = UniqSubnetId;
     }
 
     /**
-     * Get 地址的vip。 
-     * @return Vip 地址的vip。
+     * Get <p>地址的vip。</p> 
+     * @return Vip <p>地址的vip。</p>
      */
     public String getVip() {
         return this.Vip;
     }
 
     /**
-     * Set 地址的vip。
-     * @param Vip 地址的vip。
+     * Set <p>地址的vip。</p>
+     * @param Vip <p>地址的vip。</p>
      */
     public void setVip(String Vip) {
         this.Vip = Vip;
     }
 
     /**
-     * Get 地址的端口。 
-     * @return VPort 地址的端口。
+     * Get <p>地址的端口。</p> 
+     * @return VPort <p>地址的端口。</p>
      */
     public Long getVPort() {
         return this.VPort;
     }
 
     /**
-     * Set 地址的端口。
-     * @param VPort 地址的端口。
+     * Set <p>地址的端口。</p>
+     * @param VPort <p>地址的端口。</p>
      */
     public void setVPort(Long VPort) {
         this.VPort = VPort;
     }
 
     /**
-     * Get 外网地址域名。 
-     * @return WanDomain 外网地址域名。
+     * Get <p>外网地址域名。</p> 
+     * @return WanDomain <p>外网地址域名。</p>
      */
     public String getWanDomain() {
         return this.WanDomain;
     }
 
     /**
-     * Set 外网地址域名。
-     * @param WanDomain 外网地址域名。
+     * Set <p>外网地址域名。</p>
+     * @param WanDomain <p>外网地址域名。</p>
      */
     public void setWanDomain(String WanDomain) {
         this.WanDomain = WanDomain;
     }
 
     /**
-     * Get 外网地址端口。 
-     * @return WanPort 外网地址端口。
+     * Get <p>外网地址端口。</p> 
+     * @return WanPort <p>外网地址端口。</p>
      */
     public Long getWanPort() {
         return this.WanPort;
     }
 
     /**
-     * Set 外网地址端口。
-     * @param WanPort 外网地址端口。
+     * Set <p>外网地址端口。</p>
+     * @param WanPort <p>外网地址端口。</p>
      */
     public void setWanPort(Long WanPort) {
         this.WanPort = WanPort;

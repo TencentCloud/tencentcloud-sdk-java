@@ -24,11 +24,34 @@ import java.util.HashMap;
 public class DescribeBillingPermissionResourceGroupsResponse extends AbstractModel {
 
     /**
+    * <p>有权限的资源组</p>
+    */
+    @SerializedName("ResourceGroups")
+    @Expose
+    private PermissionResourceGroup [] ResourceGroups;
+
+    /**
     * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
     */
     @SerializedName("RequestId")
     @Expose
     private String RequestId;
+
+    /**
+     * Get <p>有权限的资源组</p> 
+     * @return ResourceGroups <p>有权限的资源组</p>
+     */
+    public PermissionResourceGroup [] getResourceGroups() {
+        return this.ResourceGroups;
+    }
+
+    /**
+     * Set <p>有权限的资源组</p>
+     * @param ResourceGroups <p>有权限的资源组</p>
+     */
+    public void setResourceGroups(PermissionResourceGroup [] ResourceGroups) {
+        this.ResourceGroups = ResourceGroups;
+    }
 
     /**
      * Get 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。 
@@ -54,6 +77,12 @@ public class DescribeBillingPermissionResourceGroupsResponse extends AbstractMod
      *       and any explicit key, i.e Foo, set via .setFoo("value") will be a deep copy.
      */
     public DescribeBillingPermissionResourceGroupsResponse(DescribeBillingPermissionResourceGroupsResponse source) {
+        if (source.ResourceGroups != null) {
+            this.ResourceGroups = new PermissionResourceGroup[source.ResourceGroups.length];
+            for (int i = 0; i < source.ResourceGroups.length; i++) {
+                this.ResourceGroups[i] = new PermissionResourceGroup(source.ResourceGroups[i]);
+            }
+        }
         if (source.RequestId != null) {
             this.RequestId = new String(source.RequestId);
         }
@@ -64,6 +93,7 @@ public class DescribeBillingPermissionResourceGroupsResponse extends AbstractMod
      * Internal implementation, normal users should not use it.
      */
     public void toMap(HashMap<String, String> map, String prefix) {
+        this.setParamArrayObj(map, prefix + "ResourceGroups.", this.ResourceGroups);
         this.setParamSimple(map, prefix + "RequestId", this.RequestId);
 
     }

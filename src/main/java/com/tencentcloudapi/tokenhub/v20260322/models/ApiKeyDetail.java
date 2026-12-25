@@ -24,417 +24,440 @@ import java.util.HashMap;
 public class ApiKeyDetail extends AbstractModel {
 
     /**
-    * API 密钥 ID。
+    * <p>API 密钥 ID。</p>
     */
     @SerializedName("ApiKeyId")
     @Expose
     private String ApiKeyId;
 
     /**
-    * 名称。
+    * <p>名称。</p>
     */
     @SerializedName("Name")
     @Expose
     private String Name;
 
     /**
-    * API 密钥值。接口返回脱敏值
+    * <p>API 密钥值。接口返回脱敏值</p>
     */
     @SerializedName("ApiKey")
     @Expose
     private String ApiKey;
 
     /**
-    * 备注。
+    * <p>备注。</p>
     */
     @SerializedName("Remark")
     @Expose
     private String Remark;
 
     /**
-    * 平台类型。当前支持填值：maas
+    * <p>平台类型。当前支持填值：maas</p>
     */
     @SerializedName("Platform")
     @Expose
     private String Platform;
 
     /**
-    * 主账号。
+    * <p>主账号。</p>
     */
     @SerializedName("Uin")
     @Expose
     private String Uin;
 
     /**
-    * 子账号。
+    * <p>子账号。</p>
     */
     @SerializedName("SubUin")
     @Expose
     private String SubUin;
 
     /**
-    * 状态。取值：enable（启用）、disable（禁用）。
+    * <p>状态。取值：enable（启用）、disable（禁用）。</p>
     */
     @SerializedName("Status")
     @Expose
     private String Status;
 
     /**
-    * 绑定类型。取值：all（全部模型和服务）、model_all_endpoint_custom（全部模型+自定义服务）、model_custom_endpoint_all（自定义模型+全部服务）、model_custom_endpoint_custom（自定义模型+自定义服务）。
+    * <p>绑定类型。取值：all（全部模型和服务）、model_all_endpoint_custom（全部模型+自定义服务）、model_custom_endpoint_all（自定义模型+全部服务）、model_custom_endpoint_custom（自定义模型+自定义服务）。</p>
     */
     @SerializedName("BindType")
     @Expose
     private String BindType;
 
     /**
-    * 创建时间。格式：YYYY-MM-DD HH:mm:ss。
+    * <p>创建时间。格式：YYYY-MM-DD HH:mm:ss。</p>
     */
     @SerializedName("CreateTime")
     @Expose
     private String CreateTime;
 
     /**
-    * 更新时间。格式：YYYY-MM-DD HH:mm:ss。
+    * <p>更新时间。格式：YYYY-MM-DD HH:mm:ss。</p>
     */
     @SerializedName("UpdateTime")
     @Expose
     private String UpdateTime;
 
     /**
-    * 应用 ID。
+    * <p>应用 ID。</p>
     */
     @SerializedName("AppId")
     @Expose
     private String AppId;
 
     /**
-    * 是否可编辑。true 表示可编辑，false 表示不可编辑。
+    * <p>是否可编辑。true 表示可编辑，false 表示不可编辑。</p>
     */
     @SerializedName("Editable")
     @Expose
     private Boolean Editable;
 
     /**
-    * 绑定资源列表，区分 endpoint 和 model 类型。
+    * <p>绑定资源列表，区分 endpoint 和 model 类型。</p>
     */
     @SerializedName("BindingItems")
     @Expose
     private BindingItem [] BindingItems;
 
     /**
-    * IP 白名单列表。支持 IPv4 和 CIDR 格式。空数组表示不限制 IP。
+    * <p>IP 白名单列表。支持 IPv4 和 CIDR 格式。空数组表示不限制 IP。</p>
     */
     @SerializedName("IpWhitelist")
     @Expose
     private String [] IpWhitelist;
 
     /**
-    * 当Platform为maas时该字段为空
+    * <p>当Platform为maas时该字段为空</p>
     */
     @SerializedName("Creator")
     @Expose
     private String Creator;
 
     /**
-    * Token 限额信息多维度列表。未配置限额时不返回该字段。
+    * <p>Token 限额信息多维度列表。未配置限额时不返回该字段。</p>
     */
     @SerializedName("QuotaSet")
     @Expose
     private QuotaInfo [] QuotaSet;
 
     /**
-    * Token 限额状态。空字符串表示未配置任何限额包；active 表示已配置且当前可用；inactive 表示已配置但额度耗尽
+    * <p>Token 限额状态。空字符串表示未配置任何限额包；active 表示已配置且当前可用；inactive 表示已配置但额度耗尽</p>
     */
     @SerializedName("QuotaStatus")
     @Expose
     private String QuotaStatus;
 
     /**
-     * Get API 密钥 ID。 
-     * @return ApiKeyId API 密钥 ID。
+    * <p>所属企业空间 ID。</p>
+    */
+    @SerializedName("WorkspaceId")
+    @Expose
+    private String WorkspaceId;
+
+    /**
+     * Get <p>API 密钥 ID。</p> 
+     * @return ApiKeyId <p>API 密钥 ID。</p>
      */
     public String getApiKeyId() {
         return this.ApiKeyId;
     }
 
     /**
-     * Set API 密钥 ID。
-     * @param ApiKeyId API 密钥 ID。
+     * Set <p>API 密钥 ID。</p>
+     * @param ApiKeyId <p>API 密钥 ID。</p>
      */
     public void setApiKeyId(String ApiKeyId) {
         this.ApiKeyId = ApiKeyId;
     }
 
     /**
-     * Get 名称。 
-     * @return Name 名称。
+     * Get <p>名称。</p> 
+     * @return Name <p>名称。</p>
      */
     public String getName() {
         return this.Name;
     }
 
     /**
-     * Set 名称。
-     * @param Name 名称。
+     * Set <p>名称。</p>
+     * @param Name <p>名称。</p>
      */
     public void setName(String Name) {
         this.Name = Name;
     }
 
     /**
-     * Get API 密钥值。接口返回脱敏值 
-     * @return ApiKey API 密钥值。接口返回脱敏值
+     * Get <p>API 密钥值。接口返回脱敏值</p> 
+     * @return ApiKey <p>API 密钥值。接口返回脱敏值</p>
      */
     public String getApiKey() {
         return this.ApiKey;
     }
 
     /**
-     * Set API 密钥值。接口返回脱敏值
-     * @param ApiKey API 密钥值。接口返回脱敏值
+     * Set <p>API 密钥值。接口返回脱敏值</p>
+     * @param ApiKey <p>API 密钥值。接口返回脱敏值</p>
      */
     public void setApiKey(String ApiKey) {
         this.ApiKey = ApiKey;
     }
 
     /**
-     * Get 备注。 
-     * @return Remark 备注。
+     * Get <p>备注。</p> 
+     * @return Remark <p>备注。</p>
      */
     public String getRemark() {
         return this.Remark;
     }
 
     /**
-     * Set 备注。
-     * @param Remark 备注。
+     * Set <p>备注。</p>
+     * @param Remark <p>备注。</p>
      */
     public void setRemark(String Remark) {
         this.Remark = Remark;
     }
 
     /**
-     * Get 平台类型。当前支持填值：maas 
-     * @return Platform 平台类型。当前支持填值：maas
+     * Get <p>平台类型。当前支持填值：maas</p> 
+     * @return Platform <p>平台类型。当前支持填值：maas</p>
      */
     public String getPlatform() {
         return this.Platform;
     }
 
     /**
-     * Set 平台类型。当前支持填值：maas
-     * @param Platform 平台类型。当前支持填值：maas
+     * Set <p>平台类型。当前支持填值：maas</p>
+     * @param Platform <p>平台类型。当前支持填值：maas</p>
      */
     public void setPlatform(String Platform) {
         this.Platform = Platform;
     }
 
     /**
-     * Get 主账号。 
-     * @return Uin 主账号。
+     * Get <p>主账号。</p> 
+     * @return Uin <p>主账号。</p>
      */
     public String getUin() {
         return this.Uin;
     }
 
     /**
-     * Set 主账号。
-     * @param Uin 主账号。
+     * Set <p>主账号。</p>
+     * @param Uin <p>主账号。</p>
      */
     public void setUin(String Uin) {
         this.Uin = Uin;
     }
 
     /**
-     * Get 子账号。 
-     * @return SubUin 子账号。
+     * Get <p>子账号。</p> 
+     * @return SubUin <p>子账号。</p>
      */
     public String getSubUin() {
         return this.SubUin;
     }
 
     /**
-     * Set 子账号。
-     * @param SubUin 子账号。
+     * Set <p>子账号。</p>
+     * @param SubUin <p>子账号。</p>
      */
     public void setSubUin(String SubUin) {
         this.SubUin = SubUin;
     }
 
     /**
-     * Get 状态。取值：enable（启用）、disable（禁用）。 
-     * @return Status 状态。取值：enable（启用）、disable（禁用）。
+     * Get <p>状态。取值：enable（启用）、disable（禁用）。</p> 
+     * @return Status <p>状态。取值：enable（启用）、disable（禁用）。</p>
      */
     public String getStatus() {
         return this.Status;
     }
 
     /**
-     * Set 状态。取值：enable（启用）、disable（禁用）。
-     * @param Status 状态。取值：enable（启用）、disable（禁用）。
+     * Set <p>状态。取值：enable（启用）、disable（禁用）。</p>
+     * @param Status <p>状态。取值：enable（启用）、disable（禁用）。</p>
      */
     public void setStatus(String Status) {
         this.Status = Status;
     }
 
     /**
-     * Get 绑定类型。取值：all（全部模型和服务）、model_all_endpoint_custom（全部模型+自定义服务）、model_custom_endpoint_all（自定义模型+全部服务）、model_custom_endpoint_custom（自定义模型+自定义服务）。 
-     * @return BindType 绑定类型。取值：all（全部模型和服务）、model_all_endpoint_custom（全部模型+自定义服务）、model_custom_endpoint_all（自定义模型+全部服务）、model_custom_endpoint_custom（自定义模型+自定义服务）。
+     * Get <p>绑定类型。取值：all（全部模型和服务）、model_all_endpoint_custom（全部模型+自定义服务）、model_custom_endpoint_all（自定义模型+全部服务）、model_custom_endpoint_custom（自定义模型+自定义服务）。</p> 
+     * @return BindType <p>绑定类型。取值：all（全部模型和服务）、model_all_endpoint_custom（全部模型+自定义服务）、model_custom_endpoint_all（自定义模型+全部服务）、model_custom_endpoint_custom（自定义模型+自定义服务）。</p>
      */
     public String getBindType() {
         return this.BindType;
     }
 
     /**
-     * Set 绑定类型。取值：all（全部模型和服务）、model_all_endpoint_custom（全部模型+自定义服务）、model_custom_endpoint_all（自定义模型+全部服务）、model_custom_endpoint_custom（自定义模型+自定义服务）。
-     * @param BindType 绑定类型。取值：all（全部模型和服务）、model_all_endpoint_custom（全部模型+自定义服务）、model_custom_endpoint_all（自定义模型+全部服务）、model_custom_endpoint_custom（自定义模型+自定义服务）。
+     * Set <p>绑定类型。取值：all（全部模型和服务）、model_all_endpoint_custom（全部模型+自定义服务）、model_custom_endpoint_all（自定义模型+全部服务）、model_custom_endpoint_custom（自定义模型+自定义服务）。</p>
+     * @param BindType <p>绑定类型。取值：all（全部模型和服务）、model_all_endpoint_custom（全部模型+自定义服务）、model_custom_endpoint_all（自定义模型+全部服务）、model_custom_endpoint_custom（自定义模型+自定义服务）。</p>
      */
     public void setBindType(String BindType) {
         this.BindType = BindType;
     }
 
     /**
-     * Get 创建时间。格式：YYYY-MM-DD HH:mm:ss。 
-     * @return CreateTime 创建时间。格式：YYYY-MM-DD HH:mm:ss。
+     * Get <p>创建时间。格式：YYYY-MM-DD HH:mm:ss。</p> 
+     * @return CreateTime <p>创建时间。格式：YYYY-MM-DD HH:mm:ss。</p>
      */
     public String getCreateTime() {
         return this.CreateTime;
     }
 
     /**
-     * Set 创建时间。格式：YYYY-MM-DD HH:mm:ss。
-     * @param CreateTime 创建时间。格式：YYYY-MM-DD HH:mm:ss。
+     * Set <p>创建时间。格式：YYYY-MM-DD HH:mm:ss。</p>
+     * @param CreateTime <p>创建时间。格式：YYYY-MM-DD HH:mm:ss。</p>
      */
     public void setCreateTime(String CreateTime) {
         this.CreateTime = CreateTime;
     }
 
     /**
-     * Get 更新时间。格式：YYYY-MM-DD HH:mm:ss。 
-     * @return UpdateTime 更新时间。格式：YYYY-MM-DD HH:mm:ss。
+     * Get <p>更新时间。格式：YYYY-MM-DD HH:mm:ss。</p> 
+     * @return UpdateTime <p>更新时间。格式：YYYY-MM-DD HH:mm:ss。</p>
      */
     public String getUpdateTime() {
         return this.UpdateTime;
     }
 
     /**
-     * Set 更新时间。格式：YYYY-MM-DD HH:mm:ss。
-     * @param UpdateTime 更新时间。格式：YYYY-MM-DD HH:mm:ss。
+     * Set <p>更新时间。格式：YYYY-MM-DD HH:mm:ss。</p>
+     * @param UpdateTime <p>更新时间。格式：YYYY-MM-DD HH:mm:ss。</p>
      */
     public void setUpdateTime(String UpdateTime) {
         this.UpdateTime = UpdateTime;
     }
 
     /**
-     * Get 应用 ID。 
-     * @return AppId 应用 ID。
+     * Get <p>应用 ID。</p> 
+     * @return AppId <p>应用 ID。</p>
      */
     public String getAppId() {
         return this.AppId;
     }
 
     /**
-     * Set 应用 ID。
-     * @param AppId 应用 ID。
+     * Set <p>应用 ID。</p>
+     * @param AppId <p>应用 ID。</p>
      */
     public void setAppId(String AppId) {
         this.AppId = AppId;
     }
 
     /**
-     * Get 是否可编辑。true 表示可编辑，false 表示不可编辑。 
-     * @return Editable 是否可编辑。true 表示可编辑，false 表示不可编辑。
+     * Get <p>是否可编辑。true 表示可编辑，false 表示不可编辑。</p> 
+     * @return Editable <p>是否可编辑。true 表示可编辑，false 表示不可编辑。</p>
      */
     public Boolean getEditable() {
         return this.Editable;
     }
 
     /**
-     * Set 是否可编辑。true 表示可编辑，false 表示不可编辑。
-     * @param Editable 是否可编辑。true 表示可编辑，false 表示不可编辑。
+     * Set <p>是否可编辑。true 表示可编辑，false 表示不可编辑。</p>
+     * @param Editable <p>是否可编辑。true 表示可编辑，false 表示不可编辑。</p>
      */
     public void setEditable(Boolean Editable) {
         this.Editable = Editable;
     }
 
     /**
-     * Get 绑定资源列表，区分 endpoint 和 model 类型。 
-     * @return BindingItems 绑定资源列表，区分 endpoint 和 model 类型。
+     * Get <p>绑定资源列表，区分 endpoint 和 model 类型。</p> 
+     * @return BindingItems <p>绑定资源列表，区分 endpoint 和 model 类型。</p>
      */
     public BindingItem [] getBindingItems() {
         return this.BindingItems;
     }
 
     /**
-     * Set 绑定资源列表，区分 endpoint 和 model 类型。
-     * @param BindingItems 绑定资源列表，区分 endpoint 和 model 类型。
+     * Set <p>绑定资源列表，区分 endpoint 和 model 类型。</p>
+     * @param BindingItems <p>绑定资源列表，区分 endpoint 和 model 类型。</p>
      */
     public void setBindingItems(BindingItem [] BindingItems) {
         this.BindingItems = BindingItems;
     }
 
     /**
-     * Get IP 白名单列表。支持 IPv4 和 CIDR 格式。空数组表示不限制 IP。 
-     * @return IpWhitelist IP 白名单列表。支持 IPv4 和 CIDR 格式。空数组表示不限制 IP。
+     * Get <p>IP 白名单列表。支持 IPv4 和 CIDR 格式。空数组表示不限制 IP。</p> 
+     * @return IpWhitelist <p>IP 白名单列表。支持 IPv4 和 CIDR 格式。空数组表示不限制 IP。</p>
      */
     public String [] getIpWhitelist() {
         return this.IpWhitelist;
     }
 
     /**
-     * Set IP 白名单列表。支持 IPv4 和 CIDR 格式。空数组表示不限制 IP。
-     * @param IpWhitelist IP 白名单列表。支持 IPv4 和 CIDR 格式。空数组表示不限制 IP。
+     * Set <p>IP 白名单列表。支持 IPv4 和 CIDR 格式。空数组表示不限制 IP。</p>
+     * @param IpWhitelist <p>IP 白名单列表。支持 IPv4 和 CIDR 格式。空数组表示不限制 IP。</p>
      */
     public void setIpWhitelist(String [] IpWhitelist) {
         this.IpWhitelist = IpWhitelist;
     }
 
     /**
-     * Get 当Platform为maas时该字段为空 
-     * @return Creator 当Platform为maas时该字段为空
+     * Get <p>当Platform为maas时该字段为空</p> 
+     * @return Creator <p>当Platform为maas时该字段为空</p>
      */
     public String getCreator() {
         return this.Creator;
     }
 
     /**
-     * Set 当Platform为maas时该字段为空
-     * @param Creator 当Platform为maas时该字段为空
+     * Set <p>当Platform为maas时该字段为空</p>
+     * @param Creator <p>当Platform为maas时该字段为空</p>
      */
     public void setCreator(String Creator) {
         this.Creator = Creator;
     }
 
     /**
-     * Get Token 限额信息多维度列表。未配置限额时不返回该字段。 
-     * @return QuotaSet Token 限额信息多维度列表。未配置限额时不返回该字段。
+     * Get <p>Token 限额信息多维度列表。未配置限额时不返回该字段。</p> 
+     * @return QuotaSet <p>Token 限额信息多维度列表。未配置限额时不返回该字段。</p>
      */
     public QuotaInfo [] getQuotaSet() {
         return this.QuotaSet;
     }
 
     /**
-     * Set Token 限额信息多维度列表。未配置限额时不返回该字段。
-     * @param QuotaSet Token 限额信息多维度列表。未配置限额时不返回该字段。
+     * Set <p>Token 限额信息多维度列表。未配置限额时不返回该字段。</p>
+     * @param QuotaSet <p>Token 限额信息多维度列表。未配置限额时不返回该字段。</p>
      */
     public void setQuotaSet(QuotaInfo [] QuotaSet) {
         this.QuotaSet = QuotaSet;
     }
 
     /**
-     * Get Token 限额状态。空字符串表示未配置任何限额包；active 表示已配置且当前可用；inactive 表示已配置但额度耗尽 
-     * @return QuotaStatus Token 限额状态。空字符串表示未配置任何限额包；active 表示已配置且当前可用；inactive 表示已配置但额度耗尽
+     * Get <p>Token 限额状态。空字符串表示未配置任何限额包；active 表示已配置且当前可用；inactive 表示已配置但额度耗尽</p> 
+     * @return QuotaStatus <p>Token 限额状态。空字符串表示未配置任何限额包；active 表示已配置且当前可用；inactive 表示已配置但额度耗尽</p>
      */
     public String getQuotaStatus() {
         return this.QuotaStatus;
     }
 
     /**
-     * Set Token 限额状态。空字符串表示未配置任何限额包；active 表示已配置且当前可用；inactive 表示已配置但额度耗尽
-     * @param QuotaStatus Token 限额状态。空字符串表示未配置任何限额包；active 表示已配置且当前可用；inactive 表示已配置但额度耗尽
+     * Set <p>Token 限额状态。空字符串表示未配置任何限额包；active 表示已配置且当前可用；inactive 表示已配置但额度耗尽</p>
+     * @param QuotaStatus <p>Token 限额状态。空字符串表示未配置任何限额包；active 表示已配置且当前可用；inactive 表示已配置但额度耗尽</p>
      */
     public void setQuotaStatus(String QuotaStatus) {
         this.QuotaStatus = QuotaStatus;
+    }
+
+    /**
+     * Get <p>所属企业空间 ID。</p> 
+     * @return WorkspaceId <p>所属企业空间 ID。</p>
+     */
+    public String getWorkspaceId() {
+        return this.WorkspaceId;
+    }
+
+    /**
+     * Set <p>所属企业空间 ID。</p>
+     * @param WorkspaceId <p>所属企业空间 ID。</p>
+     */
+    public void setWorkspaceId(String WorkspaceId) {
+        this.WorkspaceId = WorkspaceId;
     }
 
     public ApiKeyDetail() {
@@ -508,6 +531,9 @@ public class ApiKeyDetail extends AbstractModel {
         if (source.QuotaStatus != null) {
             this.QuotaStatus = new String(source.QuotaStatus);
         }
+        if (source.WorkspaceId != null) {
+            this.WorkspaceId = new String(source.WorkspaceId);
+        }
     }
 
 
@@ -533,6 +559,7 @@ public class ApiKeyDetail extends AbstractModel {
         this.setParamSimple(map, prefix + "Creator", this.Creator);
         this.setParamArrayObj(map, prefix + "QuotaSet.", this.QuotaSet);
         this.setParamSimple(map, prefix + "QuotaStatus", this.QuotaStatus);
+        this.setParamSimple(map, prefix + "WorkspaceId", this.WorkspaceId);
 
     }
 }

@@ -150,11 +150,25 @@ public class CreateFunctionRequest extends AbstractModel {
     private FunctionEnvironment Environment;
 
     /**
+    * <p>单实例多并发配置。只支持Web函数。</p>
+    */
+    @SerializedName("InstanceConcurrencyConfig")
+    @Expose
+    private InstanceConcurrencyConfig InstanceConcurrencyConfig;
+
+    /**
     * <p>函数初始化超时时间，默认 65s，镜像部署函数默认 90s。</p>
     */
     @SerializedName("InitTimeout")
     @Expose
     private Long InitTimeout;
+
+    /**
+    * <p>HTTP函数配置ProtocolType访问协议，当前协议可配置的参数</p>
+    */
+    @SerializedName("ProtocolParams")
+    @Expose
+    private ProtocolParams ProtocolParams;
 
     /**
     * <p>代码来源，支持ZipFile, Cos, Demo 其中之一</p>
@@ -178,11 +192,25 @@ public class CreateFunctionRequest extends AbstractModel {
     private FunctionLayer [] Layers;
 
     /**
+    * <p>死信队列参数</p>
+    */
+    @SerializedName("DeadLetterConfig")
+    @Expose
+    private DeadLetterConfig DeadLetterConfig;
+
+    /**
     * <p>公网访问配置</p>
     */
     @SerializedName("PublicNetConfig")
     @Expose
     private FunctionPublicNetConfig PublicNetConfig;
+
+    /**
+    * <p>文件系统配置参数，用于云函数挂载文件系统</p>
+    */
+    @SerializedName("CfsConfig")
+    @Expose
+    private CfsConfig CfsConfig;
 
     /**
     * <p>是否开启异步属性，TRUE 为开启，FALSE为关闭</p>
@@ -218,6 +246,13 @@ public class CreateFunctionRequest extends AbstractModel {
     @SerializedName("DnsCache")
     @Expose
     private String DnsCache;
+
+    /**
+    * <p>内网访问配置</p>
+    */
+    @SerializedName("IntranetConfig")
+    @Expose
+    private IntranetConfigIn IntranetConfig;
 
     /**
     * <p>EipConfig固定ip配置</p>
@@ -515,6 +550,22 @@ public class CreateFunctionRequest extends AbstractModel {
     }
 
     /**
+     * Get <p>单实例多并发配置。只支持Web函数。</p> 
+     * @return InstanceConcurrencyConfig <p>单实例多并发配置。只支持Web函数。</p>
+     */
+    public InstanceConcurrencyConfig getInstanceConcurrencyConfig() {
+        return this.InstanceConcurrencyConfig;
+    }
+
+    /**
+     * Set <p>单实例多并发配置。只支持Web函数。</p>
+     * @param InstanceConcurrencyConfig <p>单实例多并发配置。只支持Web函数。</p>
+     */
+    public void setInstanceConcurrencyConfig(InstanceConcurrencyConfig InstanceConcurrencyConfig) {
+        this.InstanceConcurrencyConfig = InstanceConcurrencyConfig;
+    }
+
+    /**
      * Get <p>函数初始化超时时间，默认 65s，镜像部署函数默认 90s。</p> 
      * @return InitTimeout <p>函数初始化超时时间，默认 65s，镜像部署函数默认 90s。</p>
      */
@@ -528,6 +579,22 @@ public class CreateFunctionRequest extends AbstractModel {
      */
     public void setInitTimeout(Long InitTimeout) {
         this.InitTimeout = InitTimeout;
+    }
+
+    /**
+     * Get <p>HTTP函数配置ProtocolType访问协议，当前协议可配置的参数</p> 
+     * @return ProtocolParams <p>HTTP函数配置ProtocolType访问协议，当前协议可配置的参数</p>
+     */
+    public ProtocolParams getProtocolParams() {
+        return this.ProtocolParams;
+    }
+
+    /**
+     * Set <p>HTTP函数配置ProtocolType访问协议，当前协议可配置的参数</p>
+     * @param ProtocolParams <p>HTTP函数配置ProtocolType访问协议，当前协议可配置的参数</p>
+     */
+    public void setProtocolParams(ProtocolParams ProtocolParams) {
+        this.ProtocolParams = ProtocolParams;
     }
 
     /**
@@ -579,6 +646,22 @@ public class CreateFunctionRequest extends AbstractModel {
     }
 
     /**
+     * Get <p>死信队列参数</p> 
+     * @return DeadLetterConfig <p>死信队列参数</p>
+     */
+    public DeadLetterConfig getDeadLetterConfig() {
+        return this.DeadLetterConfig;
+    }
+
+    /**
+     * Set <p>死信队列参数</p>
+     * @param DeadLetterConfig <p>死信队列参数</p>
+     */
+    public void setDeadLetterConfig(DeadLetterConfig DeadLetterConfig) {
+        this.DeadLetterConfig = DeadLetterConfig;
+    }
+
+    /**
      * Get <p>公网访问配置</p> 
      * @return PublicNetConfig <p>公网访问配置</p>
      */
@@ -592,6 +675,22 @@ public class CreateFunctionRequest extends AbstractModel {
      */
     public void setPublicNetConfig(FunctionPublicNetConfig PublicNetConfig) {
         this.PublicNetConfig = PublicNetConfig;
+    }
+
+    /**
+     * Get <p>文件系统配置参数，用于云函数挂载文件系统</p> 
+     * @return CfsConfig <p>文件系统配置参数，用于云函数挂载文件系统</p>
+     */
+    public CfsConfig getCfsConfig() {
+        return this.CfsConfig;
+    }
+
+    /**
+     * Set <p>文件系统配置参数，用于云函数挂载文件系统</p>
+     * @param CfsConfig <p>文件系统配置参数，用于云函数挂载文件系统</p>
+     */
+    public void setCfsConfig(CfsConfig CfsConfig) {
+        this.CfsConfig = CfsConfig;
     }
 
     /**
@@ -675,6 +774,22 @@ public class CreateFunctionRequest extends AbstractModel {
     }
 
     /**
+     * Get <p>内网访问配置</p> 
+     * @return IntranetConfig <p>内网访问配置</p>
+     */
+    public IntranetConfigIn getIntranetConfig() {
+        return this.IntranetConfig;
+    }
+
+    /**
+     * Set <p>内网访问配置</p>
+     * @param IntranetConfig <p>内网访问配置</p>
+     */
+    public void setIntranetConfig(IntranetConfigIn IntranetConfig) {
+        this.IntranetConfig = IntranetConfig;
+    }
+
+    /**
      * Get <p>EipConfig固定ip配置</p> 
      * @return EipConfig <p>EipConfig固定ip配置</p>
      */
@@ -752,8 +867,14 @@ public class CreateFunctionRequest extends AbstractModel {
         if (source.Environment != null) {
             this.Environment = new FunctionEnvironment(source.Environment);
         }
+        if (source.InstanceConcurrencyConfig != null) {
+            this.InstanceConcurrencyConfig = new InstanceConcurrencyConfig(source.InstanceConcurrencyConfig);
+        }
         if (source.InitTimeout != null) {
             this.InitTimeout = new Long(source.InitTimeout);
+        }
+        if (source.ProtocolParams != null) {
+            this.ProtocolParams = new ProtocolParams(source.ProtocolParams);
         }
         if (source.CodeSource != null) {
             this.CodeSource = new String(source.CodeSource);
@@ -767,8 +888,14 @@ public class CreateFunctionRequest extends AbstractModel {
                 this.Layers[i] = new FunctionLayer(source.Layers[i]);
             }
         }
+        if (source.DeadLetterConfig != null) {
+            this.DeadLetterConfig = new DeadLetterConfig(source.DeadLetterConfig);
+        }
         if (source.PublicNetConfig != null) {
             this.PublicNetConfig = new FunctionPublicNetConfig(source.PublicNetConfig);
+        }
+        if (source.CfsConfig != null) {
+            this.CfsConfig = new CfsConfig(source.CfsConfig);
         }
         if (source.AsyncRunEnable != null) {
             this.AsyncRunEnable = new String(source.AsyncRunEnable);
@@ -784,6 +911,9 @@ public class CreateFunctionRequest extends AbstractModel {
         }
         if (source.DnsCache != null) {
             this.DnsCache = new String(source.DnsCache);
+        }
+        if (source.IntranetConfig != null) {
+            this.IntranetConfig = new IntranetConfigIn(source.IntranetConfig);
         }
         if (source.EipConfig != null) {
             this.EipConfig = new FunctionEipConfigFixed(source.EipConfig);
@@ -813,16 +943,21 @@ public class CreateFunctionRequest extends AbstractModel {
         this.setParamSimple(map, prefix + "Type", this.Type);
         this.setParamSimple(map, prefix + "ProtocolType", this.ProtocolType);
         this.setParamObj(map, prefix + "Environment.", this.Environment);
+        this.setParamObj(map, prefix + "InstanceConcurrencyConfig.", this.InstanceConcurrencyConfig);
         this.setParamSimple(map, prefix + "InitTimeout", this.InitTimeout);
+        this.setParamObj(map, prefix + "ProtocolParams.", this.ProtocolParams);
         this.setParamSimple(map, prefix + "CodeSource", this.CodeSource);
         this.setParamObj(map, prefix + "VpcConfig.", this.VpcConfig);
         this.setParamArrayObj(map, prefix + "Layers.", this.Layers);
+        this.setParamObj(map, prefix + "DeadLetterConfig.", this.DeadLetterConfig);
         this.setParamObj(map, prefix + "PublicNetConfig.", this.PublicNetConfig);
+        this.setParamObj(map, prefix + "CfsConfig.", this.CfsConfig);
         this.setParamSimple(map, prefix + "AsyncRunEnable", this.AsyncRunEnable);
         this.setParamSimple(map, prefix + "TraceEnable", this.TraceEnable);
         this.setParamSimple(map, prefix + "AutoCreateClsTopic", this.AutoCreateClsTopic);
         this.setParamSimple(map, prefix + "AutoDeployClsTopicIndex", this.AutoDeployClsTopicIndex);
         this.setParamSimple(map, prefix + "DnsCache", this.DnsCache);
+        this.setParamObj(map, prefix + "IntranetConfig.", this.IntranetConfig);
         this.setParamObj(map, prefix + "EipConfig.", this.EipConfig);
 
     }

@@ -38,6 +38,13 @@ public class DeleteVpcEndPointRequest extends AbstractModel {
     private String IpAddressType;
 
     /**
+    * 忽略删除保护。
+    */
+    @SerializedName("SkipTerminationProtection")
+    @Expose
+    private Boolean SkipTerminationProtection;
+
+    /**
      * Get 终端节点ID。可通过[DescribeVpcEndPoint](https://cloud.tencent.com/document/product/215/54679) 获取。 
      * @return EndPointId 终端节点ID。可通过[DescribeVpcEndPoint](https://cloud.tencent.com/document/product/215/54679) 获取。
      */
@@ -69,6 +76,22 @@ public class DeleteVpcEndPointRequest extends AbstractModel {
         this.IpAddressType = IpAddressType;
     }
 
+    /**
+     * Get 忽略删除保护。 
+     * @return SkipTerminationProtection 忽略删除保护。
+     */
+    public Boolean getSkipTerminationProtection() {
+        return this.SkipTerminationProtection;
+    }
+
+    /**
+     * Set 忽略删除保护。
+     * @param SkipTerminationProtection 忽略删除保护。
+     */
+    public void setSkipTerminationProtection(Boolean SkipTerminationProtection) {
+        this.SkipTerminationProtection = SkipTerminationProtection;
+    }
+
     public DeleteVpcEndPointRequest() {
     }
 
@@ -83,6 +106,9 @@ public class DeleteVpcEndPointRequest extends AbstractModel {
         if (source.IpAddressType != null) {
             this.IpAddressType = new String(source.IpAddressType);
         }
+        if (source.SkipTerminationProtection != null) {
+            this.SkipTerminationProtection = new Boolean(source.SkipTerminationProtection);
+        }
     }
 
 
@@ -92,6 +118,7 @@ public class DeleteVpcEndPointRequest extends AbstractModel {
     public void toMap(HashMap<String, String> map, String prefix) {
         this.setParamSimple(map, prefix + "EndPointId", this.EndPointId);
         this.setParamSimple(map, prefix + "IpAddressType", this.IpAddressType);
+        this.setParamSimple(map, prefix + "SkipTerminationProtection", this.SkipTerminationProtection);
 
     }
 }

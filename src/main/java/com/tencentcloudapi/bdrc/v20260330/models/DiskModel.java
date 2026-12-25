@@ -24,69 +24,69 @@ import java.util.HashMap;
 public class DiskModel extends AbstractModel {
 
     /**
-    * 云盘类型
+    * <p>云盘类型</p>
     */
     @SerializedName("DiskType")
     @Expose
     private String DiskType;
 
     /**
-    * 云盘大小（单位GB，范围 (0, 32000]）
+    * <p>云盘大小（单位GB，范围 (0, 32000]）</p>
     */
     @SerializedName("DiskSize")
     @Expose
     private Long DiskSize;
 
     /**
-    * 是否随实例删除（仅 DataDisks 元素能传）
+    * <p>是否随实例删除（仅 DataDisks 元素能传）</p>
     */
     @SerializedName("DeleteWithInstance")
     @Expose
     private Boolean DeleteWithInstance;
 
     /**
-     * Get 云盘类型 
-     * @return DiskType 云盘类型
+     * Get <p>云盘类型</p> 
+     * @return DiskType <p>云盘类型</p>
      */
     public String getDiskType() {
         return this.DiskType;
     }
 
     /**
-     * Set 云盘类型
-     * @param DiskType 云盘类型
+     * Set <p>云盘类型</p>
+     * @param DiskType <p>云盘类型</p>
      */
     public void setDiskType(String DiskType) {
         this.DiskType = DiskType;
     }
 
     /**
-     * Get 云盘大小（单位GB，范围 (0, 32000]） 
-     * @return DiskSize 云盘大小（单位GB，范围 (0, 32000]）
+     * Get <p>云盘大小（单位GB，范围 (0, 32000]）</p> 
+     * @return DiskSize <p>云盘大小（单位GB，范围 (0, 32000]）</p>
      */
     public Long getDiskSize() {
         return this.DiskSize;
     }
 
     /**
-     * Set 云盘大小（单位GB，范围 (0, 32000]）
-     * @param DiskSize 云盘大小（单位GB，范围 (0, 32000]）
+     * Set <p>云盘大小（单位GB，范围 (0, 32000]）</p>
+     * @param DiskSize <p>云盘大小（单位GB，范围 (0, 32000]）</p>
      */
     public void setDiskSize(Long DiskSize) {
         this.DiskSize = DiskSize;
     }
 
     /**
-     * Get 是否随实例删除（仅 DataDisks 元素能传） 
-     * @return DeleteWithInstance 是否随实例删除（仅 DataDisks 元素能传）
+     * Get <p>是否随实例删除（仅 DataDisks 元素能传）</p> 
+     * @return DeleteWithInstance <p>是否随实例删除（仅 DataDisks 元素能传）</p>
      */
     public Boolean getDeleteWithInstance() {
         return this.DeleteWithInstance;
     }
 
     /**
-     * Set 是否随实例删除（仅 DataDisks 元素能传）
-     * @param DeleteWithInstance 是否随实例删除（仅 DataDisks 元素能传）
+     * Set <p>是否随实例删除（仅 DataDisks 元素能传）</p>
+     * @param DeleteWithInstance <p>是否随实例删除（仅 DataDisks 元素能传）</p>
      */
     public void setDeleteWithInstance(Boolean DeleteWithInstance) {
         this.DeleteWithInstance = DeleteWithInstance;

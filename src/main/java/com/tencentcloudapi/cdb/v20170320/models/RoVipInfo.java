@@ -24,115 +24,115 @@ import java.util.HashMap;
 public class RoVipInfo extends AbstractModel {
 
     /**
-    * 只读vip状态
+    * <p>只读vip状态</p>
     */
     @SerializedName("RoVipStatus")
     @Expose
     private Long RoVipStatus;
 
     /**
-    * 只读vip的子网
+    * <p>只读vip的子网</p>
     */
     @SerializedName("RoSubnetId")
     @Expose
     private Long RoSubnetId;
 
     /**
-    * 只读vip的私有网络
+    * <p>只读vip的私有网络</p>
     */
     @SerializedName("RoVpcId")
     @Expose
     private Long RoVpcId;
 
     /**
-    * 只读vip的端口号
+    * <p>只读vip的端口号</p>
     */
     @SerializedName("RoVport")
     @Expose
     private Long RoVport;
 
     /**
-    * 只读vip
+    * <p>只读vip</p>
     */
     @SerializedName("RoVip")
     @Expose
     private String RoVip;
 
     /**
-     * Get 只读vip状态 
-     * @return RoVipStatus 只读vip状态
+     * Get <p>只读vip状态</p> 
+     * @return RoVipStatus <p>只读vip状态</p>
      */
     public Long getRoVipStatus() {
         return this.RoVipStatus;
     }
 
     /**
-     * Set 只读vip状态
-     * @param RoVipStatus 只读vip状态
+     * Set <p>只读vip状态</p>
+     * @param RoVipStatus <p>只读vip状态</p>
      */
     public void setRoVipStatus(Long RoVipStatus) {
         this.RoVipStatus = RoVipStatus;
     }
 
     /**
-     * Get 只读vip的子网 
-     * @return RoSubnetId 只读vip的子网
+     * Get <p>只读vip的子网</p> 
+     * @return RoSubnetId <p>只读vip的子网</p>
      */
     public Long getRoSubnetId() {
         return this.RoSubnetId;
     }
 
     /**
-     * Set 只读vip的子网
-     * @param RoSubnetId 只读vip的子网
+     * Set <p>只读vip的子网</p>
+     * @param RoSubnetId <p>只读vip的子网</p>
      */
     public void setRoSubnetId(Long RoSubnetId) {
         this.RoSubnetId = RoSubnetId;
     }
 
     /**
-     * Get 只读vip的私有网络 
-     * @return RoVpcId 只读vip的私有网络
+     * Get <p>只读vip的私有网络</p> 
+     * @return RoVpcId <p>只读vip的私有网络</p>
      */
     public Long getRoVpcId() {
         return this.RoVpcId;
     }
 
     /**
-     * Set 只读vip的私有网络
-     * @param RoVpcId 只读vip的私有网络
+     * Set <p>只读vip的私有网络</p>
+     * @param RoVpcId <p>只读vip的私有网络</p>
      */
     public void setRoVpcId(Long RoVpcId) {
         this.RoVpcId = RoVpcId;
     }
 
     /**
-     * Get 只读vip的端口号 
-     * @return RoVport 只读vip的端口号
+     * Get <p>只读vip的端口号</p> 
+     * @return RoVport <p>只读vip的端口号</p>
      */
     public Long getRoVport() {
         return this.RoVport;
     }
 
     /**
-     * Set 只读vip的端口号
-     * @param RoVport 只读vip的端口号
+     * Set <p>只读vip的端口号</p>
+     * @param RoVport <p>只读vip的端口号</p>
      */
     public void setRoVport(Long RoVport) {
         this.RoVport = RoVport;
     }
 
     /**
-     * Get 只读vip 
-     * @return RoVip 只读vip
+     * Get <p>只读vip</p> 
+     * @return RoVip <p>只读vip</p>
      */
     public String getRoVip() {
         return this.RoVip;
     }
 
     /**
-     * Set 只读vip
-     * @param RoVip 只读vip
+     * Set <p>只读vip</p>
+     * @param RoVip <p>只读vip</p>
      */
     public void setRoVip(String RoVip) {
         this.RoVip = RoVip;

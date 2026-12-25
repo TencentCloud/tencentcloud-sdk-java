@@ -24,49 +24,72 @@ import java.util.HashMap;
 public class ModifyCosAuditBucketMonitorStatusRequest extends AbstractModel {
 
     /**
-    * 存储桶集合
+    * <p>存储桶集合</p>
     */
     @SerializedName("BucketNameSet")
     @Expose
     private String [] BucketNameSet;
 
     /**
-    * 0 关闭 1 开启
+    * <p>0 关闭 1 开启</p>
     */
     @SerializedName("MonitorStatus")
     @Expose
     private Long MonitorStatus;
 
     /**
-     * Get 存储桶集合 
-     * @return BucketNameSet 存储桶集合
+    * <p>集团账号的成员id</p>
+    */
+    @SerializedName("MemberId")
+    @Expose
+    private String [] MemberId;
+
+    /**
+     * Get <p>存储桶集合</p> 
+     * @return BucketNameSet <p>存储桶集合</p>
      */
     public String [] getBucketNameSet() {
         return this.BucketNameSet;
     }
 
     /**
-     * Set 存储桶集合
-     * @param BucketNameSet 存储桶集合
+     * Set <p>存储桶集合</p>
+     * @param BucketNameSet <p>存储桶集合</p>
      */
     public void setBucketNameSet(String [] BucketNameSet) {
         this.BucketNameSet = BucketNameSet;
     }
 
     /**
-     * Get 0 关闭 1 开启 
-     * @return MonitorStatus 0 关闭 1 开启
+     * Get <p>0 关闭 1 开启</p> 
+     * @return MonitorStatus <p>0 关闭 1 开启</p>
      */
     public Long getMonitorStatus() {
         return this.MonitorStatus;
     }
 
     /**
-     * Set 0 关闭 1 开启
-     * @param MonitorStatus 0 关闭 1 开启
+     * Set <p>0 关闭 1 开启</p>
+     * @param MonitorStatus <p>0 关闭 1 开启</p>
      */
     public void setMonitorStatus(Long MonitorStatus) {
         this.MonitorStatus = MonitorStatus;
+    }
+
+    /**
+     * Get <p>集团账号的成员id</p> 
+     * @return MemberId <p>集团账号的成员id</p>
+     */
+    public String [] getMemberId() {
+        return this.MemberId;
+    }
+
+    /**
+     * Set <p>集团账号的成员id</p>
+     * @param MemberId <p>集团账号的成员id</p>
+     */
+    public void setMemberId(String [] MemberId) {
+        this.MemberId = MemberId;
     }
 
     public ModifyCosAuditBucketMonitorStatusRequest() {
@@ -86,6 +109,12 @@ public class ModifyCosAuditBucketMonitorStatusRequest extends AbstractModel {
         if (source.MonitorStatus != null) {
             this.MonitorStatus = new Long(source.MonitorStatus);
         }
+        if (source.MemberId != null) {
+            this.MemberId = new String[source.MemberId.length];
+            for (int i = 0; i < source.MemberId.length; i++) {
+                this.MemberId[i] = new String(source.MemberId[i]);
+            }
+        }
     }
 
 
@@ -95,6 +124,7 @@ public class ModifyCosAuditBucketMonitorStatusRequest extends AbstractModel {
     public void toMap(HashMap<String, String> map, String prefix) {
         this.setParamArraySimple(map, prefix + "BucketNameSet.", this.BucketNameSet);
         this.setParamSimple(map, prefix + "MonitorStatus", this.MonitorStatus);
+        this.setParamArraySimple(map, prefix + "MemberId.", this.MemberId);
 
     }
 }

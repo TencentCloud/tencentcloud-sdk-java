@@ -24,11 +24,34 @@ import java.util.HashMap;
 public class DescribeEnvInfoResponse extends AbstractModel {
 
     /**
+    * <p>环境资源详情</p>
+    */
+    @SerializedName("EnvInfo")
+    @Expose
+    private EnvInfoInner EnvInfo;
+
+    /**
     * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
     */
     @SerializedName("RequestId")
     @Expose
     private String RequestId;
+
+    /**
+     * Get <p>环境资源详情</p> 
+     * @return EnvInfo <p>环境资源详情</p>
+     */
+    public EnvInfoInner getEnvInfo() {
+        return this.EnvInfo;
+    }
+
+    /**
+     * Set <p>环境资源详情</p>
+     * @param EnvInfo <p>环境资源详情</p>
+     */
+    public void setEnvInfo(EnvInfoInner EnvInfo) {
+        this.EnvInfo = EnvInfo;
+    }
 
     /**
      * Get 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。 
@@ -54,6 +77,9 @@ public class DescribeEnvInfoResponse extends AbstractModel {
      *       and any explicit key, i.e Foo, set via .setFoo("value") will be a deep copy.
      */
     public DescribeEnvInfoResponse(DescribeEnvInfoResponse source) {
+        if (source.EnvInfo != null) {
+            this.EnvInfo = new EnvInfoInner(source.EnvInfo);
+        }
         if (source.RequestId != null) {
             this.RequestId = new String(source.RequestId);
         }
@@ -64,6 +90,7 @@ public class DescribeEnvInfoResponse extends AbstractModel {
      * Internal implementation, normal users should not use it.
      */
     public void toMap(HashMap<String, String> map, String prefix) {
+        this.setParamObj(map, prefix + "EnvInfo.", this.EnvInfo);
         this.setParamSimple(map, prefix + "RequestId", this.RequestId);
 
     }

@@ -24,49 +24,72 @@ import java.util.HashMap;
 public class ModifyCosMarkInfoRequest extends AbstractModel {
 
     /**
-    * 需要修改的存储桶列表
+    * <p>需要修改的存储桶列表</p>
     */
     @SerializedName("BucketNameSet")
     @Expose
     private CosBucketInfo [] BucketNameSet;
 
     /**
-    * 备注信息
+    * <p>备注信息</p>
     */
     @SerializedName("MarkInfo")
     @Expose
     private String MarkInfo;
 
     /**
-     * Get 需要修改的存储桶列表 
-     * @return BucketNameSet 需要修改的存储桶列表
+    * <p>集团账号的成员id</p>
+    */
+    @SerializedName("MemberId")
+    @Expose
+    private String [] MemberId;
+
+    /**
+     * Get <p>需要修改的存储桶列表</p> 
+     * @return BucketNameSet <p>需要修改的存储桶列表</p>
      */
     public CosBucketInfo [] getBucketNameSet() {
         return this.BucketNameSet;
     }
 
     /**
-     * Set 需要修改的存储桶列表
-     * @param BucketNameSet 需要修改的存储桶列表
+     * Set <p>需要修改的存储桶列表</p>
+     * @param BucketNameSet <p>需要修改的存储桶列表</p>
      */
     public void setBucketNameSet(CosBucketInfo [] BucketNameSet) {
         this.BucketNameSet = BucketNameSet;
     }
 
     /**
-     * Get 备注信息 
-     * @return MarkInfo 备注信息
+     * Get <p>备注信息</p> 
+     * @return MarkInfo <p>备注信息</p>
      */
     public String getMarkInfo() {
         return this.MarkInfo;
     }
 
     /**
-     * Set 备注信息
-     * @param MarkInfo 备注信息
+     * Set <p>备注信息</p>
+     * @param MarkInfo <p>备注信息</p>
      */
     public void setMarkInfo(String MarkInfo) {
         this.MarkInfo = MarkInfo;
+    }
+
+    /**
+     * Get <p>集团账号的成员id</p> 
+     * @return MemberId <p>集团账号的成员id</p>
+     */
+    public String [] getMemberId() {
+        return this.MemberId;
+    }
+
+    /**
+     * Set <p>集团账号的成员id</p>
+     * @param MemberId <p>集团账号的成员id</p>
+     */
+    public void setMemberId(String [] MemberId) {
+        this.MemberId = MemberId;
     }
 
     public ModifyCosMarkInfoRequest() {
@@ -86,6 +109,12 @@ public class ModifyCosMarkInfoRequest extends AbstractModel {
         if (source.MarkInfo != null) {
             this.MarkInfo = new String(source.MarkInfo);
         }
+        if (source.MemberId != null) {
+            this.MemberId = new String[source.MemberId.length];
+            for (int i = 0; i < source.MemberId.length; i++) {
+                this.MemberId[i] = new String(source.MemberId[i]);
+            }
+        }
     }
 
 
@@ -95,6 +124,7 @@ public class ModifyCosMarkInfoRequest extends AbstractModel {
     public void toMap(HashMap<String, String> map, String prefix) {
         this.setParamArrayObj(map, prefix + "BucketNameSet.", this.BucketNameSet);
         this.setParamSimple(map, prefix + "MarkInfo", this.MarkInfo);
+        this.setParamArraySimple(map, prefix + "MemberId.", this.MemberId);
 
     }
 }

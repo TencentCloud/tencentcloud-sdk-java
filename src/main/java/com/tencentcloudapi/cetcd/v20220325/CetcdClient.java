@@ -83,6 +83,28 @@ public class CetcdClient extends AbstractClient{
     }
 
     /**
+     *删除etcd快照
+     * @param req DeleteEtcdSnapshotRequest
+     * @return DeleteEtcdSnapshotResponse
+     * @throws TencentCloudSDKException
+     */
+    public DeleteEtcdSnapshotResponse DeleteEtcdSnapshot(DeleteEtcdSnapshotRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DeleteEtcdSnapshot", DeleteEtcdSnapshotResponse.class);
+    }
+
+    /**
+     *删除etcd快照策略
+     * @param req DeleteEtcdSnapshotPolicyRequest
+     * @return DeleteEtcdSnapshotPolicyResponse
+     * @throws TencentCloudSDKException
+     */
+    public DeleteEtcdSnapshotPolicyResponse DeleteEtcdSnapshotPolicy(DeleteEtcdSnapshotPolicyRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DeleteEtcdSnapshotPolicy", DeleteEtcdSnapshotPolicyResponse.class);
+    }
+
+    /**
      *查看etcd可用版本
      * @param req DescribeEtcdAvailableVersionsRequest
      * @return DescribeEtcdAvailableVersionsResponse

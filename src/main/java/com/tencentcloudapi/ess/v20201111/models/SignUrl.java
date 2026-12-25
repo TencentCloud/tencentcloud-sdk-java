@@ -24,79 +24,69 @@ import java.util.HashMap;
 public class SignUrl extends AbstractModel {
 
     /**
-    * 跳转至电子签名小程序签署的链接地址。
-适用于客户端APP及小程序直接唤起电子签名小程序。
+    * <p>跳转至电子签名小程序签署的链接地址。<br>适用于客户端APP及小程序直接唤起电子签名小程序。</p>
     */
     @SerializedName("AppSignUrl")
     @Expose
     private String AppSignUrl;
 
     /**
-    * 签署链接有效时间，格式类似"2022-08-05 15:55:01"
+    * <p>签署链接有效时间，格式类似&quot;2022-08-05 15:55:01&quot;</p>
     */
     @SerializedName("EffectiveTime")
     @Expose
     private String EffectiveTime;
 
     /**
-    * 跳转至电子签名小程序签署的链接地址，格式类似于https://essurl.cn/xxx。
-打开此链接将会展示H5中间页面，随后唤起电子签名小程序以进行合同签署。
+    * <p>跳转至电子签名小程序签署的链接地址，格式类似于https://res.ess.tencent.cn/xxxxx。<br>打开此链接将会展示H5中间页面，随后唤起电子签名小程序以进行合同签署。</p>
     */
     @SerializedName("HttpSignUrl")
     @Expose
     private String HttpSignUrl;
 
     /**
-     * Get 跳转至电子签名小程序签署的链接地址。
-适用于客户端APP及小程序直接唤起电子签名小程序。 
-     * @return AppSignUrl 跳转至电子签名小程序签署的链接地址。
-适用于客户端APP及小程序直接唤起电子签名小程序。
+     * Get <p>跳转至电子签名小程序签署的链接地址。<br>适用于客户端APP及小程序直接唤起电子签名小程序。</p> 
+     * @return AppSignUrl <p>跳转至电子签名小程序签署的链接地址。<br>适用于客户端APP及小程序直接唤起电子签名小程序。</p>
      */
     public String getAppSignUrl() {
         return this.AppSignUrl;
     }
 
     /**
-     * Set 跳转至电子签名小程序签署的链接地址。
-适用于客户端APP及小程序直接唤起电子签名小程序。
-     * @param AppSignUrl 跳转至电子签名小程序签署的链接地址。
-适用于客户端APP及小程序直接唤起电子签名小程序。
+     * Set <p>跳转至电子签名小程序签署的链接地址。<br>适用于客户端APP及小程序直接唤起电子签名小程序。</p>
+     * @param AppSignUrl <p>跳转至电子签名小程序签署的链接地址。<br>适用于客户端APP及小程序直接唤起电子签名小程序。</p>
      */
     public void setAppSignUrl(String AppSignUrl) {
         this.AppSignUrl = AppSignUrl;
     }
 
     /**
-     * Get 签署链接有效时间，格式类似"2022-08-05 15:55:01" 
-     * @return EffectiveTime 签署链接有效时间，格式类似"2022-08-05 15:55:01"
+     * Get <p>签署链接有效时间，格式类似&quot;2022-08-05 15:55:01&quot;</p> 
+     * @return EffectiveTime <p>签署链接有效时间，格式类似&quot;2022-08-05 15:55:01&quot;</p>
      */
     public String getEffectiveTime() {
         return this.EffectiveTime;
     }
 
     /**
-     * Set 签署链接有效时间，格式类似"2022-08-05 15:55:01"
-     * @param EffectiveTime 签署链接有效时间，格式类似"2022-08-05 15:55:01"
+     * Set <p>签署链接有效时间，格式类似&quot;2022-08-05 15:55:01&quot;</p>
+     * @param EffectiveTime <p>签署链接有效时间，格式类似&quot;2022-08-05 15:55:01&quot;</p>
      */
     public void setEffectiveTime(String EffectiveTime) {
         this.EffectiveTime = EffectiveTime;
     }
 
     /**
-     * Get 跳转至电子签名小程序签署的链接地址，格式类似于https://essurl.cn/xxx。
-打开此链接将会展示H5中间页面，随后唤起电子签名小程序以进行合同签署。 
-     * @return HttpSignUrl 跳转至电子签名小程序签署的链接地址，格式类似于https://essurl.cn/xxx。
-打开此链接将会展示H5中间页面，随后唤起电子签名小程序以进行合同签署。
+     * Get <p>跳转至电子签名小程序签署的链接地址，格式类似于https://res.ess.tencent.cn/xxxxx。<br>打开此链接将会展示H5中间页面，随后唤起电子签名小程序以进行合同签署。</p> 
+     * @return HttpSignUrl <p>跳转至电子签名小程序签署的链接地址，格式类似于https://res.ess.tencent.cn/xxxxx。<br>打开此链接将会展示H5中间页面，随后唤起电子签名小程序以进行合同签署。</p>
      */
     public String getHttpSignUrl() {
         return this.HttpSignUrl;
     }
 
     /**
-     * Set 跳转至电子签名小程序签署的链接地址，格式类似于https://essurl.cn/xxx。
-打开此链接将会展示H5中间页面，随后唤起电子签名小程序以进行合同签署。
-     * @param HttpSignUrl 跳转至电子签名小程序签署的链接地址，格式类似于https://essurl.cn/xxx。
-打开此链接将会展示H5中间页面，随后唤起电子签名小程序以进行合同签署。
+     * Set <p>跳转至电子签名小程序签署的链接地址，格式类似于https://res.ess.tencent.cn/xxxxx。<br>打开此链接将会展示H5中间页面，随后唤起电子签名小程序以进行合同签署。</p>
+     * @param HttpSignUrl <p>跳转至电子签名小程序签署的链接地址，格式类似于https://res.ess.tencent.cn/xxxxx。<br>打开此链接将会展示H5中间页面，随后唤起电子签名小程序以进行合同签署。</p>
      */
     public void setHttpSignUrl(String HttpSignUrl) {
         this.HttpSignUrl = HttpSignUrl;

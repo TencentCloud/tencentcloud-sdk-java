@@ -24,11 +24,34 @@ import java.util.HashMap;
 public class DescribeCVMSemiPrecheckResponse extends AbstractModel {
 
     /**
+    * 预检结果
+    */
+    @SerializedName("Result")
+    @Expose
+    private PrecheckResult [] Result;
+
+    /**
     * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
     */
     @SerializedName("RequestId")
     @Expose
     private String RequestId;
+
+    /**
+     * Get 预检结果 
+     * @return Result 预检结果
+     */
+    public PrecheckResult [] getResult() {
+        return this.Result;
+    }
+
+    /**
+     * Set 预检结果
+     * @param Result 预检结果
+     */
+    public void setResult(PrecheckResult [] Result) {
+        this.Result = Result;
+    }
 
     /**
      * Get 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。 
@@ -54,6 +77,12 @@ public class DescribeCVMSemiPrecheckResponse extends AbstractModel {
      *       and any explicit key, i.e Foo, set via .setFoo("value") will be a deep copy.
      */
     public DescribeCVMSemiPrecheckResponse(DescribeCVMSemiPrecheckResponse source) {
+        if (source.Result != null) {
+            this.Result = new PrecheckResult[source.Result.length];
+            for (int i = 0; i < source.Result.length; i++) {
+                this.Result[i] = new PrecheckResult(source.Result[i]);
+            }
+        }
         if (source.RequestId != null) {
             this.RequestId = new String(source.RequestId);
         }
@@ -64,6 +93,7 @@ public class DescribeCVMSemiPrecheckResponse extends AbstractModel {
      * Internal implementation, normal users should not use it.
      */
     public void toMap(HashMap<String, String> map, String prefix) {
+        this.setParamArrayObj(map, prefix + "Result.", this.Result);
         this.setParamSimple(map, prefix + "RequestId", this.RequestId);
 
     }

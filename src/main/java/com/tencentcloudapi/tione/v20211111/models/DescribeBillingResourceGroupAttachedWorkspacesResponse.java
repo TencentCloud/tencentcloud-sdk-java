@@ -24,11 +24,34 @@ import java.util.HashMap;
 public class DescribeBillingResourceGroupAttachedWorkspacesResponse extends AbstractModel {
 
     /**
+    * <p>工作空间列表</p>
+    */
+    @SerializedName("Workspaces")
+    @Expose
+    private ResourceGroupAttachedWorkspace [] Workspaces;
+
+    /**
     * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
     */
     @SerializedName("RequestId")
     @Expose
     private String RequestId;
+
+    /**
+     * Get <p>工作空间列表</p> 
+     * @return Workspaces <p>工作空间列表</p>
+     */
+    public ResourceGroupAttachedWorkspace [] getWorkspaces() {
+        return this.Workspaces;
+    }
+
+    /**
+     * Set <p>工作空间列表</p>
+     * @param Workspaces <p>工作空间列表</p>
+     */
+    public void setWorkspaces(ResourceGroupAttachedWorkspace [] Workspaces) {
+        this.Workspaces = Workspaces;
+    }
 
     /**
      * Get 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。 
@@ -54,6 +77,12 @@ public class DescribeBillingResourceGroupAttachedWorkspacesResponse extends Abst
      *       and any explicit key, i.e Foo, set via .setFoo("value") will be a deep copy.
      */
     public DescribeBillingResourceGroupAttachedWorkspacesResponse(DescribeBillingResourceGroupAttachedWorkspacesResponse source) {
+        if (source.Workspaces != null) {
+            this.Workspaces = new ResourceGroupAttachedWorkspace[source.Workspaces.length];
+            for (int i = 0; i < source.Workspaces.length; i++) {
+                this.Workspaces[i] = new ResourceGroupAttachedWorkspace(source.Workspaces[i]);
+            }
+        }
         if (source.RequestId != null) {
             this.RequestId = new String(source.RequestId);
         }
@@ -64,6 +93,7 @@ public class DescribeBillingResourceGroupAttachedWorkspacesResponse extends Abst
      * Internal implementation, normal users should not use it.
      */
     public void toMap(HashMap<String, String> map, String prefix) {
+        this.setParamArrayObj(map, prefix + "Workspaces.", this.Workspaces);
         this.setParamSimple(map, prefix + "RequestId", this.RequestId);
 
     }

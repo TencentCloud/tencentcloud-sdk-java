@@ -24,463 +24,509 @@ import java.util.HashMap;
 public class CreateInstanceModel extends AbstractModel {
 
     /**
-    * 源CVM ID
+    * <p>源CVM ID</p>
     */
     @SerializedName("SourceInstanceId")
     @Expose
     private String SourceInstanceId;
 
     /**
-    * 实例计费模式
+    * <p>实例计费模式</p>
     */
     @SerializedName("InstanceChargeType")
     @Expose
     private String InstanceChargeType;
 
     /**
-    * 实例所在的位置。通过该参数可以指定实例所属可用区，所属项目等属性。
+    * <p>实例所在的位置。通过该参数可以指定实例所属可用区，所属项目等属性。</p>
     */
     @SerializedName("Placement")
     @Expose
     private Placement Placement;
 
     /**
-    * 镜像ID
+    * <p>镜像ID</p>
     */
     @SerializedName("ImageId")
     @Expose
     private String ImageId;
 
     /**
-    * 指定系统盘规格
+    * <p>指定系统盘规格</p>
     */
     @SerializedName("SystemDisk")
     @Expose
     private DiskModel SystemDisk;
 
     /**
-    * 预付费模式，即包年包月相关参数设置。通过该参数可以指定包年包月实例的购买时长、是否设置自动续费等属性。若指定实例的付费模式为预付费则该参数必传。
+    * <p>预付费模式，即包年包月相关参数设置。通过该参数可以指定包年包月实例的购买时长、是否设置自动续费等属性。若指定实例的付费模式为预付费则该参数必传。</p>
     */
     @SerializedName("InstanceChargePrepaid")
     @Expose
     private InstanceChargePrepaid InstanceChargePrepaid;
 
     /**
-    * 实例类型
+    * <p>实例类型</p>
     */
     @SerializedName("InstanceType")
     @Expose
     private String InstanceType;
 
     /**
-    * 指定数据盘规格列表
+    * <p>指定数据盘规格列表</p>
     */
     @SerializedName("DataDisks")
     @Expose
     private DiskModel [] DataDisks;
 
     /**
-    * 私有网络相关信息配置
+    * <p>私有网络相关信息配置</p>
     */
     @SerializedName("VirtualPrivateCloud")
     @Expose
     private VirtualPrivateCloud VirtualPrivateCloud;
 
     /**
-    * 公网带宽相关信息设置
+    * <p>公网带宽相关信息设置</p>
     */
     @SerializedName("InternetAccessible")
     @Expose
     private InternetAccessible InternetAccessible;
 
     /**
-    * 实例显示名称。不传则新实例名为"未命名"。最大长度不能超60个字节。
+    * <p>实例显示名称。不传则新实例名为&quot;未命名&quot;。最大长度不能超60个字节。</p>
     */
     @SerializedName("InstanceName")
     @Expose
     private String InstanceName;
 
     /**
-    * 实例登录设置
+    * <p>实例登录设置</p>
     */
     @SerializedName("LoginSettings")
     @Expose
     private LoginSettings LoginSettings;
 
     /**
-    * 增强服务配置
+    * <p>增强服务配置</p>
     */
     @SerializedName("EnhancedService")
     @Expose
     private EnhancedService EnhancedService;
 
     /**
-    * 竞价实例最高出价
+    * <p>竞价实例最高出价</p>
     */
     @SerializedName("SpotPrice")
     @Expose
     private String SpotPrice;
 
     /**
-    * 实例主机名
+    * <p>实例主机名</p>
     */
     @SerializedName("HostName")
     @Expose
     private String HostName;
 
     /**
-    * 提供给实例使用的用户数据
+    * <p>提供给实例使用的用户数据</p>
     */
     @SerializedName("UserData")
     @Expose
     private String UserData;
 
     /**
-    * 放置群组ID
+    * <p>放置群组ID</p>
     */
     @SerializedName("DisasterRecoverGroupIds")
     @Expose
     private String [] DisasterRecoverGroupIds;
 
     /**
-    * 关机计费模式，默认关机收费（KEEP_CHARGING / STOP_CHARGING），仅 CreateInstanceCopyPair 场景生效
+    * <p>关机计费模式，默认关机收费（KEEP_CHARGING / STOP_CHARGING），仅 CreateInstanceCopyPair 场景生效</p>
     */
     @SerializedName("StoppedMode")
     @Expose
     private String StoppedMode;
 
     /**
-    * 容灾演练使用的复制对ID，仅 CreateInstanceDrillPairs 场景生效
+    * <p>容灾演练使用的复制对ID，仅 CreateInstanceDrillPairs 场景生效</p>
     */
     @SerializedName("CopyPairId")
     @Expose
     private String CopyPairId;
 
     /**
-    * 容灾演练的恢复时间点，仅 CreateInstanceDrillPairs 场景生效
+    * <p>容灾演练的恢复时间点，仅 CreateInstanceDrillPairs 场景生效</p>
     */
     @SerializedName("RecoveryTime")
     @Expose
     private String RecoveryTime;
 
     /**
-     * Get 源CVM ID 
-     * @return SourceInstanceId 源CVM ID
+    * <p>创建复制对场景使用，目标端加密盘使用的 KMS ID 信息，只有生产端 CVM 包含加密盘时需要传。</p>
+    */
+    @SerializedName("DiskKmsInfos")
+    @Expose
+    private DiskKmsInfo [] DiskKmsInfos;
+
+    /**
+    * <p>实例所属安全组。若不指定该参数，则绑定指定项目下的默认安全组，如默认安全组不存在则将自动创建。</p>
+    */
+    @SerializedName("SecurityGroupIds")
+    @Expose
+    private String [] SecurityGroupIds;
+
+    /**
+     * Get <p>源CVM ID</p> 
+     * @return SourceInstanceId <p>源CVM ID</p>
      */
     public String getSourceInstanceId() {
         return this.SourceInstanceId;
     }
 
     /**
-     * Set 源CVM ID
-     * @param SourceInstanceId 源CVM ID
+     * Set <p>源CVM ID</p>
+     * @param SourceInstanceId <p>源CVM ID</p>
      */
     public void setSourceInstanceId(String SourceInstanceId) {
         this.SourceInstanceId = SourceInstanceId;
     }
 
     /**
-     * Get 实例计费模式 
-     * @return InstanceChargeType 实例计费模式
+     * Get <p>实例计费模式</p> 
+     * @return InstanceChargeType <p>实例计费模式</p>
      */
     public String getInstanceChargeType() {
         return this.InstanceChargeType;
     }
 
     /**
-     * Set 实例计费模式
-     * @param InstanceChargeType 实例计费模式
+     * Set <p>实例计费模式</p>
+     * @param InstanceChargeType <p>实例计费模式</p>
      */
     public void setInstanceChargeType(String InstanceChargeType) {
         this.InstanceChargeType = InstanceChargeType;
     }
 
     /**
-     * Get 实例所在的位置。通过该参数可以指定实例所属可用区，所属项目等属性。 
-     * @return Placement 实例所在的位置。通过该参数可以指定实例所属可用区，所属项目等属性。
+     * Get <p>实例所在的位置。通过该参数可以指定实例所属可用区，所属项目等属性。</p> 
+     * @return Placement <p>实例所在的位置。通过该参数可以指定实例所属可用区，所属项目等属性。</p>
      */
     public Placement getPlacement() {
         return this.Placement;
     }
 
     /**
-     * Set 实例所在的位置。通过该参数可以指定实例所属可用区，所属项目等属性。
-     * @param Placement 实例所在的位置。通过该参数可以指定实例所属可用区，所属项目等属性。
+     * Set <p>实例所在的位置。通过该参数可以指定实例所属可用区，所属项目等属性。</p>
+     * @param Placement <p>实例所在的位置。通过该参数可以指定实例所属可用区，所属项目等属性。</p>
      */
     public void setPlacement(Placement Placement) {
         this.Placement = Placement;
     }
 
     /**
-     * Get 镜像ID 
-     * @return ImageId 镜像ID
+     * Get <p>镜像ID</p> 
+     * @return ImageId <p>镜像ID</p>
      */
     public String getImageId() {
         return this.ImageId;
     }
 
     /**
-     * Set 镜像ID
-     * @param ImageId 镜像ID
+     * Set <p>镜像ID</p>
+     * @param ImageId <p>镜像ID</p>
      */
     public void setImageId(String ImageId) {
         this.ImageId = ImageId;
     }
 
     /**
-     * Get 指定系统盘规格 
-     * @return SystemDisk 指定系统盘规格
+     * Get <p>指定系统盘规格</p> 
+     * @return SystemDisk <p>指定系统盘规格</p>
      */
     public DiskModel getSystemDisk() {
         return this.SystemDisk;
     }
 
     /**
-     * Set 指定系统盘规格
-     * @param SystemDisk 指定系统盘规格
+     * Set <p>指定系统盘规格</p>
+     * @param SystemDisk <p>指定系统盘规格</p>
      */
     public void setSystemDisk(DiskModel SystemDisk) {
         this.SystemDisk = SystemDisk;
     }
 
     /**
-     * Get 预付费模式，即包年包月相关参数设置。通过该参数可以指定包年包月实例的购买时长、是否设置自动续费等属性。若指定实例的付费模式为预付费则该参数必传。 
-     * @return InstanceChargePrepaid 预付费模式，即包年包月相关参数设置。通过该参数可以指定包年包月实例的购买时长、是否设置自动续费等属性。若指定实例的付费模式为预付费则该参数必传。
+     * Get <p>预付费模式，即包年包月相关参数设置。通过该参数可以指定包年包月实例的购买时长、是否设置自动续费等属性。若指定实例的付费模式为预付费则该参数必传。</p> 
+     * @return InstanceChargePrepaid <p>预付费模式，即包年包月相关参数设置。通过该参数可以指定包年包月实例的购买时长、是否设置自动续费等属性。若指定实例的付费模式为预付费则该参数必传。</p>
      */
     public InstanceChargePrepaid getInstanceChargePrepaid() {
         return this.InstanceChargePrepaid;
     }
 
     /**
-     * Set 预付费模式，即包年包月相关参数设置。通过该参数可以指定包年包月实例的购买时长、是否设置自动续费等属性。若指定实例的付费模式为预付费则该参数必传。
-     * @param InstanceChargePrepaid 预付费模式，即包年包月相关参数设置。通过该参数可以指定包年包月实例的购买时长、是否设置自动续费等属性。若指定实例的付费模式为预付费则该参数必传。
+     * Set <p>预付费模式，即包年包月相关参数设置。通过该参数可以指定包年包月实例的购买时长、是否设置自动续费等属性。若指定实例的付费模式为预付费则该参数必传。</p>
+     * @param InstanceChargePrepaid <p>预付费模式，即包年包月相关参数设置。通过该参数可以指定包年包月实例的购买时长、是否设置自动续费等属性。若指定实例的付费模式为预付费则该参数必传。</p>
      */
     public void setInstanceChargePrepaid(InstanceChargePrepaid InstanceChargePrepaid) {
         this.InstanceChargePrepaid = InstanceChargePrepaid;
     }
 
     /**
-     * Get 实例类型 
-     * @return InstanceType 实例类型
+     * Get <p>实例类型</p> 
+     * @return InstanceType <p>实例类型</p>
      */
     public String getInstanceType() {
         return this.InstanceType;
     }
 
     /**
-     * Set 实例类型
-     * @param InstanceType 实例类型
+     * Set <p>实例类型</p>
+     * @param InstanceType <p>实例类型</p>
      */
     public void setInstanceType(String InstanceType) {
         this.InstanceType = InstanceType;
     }
 
     /**
-     * Get 指定数据盘规格列表 
-     * @return DataDisks 指定数据盘规格列表
+     * Get <p>指定数据盘规格列表</p> 
+     * @return DataDisks <p>指定数据盘规格列表</p>
      */
     public DiskModel [] getDataDisks() {
         return this.DataDisks;
     }
 
     /**
-     * Set 指定数据盘规格列表
-     * @param DataDisks 指定数据盘规格列表
+     * Set <p>指定数据盘规格列表</p>
+     * @param DataDisks <p>指定数据盘规格列表</p>
      */
     public void setDataDisks(DiskModel [] DataDisks) {
         this.DataDisks = DataDisks;
     }
 
     /**
-     * Get 私有网络相关信息配置 
-     * @return VirtualPrivateCloud 私有网络相关信息配置
+     * Get <p>私有网络相关信息配置</p> 
+     * @return VirtualPrivateCloud <p>私有网络相关信息配置</p>
      */
     public VirtualPrivateCloud getVirtualPrivateCloud() {
         return this.VirtualPrivateCloud;
     }
 
     /**
-     * Set 私有网络相关信息配置
-     * @param VirtualPrivateCloud 私有网络相关信息配置
+     * Set <p>私有网络相关信息配置</p>
+     * @param VirtualPrivateCloud <p>私有网络相关信息配置</p>
      */
     public void setVirtualPrivateCloud(VirtualPrivateCloud VirtualPrivateCloud) {
         this.VirtualPrivateCloud = VirtualPrivateCloud;
     }
 
     /**
-     * Get 公网带宽相关信息设置 
-     * @return InternetAccessible 公网带宽相关信息设置
+     * Get <p>公网带宽相关信息设置</p> 
+     * @return InternetAccessible <p>公网带宽相关信息设置</p>
      */
     public InternetAccessible getInternetAccessible() {
         return this.InternetAccessible;
     }
 
     /**
-     * Set 公网带宽相关信息设置
-     * @param InternetAccessible 公网带宽相关信息设置
+     * Set <p>公网带宽相关信息设置</p>
+     * @param InternetAccessible <p>公网带宽相关信息设置</p>
      */
     public void setInternetAccessible(InternetAccessible InternetAccessible) {
         this.InternetAccessible = InternetAccessible;
     }
 
     /**
-     * Get 实例显示名称。不传则新实例名为"未命名"。最大长度不能超60个字节。 
-     * @return InstanceName 实例显示名称。不传则新实例名为"未命名"。最大长度不能超60个字节。
+     * Get <p>实例显示名称。不传则新实例名为&quot;未命名&quot;。最大长度不能超60个字节。</p> 
+     * @return InstanceName <p>实例显示名称。不传则新实例名为&quot;未命名&quot;。最大长度不能超60个字节。</p>
      */
     public String getInstanceName() {
         return this.InstanceName;
     }
 
     /**
-     * Set 实例显示名称。不传则新实例名为"未命名"。最大长度不能超60个字节。
-     * @param InstanceName 实例显示名称。不传则新实例名为"未命名"。最大长度不能超60个字节。
+     * Set <p>实例显示名称。不传则新实例名为&quot;未命名&quot;。最大长度不能超60个字节。</p>
+     * @param InstanceName <p>实例显示名称。不传则新实例名为&quot;未命名&quot;。最大长度不能超60个字节。</p>
      */
     public void setInstanceName(String InstanceName) {
         this.InstanceName = InstanceName;
     }
 
     /**
-     * Get 实例登录设置 
-     * @return LoginSettings 实例登录设置
+     * Get <p>实例登录设置</p> 
+     * @return LoginSettings <p>实例登录设置</p>
      */
     public LoginSettings getLoginSettings() {
         return this.LoginSettings;
     }
 
     /**
-     * Set 实例登录设置
-     * @param LoginSettings 实例登录设置
+     * Set <p>实例登录设置</p>
+     * @param LoginSettings <p>实例登录设置</p>
      */
     public void setLoginSettings(LoginSettings LoginSettings) {
         this.LoginSettings = LoginSettings;
     }
 
     /**
-     * Get 增强服务配置 
-     * @return EnhancedService 增强服务配置
+     * Get <p>增强服务配置</p> 
+     * @return EnhancedService <p>增强服务配置</p>
      */
     public EnhancedService getEnhancedService() {
         return this.EnhancedService;
     }
 
     /**
-     * Set 增强服务配置
-     * @param EnhancedService 增强服务配置
+     * Set <p>增强服务配置</p>
+     * @param EnhancedService <p>增强服务配置</p>
      */
     public void setEnhancedService(EnhancedService EnhancedService) {
         this.EnhancedService = EnhancedService;
     }
 
     /**
-     * Get 竞价实例最高出价 
-     * @return SpotPrice 竞价实例最高出价
+     * Get <p>竞价实例最高出价</p> 
+     * @return SpotPrice <p>竞价实例最高出价</p>
      */
     public String getSpotPrice() {
         return this.SpotPrice;
     }
 
     /**
-     * Set 竞价实例最高出价
-     * @param SpotPrice 竞价实例最高出价
+     * Set <p>竞价实例最高出价</p>
+     * @param SpotPrice <p>竞价实例最高出价</p>
      */
     public void setSpotPrice(String SpotPrice) {
         this.SpotPrice = SpotPrice;
     }
 
     /**
-     * Get 实例主机名 
-     * @return HostName 实例主机名
+     * Get <p>实例主机名</p> 
+     * @return HostName <p>实例主机名</p>
      */
     public String getHostName() {
         return this.HostName;
     }
 
     /**
-     * Set 实例主机名
-     * @param HostName 实例主机名
+     * Set <p>实例主机名</p>
+     * @param HostName <p>实例主机名</p>
      */
     public void setHostName(String HostName) {
         this.HostName = HostName;
     }
 
     /**
-     * Get 提供给实例使用的用户数据 
-     * @return UserData 提供给实例使用的用户数据
+     * Get <p>提供给实例使用的用户数据</p> 
+     * @return UserData <p>提供给实例使用的用户数据</p>
      */
     public String getUserData() {
         return this.UserData;
     }
 
     /**
-     * Set 提供给实例使用的用户数据
-     * @param UserData 提供给实例使用的用户数据
+     * Set <p>提供给实例使用的用户数据</p>
+     * @param UserData <p>提供给实例使用的用户数据</p>
      */
     public void setUserData(String UserData) {
         this.UserData = UserData;
     }
 
     /**
-     * Get 放置群组ID 
-     * @return DisasterRecoverGroupIds 放置群组ID
+     * Get <p>放置群组ID</p> 
+     * @return DisasterRecoverGroupIds <p>放置群组ID</p>
      */
     public String [] getDisasterRecoverGroupIds() {
         return this.DisasterRecoverGroupIds;
     }
 
     /**
-     * Set 放置群组ID
-     * @param DisasterRecoverGroupIds 放置群组ID
+     * Set <p>放置群组ID</p>
+     * @param DisasterRecoverGroupIds <p>放置群组ID</p>
      */
     public void setDisasterRecoverGroupIds(String [] DisasterRecoverGroupIds) {
         this.DisasterRecoverGroupIds = DisasterRecoverGroupIds;
     }
 
     /**
-     * Get 关机计费模式，默认关机收费（KEEP_CHARGING / STOP_CHARGING），仅 CreateInstanceCopyPair 场景生效 
-     * @return StoppedMode 关机计费模式，默认关机收费（KEEP_CHARGING / STOP_CHARGING），仅 CreateInstanceCopyPair 场景生效
+     * Get <p>关机计费模式，默认关机收费（KEEP_CHARGING / STOP_CHARGING），仅 CreateInstanceCopyPair 场景生效</p> 
+     * @return StoppedMode <p>关机计费模式，默认关机收费（KEEP_CHARGING / STOP_CHARGING），仅 CreateInstanceCopyPair 场景生效</p>
      */
     public String getStoppedMode() {
         return this.StoppedMode;
     }
 
     /**
-     * Set 关机计费模式，默认关机收费（KEEP_CHARGING / STOP_CHARGING），仅 CreateInstanceCopyPair 场景生效
-     * @param StoppedMode 关机计费模式，默认关机收费（KEEP_CHARGING / STOP_CHARGING），仅 CreateInstanceCopyPair 场景生效
+     * Set <p>关机计费模式，默认关机收费（KEEP_CHARGING / STOP_CHARGING），仅 CreateInstanceCopyPair 场景生效</p>
+     * @param StoppedMode <p>关机计费模式，默认关机收费（KEEP_CHARGING / STOP_CHARGING），仅 CreateInstanceCopyPair 场景生效</p>
      */
     public void setStoppedMode(String StoppedMode) {
         this.StoppedMode = StoppedMode;
     }
 
     /**
-     * Get 容灾演练使用的复制对ID，仅 CreateInstanceDrillPairs 场景生效 
-     * @return CopyPairId 容灾演练使用的复制对ID，仅 CreateInstanceDrillPairs 场景生效
+     * Get <p>容灾演练使用的复制对ID，仅 CreateInstanceDrillPairs 场景生效</p> 
+     * @return CopyPairId <p>容灾演练使用的复制对ID，仅 CreateInstanceDrillPairs 场景生效</p>
      */
     public String getCopyPairId() {
         return this.CopyPairId;
     }
 
     /**
-     * Set 容灾演练使用的复制对ID，仅 CreateInstanceDrillPairs 场景生效
-     * @param CopyPairId 容灾演练使用的复制对ID，仅 CreateInstanceDrillPairs 场景生效
+     * Set <p>容灾演练使用的复制对ID，仅 CreateInstanceDrillPairs 场景生效</p>
+     * @param CopyPairId <p>容灾演练使用的复制对ID，仅 CreateInstanceDrillPairs 场景生效</p>
      */
     public void setCopyPairId(String CopyPairId) {
         this.CopyPairId = CopyPairId;
     }
 
     /**
-     * Get 容灾演练的恢复时间点，仅 CreateInstanceDrillPairs 场景生效 
-     * @return RecoveryTime 容灾演练的恢复时间点，仅 CreateInstanceDrillPairs 场景生效
+     * Get <p>容灾演练的恢复时间点，仅 CreateInstanceDrillPairs 场景生效</p> 
+     * @return RecoveryTime <p>容灾演练的恢复时间点，仅 CreateInstanceDrillPairs 场景生效</p>
      */
     public String getRecoveryTime() {
         return this.RecoveryTime;
     }
 
     /**
-     * Set 容灾演练的恢复时间点，仅 CreateInstanceDrillPairs 场景生效
-     * @param RecoveryTime 容灾演练的恢复时间点，仅 CreateInstanceDrillPairs 场景生效
+     * Set <p>容灾演练的恢复时间点，仅 CreateInstanceDrillPairs 场景生效</p>
+     * @param RecoveryTime <p>容灾演练的恢复时间点，仅 CreateInstanceDrillPairs 场景生效</p>
      */
     public void setRecoveryTime(String RecoveryTime) {
         this.RecoveryTime = RecoveryTime;
+    }
+
+    /**
+     * Get <p>创建复制对场景使用，目标端加密盘使用的 KMS ID 信息，只有生产端 CVM 包含加密盘时需要传。</p> 
+     * @return DiskKmsInfos <p>创建复制对场景使用，目标端加密盘使用的 KMS ID 信息，只有生产端 CVM 包含加密盘时需要传。</p>
+     */
+    public DiskKmsInfo [] getDiskKmsInfos() {
+        return this.DiskKmsInfos;
+    }
+
+    /**
+     * Set <p>创建复制对场景使用，目标端加密盘使用的 KMS ID 信息，只有生产端 CVM 包含加密盘时需要传。</p>
+     * @param DiskKmsInfos <p>创建复制对场景使用，目标端加密盘使用的 KMS ID 信息，只有生产端 CVM 包含加密盘时需要传。</p>
+     */
+    public void setDiskKmsInfos(DiskKmsInfo [] DiskKmsInfos) {
+        this.DiskKmsInfos = DiskKmsInfos;
+    }
+
+    /**
+     * Get <p>实例所属安全组。若不指定该参数，则绑定指定项目下的默认安全组，如默认安全组不存在则将自动创建。</p> 
+     * @return SecurityGroupIds <p>实例所属安全组。若不指定该参数，则绑定指定项目下的默认安全组，如默认安全组不存在则将自动创建。</p>
+     */
+    public String [] getSecurityGroupIds() {
+        return this.SecurityGroupIds;
+    }
+
+    /**
+     * Set <p>实例所属安全组。若不指定该参数，则绑定指定项目下的默认安全组，如默认安全组不存在则将自动创建。</p>
+     * @param SecurityGroupIds <p>实例所属安全组。若不指定该参数，则绑定指定项目下的默认安全组，如默认安全组不存在则将自动创建。</p>
+     */
+    public void setSecurityGroupIds(String [] SecurityGroupIds) {
+        this.SecurityGroupIds = SecurityGroupIds;
     }
 
     public CreateInstanceModel() {
@@ -557,6 +603,18 @@ public class CreateInstanceModel extends AbstractModel {
         if (source.RecoveryTime != null) {
             this.RecoveryTime = new String(source.RecoveryTime);
         }
+        if (source.DiskKmsInfos != null) {
+            this.DiskKmsInfos = new DiskKmsInfo[source.DiskKmsInfos.length];
+            for (int i = 0; i < source.DiskKmsInfos.length; i++) {
+                this.DiskKmsInfos[i] = new DiskKmsInfo(source.DiskKmsInfos[i]);
+            }
+        }
+        if (source.SecurityGroupIds != null) {
+            this.SecurityGroupIds = new String[source.SecurityGroupIds.length];
+            for (int i = 0; i < source.SecurityGroupIds.length; i++) {
+                this.SecurityGroupIds[i] = new String(source.SecurityGroupIds[i]);
+            }
+        }
     }
 
 
@@ -584,6 +642,8 @@ public class CreateInstanceModel extends AbstractModel {
         this.setParamSimple(map, prefix + "StoppedMode", this.StoppedMode);
         this.setParamSimple(map, prefix + "CopyPairId", this.CopyPairId);
         this.setParamSimple(map, prefix + "RecoveryTime", this.RecoveryTime);
+        this.setParamArrayObj(map, prefix + "DiskKmsInfos.", this.DiskKmsInfos);
+        this.setParamArraySimple(map, prefix + "SecurityGroupIds.", this.SecurityGroupIds);
 
     }
 }

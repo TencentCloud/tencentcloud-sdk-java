@@ -24,11 +24,57 @@ import java.util.HashMap;
 public class ReleaseBillingPostpaidSWInstancesRequest extends AbstractModel {
 
     /**
+    * 资源组ID
+    */
+    @SerializedName("ResourceGroupId")
+    @Expose
+    private String ResourceGroupId;
+
+    /**
+    * 纳管节点列表
+    */
+    @SerializedName("InstanceIds")
+    @Expose
+    private String [] InstanceIds;
+
+    /**
     * <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
     */
     @SerializedName("TiProjectId")
     @Expose
     private String TiProjectId;
+
+    /**
+     * Get 资源组ID 
+     * @return ResourceGroupId 资源组ID
+     */
+    public String getResourceGroupId() {
+        return this.ResourceGroupId;
+    }
+
+    /**
+     * Set 资源组ID
+     * @param ResourceGroupId 资源组ID
+     */
+    public void setResourceGroupId(String ResourceGroupId) {
+        this.ResourceGroupId = ResourceGroupId;
+    }
+
+    /**
+     * Get 纳管节点列表 
+     * @return InstanceIds 纳管节点列表
+     */
+    public String [] getInstanceIds() {
+        return this.InstanceIds;
+    }
+
+    /**
+     * Set 纳管节点列表
+     * @param InstanceIds 纳管节点列表
+     */
+    public void setInstanceIds(String [] InstanceIds) {
+        this.InstanceIds = InstanceIds;
+    }
 
     /**
      * Get <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p> 
@@ -54,6 +100,15 @@ public class ReleaseBillingPostpaidSWInstancesRequest extends AbstractModel {
      *       and any explicit key, i.e Foo, set via .setFoo("value") will be a deep copy.
      */
     public ReleaseBillingPostpaidSWInstancesRequest(ReleaseBillingPostpaidSWInstancesRequest source) {
+        if (source.ResourceGroupId != null) {
+            this.ResourceGroupId = new String(source.ResourceGroupId);
+        }
+        if (source.InstanceIds != null) {
+            this.InstanceIds = new String[source.InstanceIds.length];
+            for (int i = 0; i < source.InstanceIds.length; i++) {
+                this.InstanceIds[i] = new String(source.InstanceIds[i]);
+            }
+        }
         if (source.TiProjectId != null) {
             this.TiProjectId = new String(source.TiProjectId);
         }
@@ -64,6 +119,8 @@ public class ReleaseBillingPostpaidSWInstancesRequest extends AbstractModel {
      * Internal implementation, normal users should not use it.
      */
     public void toMap(HashMap<String, String> map, String prefix) {
+        this.setParamSimple(map, prefix + "ResourceGroupId", this.ResourceGroupId);
+        this.setParamArraySimple(map, prefix + "InstanceIds.", this.InstanceIds);
         this.setParamSimple(map, prefix + "TiProjectId", this.TiProjectId);
 
     }

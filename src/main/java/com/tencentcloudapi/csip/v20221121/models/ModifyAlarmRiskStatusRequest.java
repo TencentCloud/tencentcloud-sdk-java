@@ -24,72 +24,95 @@ import java.util.HashMap;
 public class ModifyAlarmRiskStatusRequest extends AbstractModel {
 
     /**
-    * 告警或者风险id
+    * <p>告警或者风险id</p>
     */
     @SerializedName("AlarmRiskIdSet")
     @Expose
     private CosAlarmRiskIdInfo [] AlarmRiskIdSet;
 
     /**
-    * 风险或告警状态  1 告警 2风险
+    * <p>风险或告警状态  1 告警 2风险</p>
     */
     @SerializedName("AlarmRiskType")
     @Expose
     private Long AlarmRiskType;
 
     /**
-    * 处置状态
+    * <p>处置状态</p>
     */
     @SerializedName("HandleStatus")
     @Expose
     private Long HandleStatus;
 
     /**
-     * Get 告警或者风险id 
-     * @return AlarmRiskIdSet 告警或者风险id
+    * <p>集团账号的成员id</p>
+    */
+    @SerializedName("MemberId")
+    @Expose
+    private String [] MemberId;
+
+    /**
+     * Get <p>告警或者风险id</p> 
+     * @return AlarmRiskIdSet <p>告警或者风险id</p>
      */
     public CosAlarmRiskIdInfo [] getAlarmRiskIdSet() {
         return this.AlarmRiskIdSet;
     }
 
     /**
-     * Set 告警或者风险id
-     * @param AlarmRiskIdSet 告警或者风险id
+     * Set <p>告警或者风险id</p>
+     * @param AlarmRiskIdSet <p>告警或者风险id</p>
      */
     public void setAlarmRiskIdSet(CosAlarmRiskIdInfo [] AlarmRiskIdSet) {
         this.AlarmRiskIdSet = AlarmRiskIdSet;
     }
 
     /**
-     * Get 风险或告警状态  1 告警 2风险 
-     * @return AlarmRiskType 风险或告警状态  1 告警 2风险
+     * Get <p>风险或告警状态  1 告警 2风险</p> 
+     * @return AlarmRiskType <p>风险或告警状态  1 告警 2风险</p>
      */
     public Long getAlarmRiskType() {
         return this.AlarmRiskType;
     }
 
     /**
-     * Set 风险或告警状态  1 告警 2风险
-     * @param AlarmRiskType 风险或告警状态  1 告警 2风险
+     * Set <p>风险或告警状态  1 告警 2风险</p>
+     * @param AlarmRiskType <p>风险或告警状态  1 告警 2风险</p>
      */
     public void setAlarmRiskType(Long AlarmRiskType) {
         this.AlarmRiskType = AlarmRiskType;
     }
 
     /**
-     * Get 处置状态 
-     * @return HandleStatus 处置状态
+     * Get <p>处置状态</p> 
+     * @return HandleStatus <p>处置状态</p>
      */
     public Long getHandleStatus() {
         return this.HandleStatus;
     }
 
     /**
-     * Set 处置状态
-     * @param HandleStatus 处置状态
+     * Set <p>处置状态</p>
+     * @param HandleStatus <p>处置状态</p>
      */
     public void setHandleStatus(Long HandleStatus) {
         this.HandleStatus = HandleStatus;
+    }
+
+    /**
+     * Get <p>集团账号的成员id</p> 
+     * @return MemberId <p>集团账号的成员id</p>
+     */
+    public String [] getMemberId() {
+        return this.MemberId;
+    }
+
+    /**
+     * Set <p>集团账号的成员id</p>
+     * @param MemberId <p>集团账号的成员id</p>
+     */
+    public void setMemberId(String [] MemberId) {
+        this.MemberId = MemberId;
     }
 
     public ModifyAlarmRiskStatusRequest() {
@@ -112,6 +135,12 @@ public class ModifyAlarmRiskStatusRequest extends AbstractModel {
         if (source.HandleStatus != null) {
             this.HandleStatus = new Long(source.HandleStatus);
         }
+        if (source.MemberId != null) {
+            this.MemberId = new String[source.MemberId.length];
+            for (int i = 0; i < source.MemberId.length; i++) {
+                this.MemberId[i] = new String(source.MemberId[i]);
+            }
+        }
     }
 
 
@@ -122,6 +151,7 @@ public class ModifyAlarmRiskStatusRequest extends AbstractModel {
         this.setParamArrayObj(map, prefix + "AlarmRiskIdSet.", this.AlarmRiskIdSet);
         this.setParamSimple(map, prefix + "AlarmRiskType", this.AlarmRiskType);
         this.setParamSimple(map, prefix + "HandleStatus", this.HandleStatus);
+        this.setParamArraySimple(map, prefix + "MemberId.", this.MemberId);
 
     }
 }

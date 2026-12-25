@@ -24,23 +24,46 @@ import java.util.HashMap;
 public class DescribeIpInvokeRecordRequest extends AbstractModel {
 
     /**
-    * 过滤条件
+    * <p>集团账号的成员id</p>
+    */
+    @SerializedName("MemberId")
+    @Expose
+    private String [] MemberId;
+
+    /**
+    * <p>过滤条件</p>
     */
     @SerializedName("Filter")
     @Expose
     private Filter Filter;
 
     /**
-     * Get 过滤条件 
-     * @return Filter 过滤条件
+     * Get <p>集团账号的成员id</p> 
+     * @return MemberId <p>集团账号的成员id</p>
+     */
+    public String [] getMemberId() {
+        return this.MemberId;
+    }
+
+    /**
+     * Set <p>集团账号的成员id</p>
+     * @param MemberId <p>集团账号的成员id</p>
+     */
+    public void setMemberId(String [] MemberId) {
+        this.MemberId = MemberId;
+    }
+
+    /**
+     * Get <p>过滤条件</p> 
+     * @return Filter <p>过滤条件</p>
      */
     public Filter getFilter() {
         return this.Filter;
     }
 
     /**
-     * Set 过滤条件
-     * @param Filter 过滤条件
+     * Set <p>过滤条件</p>
+     * @param Filter <p>过滤条件</p>
      */
     public void setFilter(Filter Filter) {
         this.Filter = Filter;
@@ -54,6 +77,12 @@ public class DescribeIpInvokeRecordRequest extends AbstractModel {
      *       and any explicit key, i.e Foo, set via .setFoo("value") will be a deep copy.
      */
     public DescribeIpInvokeRecordRequest(DescribeIpInvokeRecordRequest source) {
+        if (source.MemberId != null) {
+            this.MemberId = new String[source.MemberId.length];
+            for (int i = 0; i < source.MemberId.length; i++) {
+                this.MemberId[i] = new String(source.MemberId[i]);
+            }
+        }
         if (source.Filter != null) {
             this.Filter = new Filter(source.Filter);
         }
@@ -64,6 +93,7 @@ public class DescribeIpInvokeRecordRequest extends AbstractModel {
      * Internal implementation, normal users should not use it.
      */
     public void toMap(HashMap<String, String> map, String prefix) {
+        this.setParamArraySimple(map, prefix + "MemberId.", this.MemberId);
         this.setParamObj(map, prefix + "Filter.", this.Filter);
 
     }

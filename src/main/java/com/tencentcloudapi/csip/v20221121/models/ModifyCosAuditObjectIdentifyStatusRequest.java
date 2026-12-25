@@ -45,6 +45,13 @@ public class ModifyCosAuditObjectIdentifyStatusRequest extends AbstractModel {
     private Long ImageIdentifyStatus;
 
     /**
+    * <p>集团账号的成员id</p>
+    */
+    @SerializedName("MemberId")
+    @Expose
+    private String [] MemberId;
+
+    /**
      * Get <p>资源id</p> 
      * @return ResourceId <p>资源id</p>
      */
@@ -92,6 +99,22 @@ public class ModifyCosAuditObjectIdentifyStatusRequest extends AbstractModel {
         this.ImageIdentifyStatus = ImageIdentifyStatus;
     }
 
+    /**
+     * Get <p>集团账号的成员id</p> 
+     * @return MemberId <p>集团账号的成员id</p>
+     */
+    public String [] getMemberId() {
+        return this.MemberId;
+    }
+
+    /**
+     * Set <p>集团账号的成员id</p>
+     * @param MemberId <p>集团账号的成员id</p>
+     */
+    public void setMemberId(String [] MemberId) {
+        this.MemberId = MemberId;
+    }
+
     public ModifyCosAuditObjectIdentifyStatusRequest() {
     }
 
@@ -109,6 +132,12 @@ public class ModifyCosAuditObjectIdentifyStatusRequest extends AbstractModel {
         if (source.ImageIdentifyStatus != null) {
             this.ImageIdentifyStatus = new Long(source.ImageIdentifyStatus);
         }
+        if (source.MemberId != null) {
+            this.MemberId = new String[source.MemberId.length];
+            for (int i = 0; i < source.MemberId.length; i++) {
+                this.MemberId[i] = new String(source.MemberId[i]);
+            }
+        }
     }
 
 
@@ -119,6 +148,7 @@ public class ModifyCosAuditObjectIdentifyStatusRequest extends AbstractModel {
         this.setParamSimple(map, prefix + "ResourceId", this.ResourceId);
         this.setParamSimple(map, prefix + "TextIdentifyStatus", this.TextIdentifyStatus);
         this.setParamSimple(map, prefix + "ImageIdentifyStatus", this.ImageIdentifyStatus);
+        this.setParamArraySimple(map, prefix + "MemberId.", this.MemberId);
 
     }
 }

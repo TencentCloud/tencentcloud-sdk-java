@@ -199,6 +199,27 @@ public class CloneInstancesRequest extends AbstractModel {
     private String ProductVersion;
 
     /**
+    * <p>是否同步自定义账号和权限</p><p>默认值：false</p>
+    */
+    @SerializedName("CloneCustomAccounts")
+    @Expose
+    private Boolean CloneCustomAccounts;
+
+    /**
+    * <p>密码模式：inherit（继承源密码）或 reset（统一重置）</p><p>枚举值：</p><ul><li>inherit： 继承源密码</li><li>reset： 统一重置</li></ul>
+    */
+    @SerializedName("CustomAccountPasswordMode")
+    @Expose
+    private String CustomAccountPasswordMode;
+
+    /**
+    * <p>逐账号密码配置</p>
+    */
+    @SerializedName("CustomAccountPasswordConfigs")
+    @Expose
+    private CloneCustomAccountPasswordConfig [] CustomAccountPasswordConfigs;
+
+    /**
      * Get <p>指定待克隆的源实例 ID。例如：crs-xjhsdj****。请登录<a href="https://console.cloud.tencent.com/redis">Redis控制台</a>在实例列表复制实例 ID。</p> 
      * @return InstanceId <p>指定待克隆的源实例 ID。例如：crs-xjhsdj****。请登录<a href="https://console.cloud.tencent.com/redis">Redis控制台</a>在实例列表复制实例 ID。</p>
      */
@@ -598,6 +619,54 @@ public class CloneInstancesRequest extends AbstractModel {
         this.ProductVersion = ProductVersion;
     }
 
+    /**
+     * Get <p>是否同步自定义账号和权限</p><p>默认值：false</p> 
+     * @return CloneCustomAccounts <p>是否同步自定义账号和权限</p><p>默认值：false</p>
+     */
+    public Boolean getCloneCustomAccounts() {
+        return this.CloneCustomAccounts;
+    }
+
+    /**
+     * Set <p>是否同步自定义账号和权限</p><p>默认值：false</p>
+     * @param CloneCustomAccounts <p>是否同步自定义账号和权限</p><p>默认值：false</p>
+     */
+    public void setCloneCustomAccounts(Boolean CloneCustomAccounts) {
+        this.CloneCustomAccounts = CloneCustomAccounts;
+    }
+
+    /**
+     * Get <p>密码模式：inherit（继承源密码）或 reset（统一重置）</p><p>枚举值：</p><ul><li>inherit： 继承源密码</li><li>reset： 统一重置</li></ul> 
+     * @return CustomAccountPasswordMode <p>密码模式：inherit（继承源密码）或 reset（统一重置）</p><p>枚举值：</p><ul><li>inherit： 继承源密码</li><li>reset： 统一重置</li></ul>
+     */
+    public String getCustomAccountPasswordMode() {
+        return this.CustomAccountPasswordMode;
+    }
+
+    /**
+     * Set <p>密码模式：inherit（继承源密码）或 reset（统一重置）</p><p>枚举值：</p><ul><li>inherit： 继承源密码</li><li>reset： 统一重置</li></ul>
+     * @param CustomAccountPasswordMode <p>密码模式：inherit（继承源密码）或 reset（统一重置）</p><p>枚举值：</p><ul><li>inherit： 继承源密码</li><li>reset： 统一重置</li></ul>
+     */
+    public void setCustomAccountPasswordMode(String CustomAccountPasswordMode) {
+        this.CustomAccountPasswordMode = CustomAccountPasswordMode;
+    }
+
+    /**
+     * Get <p>逐账号密码配置</p> 
+     * @return CustomAccountPasswordConfigs <p>逐账号密码配置</p>
+     */
+    public CloneCustomAccountPasswordConfig [] getCustomAccountPasswordConfigs() {
+        return this.CustomAccountPasswordConfigs;
+    }
+
+    /**
+     * Set <p>逐账号密码配置</p>
+     * @param CustomAccountPasswordConfigs <p>逐账号密码配置</p>
+     */
+    public void setCustomAccountPasswordConfigs(CloneCustomAccountPasswordConfig [] CustomAccountPasswordConfigs) {
+        this.CustomAccountPasswordConfigs = CustomAccountPasswordConfigs;
+    }
+
     public CloneInstancesRequest() {
     }
 
@@ -693,6 +762,18 @@ public class CloneInstancesRequest extends AbstractModel {
         if (source.ProductVersion != null) {
             this.ProductVersion = new String(source.ProductVersion);
         }
+        if (source.CloneCustomAccounts != null) {
+            this.CloneCustomAccounts = new Boolean(source.CloneCustomAccounts);
+        }
+        if (source.CustomAccountPasswordMode != null) {
+            this.CustomAccountPasswordMode = new String(source.CustomAccountPasswordMode);
+        }
+        if (source.CustomAccountPasswordConfigs != null) {
+            this.CustomAccountPasswordConfigs = new CloneCustomAccountPasswordConfig[source.CustomAccountPasswordConfigs.length];
+            for (int i = 0; i < source.CustomAccountPasswordConfigs.length; i++) {
+                this.CustomAccountPasswordConfigs[i] = new CloneCustomAccountPasswordConfig(source.CustomAccountPasswordConfigs[i]);
+            }
+        }
     }
 
 
@@ -725,6 +806,9 @@ public class CloneInstancesRequest extends AbstractModel {
         this.setParamSimple(map, prefix + "EnableSSL", this.EnableSSL);
         this.setParamSimple(map, prefix + "SSLBindPrivateIPv4", this.SSLBindPrivateIPv4);
         this.setParamSimple(map, prefix + "ProductVersion", this.ProductVersion);
+        this.setParamSimple(map, prefix + "CloneCustomAccounts", this.CloneCustomAccounts);
+        this.setParamSimple(map, prefix + "CustomAccountPasswordMode", this.CustomAccountPasswordMode);
+        this.setParamArrayObj(map, prefix + "CustomAccountPasswordConfigs.", this.CustomAccountPasswordConfigs);
 
     }
 }

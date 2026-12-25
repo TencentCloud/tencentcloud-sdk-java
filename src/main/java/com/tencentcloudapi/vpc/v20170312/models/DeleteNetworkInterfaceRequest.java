@@ -32,6 +32,13 @@ public class DeleteNetworkInterfaceRequest extends AbstractModel {
     private String NetworkInterfaceId;
 
     /**
+    * 忽略删除保护。
+    */
+    @SerializedName("SkipTerminationProtection")
+    @Expose
+    private Boolean SkipTerminationProtection;
+
+    /**
      * Get 弹性网卡实例ID，例如：eni-m6dyj72l。可通过[DescribeNetworkInterfaces](https://cloud.tencent.com/document/product/215/15817)接口获取。
  
      * @return NetworkInterfaceId 弹性网卡实例ID，例如：eni-m6dyj72l。可通过[DescribeNetworkInterfaces](https://cloud.tencent.com/document/product/215/15817)接口获取。
@@ -51,6 +58,22 @@ public class DeleteNetworkInterfaceRequest extends AbstractModel {
         this.NetworkInterfaceId = NetworkInterfaceId;
     }
 
+    /**
+     * Get 忽略删除保护。 
+     * @return SkipTerminationProtection 忽略删除保护。
+     */
+    public Boolean getSkipTerminationProtection() {
+        return this.SkipTerminationProtection;
+    }
+
+    /**
+     * Set 忽略删除保护。
+     * @param SkipTerminationProtection 忽略删除保护。
+     */
+    public void setSkipTerminationProtection(Boolean SkipTerminationProtection) {
+        this.SkipTerminationProtection = SkipTerminationProtection;
+    }
+
     public DeleteNetworkInterfaceRequest() {
     }
 
@@ -62,6 +85,9 @@ public class DeleteNetworkInterfaceRequest extends AbstractModel {
         if (source.NetworkInterfaceId != null) {
             this.NetworkInterfaceId = new String(source.NetworkInterfaceId);
         }
+        if (source.SkipTerminationProtection != null) {
+            this.SkipTerminationProtection = new Boolean(source.SkipTerminationProtection);
+        }
     }
 
 
@@ -70,6 +96,7 @@ public class DeleteNetworkInterfaceRequest extends AbstractModel {
      */
     public void toMap(HashMap<String, String> map, String prefix) {
         this.setParamSimple(map, prefix + "NetworkInterfaceId", this.NetworkInterfaceId);
+        this.setParamSimple(map, prefix + "SkipTerminationProtection", this.SkipTerminationProtection);
 
     }
 }

@@ -218,6 +218,22 @@ public class GetFunctionResponse extends AbstractModel {
     private String L5Enable;
 
     /**
+    * <p>关联的 Layer（注意：文档字段名为 Layers）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+    */
+    @SerializedName("Layers")
+    @Expose
+    private LayerVersionInfo [] Layers;
+
+    /**
+    * <p>死信队列</p>
+注意：此字段可能返回 null，表示取不到有效值。
+    */
+    @SerializedName("DeadLetterConfig")
+    @Expose
+    private DeadLetterConfig DeadLetterConfig;
+
+    /**
     * <p>函数创建时间</p>
     */
     @SerializedName("AddTime")
@@ -225,11 +241,27 @@ public class GetFunctionResponse extends AbstractModel {
     private String AddTime;
 
     /**
+    * <p>公网访问配置</p>
+注意：此字段可能返回 null，表示取不到有效值。
+    */
+    @SerializedName("PublicNetConfig")
+    @Expose
+    private PublicNetConfig PublicNetConfig;
+
+    /**
     * <p>对应scf.GetFunction接口的OnsEnable，是否启用 Ons (&quot;TRUE&quot;/&quot;FALSE&quot;)</p>
     */
     @SerializedName("OnsEnable")
     @Expose
     private String OnsEnable;
+
+    /**
+    * <p>对应scf.GetFunction接口的CfsConfig，文件系统配置</p>
+注意：此字段可能返回 null，表示取不到有效值。
+    */
+    @SerializedName("CfsConfig")
+    @Expose
+    private CfsConfig CfsConfig;
 
     /**
     * <p>计费状态 (&quot;Available&quot; 等)</p>
@@ -273,6 +305,44 @@ public class GetFunctionResponse extends AbstractModel {
     @SerializedName("ImageConfig")
     @Expose
     private AgentRuntimeCodeImageConfig ImageConfig;
+
+    /**
+    * <p>HTTP 协议类型（如 &quot;WebSockets&quot;）</p>
+    */
+    @SerializedName("ProtocolType")
+    @Expose
+    private String ProtocolType;
+
+    /**
+    * <p>协议参数</p>
+注意：此字段可能返回 null，表示取不到有效值。
+    */
+    @SerializedName("ProtocolParams")
+    @Expose
+    private ProtocolParams ProtocolParams;
+
+    /**
+    * <p>单实例并发</p>
+注意：此字段可能返回 null，表示取不到有效值。
+    */
+    @SerializedName("InstanceConcurrencyConfig")
+    @Expose
+    private InstanceConcurrencyConfig InstanceConcurrencyConfig;
+
+    /**
+    * <p>是否开启 DNS 缓存 (&quot;TRUE&quot;/&quot;FALSE&quot;)</p>
+    */
+    @SerializedName("DnsCache")
+    @Expose
+    private String DnsCache;
+
+    /**
+    * <p>内网访问配置</p>
+注意：此字段可能返回 null，表示取不到有效值。
+    */
+    @SerializedName("IntranetConfig")
+    @Expose
+    private IntranetConfigOut IntranetConfig;
 
     /**
     * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
@@ -734,6 +804,46 @@ public class GetFunctionResponse extends AbstractModel {
     }
 
     /**
+     * Get <p>关联的 Layer（注意：文档字段名为 Layers）</p>
+注意：此字段可能返回 null，表示取不到有效值。 
+     * @return Layers <p>关联的 Layer（注意：文档字段名为 Layers）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public LayerVersionInfo [] getLayers() {
+        return this.Layers;
+    }
+
+    /**
+     * Set <p>关联的 Layer（注意：文档字段名为 Layers）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     * @param Layers <p>关联的 Layer（注意：文档字段名为 Layers）</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public void setLayers(LayerVersionInfo [] Layers) {
+        this.Layers = Layers;
+    }
+
+    /**
+     * Get <p>死信队列</p>
+注意：此字段可能返回 null，表示取不到有效值。 
+     * @return DeadLetterConfig <p>死信队列</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public DeadLetterConfig getDeadLetterConfig() {
+        return this.DeadLetterConfig;
+    }
+
+    /**
+     * Set <p>死信队列</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     * @param DeadLetterConfig <p>死信队列</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public void setDeadLetterConfig(DeadLetterConfig DeadLetterConfig) {
+        this.DeadLetterConfig = DeadLetterConfig;
+    }
+
+    /**
      * Get <p>函数创建时间</p> 
      * @return AddTime <p>函数创建时间</p>
      */
@@ -750,6 +860,26 @@ public class GetFunctionResponse extends AbstractModel {
     }
 
     /**
+     * Get <p>公网访问配置</p>
+注意：此字段可能返回 null，表示取不到有效值。 
+     * @return PublicNetConfig <p>公网访问配置</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public PublicNetConfig getPublicNetConfig() {
+        return this.PublicNetConfig;
+    }
+
+    /**
+     * Set <p>公网访问配置</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     * @param PublicNetConfig <p>公网访问配置</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public void setPublicNetConfig(PublicNetConfig PublicNetConfig) {
+        this.PublicNetConfig = PublicNetConfig;
+    }
+
+    /**
      * Get <p>对应scf.GetFunction接口的OnsEnable，是否启用 Ons (&quot;TRUE&quot;/&quot;FALSE&quot;)</p> 
      * @return OnsEnable <p>对应scf.GetFunction接口的OnsEnable，是否启用 Ons (&quot;TRUE&quot;/&quot;FALSE&quot;)</p>
      */
@@ -763,6 +893,26 @@ public class GetFunctionResponse extends AbstractModel {
      */
     public void setOnsEnable(String OnsEnable) {
         this.OnsEnable = OnsEnable;
+    }
+
+    /**
+     * Get <p>对应scf.GetFunction接口的CfsConfig，文件系统配置</p>
+注意：此字段可能返回 null，表示取不到有效值。 
+     * @return CfsConfig <p>对应scf.GetFunction接口的CfsConfig，文件系统配置</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public CfsConfig getCfsConfig() {
+        return this.CfsConfig;
+    }
+
+    /**
+     * Set <p>对应scf.GetFunction接口的CfsConfig，文件系统配置</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     * @param CfsConfig <p>对应scf.GetFunction接口的CfsConfig，文件系统配置</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public void setCfsConfig(CfsConfig CfsConfig) {
+        this.CfsConfig = CfsConfig;
     }
 
     /**
@@ -863,6 +1013,98 @@ public class GetFunctionResponse extends AbstractModel {
      */
     public void setImageConfig(AgentRuntimeCodeImageConfig ImageConfig) {
         this.ImageConfig = ImageConfig;
+    }
+
+    /**
+     * Get <p>HTTP 协议类型（如 &quot;WebSockets&quot;）</p> 
+     * @return ProtocolType <p>HTTP 协议类型（如 &quot;WebSockets&quot;）</p>
+     */
+    public String getProtocolType() {
+        return this.ProtocolType;
+    }
+
+    /**
+     * Set <p>HTTP 协议类型（如 &quot;WebSockets&quot;）</p>
+     * @param ProtocolType <p>HTTP 协议类型（如 &quot;WebSockets&quot;）</p>
+     */
+    public void setProtocolType(String ProtocolType) {
+        this.ProtocolType = ProtocolType;
+    }
+
+    /**
+     * Get <p>协议参数</p>
+注意：此字段可能返回 null，表示取不到有效值。 
+     * @return ProtocolParams <p>协议参数</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public ProtocolParams getProtocolParams() {
+        return this.ProtocolParams;
+    }
+
+    /**
+     * Set <p>协议参数</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     * @param ProtocolParams <p>协议参数</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public void setProtocolParams(ProtocolParams ProtocolParams) {
+        this.ProtocolParams = ProtocolParams;
+    }
+
+    /**
+     * Get <p>单实例并发</p>
+注意：此字段可能返回 null，表示取不到有效值。 
+     * @return InstanceConcurrencyConfig <p>单实例并发</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public InstanceConcurrencyConfig getInstanceConcurrencyConfig() {
+        return this.InstanceConcurrencyConfig;
+    }
+
+    /**
+     * Set <p>单实例并发</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     * @param InstanceConcurrencyConfig <p>单实例并发</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public void setInstanceConcurrencyConfig(InstanceConcurrencyConfig InstanceConcurrencyConfig) {
+        this.InstanceConcurrencyConfig = InstanceConcurrencyConfig;
+    }
+
+    /**
+     * Get <p>是否开启 DNS 缓存 (&quot;TRUE&quot;/&quot;FALSE&quot;)</p> 
+     * @return DnsCache <p>是否开启 DNS 缓存 (&quot;TRUE&quot;/&quot;FALSE&quot;)</p>
+     */
+    public String getDnsCache() {
+        return this.DnsCache;
+    }
+
+    /**
+     * Set <p>是否开启 DNS 缓存 (&quot;TRUE&quot;/&quot;FALSE&quot;)</p>
+     * @param DnsCache <p>是否开启 DNS 缓存 (&quot;TRUE&quot;/&quot;FALSE&quot;)</p>
+     */
+    public void setDnsCache(String DnsCache) {
+        this.DnsCache = DnsCache;
+    }
+
+    /**
+     * Get <p>内网访问配置</p>
+注意：此字段可能返回 null，表示取不到有效值。 
+     * @return IntranetConfig <p>内网访问配置</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public IntranetConfigOut getIntranetConfig() {
+        return this.IntranetConfig;
+    }
+
+    /**
+     * Set <p>内网访问配置</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     * @param IntranetConfig <p>内网访问配置</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public void setIntranetConfig(IntranetConfigOut IntranetConfig) {
+        this.IntranetConfig = IntranetConfig;
     }
 
     /**
@@ -976,11 +1218,26 @@ public class GetFunctionResponse extends AbstractModel {
         if (source.L5Enable != null) {
             this.L5Enable = new String(source.L5Enable);
         }
+        if (source.Layers != null) {
+            this.Layers = new LayerVersionInfo[source.Layers.length];
+            for (int i = 0; i < source.Layers.length; i++) {
+                this.Layers[i] = new LayerVersionInfo(source.Layers[i]);
+            }
+        }
+        if (source.DeadLetterConfig != null) {
+            this.DeadLetterConfig = new DeadLetterConfig(source.DeadLetterConfig);
+        }
         if (source.AddTime != null) {
             this.AddTime = new String(source.AddTime);
         }
+        if (source.PublicNetConfig != null) {
+            this.PublicNetConfig = new PublicNetConfig(source.PublicNetConfig);
+        }
         if (source.OnsEnable != null) {
             this.OnsEnable = new String(source.OnsEnable);
+        }
+        if (source.CfsConfig != null) {
+            this.CfsConfig = new CfsConfig(source.CfsConfig);
         }
         if (source.AvailableStatus != null) {
             this.AvailableStatus = new String(source.AvailableStatus);
@@ -999,6 +1256,21 @@ public class GetFunctionResponse extends AbstractModel {
         }
         if (source.ImageConfig != null) {
             this.ImageConfig = new AgentRuntimeCodeImageConfig(source.ImageConfig);
+        }
+        if (source.ProtocolType != null) {
+            this.ProtocolType = new String(source.ProtocolType);
+        }
+        if (source.ProtocolParams != null) {
+            this.ProtocolParams = new ProtocolParams(source.ProtocolParams);
+        }
+        if (source.InstanceConcurrencyConfig != null) {
+            this.InstanceConcurrencyConfig = new InstanceConcurrencyConfig(source.InstanceConcurrencyConfig);
+        }
+        if (source.DnsCache != null) {
+            this.DnsCache = new String(source.DnsCache);
+        }
+        if (source.IntranetConfig != null) {
+            this.IntranetConfig = new IntranetConfigOut(source.IntranetConfig);
         }
         if (source.RequestId != null) {
             this.RequestId = new String(source.RequestId);
@@ -1037,14 +1309,23 @@ public class GetFunctionResponse extends AbstractModel {
         this.setParamObj(map, prefix + "EipConfig.", this.EipConfig);
         this.setParamSimple(map, prefix + "Type", this.Type);
         this.setParamSimple(map, prefix + "L5Enable", this.L5Enable);
+        this.setParamArrayObj(map, prefix + "Layers.", this.Layers);
+        this.setParamObj(map, prefix + "DeadLetterConfig.", this.DeadLetterConfig);
         this.setParamSimple(map, prefix + "AddTime", this.AddTime);
+        this.setParamObj(map, prefix + "PublicNetConfig.", this.PublicNetConfig);
         this.setParamSimple(map, prefix + "OnsEnable", this.OnsEnable);
+        this.setParamObj(map, prefix + "CfsConfig.", this.CfsConfig);
         this.setParamSimple(map, prefix + "AvailableStatus", this.AvailableStatus);
         this.setParamSimple(map, prefix + "Qualifier", this.Qualifier);
         this.setParamSimple(map, prefix + "InitTimeout", this.InitTimeout);
         this.setParamSimple(map, prefix + "AsyncRunEnable", this.AsyncRunEnable);
         this.setParamSimple(map, prefix + "TraceEnable", this.TraceEnable);
         this.setParamObj(map, prefix + "ImageConfig.", this.ImageConfig);
+        this.setParamSimple(map, prefix + "ProtocolType", this.ProtocolType);
+        this.setParamObj(map, prefix + "ProtocolParams.", this.ProtocolParams);
+        this.setParamObj(map, prefix + "InstanceConcurrencyConfig.", this.InstanceConcurrencyConfig);
+        this.setParamSimple(map, prefix + "DnsCache", this.DnsCache);
+        this.setParamObj(map, prefix + "IntranetConfig.", this.IntranetConfig);
         this.setParamSimple(map, prefix + "RequestId", this.RequestId);
 
     }

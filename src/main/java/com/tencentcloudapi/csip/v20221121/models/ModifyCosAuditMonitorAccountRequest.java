@@ -24,69 +24,92 @@ import java.util.HashMap;
 public class ModifyCosAuditMonitorAccountRequest extends AbstractModel {
 
     /**
-    * 资源id
+    * <p>资源id</p>
     */
     @SerializedName("ResourceId")
     @Expose
     private String ResourceId;
 
     /**
-    * 需要监测的appid信息
+    * <p>集团账号的成员id</p>
+    */
+    @SerializedName("MemberId")
+    @Expose
+    private String [] MemberId;
+
+    /**
+    * <p>需要监测的appid信息</p>
     */
     @SerializedName("MonitorAppIdSet")
     @Expose
     private Long [] MonitorAppIdSet;
 
     /**
-    * 选择存储桶映射关系
+    * <p>选择存储桶映射关系</p>
     */
     @SerializedName("BindBucket")
     @Expose
     private CosBucketId [] BindBucket;
 
     /**
-     * Get 资源id 
-     * @return ResourceId 资源id
+     * Get <p>资源id</p> 
+     * @return ResourceId <p>资源id</p>
      */
     public String getResourceId() {
         return this.ResourceId;
     }
 
     /**
-     * Set 资源id
-     * @param ResourceId 资源id
+     * Set <p>资源id</p>
+     * @param ResourceId <p>资源id</p>
      */
     public void setResourceId(String ResourceId) {
         this.ResourceId = ResourceId;
     }
 
     /**
-     * Get 需要监测的appid信息 
-     * @return MonitorAppIdSet 需要监测的appid信息
+     * Get <p>集团账号的成员id</p> 
+     * @return MemberId <p>集团账号的成员id</p>
+     */
+    public String [] getMemberId() {
+        return this.MemberId;
+    }
+
+    /**
+     * Set <p>集团账号的成员id</p>
+     * @param MemberId <p>集团账号的成员id</p>
+     */
+    public void setMemberId(String [] MemberId) {
+        this.MemberId = MemberId;
+    }
+
+    /**
+     * Get <p>需要监测的appid信息</p> 
+     * @return MonitorAppIdSet <p>需要监测的appid信息</p>
      */
     public Long [] getMonitorAppIdSet() {
         return this.MonitorAppIdSet;
     }
 
     /**
-     * Set 需要监测的appid信息
-     * @param MonitorAppIdSet 需要监测的appid信息
+     * Set <p>需要监测的appid信息</p>
+     * @param MonitorAppIdSet <p>需要监测的appid信息</p>
      */
     public void setMonitorAppIdSet(Long [] MonitorAppIdSet) {
         this.MonitorAppIdSet = MonitorAppIdSet;
     }
 
     /**
-     * Get 选择存储桶映射关系 
-     * @return BindBucket 选择存储桶映射关系
+     * Get <p>选择存储桶映射关系</p> 
+     * @return BindBucket <p>选择存储桶映射关系</p>
      */
     public CosBucketId [] getBindBucket() {
         return this.BindBucket;
     }
 
     /**
-     * Set 选择存储桶映射关系
-     * @param BindBucket 选择存储桶映射关系
+     * Set <p>选择存储桶映射关系</p>
+     * @param BindBucket <p>选择存储桶映射关系</p>
      */
     public void setBindBucket(CosBucketId [] BindBucket) {
         this.BindBucket = BindBucket;
@@ -102,6 +125,12 @@ public class ModifyCosAuditMonitorAccountRequest extends AbstractModel {
     public ModifyCosAuditMonitorAccountRequest(ModifyCosAuditMonitorAccountRequest source) {
         if (source.ResourceId != null) {
             this.ResourceId = new String(source.ResourceId);
+        }
+        if (source.MemberId != null) {
+            this.MemberId = new String[source.MemberId.length];
+            for (int i = 0; i < source.MemberId.length; i++) {
+                this.MemberId[i] = new String(source.MemberId[i]);
+            }
         }
         if (source.MonitorAppIdSet != null) {
             this.MonitorAppIdSet = new Long[source.MonitorAppIdSet.length];
@@ -123,6 +152,7 @@ public class ModifyCosAuditMonitorAccountRequest extends AbstractModel {
      */
     public void toMap(HashMap<String, String> map, String prefix) {
         this.setParamSimple(map, prefix + "ResourceId", this.ResourceId);
+        this.setParamArraySimple(map, prefix + "MemberId.", this.MemberId);
         this.setParamArraySimple(map, prefix + "MonitorAppIdSet.", this.MonitorAppIdSet);
         this.setParamArrayObj(map, prefix + "BindBucket.", this.BindBucket);
 

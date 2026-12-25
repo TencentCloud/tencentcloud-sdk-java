@@ -95,6 +95,13 @@ public class QuestionInfo extends AbstractModel {
     private Long PageIndex;
 
     /**
+    * <p>单张试卷维度的个人信息，json结构返回</p>
+    */
+    @SerializedName("ExamineeInfo")
+    @Expose
+    private String ExamineeInfo;
+
+    /**
      * Get <p>旋转角度</p> 
      * @return Angle <p>旋转角度</p>
      */
@@ -258,6 +265,22 @@ public class QuestionInfo extends AbstractModel {
         this.PageIndex = PageIndex;
     }
 
+    /**
+     * Get <p>单张试卷维度的个人信息，json结构返回</p> 
+     * @return ExamineeInfo <p>单张试卷维度的个人信息，json结构返回</p>
+     */
+    public String getExamineeInfo() {
+        return this.ExamineeInfo;
+    }
+
+    /**
+     * Set <p>单张试卷维度的个人信息，json结构返回</p>
+     * @param ExamineeInfo <p>单张试卷维度的个人信息，json结构返回</p>
+     */
+    public void setExamineeInfo(String ExamineeInfo) {
+        this.ExamineeInfo = ExamineeInfo;
+    }
+
     public QuestionInfo() {
     }
 
@@ -299,6 +322,9 @@ public class QuestionInfo extends AbstractModel {
         if (source.PageIndex != null) {
             this.PageIndex = new Long(source.PageIndex);
         }
+        if (source.ExamineeInfo != null) {
+            this.ExamineeInfo = new String(source.ExamineeInfo);
+        }
     }
 
 
@@ -316,6 +342,7 @@ public class QuestionInfo extends AbstractModel {
         this.setParamSimple(map, prefix + "ReturnImageUrl", this.ReturnImageUrl);
         this.setParamSimple(map, prefix + "ClassName", this.ClassName);
         this.setParamSimple(map, prefix + "PageIndex", this.PageIndex);
+        this.setParamSimple(map, prefix + "ExamineeInfo", this.ExamineeInfo);
 
     }
 }

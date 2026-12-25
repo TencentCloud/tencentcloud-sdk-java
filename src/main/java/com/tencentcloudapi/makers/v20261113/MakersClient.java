@@ -226,6 +226,17 @@ public class MakersClient extends AbstractClient{
     }
 
     /**
+     *删除平台请求中间件
+     * @param req DeletePlatformMiddlewareRequest
+     * @return DeletePlatformMiddlewareResponse
+     * @throws TencentCloudSDKException
+     */
+    public DeletePlatformMiddlewareResponse DeletePlatformMiddleware(DeletePlatformMiddlewareRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DeletePlatformMiddleware", DeletePlatformMiddlewareResponse.class);
+    }
+
+    /**
      *删除项目。进行中的构建会阻止删除。
      * @param req DeleteProjectRequest
      * @return DeleteProjectResponse
@@ -468,6 +479,28 @@ public class MakersClient extends AbstractClient{
     }
 
     /**
+     *查询平台请求中间件。
+     * @param req DescribePlatformMiddlewareRequest
+     * @return DescribePlatformMiddlewareResponse
+     * @throws TencentCloudSDKException
+     */
+    public DescribePlatformMiddlewareResponse DescribePlatformMiddleware(DescribePlatformMiddlewareRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DescribePlatformMiddleware", DescribePlatformMiddlewareResponse.class);
+    }
+
+    /**
+     *查询平台中间件上传Token。
+     * @param req DescribePlatformMiddlewareTokenRequest
+     * @return DescribePlatformMiddlewareTokenResponse
+     * @throws TencentCloudSDKException
+     */
+    public DescribePlatformMiddlewareTokenResponse DescribePlatformMiddlewareToken(DescribePlatformMiddlewareTokenRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "DescribePlatformMiddlewareToken", DescribePlatformMiddlewareTokenResponse.class);
+    }
+
+    /**
      *列出某项目已绑定的库，按绑定时间降序。已删除的库不出现。
      * @param req DescribeProjectDatabasesRequest
      * @return DescribeProjectDatabasesResponse
@@ -597,6 +630,24 @@ public class MakersClient extends AbstractClient{
     public ModifyEventSubscriptionsResponse ModifyEventSubscriptions(ModifyEventSubscriptionsRequest req) throws TencentCloudSDKException{
         req.setSkipSign(false);
         return this.internalRequest(req, "ModifyEventSubscriptions", ModifyEventSubscriptionsResponse.class);
+    }
+
+    /**
+     *修改平台请求中间件。
+此接口无法直接上传文件或上传代码内容，正确步骤如下：
+
+1. 先使用DescribePlatformMiddlewareToken查询腾讯云COS临时秘钥
+2. 使用第一步的临时秘钥将中间件内容传至平台COS桶。
+3. 调用此接口传入DescribePlatformMiddlewareToken返回的SourceKey和FileName。
+
+否则此接口会报错。
+     * @param req ModifyPlatformMiddlewareRequest
+     * @return ModifyPlatformMiddlewareResponse
+     * @throws TencentCloudSDKException
+     */
+    public ModifyPlatformMiddlewareResponse ModifyPlatformMiddleware(ModifyPlatformMiddlewareRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "ModifyPlatformMiddleware", ModifyPlatformMiddlewareResponse.class);
     }
 
     /**

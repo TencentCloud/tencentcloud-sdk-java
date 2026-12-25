@@ -24,7 +24,7 @@ import java.util.HashMap;
 public class DescribeCosAuditPayInfoResponse extends AbstractModel {
 
     /**
-    * cos审计支付信息
+    * <p>cos审计支付信息</p>
     */
     @SerializedName("CosAuditPayInfo")
     @Expose
@@ -38,16 +38,16 @@ public class DescribeCosAuditPayInfoResponse extends AbstractModel {
     private String RequestId;
 
     /**
-     * Get cos审计支付信息 
-     * @return CosAuditPayInfo cos审计支付信息
+     * Get <p>cos审计支付信息</p> 
+     * @return CosAuditPayInfo <p>cos审计支付信息</p>
      */
     public CosAuditPayInfo getCosAuditPayInfo() {
         return this.CosAuditPayInfo;
     }
 
     /**
-     * Set cos审计支付信息
-     * @param CosAuditPayInfo cos审计支付信息
+     * Set <p>cos审计支付信息</p>
+     * @param CosAuditPayInfo <p>cos审计支付信息</p>
      */
     public void setCosAuditPayInfo(CosAuditPayInfo CosAuditPayInfo) {
         this.CosAuditPayInfo = CosAuditPayInfo;

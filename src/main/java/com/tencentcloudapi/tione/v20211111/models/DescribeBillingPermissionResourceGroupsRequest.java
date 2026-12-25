@@ -31,6 +31,13 @@ public class DescribeBillingPermissionResourceGroupsRequest extends AbstractMode
     private String TiProjectId;
 
     /**
+    * <p>资源组id列表</p>
+    */
+    @SerializedName("ResourceGroupIds")
+    @Expose
+    private String [] ResourceGroupIds;
+
+    /**
      * Get <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p> 
      * @return TiProjectId <p>TI工作空间ID</p><p>使用非默认空间必须填写工作空间ID，使用默认空间无需填写工作空间ID。</p>
      */
@@ -46,6 +53,22 @@ public class DescribeBillingPermissionResourceGroupsRequest extends AbstractMode
         this.TiProjectId = TiProjectId;
     }
 
+    /**
+     * Get <p>资源组id列表</p> 
+     * @return ResourceGroupIds <p>资源组id列表</p>
+     */
+    public String [] getResourceGroupIds() {
+        return this.ResourceGroupIds;
+    }
+
+    /**
+     * Set <p>资源组id列表</p>
+     * @param ResourceGroupIds <p>资源组id列表</p>
+     */
+    public void setResourceGroupIds(String [] ResourceGroupIds) {
+        this.ResourceGroupIds = ResourceGroupIds;
+    }
+
     public DescribeBillingPermissionResourceGroupsRequest() {
     }
 
@@ -57,6 +80,12 @@ public class DescribeBillingPermissionResourceGroupsRequest extends AbstractMode
         if (source.TiProjectId != null) {
             this.TiProjectId = new String(source.TiProjectId);
         }
+        if (source.ResourceGroupIds != null) {
+            this.ResourceGroupIds = new String[source.ResourceGroupIds.length];
+            for (int i = 0; i < source.ResourceGroupIds.length; i++) {
+                this.ResourceGroupIds[i] = new String(source.ResourceGroupIds[i]);
+            }
+        }
     }
 
 
@@ -65,6 +94,7 @@ public class DescribeBillingPermissionResourceGroupsRequest extends AbstractMode
      */
     public void toMap(HashMap<String, String> map, String prefix) {
         this.setParamSimple(map, prefix + "TiProjectId", this.TiProjectId);
+        this.setParamArraySimple(map, prefix + "ResourceGroupIds.", this.ResourceGroupIds);
 
     }
 }

@@ -150,6 +150,9 @@ public enum CngwErrorCode {
      /* InvalidParameterValue.KeyNotExist */
      INVALIDPARAMETERVALUE_KEYNOTEXIST("InvalidParameterValue.KeyNotExist"),
      
+     /* InvalidParameterValue.Malformed */
+     INVALIDPARAMETERVALUE_MALFORMED("InvalidParameterValue.Malformed"),
+     
      /* InvalidParameterValue.Name */
      INVALIDPARAMETERVALUE_NAME("InvalidParameterValue.Name"),
      

@@ -24,6 +24,13 @@ import java.util.HashMap;
 public class ModifyCosAuditObjectSampleRateRequest extends AbstractModel {
 
     /**
+    * <p>集团账号的成员id</p>
+    */
+    @SerializedName("MemberId")
+    @Expose
+    private String [] MemberId;
+
+    /**
     * <p>存储桶资产id集合</p>
     */
     @SerializedName("BucketIdSet")
@@ -50,6 +57,22 @@ public class ModifyCosAuditObjectSampleRateRequest extends AbstractModel {
     @SerializedName("DefaultSampleRate")
     @Expose
     private Float DefaultSampleRate;
+
+    /**
+     * Get <p>集团账号的成员id</p> 
+     * @return MemberId <p>集团账号的成员id</p>
+     */
+    public String [] getMemberId() {
+        return this.MemberId;
+    }
+
+    /**
+     * Set <p>集团账号的成员id</p>
+     * @param MemberId <p>集团账号的成员id</p>
+     */
+    public void setMemberId(String [] MemberId) {
+        this.MemberId = MemberId;
+    }
 
     /**
      * Get <p>存储桶资产id集合</p> 
@@ -123,6 +146,12 @@ public class ModifyCosAuditObjectSampleRateRequest extends AbstractModel {
      *       and any explicit key, i.e Foo, set via .setFoo("value") will be a deep copy.
      */
     public ModifyCosAuditObjectSampleRateRequest(ModifyCosAuditObjectSampleRateRequest source) {
+        if (source.MemberId != null) {
+            this.MemberId = new String[source.MemberId.length];
+            for (int i = 0; i < source.MemberId.length; i++) {
+                this.MemberId[i] = new String(source.MemberId[i]);
+            }
+        }
         if (source.BucketIdSet != null) {
             this.BucketIdSet = new Long[source.BucketIdSet.length];
             for (int i = 0; i < source.BucketIdSet.length; i++) {
@@ -148,6 +177,7 @@ public class ModifyCosAuditObjectSampleRateRequest extends AbstractModel {
      * Internal implementation, normal users should not use it.
      */
     public void toMap(HashMap<String, String> map, String prefix) {
+        this.setParamArraySimple(map, prefix + "MemberId.", this.MemberId);
         this.setParamArraySimple(map, prefix + "BucketIdSet.", this.BucketIdSet);
         this.setParamArraySimple(map, prefix + "SampleRateSet.", this.SampleRateSet);
         this.setParamSimple(map, prefix + "TargetAppId", this.TargetAppId);

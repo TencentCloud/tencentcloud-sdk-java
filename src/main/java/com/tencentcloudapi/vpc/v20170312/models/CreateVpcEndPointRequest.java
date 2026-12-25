@@ -80,6 +80,20 @@ public class CreateVpcEndPointRequest extends AbstractModel {
     private String IpAddressType;
 
     /**
+    * 删除保护。
+    */
+    @SerializedName("TerminationProtection")
+    @Expose
+    private Boolean TerminationProtection;
+
+    /**
+    * 流量保护。
+    */
+    @SerializedName("TrafficProtection")
+    @Expose
+    private Boolean TrafficProtection;
+
+    /**
      * Get VPC实例ID。可通过[DescribeVpcs](https://cloud.tencent.com/document/product/1108/43663)接口获取。 
      * @return VpcId VPC实例ID。可通过[DescribeVpcs](https://cloud.tencent.com/document/product/1108/43663)接口获取。
      */
@@ -207,6 +221,38 @@ public class CreateVpcEndPointRequest extends AbstractModel {
         this.IpAddressType = IpAddressType;
     }
 
+    /**
+     * Get 删除保护。 
+     * @return TerminationProtection 删除保护。
+     */
+    public Boolean getTerminationProtection() {
+        return this.TerminationProtection;
+    }
+
+    /**
+     * Set 删除保护。
+     * @param TerminationProtection 删除保护。
+     */
+    public void setTerminationProtection(Boolean TerminationProtection) {
+        this.TerminationProtection = TerminationProtection;
+    }
+
+    /**
+     * Get 流量保护。 
+     * @return TrafficProtection 流量保护。
+     */
+    public Boolean getTrafficProtection() {
+        return this.TrafficProtection;
+    }
+
+    /**
+     * Set 流量保护。
+     * @param TrafficProtection 流量保护。
+     */
+    public void setTrafficProtection(Boolean TrafficProtection) {
+        this.TrafficProtection = TrafficProtection;
+    }
+
     public CreateVpcEndPointRequest() {
     }
 
@@ -242,6 +288,12 @@ public class CreateVpcEndPointRequest extends AbstractModel {
         if (source.IpAddressType != null) {
             this.IpAddressType = new String(source.IpAddressType);
         }
+        if (source.TerminationProtection != null) {
+            this.TerminationProtection = new Boolean(source.TerminationProtection);
+        }
+        if (source.TrafficProtection != null) {
+            this.TrafficProtection = new Boolean(source.TrafficProtection);
+        }
     }
 
 
@@ -257,6 +309,8 @@ public class CreateVpcEndPointRequest extends AbstractModel {
         this.setParamSimple(map, prefix + "SecurityGroupId", this.SecurityGroupId);
         this.setParamArrayObj(map, prefix + "Tags.", this.Tags);
         this.setParamSimple(map, prefix + "IpAddressType", this.IpAddressType);
+        this.setParamSimple(map, prefix + "TerminationProtection", this.TerminationProtection);
+        this.setParamSimple(map, prefix + "TrafficProtection", this.TrafficProtection);
 
     }
 }

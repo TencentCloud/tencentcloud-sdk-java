@@ -24,46 +24,46 @@ import java.util.HashMap;
 public class PutEventsRequest extends AbstractModel {
 
     /**
-    * 事件列表
+    * <p>事件列表</p>
     */
     @SerializedName("EventList")
     @Expose
     private Event [] EventList;
 
     /**
-    * 事件集ID
+    * <p>事件集ID</p>
     */
     @SerializedName("EventBusId")
     @Expose
     private String EventBusId;
 
     /**
-     * Get 事件列表 
-     * @return EventList 事件列表
+     * Get <p>事件列表</p> 
+     * @return EventList <p>事件列表</p>
      */
     public Event [] getEventList() {
         return this.EventList;
     }
 
     /**
-     * Set 事件列表
-     * @param EventList 事件列表
+     * Set <p>事件列表</p>
+     * @param EventList <p>事件列表</p>
      */
     public void setEventList(Event [] EventList) {
         this.EventList = EventList;
     }
 
     /**
-     * Get 事件集ID 
-     * @return EventBusId 事件集ID
+     * Get <p>事件集ID</p> 
+     * @return EventBusId <p>事件集ID</p>
      */
     public String getEventBusId() {
         return this.EventBusId;
     }
 
     /**
-     * Set 事件集ID
-     * @param EventBusId 事件集ID
+     * Set <p>事件集ID</p>
+     * @param EventBusId <p>事件集ID</p>
      */
     public void setEventBusId(String EventBusId) {
         this.EventBusId = EventBusId;

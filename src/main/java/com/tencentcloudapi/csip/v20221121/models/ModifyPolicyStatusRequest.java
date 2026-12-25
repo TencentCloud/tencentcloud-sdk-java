@@ -24,49 +24,72 @@ import java.util.HashMap;
 public class ModifyPolicyStatusRequest extends AbstractModel {
 
     /**
-    * 策略id集合
+    * <p>策略id集合</p>
     */
     @SerializedName("PolicyIdSet")
     @Expose
     private Long [] PolicyIdSet;
 
     /**
-    * 状态值
+    * <p>状态值</p>
     */
     @SerializedName("Status")
     @Expose
     private Long Status;
 
     /**
-     * Get 策略id集合 
-     * @return PolicyIdSet 策略id集合
+    * <p>集团账号的成员id</p>
+    */
+    @SerializedName("MemberId")
+    @Expose
+    private String [] MemberId;
+
+    /**
+     * Get <p>策略id集合</p> 
+     * @return PolicyIdSet <p>策略id集合</p>
      */
     public Long [] getPolicyIdSet() {
         return this.PolicyIdSet;
     }
 
     /**
-     * Set 策略id集合
-     * @param PolicyIdSet 策略id集合
+     * Set <p>策略id集合</p>
+     * @param PolicyIdSet <p>策略id集合</p>
      */
     public void setPolicyIdSet(Long [] PolicyIdSet) {
         this.PolicyIdSet = PolicyIdSet;
     }
 
     /**
-     * Get 状态值 
-     * @return Status 状态值
+     * Get <p>状态值</p> 
+     * @return Status <p>状态值</p>
      */
     public Long getStatus() {
         return this.Status;
     }
 
     /**
-     * Set 状态值
-     * @param Status 状态值
+     * Set <p>状态值</p>
+     * @param Status <p>状态值</p>
      */
     public void setStatus(Long Status) {
         this.Status = Status;
+    }
+
+    /**
+     * Get <p>集团账号的成员id</p> 
+     * @return MemberId <p>集团账号的成员id</p>
+     */
+    public String [] getMemberId() {
+        return this.MemberId;
+    }
+
+    /**
+     * Set <p>集团账号的成员id</p>
+     * @param MemberId <p>集团账号的成员id</p>
+     */
+    public void setMemberId(String [] MemberId) {
+        this.MemberId = MemberId;
     }
 
     public ModifyPolicyStatusRequest() {
@@ -86,6 +109,12 @@ public class ModifyPolicyStatusRequest extends AbstractModel {
         if (source.Status != null) {
             this.Status = new Long(source.Status);
         }
+        if (source.MemberId != null) {
+            this.MemberId = new String[source.MemberId.length];
+            for (int i = 0; i < source.MemberId.length; i++) {
+                this.MemberId[i] = new String(source.MemberId[i]);
+            }
+        }
     }
 
 
@@ -95,6 +124,7 @@ public class ModifyPolicyStatusRequest extends AbstractModel {
     public void toMap(HashMap<String, String> map, String prefix) {
         this.setParamArraySimple(map, prefix + "PolicyIdSet.", this.PolicyIdSet);
         this.setParamSimple(map, prefix + "Status", this.Status);
+        this.setParamArraySimple(map, prefix + "MemberId.", this.MemberId);
 
     }
 }

@@ -24,6 +24,14 @@ import java.util.HashMap;
 public class DescribeBillingResourceGroupRunningJobsResponse extends AbstractModel {
 
     /**
+    * <p>资源组运行中的任务信息</p>
+注意：此字段可能返回 null，表示取不到有效值。
+    */
+    @SerializedName("ResourceGroupRunningJobInfos")
+    @Expose
+    private ResourceGroupRunningJobInfo [] ResourceGroupRunningJobInfos;
+
+    /**
     * <p>资源组中调度的任务信息</p>
     */
     @SerializedName("ResourceGroupJobInfos")
@@ -36,6 +44,26 @@ public class DescribeBillingResourceGroupRunningJobsResponse extends AbstractMod
     @SerializedName("RequestId")
     @Expose
     private String RequestId;
+
+    /**
+     * Get <p>资源组运行中的任务信息</p>
+注意：此字段可能返回 null，表示取不到有效值。 
+     * @return ResourceGroupRunningJobInfos <p>资源组运行中的任务信息</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public ResourceGroupRunningJobInfo [] getResourceGroupRunningJobInfos() {
+        return this.ResourceGroupRunningJobInfos;
+    }
+
+    /**
+     * Set <p>资源组运行中的任务信息</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     * @param ResourceGroupRunningJobInfos <p>资源组运行中的任务信息</p>
+注意：此字段可能返回 null，表示取不到有效值。
+     */
+    public void setResourceGroupRunningJobInfos(ResourceGroupRunningJobInfo [] ResourceGroupRunningJobInfos) {
+        this.ResourceGroupRunningJobInfos = ResourceGroupRunningJobInfos;
+    }
 
     /**
      * Get <p>资源组中调度的任务信息</p> 
@@ -77,6 +105,12 @@ public class DescribeBillingResourceGroupRunningJobsResponse extends AbstractMod
      *       and any explicit key, i.e Foo, set via .setFoo("value") will be a deep copy.
      */
     public DescribeBillingResourceGroupRunningJobsResponse(DescribeBillingResourceGroupRunningJobsResponse source) {
+        if (source.ResourceGroupRunningJobInfos != null) {
+            this.ResourceGroupRunningJobInfos = new ResourceGroupRunningJobInfo[source.ResourceGroupRunningJobInfos.length];
+            for (int i = 0; i < source.ResourceGroupRunningJobInfos.length; i++) {
+                this.ResourceGroupRunningJobInfos[i] = new ResourceGroupRunningJobInfo(source.ResourceGroupRunningJobInfos[i]);
+            }
+        }
         if (source.ResourceGroupJobInfos != null) {
             this.ResourceGroupJobInfos = new ResourceGroupJobInfo[source.ResourceGroupJobInfos.length];
             for (int i = 0; i < source.ResourceGroupJobInfos.length; i++) {
@@ -93,6 +127,7 @@ public class DescribeBillingResourceGroupRunningJobsResponse extends AbstractMod
      * Internal implementation, normal users should not use it.
      */
     public void toMap(HashMap<String, String> map, String prefix) {
+        this.setParamArrayObj(map, prefix + "ResourceGroupRunningJobInfos.", this.ResourceGroupRunningJobInfos);
         this.setParamArrayObj(map, prefix + "ResourceGroupJobInfos.", this.ResourceGroupJobInfos);
         this.setParamSimple(map, prefix + "RequestId", this.RequestId);
 

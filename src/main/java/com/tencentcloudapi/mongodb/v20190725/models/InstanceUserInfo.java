@@ -87,6 +87,13 @@ public class InstanceUserInfo extends AbstractModel {
     private String Description;
 
     /**
+    * <p>账号状态：LOCKED、UNLOCKED</p>
+    */
+    @SerializedName("AccountStatus")
+    @Expose
+    private String AccountStatus;
+
+    /**
      * Get <p>用户名</p> 
      * @return UserName <p>用户名</p>
      */
@@ -230,6 +237,22 @@ public class InstanceUserInfo extends AbstractModel {
         this.Description = Description;
     }
 
+    /**
+     * Get <p>账号状态：LOCKED、UNLOCKED</p> 
+     * @return AccountStatus <p>账号状态：LOCKED、UNLOCKED</p>
+     */
+    public String getAccountStatus() {
+        return this.AccountStatus;
+    }
+
+    /**
+     * Set <p>账号状态：LOCKED、UNLOCKED</p>
+     * @param AccountStatus <p>账号状态：LOCKED、UNLOCKED</p>
+     */
+    public void setAccountStatus(String AccountStatus) {
+        this.AccountStatus = AccountStatus;
+    }
+
     public InstanceUserInfo() {
     }
 
@@ -271,6 +294,9 @@ public class InstanceUserInfo extends AbstractModel {
         if (source.Description != null) {
             this.Description = new String(source.Description);
         }
+        if (source.AccountStatus != null) {
+            this.AccountStatus = new String(source.AccountStatus);
+        }
     }
 
 
@@ -287,6 +313,7 @@ public class InstanceUserInfo extends AbstractModel {
         this.setParamSimple(map, prefix + "ConsolePassUpdateTime", this.ConsolePassUpdateTime);
         this.setParamSimple(map, prefix + "EnablePasswordRotation", this.EnablePasswordRotation);
         this.setParamSimple(map, prefix + "Description", this.Description);
+        this.setParamSimple(map, prefix + "AccountStatus", this.AccountStatus);
 
     }
 }

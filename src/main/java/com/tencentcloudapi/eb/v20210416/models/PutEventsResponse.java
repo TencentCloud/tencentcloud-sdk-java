@@ -24,11 +24,34 @@ import java.util.HashMap;
 public class PutEventsResponse extends AbstractModel {
 
     /**
+    * <p>eventList</p>
+    */
+    @SerializedName("EventList")
+    @Expose
+    private PutEventsRespEventList [] EventList;
+
+    /**
     * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
     */
     @SerializedName("RequestId")
     @Expose
     private String RequestId;
+
+    /**
+     * Get <p>eventList</p> 
+     * @return EventList <p>eventList</p>
+     */
+    public PutEventsRespEventList [] getEventList() {
+        return this.EventList;
+    }
+
+    /**
+     * Set <p>eventList</p>
+     * @param EventList <p>eventList</p>
+     */
+    public void setEventList(PutEventsRespEventList [] EventList) {
+        this.EventList = EventList;
+    }
 
     /**
      * Get 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。 
@@ -54,6 +77,12 @@ public class PutEventsResponse extends AbstractModel {
      *       and any explicit key, i.e Foo, set via .setFoo("value") will be a deep copy.
      */
     public PutEventsResponse(PutEventsResponse source) {
+        if (source.EventList != null) {
+            this.EventList = new PutEventsRespEventList[source.EventList.length];
+            for (int i = 0; i < source.EventList.length; i++) {
+                this.EventList[i] = new PutEventsRespEventList(source.EventList[i]);
+            }
+        }
         if (source.RequestId != null) {
             this.RequestId = new String(source.RequestId);
         }
@@ -64,6 +93,7 @@ public class PutEventsResponse extends AbstractModel {
      * Internal implementation, normal users should not use it.
      */
     public void toMap(HashMap<String, String> map, String prefix) {
+        this.setParamArrayObj(map, prefix + "EventList.", this.EventList);
         this.setParamSimple(map, prefix + "RequestId", this.RequestId);
 
     }

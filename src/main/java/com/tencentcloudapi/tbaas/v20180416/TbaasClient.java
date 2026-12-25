@@ -149,6 +149,17 @@ public class TbaasClient extends AbstractClient{
     }
 
     /**
+     *获取成员认证信息
+     * @param req GetConsortiumMemberAuthDataRequest
+     * @return GetConsortiumMemberAuthDataResponse
+     * @throws TencentCloudSDKException
+     */
+    public GetConsortiumMemberAuthDataResponse GetConsortiumMemberAuthData(GetConsortiumMemberAuthDataRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "GetConsortiumMemberAuthData", GetConsortiumMemberAuthDataResponse.class);
+    }
+
+    /**
      *Invoke异步调用结果查询
      * @param req GetInvokeTxRequest
      * @return GetInvokeTxResponse
@@ -179,6 +190,17 @@ public class TbaasClient extends AbstractClient{
     public GetTransactionDetailForUserResponse GetTransactionDetailForUser(GetTransactionDetailForUserRequest req) throws TencentCloudSDKException{
         req.setSkipSign(false);
         return this.internalRequest(req, "GetTransactionDetailForUser", GetTransactionDetailForUserResponse.class);
+    }
+
+    /**
+     *邀请成员加入联盟
+     * @param req InviteConsortiumMemberRequest
+     * @return InviteConsortiumMemberResponse
+     * @throws TencentCloudSDKException
+     */
+    public InviteConsortiumMemberResponse InviteConsortiumMember(InviteConsortiumMemberRequest req) throws TencentCloudSDKException{
+        req.setSkipSign(false);
+        return this.internalRequest(req, "InviteConsortiumMember", InviteConsortiumMemberResponse.class);
     }
 
     /**

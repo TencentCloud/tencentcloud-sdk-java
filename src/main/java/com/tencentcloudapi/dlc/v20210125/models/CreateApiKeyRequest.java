@@ -38,6 +38,20 @@ public class CreateApiKeyRequest extends AbstractModel {
     private String ServiceId;
 
     /**
+    * <p>负载类型编号</p>
+    */
+    @SerializedName("WorkloadId")
+    @Expose
+    private String WorkloadId;
+
+    /**
+    * <p>lab 公钥</p>
+    */
+    @SerializedName("PublicKey")
+    @Expose
+    private String PublicKey;
+
+    /**
      * Get <p>API Key 名称</p> 
      * @return Name <p>API Key 名称</p>
      */
@@ -69,6 +83,38 @@ public class CreateApiKeyRequest extends AbstractModel {
         this.ServiceId = ServiceId;
     }
 
+    /**
+     * Get <p>负载类型编号</p> 
+     * @return WorkloadId <p>负载类型编号</p>
+     */
+    public String getWorkloadId() {
+        return this.WorkloadId;
+    }
+
+    /**
+     * Set <p>负载类型编号</p>
+     * @param WorkloadId <p>负载类型编号</p>
+     */
+    public void setWorkloadId(String WorkloadId) {
+        this.WorkloadId = WorkloadId;
+    }
+
+    /**
+     * Get <p>lab 公钥</p> 
+     * @return PublicKey <p>lab 公钥</p>
+     */
+    public String getPublicKey() {
+        return this.PublicKey;
+    }
+
+    /**
+     * Set <p>lab 公钥</p>
+     * @param PublicKey <p>lab 公钥</p>
+     */
+    public void setPublicKey(String PublicKey) {
+        this.PublicKey = PublicKey;
+    }
+
     public CreateApiKeyRequest() {
     }
 
@@ -83,6 +129,12 @@ public class CreateApiKeyRequest extends AbstractModel {
         if (source.ServiceId != null) {
             this.ServiceId = new String(source.ServiceId);
         }
+        if (source.WorkloadId != null) {
+            this.WorkloadId = new String(source.WorkloadId);
+        }
+        if (source.PublicKey != null) {
+            this.PublicKey = new String(source.PublicKey);
+        }
     }
 
 
@@ -92,6 +144,8 @@ public class CreateApiKeyRequest extends AbstractModel {
     public void toMap(HashMap<String, String> map, String prefix) {
         this.setParamSimple(map, prefix + "Name", this.Name);
         this.setParamSimple(map, prefix + "ServiceId", this.ServiceId);
+        this.setParamSimple(map, prefix + "WorkloadId", this.WorkloadId);
+        this.setParamSimple(map, prefix + "PublicKey", this.PublicKey);
 
     }
 }

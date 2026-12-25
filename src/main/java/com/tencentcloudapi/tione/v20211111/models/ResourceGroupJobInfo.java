@@ -108,6 +108,13 @@ public class ResourceGroupJobInfo extends AbstractModel {
     private String SubUinName;
 
     /**
+    * <p>资源组节点信息</p>
+    */
+    @SerializedName("InstanceSet")
+    @Expose
+    private ResourceInstanceInfo [] InstanceSet;
+
+    /**
     * <p>标签信息</p>
     */
     @SerializedName("Tags")
@@ -328,6 +335,22 @@ public class ResourceGroupJobInfo extends AbstractModel {
     }
 
     /**
+     * Get <p>资源组节点信息</p> 
+     * @return InstanceSet <p>资源组节点信息</p>
+     */
+    public ResourceInstanceInfo [] getInstanceSet() {
+        return this.InstanceSet;
+    }
+
+    /**
+     * Set <p>资源组节点信息</p>
+     * @param InstanceSet <p>资源组节点信息</p>
+     */
+    public void setInstanceSet(ResourceInstanceInfo [] InstanceSet) {
+        this.InstanceSet = InstanceSet;
+    }
+
+    /**
      * Get <p>标签信息</p> 
      * @return Tags <p>标签信息</p>
      */
@@ -438,6 +461,12 @@ public class ResourceGroupJobInfo extends AbstractModel {
         if (source.SubUinName != null) {
             this.SubUinName = new String(source.SubUinName);
         }
+        if (source.InstanceSet != null) {
+            this.InstanceSet = new ResourceInstanceInfo[source.InstanceSet.length];
+            for (int i = 0; i < source.InstanceSet.length; i++) {
+                this.InstanceSet[i] = new ResourceInstanceInfo(source.InstanceSet[i]);
+            }
+        }
         if (source.Tags != null) {
             this.Tags = new Tag[source.Tags.length];
             for (int i = 0; i < source.Tags.length; i++) {
@@ -472,6 +501,7 @@ public class ResourceGroupJobInfo extends AbstractModel {
         this.setParamSimple(map, prefix + "Uin", this.Uin);
         this.setParamSimple(map, prefix + "SubUin", this.SubUin);
         this.setParamSimple(map, prefix + "SubUinName", this.SubUinName);
+        this.setParamArrayObj(map, prefix + "InstanceSet.", this.InstanceSet);
         this.setParamArrayObj(map, prefix + "Tags.", this.Tags);
         this.setParamObj(map, prefix + "WorkspaceBriefInfo.", this.WorkspaceBriefInfo);
         this.setParamSimple(map, prefix + "OriginalTaskId", this.OriginalTaskId);

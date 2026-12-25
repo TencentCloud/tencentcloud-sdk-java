@@ -24,7 +24,7 @@ import java.util.HashMap;
 public class LoginSetting extends AbstractModel {
 
     /**
-    * <p>登录会话超时，10分钟，20分钟，30分钟，默认20分钟</p>
+    * <p>登录会话超时时间</p><p>取值范围：[10, 1440]</p><p>单位：分</p><p>该字段准备废弃，推荐使用Timeout</p>
     */
     @SerializedName("TimeOut")
     @Expose
@@ -66,16 +66,23 @@ public class LoginSetting extends AbstractModel {
     private Long EnableDeviceFingerprintVerify;
 
     /**
-     * Get <p>登录会话超时，10分钟，20分钟，30分钟，默认20分钟</p> 
-     * @return TimeOut <p>登录会话超时，10分钟，20分钟，30分钟，默认20分钟</p>
+    * <p>登录会话超时时间</p><p>取值范围：[10, 1440]</p><p>单位：分</p>
+    */
+    @SerializedName("Timeout")
+    @Expose
+    private Long Timeout;
+
+    /**
+     * Get <p>登录会话超时时间</p><p>取值范围：[10, 1440]</p><p>单位：分</p><p>该字段准备废弃，推荐使用Timeout</p> 
+     * @return TimeOut <p>登录会话超时时间</p><p>取值范围：[10, 1440]</p><p>单位：分</p><p>该字段准备废弃，推荐使用Timeout</p>
      */
     public Long getTimeOut() {
         return this.TimeOut;
     }
 
     /**
-     * Set <p>登录会话超时，10分钟，20分钟，30分钟，默认20分钟</p>
-     * @param TimeOut <p>登录会话超时，10分钟，20分钟，30分钟，默认20分钟</p>
+     * Set <p>登录会话超时时间</p><p>取值范围：[10, 1440]</p><p>单位：分</p><p>该字段准备废弃，推荐使用Timeout</p>
+     * @param TimeOut <p>登录会话超时时间</p><p>取值范围：[10, 1440]</p><p>单位：分</p><p>该字段准备废弃，推荐使用Timeout</p>
      */
     public void setTimeOut(Long TimeOut) {
         this.TimeOut = TimeOut;
@@ -161,6 +168,22 @@ public class LoginSetting extends AbstractModel {
         this.EnableDeviceFingerprintVerify = EnableDeviceFingerprintVerify;
     }
 
+    /**
+     * Get <p>登录会话超时时间</p><p>取值范围：[10, 1440]</p><p>单位：分</p> 
+     * @return Timeout <p>登录会话超时时间</p><p>取值范围：[10, 1440]</p><p>单位：分</p>
+     */
+    public Long getTimeout() {
+        return this.Timeout;
+    }
+
+    /**
+     * Set <p>登录会话超时时间</p><p>取值范围：[10, 1440]</p><p>单位：分</p>
+     * @param Timeout <p>登录会话超时时间</p><p>取值范围：[10, 1440]</p><p>单位：分</p>
+     */
+    public void setTimeout(Long Timeout) {
+        this.Timeout = Timeout;
+    }
+
     public LoginSetting() {
     }
 
@@ -187,6 +210,9 @@ public class LoginSetting extends AbstractModel {
         if (source.EnableDeviceFingerprintVerify != null) {
             this.EnableDeviceFingerprintVerify = new Long(source.EnableDeviceFingerprintVerify);
         }
+        if (source.Timeout != null) {
+            this.Timeout = new Long(source.Timeout);
+        }
     }
 
 
@@ -200,6 +226,7 @@ public class LoginSetting extends AbstractModel {
         this.setParamSimple(map, prefix + "InactiveUserLock", this.InactiveUserLock);
         this.setParamSimple(map, prefix + "EnableSingleLogin", this.EnableSingleLogin);
         this.setParamSimple(map, prefix + "EnableDeviceFingerprintVerify", this.EnableDeviceFingerprintVerify);
+        this.setParamSimple(map, prefix + "Timeout", this.Timeout);
 
     }
 }

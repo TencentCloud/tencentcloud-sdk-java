@@ -87,6 +87,20 @@ public class DescribeModelQuotaResponse extends AbstractModel {
     private Long TPMOutputReservePostPaidLimit;
 
     /**
+    * <p>是否开通 Flex 低优模式</p>
+    */
+    @SerializedName("FlexEnabled")
+    @Expose
+    private Boolean FlexEnabled;
+
+    /**
+    * <p>当前用户该模型生效的 Flex TPM 额度</p>
+    */
+    @SerializedName("FlexTpmLimit")
+    @Expose
+    private Long FlexTpmLimit;
+
+    /**
     * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
     */
     @SerializedName("RequestId")
@@ -238,6 +252,38 @@ public class DescribeModelQuotaResponse extends AbstractModel {
     }
 
     /**
+     * Get <p>是否开通 Flex 低优模式</p> 
+     * @return FlexEnabled <p>是否开通 Flex 低优模式</p>
+     */
+    public Boolean getFlexEnabled() {
+        return this.FlexEnabled;
+    }
+
+    /**
+     * Set <p>是否开通 Flex 低优模式</p>
+     * @param FlexEnabled <p>是否开通 Flex 低优模式</p>
+     */
+    public void setFlexEnabled(Boolean FlexEnabled) {
+        this.FlexEnabled = FlexEnabled;
+    }
+
+    /**
+     * Get <p>当前用户该模型生效的 Flex TPM 额度</p> 
+     * @return FlexTpmLimit <p>当前用户该模型生效的 Flex TPM 额度</p>
+     */
+    public Long getFlexTpmLimit() {
+        return this.FlexTpmLimit;
+    }
+
+    /**
+     * Set <p>当前用户该模型生效的 Flex TPM 额度</p>
+     * @param FlexTpmLimit <p>当前用户该模型生效的 Flex TPM 额度</p>
+     */
+    public void setFlexTpmLimit(Long FlexTpmLimit) {
+        this.FlexTpmLimit = FlexTpmLimit;
+    }
+
+    /**
      * Get 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。 
      * @return RequestId 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
      */
@@ -288,6 +334,12 @@ public class DescribeModelQuotaResponse extends AbstractModel {
         if (source.TPMOutputReservePostPaidLimit != null) {
             this.TPMOutputReservePostPaidLimit = new Long(source.TPMOutputReservePostPaidLimit);
         }
+        if (source.FlexEnabled != null) {
+            this.FlexEnabled = new Boolean(source.FlexEnabled);
+        }
+        if (source.FlexTpmLimit != null) {
+            this.FlexTpmLimit = new Long(source.FlexTpmLimit);
+        }
         if (source.RequestId != null) {
             this.RequestId = new String(source.RequestId);
         }
@@ -307,6 +359,8 @@ public class DescribeModelQuotaResponse extends AbstractModel {
         this.setParamSimple(map, prefix + "TPMOutputReserveLimit", this.TPMOutputReserveLimit);
         this.setParamSimple(map, prefix + "TPMInputReservePostPaidLimit", this.TPMInputReservePostPaidLimit);
         this.setParamSimple(map, prefix + "TPMOutputReservePostPaidLimit", this.TPMOutputReservePostPaidLimit);
+        this.setParamSimple(map, prefix + "FlexEnabled", this.FlexEnabled);
+        this.setParamSimple(map, prefix + "FlexTpmLimit", this.FlexTpmLimit);
         this.setParamSimple(map, prefix + "RequestId", this.RequestId);
 
     }

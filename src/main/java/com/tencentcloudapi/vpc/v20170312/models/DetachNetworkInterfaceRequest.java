@@ -47,6 +47,13 @@ public class DetachNetworkInterfaceRequest extends AbstractModel {
     private String ClientToken;
 
     /**
+    * 忽略删除保护。
+    */
+    @SerializedName("SkipTerminationProtection")
+    @Expose
+    private Boolean SkipTerminationProtection;
+
+    /**
      * Get 弹性网卡实例ID，例如：eni-m6dyj72l。可通过[DescribeNetworkInterfaces](https://cloud.tencent.com/document/product/215/15817)接口获取。
  
      * @return NetworkInterfaceId 弹性网卡实例ID，例如：eni-m6dyj72l。可通过[DescribeNetworkInterfaces](https://cloud.tencent.com/document/product/215/15817)接口获取。
@@ -102,6 +109,22 @@ public class DetachNetworkInterfaceRequest extends AbstractModel {
         this.ClientToken = ClientToken;
     }
 
+    /**
+     * Get 忽略删除保护。 
+     * @return SkipTerminationProtection 忽略删除保护。
+     */
+    public Boolean getSkipTerminationProtection() {
+        return this.SkipTerminationProtection;
+    }
+
+    /**
+     * Set 忽略删除保护。
+     * @param SkipTerminationProtection 忽略删除保护。
+     */
+    public void setSkipTerminationProtection(Boolean SkipTerminationProtection) {
+        this.SkipTerminationProtection = SkipTerminationProtection;
+    }
+
     public DetachNetworkInterfaceRequest() {
     }
 
@@ -119,6 +142,9 @@ public class DetachNetworkInterfaceRequest extends AbstractModel {
         if (source.ClientToken != null) {
             this.ClientToken = new String(source.ClientToken);
         }
+        if (source.SkipTerminationProtection != null) {
+            this.SkipTerminationProtection = new Boolean(source.SkipTerminationProtection);
+        }
     }
 
 
@@ -129,6 +155,7 @@ public class DetachNetworkInterfaceRequest extends AbstractModel {
         this.setParamSimple(map, prefix + "NetworkInterfaceId", this.NetworkInterfaceId);
         this.setParamSimple(map, prefix + "InstanceId", this.InstanceId);
         this.setParamSimple(map, prefix + "ClientToken", this.ClientToken);
+        this.setParamSimple(map, prefix + "SkipTerminationProtection", this.SkipTerminationProtection);
 
     }
 }

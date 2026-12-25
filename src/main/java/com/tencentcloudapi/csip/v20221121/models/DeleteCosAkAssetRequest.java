@@ -24,26 +24,49 @@ import java.util.HashMap;
 public class DeleteCosAkAssetRequest extends AbstractModel {
 
     /**
-    * 要删除的cos ak集合
+    * <p>要删除的cos ak集合</p>
     */
     @SerializedName("CosAkSet")
     @Expose
     private CosAkSet [] CosAkSet;
 
     /**
-     * Get 要删除的cos ak集合 
-     * @return CosAkSet 要删除的cos ak集合
+    * <p>集团账号的成员id</p>
+    */
+    @SerializedName("MemberId")
+    @Expose
+    private String [] MemberId;
+
+    /**
+     * Get <p>要删除的cos ak集合</p> 
+     * @return CosAkSet <p>要删除的cos ak集合</p>
      */
     public CosAkSet [] getCosAkSet() {
         return this.CosAkSet;
     }
 
     /**
-     * Set 要删除的cos ak集合
-     * @param CosAkSet 要删除的cos ak集合
+     * Set <p>要删除的cos ak集合</p>
+     * @param CosAkSet <p>要删除的cos ak集合</p>
      */
     public void setCosAkSet(CosAkSet [] CosAkSet) {
         this.CosAkSet = CosAkSet;
+    }
+
+    /**
+     * Get <p>集团账号的成员id</p> 
+     * @return MemberId <p>集团账号的成员id</p>
+     */
+    public String [] getMemberId() {
+        return this.MemberId;
+    }
+
+    /**
+     * Set <p>集团账号的成员id</p>
+     * @param MemberId <p>集团账号的成员id</p>
+     */
+    public void setMemberId(String [] MemberId) {
+        this.MemberId = MemberId;
     }
 
     public DeleteCosAkAssetRequest() {
@@ -60,6 +83,12 @@ public class DeleteCosAkAssetRequest extends AbstractModel {
                 this.CosAkSet[i] = new CosAkSet(source.CosAkSet[i]);
             }
         }
+        if (source.MemberId != null) {
+            this.MemberId = new String[source.MemberId.length];
+            for (int i = 0; i < source.MemberId.length; i++) {
+                this.MemberId[i] = new String(source.MemberId[i]);
+            }
+        }
     }
 
 
@@ -68,6 +97,7 @@ public class DeleteCosAkAssetRequest extends AbstractModel {
      */
     public void toMap(HashMap<String, String> map, String prefix) {
         this.setParamArrayObj(map, prefix + "CosAkSet.", this.CosAkSet);
+        this.setParamArraySimple(map, prefix + "MemberId.", this.MemberId);
 
     }
 }

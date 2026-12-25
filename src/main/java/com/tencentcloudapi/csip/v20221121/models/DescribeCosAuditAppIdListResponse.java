@@ -24,7 +24,7 @@ import java.util.HashMap;
 public class DescribeCosAuditAppIdListResponse extends AbstractModel {
 
     /**
-    * 已购买appid集合
+    * <p>已购买appid集合</p>
     */
     @SerializedName("Data")
     @Expose
@@ -38,16 +38,16 @@ public class DescribeCosAuditAppIdListResponse extends AbstractModel {
     private String RequestId;
 
     /**
-     * Get 已购买appid集合 
-     * @return Data 已购买appid集合
+     * Get <p>已购买appid集合</p> 
+     * @return Data <p>已购买appid集合</p>
      */
     public Long [] getData() {
         return this.Data;
     }
 
     /**
-     * Set 已购买appid集合
-     * @param Data 已购买appid集合
+     * Set <p>已购买appid集合</p>
+     * @param Data <p>已购买appid集合</p>
      */
     public void setData(Long [] Data) {
         this.Data = Data;

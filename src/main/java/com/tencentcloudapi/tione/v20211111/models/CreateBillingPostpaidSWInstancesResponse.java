@@ -24,11 +24,34 @@ import java.util.HashMap;
 public class CreateBillingPostpaidSWInstancesResponse extends AbstractModel {
 
     /**
+    * 纳管失败的节点列表
+    */
+    @SerializedName("FailedCVMInstances")
+    @Expose
+    private FailedPostpaidSWInstance [] FailedCVMInstances;
+
+    /**
     * 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。
     */
     @SerializedName("RequestId")
     @Expose
     private String RequestId;
+
+    /**
+     * Get 纳管失败的节点列表 
+     * @return FailedCVMInstances 纳管失败的节点列表
+     */
+    public FailedPostpaidSWInstance [] getFailedCVMInstances() {
+        return this.FailedCVMInstances;
+    }
+
+    /**
+     * Set 纳管失败的节点列表
+     * @param FailedCVMInstances 纳管失败的节点列表
+     */
+    public void setFailedCVMInstances(FailedPostpaidSWInstance [] FailedCVMInstances) {
+        this.FailedCVMInstances = FailedCVMInstances;
+    }
 
     /**
      * Get 唯一请求 ID，由服务端生成，每次请求都会返回（若请求因其他原因未能抵达服务端，则该次请求不会获得 RequestId）。定位问题时需要提供该次请求的 RequestId。 
@@ -54,6 +77,12 @@ public class CreateBillingPostpaidSWInstancesResponse extends AbstractModel {
      *       and any explicit key, i.e Foo, set via .setFoo("value") will be a deep copy.
      */
     public CreateBillingPostpaidSWInstancesResponse(CreateBillingPostpaidSWInstancesResponse source) {
+        if (source.FailedCVMInstances != null) {
+            this.FailedCVMInstances = new FailedPostpaidSWInstance[source.FailedCVMInstances.length];
+            for (int i = 0; i < source.FailedCVMInstances.length; i++) {
+                this.FailedCVMInstances[i] = new FailedPostpaidSWInstance(source.FailedCVMInstances[i]);
+            }
+        }
         if (source.RequestId != null) {
             this.RequestId = new String(source.RequestId);
         }
@@ -64,6 +93,7 @@ public class CreateBillingPostpaidSWInstancesResponse extends AbstractModel {
      * Internal implementation, normal users should not use it.
      */
     public void toMap(HashMap<String, String> map, String prefix) {
+        this.setParamArrayObj(map, prefix + "FailedCVMInstances.", this.FailedCVMInstances);
         this.setParamSimple(map, prefix + "RequestId", this.RequestId);
 
     }

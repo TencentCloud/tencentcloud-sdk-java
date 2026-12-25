@@ -31,6 +31,13 @@ public class DescribeCosAuditDictionaryListRequest extends AbstractModel {
     private String DictType;
 
     /**
+    * <p>集团账号的成员id</p>
+    */
+    @SerializedName("MemberId")
+    @Expose
+    private String [] MemberId;
+
+    /**
     * <p>筛选条件</p>
     */
     @SerializedName("Filters")
@@ -51,6 +58,22 @@ public class DescribeCosAuditDictionaryListRequest extends AbstractModel {
      */
     public void setDictType(String DictType) {
         this.DictType = DictType;
+    }
+
+    /**
+     * Get <p>集团账号的成员id</p> 
+     * @return MemberId <p>集团账号的成员id</p>
+     */
+    public String [] getMemberId() {
+        return this.MemberId;
+    }
+
+    /**
+     * Set <p>集团账号的成员id</p>
+     * @param MemberId <p>集团账号的成员id</p>
+     */
+    public void setMemberId(String [] MemberId) {
+        this.MemberId = MemberId;
     }
 
     /**
@@ -80,6 +103,12 @@ public class DescribeCosAuditDictionaryListRequest extends AbstractModel {
         if (source.DictType != null) {
             this.DictType = new String(source.DictType);
         }
+        if (source.MemberId != null) {
+            this.MemberId = new String[source.MemberId.length];
+            for (int i = 0; i < source.MemberId.length; i++) {
+                this.MemberId[i] = new String(source.MemberId[i]);
+            }
+        }
         if (source.Filters != null) {
             this.Filters = new WhereFilter[source.Filters.length];
             for (int i = 0; i < source.Filters.length; i++) {
@@ -94,6 +123,7 @@ public class DescribeCosAuditDictionaryListRequest extends AbstractModel {
      */
     public void toMap(HashMap<String, String> map, String prefix) {
         this.setParamSimple(map, prefix + "DictType", this.DictType);
+        this.setParamArraySimple(map, prefix + "MemberId.", this.MemberId);
         this.setParamArrayObj(map, prefix + "Filters.", this.Filters);
 
     }

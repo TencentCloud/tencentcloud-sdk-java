@@ -80,6 +80,13 @@ public class UpdateInstanceUserRequest extends AbstractModel {
     private String Description;
 
     /**
+    * <p>账号状态：LOCKED、UNLOCKED</p>
+    */
+    @SerializedName("AccountStatus")
+    @Expose
+    private String AccountStatus;
+
+    /**
      * Get <p>实例ID</p> 
      * @return InstanceId <p>实例ID</p>
      */
@@ -207,6 +214,22 @@ public class UpdateInstanceUserRequest extends AbstractModel {
         this.Description = Description;
     }
 
+    /**
+     * Get <p>账号状态：LOCKED、UNLOCKED</p> 
+     * @return AccountStatus <p>账号状态：LOCKED、UNLOCKED</p>
+     */
+    public String getAccountStatus() {
+        return this.AccountStatus;
+    }
+
+    /**
+     * Set <p>账号状态：LOCKED、UNLOCKED</p>
+     * @param AccountStatus <p>账号状态：LOCKED、UNLOCKED</p>
+     */
+    public void setAccountStatus(String AccountStatus) {
+        this.AccountStatus = AccountStatus;
+    }
+
     public UpdateInstanceUserRequest() {
     }
 
@@ -245,6 +268,9 @@ public class UpdateInstanceUserRequest extends AbstractModel {
         if (source.Description != null) {
             this.Description = new String(source.Description);
         }
+        if (source.AccountStatus != null) {
+            this.AccountStatus = new String(source.AccountStatus);
+        }
     }
 
 
@@ -260,6 +286,7 @@ public class UpdateInstanceUserRequest extends AbstractModel {
         this.setParamArrayObj(map, prefix + "Roles.", this.Roles);
         this.setParamArrayObj(map, prefix + "AuthRole.", this.AuthRole);
         this.setParamSimple(map, prefix + "Description", this.Description);
+        this.setParamSimple(map, prefix + "AccountStatus", this.AccountStatus);
 
     }
 }

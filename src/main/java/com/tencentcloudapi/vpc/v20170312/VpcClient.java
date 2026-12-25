@@ -4987,7 +4987,7 @@ LimitTypes取值范围：
     }
 
     /**
-     *本接口（ReplaceRoutes）根据路由策略ID（RouteId）修改指定的路由策略（Route），支持批量修改。
+     *本接口（ReplaceRoutesWithRoutePolicy）根据路由策略ID（RouteId）修改指定的路由策略（Route），支持批量修改。
      * @param req ReplaceRoutesWithRoutePolicyRequest
      * @return ReplaceRoutesWithRoutePolicyResponse
      * @throws TencentCloudSDKException
